@@ -1,4 +1,4 @@
-From 8ebebcba559a1bfbaec7bbda64feb9870b9c58da Mon Sep 17 00:00:00 2001
+From 58a84f638eded0dbf7c8bd706595311f04781c4e Mon Sep 17 00:00:00 2001
 From: Matthew Cover <werekraken@gmail.com>
 Date: Sun, 18 Nov 2018 00:46:00 -0700
 Subject: [PATCH] tuntap: fix multiqueue rx
@@ -32,12 +32,14 @@ the association between descriptor and rx queue.
 
 Signed-off-by: Matthew Cover <matthew.cover@stackpath.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+[PG: 043d222f93ab8 and tun_xdp_one are not in 4.18.x; drop last chunk.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index 060135ceaf0e..e244f5d7512a 100644
+index 546081993ecf..b69975c6d309 100644
 --- a/drivers/net/tun.c
 +++ b/drivers/net/tun.c
-@@ -1536,6 +1536,7 @@ static void tun_rx_batched(struct tun_struct *tun, struct tun_file *tfile,
+@@ -1567,6 +1567,7 @@ static void tun_rx_batched(struct tun_struct *tun, struct tun_file *tfile,
  
  	if (!rx_batched || (!more && skb_queue_empty(queue))) {
  		local_bh_disable();
@@ -45,7 +47,7 @@ index 060135ceaf0e..e244f5d7512a 100644
  		netif_receive_skb(skb);
  		local_bh_enable();
  		return;
-@@ -1555,8 +1556,11 @@ static void tun_rx_batched(struct tun_struct *tun, struct tun_file *tfile,
+@@ -1586,8 +1587,11 @@ static void tun_rx_batched(struct tun_struct *tun, struct tun_file *tfile,
  		struct sk_buff *nskb;
  
  		local_bh_disable();
@@ -58,14 +60,6 @@ index 060135ceaf0e..e244f5d7512a 100644
  		netif_receive_skb(skb);
  		local_bh_enable();
  	}
-@@ -2451,6 +2455,7 @@ static int tun_xdp_one(struct tun_struct *tun,
- 	if (!rcu_dereference(tun->steering_prog))
- 		rxhash = __skb_get_hash_symmetric(skb);
- 
-+	skb_record_rx_queue(skb, tfile->queue_index);
- 	netif_receive_skb(skb);
- 
- 	stats = get_cpu_ptr(tun->pcpu_stats);
 -- 
 2.7.4
 
