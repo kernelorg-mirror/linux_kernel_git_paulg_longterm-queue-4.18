@@ -1,4 +1,4 @@
-From 69fec325a64383667b8a35df5d48d6ce52fb2782 Mon Sep 17 00:00:00 2001
+From aebbd3c5d984c87d087cb0e78c7f44023af74ac8 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Sun, 18 Nov 2018 16:14:47 +0800
 Subject: [PATCH] Revert "sctp: remove sctp_transport_pmtu_check"
@@ -37,7 +37,7 @@ index 8c2caa370e0f..ab9242e51d9e 100644
 +
  #endif /* __net_sctp_h__ */
 diff --git a/net/sctp/output.c b/net/sctp/output.c
-index 88dfa6ae1fb4..b0e74a3e77ec 100644
+index 7f849b01ec8e..2b258e57384f 100644
 --- a/net/sctp/output.c
 +++ b/net/sctp/output.c
 @@ -118,6 +118,9 @@ void sctp_packet_config(struct sctp_packet *packet, __u32 vtag,
@@ -49,7 +49,7 @@ index 88dfa6ae1fb4..b0e74a3e77ec 100644
 +			sctp_assoc_sync_pmtu(asoc);
  	}
  
- 	if (asoc->pmtu_pending) {
+ 	/* If there a is a prepend chunk stick it on the list before
 -- 
 2.7.4
 
