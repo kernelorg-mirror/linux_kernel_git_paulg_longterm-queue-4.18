@@ -64,6 +64,7 @@ netfilter-ipv6-fix-oops-when-defragmenting-locally-g.patch
 HID-i2c-hid-Add-a-small-delay-after-sleep-command-fo.patch
 Revert-HID-add-NOGET-quirk-for-Eaton-Ellipse-MAX-UPS.patch
 HID-alps-allow-incoming-reports-when-only-the-tracks.patch
+netfilter-use-PTR_ERR_OR_ZERO.patch
 Revert-netfilter-nft_numgen-add-map-lookups-for-numg.patch
 netfilter-ipset-list-set-Decrease-refcount-synchrono.patch
 netfilter-ipset-actually-allow-allowable-CIDR-0-in-h.patch
