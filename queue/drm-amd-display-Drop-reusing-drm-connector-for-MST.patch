@@ -1,4 +1,4 @@
-From 0e6613e46fed29316f33acf86e1d1568288638b5 Mon Sep 17 00:00:00 2001
+From 4aaf8e660bfdd984aedbd9eed23b9d3df462b210 Mon Sep 17 00:00:00 2001
 From: "Jerry (Fangzhi) Zuo" <Jerry.Zuo@amd.com>
 Date: Tue, 30 Oct 2018 14:37:16 -0400
 Subject: [PATCH] drm/amd/display: Drop reusing drm connector for MST
@@ -30,10 +30,10 @@ Reviewed-by: Lyude Paul <lyude@redhat.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-index 978b34a5011c..924a38a1fc44 100644
+index d5aa89ad5571..6095a56da6f5 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-@@ -160,8 +160,6 @@ struct amdgpu_dm_connector {
+@@ -176,8 +176,6 @@ struct amdgpu_dm_connector {
  	struct mutex hpd_lock;
  
  	bool fake_enable;
@@ -43,10 +43,10 @@ index 978b34a5011c..924a38a1fc44 100644
  
  #define to_amdgpu_dm_connector(x) container_of(x, struct amdgpu_dm_connector, base)
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-index 03e98967d6c2..31126eb23a74 100644
+index ace9ad578ca0..6ed5d44f4a65 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-@@ -320,25 +320,6 @@ dm_dp_add_mst_connector(struct drm_dp_mst_topology_mgr *mgr,
+@@ -330,25 +330,6 @@ dm_dp_add_mst_connector(struct drm_dp_mst_topology_mgr *mgr,
  	struct amdgpu_device *adev = dev->dev_private;
  	struct amdgpu_dm_connector *aconnector;
  	struct drm_connector *connector;
@@ -61,7 +61,7 @@ index 03e98967d6c2..31126eb23a74 100644
 -						aconnector, connector->base.id, aconnector->mst_port);
 -
 -			aconnector->port = port;
--			drm_connector_set_path_property(connector, pathprop);
+-			drm_mode_connector_set_path_property(connector, pathprop);
 -
 -			drm_connector_list_iter_end(&conn_iter);
 -			aconnector->mst_connected = true;
@@ -72,7 +72,7 @@ index 03e98967d6c2..31126eb23a74 100644
  
  	aconnector = kzalloc(sizeof(*aconnector), GFP_KERNEL);
  	if (!aconnector)
-@@ -387,8 +368,6 @@ dm_dp_add_mst_connector(struct drm_dp_mst_topology_mgr *mgr,
+@@ -397,8 +378,6 @@ dm_dp_add_mst_connector(struct drm_dp_mst_topology_mgr *mgr,
  	 */
  	amdgpu_dm_connector_funcs_reset(connector);
  
@@ -81,7 +81,7 @@ index 03e98967d6c2..31126eb23a74 100644
  	DRM_INFO("DM_MST: added connector: %p [id: %d] [master: %p]\n",
  			aconnector, connector->base.id, aconnector->mst_port);
  
-@@ -400,6 +379,9 @@ dm_dp_add_mst_connector(struct drm_dp_mst_topology_mgr *mgr,
+@@ -410,6 +389,9 @@ dm_dp_add_mst_connector(struct drm_dp_mst_topology_mgr *mgr,
  static void dm_dp_destroy_mst_connector(struct drm_dp_mst_topology_mgr *mgr,
  					struct drm_connector *connector)
  {
@@ -91,7 +91,7 @@ index 03e98967d6c2..31126eb23a74 100644
  	struct amdgpu_dm_connector *aconnector = to_amdgpu_dm_connector(connector);
  
  	DRM_INFO("DM_MST: Disabling connector: %p [id: %d] [master: %p]\n",
-@@ -413,7 +395,10 @@ static void dm_dp_destroy_mst_connector(struct drm_dp_mst_topology_mgr *mgr,
+@@ -423,7 +405,10 @@ static void dm_dp_destroy_mst_connector(struct drm_dp_mst_topology_mgr *mgr,
  		aconnector->dc_sink = NULL;
  	}
  
@@ -103,14 +103,14 @@ index 03e98967d6c2..31126eb23a74 100644
  }
  
  static void dm_dp_mst_hotplug(struct drm_dp_mst_topology_mgr *mgr)
-@@ -424,18 +409,10 @@ static void dm_dp_mst_hotplug(struct drm_dp_mst_topology_mgr *mgr)
+@@ -434,18 +419,10 @@ static void dm_dp_mst_hotplug(struct drm_dp_mst_topology_mgr *mgr)
  	drm_kms_helper_hotplug_event(dev);
  }
  
 -static void dm_dp_mst_link_status_reset(struct drm_connector *connector)
 -{
 -	mutex_lock(&connector->dev->mode_config.mutex);
--	drm_connector_set_link_status_property(connector, DRM_MODE_LINK_STATUS_BAD);
+-	drm_mode_connector_set_link_status_property(connector, DRM_MODE_LINK_STATUS_BAD);
 -	mutex_unlock(&connector->dev->mode_config.mutex);
 -}
 -
@@ -122,7 +122,7 @@ index 03e98967d6c2..31126eb23a74 100644
  
  	if (adev->mode_info.rfbdev)
  		drm_fb_helper_add_one_connector(&adev->mode_info.rfbdev->helper, connector);
-@@ -443,9 +420,6 @@ static void dm_dp_mst_register_connector(struct drm_connector *connector)
+@@ -453,9 +430,6 @@ static void dm_dp_mst_register_connector(struct drm_connector *connector)
  		DRM_ERROR("adev->mode_info.rfbdev is NULL\n");
  
  	drm_connector_register(connector);
