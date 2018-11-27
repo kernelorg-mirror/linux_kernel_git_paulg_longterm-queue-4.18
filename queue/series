@@ -39,7 +39,6 @@ cifs-fix-return-value-for-cifs_listxattr.patch
 arm64-kprobe-make-page-to-RO-mode-when-allocate-it.patch
 block-brd-associate-with-queue-until-adding-disk.patch
 net-hns3-bugfix-for-rtnl_lock-s-range-in-the-hclgevf.patch
-net-hns3-bugfix-for-rtnl_lock-s-range-in-the-hclge_r.patch
 net-hns3-bugfix-for-handling-mailbox-while-the-comma.patch
 net-hns3-bugfix-for-the-initialization-of-command-qu.patch
 ixgbe-fix-MAC-anti-spoofing-filter-after-VFLR.patch
@@ -61,11 +60,8 @@ platform-x86-acerhdf-Add-BIOS-entry-for-Gateway-LT31.patch
 clk-meson-axg-pcie-drop-the-mpll3-clock-parent.patch
 arm64-percpu-Initialize-ret-in-the-default-case.patch
 clk-meson-clk-pll-drop-CLK_GET_RATE_NOCACHE-where-un.patch
-clk-renesas-r9a06g032-Fix-UART34567-clock-rate.patch
 clk-ti-fix-OF-child-node-lookup.patch
-serial-sh-sci-Fix-receive-on-SCIFA-SCIFB-variants-wi.patch
 netfilter-ipv6-fix-oops-when-defragmenting-locally-g.patch
-netfilter-bridge-define-INT_MIN-INT_MAX-in-userspace.patch
 s390-decompressor-add-missing-FORCE-to-build-targets.patch
 s390-vdso-add-missing-FORCE-to-build-targets.patch
 HID-i2c-hid-Add-a-small-delay-after-sleep-command-fo.patch
@@ -83,7 +79,6 @@ netfilter-xt_IDLETIMER-add-sysfs-filename-checking-r.patch
 netfilter-ipset-Fix-calling-ip_set-macro-at-dumping.patch
 netfilter-nft_compat-ebtables-nat-table-is-normal-ch.patch
 s390-qeth-fix-HiperSockets-sniffer.patch
-s390-qeth-unregister-netdevice-only-when-registered.patch
 net-hns3-Fix-for-out-of-bounds-access-when-setting-p.patch
 hwmon-ibmpowernv-Remove-bogus-__init-annotations.patch
 ARM-dts-imx6sll-fix-typo-for-fsl-imx6sll-i2c-node.patch
@@ -91,7 +86,6 @@ ARM-dts-fsl-Fix-improperly-quoted-stdout-path-values.patch
 Revert-drm-exynos-decon5433-implement-frame-counter.patch
 arm64-dts-renesas-r8a7795-add-missing-dma-names-on-h.patch
 arm64-dts-renesas-condor-switch-from-EtherAVB-to-GEt.patch
-xen-grant-table-Fix-incorrect-gnttab_dma_free_pages-.patch
 clk-fixed-factor-fix-of_node_get-put-imbalance.patch
 mtd-nand-Fix-nanddev_pos_next_page-kernel-doc-header.patch
 lib-raid6-Fix-arm64-test-build.patch
@@ -101,10 +95,8 @@ drm-amd-display-Drop-reusing-drm-connector-for-MST.patch
 drm-amd-amdgpu-dm-Fix-dm_dp_create_fake_mst_encoder.patch
 s390-perf-Change-CPUM_CF-return-code-in-event-init-f.patch
 ceph-quota-fix-null-pointer-dereference-in-quota-che.patch
-of-device-Really-only-set-bus-DMA-mask-when-appropri.patch
 nvme-make-sure-ns-head-inherits-underlying-device-li.patch
 i2c-omap-Enable-for-ARCH_K3.patch
-i2c-qcom-geni-Fix-runtime-PM-mismatch-with-child-dev.patch
 sched-core-Take-the-hotplug-lock-in-sched_init_smp.patch
 perf-tools-Fix-undefined-symbol-scnprintf-in-libperf.patch
 perf-tools-Do-not-zero-sample_id_all-for-group-membe.patch
@@ -121,15 +113,11 @@ net-aquantia-fix-potential-IOMMU-fault-after-driver-.patch
 net-aquantia-fixed-enable-unicast-on-32-macvlan.patch
 net-aquantia-invalid-checksumm-offload-implementatio.patch
 kbuild-deb-pkg-fix-too-low-build-version-number.patch
-Revert-scripts-setlocalversion-git-Make-dirty-check-.patch
 SUNRPC-drop-pointless-static-qualifier-in-xdr_get_ne.patch
 x86-mm-Move-LDT-remap-out-of-KASLR-region-on-5-level.patch
 x86-ldt-Unmap-PTEs-for-the-slot-before-freeing-LDT-p.patch
-x86-ldt-Remove-unused-variable-in-map_ldt_struct.patch
-media-v4l-event-Add-subscription-to-list-before-call.patch
 MIPS-OCTEON-cavium_octeon_defconfig-re-enable-OCTEON.patch
 RISC-V-Fix-raw_copy_-to-from-_user.patch
-uio-Fix-an-Oops-on-load.patch
 ALSA-hda-realtek-Add-quirk-entry-for-HP-Pavilion-15.patch
 ALSA-hda-ca0132-Call-pci_iounmap-instead-of-iounmap.patch
 can-kvaser_usb-Fix-accessing-freed-memory-in-kvaser_.patch
@@ -140,8 +128,6 @@ USB-Wait-for-extra-delay-time-after-USB_PORT_FEAT_RE.patch
 usb-quirks-Add-delay-init-quirk-for-Corsair-K70-LUX-.patch
 misc-atmel-ssc-Fix-section-annotation-on-atmel_ssc_g.patch
 USB-misc-appledisplay-add-20-Apple-Cinema-Display.patch
-gnss-serial-fix-synchronous-write-timeout.patch
-gnss-sirf-fix-synchronous-write-timeout.patch
 mtd-rawnand-atmel-fix-OF-child-node-lookup.patch
 drivers-misc-sgi-gru-fix-Spectre-v1-vulnerability.patch
 ACPI-platform-Add-SMB0001-HID-to-forbidden_id_list.patch
@@ -149,4 +135,3 @@ HID-uhid-forbid-UHID_CREATE-under-KERNEL_DS-or-eleva.patch
 HID-Add-quirk-for-Primax-PIXART-OEM-mice.patch
 HID-Add-quirk-for-Microsoft-PIXART-OEM-mouse.patch
 libceph-fall-back-to-sendmsg-for-slab-pages.patch
-mt76x0-run-vco-calibration-for-each-channel-configur.patch
