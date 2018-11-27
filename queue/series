@@ -1,4 +1,3 @@
-x86-speculation-Enable-cross-hyperthread-spectre-v2-.patch
 flow_dissector-do-not-dissect-l4-ports-for-fragments.patch
 ibmvnic-fix-accelerated-VLAN-handling.patch
 ip_tunnel-don-t-force-DF-when-MTU-is-locked.patch
