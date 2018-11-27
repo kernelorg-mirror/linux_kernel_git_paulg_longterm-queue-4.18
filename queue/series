@@ -56,7 +56,6 @@ clk-samsung-exynos5420-Enable-PERIS-clocks-for-suspe.patch
 apparmor-Fix-uninitialized-value-in-aa_split_fqname.patch
 x86-earlyprintk-Add-a-force-option-for-pciserial-dev.patch
 platform-x86-acerhdf-Add-BIOS-entry-for-Gateway-LT31.patch
-clk-meson-axg-pcie-drop-the-mpll3-clock-parent.patch
 arm64-percpu-Initialize-ret-in-the-default-case.patch
 clk-meson-clk-pll-drop-CLK_GET_RATE_NOCACHE-where-un.patch
 clk-ti-fix-OF-child-node-lookup.patch
