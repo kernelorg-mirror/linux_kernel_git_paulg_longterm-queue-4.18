@@ -82,7 +82,6 @@ hwmon-ibmpowernv-Remove-bogus-__init-annotations.patch
 ARM-dts-fsl-Fix-improperly-quoted-stdout-path-values.patch
 Revert-drm-exynos-decon5433-implement-frame-counter.patch
 arm64-dts-renesas-r8a7795-add-missing-dma-names-on-h.patch
-arm64-dts-renesas-condor-switch-from-EtherAVB-to-GEt.patch
 clk-fixed-factor-fix-of_node_get-put-imbalance.patch
 mtd-nand-Fix-nanddev_pos_next_page-kernel-doc-header.patch
 lib-raid6-Fix-arm64-test-build.patch
