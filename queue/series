@@ -59,6 +59,7 @@ platform-x86-acerhdf-Add-BIOS-entry-for-Gateway-LT31.patch
 arm64-percpu-Initialize-ret-in-the-default-case.patch
 clk-meson-clk-pll-drop-CLK_GET_RATE_NOCACHE-where-un.patch
 clk-ti-fix-OF-child-node-lookup.patch
+netfilter-ipv6-nf_defrag-drop-skb-dst-before-queuein.patch
 netfilter-ipv6-fix-oops-when-defragmenting-locally-g.patch
 s390-decompressor-add-missing-FORCE-to-build-targets.patch
 s390-vdso-add-missing-FORCE-to-build-targets.patch
