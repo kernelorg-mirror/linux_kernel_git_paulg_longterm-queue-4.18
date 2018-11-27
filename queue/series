@@ -14,7 +14,6 @@ tuntap-fix-multiqueue-rx.patch
 net-systemport-Protect-stop-from-timeout.patch
 net-mlx5e-Claim-TC-hw-offloads-support-only-under-a-.patch
 net-mlx5e-Adjust-to-max-number-of-channles-when-re-a.patch
-net-mlx5e-RX-verify-received-packet-size-in-Linear-S.patch
 Revert-sctp-remove-sctp_transport_pmtu_check.patch
 net-mlx5e-Always-use-the-match-level-enum-when-parsi.patch
 net-mlx5e-Fix-selftest-for-small-MTUs.patch
