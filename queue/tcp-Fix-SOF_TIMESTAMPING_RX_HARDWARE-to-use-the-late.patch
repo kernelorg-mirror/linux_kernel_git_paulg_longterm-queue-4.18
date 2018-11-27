@@ -1,0 +1,31 @@
+From cadf9df27e7cf40e390e060a1c71bb86ecde798b Mon Sep 17 00:00:00 2001
+From: Stephen Mallon <stephen.mallon@sydney.edu.au>
+Date: Tue, 20 Nov 2018 19:15:02 +1100
+Subject: [PATCH] tcp: Fix SOF_TIMESTAMPING_RX_HARDWARE to use the latest
+ timestamp during TCP coalescing
+
+commit cadf9df27e7cf40e390e060a1c71bb86ecde798b upstream.
+
+During tcp coalescing ensure that the skb hardware timestamp refers to the
+highest sequence number data.
+Previously only the software timestamp was updated during coalescing.
+
+Signed-off-by: Stephen Mallon <stephen.mallon@sydney.edu.au>
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index 2868ef28ce52..e695584bb33f 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -4363,6 +4363,7 @@ static bool tcp_try_coalesce(struct sock *sk,
+ 	if (TCP_SKB_CB(from)->has_rxtstamp) {
+ 		TCP_SKB_CB(to)->has_rxtstamp = true;
+ 		to->tstamp = from->tstamp;
++		skb_hwtstamps(to)->hwtstamp = skb_hwtstamps(from)->hwtstamp;
+ 	}
+ 
+ 	return true;
+-- 
+2.7.4
+
