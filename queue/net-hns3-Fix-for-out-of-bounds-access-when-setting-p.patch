@@ -1,4 +1,4 @@
-From e8ccbb7d2f53c62e14b889faaa3f6f809b657278 Mon Sep 17 00:00:00 2001
+From 3dd5854686bbb7fe7dec7bdd249363ec1b86449e Mon Sep 17 00:00:00 2001
 From: Yunsheng Lin <linyunsheng@huawei.com>
 Date: Fri, 2 Nov 2018 17:47:48 +0800
 Subject: [PATCH] net: hns3: Fix for out-of-bounds access when setting pfc back
@@ -59,10 +59,10 @@ Signed-off-by: Yunsheng Lin <linyunsheng@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_tm.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_tm.c
-index aa5cb9834d73..494e562fe8c7 100644
+index f027fceea548..b9a59bcbcc3c 100644
 --- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_tm.c
 +++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_tm.c
-@@ -1168,14 +1168,14 @@ static int hclge_pfc_setup_hw(struct hclge_dev *hdev)
+@@ -1173,14 +1173,14 @@ static int hclge_pfc_setup_hw(struct hclge_dev *hdev)
   */
  static int hclge_bp_setup_hw(struct hclge_dev *hdev, u8 tc)
  {
@@ -81,8 +81,8 @@ index aa5cb9834d73..494e562fe8c7 100644
  			u16 qs_id = vport->qs_offset + tc;
  			u8 grp, sub_grp;
  
-@@ -1185,8 +1185,6 @@ static int hclge_bp_setup_hw(struct hclge_dev *hdev, u8 tc)
- 						  HCLGE_BP_SUB_GRP_ID_S);
+@@ -1190,8 +1190,6 @@ static int hclge_bp_setup_hw(struct hclge_dev *hdev, u8 tc)
+ 						 HCLGE_BP_SUB_GRP_ID_S);
  			if (i == grp)
  				qs_bitmap |= (1 << sub_grp);
 -
