@@ -79,7 +79,6 @@ netfilter-nft_compat-ebtables-nat-table-is-normal-ch.patch
 s390-qeth-fix-HiperSockets-sniffer.patch
 net-hns3-Fix-for-out-of-bounds-access-when-setting-p.patch
 hwmon-ibmpowernv-Remove-bogus-__init-annotations.patch
-ARM-dts-imx6sll-fix-typo-for-fsl-imx6sll-i2c-node.patch
 ARM-dts-fsl-Fix-improperly-quoted-stdout-path-values.patch
 Revert-drm-exynos-decon5433-implement-frame-counter.patch
 arm64-dts-renesas-r8a7795-add-missing-dma-names-on-h.patch
