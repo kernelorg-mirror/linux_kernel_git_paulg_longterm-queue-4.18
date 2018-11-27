@@ -1,4 +1,4 @@
-From a1f240f1801721f76bee734c50df2d9529da86e0 Mon Sep 17 00:00:00 2001
+From d54271e29956e79697cd4e2941bb630ad1aa84cc Mon Sep 17 00:00:00 2001
 From: Yuval Avnery <yuvalav@mellanox.com>
 Date: Tue, 16 Oct 2018 15:20:20 -0500
 Subject: [PATCH] net/mlx5e: Adjust to max number of channles when re-attaching
@@ -43,10 +43,10 @@ Signed-off-by: Yuval Avnery <yuvalav@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index fb3b2d9c352b..25b09bb68e8b 100644
+index ffcc81b3b773..10c57859fd44 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -1623,13 +1623,15 @@ static int mlx5e_alloc_cq_common(struct mlx5_core_dev *mdev,
+@@ -1595,13 +1595,15 @@ static int mlx5e_alloc_cq_common(struct mlx5_core_dev *mdev,
  	int err;
  	u32 i;
  
@@ -64,7 +64,7 @@ index fb3b2d9c352b..25b09bb68e8b 100644
  	mcq->cqe_sz     = 64;
  	mcq->set_ci_db  = cq->wq_ctrl.db.db;
  	mcq->arm_db     = cq->wq_ctrl.db.db + 1;
-@@ -1687,6 +1689,10 @@ static int mlx5e_create_cq(struct mlx5e_cq *cq, struct mlx5e_cq_param *param)
+@@ -1659,6 +1661,10 @@ static int mlx5e_create_cq(struct mlx5e_cq *cq, struct mlx5e_cq_param *param)
  	int eqn;
  	int err;
  
@@ -75,7 +75,7 @@ index fb3b2d9c352b..25b09bb68e8b 100644
  	inlen = MLX5_ST_SZ_BYTES(create_cq_in) +
  		sizeof(u64) * cq->wq_ctrl.buf.npages;
  	in = kvzalloc(inlen, GFP_KERNEL);
-@@ -1700,8 +1706,6 @@ static int mlx5e_create_cq(struct mlx5e_cq *cq, struct mlx5e_cq_param *param)
+@@ -1672,8 +1678,6 @@ static int mlx5e_create_cq(struct mlx5e_cq *cq, struct mlx5e_cq_param *param)
  	mlx5_fill_page_frag_array(&cq->wq_ctrl.buf,
  				  (__be64 *)MLX5_ADDR_OF(create_cq_in, in, pas));
  
@@ -84,7 +84,7 @@ index fb3b2d9c352b..25b09bb68e8b 100644
  	MLX5_SET(cqc,   cqc, cq_period_mode, param->cq_period_mode);
  	MLX5_SET(cqc,   cqc, c_eqn,         eqn);
  	MLX5_SET(cqc,   cqc, uar_page,      mdev->priv.uar->index);
-@@ -1921,6 +1925,10 @@ static int mlx5e_open_channel(struct mlx5e_priv *priv, int ix,
+@@ -1893,6 +1897,10 @@ static int mlx5e_open_channel(struct mlx5e_priv *priv, int ix,
  	int err;
  	int eqn;
  
@@ -92,10 +92,10 @@ index fb3b2d9c352b..25b09bb68e8b 100644
 +	if (err)
 +		return err;
 +
- 	c = kvzalloc_node(sizeof(*c), GFP_KERNEL, cpu_to_node(cpu));
+ 	c = kzalloc_node(sizeof(*c), GFP_KERNEL, cpu_to_node(cpu));
  	if (!c)
  		return -ENOMEM;
-@@ -1937,7 +1945,6 @@ static int mlx5e_open_channel(struct mlx5e_priv *priv, int ix,
+@@ -1909,7 +1917,6 @@ static int mlx5e_open_channel(struct mlx5e_priv *priv, int ix,
  	c->xdp      = !!params->xdp_prog;
  	c->stats    = &priv->channel_stats[ix].ch;
  
@@ -103,9 +103,9 @@ index fb3b2d9c352b..25b09bb68e8b 100644
  	c->irq_desc = irq_to_desc(irq);
  
  	netif_napi_add(netdev, &c->napi, mlx5e_napi_poll, 64);
-@@ -5010,11 +5017,21 @@ struct net_device *mlx5e_create_netdev(struct mlx5_core_dev *mdev,
- int mlx5e_attach_netdev(struct mlx5e_priv *priv)
+@@ -4865,11 +4872,21 @@ int mlx5e_attach_netdev(struct mlx5e_priv *priv)
  {
+ 	struct mlx5_core_dev *mdev = priv->mdev;
  	const struct mlx5e_profile *profile;
 +	int max_nch;
  	int err;
