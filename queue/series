@@ -61,8 +61,6 @@ clk-meson-clk-pll-drop-CLK_GET_RATE_NOCACHE-where-un.patch
 clk-ti-fix-OF-child-node-lookup.patch
 netfilter-ipv6-nf_defrag-drop-skb-dst-before-queuein.patch
 netfilter-ipv6-fix-oops-when-defragmenting-locally-g.patch
-s390-decompressor-add-missing-FORCE-to-build-targets.patch
-s390-vdso-add-missing-FORCE-to-build-targets.patch
 HID-i2c-hid-Add-a-small-delay-after-sleep-command-fo.patch
 Revert-HID-add-NOGET-quirk-for-Eaton-Ellipse-MAX-UPS.patch
 HID-alps-allow-incoming-reports-when-only-the-tracks.patch
