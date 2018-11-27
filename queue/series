@@ -32,5 +32,4 @@ net-phy-mdio-gpio-Fix-working-over-slow-can_sleep-GP.patch
 sctp-not-increase-stream-s-incnt-before-sending-adds.patch
 mlxsw-spectrum-Fix-IP2ME-CPU-policer-configuration.patch
 net-smsc95xx-Fix-MTU-range.patch
-rxrpc-Fix-lockup-due-to-no-error-backoff-after-ack-t.patch
 usbnet-smsc95xx-disable-carrier-check-while-suspendi.patch
