@@ -1,4 +1,4 @@
-From ffe498237b36ee42624e139b21efa05da4ff1f48 Mon Sep 17 00:00:00 2001
+From e066040b84d0fa5dc671122e4bc72d35e47a7ab5 Mon Sep 17 00:00:00 2001
 From: Chinh T Cao <chinh.t.cao@intel.com>
 Date: Mon, 5 Nov 2018 12:18:35 -0800
 Subject: [PATCH] ice: Change req_speeds to be u16
@@ -18,15 +18,15 @@ Tested-by: Andrew Bowers <andrewx.bowers@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
 
 diff --git a/drivers/net/ethernet/intel/ice/ice_type.h b/drivers/net/ethernet/intel/ice/ice_type.h
-index 12f9432abf11..f4dbc81c1988 100644
+index 99c8a9a71b5e..03fa5596eaf1 100644
 --- a/drivers/net/ethernet/intel/ice/ice_type.h
 +++ b/drivers/net/ethernet/intel/ice/ice_type.h
-@@ -92,12 +92,12 @@ struct ice_link_status {
+@@ -83,12 +83,12 @@ struct ice_link_status {
  	u64 phy_type_low;
  	u16 max_frame_size;
  	u16 link_speed;
 +	u16 req_speeds;
- 	u8 lse_ena;	/* Link Status Event notification */
+ 	bool lse_ena;	/* Link Status Event notification */
  	u8 link_info;
  	u8 an_info;
  	u8 ext_info;
