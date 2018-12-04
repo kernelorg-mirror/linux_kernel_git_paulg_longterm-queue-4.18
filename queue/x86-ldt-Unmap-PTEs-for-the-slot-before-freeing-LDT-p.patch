@@ -1,4 +1,4 @@
-From a0e6e0831c516860fc7f9be1db6c081fe902ebcf Mon Sep 17 00:00:00 2001
+From 8dc6e4efaa24d8e9debe69de391c9ab95dcc43b6 Mon Sep 17 00:00:00 2001
 From: "Kirill A. Shutemov" <kirill.shutemov@linux.intel.com>
 Date: Fri, 26 Oct 2018 15:28:55 +0300
 Subject: [PATCH] x86/ldt: Unmap PTEs for the slot before freeing LDT pages
@@ -36,12 +36,14 @@ Cc: willy@infradead.org
 Cc: linux-mm@kvack.org
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181026122856.66224-3-kirill.shutemov@linux.intel.com
+[PG: adjust args for flush_tlb_mm_range() for older 4.18.x code base]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/ldt.c b/arch/x86/kernel/ldt.c
-index ab18e0884dc6..18e4525c5933 100644
+index 0ec6af471e09..1db2a5c0bc6e 100644
 --- a/arch/x86/kernel/ldt.c
 +++ b/arch/x86/kernel/ldt.c
-@@ -199,14 +199,6 @@ static void sanity_check_ldt_mapping(struct mm_struct *mm)
+@@ -146,14 +146,6 @@ static void sanity_check_ldt_mapping(struct mm_struct *mm)
  /*
   * If PTI is enabled, this maps the LDT into the kernelmode and
   * usermode tables for the given mm.
@@ -56,7 +58,7 @@ index ab18e0884dc6..18e4525c5933 100644
   */
  static int
  map_ldt_struct(struct mm_struct *mm, struct ldt_struct *ldt, int slot)
-@@ -214,8 +206,8 @@ map_ldt_struct(struct mm_struct *mm, struct ldt_struct *ldt, int slot)
+@@ -161,8 +153,8 @@ map_ldt_struct(struct mm_struct *mm, struct ldt_struct *ldt, int slot)
  	unsigned long va;
  	bool is_vmalloc;
  	spinlock_t *ptl;
@@ -66,7 +68,7 @@ index ab18e0884dc6..18e4525c5933 100644
  
  	if (!static_cpu_has(X86_FEATURE_PTI))
  		return 0;
-@@ -238,7 +230,9 @@ map_ldt_struct(struct mm_struct *mm, struct ldt_struct *ldt, int slot)
+@@ -185,7 +177,9 @@ map_ldt_struct(struct mm_struct *mm, struct ldt_struct *ldt, int slot)
  
  	is_vmalloc = is_vmalloc_addr(ldt->entries);
  
@@ -77,12 +79,12 @@ index ab18e0884dc6..18e4525c5933 100644
  		unsigned long offset = i << PAGE_SHIFT;
  		const void *src = (char *)ldt->entries + offset;
  		unsigned long pfn;
-@@ -272,13 +266,39 @@ map_ldt_struct(struct mm_struct *mm, struct ldt_struct *ldt, int slot)
+@@ -219,13 +213,39 @@ map_ldt_struct(struct mm_struct *mm, struct ldt_struct *ldt, int slot)
  	/* Propagate LDT mapping to the user page-table */
  	map_ldt_struct_to_user(mm);
  
 -	va = (unsigned long)ldt_slot_va(slot);
--	flush_tlb_mm_range(mm, va, va + LDT_SLOT_STRIDE, PAGE_SHIFT, false);
+-	flush_tlb_mm_range(mm, va, va + LDT_SLOT_STRIDE, 0);
 -
  	ldt->slot = slot;
  	return 0;
@@ -114,13 +116,13 @@ index ab18e0884dc6..18e4525c5933 100644
 +	}
 +
 +	va = (unsigned long)ldt_slot_va(ldt->slot);
-+	flush_tlb_mm_range(mm, va, va + nr_pages * PAGE_SIZE, PAGE_SHIFT, false);
++	flush_tlb_mm_range(mm, va, va + nr_pages * PAGE_SIZE, 0);
 +}
 +
  #else /* !CONFIG_PAGE_TABLE_ISOLATION */
  
  static int
-@@ -286,6 +306,10 @@ map_ldt_struct(struct mm_struct *mm, struct ldt_struct *ldt, int slot)
+@@ -233,6 +253,10 @@ map_ldt_struct(struct mm_struct *mm, struct ldt_struct *ldt, int slot)
  {
  	return 0;
  }
@@ -131,7 +133,7 @@ index ab18e0884dc6..18e4525c5933 100644
  #endif /* CONFIG_PAGE_TABLE_ISOLATION */
  
  static void free_ldt_pgtables(struct mm_struct *mm)
-@@ -524,6 +548,7 @@ static int write_ldt(void __user *ptr, unsigned long bytecount, int oldmode)
+@@ -471,6 +495,7 @@ static int write_ldt(void __user *ptr, unsigned long bytecount, int oldmode)
  	}
  
  	install_ldt(mm, new_ldt);
