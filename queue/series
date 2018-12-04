@@ -132,3 +132,5 @@ HID-uhid-forbid-UHID_CREATE-under-KERNEL_DS-or-eleva.patch
 HID-Add-quirk-for-Primax-PIXART-OEM-mice.patch
 HID-Add-quirk-for-Microsoft-PIXART-OEM-mouse.patch
 libceph-fall-back-to-sendmsg-for-slab-pages.patch
+
+Linux-4.18.21.patch
