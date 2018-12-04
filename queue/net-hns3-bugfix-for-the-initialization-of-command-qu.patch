@@ -1,4 +1,4 @@
-From 4f8a7317404b0177643055c87cefc630276495a8 Mon Sep 17 00:00:00 2001
+From b7192f3f0bdc0a917ac35f147e52b1eb6aab01c6 Mon Sep 17 00:00:00 2001
 From: Huazhong Tan <tanhuazhong@huawei.com>
 Date: Tue, 30 Oct 2018 21:50:46 +0800
 Subject: [PATCH] net: hns3: bugfix for the initialization of command queue's
@@ -17,10 +17,10 @@ Signed-off-by: Huazhong Tan <tanhuazhong@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_cmd.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_cmd.c
-index c36d64710fa6..fda9d64bc6e9 100644
+index 303936ef126e..b76e2be5f300 100644
 --- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_cmd.c
 +++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_cmd.c
-@@ -326,6 +326,10 @@ int hclge_cmd_queue_init(struct hclge_dev *hdev)
+@@ -327,6 +327,10 @@ int hclge_cmd_queue_init(struct hclge_dev *hdev)
  {
  	int ret;
  
@@ -31,7 +31,7 @@ index c36d64710fa6..fda9d64bc6e9 100644
  	/* Setup the queue entries for use cmd queue */
  	hdev->hw.cmq.csq.desc_num = HCLGE_NIC_CMQ_DESC_NUM;
  	hdev->hw.cmq.crq.desc_num = HCLGE_NIC_CMQ_DESC_NUM;
-@@ -359,17 +363,19 @@ int hclge_cmd_init(struct hclge_dev *hdev)
+@@ -360,16 +364,18 @@ int hclge_cmd_init(struct hclge_dev *hdev)
  	u32 version;
  	int ret;
  
@@ -48,13 +48,12 @@ index c36d64710fa6..fda9d64bc6e9 100644
 -	spin_lock_init(&hdev->hw.cmq.crq.lock);
 -
  	hclge_cmd_init_regs(&hdev->hw);
- 
++
 +	spin_unlock_bh(&hdev->hw.cmq.crq.lock);
 +	spin_unlock_bh(&hdev->hw.cmq.csq.lock);
-+
+ 	clear_bit(HCLGE_STATE_CMD_DISABLE, &hdev->state);
+ 
  	ret = hclge_cmd_query_firmware_version(&hdev->hw, &version);
- 	if (ret) {
- 		dev_err(&hdev->pdev->dev,
 -- 
 2.7.4
 
