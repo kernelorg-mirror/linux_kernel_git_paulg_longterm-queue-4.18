@@ -38,6 +38,7 @@ cifs-fix-return-value-for-cifs_listxattr.patch
 arm64-kprobe-make-page-to-RO-mode-when-allocate-it.patch
 block-brd-associate-with-queue-until-adding-disk.patch
 net-hns3-bugfix-for-rtnl_lock-s-range-in-the-hclgevf.patch
+net-hns3-Prevent-sending-command-during-global-or-co.patch
 net-hns3-bugfix-for-handling-mailbox-while-the-comma.patch
 net-hns3-bugfix-for-the-initialization-of-command-qu.patch
 ixgbe-fix-MAC-anti-spoofing-filter-after-VFLR.patch
