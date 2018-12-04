@@ -1,4 +1,4 @@
-From e82e62e390d39c3819641cd721695702180d54fb Mon Sep 17 00:00:00 2001
+From fd3f98b40fc48e08bb2047dd93380792e25642c9 Mon Sep 17 00:00:00 2001
 From: Sebastian Parschauer <sparschauer@suse.de>
 Date: Wed, 7 Nov 2018 13:36:40 +0100
 Subject: [PATCH] HID: Add quirk for Microsoft PIXART OEM mouse
@@ -18,22 +18,22 @@ CC: stable@vger.kernel.org
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
 
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index c0d668944dbe..02ce75f5ea4e 100644
+index 03ce89672871..3c9936e33e2c 100644
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
-@@ -805,6 +805,7 @@
+@@ -797,6 +797,7 @@
+ #define USB_DEVICE_ID_MS_TOUCH_COVER_2   0x07a7
  #define USB_DEVICE_ID_MS_TYPE_COVER_2    0x07a9
  #define USB_DEVICE_ID_MS_POWER_COVER     0x07da
- #define USB_DEVICE_ID_MS_XBOX_ONE_S_CONTROLLER	0x02fd
 +#define USB_DEVICE_ID_MS_PIXART_MOUSE    0x00cb
  
  #define USB_VENDOR_ID_MOJO		0x8282
  #define USB_DEVICE_ID_RETRO_ADAPTER	0x3201
 diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
-index 8237dd86fb17..d82e5ab48837 100644
+index f2d96674c29f..0a0605a7e481 100644
 --- a/drivers/hid/hid-quirks.c
 +++ b/drivers/hid/hid-quirks.c
-@@ -107,6 +107,7 @@ static const struct hid_device_id hid_quirks[] = {
+@@ -106,6 +106,7 @@ static const struct hid_device_id hid_quirks[] = {
  	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_MOUSE_C05A), HID_QUIRK_ALWAYS_POLL },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_MOUSE_C06A), HID_QUIRK_ALWAYS_POLL },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_MCS, USB_DEVICE_ID_MCS_GAMEPADBLOCK), HID_QUIRK_MULTI_INPUT },
