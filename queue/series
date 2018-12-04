@@ -119,8 +119,6 @@ MIPS-OCTEON-cavium_octeon_defconfig-re-enable-OCTEON.patch
 RISC-V-Fix-raw_copy_-to-from-_user.patch
 ALSA-hda-realtek-Add-quirk-entry-for-HP-Pavilion-15.patch
 ALSA-hda-ca0132-Call-pci_iounmap-instead-of-iounmap.patch
-can-kvaser_usb-Fix-accessing-freed-memory-in-kvaser_.patch
-can-kvaser_usb-Fix-potential-uninitialized-variable-.patch
 usb-cdc-acm-add-entry-for-Hiro-Conexant-modem.patch
 USB-quirks-Add-no-lpm-quirk-for-Raydium-touchscreens.patch
 USB-Wait-for-extra-delay-time-after-USB_PORT_FEAT_RE.patch
