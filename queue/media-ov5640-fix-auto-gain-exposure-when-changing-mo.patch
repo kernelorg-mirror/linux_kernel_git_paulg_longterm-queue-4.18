@@ -1,4 +1,4 @@
-From 3cca8ef5f774cbd61c8db05d9aa401de9bb59c66 Mon Sep 17 00:00:00 2001
+From c58e6ab5d9949e2612205a686a735a36f4abee41 Mon Sep 17 00:00:00 2001
 From: Hugues Fruchet <hugues.fruchet@st.com>
 Date: Tue, 11 Sep 2018 09:48:18 -0400
 Subject: [PATCH] media: ov5640: fix auto gain & exposure when changing mode
@@ -15,10 +15,10 @@ Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
 
 diff --git a/drivers/media/i2c/ov5640.c b/drivers/media/i2c/ov5640.c
-index 534264849b58..7562f436aacc 100644
+index acfa9cc2c023..8a7dbe2c5e96 100644
 --- a/drivers/media/i2c/ov5640.c
 +++ b/drivers/media/i2c/ov5640.c
-@@ -1021,6 +1021,18 @@ static int ov5640_get_gain(struct ov5640_dev *sensor)
+@@ -1017,6 +1017,18 @@ static int ov5640_get_gain(struct ov5640_dev *sensor)
  	return gain & 0x3ff;
  }
  
@@ -37,7 +37,7 @@ index 534264849b58..7562f436aacc 100644
  static int ov5640_set_stream_dvp(struct ov5640_dev *sensor, bool on)
  {
  	int ret;
-@@ -1587,7 +1599,7 @@ static int ov5640_set_mode_exposure_calc(struct ov5640_dev *sensor,
+@@ -1570,7 +1582,7 @@ static int ov5640_set_mode_exposure_calc(struct ov5640_dev *sensor,
  	}
  
  	/* set capture gain */
@@ -46,7 +46,7 @@ index 534264849b58..7562f436aacc 100644
  	if (ret)
  		return ret;
  
-@@ -1600,7 +1612,7 @@ static int ov5640_set_mode_exposure_calc(struct ov5640_dev *sensor,
+@@ -1583,7 +1595,7 @@ static int ov5640_set_mode_exposure_calc(struct ov5640_dev *sensor,
  	}
  
  	/* set exposure */
@@ -55,7 +55,7 @@ index 534264849b58..7562f436aacc 100644
  }
  
  /*
-@@ -1608,26 +1620,13 @@ static int ov5640_set_mode_exposure_calc(struct ov5640_dev *sensor,
+@@ -1591,26 +1603,13 @@ static int ov5640_set_mode_exposure_calc(struct ov5640_dev *sensor,
   * change mode directly
   */
  static int ov5640_set_mode_direct(struct ov5640_dev *sensor,
@@ -84,7 +84,7 @@ index 534264849b58..7562f436aacc 100644
  }
  
  static int ov5640_set_mode(struct ov5640_dev *sensor,
-@@ -1635,6 +1634,7 @@ static int ov5640_set_mode(struct ov5640_dev *sensor,
+@@ -1618,6 +1617,7 @@ static int ov5640_set_mode(struct ov5640_dev *sensor,
  {
  	const struct ov5640_mode_info *mode = sensor->current_mode;
  	enum ov5640_downsize_mode dn_mode, orig_dn_mode;
@@ -92,7 +92,7 @@ index 534264849b58..7562f436aacc 100644
  	bool auto_exp =  sensor->ctrls.auto_exp->val == V4L2_EXPOSURE_AUTO;
  	int ret;
  
-@@ -1642,19 +1642,23 @@ static int ov5640_set_mode(struct ov5640_dev *sensor,
+@@ -1625,19 +1625,23 @@ static int ov5640_set_mode(struct ov5640_dev *sensor,
  	orig_dn_mode = orig_mode->dn_mode;
  
  	/* auto gain and exposure must be turned off when changing modes */
@@ -123,7 +123,7 @@ index 534264849b58..7562f436aacc 100644
  		 */
  		ret = ov5640_set_mode_exposure_calc(sensor, mode);
  	} else {
-@@ -1662,11 +1666,16 @@ static int ov5640_set_mode(struct ov5640_dev *sensor,
+@@ -1645,11 +1649,16 @@ static int ov5640_set_mode(struct ov5640_dev *sensor,
  		 * change inside subsampling or scaling
  		 * download firmware directly
  		 */
@@ -141,9 +141,9 @@ index 534264849b58..7562f436aacc 100644
 +	if (auto_exp)
 +		ov5640_set_autoexposure(sensor, true);
  
- 	ret = ov5640_set_binning(sensor, dn_mode != SCALING);
+ 	ret = ov5640_set_ae_target(sensor, sensor->ae_target);
  	if (ret < 0)
-@@ -1687,6 +1696,15 @@ static int ov5640_set_mode(struct ov5640_dev *sensor,
+@@ -1667,6 +1676,15 @@ static int ov5640_set_mode(struct ov5640_dev *sensor,
  	sensor->pending_mode_change = false;
  
  	return 0;
@@ -159,7 +159,7 @@ index 534264849b58..7562f436aacc 100644
  }
  
  static int ov5640_set_framefmt(struct ov5640_dev *sensor,
-@@ -2198,20 +2216,20 @@ static int ov5640_set_ctrl_white_balance(struct ov5640_dev *sensor, int awb)
+@@ -2173,20 +2191,20 @@ static int ov5640_set_ctrl_white_balance(struct ov5640_dev *sensor, int awb)
  	return ret;
  }
  
@@ -185,7 +185,7 @@ index 534264849b58..7562f436aacc 100644
  		u16 max_exp;
  
  		ret = ov5640_read_reg16(sensor, OV5640_REG_AEC_PK_VTS,
-@@ -2231,25 +2249,19 @@ static int ov5640_set_ctrl_exposure(struct ov5640_dev *sensor, int exp)
+@@ -2206,25 +2224,19 @@ static int ov5640_set_ctrl_exposure(struct ov5640_dev *sensor, int exp)
  	return ret;
  }
  
