@@ -1,4 +1,4 @@
-From 701270fa193aadf00bdcf607738f64997275d4c7 Mon Sep 17 00:00:00 2001
+From 4d607dacece246c4931cd519df2746ee83584fb6 Mon Sep 17 00:00:00 2001
 From: Hugh Dickins <hughd@google.com>
 Date: Fri, 30 Nov 2018 14:10:25 -0800
 Subject: [PATCH] mm/khugepaged: collapse_shmem() stop if punched or truncated
@@ -19,29 +19,42 @@ Cc: Konstantin Khlebnikov <khlebnikov@yandex-team.ru>
 Cc: <stable@vger.kernel.org>	[4.8+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+[PG: borrow backport resolution from 4.19.7 stable release.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index c13625c1ad5e..2070c316f06e 100644
+index d7b2a4bf8671..7451d5040ee0 100644
 --- a/mm/khugepaged.c
 +++ b/mm/khugepaged.c
-@@ -1359,6 +1359,17 @@ static void collapse_shmem(struct mm_struct *mm,
+@@ -1349,6 +1349,16 @@ static void collapse_shmem(struct mm_struct *mm,
+ 		int n = min(iter.index, end) - index;
  
- 		VM_BUG_ON(index != xas.xa_index);
- 		if (!page) {
-+			/*
-+			 * Stop if extent has been truncated or hole-punched,
-+			 * and is now completely empty.
-+			 */
-+			if (index == start) {
-+				if (!xas_next_entry(&xas, end - 1)) {
-+					result = SCAN_TRUNCATED;
-+					break;
-+				}
-+				xas_set(&xas, index);
-+			}
- 			if (!shmem_charge(mapping->host, 1)) {
- 				result = SCAN_FAIL;
- 				break;
+ 		/*
++		 * Stop if extent has been hole-punched, and is now completely
++		 * empty (the more obvious i_size_read() check would take an
++		 * irq-unsafe seqlock on 32-bit).
++		 */
++		if (n >= HPAGE_PMD_NR) {
++			result = SCAN_TRUNCATED;
++			goto tree_locked;
++		}
++
++		/*
+ 		 * Handle holes in the radix tree: charge it from shmem and
+ 		 * insert relevant subpage of new_page into the radix-tree.
+ 		 */
+@@ -1458,6 +1468,11 @@ static void collapse_shmem(struct mm_struct *mm,
+ 	if (result == SCAN_SUCCEED && index < end) {
+ 		int n = end - index;
+ 
++		/* Stop if extent has been truncated, and is now empty */
++		if (n >= HPAGE_PMD_NR) {
++			result = SCAN_TRUNCATED;
++			goto tree_locked;
++		}
+ 		if (!shmem_charge(mapping->host, n)) {
+ 			result = SCAN_FAIL;
+ 			goto tree_locked;
 -- 
 2.7.4
 
