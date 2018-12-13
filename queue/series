@@ -71,7 +71,6 @@ floppy-fix-race-condition-in-__floppy_read_block_0.patch
 powerpc-io-Fix-the-IO-workarounds-code-to-work-with-.patch
 sched-fair-Fix-cpu_util_wake-for-execl-type-workload.patch
 perf-x86-intel-uncore-Add-more-IMC-PCI-IDs-for-KabyL.patch
-block-copy-ioprio-in-__bio_clone_fast-and-bounce.patch
 SUNRPC-Fix-a-bogus-get-put-in-generic_key_to_expire.patch
 riscv-add-missing-vdso_install-target.patch
 RISC-V-Silence-some-module-warnings-on-32-bit.patch
