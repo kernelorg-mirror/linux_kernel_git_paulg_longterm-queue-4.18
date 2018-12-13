@@ -1,4 +1,4 @@
-From ed72bc8bcb9277061e753faf300b20f97323761c Mon Sep 17 00:00:00 2001
+From fa188a9b1ee1a8328dcff81eadde0bc7e04f49f3 Mon Sep 17 00:00:00 2001
 From: Oleksij Rempel <o.rempel@pengutronix.de>
 Date: Tue, 18 Sep 2018 11:40:39 +0200
 Subject: [PATCH] can: flexcan: handle tx-complete CAN frames via rx-offload
@@ -17,13 +17,13 @@ Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 
 diff --git a/drivers/net/can/flexcan.c b/drivers/net/can/flexcan.c
-index 68b46395c580..41a175f80c4b 100644
+index 17255b413c49..49f69464011e 100644
 --- a/drivers/net/can/flexcan.c
 +++ b/drivers/net/can/flexcan.c
-@@ -787,8 +787,11 @@ static irqreturn_t flexcan_irq(int irq, void *dev_id)
+@@ -805,8 +805,11 @@ static irqreturn_t flexcan_irq(int irq, void *dev_id)
  
  	/* transmission complete interrupt */
- 	if (reg_iflag2 & FLEXCAN_IFLAG_MB(FLEXCAN_TX_MB)) {
+ 	if (reg_iflag1 & FLEXCAN_IFLAG_MB(priv->tx_mb_idx)) {
 +		u32 reg_ctrl = priv->read(&regs->mb[FLEXCAN_TX_MB].can_ctrl);
 +
  		handled = IRQ_HANDLED;
