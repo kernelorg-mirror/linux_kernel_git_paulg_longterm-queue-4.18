@@ -1,4 +1,4 @@
-From 92aa39e9dc77481b90cbef25e547d66cab901496 Mon Sep 17 00:00:00 2001
+From a432a9e40018536f5401441e781fa64d492de9b2 Mon Sep 17 00:00:00 2001
 From: "Paul E. McKenney" <paulmck@linux.vnet.ibm.com>
 Date: Mon, 9 Jul 2018 13:47:30 -0700
 Subject: [PATCH] rcu: Make need_resched() respond to urgent RCU-QS needs
@@ -30,13 +30,13 @@ Suggested-by: Peter Zijlstra <peterz@infradead.org>
 Signed-off-by: Paul E. McKenney <paulmck@linux.vnet.ibm.com>
 
 diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
-index ce16b8da2c6f..f47ac7a4719f 100644
+index aa7cade1b9f3..f4271b8747d5 100644
 --- a/kernel/rcu/tree.c
 +++ b/kernel/rcu/tree.c
-@@ -2471,6 +2471,15 @@ void rcu_check_callbacks(int user)
+@@ -2614,6 +2614,15 @@ void rcu_check_callbacks(int user)
  {
  	trace_rcu_utilization(TPS("Start scheduler-tick"));
- 	raw_cpu_inc(rcu_data.ticks_this_gp);
+ 	increment_cpu_stall_ticks();
 +	/* The load-acquire pairs with the store-release setting to true. */
 +	if (smp_load_acquire(this_cpu_ptr(&rcu_dynticks.rcu_urgent_qs))) {
 +		/* Idle and userspace execution already are quiescent states. */
@@ -46,9 +46,9 @@ index ce16b8da2c6f..f47ac7a4719f 100644
 +		}
 +		__this_cpu_write(rcu_dynticks.rcu_urgent_qs, false);
 +	}
- 	rcu_flavor_check_callbacks(user);
- 	if (rcu_pending())
- 		invoke_rcu_core();
+ 	if (user || rcu_is_cpu_rrupt_from_idle()) {
+ 
+ 		/*
 -- 
 2.7.4
 
