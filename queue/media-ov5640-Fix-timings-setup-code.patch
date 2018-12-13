@@ -1,4 +1,4 @@
-From bad1774ed41e98a43074e50e7d5ac9e1e848d99a Mon Sep 17 00:00:00 2001
+From 06230ece8cb8ba538aaec68b9bbf8f7e8aa272b6 Mon Sep 17 00:00:00 2001
 From: Jacopo Mondi <jacopo@jmondi.org>
 Date: Wed, 18 Jul 2018 06:06:23 -0400
 Subject: [PATCH] media: ov5640: Fix timings setup code
@@ -29,10 +29,10 @@ Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
 
 diff --git a/drivers/media/i2c/ov5640.c b/drivers/media/i2c/ov5640.c
-index 383f057b8fc3..69c813b1e4fa 100644
+index 607201795aee..3d481a283034 100644
 --- a/drivers/media/i2c/ov5640.c
 +++ b/drivers/media/i2c/ov5640.c
-@@ -909,6 +909,26 @@ static int ov5640_mod_reg(struct ov5640_dev *sensor, u16 reg,
+@@ -905,6 +905,26 @@ static int ov5640_mod_reg(struct ov5640_dev *sensor, u16 reg,
  }
  
  /* download ov5640 settings to sensor through i2c */
@@ -59,7 +59,7 @@ index 383f057b8fc3..69c813b1e4fa 100644
  static int ov5640_load_regs(struct ov5640_dev *sensor,
  			    const struct ov5640_mode_info *mode)
  {
-@@ -936,7 +956,7 @@ static int ov5640_load_regs(struct ov5640_dev *sensor,
+@@ -932,7 +952,7 @@ static int ov5640_load_regs(struct ov5640_dev *sensor,
  			usleep_range(1000 * delay_ms, 1000 * delay_ms + 100);
  	}
  
@@ -68,7 +68,7 @@ index 383f057b8fc3..69c813b1e4fa 100644
  }
  
  /* read exposure, in number of line periods */
-@@ -1399,30 +1419,6 @@ static int ov5640_set_virtual_channel(struct ov5640_dev *sensor)
+@@ -1374,30 +1394,6 @@ static int ov5640_set_virtual_channel(struct ov5640_dev *sensor)
  	return ov5640_write_reg(sensor, OV5640_REG_DEBUG_MODE, temp);
  }
  
@@ -99,7 +99,7 @@ index 383f057b8fc3..69c813b1e4fa 100644
  static const struct ov5640_mode_info *
  ov5640_find_mode(struct ov5640_dev *sensor, enum ov5640_frame_rate fr,
  		 int width, int height, bool nearest)
-@@ -1666,10 +1662,6 @@ static int ov5640_set_mode(struct ov5640_dev *sensor,
+@@ -1649,10 +1645,6 @@ static int ov5640_set_mode(struct ov5640_dev *sensor,
  	if (ret < 0)
  		return ret;
  
@@ -107,7 +107,7 @@ index 383f057b8fc3..69c813b1e4fa 100644
 -	if (ret < 0)
 -		return ret;
 -
- 	ret = ov5640_set_binning(sensor, dn_mode != SCALING);
+ 	ret = ov5640_set_ae_target(sensor, sensor->ae_target);
  	if (ret < 0)
  		return ret;
 -- 
