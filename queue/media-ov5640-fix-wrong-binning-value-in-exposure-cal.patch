@@ -1,4 +1,4 @@
-From c2c3f42df4dd9bb231d756bacb0c897f662c6d3c Mon Sep 17 00:00:00 2001
+From 559427180a011677cc29a523786cc89628af3988 Mon Sep 17 00:00:00 2001
 From: Hugues Fruchet <hugues.fruchet@st.com>
 Date: Tue, 11 Sep 2018 09:48:19 -0400
 Subject: [PATCH] media: ov5640: fix wrong binning value in exposure
@@ -18,10 +18,10 @@ Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
 
 diff --git a/drivers/media/i2c/ov5640.c b/drivers/media/i2c/ov5640.c
-index 7562f436aacc..41182564ad55 100644
+index 8a7dbe2c5e96..06b4860e20a5 100644
 --- a/drivers/media/i2c/ov5640.c
 +++ b/drivers/media/i2c/ov5640.c
-@@ -1383,7 +1383,7 @@ static int ov5640_set_ae_target(struct ov5640_dev *sensor, int target)
+@@ -1379,7 +1379,7 @@ static int ov5640_set_ae_target(struct ov5640_dev *sensor, int target)
  	return ov5640_write_reg(sensor, OV5640_REG_AEC_CTRL1F, fast_low);
  }
  
@@ -30,7 +30,7 @@ index 7562f436aacc..41182564ad55 100644
  {
  	u8 temp;
  	int ret;
-@@ -1391,8 +1391,8 @@ static int ov5640_binning_on(struct ov5640_dev *sensor)
+@@ -1387,8 +1387,8 @@ static int ov5640_binning_on(struct ov5640_dev *sensor)
  	ret = ov5640_read_reg(sensor, OV5640_REG_TIMING_TC_REG21, &temp);
  	if (ret)
  		return ret;
@@ -40,8 +40,8 @@ index 7562f436aacc..41182564ad55 100644
 +	return temp & BIT(0);
  }
  
- static int ov5640_set_binning(struct ov5640_dev *sensor, bool enable)
-@@ -1478,7 +1478,7 @@ static int ov5640_set_mode_exposure_calc(struct ov5640_dev *sensor,
+ static int ov5640_set_virtual_channel(struct ov5640_dev *sensor)
+@@ -1461,7 +1461,7 @@ static int ov5640_set_mode_exposure_calc(struct ov5640_dev *sensor,
  	if (ret < 0)
  		return ret;
  	prev_shutter = ret;
