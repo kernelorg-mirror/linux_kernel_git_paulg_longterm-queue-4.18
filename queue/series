@@ -4,7 +4,6 @@ usb-core-Fix-hub-port-connection-events-lost.patch
 usb-dwc3-gadget-fix-ISOC-TRB-type-on-unaligned-trans.patch
 usb-dwc3-gadget-Properly-check-last-unaligned-zero-c.patch
 usb-dwc3-core-Clean-up-ULPI-device.patch
-usb-dwc3-Fix-NULL-pointer-exception-in-dwc3_pci_remo.patch
 xhci-Fix-leaking-USB3-shared_hcd-at-xhci-removal.patch
 xhci-handle-port-status-events-for-removed-USB3-hcd.patch
 xhci-Add-check-for-invalid-byte-size-error-when-UAS-.patch
@@ -37,9 +36,6 @@ llc-do-not-use-sk_eat_skb.patch
 mm-don-t-warn-about-large-allocations-for-slab.patch
 mm-memory.c-recheck-page-table-entry-with-page-table.patch
 tcp-do-not-release-socket-ownership-in-tcp_close.patch
-drm-fb-helper-Blacklist-writeback-when-adding-connec.patch
-drm-amdgpu-Add-missing-firmware-entry-for-HAINAN.patch
-drm-vc4-Set-legacy_cursor_update-to-false-when-doing.patch
 drm-amdgpu-Fix-oops-when-pp_funcs-switch_power_profi.patch
 drm-i915-Disable-LP3-watermarks-on-all-SNB-machines.patch
 drm-ast-change-resolution-may-cause-screen-blurred.patch
@@ -67,8 +63,6 @@ pinctrl-meson-fix-gxbb-ao-pull-register-bits.patch
 pinctrl-meson-fix-gxl-ao-pull-register-bits.patch
 pinctrl-meson-fix-meson8-ao-pull-register-bits.patch
 pinctrl-meson-fix-meson8b-ao-pull-register-bits.patch
-tools-testing-nvdimm-Fix-the-array-size-for-dimm-dev.patch
-scsi-lpfc-fix-remoteport-access.patch
 scsi-hisi_sas-Remove-set-but-not-used-variable-dq_li.patch
 KVM-PPC-Move-and-undef-TRACE_INCLUDE_PATH-FILE.patch
 cpufreq-imx6q-add-return-value-check-for-voltage-sca.patch
@@ -87,16 +81,13 @@ drm-amdgpu-fix-bug-with-IH-ring-setup.patch
 kdb-Use-strscpy-with-destination-buffer-size.patch
 NFSv4-Fix-an-Oops-during-delegation-callbacks.patch
 powerpc-numa-Suppress-VPHN-is-not-supported-messages.patch
-efi-arm-Revert-deferred-unmap-of-early-memmap-mappin.patch
 z3fold-fix-possible-reclaim-races.patch
 mm-memory_hotplug-check-zone_movable-in-has_unmovabl.patch
 tmpfs-make-lseek-SEEK_DATA-SEK_HOLE-return-ENXIO-wit.patch
 mm-page_alloc-check-for-max-order-in-hot-path.patch
-dax-Avoid-losing-wakeup-in-dax_lock_mapping_entry.patch
 include-linux-pfn_t.h-force-to-be-parsed-as-an-unary.patch
 tty-wipe-buffer.patch
 tty-wipe-buffer-if-not-echoing-data.patch
-gfs2-Fix-iomap-buffer-head-reference-counting-bug.patch
 rcu-Make-need_resched-respond-to-urgent-RCU-QS-needs.patch
 media-ov5640-Re-work-MIPI-startup-sequence.patch
 media-ov5640-Fix-timings-setup-code.patch
@@ -129,8 +120,6 @@ virtio-net-disable-guest-csum-during-XDP-set.patch
 virtio-net-fail-XDP-set-if-guest-csum-is-negotiated.patch
 net-dim-Update-DIM-start-sample-after-each-DIM-itera.patch
 tcp-defer-SACK-compression-after-DupThresh.patch
-net-phy-add-workaround-for-issue-where-PHY-driver-do.patch
-tipc-fix-lockdep-warning-during-node-delete.patch
 x86-speculation-Enable-cross-hyperthread-spectre-v2-.patch
 x86-speculation-Apply-IBPB-more-strictly-to-avoid-cr.patch
 x86-speculation-Propagate-information-about-RSB-fill.patch
@@ -171,7 +160,6 @@ kvm-mmu-Fix-race-in-emulated-page-table-writes.patch
 kvm-svm-Ensure-an-IBPB-on-all-affected-CPUs-when-fre.patch
 KVM-nVMX-nSVM-Fix-bug-which-sets-vcpu-arch.tsc_offse.patch
 KVM-x86-Fix-kernel-info-leak-in-KVM_HC_CLOCK_PAIRING.patch
-KVM-LAPIC-Fix-pv-ipis-use-before-initialization.patch
 KVM-X86-Fix-scan-ioapic-use-before-initialization.patch
 KVM-VMX-re-add-ple_gap-module-parameter.patch
 xtensa-enable-coprocessors-that-are-being-flushed.patch
@@ -180,12 +168,9 @@ xtensa-fix-coprocessor-part-of-ptrace_-get-set-xregs.patch
 udf-Allow-mounting-volumes-with-incorrect-identifica.patch
 btrfs-Always-try-all-copies-when-reading-extent-buff.patch
 Btrfs-ensure-path-name-is-null-terminated-at-btrfs_c.patch
-Btrfs-fix-rare-chances-for-data-loss-when-doing-a-fa.patch
 Btrfs-fix-race-between-enabling-quotas-and-subvolume.patch
 btrfs-relocation-set-trans-to-be-NULL-after-ending-t.patch
 PCI-layerscape-Fix-wrong-invocation-of-outbound-wind.patch
-PCI-dwc-Fix-MSI-X-EP-framework-address-calculation-b.patch
-PCI-Fix-incorrect-value-returned-from-pcie_get_speed.patch
 arm64-dts-rockchip-Fix-PCIe-reset-polarity-for-rk339.patch
 x86-MCE-AMD-Fix-the-thresholding-machinery-initializ.patch
 x86-fpu-Disable-bottom-halves-while-loading-FPU-regi.patch
@@ -223,7 +208,6 @@ function_graph-Reverse-the-order-of-pushing-the-ret_.patch
 binder-fix-race-that-allows-malicious-free-of-live-b.patch
 ext2-initialize-opts.s_mount_opt-as-zero-before-usin.patch
 ext2-fix-potential-use-after-free.patch
-ASoC-intel-cht_bsw_max98090_ti-Add-quirk-for-boards-.patch
 ASoC-pcm186x-Fix-device-reset-registers-trigger-valu.patch
 ARM-dts-rockchip-Remove-0-from-the-veyron-memory-nod.patch
 dmaengine-at_hdmac-fix-memory-leak-in-at_dma_xlate.patch
@@ -231,7 +215,6 @@ dmaengine-at_hdmac-fix-module-unloading.patch
 staging-most-use-format-specifier-s-in-snprintf.patch
 staging-vchiq_arm-fix-compat-VCHIQ_IOC_AWAIT_COMPLET.patch
 staging-mt7621-dma-fix-potentially-dereferencing-uni.patch
-staging-mt7621-pinctrl-fix-uninitialized-variable-ng.patch
 staging-rtl8723bs-Fix-incorrect-sense-of-ether_addr_.patch
 staging-rtl8723bs-Add-missing-return-for-cfg80211_rt.patch
 USB-usb-storage-Add-new-IDs-to-ums-realtek.patch
