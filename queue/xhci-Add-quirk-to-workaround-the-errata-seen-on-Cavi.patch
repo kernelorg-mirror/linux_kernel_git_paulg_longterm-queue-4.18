@@ -1,4 +1,4 @@
-From 11644a7659529730eaf2f166efaabe7c3dc7af8c Mon Sep 17 00:00:00 2001
+From 15bca6f1e1352d47e7e761e0915b09446f092aca Mon Sep 17 00:00:00 2001
 From: "Cherian, George" <George.Cherian@cavium.com>
 Date: Fri, 9 Nov 2018 17:21:22 +0200
 Subject: [PATCH] xhci: Add quirk to workaround the errata seen on Cavium
@@ -26,10 +26,10 @@ Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
-index 1fb448cd2667..a9515265db4d 100644
+index 92fd6b67a011..beeda27b3789 100644
 --- a/drivers/usb/host/xhci-pci.c
 +++ b/drivers/usb/host/xhci-pci.c
-@@ -248,6 +248,11 @@ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
+@@ -231,6 +231,11 @@ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
  	if (pdev->vendor == PCI_VENDOR_ID_TI && pdev->device == 0x8241)
  		xhci->quirks |= XHCI_LIMIT_ENDPOINT_INTERVAL_7;
  
@@ -42,10 +42,10 @@ index 1fb448cd2667..a9515265db4d 100644
  		xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
  				"QUIRK: Resetting on resume");
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index 250b758efe9f..65750582133f 100644
+index f30af4cb705f..9ae17a666bdb 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
-@@ -1521,6 +1521,35 @@ static void handle_device_notification(struct xhci_hcd *xhci,
+@@ -1517,6 +1517,35 @@ static void handle_device_notification(struct xhci_hcd *xhci,
  		usb_wakeup_notification(udev->parent, udev->portnum);
  }
  
@@ -81,7 +81,7 @@ index 250b758efe9f..65750582133f 100644
  static void handle_port_status(struct xhci_hcd *xhci,
  		union xhci_trb *event)
  {
-@@ -1654,8 +1683,12 @@ static void handle_port_status(struct xhci_hcd *xhci,
+@@ -1650,8 +1679,12 @@ static void handle_port_status(struct xhci_hcd *xhci,
  		goto cleanup;
  	}
  
@@ -96,13 +96,13 @@ index 250b758efe9f..65750582133f 100644
  cleanup:
  	/* Update event ring dequeue pointer before dropping the lock */
 diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index 5f0c4f197f13..260b259b72bc 100644
+index b2519b390b97..ad113e12f7ac 100644
 --- a/drivers/usb/host/xhci.h
 +++ b/drivers/usb/host/xhci.h
-@@ -1849,6 +1849,7 @@ struct xhci_hcd {
+@@ -1846,6 +1846,7 @@ struct xhci_hcd {
+ #define XHCI_SUSPEND_DELAY	BIT_ULL(30)
  #define XHCI_INTEL_USB_ROLE_SW	BIT_ULL(31)
  #define XHCI_ZERO_64B_REGS	BIT_ULL(32)
- #define XHCI_DEFAULT_PM_RUNTIME_ALLOW	BIT_ULL(33)
 +#define XHCI_RESET_PLL_ON_DISCONNECT	BIT_ULL(34)
  
  	unsigned int		num_active_eps;
