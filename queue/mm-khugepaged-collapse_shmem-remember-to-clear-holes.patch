@@ -1,4 +1,4 @@
-From 2af8ff291848cc4b1cce24b6c943394eb2c761e8 Mon Sep 17 00:00:00 2001
+From 630fd1d53faaff0cdc5f7d77e6946396bbf4d467 Mon Sep 17 00:00:00 2001
 From: Hugh Dickins <hughd@google.com>
 Date: Fri, 30 Nov 2018 14:10:35 -0800
 Subject: [PATCH] mm/khugepaged: collapse_shmem() remember to clear holes
@@ -27,12 +27,12 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 65e82f665c7c..1c402d33547e 100644
+index 8678d7aa87dd..b6cd102502ff 100644
 --- a/mm/khugepaged.c
 +++ b/mm/khugepaged.c
-@@ -1467,7 +1467,12 @@ static void collapse_shmem(struct mm_struct *mm,
- 		 * Replacing old pages with new one has succeeded, now we
- 		 * need to copy the content and free the old pages.
+@@ -1497,7 +1497,12 @@ static void collapse_shmem(struct mm_struct *mm,
+ 		 * Replacing old pages with new one has succeed, now we need to
+ 		 * copy the content and free old pages.
  		 */
 +		index = start;
  		list_for_each_entry_safe(page, tmp, &pagelist, lru) {
@@ -43,7 +43,7 @@ index 65e82f665c7c..1c402d33547e 100644
  			copy_highpage(new_page + (page->index % HPAGE_PMD_NR),
  					page);
  			list_del(&page->lru);
-@@ -1477,6 +1482,11 @@ static void collapse_shmem(struct mm_struct *mm,
+@@ -1507,6 +1512,11 @@ static void collapse_shmem(struct mm_struct *mm,
  			ClearPageActive(page);
  			ClearPageUnevictable(page);
  			put_page(page);
@@ -54,7 +54,7 @@ index 65e82f665c7c..1c402d33547e 100644
 +			index++;
  		}
  
- 		local_irq_disable();
+ 		local_irq_save(flags);
 -- 
 2.7.4
 
