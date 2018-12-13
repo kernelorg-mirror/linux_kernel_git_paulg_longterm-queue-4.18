@@ -1,4 +1,4 @@
-From ec484d03ef0df8d34086b95710e355a259cbe1f2 Mon Sep 17 00:00:00 2001
+From 3eafa6373b5423fa980d06fd156723612acd1626 Mon Sep 17 00:00:00 2001
 From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Date: Thu, 16 Aug 2018 13:25:48 +0300
 Subject: [PATCH] iwlwifi: mvm: support sta_statistics() even on older firmware
@@ -15,11 +15,11 @@ Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
-index 505b0385d800..7c09ce20e8b1 100644
+index da45dc972889..f6ee5ed39d0b 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
 +++ b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
-@@ -4444,10 +4444,6 @@ static void iwl_mvm_mac_sta_statistics(struct ieee80211_hw *hw,
- 		sinfo->filled |= BIT_ULL(NL80211_STA_INFO_SIGNAL_AVG);
+@@ -4222,10 +4222,6 @@ static void iwl_mvm_mac_sta_statistics(struct ieee80211_hw *hw,
+ 		sinfo->filled |= BIT(NL80211_STA_INFO_SIGNAL_AVG);
  	}
  
 -	if (!fw_has_capa(&mvm->fw->ucode_capa,
