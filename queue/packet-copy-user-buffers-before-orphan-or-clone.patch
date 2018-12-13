@@ -1,4 +1,4 @@
-From 5cd8d46ea1562be80063f53c7c6a5f40224de623 Mon Sep 17 00:00:00 2001
+From 0b7f10bd1df62ca602aa61d1ef0a58fca54a919e Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Tue, 20 Nov 2018 13:00:18 -0500
 Subject: [PATCH] packet: copy user buffers before orphan or clone
@@ -38,10 +38,10 @@ Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index 0ba687454267..0d1b2c3f127b 100644
+index 610a201126ee..e9317c9e2535 100644
 --- a/include/linux/skbuff.h
 +++ b/include/linux/skbuff.h
-@@ -1326,6 +1326,22 @@ static inline void skb_zcopy_set(struct sk_buff *skb, struct ubuf_info *uarg)
+@@ -1302,6 +1302,22 @@ static inline void skb_zcopy_set(struct sk_buff *skb, struct ubuf_info *uarg)
  	}
  }
  
@@ -64,7 +64,7 @@ index 0ba687454267..0d1b2c3f127b 100644
  /* Release a reference on a zerocopy structure */
  static inline void skb_zcopy_clear(struct sk_buff *skb, bool zerocopy)
  {
-@@ -1335,7 +1351,7 @@ static inline void skb_zcopy_clear(struct sk_buff *skb, bool zerocopy)
+@@ -1311,7 +1327,7 @@ static inline void skb_zcopy_clear(struct sk_buff *skb, bool zerocopy)
  		if (uarg->callback == sock_zerocopy_callback) {
  			uarg->zerocopy = uarg->zerocopy && zerocopy;
  			sock_zerocopy_put(uarg);
@@ -74,10 +74,10 @@ index 0ba687454267..0d1b2c3f127b 100644
  		}
  
 diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index ec3095f13aae..a74650e98f42 100644
+index 3237e9978c1a..4609ed749e30 100644
 --- a/net/packet/af_packet.c
 +++ b/net/packet/af_packet.c
-@@ -2394,7 +2394,7 @@ static void tpacket_destruct_skb(struct sk_buff *skb)
+@@ -2392,7 +2392,7 @@ static void tpacket_destruct_skb(struct sk_buff *skb)
  		void *ph;
  		__u32 ts;
  
@@ -86,9 +86,9 @@ index ec3095f13aae..a74650e98f42 100644
  		packet_dec_pending(&po->tx_ring);
  
  		ts = __packet_set_timestamp(po, ph, skb);
-@@ -2461,7 +2461,7 @@ static int tpacket_fill_skb(struct packet_sock *po, struct sk_buff *skb,
+@@ -2458,7 +2458,7 @@ static int tpacket_fill_skb(struct packet_sock *po, struct sk_buff *skb,
+ 	skb->priority = po->sk.sk_priority;
  	skb->mark = po->sk.sk_mark;
- 	skb->tstamp = sockc->transmit_time;
  	sock_tx_timestamp(&po->sk, sockc->tsflags, &skb_shinfo(skb)->tx_flags);
 -	skb_shinfo(skb)->destructor_arg = ph.raw;
 +	skb_zcopy_set_nouarg(skb, ph.raw);
