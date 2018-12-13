@@ -1,4 +1,4 @@
-From cbffaf7aa09edbaea2bc7dc440c945297095e2fd Mon Sep 17 00:00:00 2001
+From a9fb658028beb51937cc6adabe28b4ae4ba7f609 Mon Sep 17 00:00:00 2001
 From: Alexander Stein <alexander.stein@systec-electronic.com>
 Date: Thu, 11 Oct 2018 17:01:25 +0200
 Subject: [PATCH] can: flexcan: Always use last mailbox for TX
@@ -40,10 +40,10 @@ Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 
 diff --git a/drivers/net/can/flexcan.c b/drivers/net/can/flexcan.c
-index 0431f8d05518..677c41701cf3 100644
+index 49f69464011e..008cbe8e4b35 100644
 --- a/drivers/net/can/flexcan.c
 +++ b/drivers/net/can/flexcan.c
-@@ -135,13 +135,12 @@
+@@ -146,13 +146,12 @@
  
  /* FLEXCAN interrupt flag register (IFLAG) bits */
  /* Errata ERR005829 step7: Reserve first valid MB */
@@ -62,7 +62,7 @@ index 0431f8d05518..677c41701cf3 100644
  #define FLEXCAN_IFLAG_RX_FIFO_OVERFLOW	BIT(7)
  #define FLEXCAN_IFLAG_RX_FIFO_WARN	BIT(6)
  #define FLEXCAN_IFLAG_RX_FIFO_AVAILABLE	BIT(5)
-@@ -737,9 +736,9 @@ static inline u64 flexcan_read_reg_iflag_rx(struct flexcan_priv *priv)
+@@ -756,9 +755,9 @@ static inline u64 flexcan_read_reg_iflag_rx(struct flexcan_priv *priv)
  	struct flexcan_regs __iomem *regs = priv->regs;
  	u32 iflag1, iflag2;
  
@@ -74,7 +74,7 @@ index 0431f8d05518..677c41701cf3 100644
  
  	return (u64)iflag2 << 32 | iflag1;
  }
-@@ -751,11 +750,9 @@ static irqreturn_t flexcan_irq(int irq, void *dev_id)
+@@ -770,11 +769,9 @@ static irqreturn_t flexcan_irq(int irq, void *dev_id)
  	struct flexcan_priv *priv = netdev_priv(dev);
  	struct flexcan_regs __iomem *regs = priv->regs;
  	irqreturn_t handled = IRQ_NONE;
@@ -87,7 +87,7 @@ index 0431f8d05518..677c41701cf3 100644
  	/* reception interrupt */
  	if (priv->devtype_data->quirks & FLEXCAN_QUIRK_USE_OFF_TIMESTAMP) {
  		u64 reg_iflag;
-@@ -769,6 +766,9 @@ static irqreturn_t flexcan_irq(int irq, void *dev_id)
+@@ -788,6 +785,9 @@ static irqreturn_t flexcan_irq(int irq, void *dev_id)
  				break;
  		}
  	} else {
@@ -97,7 +97,7 @@ index 0431f8d05518..677c41701cf3 100644
  		if (reg_iflag1 & FLEXCAN_IFLAG_RX_FIFO_AVAILABLE) {
  			handled = IRQ_HANDLED;
  			can_rx_offload_irq_offload_fifo(&priv->offload);
-@@ -784,8 +784,10 @@ static irqreturn_t flexcan_irq(int irq, void *dev_id)
+@@ -803,8 +803,10 @@ static irqreturn_t flexcan_irq(int irq, void *dev_id)
  		}
  	}
  
@@ -106,10 +106,10 @@ index 0431f8d05518..677c41701cf3 100644
  	/* transmission complete interrupt */
 -	if (reg_iflag1 & FLEXCAN_IFLAG_MB(priv->tx_mb_idx)) {
 +	if (reg_iflag2 & FLEXCAN_IFLAG_MB(priv->tx_mb_idx)) {
+ 		u32 reg_ctrl = priv->read(&regs->mb[FLEXCAN_TX_MB].can_ctrl);
+ 
  		handled = IRQ_HANDLED;
- 		stats->tx_bytes += can_get_echo_skb(dev, 0);
- 		stats->tx_packets++;
-@@ -794,7 +796,7 @@ static irqreturn_t flexcan_irq(int irq, void *dev_id)
+@@ -816,7 +818,7 @@ static irqreturn_t flexcan_irq(int irq, void *dev_id)
  		/* after sending a RTR frame MB is in RX mode */
  		priv->write(FLEXCAN_MB_CODE_TX_INACTIVE,
  			    &priv->tx_mb->can_ctrl);
@@ -118,7 +118,7 @@ index 0431f8d05518..677c41701cf3 100644
  		netif_wake_queue(dev);
  	}
  
-@@ -936,15 +938,13 @@ static int flexcan_chip_start(struct net_device *dev)
+@@ -958,15 +960,13 @@ static int flexcan_chip_start(struct net_device *dev)
  	reg_mcr &= ~FLEXCAN_MCR_MAXMB(0xff);
  	reg_mcr |= FLEXCAN_MCR_FRZ | FLEXCAN_MCR_HALT | FLEXCAN_MCR_SUPV |
  		FLEXCAN_MCR_WRN_EN | FLEXCAN_MCR_SRX_DIS | FLEXCAN_MCR_IRMQ |
@@ -139,7 +139,7 @@ index 0431f8d05518..677c41701cf3 100644
  	netdev_dbg(dev, "%s: writing mcr=0x%08x", __func__, reg_mcr);
  	priv->write(reg_mcr, &regs->mcr);
  
-@@ -987,16 +987,17 @@ static int flexcan_chip_start(struct net_device *dev)
+@@ -1009,16 +1009,17 @@ static int flexcan_chip_start(struct net_device *dev)
  		priv->write(reg_ctrl2, &regs->ctrl2);
  	}
  
@@ -164,7 +164,7 @@ index 0431f8d05518..677c41701cf3 100644
  	}
  
  	/* Errata ERR005829: mark first TX mailbox as INACTIVE */
-@@ -1360,17 +1361,15 @@ static int flexcan_probe(struct platform_device *pdev)
+@@ -1382,17 +1383,15 @@ static int flexcan_probe(struct platform_device *pdev)
  	priv->devtype_data = devtype_data;
  	priv->reg_xceiver = reg_xceiver;
  
