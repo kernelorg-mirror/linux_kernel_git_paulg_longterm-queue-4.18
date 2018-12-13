@@ -1,4 +1,4 @@
-From aaa52e340073b7f4593b3c4ddafcafa70cf838b5 Mon Sep 17 00:00:00 2001
+From 9537fa99ae7ee848c8b986a4b618b478123fe4ee Mon Sep 17 00:00:00 2001
 From: Hugh Dickins <hughd@google.com>
 Date: Fri, 30 Nov 2018 14:10:29 -0800
 Subject: [PATCH] mm/khugepaged: fix crashes due to misaccounted holes
@@ -38,28 +38,28 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 2070c316f06e..65e82f665c7c 100644
+index 7451d5040ee0..8678d7aa87dd 100644
 --- a/mm/khugepaged.c
 +++ b/mm/khugepaged.c
-@@ -1506,9 +1506,12 @@ static void collapse_shmem(struct mm_struct *mm,
- 		khugepaged_pages_collapsed++;
+@@ -1533,9 +1533,12 @@ static void collapse_shmem(struct mm_struct *mm,
+ 
+ 		*hpage = NULL;
  	} else {
- 		struct page *page;
 +
- 		/* Something went wrong: roll back page cache changes */
+ 		/* Something went wrong: rollback changes to the radix-tree */
 -		shmem_uncharge(mapping->host, nr_none);
- 		xas_lock_irq(&xas);
+ 		xa_lock_irq(&mapping->i_pages);
 +		mapping->nrpages -= nr_none;
 +		shmem_uncharge(mapping->host, nr_none);
 +
- 		xas_set(&xas, start);
- 		xas_for_each(&xas, page, end - 1) {
- 			page = list_first_entry_or_null(&pagelist,
+ 		radix_tree_for_each_slot(slot, &mapping->i_pages, &iter, start) {
+ 			if (iter.index >= end)
+ 				break;
 diff --git a/mm/shmem.c b/mm/shmem.c
-index 16a3d7044c52..cddc72ac44d8 100644
+index 4fdc16dca73f..94cb91ea830b 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -297,12 +297,14 @@ bool shmem_charge(struct inode *inode, long pages)
+@@ -296,12 +296,14 @@ bool shmem_charge(struct inode *inode, long pages)
  	if (!shmem_inode_acct_block(inode, pages))
  		return false;
  
@@ -75,7 +75,7 @@ index 16a3d7044c52..cddc72ac44d8 100644
  
  	return true;
  }
-@@ -312,6 +314,8 @@ void shmem_uncharge(struct inode *inode, long pages)
+@@ -311,6 +313,8 @@ void shmem_uncharge(struct inode *inode, long pages)
  	struct shmem_inode_info *info = SHMEM_I(inode);
  	unsigned long flags;
  
