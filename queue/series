@@ -57,7 +57,6 @@ can-flexcan-remove-not-needed-struct-flexcan_priv-tx.patch
 ACPICA-AML-interpreter-add-region-addresses-in-globa.patch
 IB-hfi1-Eliminate-races-in-the-SDMA-send-error-path.patch
 fsnotify-generalize-handling-of-extra-event-flags.patch
-fanotify-fix-handling-of-events-on-child-sub-directo.patch
 pinctrl-meson-fix-pinconf-bias-disable.patch
 pinctrl-meson-fix-gxbb-ao-pull-register-bits.patch
 pinctrl-meson-fix-gxl-ao-pull-register-bits.patch
