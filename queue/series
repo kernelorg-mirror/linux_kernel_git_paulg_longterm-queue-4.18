@@ -181,8 +181,6 @@ ALSA-sparc-Fix-invalid-snd_free_pages-at-error-path.patch
 ALSA-hda-Add-ASRock-N68C-S-UCC-the-power_save-blackl.patch
 ALSA-hda-realtek-Support-ALC300.patch
 ALSA-hda-realtek-fix-headset-mic-detection-for-MSI-M.patch
-ALSA-hda-realtek-fix-the-pop-noise-on-headphone-for-.patch
-ALSA-hda-realtek-Add-auto-mute-quirk-for-HP-Spectre-.patch
 function_graph-Create-function_graph_enter-to-consol.patch
 ARM-function_graph-Simplify-with-function_graph_ente.patch
 microblaze-function_graph-Simplify-with-function_gra.patch
