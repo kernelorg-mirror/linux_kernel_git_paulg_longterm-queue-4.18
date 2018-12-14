@@ -185,7 +185,6 @@ function_graph-Create-function_graph_enter-to-consol.patch
 ARM-function_graph-Simplify-with-function_graph_ente.patch
 microblaze-function_graph-Simplify-with-function_gra.patch
 x86-function_graph-Simplify-with-function_graph_ente.patch
-nds32-function_graph-Simplify-with-function_graph_en.patch
 powerpc-function_graph-Simplify-with-function_graph_.patch
 sh-function_graph-Simplify-with-function_graph_enter.patch
 sparc-function_graph-Simplify-with-function_graph_en.patch
