@@ -1,4 +1,4 @@
-From 4c71a2b6fd7e42814aa68a6dec88abf3b42ea573 Mon Sep 17 00:00:00 2001
+From a67f437e23f0efe2b0b1b1a59d68f6dadf4f5d88 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:49 +0100
 Subject: [PATCH] x86/speculation: Prepare for conditional IBPB in switch_mm()
@@ -75,10 +75,10 @@ Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185005.466447057@linutronix.de
 
 diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
-index be0b0aa780e2..d4d35baf0430 100644
+index 42d7c6b4c1d6..ac37c2b11888 100644
 --- a/arch/x86/include/asm/nospec-branch.h
 +++ b/arch/x86/include/asm/nospec-branch.h
-@@ -312,6 +312,8 @@ do {									\
+@@ -313,6 +313,8 @@ do {									\
  } while (0)
  
  DECLARE_STATIC_KEY_FALSE(switch_to_cond_stibp);
@@ -88,10 +88,10 @@ index be0b0aa780e2..d4d35baf0430 100644
  #endif /* __ASSEMBLY__ */
  
 diff --git a/arch/x86/include/asm/tlbflush.h b/arch/x86/include/asm/tlbflush.h
-index d760611cfc35..f4204bf377fc 100644
+index 6f293d9a0b07..1a56d1df5c21 100644
 --- a/arch/x86/include/asm/tlbflush.h
 +++ b/arch/x86/include/asm/tlbflush.h
-@@ -169,10 +169,14 @@ struct tlb_state {
+@@ -185,10 +185,14 @@ struct tlb_state {
  
  #define LOADED_MM_SWITCHING ((struct mm_struct *)1)
  
@@ -109,7 +109,7 @@ index d760611cfc35..f4204bf377fc 100644
  	/*
  	 * We can be in one of several states:
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 1e13dbfc0919..7c946a9af947 100644
+index acf93f6d06bc..0f769db01868 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -56,6 +56,10 @@ u64 __ro_after_init x86_amd_ls_cfg_ssbd_mask;
@@ -142,7 +142,7 @@ index 1e13dbfc0919..7c946a9af947 100644
  	}
  
  	/* If enhanced IBRS is enabled no STIPB required */
-@@ -955,10 +969,15 @@ static char *stibp_state(void)
+@@ -953,10 +967,15 @@ static char *stibp_state(void)
  
  static char *ibpb_state(void)
  {
@@ -163,7 +163,7 @@ index 1e13dbfc0919..7c946a9af947 100644
  
  static ssize_t cpu_show_common(struct device *dev, struct device_attribute *attr,
 diff --git a/arch/x86/mm/tlb.c b/arch/x86/mm/tlb.c
-index bddd6b3cee1d..03b6b4c2238d 100644
+index 80c33a856e3a..3c491d2e517d 100644
 --- a/arch/x86/mm/tlb.c
 +++ b/arch/x86/mm/tlb.c
 @@ -7,7 +7,6 @@
@@ -283,10 +283,10 @@ index bddd6b3cee1d..03b6b4c2238d 100644
  }
  
  void switch_mm_irqs_off(struct mm_struct *prev, struct mm_struct *next,
-@@ -292,22 +367,12 @@ void switch_mm_irqs_off(struct mm_struct *prev, struct mm_struct *next,
- 		new_asid = prev_asid;
- 		need_flush = true;
+@@ -268,22 +343,12 @@ void switch_mm_irqs_off(struct mm_struct *prev, struct mm_struct *next,
  	} else {
+ 		u16 new_asid;
+ 		bool need_flush;
 -		u64 last_ctx_id = this_cpu_read(cpu_tlbstate.last_ctx_id);
 -
  		/*
@@ -307,22 +307,22 @@ index bddd6b3cee1d..03b6b4c2238d 100644
  
  		if (IS_ENABLED(CONFIG_VMAP_STACK)) {
  			/*
-@@ -365,14 +430,6 @@ void switch_mm_irqs_off(struct mm_struct *prev, struct mm_struct *next,
- 		trace_tlb_flush_rcuidle(TLB_FLUSH_ON_TASK_SWITCH, 0);
- 	}
+@@ -333,14 +398,6 @@ void switch_mm_irqs_off(struct mm_struct *prev, struct mm_struct *next,
+ 			trace_tlb_flush_rcuidle(TLB_FLUSH_ON_TASK_SWITCH, 0);
+ 		}
  
--	/*
--	 * Record last user mm's context id, so we can avoid
--	 * flushing branch buffer with IBPB if we switch back
--	 * to the same user.
--	 */
--	if (next != &init_mm)
--		this_cpu_write(cpu_tlbstate.last_ctx_id, next->context.ctx_id);
+-		/*
+-		 * Record last user mm's context id, so we can avoid
+-		 * flushing branch buffer with IBPB if we switch back
+-		 * to the same user.
+-		 */
+-		if (next != &init_mm)
+-			this_cpu_write(cpu_tlbstate.last_ctx_id, next->context.ctx_id);
 -
- 	/* Make sure we write CR3 before loaded_mm. */
- 	barrier();
+ 		/* Make sure we write CR3 before loaded_mm. */
+ 		barrier();
  
-@@ -441,7 +498,7 @@ void initialize_tlbstate_and_flush(void)
+@@ -421,7 +478,7 @@ void initialize_tlbstate_and_flush(void)
  	write_cr3(build_cr3(mm->pgd, 0));
  
  	/* Reinitialize tlbstate. */
