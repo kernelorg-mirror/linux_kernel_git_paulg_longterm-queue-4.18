@@ -220,15 +220,12 @@ mm-cleancache-fix-corruption-on-missed-inode-invalid.patch
 mm-use-swp_offset-as-key-in-shmem_replace_page.patch
 Drivers-hv-vmbus-check-the-creation_status-in-vmbus_.patch
 misc-mic-scif-fix-copy-paste-error-in-scif_create_re.patch
-blk-mq-fix-corruption-with-direct-issue.patch
 test_hexdump-use-memcpy-instead-of-strncpy.patch
 unifdef-use-memcpy-instead-of-strncpy.patch
 iser-set-sector-for-ambiguous-mr-status-errors.patch
 uprobes-Fix-handle_swbp-vs.-unregister-register-race.patch
 mtd-nand-Fix-memory-allocation-in-nanddev_bbt_init.patch
-arm64-ftrace-Fix-to-enable-syscall-events-on-arm64.patch
 sched-trace-Fix-prev_state-output-in-sched_switch-tr.patch
-tracepoint-Use-__idx-instead-of-idx-in-DO_TRACE-macr.patch
 MIPS-ralink-Fix-mt7620-nd_sd-pinmux.patch
 mips-fix-mips_get_syscall_arg-o32-check.patch
 IB-mlx5-Avoid-load-failure-due-to-unknown-link-width.patch
@@ -246,7 +243,6 @@ userfaultfd-shmem-UFFDIO_COPY-set-the-page-dirty-if-.patch
 kgdboc-Fix-restrict-error.patch
 kgdboc-Fix-warning-with-module-build.patch
 svm-Add-mutex_lock-to-protect-apic_access_page_done-.patch
-selinux-add-support-for-RTM_NEWCHAIN-RTM_DELCHAIN-an.patch
 i40e-Fix-deletion-of-MAC-filters.patch
 scsi-lpfc-fix-block-guard-enablement-on-SLI3-adapter.patch
 Input-xpad-quirk-all-PDP-Xbox-One-gamepads.patch
@@ -256,7 +252,6 @@ Input-cros_ec_keyb-fix-button-switch-capability-repo.patch
 Input-elan_i2c-add-ELAN0620-to-the-ACPI-table.patch
 Input-elan_i2c-add-ACPI-ID-for-Lenovo-IdeaPad-330-15.patch
 Input-elan_i2c-add-support-for-ELAN0621-touchpad.patch
-btrfs-tree-checker-Don-t-check-max-block-group-size-.patch
 ARC-change-defconfig-defaults-to-ARCv2.patch
 arc-devboards-Add-support-of-NFSv3-ACL.patch
 tipc-use-destination-length-for-copy-string.patch
