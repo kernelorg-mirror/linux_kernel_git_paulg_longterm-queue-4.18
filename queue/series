@@ -92,7 +92,6 @@ media-ov5640-fix-exposure-regression.patch
 media-ov5640-fix-auto-gain-exposure-when-changing-mo.patch
 media-ov5640-fix-wrong-binning-value-in-exposure-cal.patch
 media-ov5640-fix-auto-controls-values-when-switching.patch
-
 mm-huge_memory-rename-freeze_page-to-unmap_page.patch
 mm-huge_memory-splitting-set-mapping-index-before-un.patch
 mm-huge_memory-fix-lockdep-complaint-on-32-bit-i_siz.patch
@@ -254,3 +253,5 @@ Input-elan_i2c-add-ACPI-ID-for-Lenovo-IdeaPad-330-15.patch
 ARC-change-defconfig-defaults-to-ARCv2.patch
 arc-devboards-Add-support-of-NFSv3-ACL.patch
 tipc-use-destination-length-for-copy-string.patch
+
+Linux-4.18.22.patch
