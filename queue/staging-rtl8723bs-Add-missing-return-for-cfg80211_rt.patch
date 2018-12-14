@@ -1,4 +1,4 @@
-From 8561fb31a1f9594e2807681f5c0721894e367f19 Mon Sep 17 00:00:00 2001
+From 9f2365410e170c873fd4f9b6e58f1f907f99c841 Mon Sep 17 00:00:00 2001
 From: Larry Finger <Larry.Finger@lwfinger.net>
 Date: Thu, 8 Nov 2018 23:30:09 -0600
 Subject: [PATCH] staging: rtl8723bs: Add missing return for
@@ -22,12 +22,12 @@ Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/staging/rtl8723bs/os_dep/ioctl_cfg80211.c b/drivers/staging/rtl8723bs/os_dep/ioctl_cfg80211.c
-index af2234798fa8..db553f2e4c0b 100644
+index 02178e25fbb8..576e282a9bdd 100644
 --- a/drivers/staging/rtl8723bs/os_dep/ioctl_cfg80211.c
 +++ b/drivers/staging/rtl8723bs/os_dep/ioctl_cfg80211.c
-@@ -1277,7 +1277,7 @@ static int cfg80211_rtw_get_station(struct wiphy *wiphy,
+@@ -1284,7 +1284,7 @@ static int cfg80211_rtw_get_station(struct wiphy *wiphy,
  
- 		sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_PACKETS);
+ 		sinfo->filled |= BIT(NL80211_STA_INFO_TX_PACKETS);
  		sinfo->tx_packets = psta->sta_stats.tx_pkts;
 -
 +		sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_FAILED);
