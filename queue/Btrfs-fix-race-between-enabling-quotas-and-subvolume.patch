@@ -1,4 +1,4 @@
-From 552f0329c75b3e1d7f9bb8c9e421d37403f192cd Mon Sep 17 00:00:00 2001
+From 252447803f123a74cd605cb5601a4c7f830aac15 Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Mon, 19 Nov 2018 16:20:34 +0000
 Subject: [PATCH] Btrfs: fix race between enabling quotas and subvolume
@@ -56,19 +56,19 @@ Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 
 diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-index 45868fd76209..f70825af6438 100644
+index 7407f5a5d682..ee0f4b38feef 100644
 --- a/fs/btrfs/qgroup.c
 +++ b/fs/btrfs/qgroup.c
-@@ -2659,7 +2659,7 @@ int btrfs_qgroup_inherit(struct btrfs_trans_handle *trans, u64 srcid,
+@@ -2188,7 +2188,7 @@ int btrfs_qgroup_inherit(struct btrfs_trans_handle *trans,
+ 	int ret = 0;
  	int i;
  	u64 *i_qgroups;
- 	struct btrfs_fs_info *fs_info = trans->fs_info;
 -	struct btrfs_root *quota_root = fs_info->quota_root;
 +	struct btrfs_root *quota_root;
  	struct btrfs_qgroup *srcgroup;
  	struct btrfs_qgroup *dstgroup;
  	u32 level_size = 0;
-@@ -2669,6 +2669,7 @@ int btrfs_qgroup_inherit(struct btrfs_trans_handle *trans, u64 srcid,
+@@ -2198,6 +2198,7 @@ int btrfs_qgroup_inherit(struct btrfs_trans_handle *trans,
  	if (!test_bit(BTRFS_FS_QUOTA_ENABLED, &fs_info->flags))
  		goto out;
  
