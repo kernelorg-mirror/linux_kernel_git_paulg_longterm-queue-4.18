@@ -1,4 +1,4 @@
-From ef014aae8f1cd2793e4e014bbb102bed53f852b7 Mon Sep 17 00:00:00 2001
+From e725e17f397ff021453667d1a486c75ecda73995 Mon Sep 17 00:00:00 2001
 From: Zhenzhong Duan <zhenzhong.duan@oracle.com>
 Date: Fri, 2 Nov 2018 01:45:41 -0700
 Subject: [PATCH] x86/retpoline: Remove minimal retpoline support
@@ -21,7 +21,7 @@ Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/f06f0a89-5587-45db-8ed2-0a9d6638d5c0@default
 
 diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
-index 8b09cbb2d52c..c202a64edd95 100644
+index f3aacbb6ce6b..1e593d4120d6 100644
 --- a/arch/x86/include/asm/nospec-branch.h
 +++ b/arch/x86/include/asm/nospec-branch.h
 @@ -221,8 +221,6 @@
@@ -32,9 +32,9 @@ index 8b09cbb2d52c..c202a64edd95 100644
 -	SPECTRE_V2_RETPOLINE_MINIMAL_AMD,
  	SPECTRE_V2_RETPOLINE_GENERIC,
  	SPECTRE_V2_RETPOLINE_AMD,
- 	SPECTRE_V2_IBRS_ENHANCED,
+ 	SPECTRE_V2_IBRS,
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index d0108fb6e4dd..7f6d8159398e 100644
+index 5ab4f5a7d93f..4121f5f6fc85 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -135,8 +135,6 @@ enum spectre_v2_mitigation_cmd {
@@ -58,7 +58,7 @@ index d0108fb6e4dd..7f6d8159398e 100644
  static inline bool match_option(const char *arg, int arglen, const char *opt)
  {
  	int len = strlen(opt);
-@@ -417,14 +410,12 @@ static void __init spectre_v2_select_mitigation(void)
+@@ -415,14 +408,12 @@ static void __init spectre_v2_select_mitigation(void)
  			pr_err("Spectre mitigation: LFENCE not serializing, switching to generic retpoline\n");
  			goto retpoline_generic;
  		}
