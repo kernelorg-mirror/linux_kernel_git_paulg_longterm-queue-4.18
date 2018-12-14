@@ -244,7 +244,6 @@ kgdboc-Fix-restrict-error.patch
 kgdboc-Fix-warning-with-module-build.patch
 svm-Add-mutex_lock-to-protect-apic_access_page_done-.patch
 i40e-Fix-deletion-of-MAC-filters.patch
-scsi-lpfc-fix-block-guard-enablement-on-SLI3-adapter.patch
 Input-xpad-quirk-all-PDP-Xbox-One-gamepads.patch
 Input-synaptics-add-PNP-ID-for-ThinkPad-P50-to-SMBus.patch
 Input-matrix_keypad-check-for-errors-from-of_get_nam.patch
