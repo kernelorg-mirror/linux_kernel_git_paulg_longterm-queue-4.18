@@ -1,4 +1,4 @@
-From 68239654acafe6aad5a3c1dc7237e60accfebc03 Mon Sep 17 00:00:00 2001
+From bc45d688644c2696d6c79f26ae177c9031f45928 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Tue, 20 Nov 2018 11:26:35 +0100
 Subject: [PATCH] x86/fpu: Disable bottom halves while loading FPU registers
@@ -59,6 +59,7 @@ Cc: stable@vger.kernel.org
 Cc: x86-ml <x86@kernel.org>
 Link: http://lkml.kernel.org/r/20181120102635.ddv3fvavxajjlfqk@linutronix.de
 Link: https://lkml.kernel.org/r/20160226074940.GA28911@pd.tnic
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/fpu/signal.c b/arch/x86/kernel/fpu/signal.c
 index 61a949d84dfa..d99a8ee9e185 100644

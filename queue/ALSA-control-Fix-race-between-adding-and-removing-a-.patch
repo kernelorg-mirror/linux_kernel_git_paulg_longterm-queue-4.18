@@ -1,4 +1,4 @@
-From e1a7bfe3807974e66f971f2589d4e0197ec0fced Mon Sep 17 00:00:00 2001
+From 1577f60d97f4ead2ef227890f3083327feb33c3b Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Thu, 22 Nov 2018 14:36:17 +0100
 Subject: [PATCH] ALSA: control: Fix race between adding and removing a user
@@ -28,6 +28,7 @@ snd_ctl_notify() inside rwsem is already done in another code path.
 Reported-by: syzbot+dc09047bce3820621ba2@syzkaller.appspotmail.com
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/core/control.c b/sound/core/control.c
 index 9aa15bfc7936..649d3217590e 100644

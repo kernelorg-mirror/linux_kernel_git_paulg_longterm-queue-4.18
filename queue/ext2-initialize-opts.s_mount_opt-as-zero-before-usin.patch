@@ -1,4 +1,4 @@
-From e5f5b717983bccfa033282e9886811635602510e Mon Sep 17 00:00:00 2001
+From 9a905059a439936e1d533ffa7b2bc2cba5de9c20 Mon Sep 17 00:00:00 2001
 From: xingaopeng <xingaopeng@huawei.com>
 Date: Sat, 24 Nov 2018 19:21:59 +0800
 Subject: [PATCH] ext2: initialize opts.s_mount_opt as zero before using it
@@ -12,12 +12,13 @@ Fixes: 088519572ca8 ("ext2: Parse mount options into a dedicated structure")
 CC: stable@vger.kernel.org
 Signed-off-by: xingaopeng <xingaopeng@huawei.com>
 Signed-off-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext2/super.c b/fs/ext2/super.c
-index cb91baa4275d..eb11502e3fcd 100644
+index 8ff53f8da3bc..732af26eb212 100644
 --- a/fs/ext2/super.c
 +++ b/fs/ext2/super.c
-@@ -892,6 +892,7 @@ static int ext2_fill_super(struct super_block *sb, void *data, int silent)
+@@ -894,6 +894,7 @@ static int ext2_fill_super(struct super_block *sb, void *data, int silent)
  	if (sb->s_magic != EXT2_SUPER_MAGIC)
  		goto cantfind_ext2;
  

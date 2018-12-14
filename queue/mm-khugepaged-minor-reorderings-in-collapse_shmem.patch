@@ -1,4 +1,4 @@
-From 11076abfdc9645881d01f7f6039a92834834343c Mon Sep 17 00:00:00 2001
+From 63f91564d36777773365d01ed0808826f21ca5bb Mon Sep 17 00:00:00 2001
 From: Hugh Dickins <hughd@google.com>
 Date: Fri, 30 Nov 2018 14:10:39 -0800
 Subject: [PATCH] mm/khugepaged: minor reorderings in collapse_shmem()

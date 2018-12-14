@@ -1,4 +1,4 @@
-From 06a5e1268a5fb9c2b346a3da6b97e85f2eba0f07 Mon Sep 17 00:00:00 2001
+From f15682ce9e8330adb7458eab9b0b86946ae7600d Mon Sep 17 00:00:00 2001
 From: Hugh Dickins <hughd@google.com>
 Date: Fri, 30 Nov 2018 14:10:47 -0800
 Subject: [PATCH] mm/khugepaged: collapse_shmem() do not crash on Compound
@@ -22,12 +22,13 @@ Cc: Matthew Wilcox <willy@infradead.org>
 Cc: <stable@vger.kernel.org>	[4.8+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 55930cbed3fd..2c5fe4f7a0c6 100644
+index 39bd83dead9b..ca9d0f06da8c 100644
 --- a/mm/khugepaged.c
 +++ b/mm/khugepaged.c
-@@ -1399,7 +1399,15 @@ static void collapse_shmem(struct mm_struct *mm,
+@@ -1397,7 +1397,15 @@ static void collapse_shmem(struct mm_struct *mm,
  		 */
  		VM_BUG_ON_PAGE(!PageLocked(page), page);
  		VM_BUG_ON_PAGE(!PageUptodate(page), page);

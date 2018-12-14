@@ -1,4 +1,4 @@
-From 2dd453168643d9475028cd867c57e65956a0f7f9 Mon Sep 17 00:00:00 2001
+From 985bfd0210a955b0bcd0191eeedd4441cbe7c309 Mon Sep 17 00:00:00 2001
 From: Laura Abbott <labbott@redhat.com>
 Date: Mon, 10 Sep 2018 16:20:14 -0700
 Subject: [PATCH] kgdboc: Fix restrict error
@@ -23,12 +23,13 @@ since nothing else happens in the function.
 Signed-off-by: Laura Abbott <labbott@redhat.com>
 Reviewed-by: Daniel Thompson <daniel.thompson@linaro.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/kgdboc.c b/drivers/tty/serial/kgdboc.c
-index 371357d5e216..e9a83bb5bee5 100644
+index f4d0ef695225..464b71ed44b3 100644
 --- a/drivers/tty/serial/kgdboc.c
 +++ b/drivers/tty/serial/kgdboc.c
-@@ -162,15 +162,13 @@ static int configure_kgdboc(void)
+@@ -159,15 +159,13 @@ static int configure_kgdboc(void)
  {
  	struct tty_driver *p;
  	int tty_line = 0;

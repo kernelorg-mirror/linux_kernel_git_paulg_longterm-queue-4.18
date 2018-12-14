@@ -1,4 +1,4 @@
-From fe5192ac81ad0d4dfe1395d11f393f0513c15f7f Mon Sep 17 00:00:00 2001
+From a117abbbf89ed9f2c3b97056655586651b59fb3d Mon Sep 17 00:00:00 2001
 From: Martin Kelly <martin@martingkelly.com>
 Date: Sun, 28 Oct 2018 20:18:53 -0700
 Subject: [PATCH] iio:st_magn: Fix enable device after trigger
@@ -23,6 +23,7 @@ Signed-off-by: Martin Kelly <martin@martingkelly.com>
 Tested-by: Denis Ciocca <denis.ciocca@st.com>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/magnetometer/st_magn_buffer.c b/drivers/iio/magnetometer/st_magn_buffer.c
 index 0a9e8fadfa9d..37ab30566464 100644

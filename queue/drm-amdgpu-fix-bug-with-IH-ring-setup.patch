@@ -1,4 +1,4 @@
-From c837243ff4017f493c7d6f4ab57278d812a86859 Mon Sep 17 00:00:00 2001
+From d51fc3ecd7347968d8cba267a6271150e2ed0a22 Mon Sep 17 00:00:00 2001
 From: Philip Yang <Philip.Yang@amd.com>
 Date: Mon, 12 Nov 2018 14:00:45 -0500
 Subject: [PATCH] drm/amdgpu: fix bug with IH ring setup
@@ -16,9 +16,10 @@ Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Philip Yang <Philip.Yang@amd.com>
 Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/vega10_ih.c b/drivers/gpu/drm/amd/amdgpu/vega10_ih.c
-index a99f71797aa3..a0fda6f9252a 100644
+index 5ae5ed2e62d6..21bc12e02311 100644
 --- a/drivers/gpu/drm/amd/amdgpu/vega10_ih.c
 +++ b/drivers/gpu/drm/amd/amdgpu/vega10_ih.c
 @@ -129,7 +129,7 @@ static int vega10_ih_irq_init(struct amdgpu_device *adev)

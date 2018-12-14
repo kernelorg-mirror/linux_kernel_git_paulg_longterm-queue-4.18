@@ -1,4 +1,4 @@
-From bd7262f43a4324e47801731372a4b1ef59053253 Mon Sep 17 00:00:00 2001
+From 6dc55a9f5b80963f25b50db0754c3183213e9aa1 Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Fri, 30 Nov 2018 14:09:37 -0800
 Subject: [PATCH] userfaultfd: shmem: add i_size checks
@@ -29,6 +29,7 @@ Cc: Peter Xu <peterx@redhat.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/shmem.c b/mm/shmem.c
 index e9a44074b77a..31b4418668d5 100644

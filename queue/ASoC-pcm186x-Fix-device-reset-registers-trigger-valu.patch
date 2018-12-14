@@ -1,4 +1,4 @@
-From 5277715639ff6f75c729e657690751a831112c4b Mon Sep 17 00:00:00 2001
+From 85c10155cc2657862fce317cee65e2942784b9b2 Mon Sep 17 00:00:00 2001
 From: Andreas Dannenberg <dannenberg@ti.com>
 Date: Thu, 15 Nov 2018 11:01:31 -0600
 Subject: [PATCH] ASoC: pcm186x: Fix device reset-registers trigger value
@@ -16,6 +16,7 @@ Signed-off-by: Andreas Dannenberg <dannenberg@ti.com>
 Acked-by: Andrew F. Davis <afd@ti.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/pcm186x.h b/sound/soc/codecs/pcm186x.h
 index 2c6ba55bf394..bb3f0c42a1cd 100644

@@ -1,4 +1,4 @@
-From 03bc996af0cc71c7f30c384d8ce7260172423b34 Mon Sep 17 00:00:00 2001
+From 48187766aff90b0715bedd7718031df5d5108cce Mon Sep 17 00:00:00 2001
 From: Max Filippov <jcmvbkbc@gmail.com>
 Date: Mon, 26 Nov 2018 15:18:26 -0800
 Subject: [PATCH] xtensa: fix coprocessor context offset definitions
@@ -14,6 +14,7 @@ presence of more than one coprocessor in the core configuration.
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Filippov <jcmvbkbc@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/xtensa/kernel/asm-offsets.c b/arch/xtensa/kernel/asm-offsets.c
 index 67904f55f188..120dd746a147 100644

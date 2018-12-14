@@ -1,4 +1,4 @@
-From 4d54954a197175c0dcb3c82af0c0740d0c5f827a Mon Sep 17 00:00:00 2001
+From 46a5cb1cb32720fe6806f2ce34cd6abbf0b870f6 Mon Sep 17 00:00:00 2001
 From: Sebastien Boisvert <sebhtml@videotron.qc.ca>
 Date: Fri, 26 Oct 2018 15:02:23 -0700
 Subject: [PATCH] include/linux/pfn_t.h: force '~' to be parsed as an unary
@@ -50,6 +50,7 @@ Cc: Elenie Godzaridis <arangradient@gmail.com>
 Cc: <stable@vger.kerenl.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/pfn_t.h b/include/linux/pfn_t.h
 index 21713dc14ce2..673546ba7342 100644

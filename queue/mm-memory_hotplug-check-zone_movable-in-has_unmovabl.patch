@@ -1,4 +1,4 @@
-From 9d7899999c62c1a81129b76d2a6ecbc4655e1597 Mon Sep 17 00:00:00 2001
+From 5cb5bd2d14e003e23a9d1f72ff0278d9958ce2e0 Mon Sep 17 00:00:00 2001
 From: Michal Hocko <mhocko@suse.com>
 Date: Fri, 16 Nov 2018 15:08:15 -0800
 Subject: [PATCH] mm, memory_hotplug: check zone_movable in has_unmovable_pages
@@ -38,12 +38,13 @@ Reviewed-by: Oscar Salvador <osalvador@suse.de>
 Acked-by: Balbir Singh <bsingharora@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index a919ba5cb3c8..a0e5ec0addd2 100644
+index 65f2e6481c99..f446a4e75fa7 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -7789,6 +7789,14 @@ bool has_unmovable_pages(struct zone *zone, struct page *page, int count,
+@@ -7644,6 +7644,14 @@ bool has_unmovable_pages(struct zone *zone, struct page *page, int count,
  			goto unmovable;
  
  		/*

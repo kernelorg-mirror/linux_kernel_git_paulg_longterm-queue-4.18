@@ -1,4 +1,4 @@
-From 7c6ea35ef50810aa12ab26f21cb858d980881576 Mon Sep 17 00:00:00 2001
+From 8752561b4626f3f7d9908d731cd41fde70a55796 Mon Sep 17 00:00:00 2001
 From: "Steven Rostedt (VMware)" <rostedt@goodmis.org>
 Date: Tue, 20 Nov 2018 12:40:25 -0500
 Subject: [PATCH] function_graph: Reverse the order of pushing the ret_stack
@@ -23,6 +23,7 @@ Cc: stable@kernel.org
 Fixes: 03274a3ffb449 ("tracing/fgraph: Adjust fgraph depth before calling trace return callback")
 Reviewed-by: Masami Hiramatsu <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/trace_functions_graph.c b/kernel/trace/trace_functions_graph.c
 index 4f0d72ae6362..2561460d7baf 100644

@@ -1,4 +1,4 @@
-From d2e107f6773e3308f17b1b1796d5a1cf212d3cca Mon Sep 17 00:00:00 2001
+From 8aa83f00d770c2906c0a41b8d814d8282d2991df Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Fri, 26 Oct 2018 15:07:31 +0800
 Subject: [PATCH] scsi: hisi_sas: Remove set but not used variable 'dq_list'
@@ -25,6 +25,7 @@ fa222db0b036 ("scsi: hisi_sas: Don't lock DQ for complete task sending")
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Acked-by: John Garry <john.garry@huawei.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/hisi_sas/hisi_sas_v1_hw.c b/drivers/scsi/hisi_sas/hisi_sas_v1_hw.c
 index 89ab18c1959c..360e575887eb 100644

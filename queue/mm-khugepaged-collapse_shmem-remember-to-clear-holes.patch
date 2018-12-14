@@ -1,4 +1,4 @@
-From 630fd1d53faaff0cdc5f7d77e6946396bbf4d467 Mon Sep 17 00:00:00 2001
+From 8a9c1ecc7079d381bda208119457b5e77c544a59 Mon Sep 17 00:00:00 2001
 From: Hugh Dickins <hughd@google.com>
 Date: Fri, 30 Nov 2018 14:10:35 -0800
 Subject: [PATCH] mm/khugepaged: collapse_shmem() remember to clear holes
@@ -25,6 +25,7 @@ Cc: Matthew Wilcox <willy@infradead.org>
 Cc: <stable@vger.kernel.org>	[4.8+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
 index 8678d7aa87dd..b6cd102502ff 100644

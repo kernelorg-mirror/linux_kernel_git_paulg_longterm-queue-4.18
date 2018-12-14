@@ -1,4 +1,4 @@
-From 01daf56875ee0cd50ed496a09b20eb369b45dfa5 Mon Sep 17 00:00:00 2001
+From fbc094bc689e24c386473edf8168ec724b2b16c5 Mon Sep 17 00:00:00 2001
 From: Tim Chen <tim.c.chen@linux.intel.com>
 Date: Sun, 25 Nov 2018 19:33:35 +0100
 Subject: [PATCH] x86/speculation: Reorganize speculation control MSRs update
@@ -39,12 +39,13 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185004.151077005@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
-index 8aa49604f9ae..70e9832379e1 100644
+index 395917edb573..305415180148 100644
 --- a/arch/x86/kernel/process.c
 +++ b/arch/x86/kernel/process.c
-@@ -395,27 +395,40 @@ static __always_inline void amd_set_ssb_virt_state(unsigned long tifn)
+@@ -397,27 +397,40 @@ static __always_inline void amd_set_ssb_virt_state(unsigned long tifn)
  	wrmsrl(MSR_AMD64_VIRT_SPEC_CTRL, ssbd_tif_to_spec_ctrl(tifn));
  }
  
@@ -100,7 +101,7 @@ index 8aa49604f9ae..70e9832379e1 100644
  	preempt_enable();
  }
  
-@@ -451,8 +464,7 @@ void __switch_to_xtra(struct task_struct *prev_p, struct task_struct *next_p,
+@@ -453,8 +466,7 @@ void __switch_to_xtra(struct task_struct *prev_p, struct task_struct *next_p,
  	if ((tifp ^ tifn) & _TIF_NOCPUID)
  		set_cpuid_faulting(!!(tifn & _TIF_NOCPUID));
  

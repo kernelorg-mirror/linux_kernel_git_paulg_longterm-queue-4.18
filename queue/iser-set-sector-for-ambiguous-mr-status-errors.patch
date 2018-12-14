@@ -1,4 +1,4 @@
-From 24c3456c8d5ee6fc1933ca40f7b4406130682668 Mon Sep 17 00:00:00 2001
+From e48c848de1551de8d81c649096a023ec2fdd25de Mon Sep 17 00:00:00 2001
 From: Sagi Grimberg <sagi@grimberg.me>
 Date: Wed, 14 Nov 2018 10:17:01 -0800
 Subject: [PATCH] iser: set sector for ambiguous mr status errors
@@ -14,12 +14,13 @@ Cc: <stable@vger.kernel.org>
 Reported-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Sagi Grimberg <sagi@grimberg.me>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/iser/iser_verbs.c b/drivers/infiniband/ulp/iser/iser_verbs.c
-index 946b623ba5eb..4ff3d98fa6a4 100644
+index 616d978cbf2b..f18d29066848 100644
 --- a/drivers/infiniband/ulp/iser/iser_verbs.c
 +++ b/drivers/infiniband/ulp/iser/iser_verbs.c
-@@ -1124,7 +1124,9 @@ u8 iser_check_task_pi_status(struct iscsi_iser_task *iser_task,
+@@ -1123,7 +1123,9 @@ u8 iser_check_task_pi_status(struct iscsi_iser_task *iser_task,
  					 IB_MR_CHECK_SIG_STATUS, &mr_status);
  		if (ret) {
  			pr_err("ib_check_mr_status failed, ret %d\n", ret);
@@ -30,7 +31,7 @@ index 946b623ba5eb..4ff3d98fa6a4 100644
  		}
  
  		if (mr_status.fail_status & IB_MR_CHECK_SIG_STATUS) {
-@@ -1152,9 +1154,6 @@ u8 iser_check_task_pi_status(struct iscsi_iser_task *iser_task,
+@@ -1151,9 +1153,6 @@ u8 iser_check_task_pi_status(struct iscsi_iser_task *iser_task,
  	}
  
  	return 0;

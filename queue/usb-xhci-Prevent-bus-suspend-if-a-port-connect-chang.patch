@@ -1,4 +1,4 @@
-From 2f31a67f01a8beb22cae754c53522cb61a005750 Mon Sep 17 00:00:00 2001
+From dfdd0bb18855b0053020a59c7aaf2fd806247cf7 Mon Sep 17 00:00:00 2001
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 Date: Thu, 15 Nov 2018 11:38:41 +0200
 Subject: [PATCH] usb: xhci: Prevent bus suspend if a port connect change or
@@ -33,9 +33,10 @@ changes and only write them in the end if suspend can proceed
 Cc: stable@vger.kernel.org
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-hub.c b/drivers/usb/host/xhci-hub.c
-index da98a11244e2..94aca1b5ac8a 100644
+index 7abc8dd47a7f..c242aefab143 100644
 --- a/drivers/usb/host/xhci-hub.c
 +++ b/drivers/usb/host/xhci-hub.c
 @@ -1474,15 +1474,18 @@ int xhci_bus_suspend(struct usb_hcd *hcd)

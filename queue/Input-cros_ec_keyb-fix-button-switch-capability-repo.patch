@@ -1,4 +1,4 @@
-From ac5722c1643a2fb75224c79b578214956d34f989 Mon Sep 17 00:00:00 2001
+From 1a3d8e31466fa37a3679a9b67e8359dd0fc17f1a Mon Sep 17 00:00:00 2001
 From: Brian Norris <briannorris@chromium.org>
 Date: Mon, 12 Nov 2018 11:23:39 -0800
 Subject: [PATCH] Input: cros_ec_keyb - fix button/switch capability reports
@@ -31,12 +31,13 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Brian Norris <briannorris@chromium.org>
 Reviewed-by: Heiko Stuebner <heiko@sntech.de>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/keyboard/cros_ec_keyb.c b/drivers/input/keyboard/cros_ec_keyb.c
-index 81be6f781f0b..d56001181598 100644
+index 489ddd37bd4e..835f86dcd99b 100644
 --- a/drivers/input/keyboard/cros_ec_keyb.c
 +++ b/drivers/input/keyboard/cros_ec_keyb.c
-@@ -493,7 +493,8 @@ static int cros_ec_keyb_register_bs(struct cros_ec_keyb *ckdev)
+@@ -514,7 +514,8 @@ static int cros_ec_keyb_register_bs(struct cros_ec_keyb *ckdev)
  	for (i = 0; i < ARRAY_SIZE(cros_ec_keyb_bs); i++) {
  		const struct cros_ec_bs_map *map = &cros_ec_keyb_bs[i];
  

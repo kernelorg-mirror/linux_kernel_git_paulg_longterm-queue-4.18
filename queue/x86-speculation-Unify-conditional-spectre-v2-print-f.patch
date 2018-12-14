@@ -1,4 +1,4 @@
-From 495d470e9828500e0155027f230449ac5e29c025 Mon Sep 17 00:00:00 2001
+From 72e1bb42ebd33ce6609de84bd09a35a7d8845fd0 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:44 +0100
 Subject: [PATCH] x86/speculation: Unify conditional spectre v2 print functions
@@ -31,9 +31,10 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185004.986890749@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 9279cbabe16e..4f5a6319dca6 100644
+index e67945606a51..6aa2929fdaed 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -257,15 +257,9 @@ static const struct {
@@ -54,7 +55,7 @@ index 9279cbabe16e..4f5a6319dca6 100644
  		pr_info("%s selected on command line.\n", reason);
  }
  
-@@ -309,11 +303,8 @@ static enum spectre_v2_mitigation_cmd __init spectre_v2_parse_cmdline(void)
+@@ -308,11 +302,8 @@ static enum spectre_v2_mitigation_cmd __init spectre_v2_parse_cmdline(void)
  		return SPECTRE_V2_CMD_AUTO;
  	}
  

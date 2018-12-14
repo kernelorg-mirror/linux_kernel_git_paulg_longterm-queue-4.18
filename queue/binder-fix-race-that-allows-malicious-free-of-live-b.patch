@@ -1,4 +1,4 @@
-From 1de9c87e1a5de793cc039bbcc73ba058e9cac049 Mon Sep 17 00:00:00 2001
+From e29becde75442417ceb7802f97fb5650b6bb4571 Mon Sep 17 00:00:00 2001
 From: Todd Kjos <tkjos@android.com>
 Date: Tue, 6 Nov 2018 15:55:32 -0800
 Subject: [PATCH] binder: fix race that allows malicious free of live buffer

@@ -1,4 +1,4 @@
-From 7d35baa4e9ec4b717bc0e58a39cdb6a1c50f5465 Mon Sep 17 00:00:00 2001
+From a1f5f57001eb42838ce25b407a5bbf849acaaad0 Mon Sep 17 00:00:00 2001
 From: Mathias Kresin <dev@kresin.me>
 Date: Mon, 26 Nov 2018 11:25:40 +0100
 Subject: [PATCH] MIPS: ralink: Fix mt7620 nd_sd pinmux
@@ -20,6 +20,7 @@ Cc: James Hogan <jhogan@kernel.org>
 Cc: linux-mips@linux-mips.org
 Cc: linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org # v3.18+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/ralink/mt7620.c b/arch/mips/ralink/mt7620.c
 index 41b71c4352c2..c1ce6f43642b 100644

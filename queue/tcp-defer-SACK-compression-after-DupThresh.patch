@@ -1,4 +1,4 @@
-From 86de5921a3d5dd246df661e09bdd0a6131b39ae3 Mon Sep 17 00:00:00 2001
+From ef254969bdaaea8619905c7ec8e405082b1c64f5 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Tue, 20 Nov 2018 05:53:59 -0800
 Subject: [PATCH] tcp: defer SACK compression after DupThresh
@@ -45,12 +45,13 @@ Tested-by: Jean-Louis Dupond <jean-louis@dupond.be>
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Acked-by: Neal Cardwell <ncardwell@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/tcp.h b/include/linux/tcp.h
-index 8ed77bb4ed86..a9b0280687d5 100644
+index 72705eaf4b84..450c1515d0e6 100644
 --- a/include/linux/tcp.h
 +++ b/include/linux/tcp.h
-@@ -196,6 +196,7 @@ struct tcp_sock {
+@@ -190,6 +190,7 @@ struct tcp_sock {
  	u32	rcv_tstamp;	/* timestamp of last received ACK (for keepalives) */
  	u32	lsndtime;	/* timestamp of last sent data packet (for restart window) */
  	u32	last_oow_ack_time;  /* timestamp of last out-of-window ACK */
@@ -59,10 +60,10 @@ index 8ed77bb4ed86..a9b0280687d5 100644
  	u32	tsoffset;	/* timestamp offset */
  
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index e695584bb33f..1e37c1388189 100644
+index fea8745699c3..73dbf2096b35 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
-@@ -4268,7 +4268,7 @@ static void tcp_sack_new_ofo_skb(struct sock *sk, u32 seq, u32 end_seq)
+@@ -4270,7 +4270,7 @@ static void tcp_sack_new_ofo_skb(struct sock *sk, u32 seq, u32 end_seq)
  	 * If the sack array is full, forget about the last one.
  	 */
  	if (this_sack >= TCP_NUM_SACKS) {
@@ -71,7 +72,7 @@ index e695584bb33f..1e37c1388189 100644
  			tcp_send_ack(sk);
  		this_sack--;
  		tp->rx_opt.num_sacks--;
-@@ -5189,7 +5189,17 @@ static void __tcp_ack_snd_check(struct sock *sk, int ofo_possible)
+@@ -5169,7 +5169,17 @@ static void __tcp_ack_snd_check(struct sock *sk, int ofo_possible)
  	if (!tcp_is_sack(tp) ||
  	    tp->compressed_ack >= sock_net(sk)->ipv4.sysctl_tcp_comp_sack_nr)
  		goto send_now;
@@ -91,10 +92,10 @@ index e695584bb33f..1e37c1388189 100644
  	if (hrtimer_is_queued(&tp->compressed_ack_timer))
  		return;
 diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index 9c34b97d365d..3f510cad0b3e 100644
+index c4172c1fb198..55bbd6846caf 100644
 --- a/net/ipv4/tcp_output.c
 +++ b/net/ipv4/tcp_output.c
-@@ -180,10 +180,10 @@ static inline void tcp_event_ack_sent(struct sock *sk, unsigned int pkts,
+@@ -165,10 +165,10 @@ static inline void tcp_event_ack_sent(struct sock *sk, unsigned int pkts,
  {
  	struct tcp_sock *tp = tcp_sk(sk);
  
@@ -109,10 +110,10 @@ index 9c34b97d365d..3f510cad0b3e 100644
  			__sock_put(sk);
  	}
 diff --git a/net/ipv4/tcp_timer.c b/net/ipv4/tcp_timer.c
-index 676020663ce8..5f8b6d3cd855 100644
+index 3b3611729928..3e078f39a1ca 100644
 --- a/net/ipv4/tcp_timer.c
 +++ b/net/ipv4/tcp_timer.c
-@@ -740,7 +740,7 @@ static enum hrtimer_restart tcp_compressed_ack_kick(struct hrtimer *timer)
+@@ -715,7 +715,7 @@ static enum hrtimer_restart tcp_compressed_ack_kick(struct hrtimer *timer)
  
  	bh_lock_sock(sk);
  	if (!sock_owned_by_user(sk)) {

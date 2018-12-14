@@ -1,4 +1,4 @@
-From 55a974021ec952ee460dc31ca08722158639de72 Mon Sep 17 00:00:00 2001
+From b40173d0e19152c24b4f2a39a824ed088df50206 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:56 +0100
 Subject: [PATCH] x86/speculation: Provide IBPB always command line options
@@ -34,12 +34,13 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185006.144047038@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index f405281bb202..05a252e5178d 100644
+index c31e539195fc..736911e36d4c 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -4241,11 +4241,23 @@
+@@ -4147,11 +4147,23 @@
  				  per thread.  The mitigation control state
  				  is inherited on fork.
  
@@ -64,7 +65,7 @@ index f405281bb202..05a252e5178d 100644
  				  the available CPU features and vulnerability.
  
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index c9e304960534..500278f5308e 100644
+index c646fbc72aac..eec398805101 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -256,7 +256,9 @@ enum spectre_v2_user_cmd {

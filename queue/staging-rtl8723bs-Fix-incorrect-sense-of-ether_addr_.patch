@@ -1,4 +1,4 @@
-From c948c6915b620f075496846df8d4487ee0c56121 Mon Sep 17 00:00:00 2001
+From f99ffc1e5a8af9b6713d08b13d37ae854c92316b Mon Sep 17 00:00:00 2001
 From: Larry Finger <Larry.Finger@lwfinger.net>
 Date: Tue, 6 Nov 2018 21:33:14 -0600
 Subject: [PATCH] staging: rtl8723bs: Fix incorrect sense of ether_addr_equal
@@ -21,6 +21,7 @@ Cc: u.srikant.patnaik@gmail.com
 Reported-and-tested-by: youling257 <youling257@gmail.com>
 Signed-off-by: Larry Finger <Larry.Finger@lwfinger.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/rtl8723bs/hal/rtl8723bs_recv.c b/drivers/staging/rtl8723bs/hal/rtl8723bs_recv.c
 index 85077947b9b8..85aba8a503cd 100644

@@ -1,4 +1,4 @@
-From 41e817bca3acd3980efe5dd7d28af0e6f4ab9247 Mon Sep 17 00:00:00 2001
+From 6b7ffa630cece5016c4b9fa4b3ccdc335de4a63a Mon Sep 17 00:00:00 2001
 From: Maximilian Heyne <mheyne@amazon.de>
 Date: Fri, 30 Nov 2018 08:35:14 -0700
 Subject: [PATCH] fs: fix lost error code in dio_complete
@@ -33,9 +33,10 @@ CC: Amit Shah <aams@amazon.de>
 CC: David Woodhouse <dwmw@amazon.co.uk>
 CC: stable@vger.kernel.org
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/direct-io.c b/fs/direct-io.c
-index 722d17c88edb..41a0e97252ae 100644
+index 093fb54cd316..199146036093 100644
 --- a/fs/direct-io.c
 +++ b/fs/direct-io.c
 @@ -325,8 +325,8 @@ static ssize_t dio_complete(struct dio *dio, ssize_t ret, unsigned int flags)

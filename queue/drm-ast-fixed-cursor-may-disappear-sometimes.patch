@@ -1,4 +1,4 @@
-From 7989b9ee8bafe5cc625381dd0c3c4586de27ca26 Mon Sep 17 00:00:00 2001
+From dd9305efe5e17e53292c7f8f8ef82b2a027162f4 Mon Sep 17 00:00:00 2001
 From: "Y.C. Chen" <yc_chen@aspeedtech.com>
 Date: Tue, 30 Oct 2018 11:34:46 +0800
 Subject: [PATCH] drm/ast: fixed cursor may disappear sometimes
@@ -9,9 +9,10 @@ Signed-off-by: Y.C. Chen <yc_chen@aspeedtech.com>
 Cc: <stable@vger.kernel.org>
 Reviewed-by: Dave Airlie <airlied@redhat.com>
 Signed-off-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/ast/ast_mode.c b/drivers/gpu/drm/ast/ast_mode.c
-index f06aae7701ed..7c6ac3cadb6b 100644
+index 29e9616d29e9..5ae1189f56ce 100644
 --- a/drivers/gpu/drm/ast/ast_mode.c
 +++ b/drivers/gpu/drm/ast/ast_mode.c
 @@ -1255,7 +1255,7 @@ static int ast_cursor_move(struct drm_crtc *crtc,

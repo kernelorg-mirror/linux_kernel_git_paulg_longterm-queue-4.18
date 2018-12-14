@@ -1,4 +1,4 @@
-From 9bde0afb7a906f1dabdba37162551565740b862d Mon Sep 17 00:00:00 2001
+From 50d5bfb56cce90fee6942ad853c25cb49c4d8756 Mon Sep 17 00:00:00 2001
 From: Xulin Sun <xulin.sun@windriver.com>
 Date: Tue, 6 Nov 2018 16:42:19 +0800
 Subject: [PATCH] rtc: pcf2127: fix a kmemleak caused in
@@ -32,12 +32,13 @@ unreferenced object 0xffff80231e7dba80 (size 64):
 
 Signed-off-by: Xulin Sun <xulin.sun@windriver.com>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/rtc/rtc-pcf2127.c b/drivers/rtc/rtc-pcf2127.c
-index 9f99a0966550..7cb786d76e3c 100644
+index e83be1852c2f..598e56eddbd1 100644
 --- a/drivers/rtc/rtc-pcf2127.c
 +++ b/drivers/rtc/rtc-pcf2127.c
-@@ -303,6 +303,9 @@ static int pcf2127_i2c_gather_write(void *context,
+@@ -248,6 +248,9 @@ static int pcf2127_i2c_gather_write(void *context,
  	memcpy(buf + 1, val, val_size);
  
  	ret = i2c_master_send(client, buf, val_size + 1);

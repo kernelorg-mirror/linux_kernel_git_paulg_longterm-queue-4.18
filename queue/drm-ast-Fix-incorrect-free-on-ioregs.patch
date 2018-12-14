@@ -1,4 +1,4 @@
-From dc25ab067645eabd037f1a23d49a666f9e0b8c68 Mon Sep 17 00:00:00 2001
+From bac3d472746206831d7e4c47e1d46795bf5f9b34 Mon Sep 17 00:00:00 2001
 From: Sam Bobroff <sbobroff@linux.ibm.com>
 Date: Mon, 5 Nov 2018 16:57:47 +1100
 Subject: [PATCH] drm/ast: Fix incorrect free on ioregs
@@ -16,6 +16,7 @@ Fixes: 0dd68309b9c5 ("drm/ast: Try to use MMIO registers when PIO isn't supporte
 Signed-off-by: Sam Bobroff <sbobroff@linux.ibm.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/ast/ast_main.c b/drivers/gpu/drm/ast/ast_main.c
 index dac355812adc..373700c05a00 100644

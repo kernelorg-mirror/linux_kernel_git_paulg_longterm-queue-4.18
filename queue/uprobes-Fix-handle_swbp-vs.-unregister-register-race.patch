@@ -1,4 +1,4 @@
-From 09d3f015d1e1b4fee7e9bbdcf54201d239393391 Mon Sep 17 00:00:00 2001
+From f95c83bc6642551b8285d8d251537d7798796f7c Mon Sep 17 00:00:00 2001
 From: Andrea Parri <andrea.parri@amarulasolutions.com>
 Date: Thu, 22 Nov 2018 17:10:31 +0100
 Subject: [PATCH] uprobes: Fix handle_swbp() vs. unregister() + register() race
@@ -39,12 +39,13 @@ Cc: stable@kernel.org
 Fixes: 142b18ddc8143 ("uprobes: Fix handle_swbp() vs unregister() + register() race")
 Link: http://lkml.kernel.org/r/20181122161031.15179-1-andrea.parri@amarulasolutions.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-index 96d4bee83489..322e97bbb437 100644
+index ccc579a7d32e..d58b15bd3190 100644
 --- a/kernel/events/uprobes.c
 +++ b/kernel/events/uprobes.c
-@@ -829,7 +829,7 @@ static int prepare_uprobe(struct uprobe *uprobe, struct file *file,
+@@ -615,7 +615,7 @@ static int prepare_uprobe(struct uprobe *uprobe, struct file *file,
  	BUG_ON((uprobe->offset & ~PAGE_MASK) +
  			UPROBE_SWBP_INSN_SIZE > PAGE_SIZE);
  
@@ -53,7 +54,7 @@ index 96d4bee83489..322e97bbb437 100644
  	set_bit(UPROBE_COPY_INSN, &uprobe->flags);
  
   out:
-@@ -2178,10 +2178,18 @@ static void handle_swbp(struct pt_regs *regs)
+@@ -1910,10 +1910,18 @@ static void handle_swbp(struct pt_regs *regs)
  	 * After we hit the bp, _unregister + _register can install the
  	 * new and not-yet-analyzed uprobe at the same address, restart.
  	 */

@@ -1,4 +1,4 @@
-From 22454b79e6de05fa61a2a72d00d2eed798abbb75 Mon Sep 17 00:00:00 2001
+From 4fc95293ff5277bd95b9c847e95b0a61dbba44db Mon Sep 17 00:00:00 2001
 From: Dennis Wassenberg <dennis.wassenberg@secunet.com>
 Date: Tue, 13 Nov 2018 14:40:34 +0100
 Subject: [PATCH] usb: core: Fix hub port connection events lost
@@ -24,12 +24,13 @@ Signed-off-by: Dennis Wassenberg <dennis.wassenberg@secunet.com>
 Acked-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index d9bd7576786a..0f9381b69a3b 100644
+index 16a592c73876..a92f247a5c8e 100644
 --- a/drivers/usb/core/hub.c
 +++ b/drivers/usb/core/hub.c
-@@ -2850,7 +2850,9 @@ static int hub_port_reset(struct usb_hub *hub, int port1,
+@@ -2847,7 +2847,9 @@ static int hub_port_reset(struct usb_hub *hub, int port1,
  					USB_PORT_FEAT_C_BH_PORT_RESET);
  			usb_clear_port_feature(hub->hdev, port1,
  					USB_PORT_FEAT_C_PORT_LINK_STATE);

@@ -1,4 +1,4 @@
-From cb5d21946d2a2f4687c482ab4604af1d29dac35a Mon Sep 17 00:00:00 2001
+From df34f6d843ddcf36d8f157e996af4ad7fde4be6c Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Date: Thu, 15 Nov 2018 15:03:24 -0800
 Subject: [PATCH] MAINTAINERS: Add Sasha as a stable branch maintainer
@@ -12,12 +12,13 @@ he really signed up for :)
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Acked-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 0abecc528dac..a46c1aa82398 100644
+index 544cac829cf4..7dfe1bb2ac16 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -14078,6 +14078,7 @@ F:	Documentation/devicetree/bindings/iio/proximity/vl53l0x.txt
+@@ -13479,6 +13479,7 @@ F:	drivers/i2c/busses/i2c-stm32*
  
  STABLE BRANCH
  M:	Greg Kroah-Hartman <gregkh@linuxfoundation.org>

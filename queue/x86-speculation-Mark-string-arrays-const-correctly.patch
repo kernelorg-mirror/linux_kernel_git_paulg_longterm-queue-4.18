@@ -1,4 +1,4 @@
-From 8770709f411763884535662744a3786a1806afd3 Mon Sep 17 00:00:00 2001
+From c323059b10218d1bbf3799d7db16a94216bb05a7 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:42 +0100
 Subject: [PATCH] x86/speculation: Mark string arrays const correctly
@@ -33,9 +33,10 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185004.800018931@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index c9542b9fb329..4fcbccb16200 100644
+index 345010748486..5bb248d906ef 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -237,7 +237,7 @@ enum spectre_v2_mitigation_cmd {
@@ -47,7 +48,7 @@ index c9542b9fb329..4fcbccb16200 100644
  	[SPECTRE_V2_NONE]			= "Vulnerable",
  	[SPECTRE_V2_RETPOLINE_GENERIC]		= "Mitigation: Full generic retpoline",
  	[SPECTRE_V2_RETPOLINE_AMD]		= "Mitigation: Full AMD retpoline",
-@@ -476,7 +476,7 @@ enum ssb_mitigation_cmd {
+@@ -474,7 +474,7 @@ enum ssb_mitigation_cmd {
  	SPEC_STORE_BYPASS_CMD_SECCOMP,
  };
  
@@ -56,7 +57,7 @@ index c9542b9fb329..4fcbccb16200 100644
  	[SPEC_STORE_BYPASS_NONE]	= "Vulnerable",
  	[SPEC_STORE_BYPASS_DISABLE]	= "Mitigation: Speculative Store Bypass disabled",
  	[SPEC_STORE_BYPASS_PRCTL]	= "Mitigation: Speculative Store Bypass disabled via prctl",
-@@ -816,7 +816,7 @@ early_param("l1tf", l1tf_cmdline);
+@@ -814,7 +814,7 @@ early_param("l1tf", l1tf_cmdline);
  #define L1TF_DEFAULT_MSG "Mitigation: PTE Inversion"
  
  #if IS_ENABLED(CONFIG_KVM_INTEL)

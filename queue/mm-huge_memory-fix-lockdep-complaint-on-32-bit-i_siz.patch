@@ -1,4 +1,4 @@
-From 006d3ff27e884f80bd7d306b041afc415f63598f Mon Sep 17 00:00:00 2001
+From bd8bf00b8c7b033438a4b9bed904d60887f8bdd2 Mon Sep 17 00:00:00 2001
 From: Hugh Dickins <hughd@google.com>
 Date: Fri, 30 Nov 2018 14:10:21 -0800
 Subject: [PATCH] mm/huge_memory: fix lockdep complaint on 32-bit i_size_read()
@@ -25,12 +25,13 @@ Cc: Matthew Wilcox <willy@infradead.org>
 Cc: <stable@vger.kernel.org>	[4.8+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index cef2c256e7c4..622cced74fd9 100644
+index b004a025305c..eda71c78706b 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -2439,12 +2439,11 @@ static void __split_huge_page_tail(struct page *head, int tail,
+@@ -2408,12 +2408,11 @@ static void __split_huge_page_tail(struct page *head, int tail,
  }
  
  static void __split_huge_page(struct page *page, struct list_head *list,
@@ -44,7 +45,7 @@ index cef2c256e7c4..622cced74fd9 100644
  	int i;
  
  	lruvec = mem_cgroup_page_lruvec(head, zone->zone_pgdat);
-@@ -2452,9 +2451,6 @@ static void __split_huge_page(struct page *page, struct list_head *list,
+@@ -2421,9 +2420,6 @@ static void __split_huge_page(struct page *page, struct list_head *list,
  	/* complete memcg works before add pages to LRU */
  	mem_cgroup_split_huge_fixup(head);
  
@@ -54,7 +55,7 @@ index cef2c256e7c4..622cced74fd9 100644
  	for (i = HPAGE_PMD_NR - 1; i >= 1; i--) {
  		__split_huge_page_tail(head, i, lruvec, list);
  		/* Some pages can be beyond i_size: drop them from page cache */
-@@ -2626,6 +2622,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
+@@ -2595,6 +2591,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
  	int count, mapcount, extra_pins, ret;
  	bool mlocked;
  	unsigned long flags;
@@ -62,7 +63,7 @@ index cef2c256e7c4..622cced74fd9 100644
  
  	VM_BUG_ON_PAGE(is_huge_zero_page(page), page);
  	VM_BUG_ON_PAGE(!PageLocked(page), page);
-@@ -2648,6 +2645,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
+@@ -2617,6 +2614,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
  			ret = -EBUSY;
  			goto out;
  		}
@@ -70,7 +71,7 @@ index cef2c256e7c4..622cced74fd9 100644
  		mapping = NULL;
  		anon_vma_lock_write(anon_vma);
  	} else {
-@@ -2661,6 +2659,15 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
+@@ -2630,6 +2628,15 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
  
  		anon_vma = NULL;
  		i_mmap_lock_read(mapping);
@@ -86,7 +87,7 @@ index cef2c256e7c4..622cced74fd9 100644
  	}
  
  	/*
-@@ -2707,7 +2714,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
+@@ -2679,7 +2686,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
  		if (mapping)
  			__dec_node_page_state(page, NR_SHMEM_THPS);
  		spin_unlock(&pgdata->split_queue_lock);

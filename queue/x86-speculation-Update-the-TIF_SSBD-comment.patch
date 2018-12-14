@@ -1,4 +1,4 @@
-From 8eb729b77faf83ac4c1f363a9ad68d042415f24c Mon Sep 17 00:00:00 2001
+From cefe669ff61642c1febfb007681c4b3644b6b4c4 Mon Sep 17 00:00:00 2001
 From: Tim Chen <tim.c.chen@linux.intel.com>
 Date: Sun, 25 Nov 2018 19:33:29 +0100
 Subject: [PATCH] x86/speculation: Update the TIF_SSBD comment
@@ -31,6 +31,7 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185003.593893901@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/thread_info.h b/arch/x86/include/asm/thread_info.h
 index 2ff2a30a264f..523c69efc38a 100644

@@ -1,4 +1,4 @@
-From 173d9d9fd3ddae84c110fea8aedf1f26af6be9ec Mon Sep 17 00:00:00 2001
+From faac93dffb6ab6c50200ba13ad7fa5d51cee1199 Mon Sep 17 00:00:00 2001
 From: Hugh Dickins <hughd@google.com>
 Date: Fri, 30 Nov 2018 14:10:16 -0800
 Subject: [PATCH] mm/huge_memory: splitting set mapping+index before unfreeze
@@ -31,12 +31,13 @@ Cc: Matthew Wilcox <willy@infradead.org>
 Cc: <stable@vger.kernel.org>	[4.8+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 30100fac2341..cef2c256e7c4 100644
+index 88501e7495ed..b004a025305c 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -2402,6 +2402,12 @@ static void __split_huge_page_tail(struct page *head, int tail,
+@@ -2371,6 +2371,12 @@ static void __split_huge_page_tail(struct page *head, int tail,
  			 (1L << PG_unevictable) |
  			 (1L << PG_dirty)));
  
@@ -49,7 +50,7 @@ index 30100fac2341..cef2c256e7c4 100644
  	/* Page flags must be visible before we make the page non-compound. */
  	smp_wmb();
  
-@@ -2422,12 +2428,6 @@ static void __split_huge_page_tail(struct page *head, int tail,
+@@ -2391,12 +2397,6 @@ static void __split_huge_page_tail(struct page *head, int tail,
  	if (page_is_idle(head))
  		set_page_idle(page_tail);
  

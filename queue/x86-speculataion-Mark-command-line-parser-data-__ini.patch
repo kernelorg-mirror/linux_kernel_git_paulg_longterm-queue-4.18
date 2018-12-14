@@ -1,4 +1,4 @@
-From 30ba72a990f5096ae08f284de17986461efcc408 Mon Sep 17 00:00:00 2001
+From 32253cdd46ffce274bb6fa3f7fe19f9150f7569b Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:43 +0100
 Subject: [PATCH] x86/speculataion: Mark command line parser data __initdata
@@ -30,9 +30,10 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185004.893886356@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 4fcbccb16200..9279cbabe16e 100644
+index 5bb248d906ef..e67945606a51 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -248,7 +248,7 @@ static const struct {
@@ -44,7 +45,7 @@ index 4fcbccb16200..9279cbabe16e 100644
  	{ "off",		SPECTRE_V2_CMD_NONE,		  false },
  	{ "on",			SPECTRE_V2_CMD_FORCE,		  true  },
  	{ "retpoline",		SPECTRE_V2_CMD_RETPOLINE,	  false },
-@@ -486,7 +486,7 @@ static const char * const ssb_strings[] = {
+@@ -484,7 +484,7 @@ static const char * const ssb_strings[] = {
  static const struct {
  	const char *option;
  	enum ssb_mitigation_cmd cmd;

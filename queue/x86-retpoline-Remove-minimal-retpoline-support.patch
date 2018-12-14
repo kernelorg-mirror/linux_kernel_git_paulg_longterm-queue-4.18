@@ -1,4 +1,4 @@
-From e725e17f397ff021453667d1a486c75ecda73995 Mon Sep 17 00:00:00 2001
+From 6df08288a5a19e024d39e036534c2661a1c1e9b2 Mon Sep 17 00:00:00 2001
 From: Zhenzhong Duan <zhenzhong.duan@oracle.com>
 Date: Fri, 2 Nov 2018 01:45:41 -0700
 Subject: [PATCH] x86/retpoline: Remove minimal retpoline support
@@ -19,6 +19,7 @@ Cc: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Cc: <srinivas.eeda@oracle.com>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/f06f0a89-5587-45db-8ed2-0a9d6638d5c0@default
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
 index f3aacbb6ce6b..1e593d4120d6 100644

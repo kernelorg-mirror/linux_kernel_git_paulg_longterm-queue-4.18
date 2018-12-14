@@ -1,4 +1,4 @@
-From ca0246bb97c23da9d267c2107c07fb77e38205c9 Mon Sep 17 00:00:00 2001
+From d2e67d3ae9c275d97ea854984a3c7ff438b27beb Mon Sep 17 00:00:00 2001
 From: Vitaly Wool <vitalywool@gmail.com>
 Date: Fri, 16 Nov 2018 15:07:56 -0800
 Subject: [PATCH] z3fold: fix possible reclaim races
@@ -26,6 +26,7 @@ Reported-by-by: Jongseok Kim <ks77sj@gmail.com>
 Reviewed-by: Snild Dolkow <snild@sony.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/z3fold.c b/mm/z3fold.c
 index 4b366d181f35..aee9b0b8d907 100644

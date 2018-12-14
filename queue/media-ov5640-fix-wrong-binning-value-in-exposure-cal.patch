@@ -1,4 +1,4 @@
-From 559427180a011677cc29a523786cc89628af3988 Mon Sep 17 00:00:00 2001
+From 0696ab846193b74981795b00b1fd401d3f02feca Mon Sep 17 00:00:00 2001
 From: Hugues Fruchet <hugues.fruchet@st.com>
 Date: Tue, 11 Sep 2018 09:48:19 -0400
 Subject: [PATCH] media: ov5640: fix wrong binning value in exposure
@@ -16,6 +16,7 @@ Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Reviewed-by: Jacopo Mondi <jacopo@jmondi.org>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/ov5640.c b/drivers/media/i2c/ov5640.c
 index 8a7dbe2c5e96..06b4860e20a5 100644

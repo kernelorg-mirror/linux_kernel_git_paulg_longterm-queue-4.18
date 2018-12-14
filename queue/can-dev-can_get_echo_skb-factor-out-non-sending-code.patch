@@ -1,4 +1,4 @@
-From a4310fa2f24687888ce80fdb0e88583561a23700 Mon Sep 17 00:00:00 2001
+From cd7781eab35cc971438e0d3ac168697ba934840a Mon Sep 17 00:00:00 2001
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 Date: Wed, 31 Oct 2018 10:37:46 +0100
 Subject: [PATCH] can: dev: can_get_echo_skb(): factor out non sending code to
@@ -12,9 +12,10 @@ an upcoming patch.
 
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/dev.c b/drivers/net/can/dev.c
-index 49163570a63a..80530ab37b1e 100644
+index 3c71f1cb205f..2a6d0980635e 100644
 --- a/drivers/net/can/dev.c
 +++ b/drivers/net/can/dev.c
 @@ -477,14 +477,7 @@ void can_put_echo_skb(struct sk_buff *skb, struct net_device *dev,
@@ -72,10 +73,10 @@ index 49163570a63a..80530ab37b1e 100644
  EXPORT_SYMBOL_GPL(can_get_echo_skb);
  
 diff --git a/include/linux/can/dev.h b/include/linux/can/dev.h
-index a83e1f632eb7..f01623aef2f7 100644
+index 055aaf5ed9af..1b2dacde8dd5 100644
 --- a/include/linux/can/dev.h
 +++ b/include/linux/can/dev.h
-@@ -169,6 +169,7 @@ void can_change_state(struct net_device *dev, struct can_frame *cf,
+@@ -164,6 +164,7 @@ void can_change_state(struct net_device *dev, struct can_frame *cf,
  
  void can_put_echo_skb(struct sk_buff *skb, struct net_device *dev,
  		      unsigned int idx);

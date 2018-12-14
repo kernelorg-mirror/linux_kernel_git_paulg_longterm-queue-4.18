@@ -1,4 +1,4 @@
-From 65766ee0bf7fe8b3be80e2e1c3ef54ad59b29476 Mon Sep 17 00:00:00 2001
+From 136c75d9aeb7f5484dd87f501fa86e0704c92f17 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Fri, 9 Nov 2018 11:59:45 +0100
 Subject: [PATCH] ALSA: oss: Use kvzalloc() for local buffer allocations
@@ -18,9 +18,10 @@ addressing the possible uninitialized access reported by syzkaller.
 Reported-by: syzbot+1cb36954e127c98dd037@syzkaller.appspotmail.com
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-index f8d4a419f3af..467039b342b5 100644
+index 905a53c1cde5..6826da5bc931 100644
 --- a/sound/core/oss/pcm_oss.c
 +++ b/sound/core/oss/pcm_oss.c
 @@ -1062,8 +1062,8 @@ static int snd_pcm_oss_change_params_locked(struct snd_pcm_substream *substream)
@@ -44,7 +45,7 @@ index f8d4a419f3af..467039b342b5 100644
  #ifdef CONFIG_SND_PCM_OSS_PLUGINS
  	snd_pcm_oss_plugin_clear(substream);
 diff --git a/sound/core/oss/pcm_plugin.c b/sound/core/oss/pcm_plugin.c
-index 141c5f3a9575..31cb2acf8afc 100644
+index 85a56af104bd..617845d4a811 100644
 --- a/sound/core/oss/pcm_plugin.c
 +++ b/sound/core/oss/pcm_plugin.c
 @@ -66,8 +66,8 @@ static int snd_pcm_plugin_alloc(struct snd_pcm_plugin *plugin, snd_pcm_uframes_t

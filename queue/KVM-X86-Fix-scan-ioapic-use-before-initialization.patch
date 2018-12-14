@@ -1,4 +1,4 @@
-From e97f852fd4561e77721bb9a4e0ea9d98305b1e93 Mon Sep 17 00:00:00 2001
+From fccc207c1bcd09d801e2bbad704c619bd3c2d7e1 Mon Sep 17 00:00:00 2001
 From: Wanpeng Li <wanpengli@tencent.com>
 Date: Tue, 20 Nov 2018 16:34:18 +0800
 Subject: [PATCH] KVM: X86: Fix scan ioapic use-before-initialization
@@ -85,12 +85,13 @@ Cc: Wei Wu <ww9210@gmail.com>
 Signed-off-by: Wanpeng Li <wanpengli@tencent.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 5cd5647120f2..64cae03b2c20 100644
+index 4836bd9dfa02..ed5474c46af4 100644
 --- a/arch/x86/kvm/x86.c
 +++ b/arch/x86/kvm/x86.c
-@@ -7455,7 +7455,8 @@ static void vcpu_scan_ioapic(struct kvm_vcpu *vcpu)
+@@ -7226,7 +7226,8 @@ static void vcpu_scan_ioapic(struct kvm_vcpu *vcpu)
  	else {
  		if (vcpu->arch.apicv_active)
  			kvm_x86_ops->sync_pir_to_irr(vcpu);

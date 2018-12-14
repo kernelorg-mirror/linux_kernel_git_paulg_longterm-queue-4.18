@@ -1,4 +1,4 @@
-From e91b162d2868672d06010f34aa83d408db13d3c6 Mon Sep 17 00:00:00 2001
+From 02f77377100a9907493421ed58986e5a204656ca Mon Sep 17 00:00:00 2001
 From: Jerome Brunet <jbrunet@baylibre.com>
 Date: Mon, 29 Oct 2018 16:13:39 +0100
 Subject: [PATCH] pinctrl: meson: fix meson8 ao pull register bits
@@ -12,6 +12,7 @@ through pinconf
 Fixes: 6ac730951104 ("pinctrl: add driver for Amlogic Meson SoCs")
 Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pinctrl/meson/pinctrl-meson8.c b/drivers/pinctrl/meson/pinctrl-meson8.c
 index c6d79315218f..86466173114d 100644

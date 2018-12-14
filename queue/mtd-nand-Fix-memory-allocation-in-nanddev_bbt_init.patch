@@ -1,4 +1,4 @@
-From 40b412897ccb4b98b2cfb2a0aaabed58dd9e2086 Mon Sep 17 00:00:00 2001
+From 708bf14381ec329c5c8b348a83af531b3232e3bb Mon Sep 17 00:00:00 2001
 From: Frieder Schrempf <frieder.schrempf@kontron.de>
 Date: Tue, 27 Nov 2018 07:44:52 +0000
 Subject: [PATCH] mtd: nand: Fix memory allocation in nanddev_bbt_init()
@@ -14,6 +14,7 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.de>
 Acked-by: Miquel Raynal <miquel.raynal@bootlin.com>
 Signed-off-by: Boris Brezillon <boris.brezillon@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mtd/nand/bbt.c b/drivers/mtd/nand/bbt.c
 index 56cde38b92c0..044adf913854 100644

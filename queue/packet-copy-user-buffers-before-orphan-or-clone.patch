@@ -1,4 +1,4 @@
-From 0b7f10bd1df62ca602aa61d1ef0a58fca54a919e Mon Sep 17 00:00:00 2001
+From b51119fc46fdee6c46292548c3519808dfcb1ab8 Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Tue, 20 Nov 2018 13:00:18 -0500
 Subject: [PATCH] packet: copy user buffers before orphan or clone
@@ -36,6 +36,7 @@ Fixes: 69e3c75f4d54 ("net: TX_RING and packet mmap")
 Reported-by: Anand H. Krishnan <anandhkrishnan@gmail.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
 index 610a201126ee..e9317c9e2535 100644

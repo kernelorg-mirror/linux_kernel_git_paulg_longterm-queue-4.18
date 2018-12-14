@@ -1,4 +1,4 @@
-From 7630ffe061993eebe4647b42d2e2230bb0a72ada Mon Sep 17 00:00:00 2001
+From 60833e2ca934239caaf1c0e83fa086b5c79f52fa Mon Sep 17 00:00:00 2001
 From: "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>
 Date: Fri, 26 Oct 2018 15:09:01 -0700
 Subject: [PATCH] mm/memory.c: recheck page table entry with page table lock
@@ -32,6 +32,7 @@ Cc: Eric Dumazet <eric.dumazet@gmail.com>
 Cc: Ido Schimmel <idosch@idosch.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/memory.c b/mm/memory.c
 index f94feec6518d..2ac32dc22dd4 100644

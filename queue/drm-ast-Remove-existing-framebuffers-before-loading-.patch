@@ -1,4 +1,4 @@
-From 5478ad10e7850ce3d8b7056db05ddfa3c9ddad9a Mon Sep 17 00:00:00 2001
+From 57bc25407b0259912fd30ced034a39c82c299319 Mon Sep 17 00:00:00 2001
 From: Thomas Zimmermann <tzimmermann@suse.de>
 Date: Thu, 15 Nov 2018 11:42:16 +0100
 Subject: [PATCH] drm/ast: Remove existing framebuffers before loading driver
@@ -21,6 +21,7 @@ Tested-by: Y.C. Chen <yc_chen@aspeedtech.com>
 Reviewed-by: Jean Delvare <jdelvare@suse.de>
 Tested-by: Jean Delvare <jdelvare@suse.de>
 Signed-off-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/ast/ast_drv.c b/drivers/gpu/drm/ast/ast_drv.c
 index 69dab82a3771..bf589c53b908 100644

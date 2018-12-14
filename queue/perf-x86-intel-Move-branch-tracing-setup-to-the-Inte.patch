@@ -1,4 +1,4 @@
-From ed6101bbf6266ee83e620b19faa7c6ad56bb41ab Mon Sep 17 00:00:00 2001
+From 8370a079f367fed290a5b9ec63265492e23a0955 Mon Sep 17 00:00:00 2001
 From: Jiri Olsa <jolsa@kernel.org>
 Date: Wed, 21 Nov 2018 11:16:10 +0100
 Subject: [PATCH] perf/x86/intel: Move branch tracing setup to the
@@ -23,9 +23,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Vince Weaver <vincent.weaver@maine.edu>
 Link: http://lkml.kernel.org/r/20181121101612.16272-1-jolsa@kernel.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
-index 106911b603bd..374a19712e20 100644
+index dfb2f7c0d019..c8d08da5b308 100644
 --- a/arch/x86/events/core.c
 +++ b/arch/x86/events/core.c
 @@ -438,26 +438,6 @@ int x86_setup_perfctr(struct perf_event *event)
@@ -56,10 +57,10 @@ index 106911b603bd..374a19712e20 100644
  
  	return 0;
 diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index af8bea9d4006..a95079abeb03 100644
+index 86f0c15dcc2d..4778074f5dcd 100644
 --- a/arch/x86/events/intel/core.c
 +++ b/arch/x86/events/intel/core.c
-@@ -3102,6 +3102,41 @@ static unsigned long intel_pmu_large_pebs_flags(struct perf_event *event)
+@@ -2981,6 +2981,41 @@ static unsigned long intel_pmu_large_pebs_flags(struct perf_event *event)
  	return flags;
  }
  
@@ -101,7 +102,7 @@ index af8bea9d4006..a95079abeb03 100644
  static int intel_pmu_hw_config(struct perf_event *event)
  {
  	int ret = x86_pmu_hw_config(event);
-@@ -3109,6 +3144,10 @@ static int intel_pmu_hw_config(struct perf_event *event)
+@@ -2988,6 +3023,10 @@ static int intel_pmu_hw_config(struct perf_event *event)
  	if (ret)
  		return ret;
  
@@ -112,7 +113,7 @@ index af8bea9d4006..a95079abeb03 100644
  	if (event->attr.precise_ip) {
  		if (!event->attr.freq) {
  			event->hw.flags |= PERF_X86_EVENT_AUTO_RELOAD;
-@@ -3600,7 +3639,7 @@ static __initconst const struct x86_pmu core_pmu = {
+@@ -3473,7 +3512,7 @@ static __initconst const struct x86_pmu core_pmu = {
  	.enable_all		= core_pmu_enable_all,
  	.enable			= core_pmu_enable_event,
  	.disable		= x86_pmu_disable_event,

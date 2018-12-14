@@ -1,4 +1,4 @@
-From 38c7b224ce22c25fed04007839edf974bd13439d Mon Sep 17 00:00:00 2001
+From d40dc2ae08328bcd28009ac7a675f73316ca2ad3 Mon Sep 17 00:00:00 2001
 From: Linus Torvalds <torvalds@linux-foundation.org>
 Date: Fri, 30 Nov 2018 14:45:01 -0800
 Subject: [PATCH] unifdef: use memcpy instead of strncpy
@@ -16,6 +16,7 @@ There was a comment about _why_ the code used strncpy - to avoid the
 terminating NUL byte, but memcpy does the same and avoids the warning.
 
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/unifdef.c b/scripts/unifdef.c
 index 7493c0ee51cc..db00e3e30a59 100644

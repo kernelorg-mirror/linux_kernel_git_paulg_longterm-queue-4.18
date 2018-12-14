@@ -1,4 +1,4 @@
-From e7a6994d043a1e31d5b17706a22ce33d2a3e4cdc Mon Sep 17 00:00:00 2001
+From 2f42a3d137135ee2d930fb628d1109d227efc2f9 Mon Sep 17 00:00:00 2001
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 Date: Wed, 31 Oct 2018 14:05:26 +0100
 Subject: [PATCH] can: dev: __can_get_echo_skb(): Don't crash the kernel if
@@ -12,9 +12,10 @@ try to recover.
 
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/dev.c b/drivers/net/can/dev.c
-index 46cc5fec4043..c05e4d50d43d 100644
+index 6223feb69b4a..bc1ff81f5042 100644
 --- a/drivers/net/can/dev.c
 +++ b/drivers/net/can/dev.c
 @@ -481,7 +481,11 @@ struct sk_buff *__can_get_echo_skb(struct net_device *dev, unsigned int idx, u8

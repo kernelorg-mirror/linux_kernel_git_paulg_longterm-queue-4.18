@@ -1,4 +1,4 @@
-From ef3a61406618291c46da168ff91acaa28d85944c Mon Sep 17 00:00:00 2001
+From 8f04eb5224e19503c7c04f6c7eab14a5483377bc Mon Sep 17 00:00:00 2001
 From: Olof Johansson <olof@lixom.net>
 Date: Tue, 30 Oct 2018 23:47:09 -0700
 Subject: [PATCH] RISC-V: Silence some module warnings on 32-bit
@@ -28,6 +28,7 @@ arch/riscv/kernel/module.c:236:23: note: format string is defined here
 
 Signed-off-by: Olof Johansson <olof@lixom.net>
 Signed-off-by: Palmer Dabbelt <palmer@sifive.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/riscv/kernel/module.c b/arch/riscv/kernel/module.c
 index 3303ed2cd419..7dd308129b40 100644

@@ -1,4 +1,4 @@
-From 0145b50566e7de5637e80ecba96c7f0e6fff1aad Mon Sep 17 00:00:00 2001
+From a78d5227f32dc800fb46a05eefddc74f8ced9b7c Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Wed, 31 Oct 2018 15:20:05 +0100
 Subject: [PATCH] iio/hid-sensors: Fix IIO_CHAN_INFO_RAW returning wrong values
@@ -21,6 +21,7 @@ Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 Acked-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-sensor-custom.c b/drivers/hid/hid-sensor-custom.c
 index e8a114157f87..bb012bc032e0 100644

@@ -1,4 +1,4 @@
-From 39eb456dacb543de90d3bc6a8e0ac5cf51ac475e Mon Sep 17 00:00:00 2001
+From 57ea2f665579408dfd17c5b34b90accf3e0dbb30 Mon Sep 17 00:00:00 2001
 From: "Steven Rostedt (VMware)" <rostedt@goodmis.org>
 Date: Mon, 19 Nov 2018 08:07:12 -0500
 Subject: [PATCH] function_graph: Use new curr_ret_depth to manage depth
@@ -31,12 +31,13 @@ Cc: stable@kernel.org
 Fixes: 03274a3ffb449 ("tracing/fgraph: Adjust fgraph depth before calling trace return callback")
 Reviewed-by: Masami Hiramatsu <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index a51c13c2b1a0..d6183a55e8eb 100644
+index 53d3becf29f1..419088d5dd8c 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1116,6 +1116,7 @@ struct task_struct {
+@@ -1103,6 +1103,7 @@ struct task_struct {
  #ifdef CONFIG_FUNCTION_GRAPH_TRACER
  	/* Index of current stored address in ret_stack: */
  	int				curr_ret_stack;
@@ -45,10 +46,10 @@ index a51c13c2b1a0..d6183a55e8eb 100644
  	/* Stack of return addresses for return function tracing: */
  	struct ftrace_ret_stack		*ret_stack;
 diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-index f536f601bd46..48513954713c 100644
+index caf9cbf35816..7538cbc49fd2 100644
 --- a/kernel/trace/ftrace.c
 +++ b/kernel/trace/ftrace.c
-@@ -6814,6 +6814,7 @@ static int alloc_retstack_tasklist(struct ftrace_ret_stack **ret_stack_list)
+@@ -6842,6 +6842,7 @@ static int alloc_retstack_tasklist(struct ftrace_ret_stack **ret_stack_list)
  			atomic_set(&t->tracing_graph_pause, 0);
  			atomic_set(&t->trace_overrun, 0);
  			t->curr_ret_stack = -1;
@@ -56,7 +57,7 @@ index f536f601bd46..48513954713c 100644
  			/* Make sure the tasks see the -1 first: */
  			smp_wmb();
  			t->ret_stack = ret_stack_list[start++];
-@@ -7038,6 +7039,7 @@ graph_init_task(struct task_struct *t, struct ftrace_ret_stack *ret_stack)
+@@ -7066,6 +7067,7 @@ graph_init_task(struct task_struct *t, struct ftrace_ret_stack *ret_stack)
  void ftrace_graph_init_idle_task(struct task_struct *t, int cpu)
  {
  	t->curr_ret_stack = -1;
@@ -64,7 +65,7 @@ index f536f601bd46..48513954713c 100644
  	/*
  	 * The idle task has no parent, it either has its own
  	 * stack or no stack at all.
-@@ -7068,6 +7070,7 @@ void ftrace_graph_init_task(struct task_struct *t)
+@@ -7096,6 +7098,7 @@ void ftrace_graph_init_task(struct task_struct *t)
  	/* Make sure we do not use the parent ret_stack */
  	t->ret_stack = NULL;
  	t->curr_ret_stack = -1;

@@ -1,4 +1,4 @@
-From 38317f5c0f2faae5110854f36edad810f841d62f Mon Sep 17 00:00:00 2001
+From 211fee581e33e4765d094ac1493ae64445af1ce2 Mon Sep 17 00:00:00 2001
 From: Felipe Balbi <felipe.balbi@linux.intel.com>
 Date: Mon, 19 Nov 2018 08:34:04 +0200
 Subject: [PATCH] Revert "usb: dwc3: gadget: skip Set/Clear Halt when invalid"
@@ -13,12 +13,13 @@ periperal.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 9faad896b3a1..9f92ee03dde7 100644
+index 46e967b046c3..a51e565905d5 100644
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
-@@ -1470,9 +1470,6 @@ int __dwc3_gadget_ep_set_halt(struct dwc3_ep *dep, int value, int protocol)
+@@ -1462,9 +1462,6 @@ int __dwc3_gadget_ep_set_halt(struct dwc3_ep *dep, int value, int protocol)
  		unsigned transfer_in_flight;
  		unsigned started;
  
@@ -28,7 +29,7 @@ index 9faad896b3a1..9f92ee03dde7 100644
  		if (dep->number > 1)
  			trb = dwc3_ep_prev_trb(dep, dep->trb_enqueue);
  		else
-@@ -1494,8 +1491,6 @@ int __dwc3_gadget_ep_set_halt(struct dwc3_ep *dep, int value, int protocol)
+@@ -1486,8 +1483,6 @@ int __dwc3_gadget_ep_set_halt(struct dwc3_ep *dep, int value, int protocol)
  		else
  			dep->flags |= DWC3_EP_STALL;
  	} else {

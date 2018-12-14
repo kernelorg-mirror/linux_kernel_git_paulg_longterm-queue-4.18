@@ -1,4 +1,4 @@
-From c63ae43ba53bc432b414fd73dd5f4b01fcb1ab43 Mon Sep 17 00:00:00 2001
+From 58d0ed759055719408fa2df2894484042b6dd524 Mon Sep 17 00:00:00 2001
 From: Michal Hocko <mhocko@suse.com>
 Date: Fri, 16 Nov 2018 15:08:53 -0800
 Subject: [PATCH] mm, page_alloc: check for max order in hot path
@@ -87,12 +87,13 @@ Cc: Byoungyoung Lee <lifeasageek@gmail.com>
 Cc: "Dae R. Jeong" <threeearcat@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index a0e5ec0addd2..6847177dc4a1 100644
+index f446a4e75fa7..7d5b7bef5774 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -4061,17 +4061,6 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+@@ -4056,17 +4056,6 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
  	int reserve_flags;
  
  	/*
@@ -110,7 +111,7 @@ index a0e5ec0addd2..6847177dc4a1 100644
  	 * We also sanity check to catch abuse of atomic reserves being used by
  	 * callers that are not in atomic context.
  	 */
-@@ -4364,6 +4353,15 @@ __alloc_pages_nodemask(gfp_t gfp_mask, unsigned int order, int preferred_nid,
+@@ -4358,6 +4347,15 @@ __alloc_pages_nodemask(gfp_t gfp_mask, unsigned int order, int preferred_nid,
  	gfp_t alloc_mask; /* The gfp_t that was actually used for allocation */
  	struct alloc_context ac = { };
  

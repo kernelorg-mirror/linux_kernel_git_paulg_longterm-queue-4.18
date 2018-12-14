@@ -1,4 +1,4 @@
-From e39d8a186ed002854196668cb7562ffdfbc6d379 Mon Sep 17 00:00:00 2001
+From 62da421ca8f130b5b81a99b1b4b10a9db6703821 Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trond.myklebust@hammerspace.com>
 Date: Tue, 13 Nov 2018 16:37:54 -0500
 Subject: [PATCH] NFSv4: Fix an Oops during delegation callbacks
@@ -10,9 +10,10 @@ being unmounted, then we can Oops when releasing the inode in
 nfs4_callback_getattr() and nfs4_callback_recall().
 
 Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/callback_proc.c b/fs/nfs/callback_proc.c
-index fa515d5ea5ba..7b861bbc0b43 100644
+index 6d049dfddb14..89da4494ab47 100644
 --- a/fs/nfs/callback_proc.c
 +++ b/fs/nfs/callback_proc.c
 @@ -66,7 +66,7 @@ __be32 nfs4_callback_getattr(void *argp, void *resp,
@@ -34,10 +35,10 @@ index fa515d5ea5ba..7b861bbc0b43 100644
  	dprintk("%s: exit with status = %d\n", __func__, ntohl(res));
  	return res;
 diff --git a/fs/nfs/delegation.c b/fs/nfs/delegation.c
-index 07b839560576..6ec2f78c1e19 100644
+index f033f3a69a3b..75fe92eaa681 100644
 --- a/fs/nfs/delegation.c
 +++ b/fs/nfs/delegation.c
-@@ -850,16 +850,23 @@ nfs_delegation_find_inode_server(struct nfs_server *server,
+@@ -849,16 +849,23 @@ nfs_delegation_find_inode_server(struct nfs_server *server,
  				 const struct nfs_fh *fhandle)
  {
  	struct nfs_delegation *delegation;

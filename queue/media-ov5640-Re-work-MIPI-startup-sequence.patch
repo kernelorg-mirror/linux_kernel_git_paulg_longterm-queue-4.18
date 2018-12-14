@@ -1,4 +1,4 @@
-From aa4bb8b8838ffcc776a79f49a4d7476b82405349 Mon Sep 17 00:00:00 2001
+From 4f212ba098790b50ea570de7e9092d285daca927 Mon Sep 17 00:00:00 2001
 From: Jacopo Mondi <jacopo@jmondi.org>
 Date: Fri, 6 Jul 2018 05:51:52 -0400
 Subject: [PATCH] media: ov5640: Re-work MIPI startup sequence
@@ -47,12 +47,13 @@ Reported-by: Jagan Teki <jagan@amarulasolutions.com>
 Signed-off-by: Jacopo Mondi <jacopo@jmondi.org>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/ov5640.c b/drivers/media/i2c/ov5640.c
-index 2ddd86ddf649..383f057b8fc3 100644
+index f6e40cc9745c..607201795aee 100644
 --- a/drivers/media/i2c/ov5640.c
 +++ b/drivers/media/i2c/ov5640.c
-@@ -287,10 +287,10 @@ static const struct reg_value ov5640_init_setting_30fps_VGA[] = {
+@@ -282,10 +282,10 @@ static const struct reg_value ov5640_init_setting_30fps_VGA[] = {
  	{0x3a0d, 0x04, 0, 0}, {0x3a14, 0x03, 0, 0}, {0x3a15, 0xd8, 0, 0},
  	{0x4001, 0x02, 0, 0}, {0x4004, 0x02, 0, 0}, {0x3000, 0x00, 0, 0},
  	{0x3002, 0x1c, 0, 0}, {0x3004, 0xff, 0, 0}, {0x3006, 0xc3, 0, 0},
@@ -65,7 +66,7 @@ index 2ddd86ddf649..383f057b8fc3 100644
  	{0x5000, 0xa7, 0, 0}, {0x5001, 0xa3, 0, 0}, {0x5180, 0xff, 0, 0},
  	{0x5181, 0xf2, 0, 0}, {0x5182, 0x00, 0, 0}, {0x5183, 0x14, 0, 0},
  	{0x5184, 0x25, 0, 0}, {0x5185, 0x24, 0, 0}, {0x5186, 0x09, 0, 0},
-@@ -1103,12 +1103,25 @@ static int ov5640_set_stream_mipi(struct ov5640_dev *sensor, bool on)
+@@ -1099,12 +1099,25 @@ static int ov5640_set_stream_mipi(struct ov5640_dev *sensor, bool on)
  {
  	int ret;
  
@@ -97,7 +98,7 @@ index 2ddd86ddf649..383f057b8fc3 100644
  	if (ret)
  		return ret;
  
-@@ -1787,23 +1800,69 @@ static int ov5640_set_power(struct ov5640_dev *sensor, bool on)
+@@ -1767,23 +1780,69 @@ static int ov5640_set_power(struct ov5640_dev *sensor, bool on)
  		if (ret)
  			goto power_off;
  

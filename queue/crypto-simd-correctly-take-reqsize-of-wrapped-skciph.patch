@@ -1,4 +1,4 @@
-From 508a1c4df085a547187eed346f1bfe5e381797f1 Mon Sep 17 00:00:00 2001
+From 71430e1619db0b1dd8883ce8eb2dc6f297b46933 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Thu, 8 Nov 2018 23:55:16 +0100
 Subject: [PATCH] crypto: simd - correctly take reqsize of wrapped skcipher
@@ -17,6 +17,7 @@ Reported-by: Qian Cai <cai@gmx.us>
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Tested-by: Qian Cai <cai@gmx.us>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/simd.c b/crypto/simd.c
 index ea7240be3001..78e8d037ae2b 100644

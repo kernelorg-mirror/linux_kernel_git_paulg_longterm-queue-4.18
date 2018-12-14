@@ -1,4 +1,4 @@
-From b54e41f5efcb4316b2f30b30c2535cc194270373 Mon Sep 17 00:00:00 2001
+From 0b3e467a960faa24a8b1a0fc11677f371fe1fe33 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Fri, 16 Nov 2018 13:43:17 +0100
 Subject: [PATCH] udf: Allow mounting volumes with incorrect identification
@@ -24,12 +24,13 @@ CC: stable@vger.kernel.org
 Fixes: c26f6c615788 ("udf: Fix conversion of 'dstring' fields to UTF8")
 Reported-and-tested-by: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
 Signed-off-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/udf/super.c b/fs/udf/super.c
-index 8f2f56d9a1bb..e3d684ea3203 100644
+index e557d1317d0e..2eeb8ab14df5 100644
 --- a/fs/udf/super.c
 +++ b/fs/udf/super.c
-@@ -827,16 +827,20 @@ static int udf_load_pvoldesc(struct super_block *sb, sector_t block)
+@@ -891,16 +891,20 @@ static int udf_load_pvoldesc(struct super_block *sb, sector_t block)
  
  
  	ret = udf_dstrCS0toChar(sb, outstr, 31, pvoldesc->volIdent, 32);

@@ -1,4 +1,4 @@
-From 4abb951b73ff0a8a979113ef185651aa3c8da19b Mon Sep 17 00:00:00 2001
+From fe49f6445e1de51def3c270d35652e63d2487d83 Mon Sep 17 00:00:00 2001
 From: Erik Schmauss <erik.schmauss@intel.com>
 Date: Wed, 17 Oct 2018 14:09:35 -0700
 Subject: [PATCH] ACPICA: AML interpreter: add region addresses in global list
@@ -23,6 +23,7 @@ Tested-by: Jean-Marc Lenoir <archlinux@jihemel.com>
 Signed-off-by: Erik Schmauss <erik.schmauss@intel.com>
 Cc: All applicable <stable@vger.kernel.org>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/acpica/dsopcode.c b/drivers/acpi/acpica/dsopcode.c
 index e9fb0bf3c8d2..78f9de260d5f 100644

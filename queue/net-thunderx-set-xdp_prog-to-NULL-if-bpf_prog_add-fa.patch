@@ -1,4 +1,4 @@
-From 6d0f60b0f8588fd4380ea5df9601e12fddd55ce2 Mon Sep 17 00:00:00 2001
+From b5d4ee57b1501619641fb5dfa67fa32add999563 Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Wed, 21 Nov 2018 16:32:10 +0100
 Subject: [PATCH] net: thunderx: set xdp_prog to NULL if bpf_prog_add fails
@@ -14,9 +14,10 @@ Moreover report the error code to userspace if nicvf_xdp_setup fails
 Fixes: 05c773f52b96 ("net: thunderx: Add basic XDP support")
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_main.c b/drivers/net/ethernet/cavium/thunder/nicvf_main.c
-index 768f584f8392..88f8a8fa93cd 100644
+index 135766c4296b..7be359a76b1f 100644
 --- a/drivers/net/ethernet/cavium/thunder/nicvf_main.c
 +++ b/drivers/net/ethernet/cavium/thunder/nicvf_main.c
 @@ -1784,6 +1784,7 @@ static int nicvf_xdp_setup(struct nicvf *nic, struct bpf_prog *prog)

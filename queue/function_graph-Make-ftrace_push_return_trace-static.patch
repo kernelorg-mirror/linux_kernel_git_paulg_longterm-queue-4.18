@@ -1,4 +1,4 @@
-From d125f3f866df88da5a85df00291f88f0baa89f7c Mon Sep 17 00:00:00 2001
+From 50db6ab6fa0c7d6a316d5490cdaeb3e28b76208f Mon Sep 17 00:00:00 2001
 From: "Steven Rostedt (VMware)" <rostedt@goodmis.org>
 Date: Mon, 19 Nov 2018 07:40:39 -0500
 Subject: [PATCH] function_graph: Make ftrace_push_return_trace() static
@@ -15,12 +15,13 @@ Cc: stable@kernel.org
 Fixes: 03274a3ffb449 ("tracing/fgraph: Adjust fgraph depth before calling trace return callback")
 Reviewed-by: Masami Hiramatsu <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/ftrace.h b/include/linux/ftrace.h
-index 5717e8f81c59..dd16e8218db3 100644
+index 53a38cc7f8e1..454b937fd881 100644
 --- a/include/linux/ftrace.h
 +++ b/include/linux/ftrace.h
-@@ -777,9 +777,6 @@ struct ftrace_ret_stack {
+@@ -792,9 +792,6 @@ struct ftrace_ret_stack {
  extern void return_to_handler(void);
  
  extern int

@@ -1,4 +1,4 @@
-From 97b2a3180a559a33852ac0cd77904166069484fd Mon Sep 17 00:00:00 2001
+From e33cd8283cc2b3cc0c9d1ccfb7ab37e721562780 Mon Sep 17 00:00:00 2001
 From: Lyude Paul <lyude@redhat.com>
 Date: Sat, 24 Nov 2018 20:21:17 -0500
 Subject: [PATCH] drm/meson: Fix OOB memory accesses in meson_viu_set_osd_lut()
@@ -82,6 +82,7 @@ Acked-by: Neil Armstrong <narmstrong@baylibre.com>
 Signed-off-by: Neil Armstrong <narmstrong@baylibre.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181125012117.31915-1-lyude@redhat.com
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/meson/meson_viu.c b/drivers/gpu/drm/meson/meson_viu.c
 index 6bcfa527c180..26a0857878bf 100644

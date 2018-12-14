@@ -1,4 +1,4 @@
-From e39f9dd8206ad66992ac0e6218ef1ba746f2cce9 Mon Sep 17 00:00:00 2001
+From 99087d808921d0f406e89e1dff82e34419c1ff15 Mon Sep 17 00:00:00 2001
 From: Jerome Brunet <jbrunet@baylibre.com>
 Date: Tue, 23 Oct 2018 18:03:19 +0200
 Subject: [PATCH] pinctrl: meson: fix pinconf bias disable
@@ -16,9 +16,10 @@ Fixes: 6ac730951104 ("pinctrl: add driver for Amlogic Meson SoCs")
 Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
 Acked-by: Neil Armstrong <narmstrong@baylibre.com>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pinctrl/meson/pinctrl-meson.c b/drivers/pinctrl/meson/pinctrl-meson.c
-index f8b778a7d471..53d449076dee 100644
+index 29a458da78db..4f3ab18636a3 100644
 --- a/drivers/pinctrl/meson/pinctrl-meson.c
 +++ b/drivers/pinctrl/meson/pinctrl-meson.c
 @@ -192,7 +192,7 @@ static int meson_pinconf_set(struct pinctrl_dev *pcdev, unsigned int pin,

@@ -1,4 +1,4 @@
-From bb4b3b7762735cdaba5a40fd94c9303d9ffa147a Mon Sep 17 00:00:00 2001
+From 25c162f882e0f4d5d971d7ee3bcff0ff8d547a55 Mon Sep 17 00:00:00 2001
 From: Jiri Kosina <jkosina@suse.cz>
 Date: Tue, 25 Sep 2018 14:39:28 +0200
 Subject: [PATCH] x86/speculation: Propagate information about RSB filling
@@ -21,9 +21,10 @@ Cc: Andi Kleen <ak@linux.intel.com>
 Cc: Tim Chen <tim.c.chen@linux.intel.com>
 Cc:  "SchauflerCasey" <casey.schaufler@intel.com>
 Link: https://lkml.kernel.org/r/nycvar.YFH.7.76.1809251438580.15880@cbobk.fhfr.pm
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 53eb14a65610..fe32103fcdc7 100644
+index 91e5e086606c..44c9840f7b08 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -874,10 +874,11 @@ static ssize_t cpu_show_common(struct device *dev, struct device_attribute *attr

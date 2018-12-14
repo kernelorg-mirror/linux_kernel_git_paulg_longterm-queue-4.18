@@ -1,4 +1,4 @@
-From bc715ee4dbc5db462c59b9cfba92d31b3274fe3a Mon Sep 17 00:00:00 2001
+From a3798b117f892ec8696955597094fa6809f26d14 Mon Sep 17 00:00:00 2001
 From: "Steven Rostedt (VMware)" <rostedt@goodmis.org>
 Date: Sun, 18 Nov 2018 17:35:37 -0500
 Subject: [PATCH] sh/function_graph: Simplify with function_graph_enter()
@@ -22,6 +22,7 @@ Cc: stable@kernel.org
 Fixes: 03274a3ffb449 ("tracing/fgraph: Adjust fgraph depth before calling trace return callback")
 Reviewed-by: Masami Hiramatsu <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/sh/kernel/ftrace.c b/arch/sh/kernel/ftrace.c
 index 96dd9f7da250..1b04270e5460 100644

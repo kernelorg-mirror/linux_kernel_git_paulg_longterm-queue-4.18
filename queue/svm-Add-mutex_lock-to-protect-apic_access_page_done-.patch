@@ -1,4 +1,4 @@
-From 30510387a5e45bfcf8190e03ec7aa15b295828e2 Mon Sep 17 00:00:00 2001
+From 3fde63da78f8c23125bfd86f78d3920cc15f8652 Mon Sep 17 00:00:00 2001
 From: Wei Wang <wawei@amazon.de>
 Date: Mon, 12 Nov 2018 12:23:14 +0000
 Subject: [PATCH] svm: Add mutex_lock to protect apic_access_page_done on AMD
@@ -20,9 +20,10 @@ Signed-off-by: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
 Reviewed-by: Joerg Roedel <jroedel@suse.de>
 Cc: stable@vger.kernel.org
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/svm.c b/arch/x86/kvm/svm.c
-index 0e21ccc46792..033ec01661b9 100644
+index ad483e824c48..a7df8c30932c 100644
 --- a/arch/x86/kvm/svm.c
 +++ b/arch/x86/kvm/svm.c
 @@ -1664,20 +1664,23 @@ static u64 *avic_get_physical_id_entry(struct kvm_vcpu *vcpu,

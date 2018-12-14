@@ -1,4 +1,4 @@
-From eceb05965489784f24bbf4d61ba60e475a983016 Mon Sep 17 00:00:00 2001
+From d95859f07a65c9f546ff40dade28123362aced48 Mon Sep 17 00:00:00 2001
 From: Dexuan Cui <decui@microsoft.com>
 Date: Mon, 26 Nov 2018 02:29:56 +0000
 Subject: [PATCH] Drivers: hv: vmbus: check the creation_status in
@@ -23,12 +23,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Dexuan Cui <decui@microsoft.com>
 Signed-off-by: K. Y. Srinivasan <kys@microsoft.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hv/channel.c b/drivers/hv/channel.c
-index de8193f3b838..fe00b12e4417 100644
+index c3949220b770..5898669bf2ea 100644
 --- a/drivers/hv/channel.c
 +++ b/drivers/hv/channel.c
-@@ -516,6 +516,14 @@ int vmbus_establish_gpadl(struct vmbus_channel *channel, void *kbuffer,
+@@ -469,6 +469,14 @@ int vmbus_establish_gpadl(struct vmbus_channel *channel, void *kbuffer,
  	}
  	wait_for_completion(&msginfo->waitevent);
  

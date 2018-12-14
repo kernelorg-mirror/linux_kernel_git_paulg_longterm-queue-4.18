@@ -1,4 +1,4 @@
-From 0cbb76d6285794f30953bfa3ab831714b59dd700 Mon Sep 17 00:00:00 2001
+From 0c01125481f009c15c11650f3b8966081b0481c7 Mon Sep 17 00:00:00 2001
 From: Zhenzhong Duan <zhenzhong.duan@oracle.com>
 Date: Tue, 18 Sep 2018 07:45:00 -0700
 Subject: [PATCH] x86/speculation: Add RETPOLINE_AMD support to the inline asm
@@ -23,9 +23,10 @@ Cc: Wang YanQing <udknight@gmail.com>
 Cc: dhaval.giani@oracle.com
 Cc: srinivas.eeda@oracle.com
 Link: http://lkml.kernel.org/r/c3975665-173e-4d70-8dee-06c926ac26ee@default
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
-index fd2a8c1b88bc..80dc14422495 100644
+index e7c8086e570e..93a7c3f5d13c 100644
 --- a/arch/x86/include/asm/nospec-branch.h
 +++ b/arch/x86/include/asm/nospec-branch.h
 @@ -170,11 +170,15 @@

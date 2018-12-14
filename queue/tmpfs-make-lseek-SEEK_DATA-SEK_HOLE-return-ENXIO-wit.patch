@@ -1,4 +1,4 @@
-From 1a413646931cb14442065cfc17561e50f5b5bb44 Mon Sep 17 00:00:00 2001
+From 1baea724b8e3f021f7cc7c9f60c83a51da44f0ec Mon Sep 17 00:00:00 2001
 From: Yufen Yu <yuyufen@huawei.com>
 Date: Fri, 16 Nov 2018 15:08:39 -0800
 Subject: [PATCH] tmpfs: make lseek(SEEK_DATA/SEK_HOLE) return ENXIO with a
@@ -29,12 +29,13 @@ Cc: Hugh Dickins <hughd@google.com>
 Cc: William Kucharski <william.kucharski@oracle.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/shmem.c b/mm/shmem.c
-index ea26d7a0342d..d44991ea5ed4 100644
+index 8264bbdbb6a5..4fdc16dca73f 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -2563,9 +2563,7 @@ static loff_t shmem_file_llseek(struct file *file, loff_t offset, int whence)
+@@ -2609,9 +2609,7 @@ static loff_t shmem_file_llseek(struct file *file, loff_t offset, int whence)
  	inode_lock(inode);
  	/* We're holding i_mutex so we can access i_size directly */
  

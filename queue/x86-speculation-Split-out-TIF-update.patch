@@ -1,4 +1,4 @@
-From e6da8bb6f9abb2628381904b24163c770e630bac Mon Sep 17 00:00:00 2001
+From 0280fe88224b8b9c6ad583d4750461a0187005b6 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:51 +0100
 Subject: [PATCH] x86/speculation: Split out TIF update
@@ -36,12 +36,13 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185005.652305076@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 7c946a9af947..3b65a53d2c33 100644
+index 0f769db01868..ebb7323bdd7f 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
-@@ -702,10 +702,29 @@ static void ssb_select_mitigation(void)
+@@ -700,10 +700,29 @@ static void ssb_select_mitigation(void)
  #undef pr_fmt
  #define pr_fmt(fmt)     "Speculation prctl: " fmt
  
@@ -72,7 +73,7 @@ index 7c946a9af947..3b65a53d2c33 100644
  	if (ssb_mode != SPEC_STORE_BYPASS_PRCTL &&
  	    ssb_mode != SPEC_STORE_BYPASS_SECCOMP)
  		return -ENXIO;
-@@ -716,28 +735,20 @@ static int ssb_prctl_set(struct task_struct *task, unsigned long ctrl)
+@@ -714,28 +733,20 @@ static int ssb_prctl_set(struct task_struct *task, unsigned long ctrl)
  		if (task_spec_ssb_force_disable(task))
  			return -EPERM;
  		task_clear_spec_ssb_disable(task);

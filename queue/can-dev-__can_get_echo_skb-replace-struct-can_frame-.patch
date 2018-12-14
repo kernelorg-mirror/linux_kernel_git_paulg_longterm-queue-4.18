@@ -1,4 +1,4 @@
-From 200f5c49f7a2cd694436bfc6cb0662b794c96736 Mon Sep 17 00:00:00 2001
+From a3457c72e896404ab101f39415b45e522369213b Mon Sep 17 00:00:00 2001
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 Date: Wed, 31 Oct 2018 11:08:21 +0100
 Subject: [PATCH] can: dev: __can_get_echo_skb(): replace struct can_frame by
@@ -14,9 +14,10 @@ comment.
 
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/dev.c b/drivers/net/can/dev.c
-index 80530ab37b1e..46cc5fec4043 100644
+index 2a6d0980635e..6223feb69b4a 100644
 --- a/drivers/net/can/dev.c
 +++ b/drivers/net/can/dev.c
 @@ -484,11 +484,14 @@ struct sk_buff *__can_get_echo_skb(struct net_device *dev, unsigned int idx, u8

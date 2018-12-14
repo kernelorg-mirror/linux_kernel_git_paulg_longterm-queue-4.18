@@ -1,4 +1,4 @@
-From 9537fa99ae7ee848c8b986a4b618b478123fe4ee Mon Sep 17 00:00:00 2001
+From 317853a168fade5843f02f42af93cffe1f3f9af3 Mon Sep 17 00:00:00 2001
 From: Hugh Dickins <hughd@google.com>
 Date: Fri, 30 Nov 2018 14:10:29 -0800
 Subject: [PATCH] mm/khugepaged: fix crashes due to misaccounted holes
@@ -36,6 +36,7 @@ Cc: Matthew Wilcox <willy@infradead.org>
 Cc: <stable@vger.kernel.org>	[4.8+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
 index 7451d5040ee0..8678d7aa87dd 100644

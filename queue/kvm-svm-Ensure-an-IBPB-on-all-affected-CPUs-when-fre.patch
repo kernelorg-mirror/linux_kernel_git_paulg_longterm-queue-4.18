@@ -1,4 +1,4 @@
-From fd65d3142f734bc4376053c8d75670041903134d Mon Sep 17 00:00:00 2001
+From 413f075bf26569253df9fad91c9ac5ef17345794 Mon Sep 17 00:00:00 2001
 From: Jim Mattson <jmattson@google.com>
 Date: Tue, 22 May 2018 09:54:20 -0700
 Subject: [PATCH] kvm: svm: Ensure an IBPB on all affected CPUs when freeing a
@@ -16,12 +16,13 @@ Signed-off-by: Jim Mattson <jmattson@google.com>
 Reviewed-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/svm.c b/arch/x86/kvm/svm.c
-index a24733aade4c..cc6467b35a85 100644
+index 3e59a187fe30..75d5f180ffa5 100644
 --- a/arch/x86/kvm/svm.c
 +++ b/arch/x86/kvm/svm.c
-@@ -2193,21 +2193,31 @@ static struct kvm_vcpu *svm_create_vcpu(struct kvm *kvm, unsigned int id)
+@@ -2188,21 +2188,31 @@ static struct kvm_vcpu *svm_create_vcpu(struct kvm *kvm, unsigned int id)
  	return ERR_PTR(err);
  }
  

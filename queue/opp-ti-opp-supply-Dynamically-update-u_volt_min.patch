@@ -1,4 +1,4 @@
-From ba038546ff9e15d54d1134b5c5d2355648c00dec Mon Sep 17 00:00:00 2001
+From 2113a09958f35b159c5492168983279d0705b3fc Mon Sep 17 00:00:00 2001
 From: Keerthy <j-keerthy@ti.com>
 Date: Wed, 7 Nov 2018 10:04:22 +0530
 Subject: [PATCH] opp: ti-opp-supply: Dynamically update u_volt_min
@@ -18,6 +18,7 @@ Fixes: 9a835fa6e47 ("PM / OPP: Add ti-opp-supply driver")
 Signed-off-by: Keerthy <j-keerthy@ti.com>
 Acked-by: Dave Gerlach <d-gerlach@ti.com>
 Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/opp/ti-opp-supply.c b/drivers/opp/ti-opp-supply.c
 index 9e5a9a3112c9..29e08a49d13b 100644

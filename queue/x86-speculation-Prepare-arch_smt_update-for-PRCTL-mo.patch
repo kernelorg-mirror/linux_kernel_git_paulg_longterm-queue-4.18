@@ -1,4 +1,4 @@
-From 6893a959d7fdebbab5f5aa112c277d5a44435ba1 Mon Sep 17 00:00:00 2001
+From 549fc4a6c00b417811a80f97b83f7bffb3714d88 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:52 +0100
 Subject: [PATCH] x86/speculation: Prepare arch_smt_update() for PRCTL mode
@@ -34,12 +34,13 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185005.759457117@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 29f40a92f5a8..9cab538e10f1 100644
+index c024d56203c6..987e6775ddd0 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
-@@ -530,40 +530,44 @@ static void __init spectre_v2_select_mitigation(void)
+@@ -528,40 +528,44 @@ static void __init spectre_v2_select_mitigation(void)
  	arch_smt_update();
  }
  

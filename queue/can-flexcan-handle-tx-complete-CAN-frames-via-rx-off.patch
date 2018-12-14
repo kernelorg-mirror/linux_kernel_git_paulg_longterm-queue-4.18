@@ -1,4 +1,4 @@
-From fa188a9b1ee1a8328dcff81eadde0bc7e04f49f3 Mon Sep 17 00:00:00 2001
+From 754ee9594935b6f95725931d15a48cdb70bb6404 Mon Sep 17 00:00:00 2001
 From: Oleksij Rempel <o.rempel@pengutronix.de>
 Date: Tue, 18 Sep 2018 11:40:39 +0200
 Subject: [PATCH] can: flexcan: handle tx-complete CAN frames via rx-offload
@@ -15,6 +15,7 @@ right place.
 Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/flexcan.c b/drivers/net/can/flexcan.c
 index 17255b413c49..49f69464011e 100644

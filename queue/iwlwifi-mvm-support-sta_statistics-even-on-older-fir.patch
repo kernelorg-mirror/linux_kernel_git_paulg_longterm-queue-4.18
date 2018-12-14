@@ -1,4 +1,4 @@
-From 3eafa6373b5423fa980d06fd156723612acd1626 Mon Sep 17 00:00:00 2001
+From b4e7e36ae667066d14a73a3062f8eccc7d61e577 Mon Sep 17 00:00:00 2001
 From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Date: Thu, 16 Aug 2018 13:25:48 +0300
 Subject: [PATCH] iwlwifi: mvm: support sta_statistics() even on older firmware
@@ -13,6 +13,7 @@ Fixes: 33cef9256342 ("iwlwifi: mvm: support beacon statistics for BSS client")
 Cc: stable@vger.kernel.org # 4.2+
 Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
 index da45dc972889..f6ee5ed39d0b 100644

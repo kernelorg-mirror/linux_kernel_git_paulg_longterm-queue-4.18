@@ -1,4 +1,4 @@
-From fc348fe765cb5fab981019ba6cc932fdbc2345b6 Mon Sep 17 00:00:00 2001
+From 99da8ac1445d34dc0a707e83919955e3e5103cdd Mon Sep 17 00:00:00 2001
 From: Alistair Strachan <astrachan@google.com>
 Date: Thu, 9 Aug 2018 09:40:42 -0700
 Subject: [PATCH] efi/libstub: arm: support building with clang
@@ -17,6 +17,7 @@ This changes the Makefile to check the compiler's support for
 Signed-off-by: Alistair Strachan <astrachan@google.com>
 Reviewed-by: Stefan Agner <stefan@agner.ch>
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/firmware/efi/libstub/Makefile b/drivers/firmware/efi/libstub/Makefile
 index a34e9290a699..91339d13f2a1 100644

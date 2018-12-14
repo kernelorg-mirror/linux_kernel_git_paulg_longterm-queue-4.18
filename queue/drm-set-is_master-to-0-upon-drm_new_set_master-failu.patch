@@ -1,4 +1,4 @@
-From 23a336b34258aba3b50ea6863cca4e81b5ef6384 Mon Sep 17 00:00:00 2001
+From 6c534e4a7bc6051c062e637aa36696965ecfb66b Mon Sep 17 00:00:00 2001
 From: Sergio Correia <sergio@correia.cc>
 Date: Thu, 22 Nov 2018 02:33:29 -0300
 Subject: [PATCH] drm: set is_master to 0 upon drm_new_set_master() failure
@@ -79,6 +79,7 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181122053329.2692-1-sergio@correia.cc
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_auth.c b/drivers/gpu/drm/drm_auth.c
 index d9c0f7573905..1669c42c40ed 100644

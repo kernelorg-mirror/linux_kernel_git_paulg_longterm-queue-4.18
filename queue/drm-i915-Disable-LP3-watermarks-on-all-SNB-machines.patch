@@ -1,4 +1,4 @@
-From 21556350ade3cb5d7afecc8b3544e56431d21695 Mon Sep 17 00:00:00 2001
+From edabb667db8465eece67ed6ee4ebe4db797d1434 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
 Date: Wed, 14 Nov 2018 19:34:40 +0200
 Subject: [PATCH] drm/i915: Disable LP3 watermarks on all SNB machines
@@ -48,12 +48,13 @@ Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181114173440.6730-1-ville.syrjala@linux.intel.com
 (cherry picked from commit 03981c6ebec4fc7056b9b45f847393aeac90d060)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/intel_pm.c b/drivers/gpu/drm/i915/intel_pm.c
-index 245f0022bcfd..3fe358db1276 100644
+index 53aaaa3e6886..ad78de2036ef 100644
 --- a/drivers/gpu/drm/i915/intel_pm.c
 +++ b/drivers/gpu/drm/i915/intel_pm.c
-@@ -2493,6 +2493,9 @@ static uint32_t ilk_compute_pri_wm(const struct intel_crtc_state *cstate,
+@@ -2492,6 +2492,9 @@ static uint32_t ilk_compute_pri_wm(const struct intel_crtc_state *cstate,
  	uint32_t method1, method2;
  	int cpp;
  
@@ -63,7 +64,7 @@ index 245f0022bcfd..3fe358db1276 100644
  	if (!intel_wm_plane_visible(cstate, pstate))
  		return 0;
  
-@@ -2522,6 +2525,9 @@ static uint32_t ilk_compute_spr_wm(const struct intel_crtc_state *cstate,
+@@ -2521,6 +2524,9 @@ static uint32_t ilk_compute_spr_wm(const struct intel_crtc_state *cstate,
  	uint32_t method1, method2;
  	int cpp;
  
@@ -73,7 +74,7 @@ index 245f0022bcfd..3fe358db1276 100644
  	if (!intel_wm_plane_visible(cstate, pstate))
  		return 0;
  
-@@ -2545,6 +2551,9 @@ static uint32_t ilk_compute_cur_wm(const struct intel_crtc_state *cstate,
+@@ -2544,6 +2550,9 @@ static uint32_t ilk_compute_cur_wm(const struct intel_crtc_state *cstate,
  {
  	int cpp;
  
@@ -83,7 +84,7 @@ index 245f0022bcfd..3fe358db1276 100644
  	if (!intel_wm_plane_visible(cstate, pstate))
  		return 0;
  
-@@ -3008,6 +3017,34 @@ static void snb_wm_latency_quirk(struct drm_i915_private *dev_priv)
+@@ -2998,6 +3007,34 @@ static void snb_wm_latency_quirk(struct drm_i915_private *dev_priv)
  	intel_print_wm_latency(dev_priv, "Cursor", dev_priv->wm.cur_latency);
  }
  
@@ -118,7 +119,7 @@ index 245f0022bcfd..3fe358db1276 100644
  static void ilk_setup_wm_latency(struct drm_i915_private *dev_priv)
  {
  	intel_read_wm_latency(dev_priv, dev_priv->wm.pri_latency);
-@@ -3024,8 +3061,10 @@ static void ilk_setup_wm_latency(struct drm_i915_private *dev_priv)
+@@ -3014,8 +3051,10 @@ static void ilk_setup_wm_latency(struct drm_i915_private *dev_priv)
  	intel_print_wm_latency(dev_priv, "Sprite", dev_priv->wm.spr_latency);
  	intel_print_wm_latency(dev_priv, "Cursor", dev_priv->wm.cur_latency);
  

@@ -1,4 +1,4 @@
-From 4c62bd9cea7bcf10292f7e4c57a2bca332942697 Mon Sep 17 00:00:00 2001
+From 34ffe4045e25d17183f45a8f8026d18671f3fb85 Mon Sep 17 00:00:00 2001
 From: Andrew Price <anprice@redhat.com>
 Date: Mon, 8 Oct 2018 07:52:43 -0500
 Subject: [PATCH] gfs2: Don't leave s_fs_info pointing to freed memory in
@@ -14,9 +14,10 @@ later in the error path, in gfs2_kill_super().
 Reported-by: syzbot+dcb8b3587445007f5808@syzkaller.appspotmail.com
 Signed-off-by: Andrew Price <anprice@redhat.com>
 Signed-off-by: Bob Peterson <rpeterso@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/gfs2/ops_fstype.c b/fs/gfs2/ops_fstype.c
-index c2469833b4fb..4ec69d9783a8 100644
+index 6b84ef6ccff3..b041cb8ae383 100644
 --- a/fs/gfs2/ops_fstype.c
 +++ b/fs/gfs2/ops_fstype.c
 @@ -72,13 +72,13 @@ static struct gfs2_sbd *init_sbd(struct super_block *sb)

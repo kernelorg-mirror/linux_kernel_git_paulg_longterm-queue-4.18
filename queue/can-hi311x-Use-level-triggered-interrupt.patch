@@ -1,4 +1,4 @@
-From f164d0204b1156a7e0d8d1622c1a8d25752befec Mon Sep 17 00:00:00 2001
+From 2ced111c8b2bbe70d24ec8133a76c73a63c3b56b Mon Sep 17 00:00:00 2001
 From: Lukas Wunner <lukas@wunner.de>
 Date: Sat, 27 Oct 2018 10:36:54 +0200
 Subject: [PATCH] can: hi311x: Use level-triggered interrupt
@@ -26,12 +26,13 @@ Cc: Casey Fitzpatrick <casey.fitzpatrick@timesys.com>
 Signed-off-by: Lukas Wunner <lukas@wunner.de>
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/devicetree/bindings/net/can/holt_hi311x.txt b/Documentation/devicetree/bindings/net/can/holt_hi311x.txt
-index 903a78da65be..3a9926f99937 100644
+index 23aa94eab207..4e0ec14f7abf 100644
 --- a/Documentation/devicetree/bindings/net/can/holt_hi311x.txt
 +++ b/Documentation/devicetree/bindings/net/can/holt_hi311x.txt
-@@ -17,7 +17,7 @@ Example:
+@@ -18,7 +18,7 @@ Example:
  		reg = <1>;
  		clocks = <&clk32m>;
  		interrupt-parent = <&gpio4>;

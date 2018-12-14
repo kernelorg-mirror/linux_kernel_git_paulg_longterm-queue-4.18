@@ -1,4 +1,4 @@
-From 5bfbe3ad5840d941b89bcac54b821ba14f50a0ba Mon Sep 17 00:00:00 2001
+From 18a9f1e5ca5fcc04c8692a5d652887c9d4752483 Mon Sep 17 00:00:00 2001
 From: Tim Chen <tim.c.chen@linux.intel.com>
 Date: Sun, 25 Nov 2018 19:33:46 +0100
 Subject: [PATCH] x86/speculation: Prepare for per task indirect branch
@@ -46,9 +46,10 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185005.176917199@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/msr-index.h b/arch/x86/include/asm/msr-index.h
-index 80f4a4f38c79..c8f73efb4ece 100644
+index 4731f0cf97c5..b3486c8b570a 100644
 --- a/arch/x86/include/asm/msr-index.h
 +++ b/arch/x86/include/asm/msr-index.h
 @@ -41,9 +41,10 @@
@@ -124,7 +125,7 @@ index 523c69efc38a..fa583ec99e3e 100644
  #define _TIF_WORK_CTXSW_PREV (_TIF_WORK_CTXSW|_TIF_USER_RETURN_NOTIFY)
  #define _TIF_WORK_CTXSW_NEXT (_TIF_WORK_CTXSW)
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 3a223cce1fac..1e13dbfc0919 100644
+index 04448e78d9c2..acf93f6d06bc 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -148,6 +148,10 @@ x86_virt_spec_ctrl(u64 guest_spec_ctrl, u64 guest_virt_spec_ctrl, bool setguest)
@@ -139,10 +140,10 @@ index 3a223cce1fac..1e13dbfc0919 100644
  			msrval = setguest ? guestval : hostval;
  			wrmsrl(MSR_IA32_SPEC_CTRL, msrval);
 diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
-index 70e9832379e1..574b144d2b53 100644
+index 305415180148..0d4d1b4dd276 100644
 --- a/arch/x86/kernel/process.c
 +++ b/arch/x86/kernel/process.c
-@@ -404,11 +404,17 @@ static __always_inline void amd_set_ssb_virt_state(unsigned long tifn)
+@@ -406,11 +406,17 @@ static __always_inline void amd_set_ssb_virt_state(unsigned long tifn)
  static __always_inline void __speculation_ctrl_update(unsigned long tifp,
  						      unsigned long tifn)
  {
@@ -162,7 +163,7 @@ index 70e9832379e1..574b144d2b53 100644
  		if (static_cpu_has(X86_FEATURE_VIRT_SSBD)) {
  			amd_set_ssb_virt_state(tifn);
  		} else if (static_cpu_has(X86_FEATURE_LS_CFG_SSBD)) {
-@@ -420,6 +426,16 @@ static __always_inline void __speculation_ctrl_update(unsigned long tifp,
+@@ -422,6 +428,16 @@ static __always_inline void __speculation_ctrl_update(unsigned long tifp,
  		}
  	}
  

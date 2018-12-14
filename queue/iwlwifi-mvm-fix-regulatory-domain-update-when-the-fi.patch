@@ -1,4 +1,4 @@
-From 82715ac71e6b94a2c2136e31f3a8e6748e33aa8c Mon Sep 17 00:00:00 2001
+From af3d29f75ffe06623a14f5fbfe1d2fd30e2636f3 Mon Sep 17 00:00:00 2001
 From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Date: Wed, 3 Oct 2018 11:16:54 +0300
 Subject: [PATCH] iwlwifi: mvm: fix regulatory domain update when the firmware
@@ -36,12 +36,13 @@ This fixes https://bugzilla.kernel.org/show_bug.cgi?id=201105
 Cc: stable@vger.kernel.org
 Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
-index 7c09ce20e8b1..00f831d88366 100644
+index f6ee5ed39d0b..3b5cf91d7847 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
 +++ b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
-@@ -301,8 +301,12 @@ struct ieee80211_regdomain *iwl_mvm_get_regdomain(struct wiphy *wiphy,
+@@ -305,8 +305,12 @@ struct ieee80211_regdomain *iwl_mvm_get_regdomain(struct wiphy *wiphy,
  		goto out;
  	}
  
@@ -57,10 +58,10 @@ index 7c09ce20e8b1..00f831d88366 100644
  	regd = iwl_parse_nvm_mcc_info(mvm->trans->dev, mvm->cfg,
  				      __le32_to_cpu(resp->n_channels),
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/nvm.c b/drivers/net/wireless/intel/iwlwifi/mvm/nvm.c
-index 3633f27d048a..6fc5cc1f2b5b 100644
+index cf48517944ec..f2579c94ffdb 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mvm/nvm.c
 +++ b/drivers/net/wireless/intel/iwlwifi/mvm/nvm.c
-@@ -539,9 +539,8 @@ iwl_mvm_update_mcc(struct iwl_mvm *mvm, const char *alpha2,
+@@ -545,9 +545,8 @@ iwl_mvm_update_mcc(struct iwl_mvm *mvm, const char *alpha2,
  	}
  
  	IWL_DEBUG_LAR(mvm,

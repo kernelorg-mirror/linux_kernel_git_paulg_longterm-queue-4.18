@@ -1,4 +1,4 @@
-From 0211dda68a4f6531923a2f72d8e8959207f59fba Mon Sep 17 00:00:00 2001
+From d89ed0401dd714707000949d21ded5d641599f97 Mon Sep 17 00:00:00 2001
 From: Tal Gilboa <talgi@mellanox.com>
 Date: Wed, 21 Nov 2018 16:28:23 +0200
 Subject: [PATCH] net/dim: Update DIM start sample after each DIM iteration
@@ -31,12 +31,13 @@ Fixes: 8115b750dbcb ("net/dim: use struct net_dim_sample as arg to net_dim")
 Signed-off-by: Tal Gilboa <talgi@mellanox.com>
 Reviewed-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/net_dim.h b/include/linux/net_dim.h
-index c79e859408e6..fd458389f7d1 100644
+index db99240d00bd..761fdf79ecbe 100644
 --- a/include/linux/net_dim.h
 +++ b/include/linux/net_dim.h
-@@ -406,6 +406,8 @@ static inline void net_dim(struct net_dim *dim,
+@@ -407,6 +407,8 @@ static inline void net_dim(struct net_dim *dim,
  		}
  		/* fall through */
  	case NET_DIM_START_MEASURE:

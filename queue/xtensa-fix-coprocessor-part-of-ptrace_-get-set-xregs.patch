@@ -1,4 +1,4 @@
-From 38a35a78c5e270cbe53c4fef6b0d3c2da90dd849 Mon Sep 17 00:00:00 2001
+From d9f4c0c415c40498cee5e5c9f53c355052b5e423 Mon Sep 17 00:00:00 2001
 From: Max Filippov <jcmvbkbc@gmail.com>
 Date: Mon, 26 Nov 2018 18:06:01 -0800
 Subject: [PATCH] xtensa: fix coprocessor part of ptrace_{get,set}xregs
@@ -18,6 +18,7 @@ and registers with high alignment requirements.
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Filippov <jcmvbkbc@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/xtensa/kernel/ptrace.c b/arch/xtensa/kernel/ptrace.c
 index c0845cb1cbb9..d9541be0605a 100644

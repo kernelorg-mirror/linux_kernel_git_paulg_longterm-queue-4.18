@@ -1,4 +1,4 @@
-From cc5922054131f9abefdc0622ae64fc55e6b2671d Mon Sep 17 00:00:00 2001
+From 2885585551dfeb17c5be82267ae65a75aed979e2 Mon Sep 17 00:00:00 2001
 From: Bryan Whitehead <Bryan.Whitehead@microchip.com>
 Date: Mon, 26 Nov 2018 12:04:57 -0500
 Subject: [PATCH] lan743x: fix return value for lan743x_tx_napi_poll
@@ -27,12 +27,13 @@ use netif_tx_napi_add, instead of netif_napi_add for
 fixes: 23f0703c125b ("lan743x: Add main source files for new lan743x driver")
 Signed-off-by: Bryan Whitehead <Bryan.Whitehead@microchip.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/microchip/lan743x_main.c b/drivers/net/ethernet/microchip/lan743x_main.c
-index 867cddba840f..d627129c0adc 100644
+index e4ba1b491685..736f5334c9ca 100644
 --- a/drivers/net/ethernet/microchip/lan743x_main.c
 +++ b/drivers/net/ethernet/microchip/lan743x_main.c
-@@ -1672,7 +1672,7 @@ static int lan743x_tx_napi_poll(struct napi_struct *napi, int weight)
+@@ -1603,7 +1603,7 @@ static int lan743x_tx_napi_poll(struct napi_struct *napi, int weight)
  		netif_wake_queue(adapter->netdev);
  	}
  
@@ -41,7 +42,7 @@ index 867cddba840f..d627129c0adc 100644
  		goto done;
  
  	/* enable isr */
-@@ -1681,7 +1681,7 @@ static int lan743x_tx_napi_poll(struct napi_struct *napi, int weight)
+@@ -1612,7 +1612,7 @@ static int lan743x_tx_napi_poll(struct napi_struct *napi, int weight)
  	lan743x_csr_read(adapter, INT_STS);
  
  done:
@@ -50,7 +51,7 @@ index 867cddba840f..d627129c0adc 100644
  }
  
  static void lan743x_tx_ring_cleanup(struct lan743x_tx *tx)
-@@ -1870,9 +1870,9 @@ static int lan743x_tx_open(struct lan743x_tx *tx)
+@@ -1801,9 +1801,9 @@ static int lan743x_tx_open(struct lan743x_tx *tx)
  	tx->vector_flags = lan743x_intr_get_vector_flags(adapter,
  							 INT_BIT_DMA_TX_
  							 (tx->channel_number));

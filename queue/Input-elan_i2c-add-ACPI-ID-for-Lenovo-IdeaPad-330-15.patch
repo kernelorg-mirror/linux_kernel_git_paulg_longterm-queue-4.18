@@ -1,4 +1,4 @@
-From ad33429cd02565c28404bb16ae7a4c2bdfda6626 Mon Sep 17 00:00:00 2001
+From abcfdf6696965fc5e87d72262ad222ad9ada7558 Mon Sep 17 00:00:00 2001
 From: Noah Westervelt <nwestervelt@outlook.com>
 Date: Thu, 29 Nov 2018 10:10:35 -0800
 Subject: [PATCH] Input: elan_i2c - add ACPI ID for Lenovo IdeaPad 330-15ARR
@@ -11,6 +11,7 @@ IdeaPad 330-15ARR.
 Signed-off-by: Noah Westervelt <nwestervelt@outlook.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/elan_i2c_core.c b/drivers/input/mouse/elan_i2c_core.c
 index 1428de803d2d..a94b6494e71a 100644

@@ -1,4 +1,4 @@
-From a67f437e23f0efe2b0b1b1a59d68f6dadf4f5d88 Mon Sep 17 00:00:00 2001
+From f75f83442941030cf40470ba8027e267edc2766f Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:49 +0100
 Subject: [PATCH] x86/speculation: Prepare for conditional IBPB in switch_mm()
@@ -73,6 +73,7 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185005.466447057@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
 index 42d7c6b4c1d6..ac37c2b11888 100644

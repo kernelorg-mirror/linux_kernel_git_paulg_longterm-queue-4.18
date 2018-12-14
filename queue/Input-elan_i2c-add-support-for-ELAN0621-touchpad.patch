@@ -1,4 +1,4 @@
-From bf87ade0dd7f8cf19dac4d3161d5e86abe0c062b Mon Sep 17 00:00:00 2001
+From a32e464a41958b9d3cd94abbc296b59b6743ac1b Mon Sep 17 00:00:00 2001
 From: Adam Wong <adam@adamwong.me>
 Date: Thu, 29 Nov 2018 10:04:35 -0800
 Subject: [PATCH] Input: elan_i2c - add support for ELAN0621 touchpad
@@ -11,6 +11,7 @@ laptops.
 Signed-off-by: Adam Wong <adam@adamwong.me>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/elan_i2c_core.c b/drivers/input/mouse/elan_i2c_core.c
 index 99227807a584..1428de803d2d 100644

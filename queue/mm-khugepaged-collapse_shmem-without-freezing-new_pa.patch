@@ -1,4 +1,4 @@
-From c20fdde85e2bcdc5a193349bc8577049b3028a7d Mon Sep 17 00:00:00 2001
+From f4d46a37474c618c72e71a236114e03a3f27e2a7 Mon Sep 17 00:00:00 2001
 From: Hugh Dickins <hughd@google.com>
 Date: Fri, 30 Nov 2018 14:10:43 -0800
 Subject: [PATCH] mm/khugepaged: collapse_shmem() without freezing new_page
@@ -43,6 +43,7 @@ Cc: Matthew Wilcox <willy@infradead.org>
 Cc: <stable@vger.kernel.org>	[4.8+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
 index 2aefce8ac131..39bd83dead9b 100644

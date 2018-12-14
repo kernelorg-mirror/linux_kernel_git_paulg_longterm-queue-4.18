@@ -1,4 +1,4 @@
-From 9e368259ad988356c4c95150fafd1a06af095d98 Mon Sep 17 00:00:00 2001
+From 0626ada9de572af40121a3694cc0ea903e9d6edc Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Fri, 30 Nov 2018 14:09:25 -0800
 Subject: [PATCH] userfaultfd: use ENOENT instead of EFAULT if the atomic copy
@@ -45,12 +45,13 @@ Cc: <stable@vger.kernel.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 7f2a28ab46d5..705a3e9cc910 100644
+index bf15bd78846b..43442ca13f63 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -4080,7 +4080,7 @@ int hugetlb_mcopy_atomic_pte(struct mm_struct *dst_mm,
+@@ -4071,7 +4071,7 @@ int hugetlb_mcopy_atomic_pte(struct mm_struct *dst_mm,
  
  		/* fallback to copy_from_user outside mmap_sem */
  		if (unlikely(ret)) {
@@ -60,10 +61,10 @@ index 7f2a28ab46d5..705a3e9cc910 100644
  			/* don't free the page */
  			goto out;
 diff --git a/mm/shmem.c b/mm/shmem.c
-index 42b70978e814..6c54a6874e41 100644
+index 4983821e6095..e9a44074b77a 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -2238,7 +2238,7 @@ static int shmem_mfill_atomic_pte(struct mm_struct *dst_mm,
+@@ -2285,7 +2285,7 @@ static int shmem_mfill_atomic_pte(struct mm_struct *dst_mm,
  				*pagep = page;
  				shmem_inode_unacct_blocks(inode, 1);
  				/* don't free the page */
@@ -73,7 +74,7 @@ index 42b70978e814..6c54a6874e41 100644
  		} else {		/* mfill_zeropage_atomic */
  			clear_highpage(page);
 diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-index 5029f241908f..46c8949e5f8f 100644
+index f0af11b1cdf3..22427d5a3a89 100644
 --- a/mm/userfaultfd.c
 +++ b/mm/userfaultfd.c
 @@ -48,7 +48,7 @@ static int mcopy_atomic_pte(struct mm_struct *dst_mm,
@@ -85,7 +86,7 @@ index 5029f241908f..46c8949e5f8f 100644
  			*pagep = page;
  			/* don't free the page */
  			goto out;
-@@ -274,7 +274,7 @@ static __always_inline ssize_t __mcopy_atomic_hugetlb(struct mm_struct *dst_mm,
+@@ -275,7 +275,7 @@ static __always_inline ssize_t __mcopy_atomic_hugetlb(struct mm_struct *dst_mm,
  
  		cond_resched();
  
@@ -94,7 +95,7 @@ index 5029f241908f..46c8949e5f8f 100644
  			up_read(&dst_mm->mmap_sem);
  			BUG_ON(!page);
  
-@@ -530,7 +530,7 @@ static __always_inline ssize_t __mcopy_atomic(struct mm_struct *dst_mm,
+@@ -527,7 +527,7 @@ static __always_inline ssize_t __mcopy_atomic(struct mm_struct *dst_mm,
  				       src_addr, &page, zeropage);
  		cond_resched();
  

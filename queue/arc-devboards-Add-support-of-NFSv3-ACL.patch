@@ -1,4 +1,4 @@
-From 6b04114f6fae5e84d33404c2970b1949c032546e Mon Sep 17 00:00:00 2001
+From c7e64f76c597735036a61aa7ac32ff4c0bee2eb8 Mon Sep 17 00:00:00 2001
 From: Alexey Brodkin <abrodkin@synopsys.com>
 Date: Tue, 20 Nov 2018 13:30:19 +0300
 Subject: [PATCH] arc: [devboards] Add support of NFSv3 ACL
@@ -16,12 +16,13 @@ Signed-off-by: Alexey Brodkin <abrodkin@synopsys.com>
 Cc: Cupertino Miranda <cmiranda@synopsys.com>
 Cc: stable@vger.kernel.org	#4.14+
 Signed-off-by: Vineet Gupta <vgupta@synopsys.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arc/configs/axs101_defconfig b/arch/arc/configs/axs101_defconfig
-index 41bc08be6a3b..8c23bd086cd0 100644
+index 88fddcb6ca9e..6a5114ee5ffe 100644
 --- a/arch/arc/configs/axs101_defconfig
 +++ b/arch/arc/configs/axs101_defconfig
-@@ -95,6 +95,7 @@ CONFIG_VFAT_FS=y
+@@ -98,6 +98,7 @@ CONFIG_VFAT_FS=y
  CONFIG_NTFS_FS=y
  CONFIG_TMPFS=y
  CONFIG_NFS_FS=y
@@ -30,10 +31,10 @@ index 41bc08be6a3b..8c23bd086cd0 100644
  CONFIG_NLS_ISO8859_1=y
  # CONFIG_ENABLE_WARN_DEPRECATED is not set
 diff --git a/arch/arc/configs/axs103_defconfig b/arch/arc/configs/axs103_defconfig
-index 1e1c4a8011b5..666314fffc60 100644
+index bcbdc0494faa..2ca810122325 100644
 --- a/arch/arc/configs/axs103_defconfig
 +++ b/arch/arc/configs/axs103_defconfig
-@@ -94,6 +94,7 @@ CONFIG_VFAT_FS=y
+@@ -96,6 +96,7 @@ CONFIG_VFAT_FS=y
  CONFIG_NTFS_FS=y
  CONFIG_TMPFS=y
  CONFIG_NFS_FS=y
@@ -42,10 +43,10 @@ index 1e1c4a8011b5..666314fffc60 100644
  CONFIG_NLS_ISO8859_1=y
  # CONFIG_ENABLE_WARN_DEPRECATED is not set
 diff --git a/arch/arc/configs/axs103_smp_defconfig b/arch/arc/configs/axs103_smp_defconfig
-index 6b0c0cfd5c30..429832b8560b 100644
+index d145bce7ebdf..032e73173193 100644
 --- a/arch/arc/configs/axs103_smp_defconfig
 +++ b/arch/arc/configs/axs103_smp_defconfig
-@@ -97,6 +97,7 @@ CONFIG_VFAT_FS=y
+@@ -99,6 +99,7 @@ CONFIG_VFAT_FS=y
  CONFIG_NTFS_FS=y
  CONFIG_TMPFS=y
  CONFIG_NFS_FS=y
@@ -54,10 +55,10 @@ index 6b0c0cfd5c30..429832b8560b 100644
  CONFIG_NLS_ISO8859_1=y
  # CONFIG_ENABLE_WARN_DEPRECATED is not set
 diff --git a/arch/arc/configs/hsdk_defconfig b/arch/arc/configs/hsdk_defconfig
-index eca10b8baea5..87b23b7fb781 100644
+index 6491be0ddbc9..44f5b1edf268 100644
 --- a/arch/arc/configs/hsdk_defconfig
 +++ b/arch/arc/configs/hsdk_defconfig
-@@ -68,6 +68,7 @@ CONFIG_EXT3_FS=y
+@@ -66,6 +66,7 @@ CONFIG_EXT3_FS=y
  CONFIG_VFAT_FS=y
  CONFIG_TMPFS=y
  CONFIG_NFS_FS=y
@@ -66,10 +67,10 @@ index eca10b8baea5..87b23b7fb781 100644
  CONFIG_NLS_ISO8859_1=y
  # CONFIG_ENABLE_WARN_DEPRECATED is not set
 diff --git a/arch/arc/configs/nps_defconfig b/arch/arc/configs/nps_defconfig
-index 31ba224bbfb4..ae7a0d8be98d 100644
+index ba337d3d3a17..9121c6ba15d0 100644
 --- a/arch/arc/configs/nps_defconfig
 +++ b/arch/arc/configs/nps_defconfig
-@@ -73,6 +73,7 @@ CONFIG_PROC_KCORE=y
+@@ -75,6 +75,7 @@ CONFIG_PROC_KCORE=y
  CONFIG_TMPFS=y
  # CONFIG_MISC_FILESYSTEMS is not set
  CONFIG_NFS_FS=y
@@ -78,10 +79,10 @@ index 31ba224bbfb4..ae7a0d8be98d 100644
  CONFIG_DEBUG_INFO=y
  # CONFIG_ENABLE_WARN_DEPRECATED is not set
 diff --git a/arch/arc/configs/nsimosci_defconfig b/arch/arc/configs/nsimosci_defconfig
-index f14eeff7d308..ad77f20e5aa6 100644
+index ecb79017fd19..e2b69941503f 100644
 --- a/arch/arc/configs/nsimosci_defconfig
 +++ b/arch/arc/configs/nsimosci_defconfig
-@@ -66,5 +66,6 @@ CONFIG_EXT2_FS_XATTR=y
+@@ -69,5 +69,6 @@ CONFIG_EXT2_FS_XATTR=y
  CONFIG_TMPFS=y
  # CONFIG_MISC_FILESYSTEMS is not set
  CONFIG_NFS_FS=y
@@ -89,10 +90,10 @@ index f14eeff7d308..ad77f20e5aa6 100644
  # CONFIG_ENABLE_WARN_DEPRECATED is not set
  # CONFIG_ENABLE_MUST_CHECK is not set
 diff --git a/arch/arc/configs/nsimosci_hs_defconfig b/arch/arc/configs/nsimosci_hs_defconfig
-index 025298a48305..1638e5bc9672 100644
+index ea2834b4dc1d..410215e6da9e 100644
 --- a/arch/arc/configs/nsimosci_hs_defconfig
 +++ b/arch/arc/configs/nsimosci_hs_defconfig
-@@ -65,5 +65,6 @@ CONFIG_EXT2_FS_XATTR=y
+@@ -67,5 +67,6 @@ CONFIG_EXT2_FS_XATTR=y
  CONFIG_TMPFS=y
  # CONFIG_MISC_FILESYSTEMS is not set
  CONFIG_NFS_FS=y
@@ -100,10 +101,10 @@ index 025298a48305..1638e5bc9672 100644
  # CONFIG_ENABLE_WARN_DEPRECATED is not set
  # CONFIG_ENABLE_MUST_CHECK is not set
 diff --git a/arch/arc/configs/nsimosci_hs_smp_defconfig b/arch/arc/configs/nsimosci_hs_smp_defconfig
-index df7b77b13b82..11cfbdb0f441 100644
+index 80a5a1b4924b..258124e63c17 100644
 --- a/arch/arc/configs/nsimosci_hs_smp_defconfig
 +++ b/arch/arc/configs/nsimosci_hs_smp_defconfig
-@@ -76,6 +76,7 @@ CONFIG_EXT2_FS_XATTR=y
+@@ -78,6 +78,7 @@ CONFIG_EXT2_FS_XATTR=y
  CONFIG_TMPFS=y
  # CONFIG_MISC_FILESYSTEMS is not set
  CONFIG_NFS_FS=y
@@ -112,10 +113,10 @@ index df7b77b13b82..11cfbdb0f441 100644
  # CONFIG_ENABLE_MUST_CHECK is not set
  CONFIG_FTRACE=y
 diff --git a/arch/arc/configs/vdk_hs38_defconfig b/arch/arc/configs/vdk_hs38_defconfig
-index db47c3541f15..1e59a2e9c602 100644
+index f629493929ea..d1a282d36bb2 100644
 --- a/arch/arc/configs/vdk_hs38_defconfig
 +++ b/arch/arc/configs/vdk_hs38_defconfig
-@@ -85,6 +85,7 @@ CONFIG_NTFS_FS=y
+@@ -87,6 +87,7 @@ CONFIG_NTFS_FS=y
  CONFIG_TMPFS=y
  CONFIG_JFFS2_FS=y
  CONFIG_NFS_FS=y
@@ -124,10 +125,10 @@ index db47c3541f15..1e59a2e9c602 100644
  CONFIG_NLS_ISO8859_1=y
  # CONFIG_ENABLE_WARN_DEPRECATED is not set
 diff --git a/arch/arc/configs/vdk_hs38_smp_defconfig b/arch/arc/configs/vdk_hs38_smp_defconfig
-index a8ac5e917d9a..b5c3f6c54b03 100644
+index 21f0ca26a05d..ccbf07788f35 100644
 --- a/arch/arc/configs/vdk_hs38_smp_defconfig
 +++ b/arch/arc/configs/vdk_hs38_smp_defconfig
-@@ -90,6 +90,7 @@ CONFIG_NTFS_FS=y
+@@ -91,6 +91,7 @@ CONFIG_NTFS_FS=y
  CONFIG_TMPFS=y
  CONFIG_JFFS2_FS=y
  CONFIG_NFS_FS=y

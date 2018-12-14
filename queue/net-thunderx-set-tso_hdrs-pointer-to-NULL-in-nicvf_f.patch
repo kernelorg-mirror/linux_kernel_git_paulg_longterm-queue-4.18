@@ -1,4 +1,4 @@
-From ef2a7cf1d8831535b8991459567b385661eb4a36 Mon Sep 17 00:00:00 2001
+From bf9c0040495dbd954ab77ff6e6b44fccae0b0cbb Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Fri, 23 Nov 2018 18:28:01 +0100
 Subject: [PATCH] net: thunderx: set tso_hdrs pointer to NULL in
@@ -73,6 +73,7 @@ Fixes: 05c773f52b96 ("net: thunderx: Add basic XDP support")
 Fixes: 4863dea3fab0 ("net: Adding support for Cavium ThunderX network controller")
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
 index 187a249ff2d1..fcaf18fa3904 100644

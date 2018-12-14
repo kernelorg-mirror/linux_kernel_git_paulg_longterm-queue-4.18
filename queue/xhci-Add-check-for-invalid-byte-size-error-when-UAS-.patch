@@ -1,4 +1,4 @@
-From d9193efba84fe4c4aa22a569fade5e6ca971f8af Mon Sep 17 00:00:00 2001
+From 09c875754891637bb28549471ce3e0cf28d44d7c Mon Sep 17 00:00:00 2001
 From: Sandeep Singh <sandeep.singh@amd.com>
 Date: Fri, 9 Nov 2018 17:21:19 +0200
 Subject: [PATCH] xhci: Add check for invalid byte size error when UAS devices
@@ -22,12 +22,13 @@ cc: Nehal Shah <Nehal-bakulchandra.Shah@amd.com>
 cc: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index 80d464ea5a9a..730a6ecd85fc 100644
+index 0c048b52e454..2a2d3c4ee78d 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
-@@ -2273,6 +2273,7 @@ static int handle_tx_event(struct xhci_hcd *xhci,
+@@ -2254,6 +2254,7 @@ static int handle_tx_event(struct xhci_hcd *xhci,
  			goto cleanup;
  		case COMP_RING_UNDERRUN:
  		case COMP_RING_OVERRUN:

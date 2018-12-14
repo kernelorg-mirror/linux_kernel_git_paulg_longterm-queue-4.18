@@ -1,4 +1,4 @@
-From dcf7fe9d89763a28e0f43975b422ff141fe79e43 Mon Sep 17 00:00:00 2001
+From 9fef8eee5968c10ddb8312cfe0401c083757da69 Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Fri, 30 Nov 2018 14:09:43 -0800
 Subject: [PATCH] userfaultfd: shmem: UFFDIO_COPY: set the page dirty if
@@ -28,12 +28,13 @@ Cc: Mike Rapoport <rppt@linux.ibm.com>
 Cc: Peter Xu <peterx@redhat.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/shmem.c b/mm/shmem.c
-index 99d5867daadb..16a3d7044c52 100644
+index 31b4418668d5..623dde4d8185 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -2274,6 +2274,16 @@ static int shmem_mfill_atomic_pte(struct mm_struct *dst_mm,
+@@ -2324,6 +2324,16 @@ static int shmem_mfill_atomic_pte(struct mm_struct *dst_mm,
  	_dst_pte = mk_pte(page, dst_vma->vm_page_prot);
  	if (dst_vma->vm_flags & VM_WRITE)
  		_dst_pte = pte_mkwrite(pte_mkdirty(_dst_pte));
@@ -50,7 +51,7 @@ index 99d5867daadb..16a3d7044c52 100644
  
  	dst_pte = pte_offset_map_lock(dst_mm, dst_pmd, dst_addr, &ptl);
  
-@@ -2307,6 +2317,7 @@ static int shmem_mfill_atomic_pte(struct mm_struct *dst_mm,
+@@ -2357,6 +2367,7 @@ static int shmem_mfill_atomic_pte(struct mm_struct *dst_mm,
  	return ret;
  out_release_uncharge_unlock:
  	pte_unmap_unlock(dst_pte, ptl);

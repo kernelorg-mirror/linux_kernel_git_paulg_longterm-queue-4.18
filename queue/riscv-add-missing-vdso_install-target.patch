@@ -1,4 +1,4 @@
-From f157d411a9eb170d2ee6b766da7a381962017cc9 Mon Sep 17 00:00:00 2001
+From 58907dddb0ef6c0b64af2f563f9db9860d8ed722 Mon Sep 17 00:00:00 2001
 From: David Abdurachmanov <david.abdurachmanov@gmail.com>
 Date: Mon, 5 Nov 2018 15:35:37 +0100
 Subject: [PATCH] riscv: add missing vdso_install target
@@ -10,12 +10,13 @@ vdso_install target in arch/riscv/Makefile.
 
 Signed-off-by: David Abdurachmanov <david.abdurachmanov@gmail.com>
 Signed-off-by: Palmer Dabbelt <palmer@sifive.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/riscv/Makefile b/arch/riscv/Makefile
-index d10146197533..4af153a182b0 100644
+index 6d4a5f6c3f4f..c889cff5f9b6 100644
 --- a/arch/riscv/Makefile
 +++ b/arch/riscv/Makefile
-@@ -77,4 +77,8 @@ core-y += arch/riscv/kernel/ arch/riscv/mm/
+@@ -80,4 +80,8 @@ core-y += arch/riscv/kernel/ arch/riscv/mm/
  
  libs-y += arch/riscv/lib/
  

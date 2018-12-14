@@ -1,4 +1,4 @@
-From d788905f68fd4714c82936f6f7f1d3644d7ae7ef Mon Sep 17 00:00:00 2001
+From 988ebe5182f339732056920ca2caebc06c0ddfc2 Mon Sep 17 00:00:00 2001
 From: Oleksij Rempel <o.rempel@pengutronix.de>
 Date: Tue, 18 Sep 2018 11:40:41 +0200
 Subject: [PATCH] can: flexcan: use can_rx_offload_queue_sorted() for
@@ -13,12 +13,13 @@ place the bus related messages in proper order.
 Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/flexcan.c b/drivers/net/can/flexcan.c
-index 5923bd0ec118..75ce11395ee8 100644
+index ca7b9d107fb3..17255b413c49 100644
 --- a/drivers/net/can/flexcan.c
 +++ b/drivers/net/can/flexcan.c
-@@ -561,9 +561,13 @@ static netdev_tx_t flexcan_start_xmit(struct sk_buff *skb, struct net_device *de
+@@ -574,9 +574,13 @@ static int flexcan_start_xmit(struct sk_buff *skb, struct net_device *dev)
  static void flexcan_irq_bus_err(struct net_device *dev, u32 reg_esr)
  {
  	struct flexcan_priv *priv = netdev_priv(dev);
@@ -32,7 +33,7 @@ index 5923bd0ec118..75ce11395ee8 100644
  
  	skb = alloc_can_err_skb(dev, &cf);
  	if (unlikely(!skb))
-@@ -610,17 +614,21 @@ static void flexcan_irq_bus_err(struct net_device *dev, u32 reg_esr)
+@@ -623,17 +627,21 @@ static void flexcan_irq_bus_err(struct net_device *dev, u32 reg_esr)
  	if (tx_errors)
  		dev->stats.tx_errors++;
  
@@ -55,7 +56,7 @@ index 5923bd0ec118..75ce11395ee8 100644
  
  	flt = reg_esr & FLEXCAN_ESR_FLT_CONF_MASK;
  	if (likely(flt == FLEXCAN_ESR_FLT_CONF_ACTIVE)) {
-@@ -650,7 +658,7 @@ static void flexcan_irq_state(struct net_device *dev, u32 reg_esr)
+@@ -663,7 +671,7 @@ static void flexcan_irq_state(struct net_device *dev, u32 reg_esr)
  	if (unlikely(new_state == CAN_STATE_BUS_OFF))
  		can_bus_off(dev);
  

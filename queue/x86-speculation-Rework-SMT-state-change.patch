@@ -1,4 +1,4 @@
-From 9265424ce3829117d0e2dca26e9b60919fbadd09 Mon Sep 17 00:00:00 2001
+From 06830cd33ed2f5e4e1d80a3af77f164b072ab258 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:39 +0100
 Subject: [PATCH] x86/speculation: Rework SMT state change
@@ -38,6 +38,7 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185004.521974984@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
 index 5859c158a2ed..2c4f51b586a8 100644

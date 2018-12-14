@@ -1,4 +1,4 @@
-From 6c5f7d6a908ecfd2c2d88799525a95112a5031c0 Mon Sep 17 00:00:00 2001
+From 33ac69062c2f275890ad3c3613b8fdd272c65c58 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:47 +0100
 Subject: [PATCH] x86/process: Consolidate and simplify switch_to_xtra() code
@@ -38,6 +38,7 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185005.280855518@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/switch_to.h b/arch/x86/include/asm/switch_to.h
 index eb5f7999a893..ae62fbc26310 100644

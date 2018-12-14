@@ -1,4 +1,4 @@
-From 5178b7cd8e42448b1041716f124734eaaa36ca50 Mon Sep 17 00:00:00 2001
+From bc0e86bd27178b9377dcecb1a529bed675b8e5d0 Mon Sep 17 00:00:00 2001
 From: Pankaj Bansal <pankaj.bansal@nxp.com>
 Date: Wed, 1 Aug 2018 19:36:46 +0530
 Subject: [PATCH] can: flexcan: Unlock the MB unconditionally
@@ -13,12 +13,13 @@ Reported-by: Alexander Stein <alexander.stein@systec-electronic.com>
 Signed-off-by: Pankaj Bansal <pankaj.bansal@nxp.com>
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/flexcan.c b/drivers/net/can/flexcan.c
-index 8e972ef08637..0431f8d05518 100644
+index d53a45bf2a72..746b71a4b93e 100644
 --- a/drivers/net/can/flexcan.c
 +++ b/drivers/net/can/flexcan.c
-@@ -720,9 +720,14 @@ static unsigned int flexcan_mailbox_read(struct can_rx_offload *offload,
+@@ -731,9 +731,14 @@ static unsigned int flexcan_mailbox_read(struct can_rx_offload *offload,
  			priv->write(BIT(n - 32), &regs->iflag2);
  	} else {
  		priv->write(FLEXCAN_IFLAG_RX_FIFO_AVAILABLE, &regs->iflag1);

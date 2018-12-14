@@ -1,4 +1,4 @@
-From 55059f2b7f868cd43b3ad30e28e18347e1b46ace Mon Sep 17 00:00:00 2001
+From 24dd9b263c00bb4b77ddfcb8f076341fb139b805 Mon Sep 17 00:00:00 2001
 From: Oleksij Rempel <o.rempel@pengutronix.de>
 Date: Tue, 18 Sep 2018 11:40:38 +0200
 Subject: [PATCH] can: rx-offload: introduce can_rx_offload_get_echo_skb() and
@@ -13,12 +13,13 @@ this functions instead of can_get_echo_skb().
 Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/rx-offload.c b/drivers/net/can/rx-offload.c
-index c7d05027a7a0..c368686e2164 100644
+index d94dae216820..d21266898bc9 100644
 --- a/drivers/net/can/rx-offload.c
 +++ b/drivers/net/can/rx-offload.c
-@@ -211,6 +211,52 @@ int can_rx_offload_irq_offload_fifo(struct can_rx_offload *offload)
+@@ -209,6 +209,52 @@ int can_rx_offload_irq_offload_fifo(struct can_rx_offload *offload)
  }
  EXPORT_SYMBOL_GPL(can_rx_offload_irq_offload_fifo);
  

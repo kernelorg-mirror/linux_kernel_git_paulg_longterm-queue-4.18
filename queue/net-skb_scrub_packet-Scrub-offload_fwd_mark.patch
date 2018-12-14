@@ -1,4 +1,4 @@
-From b5dd186d10ba59e6b5ba60e42b3b083df56df6f3 Mon Sep 17 00:00:00 2001
+From c84c1dd45a598d9ac4512ff30ff9a615e861166e Mon Sep 17 00:00:00 2001
 From: Petr Machata <petrm@mellanox.com>
 Date: Tue, 20 Nov 2018 11:39:56 +0000
 Subject: [PATCH] net: skb_scrub_packet(): Scrub offload_fwd_mark
@@ -27,12 +27,13 @@ Signed-off-by: Petr Machata <petrm@mellanox.com>
 Suggested-by: Ido Schimmel <idosch@mellanox.com>
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index b4ee5c8b928f..a8217e221e19 100644
+index c45916b91a9c..764a175dff71 100644
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
-@@ -4854,6 +4854,11 @@ void skb_scrub_packet(struct sk_buff *skb, bool xnet)
+@@ -4906,6 +4906,11 @@ void skb_scrub_packet(struct sk_buff *skb, bool xnet)
  	nf_reset(skb);
  	nf_reset_trace(skb);
  

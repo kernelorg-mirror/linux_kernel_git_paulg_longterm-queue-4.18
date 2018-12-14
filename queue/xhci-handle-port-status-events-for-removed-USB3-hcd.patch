@@ -1,4 +1,4 @@
-From 1245374e9b8340fc255fd51b2015173a83050d03 Mon Sep 17 00:00:00 2001
+From 56b2abe348ee21dfcc5c80d145522dce69ca9aaa Mon Sep 17 00:00:00 2001
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 Date: Fri, 9 Nov 2018 17:21:18 +0200
 Subject: [PATCH] xhci: handle port status events for removed USB3 hcd
@@ -16,12 +16,13 @@ Reported-by: Peter Chen <peter.chen@nxp.com>
 Tested-by: Jack Pham <jackp@codeaurora.org>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index a8d92c90fb58..80d464ea5a9a 100644
+index cd4659703647..0c048b52e454 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
-@@ -1556,6 +1556,13 @@ static void handle_port_status(struct xhci_hcd *xhci,
+@@ -1552,6 +1552,13 @@ static void handle_port_status(struct xhci_hcd *xhci,
  		goto cleanup;
  	}
  

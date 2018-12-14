@@ -1,4 +1,4 @@
-From b86bda0426853bfe8a3506c7d2a5b332760ae46b Mon Sep 17 00:00:00 2001
+From 1ebacb6d847eb4cc06060c932d9667498d80aafd Mon Sep 17 00:00:00 2001
 From: Tim Chen <tim.c.chen@linux.intel.com>
 Date: Sun, 25 Nov 2018 19:33:31 +0100
 Subject: [PATCH] x86/speculation: Remove unnecessary ret variable in
@@ -29,12 +29,13 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185003.783903657@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 839ab4103e89..b52a48966e01 100644
+index 358ddc4aa40c..15d91d431c58 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
-@@ -847,8 +847,6 @@ static ssize_t l1tf_show_state(char *buf)
+@@ -845,8 +845,6 @@ static ssize_t l1tf_show_state(char *buf)
  static ssize_t cpu_show_common(struct device *dev, struct device_attribute *attr,
  			       char *buf, unsigned int bug)
  {
@@ -43,7 +44,7 @@ index 839ab4103e89..b52a48966e01 100644
  	if (!boot_cpu_has_bug(bug))
  		return sprintf(buf, "Not affected\n");
  
-@@ -866,13 +864,12 @@ static ssize_t cpu_show_common(struct device *dev, struct device_attribute *attr
+@@ -864,13 +862,12 @@ static ssize_t cpu_show_common(struct device *dev, struct device_attribute *attr
  		return sprintf(buf, "Mitigation: __user pointer sanitization\n");
  
  	case X86_BUG_SPECTRE_V2:

@@ -1,4 +1,4 @@
-From 5618cf031fecda63847cafd1091e7b8bd626cdb1 Mon Sep 17 00:00:00 2001
+From 7f8a771812329bf80eba127b208a7379a5870818 Mon Sep 17 00:00:00 2001
 From: Luis Chamberlain <mcgrof@kernel.org>
 Date: Fri, 30 Nov 2018 14:09:21 -0800
 Subject: [PATCH] lib/test_kmod.c: fix rmmod double free
@@ -15,6 +15,7 @@ Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: <stable@vger.kernel.org>	[4.12+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/test_kmod.c b/lib/test_kmod.c
 index e3ddd836491f..d82d022111e0 100644

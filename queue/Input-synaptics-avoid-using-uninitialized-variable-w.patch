@@ -1,4 +1,4 @@
-From f39f8688888ae74fa8deae2d01289b69b4727394 Mon Sep 17 00:00:00 2001
+From 0eea071f2f57c260c18e8aeadfd62b63bad26241 Mon Sep 17 00:00:00 2001
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Date: Tue, 16 Oct 2018 17:07:35 -0700
 Subject: [PATCH] Input: synaptics - avoid using uninitialized variable when
@@ -15,6 +15,7 @@ Reported-by: syzbot+13cb3b01d0784e4ffc3f@syzkaller.appspotmail.com
 Reviewed-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Reviewed-by: Peter Hutterer <peter.hutterer@who-t.net>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/synaptics.c b/drivers/input/mouse/synaptics.c
 index 55d33500d55e..5e85f3cca867 100644

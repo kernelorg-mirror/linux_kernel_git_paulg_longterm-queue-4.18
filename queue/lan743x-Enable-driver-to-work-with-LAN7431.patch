@@ -1,4 +1,4 @@
-From 4df5ce9bc03e47d05f400e64aa32a82ec4cef419 Mon Sep 17 00:00:00 2001
+From 5ee13d90e3dd04887b2a31259ac083680c26ca2b Mon Sep 17 00:00:00 2001
 From: Bryan Whitehead <Bryan.Whitehead@microchip.com>
 Date: Mon, 26 Nov 2018 12:27:10 -0500
 Subject: [PATCH] lan743x: Enable driver to work with LAN7431
@@ -18,12 +18,13 @@ Updates for v2:
 fixes: 23f0703c125b ("lan743x: Add main source files for new lan743x driver")
 Signed-off-by: Bryan Whitehead <Bryan.Whitehead@microchip.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/microchip/lan743x_main.c b/drivers/net/ethernet/microchip/lan743x_main.c
-index d627129c0adc..e8ca98c070f6 100644
+index dd947e4dd3ce..e4ba1b491685 100644
 --- a/drivers/net/ethernet/microchip/lan743x_main.c
 +++ b/drivers/net/ethernet/microchip/lan743x_main.c
-@@ -3017,6 +3017,7 @@ static const struct dev_pm_ops lan743x_pm_ops = {
+@@ -2753,6 +2753,7 @@ static void lan743x_pcidev_shutdown(struct pci_dev *pdev)
  
  static const struct pci_device_id lan743x_pcidev_tbl[] = {
  	{ PCI_DEVICE(PCI_VENDOR_ID_SMSC, PCI_DEVICE_ID_SMSC_LAN7430) },
@@ -32,10 +33,10 @@ index d627129c0adc..e8ca98c070f6 100644
  };
  
 diff --git a/drivers/net/ethernet/microchip/lan743x_main.h b/drivers/net/ethernet/microchip/lan743x_main.h
-index 0e82b6368798..2d6eea18973e 100644
+index 73b463a9df61..f77313b6e995 100644
 --- a/drivers/net/ethernet/microchip/lan743x_main.h
 +++ b/drivers/net/ethernet/microchip/lan743x_main.h
-@@ -548,6 +548,7 @@ struct lan743x_adapter;
+@@ -335,6 +335,7 @@ struct lan743x_adapter;
  /* SMSC acquired EFAR late 1990's, MCHP acquired SMSC 2012 */
  #define PCI_VENDOR_ID_SMSC		PCI_VENDOR_ID_EFAR
  #define PCI_DEVICE_ID_SMSC_LAN7430	(0x7430)

@@ -1,4 +1,4 @@
-From df132eff463873e14e019a07f387b4d577d6d1f9 Mon Sep 17 00:00:00 2001
+From 4c853c9e90e948f58699f5d6ed72ae49c5f92b74 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Mon, 29 Oct 2018 23:10:29 +0800
 Subject: [PATCH] sctp: clear the transport of some out_chunk_list chunks in
@@ -17,12 +17,13 @@ in out_chunk_list when removing a transport in sctp_assoc_rm_peer().
 Reported-by: syzbot+56a40ceee5fb35932f4d@syzkaller.appspotmail.com
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sctp/associola.c b/net/sctp/associola.c
-index a827a1f562bf..6a28b96e779e 100644
+index 5d5a16204d50..d27cdd431f79 100644
 --- a/net/sctp/associola.c
 +++ b/net/sctp/associola.c
-@@ -499,8 +499,9 @@ void sctp_assoc_set_primary(struct sctp_association *asoc,
+@@ -496,8 +496,9 @@ void sctp_assoc_set_primary(struct sctp_association *asoc,
  void sctp_assoc_rm_peer(struct sctp_association *asoc,
  			struct sctp_transport *peer)
  {
@@ -34,7 +35,7 @@ index a827a1f562bf..6a28b96e779e 100644
  
  	pr_debug("%s: association:%p addr:%pISpc\n",
  		 __func__, asoc, &peer->ipaddr.sa);
-@@ -564,7 +565,6 @@ void sctp_assoc_rm_peer(struct sctp_association *asoc,
+@@ -561,7 +562,6 @@ void sctp_assoc_rm_peer(struct sctp_association *asoc,
  	 */
  	if (!list_empty(&peer->transmitted)) {
  		struct sctp_transport *active = asoc->peer.active_path;
@@ -42,7 +43,7 @@ index a827a1f562bf..6a28b96e779e 100644
  
  		/* Reset the transport of each chunk on this list */
  		list_for_each_entry(ch, &peer->transmitted,
-@@ -586,6 +586,10 @@ void sctp_assoc_rm_peer(struct sctp_association *asoc,
+@@ -583,6 +583,10 @@ void sctp_assoc_rm_peer(struct sctp_association *asoc,
  				sctp_transport_hold(active);
  	}
  

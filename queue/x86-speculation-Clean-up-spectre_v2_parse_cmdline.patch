@@ -1,4 +1,4 @@
-From 24848509aa55eac39d524b587b051f4e86df3c12 Mon Sep 17 00:00:00 2001
+From f7b62837dfba5736ef3c8f962b66e1328ba026dc Mon Sep 17 00:00:00 2001
 From: Tim Chen <tim.c.chen@linux.intel.com>
 Date: Sun, 25 Nov 2018 19:33:30 +0100
 Subject: [PATCH] x86/speculation: Clean up spectre_v2_parse_cmdline()
@@ -31,9 +31,10 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185003.688010903@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 7f6d8159398e..839ab4103e89 100644
+index 4121f5f6fc85..358ddc4aa40c 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -276,22 +276,21 @@ static enum spectre_v2_mitigation_cmd __init spectre_v2_parse_cmdline(void)

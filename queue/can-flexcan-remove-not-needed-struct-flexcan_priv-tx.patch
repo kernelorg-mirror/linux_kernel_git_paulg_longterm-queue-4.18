@@ -1,4 +1,4 @@
-From 9e4149855b6ff19198ca94cf57bde36ac828ccdb Mon Sep 17 00:00:00 2001
+From e3f9cd6ee8ff54bd47685f8bf1aca8c3dd00b73d Mon Sep 17 00:00:00 2001
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 Date: Fri, 9 Nov 2018 15:01:50 +0100
 Subject: [PATCH] can: flexcan: remove not needed struct flexcan_priv::tx_mb
@@ -13,6 +13,7 @@ depend on the offload scheme, so replace them by compile time constants.
 
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/flexcan.c b/drivers/net/can/flexcan.c
 index 008cbe8e4b35..e5ee07bf9bc2 100644

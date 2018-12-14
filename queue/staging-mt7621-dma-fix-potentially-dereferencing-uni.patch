@@ -1,4 +1,4 @@
-From 354e379684fcc70ab8d5450b4d57bd92b5294dfd Mon Sep 17 00:00:00 2001
+From aa283d8cc08cf3dc0ec8da6bd68b2088453763f3 Mon Sep 17 00:00:00 2001
 From: Sergio Paracuellos <sergio.paracuellos@gmail.com>
 Date: Sat, 20 Oct 2018 13:31:06 +0200
 Subject: [PATCH] staging: mt7621-dma: fix potentially dereferencing
@@ -15,6 +15,7 @@ Reported-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Sergio Paracuellos <sergio.paracuellos@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/mt7621-dma/mtk-hsdma.c b/drivers/staging/mt7621-dma/mtk-hsdma.c
 index df6ebf41bdea..5831f816c17b 100644

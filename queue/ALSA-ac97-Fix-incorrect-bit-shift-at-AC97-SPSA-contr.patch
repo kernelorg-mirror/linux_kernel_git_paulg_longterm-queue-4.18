@@ -1,4 +1,4 @@
-From 7194eda1ba0872d917faf3b322540b4f57f11ba5 Mon Sep 17 00:00:00 2001
+From 17efcedf720b9f1c5939a295cf4e0234b1913e92 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Fri, 23 Nov 2018 15:44:00 +0100
 Subject: [PATCH] ALSA: ac97: Fix incorrect bit shift at AC97-SPSA control
@@ -21,9 +21,10 @@ with 0x0f instead of 0xff.
 Reported-and-tested-by: Meelis Roos <mroos@linux.ee>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/ac97/ac97_codec.c b/sound/pci/ac97/ac97_codec.c
-index f4459d1a9d67..27b468f057dd 100644
+index 1ef7cdf1d3e8..38f355ae1863 100644
 --- a/sound/pci/ac97/ac97_codec.c
 +++ b/sound/pci/ac97/ac97_codec.c
 @@ -824,7 +824,7 @@ static int snd_ac97_put_spsa(struct snd_kcontrol *kcontrol, struct snd_ctl_elem_

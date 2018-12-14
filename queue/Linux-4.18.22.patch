@@ -1,4 +1,4 @@
-From 4deae362da28d8f705bd8196264b10a9f70031e9 Mon Sep 17 00:00:00 2001
+From be12278241bd3a16bd7b55559a52cf1c623f9c90 Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Thu, 13 Dec 2018 23:33:17 -0500
 Subject: [PATCH] Linux 4.18.22

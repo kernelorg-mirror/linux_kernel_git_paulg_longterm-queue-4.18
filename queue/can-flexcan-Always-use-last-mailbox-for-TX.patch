@@ -1,4 +1,4 @@
-From a9fb658028beb51937cc6adabe28b4ae4ba7f609 Mon Sep 17 00:00:00 2001
+From d3d500f2fb5bafab73953aa16e678c87bd9e1eb9 Mon Sep 17 00:00:00 2001
 From: Alexander Stein <alexander.stein@systec-electronic.com>
 Date: Thu, 11 Oct 2018 17:01:25 +0200
 Subject: [PATCH] can: flexcan: Always use last mailbox for TX
@@ -38,6 +38,7 @@ overrun. Still there will be no indication if it ever occurs.
 Signed-off-by: Alexander Stein <alexander.stein@systec-electronic.com>
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/flexcan.c b/drivers/net/can/flexcan.c
 index 49f69464011e..008cbe8e4b35 100644

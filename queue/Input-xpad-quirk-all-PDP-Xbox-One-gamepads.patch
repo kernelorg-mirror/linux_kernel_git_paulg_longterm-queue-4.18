@@ -1,4 +1,4 @@
-From a6754fae1e66e9a40fed406290d7ca3f2b4d227c Mon Sep 17 00:00:00 2001
+From 3c5f4e33161101bd9eae07d195278d6b19eccc19 Mon Sep 17 00:00:00 2001
 From: Cameron Gutman <aicommander@gmail.com>
 Date: Thu, 29 Nov 2018 10:09:33 -0800
 Subject: [PATCH] Input: xpad - quirk all PDP Xbox One gamepads
@@ -20,6 +20,7 @@ Fixes: e5c9c6a885fa ("Input: xpad - add support for PDP Xbox One controllers")
 Cc: stable@vger.kernel.org
 Signed-off-by: Cameron Gutman <aicommander@gmail.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
 index d4b9db487b16..cfc8b94527b9 100644

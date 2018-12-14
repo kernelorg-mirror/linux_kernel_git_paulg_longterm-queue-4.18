@@ -1,4 +1,4 @@
-From 43c6494fa1499912c8177e71450c0279041152a6 Mon Sep 17 00:00:00 2001
+From ea9a2a1a2f88b6d547dfd62def3a1266c6c62f66 Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Tue, 6 Nov 2018 23:37:58 +1100
 Subject: [PATCH] powerpc/io: Fix the IO workarounds code to work with Radix
@@ -70,12 +70,13 @@ supports 8 token values, so 8 bits is plenty for that.
 
 Fixes: 566ca99af026 ("powerpc/mm/radix: Add dummy radix_enabled()")
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/io.h b/arch/powerpc/include/asm/io.h
-index 3ef40b703c4a..e746becd9d6f 100644
+index e0331e754568..b855f56489ac 100644
 --- a/arch/powerpc/include/asm/io.h
 +++ b/arch/powerpc/include/asm/io.h
-@@ -268,19 +268,13 @@ extern void _memcpy_toio(volatile void __iomem *dest, const void *src,
+@@ -285,19 +285,13 @@ extern void _memcpy_toio(volatile void __iomem *dest, const void *src,
   * their hooks, a bitfield is reserved for use by the platform near the
   * top of MMIO addresses (not PIO, those have to cope the hard way).
   *
@@ -100,7 +101,7 @@ index 3ef40b703c4a..e746becd9d6f 100644
   *
   * The direct IO mapping operations will then mask off those bits
   * before doing the actual access, though that only happen when
-@@ -292,8 +286,8 @@ extern void _memcpy_toio(volatile void __iomem *dest, const void *src,
+@@ -309,8 +303,8 @@ extern void _memcpy_toio(volatile void __iomem *dest, const void *src,
   */
  
  #ifdef CONFIG_PPC_INDIRECT_MMIO

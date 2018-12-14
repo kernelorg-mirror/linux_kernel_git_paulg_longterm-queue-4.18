@@ -1,4 +1,4 @@
-From 15d6b7aab0793b2de8a05d8a828777dd24db424e Mon Sep 17 00:00:00 2001
+From be351aa91b3d50003e0f7531dd126233d99da291 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:41 +0100
 Subject: [PATCH] x86/speculation: Reorder the spec_v2 code
@@ -30,9 +30,10 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185004.707122879@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 2dc4ee2bedcb..c9542b9fb329 100644
+index 7a252641f7c7..345010748486 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -124,29 +124,6 @@ void __init check_bugs(void)
@@ -158,7 +159,7 @@ index 2dc4ee2bedcb..c9542b9fb329 100644
  
  	if (cmdline_find_option_bool(boot_command_line, "nospectre_v2"))
  		return SPECTRE_V2_CMD_NONE;
-@@ -317,48 +317,6 @@ static enum spectre_v2_mitigation_cmd __init spectre_v2_parse_cmdline(void)
+@@ -316,48 +316,6 @@ static enum spectre_v2_mitigation_cmd __init spectre_v2_parse_cmdline(void)
  	return cmd;
  }
  
@@ -207,7 +208,7 @@ index 2dc4ee2bedcb..c9542b9fb329 100644
  static void __init spectre_v2_select_mitigation(void)
  {
  	enum spectre_v2_mitigation_cmd cmd = spectre_v2_parse_cmdline();
-@@ -462,6 +420,48 @@ static void __init spectre_v2_select_mitigation(void)
+@@ -460,6 +418,48 @@ static void __init spectre_v2_select_mitigation(void)
  	arch_smt_update();
  }
  

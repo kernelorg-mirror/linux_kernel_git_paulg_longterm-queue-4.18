@@ -1,4 +1,4 @@
-From 9de9aa45e9bd67232e000cca42ceb134b8ae51b6 Mon Sep 17 00:00:00 2001
+From ac03d6d9c54a0cfe2549cecb194a3992ffbc0787 Mon Sep 17 00:00:00 2001
 From: Konstantin Khlebnikov <khlebnikov@yandex-team.ru>
 Date: Tue, 16 Oct 2018 11:56:26 +0300
 Subject: [PATCH] tools/power/cpupower: fix compilation with STATIC=true
@@ -11,6 +11,7 @@ Signed-off-by: Konstantin Khlebnikov <khlebnikov@yandex-team.ru>
 Acked-by: Thomas Renninger <trenn@suse.de>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Shuah Khan (Samsung OSG) <shuah@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/power/cpupower/bench/Makefile b/tools/power/cpupower/bench/Makefile
 index d79ab161cc75..f68b4bc55273 100644

@@ -1,4 +1,4 @@
-From d55bda1b3e7c5a87f10da54fdda866a9a9cef30b Mon Sep 17 00:00:00 2001
+From c98f8d7c5818d01eb05facdb1f43b4ddeed4a274 Mon Sep 17 00:00:00 2001
 From: Christian Hoff <christian_hoff@gmx.net>
 Date: Mon, 12 Nov 2018 11:11:29 -0800
 Subject: [PATCH] Input: matrix_keypad - check for errors from
@@ -34,9 +34,10 @@ Suggested-by: Sebastian Reichel <sre@kernel.org>
 Reviewed-by: Sebastian Reichel <sre@kernel.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/keyboard/matrix_keypad.c b/drivers/input/keyboard/matrix_keypad.c
-index 41614c185918..782dda68d93a 100644
+index f51ae09596ef..403452ef00e6 100644
 --- a/drivers/input/keyboard/matrix_keypad.c
 +++ b/drivers/input/keyboard/matrix_keypad.c
 @@ -407,7 +407,7 @@ matrix_keypad_parse_dt(struct device *dev)

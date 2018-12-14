@@ -1,4 +1,4 @@
-From 4d607dacece246c4931cd519df2746ee83584fb6 Mon Sep 17 00:00:00 2001
+From 9ffe922c0f3157b98a6c795ec71a723316c8b4e1 Mon Sep 17 00:00:00 2001
 From: Hugh Dickins <hughd@google.com>
 Date: Fri, 30 Nov 2018 14:10:25 -0800
 Subject: [PATCH] mm/khugepaged: collapse_shmem() stop if punched or truncated

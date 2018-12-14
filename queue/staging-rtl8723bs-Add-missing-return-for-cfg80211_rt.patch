@@ -1,4 +1,4 @@
-From 9f2365410e170c873fd4f9b6e58f1f907f99c841 Mon Sep 17 00:00:00 2001
+From a792afeb7a41a02901f797078fddf4c12e0bb830 Mon Sep 17 00:00:00 2001
 From: Larry Finger <Larry.Finger@lwfinger.net>
 Date: Thu, 8 Nov 2018 23:30:09 -0600
 Subject: [PATCH] staging: rtl8723bs: Add missing return for
@@ -20,6 +20,7 @@ Cc: youling257 <youling257@gmail.com>
 Signed-off-by: Larry Finger <Larry.Finger@lwfinger.net>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/rtl8723bs/os_dep/ioctl_cfg80211.c b/drivers/staging/rtl8723bs/os_dep/ioctl_cfg80211.c
 index 02178e25fbb8..576e282a9bdd 100644

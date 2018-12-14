@@ -1,4 +1,4 @@
-From c58e6ab5d9949e2612205a686a735a36f4abee41 Mon Sep 17 00:00:00 2001
+From ed3e028ace2a23b8a98b873358452e548be3b4cf Mon Sep 17 00:00:00 2001
 From: Hugues Fruchet <hugues.fruchet@st.com>
 Date: Tue, 11 Sep 2018 09:48:18 -0400
 Subject: [PATCH] media: ov5640: fix auto gain & exposure when changing mode
@@ -13,6 +13,7 @@ Reviewed-by: Jacopo Mondi <jacopo@jmondi.org>
 Tested-by: Jacopo Mondi <jacopo@jmondi.org>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/ov5640.c b/drivers/media/i2c/ov5640.c
 index acfa9cc2c023..8a7dbe2c5e96 100644

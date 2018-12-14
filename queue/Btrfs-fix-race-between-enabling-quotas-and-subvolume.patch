@@ -1,4 +1,4 @@
-From 252447803f123a74cd605cb5601a4c7f830aac15 Mon Sep 17 00:00:00 2001
+From 636193d555e6f870000fdda0cf70d8a1529a1bf9 Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Mon, 19 Nov 2018 16:20:34 +0000
 Subject: [PATCH] Btrfs: fix race between enabling quotas and subvolume
@@ -54,6 +54,7 @@ Reviewed-by: Qu Wenruo <wqu@suse.com>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
 index 7407f5a5d682..ee0f4b38feef 100644

@@ -1,4 +1,4 @@
-From 556763e5a500d71879d632867b75826551acd49c Mon Sep 17 00:00:00 2001
+From 995641a014c3c61f2b6d35cfb8d43f97bc8b1e0a Mon Sep 17 00:00:00 2001
 From: "Steven Rostedt (VMware)" <rostedt@goodmis.org>
 Date: Sun, 18 Nov 2018 17:23:30 -0500
 Subject: [PATCH] microblaze: function_graph: Simplify with
@@ -21,6 +21,7 @@ Cc: stable@kernel.org
 Fixes: 03274a3ffb449 ("tracing/fgraph: Adjust fgraph depth before calling trace return callback")
 Reviewed-by: Masami Hiramatsu <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/microblaze/kernel/ftrace.c b/arch/microblaze/kernel/ftrace.c
 index d57563c58a26..224eea40e1ee 100644

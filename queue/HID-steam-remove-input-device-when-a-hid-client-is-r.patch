@@ -1,4 +1,4 @@
-From 385a4886778f6d6e61eff1d4d295af332d7130e1 Mon Sep 17 00:00:00 2001
+From d0f4cbc52601aec7e47ef5fbc501f37247a8dc52 Mon Sep 17 00:00:00 2001
 From: Rodrigo Rivas Costa <rodrigorivascosta@gmail.com>
 Date: Sun, 14 Oct 2018 19:36:43 +0200
 Subject: [PATCH] HID: steam: remove input device when a hid client is running.
@@ -19,6 +19,7 @@ when the HID client ends the input device is recreated.
 
 Signed-off-by: Rodrigo Rivas Costa <rodrigorivascosta@gmail.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-steam.c b/drivers/hid/hid-steam.c
 index 0422ec2b13d2..dc4128bfe2ca 100644

@@ -1,4 +1,4 @@
-From c1d91f86a1b4c9c05854d59c6a0abd5d0f75b849 Mon Sep 17 00:00:00 2001
+From efe7d192501ea9d0ef7a959979c4c804ab100189 Mon Sep 17 00:00:00 2001
 From: Christoph Muellner <christoph.muellner@theobroma-systems.com>
 Date: Tue, 13 Nov 2018 11:25:35 +0100
 Subject: [PATCH] arm64: dts: rockchip: Fix PCIe reset polarity for
@@ -14,12 +14,13 @@ Fixes: 60fd9f72ce8a ("arm64: dts: rockchip: add Haikou baseboard with RK3399-Q7 
 Cc: stable@vger.kernel.org
 Signed-off-by: Christoph Muellner <christoph.muellner@theobroma-systems.com>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/boot/dts/rockchip/rk3399-puma-haikou.dts b/arch/arm64/boot/dts/rockchip/rk3399-puma-haikou.dts
-index 2dceeea29b83..1e6a71066c16 100644
+index e0afdd8b62bd..e7458e5d939d 100644
 --- a/arch/arm64/boot/dts/rockchip/rk3399-puma-haikou.dts
 +++ b/arch/arm64/boot/dts/rockchip/rk3399-puma-haikou.dts
-@@ -153,7 +153,7 @@
+@@ -190,7 +190,7 @@
  };
  
  &pcie0 {

@@ -1,4 +1,4 @@
-From b1b35f2e218a5b57d03bbc3b0667d5064570dc60 Mon Sep 17 00:00:00 2001
+From 7c7a6456806f122701a3379bab2a3640ef20d80d Mon Sep 17 00:00:00 2001
 From: "Steven Rostedt (VMware)" <rostedt@goodmis.org>
 Date: Tue, 20 Nov 2018 12:51:07 -0500
 Subject: [PATCH] function_graph: Have profiler use curr_ret_stack and not
@@ -19,12 +19,13 @@ Cc: stable@kernel.org
 Fixes: 03274a3ffb449 ("tracing/fgraph: Adjust fgraph depth before calling trace return callback")
 Reviewed-by: Masami Hiramatsu <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-index 48513954713c..77734451cb05 100644
+index 7538cbc49fd2..0bd4391636f3 100644
 --- a/kernel/trace/ftrace.c
 +++ b/kernel/trace/ftrace.c
-@@ -817,7 +817,7 @@ function_profile_call(unsigned long ip, unsigned long parent_ip,
+@@ -845,7 +845,7 @@ function_profile_call(unsigned long ip, unsigned long parent_ip,
  #ifdef CONFIG_FUNCTION_GRAPH_TRACER
  static int profile_graph_entry(struct ftrace_graph_ent *trace)
  {
@@ -33,7 +34,7 @@ index 48513954713c..77734451cb05 100644
  
  	function_profile_call(trace->func, 0, NULL, NULL);
  
-@@ -852,7 +852,7 @@ static void profile_graph_return(struct ftrace_graph_ret *trace)
+@@ -880,7 +880,7 @@ static void profile_graph_return(struct ftrace_graph_ret *trace)
  	if (!fgraph_graph_time) {
  		int index;
  

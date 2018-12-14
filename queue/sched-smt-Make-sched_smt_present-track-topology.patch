@@ -1,4 +1,4 @@
-From c5511d03ec090980732e929c318a7a6374b5550e Mon Sep 17 00:00:00 2001
+From 9087d435f06fe200541c5b2c8a9b48857169cccd Mon Sep 17 00:00:00 2001
 From: "Peter Zijlstra (Intel)" <peterz@infradead.org>
 Date: Sun, 25 Nov 2018 19:33:36 +0100
 Subject: [PATCH] sched/smt: Make sched_smt_present track topology
@@ -40,12 +40,13 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185004.246110444@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 091e089063be..6fedf3a98581 100644
+index 8f16f3c8672a..02909b28f3b8 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -5738,15 +5738,10 @@ int sched_cpu_activate(unsigned int cpu)
+@@ -5776,15 +5776,10 @@ int sched_cpu_activate(unsigned int cpu)
  
  #ifdef CONFIG_SCHED_SMT
  	/*
@@ -64,7 +65,7 @@ index 091e089063be..6fedf3a98581 100644
  #endif
  	set_cpu_active(cpu, true);
  
-@@ -5790,6 +5785,14 @@ int sched_cpu_deactivate(unsigned int cpu)
+@@ -5828,6 +5823,14 @@ int sched_cpu_deactivate(unsigned int cpu)
  	 */
  	synchronize_rcu_mult(call_rcu, call_rcu_sched);
  

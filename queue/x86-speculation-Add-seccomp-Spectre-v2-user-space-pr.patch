@@ -1,4 +1,4 @@
-From 6b3e64c237c072797a9ec918654a60e3a46488e2 Mon Sep 17 00:00:00 2001
+From 4a40651da3b85d801157662b1e95483db4fe4a21 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:55 +0100
 Subject: [PATCH] x86/speculation: Add seccomp Spectre v2 user space protection
@@ -60,12 +60,13 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185006.051663132@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index a9b98a4e8789..f405281bb202 100644
+index 1fbeb103b8f1..c31e539195fc 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -4241,9 +4241,16 @@
+@@ -4147,9 +4147,16 @@
  				  per thread.  The mitigation control state
  				  is inherited on fork.
  
@@ -84,10 +85,10 @@ index a9b98a4e8789..f405281bb202 100644
  			Not specifying this option is equivalent to
  			spectre_v2_user=auto.
 diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
-index 2adbe7b047fa..032b6009baab 100644
+index 37f20cc5c68f..12d0818fff03 100644
 --- a/arch/x86/include/asm/nospec-branch.h
 +++ b/arch/x86/include/asm/nospec-branch.h
-@@ -233,6 +233,7 @@ enum spectre_v2_user_mitigation {
+@@ -234,6 +234,7 @@ enum spectre_v2_user_mitigation {
  	SPECTRE_V2_USER_NONE,
  	SPECTRE_V2_USER_STRICT,
  	SPECTRE_V2_USER_PRCTL,
@@ -96,7 +97,7 @@ index 2adbe7b047fa..032b6009baab 100644
  
  /* The Speculative Store Bypass disable variants */
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index d0137d10f9a6..c9e304960534 100644
+index 43c5978dfec4..c646fbc72aac 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -256,12 +256,14 @@ enum spectre_v2_user_cmd {
@@ -148,7 +149,7 @@ index d0137d10f9a6..c9e304960534 100644
  			static_branch_enable(&switch_mm_cond_ibpb);
  			break;
  		default:
-@@ -591,6 +601,7 @@ void arch_smt_update(void)
+@@ -589,6 +599,7 @@ void arch_smt_update(void)
  		update_stibp_strict();
  		break;
  	case SPECTRE_V2_USER_PRCTL:
@@ -156,7 +157,7 @@ index d0137d10f9a6..c9e304960534 100644
  		update_indir_branch_cond();
  		break;
  	}
-@@ -833,6 +844,8 @@ void arch_seccomp_spec_mitigate(struct task_struct *task)
+@@ -831,6 +842,8 @@ void arch_seccomp_spec_mitigate(struct task_struct *task)
  {
  	if (ssb_mode == SPEC_STORE_BYPASS_SECCOMP)
  		ssb_prctl_set(task, PR_SPEC_FORCE_DISABLE);
@@ -165,7 +166,7 @@ index d0137d10f9a6..c9e304960534 100644
  }
  #endif
  
-@@ -864,6 +877,7 @@ static int ib_prctl_get(struct task_struct *task)
+@@ -862,6 +875,7 @@ static int ib_prctl_get(struct task_struct *task)
  	case SPECTRE_V2_USER_NONE:
  		return PR_SPEC_ENABLE;
  	case SPECTRE_V2_USER_PRCTL:
@@ -173,7 +174,7 @@ index d0137d10f9a6..c9e304960534 100644
  		if (task_spec_ib_force_disable(task))
  			return PR_SPEC_PRCTL | PR_SPEC_FORCE_DISABLE;
  		if (task_spec_ib_disable(task))
-@@ -1063,6 +1077,7 @@ static char *stibp_state(void)
+@@ -1061,6 +1075,7 @@ static char *stibp_state(void)
  	case SPECTRE_V2_USER_STRICT:
  		return ", STIBP: forced";
  	case SPECTRE_V2_USER_PRCTL:

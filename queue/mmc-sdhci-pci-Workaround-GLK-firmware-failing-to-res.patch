@@ -1,4 +1,4 @@
-From 5305ec6a27b2dc7398a689e661a4a2e951026f09 Mon Sep 17 00:00:00 2001
+From 416e6dd5f301e632977ff875b82d65264f40c051 Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Mon, 19 Nov 2018 14:53:07 +0200
 Subject: [PATCH] mmc: sdhci-pci: Workaround GLK firmware failing to restore
@@ -15,9 +15,10 @@ Tested-by: Anisse Astier <anisse@astier.eu>
 Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-pci-core.c b/drivers/mmc/host/sdhci-pci-core.c
-index e53333c695b3..c4115bae5db1 100644
+index 6d55ec2e1952..d4d67c4c9911 100644
 --- a/drivers/mmc/host/sdhci-pci-core.c
 +++ b/drivers/mmc/host/sdhci-pci-core.c
 @@ -12,6 +12,7 @@

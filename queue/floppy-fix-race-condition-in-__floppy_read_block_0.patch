@@ -1,4 +1,4 @@
-From de7b75d82f70c5469675b99ad632983c50b6f7e7 Mon Sep 17 00:00:00 2001
+From 1382b9767434fad6944b6a1e60cf116a38a1ed4e Mon Sep 17 00:00:00 2001
 From: Jens Axboe <axboe@kernel.dk>
 Date: Fri, 9 Nov 2018 15:58:40 -0700
 Subject: [PATCH] floppy: fix race condition in __floppy_read_block_0()
@@ -52,12 +52,13 @@ occur.
 Fixes: 7b7b68bba5ef ("floppy: bail out in open() if drive is not responding to block0 read")
 Reviewed-by: Omar Sandoval <osandov@fb.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/floppy.c b/drivers/block/floppy.c
-index a8cfa011c284..fb23578e9a41 100644
+index 7d7c698c0213..2732e4097114 100644
 --- a/drivers/block/floppy.c
 +++ b/drivers/block/floppy.c
-@@ -4148,10 +4148,11 @@ static int __floppy_read_block_0(struct block_device *bdev, int drive)
+@@ -4154,10 +4154,11 @@ static int __floppy_read_block_0(struct block_device *bdev, int drive)
  	bio.bi_end_io = floppy_rb0_cb;
  	bio_set_op_attrs(&bio, REQ_OP_READ, 0);
  

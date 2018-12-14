@@ -1,4 +1,4 @@
-From c9a8e5fce009e3c601a43c49ea9dbcb25d1ffac5 Mon Sep 17 00:00:00 2001
+From 6ca627e9e6797b0d0dc18f0813e655f9ab3640cf Mon Sep 17 00:00:00 2001
 From: Linus Torvalds <torvalds@linux-foundation.org>
 Date: Thu, 4 Oct 2018 11:06:13 -0700
 Subject: [PATCH] tty: wipe buffer.
@@ -13,12 +13,13 @@ Tested-by: Daniel Zatovic <daniel.zatovic@gmail.com>
 Tested-by: aszlig <aszlig@nix.build>
 Cc: Willy Tarreau <w@1wt.eu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/tty_buffer.c b/drivers/tty/tty_buffer.c
-index 76151c002858..77070c2d1240 100644
+index c996b6859c5e..ae3ce330200e 100644
 --- a/drivers/tty/tty_buffer.c
 +++ b/drivers/tty/tty_buffer.c
-@@ -473,11 +473,15 @@ receive_buf(struct tty_port *port, struct tty_buffer *head, int count)
+@@ -468,11 +468,15 @@ receive_buf(struct tty_port *port, struct tty_buffer *head, int count)
  {
  	unsigned char *p = char_buf_ptr(head, head->read);
  	char	      *f = NULL;

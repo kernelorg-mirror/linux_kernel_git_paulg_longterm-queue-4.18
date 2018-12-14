@@ -1,4 +1,4 @@
-From 15bca6f1e1352d47e7e761e0915b09446f092aca Mon Sep 17 00:00:00 2001
+From 924788d03bce0af75242faf7cda72d59caa244ce Mon Sep 17 00:00:00 2001
 From: "Cherian, George" <George.Cherian@cavium.com>
 Date: Fri, 9 Nov 2018 17:21:22 +0200
 Subject: [PATCH] xhci: Add quirk to workaround the errata seen on Cavium
@@ -24,6 +24,7 @@ Cc: stable@vger.kernel.org
 Signed-off-by: George Cherian <george.cherian@cavium.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
 index 92fd6b67a011..beeda27b3789 100644

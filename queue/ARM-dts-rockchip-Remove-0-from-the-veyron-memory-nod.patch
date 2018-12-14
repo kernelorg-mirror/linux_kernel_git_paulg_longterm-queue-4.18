@@ -1,4 +1,4 @@
-From 672e60b72bbe7aace88721db55b380b6a51fb8f9 Mon Sep 17 00:00:00 2001
+From f2bf8416a8d9f668540ec3997b71a9cff2f7dc66 Mon Sep 17 00:00:00 2001
 From: Heiko Stuebner <heiko@sntech.de>
 Date: Sun, 18 Nov 2018 20:03:02 +0100
 Subject: [PATCH] ARM: dts: rockchip: Remove @0 from the veyron memory node
@@ -16,12 +16,13 @@ Fixes: 0b639b815f15 ("ARM: dts: rockchip: Add missing unit name to memory nodes 
 Cc: stable@vger.kernel.org
 Reported-by: Heikki Lindholm <holin@iki.fi>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/rk3288-veyron.dtsi b/arch/arm/boot/dts/rk3288-veyron.dtsi
-index 2075120cfc4d..d8bf939a3aff 100644
+index 6e5bd8974f22..679b839bb2eb 100644
 --- a/arch/arm/boot/dts/rk3288-veyron.dtsi
 +++ b/arch/arm/boot/dts/rk3288-veyron.dtsi
-@@ -10,7 +10,11 @@
+@@ -47,7 +47,11 @@
  #include "rk3288.dtsi"
  
  / {

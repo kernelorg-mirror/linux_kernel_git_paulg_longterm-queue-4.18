@@ -1,4 +1,4 @@
-From 34bce7c9690b1d897686aac89604ba7adc365556 Mon Sep 17 00:00:00 2001
+From 8546d0250f50d221e4d0e879a8d52c6b5ea44e05 Mon Sep 17 00:00:00 2001
 From: Tim Chen <tim.c.chen@linux.intel.com>
 Date: Sun, 25 Nov 2018 19:33:33 +0100
 Subject: [PATCH] x86/speculation: Disable STIBP when enhanced IBRS is in use
@@ -33,12 +33,13 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185003.966801480@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index a1502bce9eb8..924cd06dd43b 100644
+index 0ac77f805907..9717a4831d24 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
-@@ -321,6 +321,10 @@ static bool stibp_needed(void)
+@@ -320,6 +320,10 @@ static bool stibp_needed(void)
  	if (spectre_v2_enabled == SPECTRE_V2_NONE)
  		return false;
  
@@ -49,7 +50,7 @@ index a1502bce9eb8..924cd06dd43b 100644
  	if (!boot_cpu_has(X86_FEATURE_STIBP))
  		return false;
  
-@@ -846,6 +850,9 @@ static ssize_t l1tf_show_state(char *buf)
+@@ -844,6 +848,9 @@ static ssize_t l1tf_show_state(char *buf)
  
  static char *stibp_state(void)
  {

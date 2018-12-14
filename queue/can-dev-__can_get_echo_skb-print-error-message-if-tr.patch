@@ -1,4 +1,4 @@
-From 7da11ba5c5066dadc2e96835a6233d56d7b7764a Mon Sep 17 00:00:00 2001
+From a046d3a232874749c08a83d1d1166d8465845836 Mon Sep 17 00:00:00 2001
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 Date: Wed, 31 Oct 2018 14:15:13 +0100
 Subject: [PATCH] can: dev: __can_get_echo_skb(): print error message, if
@@ -16,9 +16,10 @@ is a BUG, so add an appropriate error message.
 
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/dev.c b/drivers/net/can/dev.c
-index c05e4d50d43d..3b3f88ffab53 100644
+index bc1ff81f5042..a4b109cda25f 100644
 --- a/drivers/net/can/dev.c
 +++ b/drivers/net/can/dev.c
 @@ -480,6 +480,8 @@ EXPORT_SYMBOL_GPL(can_put_echo_skb);

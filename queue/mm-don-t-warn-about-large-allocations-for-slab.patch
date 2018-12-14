@@ -1,4 +1,4 @@
-From 61448479a9f2c954cde0cfe778cb6bec5d0a748d Mon Sep 17 00:00:00 2001
+From a3a11440ac31742ff680e3632ed1f468b16082cf Mon Sep 17 00:00:00 2001
 From: Dmitry Vyukov <dvyukov@google.com>
 Date: Fri, 26 Oct 2018 15:03:12 -0700
 Subject: [PATCH] mm: don't warn about large allocations for slab
@@ -49,6 +49,7 @@ Cc: David Rientjes <rientjes@google.com>
 Cc: Joonsoo Kim <iamjoonsoo.kim@lge.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/slab.c b/mm/slab.c
 index aa76a70e087e..d73c7a4820a4 100644
@@ -73,7 +74,7 @@ index aa76a70e087e..d73c7a4820a4 100644
  	if (unlikely(ZERO_OR_NULL_PTR(cachep)))
  		return cachep;
 diff --git a/mm/slab_common.c b/mm/slab_common.c
-index fea3376f9816..3a7ac4f15194 100644
+index 2296caf87bfb..8a0fba22c910 100644
 --- a/mm/slab_common.c
 +++ b/mm/slab_common.c
 @@ -1027,18 +1027,18 @@ struct kmem_cache *kmalloc_slab(size_t size, gfp_t flags)

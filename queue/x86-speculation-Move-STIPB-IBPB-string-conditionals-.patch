@@ -1,4 +1,4 @@
-From a8f76ae41cd633ac00be1b3019b1eb4741be3828 Mon Sep 17 00:00:00 2001
+From 79009594b13c4c957d2fdd9b9239bdddb312fbc7 Mon Sep 17 00:00:00 2001
 From: Tim Chen <tim.c.chen@linux.intel.com>
 Date: Sun, 25 Nov 2018 19:33:32 +0100
 Subject: [PATCH] x86/speculation: Move STIPB/IBPB string conditionals out of
@@ -37,12 +37,13 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185003.874479208@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index b52a48966e01..a1502bce9eb8 100644
+index 15d91d431c58..0ac77f805907 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
-@@ -844,6 +844,22 @@ static ssize_t l1tf_show_state(char *buf)
+@@ -842,6 +842,22 @@ static ssize_t l1tf_show_state(char *buf)
  }
  #endif
  
@@ -65,7 +66,7 @@ index b52a48966e01..a1502bce9eb8 100644
  static ssize_t cpu_show_common(struct device *dev, struct device_attribute *attr,
  			       char *buf, unsigned int bug)
  {
-@@ -865,9 +881,9 @@ static ssize_t cpu_show_common(struct device *dev, struct device_attribute *attr
+@@ -863,9 +879,9 @@ static ssize_t cpu_show_common(struct device *dev, struct device_attribute *attr
  
  	case X86_BUG_SPECTRE_V2:
  		return sprintf(buf, "%s%s%s%s%s%s\n", spectre_v2_strings[spectre_v2_enabled],

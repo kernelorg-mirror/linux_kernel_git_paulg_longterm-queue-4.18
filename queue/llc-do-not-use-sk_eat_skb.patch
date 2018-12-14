@@ -1,4 +1,4 @@
-From 604d415e2bd642b7e02c80e719e0396b9d4a77a6 Mon Sep 17 00:00:00 2001
+From 9b1e9020c5741830eb6bf58d1a16f8e76e8cfec3 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Mon, 22 Oct 2018 09:24:27 -0700
 Subject: [PATCH] llc: do not use sk_eat_skb()
@@ -120,6 +120,7 @@ Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/llc/af_llc.c b/net/llc/af_llc.c
 index 1beeea9549fa..b99e73a7e7e0 100644

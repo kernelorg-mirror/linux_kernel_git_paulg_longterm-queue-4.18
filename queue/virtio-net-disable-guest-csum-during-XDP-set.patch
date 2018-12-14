@@ -1,4 +1,4 @@
-From e59ff2c49ae16e1d179de679aca81405829aee6c Mon Sep 17 00:00:00 2001
+From 709c757b99cadf63710f8110bef58aa8a53c6285 Mon Sep 17 00:00:00 2001
 From: Jason Wang <jasowang@redhat.com>
 Date: Thu, 22 Nov 2018 14:36:30 +0800
 Subject: [PATCH] virtio-net: disable guest csum during XDP set
@@ -24,9 +24,10 @@ Cc: Pavel Popa <pashinho1990@gmail.com>
 Cc: David Ahern <dsahern@gmail.com>
 Signed-off-by: Jason Wang <jasowang@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 3e2c041d76ac..9b5ace538824 100644
+index 500e2d8f10bc..c492e424a213 100644
 --- a/drivers/net/virtio_net.c
 +++ b/drivers/net/virtio_net.c
 @@ -70,7 +70,8 @@ static const unsigned long guest_offloads[] = {
@@ -39,7 +40,7 @@ index 3e2c041d76ac..9b5ace538824 100644
  };
  
  struct virtnet_stat_desc {
-@@ -2334,9 +2335,6 @@ static int virtnet_clear_guest_offloads(struct virtnet_info *vi)
+@@ -2229,9 +2230,6 @@ static int virtnet_clear_guest_offloads(struct virtnet_info *vi)
  	if (!vi->guest_offloads)
  		return 0;
  
@@ -49,7 +50,7 @@ index 3e2c041d76ac..9b5ace538824 100644
  	return virtnet_set_guest_offloads(vi, offloads);
  }
  
-@@ -2346,8 +2344,6 @@ static int virtnet_restore_guest_offloads(struct virtnet_info *vi)
+@@ -2241,8 +2239,6 @@ static int virtnet_restore_guest_offloads(struct virtnet_info *vi)
  
  	if (!vi->guest_offloads)
  		return 0;

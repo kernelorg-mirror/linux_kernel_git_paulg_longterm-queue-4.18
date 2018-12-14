@@ -1,4 +1,4 @@
-From c469933e772132aad040bd6a2adc8edf9ad6f825 Mon Sep 17 00:00:00 2001
+From 246e01aa5d8d36f1ce44ac578884608484c90570 Mon Sep 17 00:00:00 2001
 From: Patrick Bellasi <patrick.bellasi@arm.com>
 Date: Mon, 5 Nov 2018 14:53:58 +0000
 Subject: [PATCH] sched/fair: Fix cpu_util_wake() for 'execl' type workloads
@@ -81,12 +81,13 @@ Cc: Vincent Guittot <vincent.guittot@linaro.org>
 Fixes: f9be3e5961c5 (sched/fair: Use util_est in LB and WU paths)
 Link: https://lore.kernel.org/lkml/20181025093100.GB13236@e110439-lin/
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 3648d0300fdf..ac855b2f4774 100644
+index 9e4f550e4797..61c6424cbdec 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -5674,11 +5674,11 @@ static int wake_affine(struct sched_domain *sd, struct task_struct *p,
+@@ -5995,11 +5995,11 @@ static int wake_affine(struct sched_domain *sd, struct task_struct *p,
  	return target;
  }
  
@@ -101,7 +102,7 @@ index 3648d0300fdf..ac855b2f4774 100644
  }
  
  /*
-@@ -5738,7 +5738,7 @@ find_idlest_group(struct sched_domain *sd, struct task_struct *p,
+@@ -6059,7 +6059,7 @@ find_idlest_group(struct sched_domain *sd, struct task_struct *p,
  
  			avg_load += cfs_rq_load_avg(&cpu_rq(i)->cfs);
  
@@ -110,7 +111,7 @@ index 3648d0300fdf..ac855b2f4774 100644
  
  			if (spare_cap > max_spare_cap)
  				max_spare_cap = spare_cap;
-@@ -5889,8 +5889,8 @@ static inline int find_idlest_cpu(struct sched_domain *sd, struct task_struct *p
+@@ -6210,8 +6210,8 @@ static inline int find_idlest_cpu(struct sched_domain *sd, struct task_struct *p
  		return prev_cpu;
  
  	/*
@@ -121,7 +122,7 @@ index 3648d0300fdf..ac855b2f4774 100644
  	 */
  	if (!(sd_flag & SD_BALANCE_FORK))
  		sync_entity_load_avg(&p->se);
-@@ -6216,10 +6216,19 @@ static inline unsigned long cpu_util(int cpu)
+@@ -6537,10 +6537,19 @@ static inline unsigned long cpu_util(int cpu)
  }
  
  /*
@@ -144,7 +145,7 @@ index 3648d0300fdf..ac855b2f4774 100644
  {
  	struct cfs_rq *cfs_rq;
  	unsigned int util;
-@@ -6231,7 +6240,7 @@ static unsigned long cpu_util_wake(int cpu, struct task_struct *p)
+@@ -6552,7 +6561,7 @@ static unsigned long cpu_util_wake(int cpu, struct task_struct *p)
  	cfs_rq = &cpu_rq(cpu)->cfs;
  	util = READ_ONCE(cfs_rq->avg.util_avg);
  
@@ -153,7 +154,7 @@ index 3648d0300fdf..ac855b2f4774 100644
  	util -= min_t(unsigned int, util, task_util(p));
  
  	/*
-@@ -6240,14 +6249,14 @@ static unsigned long cpu_util_wake(int cpu, struct task_struct *p)
+@@ -6561,14 +6570,14 @@ static unsigned long cpu_util_wake(int cpu, struct task_struct *p)
  	 * a) if *p is the only task sleeping on this CPU, then:
  	 *      cpu_util (== task_util) > util_est (== 0)
  	 *    and thus we return:
@@ -170,7 +171,7 @@ index 3648d0300fdf..ac855b2f4774 100644
  	 *
  	 * c) if other tasks are RUNNABLE on that CPU and
  	 *      util_est > cpu_util
-@@ -6260,8 +6269,33 @@ static unsigned long cpu_util_wake(int cpu, struct task_struct *p)
+@@ -6581,8 +6590,33 @@ static unsigned long cpu_util_wake(int cpu, struct task_struct *p)
  	 * covered by the following code when estimated utilization is
  	 * enabled.
  	 */

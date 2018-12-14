@@ -1,4 +1,4 @@
-From effd14f66cc1ef6701a19c5a56e39c35f4d395a5 Mon Sep 17 00:00:00 2001
+From 5ff54deec49d591770e81d741f995f77668ddd9f Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Michael=20Niew=C3=B6hner?= <linux@mniewoehner.de>
 Date: Sun, 25 Nov 2018 17:57:33 +0100
 Subject: [PATCH] usb: core: quirks: add RESET_RESUME quirk for Cherry G230
@@ -17,6 +17,7 @@ Signed-off-by: Michael Niewöhner <linux@mniewoehner.de>
 Tested-by: Michael Niewöhner <linux@mniewoehner.de>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
 index f9ff03e6af93..0690fcff0ea2 100644

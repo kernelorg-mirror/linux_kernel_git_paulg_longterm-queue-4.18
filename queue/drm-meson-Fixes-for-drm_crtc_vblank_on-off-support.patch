@@ -1,4 +1,4 @@
-From 2bcd3ecab773f73211c45bb1430bb52ac641f271 Mon Sep 17 00:00:00 2001
+From aff2c4db62c46949115f3749d2e0394eb763a5a8 Mon Sep 17 00:00:00 2001
 From: Neil Armstrong <narmstrong@baylibre.com>
 Date: Thu, 22 Nov 2018 17:01:03 +0100
 Subject: [PATCH] drm/meson: Fixes for drm_crtc_vblank_on/off support
@@ -69,6 +69,7 @@ Reviewed-by: Lyude Paul <lyude@redhat.com>
 Signed-off-by: Lyude Paul <lyude@redhat.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181122160103.10993-1-narmstrong@baylibre.com
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
 index 05520202c967..191b314f9e9e 100644
@@ -144,7 +145,7 @@ index 05520202c967..191b314f9e9e 100644
  		WARN_ON(drm_crtc_vblank_get(crtc) != 0);
  
 diff --git a/drivers/gpu/drm/meson/meson_venc.c b/drivers/gpu/drm/meson/meson_venc.c
-index acbbad3e322c..2f9c3814a290 100644
+index 6e2701389801..2bd946a80adf 100644
 --- a/drivers/gpu/drm/meson/meson_venc.c
 +++ b/drivers/gpu/drm/meson/meson_venc.c
 @@ -71,6 +71,7 @@
@@ -155,7 +156,7 @@ index acbbad3e322c..2f9c3814a290 100644
  #define HHI_VDAC_CNTL0		0x2F4 /* 0xbd offset in data sheet */
  #define HHI_VDAC_CNTL1		0x2F8 /* 0xbe offset in data sheet */
  #define HHI_HDMI_PHY_CNTL0	0x3a0 /* 0xe8 offset in data sheet */
-@@ -1530,10 +1531,12 @@ unsigned int meson_venci_get_field(struct meson_drm *priv)
+@@ -1819,10 +1820,12 @@ unsigned int meson_venci_get_field(struct meson_drm *priv)
  void meson_venc_enable_vsync(struct meson_drm *priv)
  {
  	writel_relaxed(2, priv->io_base + _REG(VENC_INTCTRL));

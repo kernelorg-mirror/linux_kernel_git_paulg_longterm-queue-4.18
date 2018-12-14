@@ -1,4 +1,4 @@
-From f068090426ea8d72c408ebd42953a82a88e2282c Mon Sep 17 00:00:00 2001
+From 4811a260d1545c77a59eb8ad42ffef855faabac8 Mon Sep 17 00:00:00 2001
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 Date: Fri, 9 Nov 2018 17:21:17 +0200
 Subject: [PATCH] xhci: Fix leaking USB3 shared_hcd at xhci removal
@@ -39,6 +39,7 @@ Tested-by: Jack Pham <jackp@codeaurora.org>
 Tested-by: Peter Chen <peter.chen@nxp.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-histb.c b/drivers/usb/host/xhci-histb.c
 index 27f00160332e..3c4abb5a1c3f 100644
@@ -85,10 +86,10 @@ index 71d0d33c3286..60987c787e44 100644
  	xhci_mtk_sch_exit(mtk);
  	xhci_mtk_clks_disable(mtk);
 diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
-index 01c57055c0c5..1fb448cd2667 100644
+index 51dd8e00c4f8..92fd6b67a011 100644
 --- a/drivers/usb/host/xhci-pci.c
 +++ b/drivers/usb/host/xhci-pci.c
-@@ -380,6 +380,7 @@ static void xhci_pci_remove(struct pci_dev *dev)
+@@ -356,6 +356,7 @@ static void xhci_pci_remove(struct pci_dev *dev)
  	if (xhci->shared_hcd) {
  		usb_remove_hcd(xhci->shared_hcd);
  		usb_put_hcd(xhci->shared_hcd);
@@ -97,10 +98,10 @@ index 01c57055c0c5..1fb448cd2667 100644
  
  	/* Workaround for spurious wakeups at shutdown with HSW */
 diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
-index 32b5574ad5c5..ef09cb06212f 100644
+index b5a14caa9297..b4d576a66d87 100644
 --- a/drivers/usb/host/xhci-plat.c
 +++ b/drivers/usb/host/xhci-plat.c
-@@ -362,14 +362,16 @@ static int xhci_plat_remove(struct platform_device *dev)
+@@ -358,14 +358,16 @@ static int xhci_plat_remove(struct platform_device *dev)
  	struct xhci_hcd	*xhci = hcd_to_xhci(hcd);
  	struct clk *clk = xhci->clk;
  	struct clk *reg_clk = xhci->reg_clk;
@@ -120,10 +121,10 @@ index 32b5574ad5c5..ef09cb06212f 100644
  	clk_disable_unprepare(clk);
  	clk_disable_unprepare(reg_clk);
 diff --git a/drivers/usb/host/xhci-tegra.c b/drivers/usb/host/xhci-tegra.c
-index 6b5db344de30..938ff06c0349 100644
+index 4b463e5202a4..b1cce989bd12 100644
 --- a/drivers/usb/host/xhci-tegra.c
 +++ b/drivers/usb/host/xhci-tegra.c
-@@ -1303,6 +1303,7 @@ static int tegra_xusb_remove(struct platform_device *pdev)
+@@ -1240,6 +1240,7 @@ static int tegra_xusb_remove(struct platform_device *pdev)
  
  	usb_remove_hcd(xhci->shared_hcd);
  	usb_put_hcd(xhci->shared_hcd);
@@ -132,7 +133,7 @@ index 6b5db344de30..938ff06c0349 100644
  	usb_put_hcd(tegra->hcd);
  
 diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index 0420eefa647a..c928dbbff881 100644
+index c2220a7fc758..84fd0d8534d7 100644
 --- a/drivers/usb/host/xhci.c
 +++ b/drivers/usb/host/xhci.c
 @@ -719,8 +719,6 @@ static void xhci_stop(struct usb_hcd *hcd)

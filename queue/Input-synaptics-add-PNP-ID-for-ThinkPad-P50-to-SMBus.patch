@@ -1,4 +1,4 @@
-From 9df39bedbf292680655c6a947c77d6562c693d4a Mon Sep 17 00:00:00 2001
+From eee6ad1ba5df1d76ed5baf127cf2bba558cd7d5f Mon Sep 17 00:00:00 2001
 From: Lyude Paul <lyude@redhat.com>
 Date: Sat, 24 Nov 2018 23:28:10 -0800
 Subject: [PATCH] Input: synaptics - add PNP ID for ThinkPad P50 to SMBus
@@ -13,6 +13,7 @@ work perfectly fine on here.
 Signed-off-by: Lyude Paul <lyude@redhat.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/synaptics.c b/drivers/input/mouse/synaptics.c
 index 5e85f3cca867..c42813d50591 100644

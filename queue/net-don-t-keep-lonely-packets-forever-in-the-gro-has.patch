@@ -1,4 +1,4 @@
-From 605108acfe6233b72e2f803aa1cb59a2af3001ca Mon Sep 17 00:00:00 2001
+From eae9340b38e1bee8dd6761ea891889416a687a78 Mon Sep 17 00:00:00 2001
 From: Paolo Abeni <pabeni@redhat.com>
 Date: Wed, 21 Nov 2018 18:21:35 +0100
 Subject: [PATCH] net: don't keep lonely packets forever in the gro hash
@@ -27,12 +27,13 @@ Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Acked-by: Willem de Bruijn <willemb@google.com>
 Acked-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/dev.c b/net/core/dev.c
-index 066aa902d85c..ddc551f24ba2 100644
+index 6ace8d201ab9..05e9ebe2e194 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -5970,11 +5970,14 @@ bool napi_complete_done(struct napi_struct *n, int work_done)
+@@ -5510,11 +5510,14 @@ bool napi_complete_done(struct napi_struct *n, int work_done)
  		if (work_done)
  			timeout = n->dev->gro_flush_timeout;
  

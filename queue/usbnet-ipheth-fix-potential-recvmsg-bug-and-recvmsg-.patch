@@ -1,4 +1,4 @@
-From 45611c61dd503454b2edae00aabe1e429ec49ebe Mon Sep 17 00:00:00 2001
+From e019256a756f39fc89d2172f9bdeb449c8efbc91 Mon Sep 17 00:00:00 2001
 From: Bernd Eckstein <3erndeckstein@gmail.com>
 Date: Fri, 23 Nov 2018 13:51:26 +0100
 Subject: [PATCH] usbnet: ipheth: fix potential recvmsg bug and recvmsg bug 2
@@ -109,6 +109,7 @@ respectively dev_consume_skb_any() to free the skb.
 Signed-off-by: Oliver Zweigle <Oliver.Zweigle@faro.com>
 Signed-off-by: Bernd Eckstein <3ernd.Eckstein@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/ipheth.c b/drivers/net/usb/ipheth.c
 index 7275761a1177..3d8a70d3ea9b 100644

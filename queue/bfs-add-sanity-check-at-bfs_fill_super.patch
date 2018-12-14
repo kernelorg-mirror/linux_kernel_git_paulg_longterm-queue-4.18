@@ -1,4 +1,4 @@
-From 9f2df09a33aa2c76ce6385d382693f98d7f2f07e Mon Sep 17 00:00:00 2001
+From 002314b3918735c16736db2692e334a49cdfed50 Mon Sep 17 00:00:00 2001
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Date: Fri, 2 Nov 2018 15:48:42 -0700
 Subject: [PATCH] bfs: add sanity check at bfs_fill_super()
@@ -21,6 +21,7 @@ Cc: Tigran Aivazian <aivazian.tigran@gmail.com>
 Cc: Matthew Wilcox <willy@infradead.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/bfs/inode.c b/fs/bfs/inode.c
 index 9a69392f1fb3..d81c148682e7 100644

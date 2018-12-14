@@ -1,4 +1,4 @@
-From 8cd65271f8e545ddeed10ecc2e417936bdff168e Mon Sep 17 00:00:00 2001
+From c553697cf26690fc090ea303c7130124c3824514 Mon Sep 17 00:00:00 2001
 From: Anisse Astier <anisse@astier.eu>
 Date: Fri, 23 Nov 2018 17:59:11 +0100
 Subject: [PATCH] ALSA: hda/realtek - fix headset mic detection for MSI MS-B171
@@ -14,12 +14,13 @@ ALC283 codec, with the same pins used.
 Cc: stable@vger.kernel.org
 Signed-off-by: Anisse Astier <anisse@astier.eu>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index 970bc44a378b..1118fd1bbf1a 100644
+index a75b65c44f75..f3af9f534c3d 100644
 --- a/sound/pci/hda/patch_realtek.c
 +++ b/sound/pci/hda/patch_realtek.c
-@@ -6532,6 +6532,7 @@ static const struct snd_pci_quirk alc269_fixup_tbl[] = {
+@@ -6581,6 +6581,7 @@ static const struct snd_pci_quirk alc269_fixup_tbl[] = {
  	SND_PCI_QUIRK(0x144d, 0xc740, "Samsung Ativ book 8 (NP870Z5G)", ALC269_FIXUP_ATIV_BOOK_8),
  	SND_PCI_QUIRK(0x1458, 0xfa53, "Gigabyte BXBT-2807", ALC283_FIXUP_HEADSET_MIC),
  	SND_PCI_QUIRK(0x1462, 0xb120, "MSI Cubi MS-B120", ALC283_FIXUP_HEADSET_MIC),

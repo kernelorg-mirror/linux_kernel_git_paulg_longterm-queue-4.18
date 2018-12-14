@@ -1,4 +1,4 @@
-From b1286ed7158e9b62787508066283ab0b8850b518 Mon Sep 17 00:00:00 2001
+From 7a9d0ad423be68a3087040f354c6d971aa3c4da9 Mon Sep 17 00:00:00 2001
 From: Linus Torvalds <torvalds@linux-foundation.org>
 Date: Fri, 30 Nov 2018 12:13:15 -0800
 Subject: [PATCH] test_hexdump: use memcpy instead of strncpy
@@ -17,12 +17,13 @@ got lost.
 
 Acked-again-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/test_hexdump.c b/lib/test_hexdump.c
-index 626f580b4ff7..5144899d3c6b 100644
+index 3f415d8101f3..1c3c513add77 100644
 --- a/lib/test_hexdump.c
 +++ b/lib/test_hexdump.c
-@@ -99,7 +99,7 @@ static void __init test_hexdump_prepare_test(size_t len, int rowsize,
+@@ -81,7 +81,7 @@ static void __init test_hexdump_prepare_test(size_t len, int rowsize,
  		const char *q = *result++;
  		size_t amount = strlen(q);
  

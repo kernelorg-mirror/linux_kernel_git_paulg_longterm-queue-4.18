@@ -1,4 +1,4 @@
-From 60c8144afc287ef09ce8c1230c6aa972659ba1bb Mon Sep 17 00:00:00 2001
+From 87326dc9a3898ef18473fa95821efedc52092c07 Mon Sep 17 00:00:00 2001
 From: Borislav Petkov <bp@suse.de>
 Date: Tue, 27 Nov 2018 14:41:37 +0100
 Subject: [PATCH] x86/MCE/AMD: Fix the thresholding machinery initialization
@@ -32,6 +32,7 @@ Cc: x86@kernel.org
 Cc: Yazen Ghannam <Yazen.Ghannam@amd.com>
 Link: https://lkml.kernel.org/r/20181127101700.2964-1-zajec5@gmail.com
 Link: https://bugzilla.kernel.org/show_bug.cgi?id=201291
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/mcheck/mce_amd.c b/arch/x86/kernel/cpu/mcheck/mce_amd.c
 index dd33c357548f..e12454e21b8a 100644

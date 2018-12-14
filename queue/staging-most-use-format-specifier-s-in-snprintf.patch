@@ -1,4 +1,4 @@
-From 13c45007e0a87e912da21223599583fdea677914 Mon Sep 17 00:00:00 2001
+From b90bf9c25f7baf3a7883de71cebd32d2afa0fee6 Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Fri, 9 Nov 2018 11:56:45 +0000
 Subject: [PATCH] staging: most: use format specifier "%s" in snprintf
@@ -18,9 +18,10 @@ Fixes: e7f2b70fd3a9 ("staging: most: replace multiple if..else with table lookup
 Signed-off-by: Colin Ian King <colin.king@canonical.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/most/core.c b/drivers/staging/most/core.c
-index 6a18cf73c85e..18936cdb1083 100644
+index f4c464625a67..52ad62722996 100644
 --- a/drivers/staging/most/core.c
 +++ b/drivers/staging/most/core.c
 @@ -351,7 +351,7 @@ static ssize_t set_datatype_show(struct device *dev,

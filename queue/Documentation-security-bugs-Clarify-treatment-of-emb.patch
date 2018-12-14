@@ -1,4 +1,4 @@
-From 14fdc2c5318ae420e68496975f48dc1dbef52649 Mon Sep 17 00:00:00 2001
+From 2fb21710764745077af68179802a47ce973b3141 Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Mon, 22 Oct 2018 16:39:01 +0100
 Subject: [PATCH] Documentation/security-bugs: Clarify treatment of embargoed
@@ -21,6 +21,7 @@ Acked-by: Laura Abbott <labbott@redhat.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/security-bugs.rst b/Documentation/admin-guide/security-bugs.rst
 index 30491d91e93d..164bf71149fd 100644

@@ -1,4 +1,4 @@
-From 98f5f932254b88ce828bc8e4d1642d14e5854caa Mon Sep 17 00:00:00 2001
+From 1cf722334d75f011433d641f1b6aed6e23d88d95 Mon Sep 17 00:00:00 2001
 From: Richard Genoud <richard.genoud@gmail.com>
 Date: Tue, 27 Nov 2018 17:06:34 +0100
 Subject: [PATCH] dmaengine: at_hdmac: fix memory leak in at_dma_xlate()
@@ -23,9 +23,10 @@ Acked-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Acked-by: Ludovic Desroches <ludovic.desroches@microchip.com>
 Signed-off-by: Richard Genoud <richard.genoud@gmail.com>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/at_hdmac.c b/drivers/dma/at_hdmac.c
-index 7cbac6e8c113..1b7f0ca0d5cd 100644
+index 75f38d19fcbe..ba8994e10ed9 100644
 --- a/drivers/dma/at_hdmac.c
 +++ b/drivers/dma/at_hdmac.c
 @@ -1641,6 +1641,12 @@ static void atc_free_chan_resources(struct dma_chan *chan)

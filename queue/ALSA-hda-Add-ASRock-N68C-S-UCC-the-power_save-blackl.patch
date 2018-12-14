@@ -1,4 +1,4 @@
-From 39070a98d668db8fbaa2a6a6752f732cbcbb14b1 Mon Sep 17 00:00:00 2001
+From e3967f8dc39de45a542768dea3a87942f42586a9 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Thu, 22 Nov 2018 12:38:12 +0100
 Subject: [PATCH] ALSA: hda: Add ASRock N68C-S UCC the power_save blacklist
@@ -13,12 +13,13 @@ BugLink: https://bugzilla.redhat.com/show_bug.cgi?id=1525104
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/hda_intel.c b/sound/pci/hda/hda_intel.c
-index d8eb2b5f51ae..0bbdf1a01e76 100644
+index 6f6703e53a05..fff050cc2cb3 100644
 --- a/sound/pci/hda/hda_intel.c
 +++ b/sound/pci/hda/hda_intel.c
-@@ -2169,6 +2169,8 @@ static struct snd_pci_quirk power_save_blacklist[] = {
+@@ -2214,6 +2214,8 @@ static struct snd_pci_quirk power_save_blacklist[] = {
  	/* https://bugzilla.redhat.com/show_bug.cgi?id=1525104 */
  	SND_PCI_QUIRK(0x1849, 0xc892, "Asrock B85M-ITX", 0),
  	/* https://bugzilla.redhat.com/show_bug.cgi?id=1525104 */

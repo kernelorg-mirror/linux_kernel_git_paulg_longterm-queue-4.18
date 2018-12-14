@@ -1,4 +1,4 @@
-From 46f7ecb1e7359f183f5bbd1e08b90e10e52164f9 Mon Sep 17 00:00:00 2001
+From b15e65eefea149d1dee6c6c6e3d337ee006ea172 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:50 +0100
 Subject: [PATCH] ptrace: Remove unused ptrace_may_access_sched() and MODE_IBRS
@@ -31,9 +31,10 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185005.559149393@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/ptrace.h b/include/linux/ptrace.h
-index 6c2ffed907f5..de20ede2c5c8 100644
+index e456fcd0ab30..d109e1d9a769 100644
 --- a/include/linux/ptrace.h
 +++ b/include/linux/ptrace.h
 @@ -64,15 +64,12 @@ extern void exit_ptrace(struct task_struct *tracer, struct list_head *dead);
@@ -74,7 +75,7 @@ index 6c2ffed907f5..de20ede2c5c8 100644
  {
  	return !same_thread_group(child->real_parent, child->parent);
 diff --git a/kernel/ptrace.c b/kernel/ptrace.c
-index 80b34dffdfb9..c2cee9db5204 100644
+index 99cfddde6a55..21fec73d45d4 100644
 --- a/kernel/ptrace.c
 +++ b/kernel/ptrace.c
 @@ -261,9 +261,6 @@ static int ptrace_check_attach(struct task_struct *child, bool ignore_state)

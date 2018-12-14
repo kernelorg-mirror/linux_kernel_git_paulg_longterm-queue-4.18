@@ -1,4 +1,4 @@
-From 5b51072e97d587186c2f5390c8c9c1fb7e179505 Mon Sep 17 00:00:00 2001
+From 2d53e8a8305092c8b33a3be22de1414c2446355f Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Fri, 30 Nov 2018 14:09:28 -0800
 Subject: [PATCH] userfaultfd: shmem: allocate anonymous memory for MAP_PRIVATE
@@ -45,12 +45,13 @@ Cc: Peter Xu <peterx@redhat.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-index 46c8949e5f8f..471b6457f95f 100644
+index 22427d5a3a89..43cf314cfddd 100644
 --- a/mm/userfaultfd.c
 +++ b/mm/userfaultfd.c
-@@ -380,7 +380,17 @@ static __always_inline ssize_t mfill_atomic_pte(struct mm_struct *dst_mm,
+@@ -381,7 +381,17 @@ static __always_inline ssize_t mfill_atomic_pte(struct mm_struct *dst_mm,
  {
  	ssize_t err;
  
@@ -69,7 +70,7 @@ index 46c8949e5f8f..471b6457f95f 100644
  		if (!zeropage)
  			err = mcopy_atomic_pte(dst_mm, dst_pmd, dst_vma,
  					       dst_addr, src_addr, page);
-@@ -489,7 +499,8 @@ static __always_inline ssize_t __mcopy_atomic(struct mm_struct *dst_mm,
+@@ -486,7 +496,8 @@ static __always_inline ssize_t __mcopy_atomic(struct mm_struct *dst_mm,
  	 * dst_vma.
  	 */
  	err = -ENOMEM;

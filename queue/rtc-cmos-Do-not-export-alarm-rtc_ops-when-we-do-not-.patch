@@ -1,4 +1,4 @@
-From fbb974ba693bbfb4e24a62181ef16d4e45febc37 Mon Sep 17 00:00:00 2001
+From 30b574cfc5d9e82efedca7d8933afec6bd9da087 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Tue, 4 Sep 2018 16:51:29 +0200
 Subject: [PATCH] rtc: cmos: Do not export alarm rtc_ops when we do not support
@@ -29,6 +29,7 @@ which causes systemd to abort the suspend when writing the RTC alarm fails.
 BugLink: https://github.com/systemd/systemd/issues/9988
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/rtc/rtc-cmos.c b/drivers/rtc/rtc-cmos.c
 index df0c5776d49b..a5a19ff10535 100644

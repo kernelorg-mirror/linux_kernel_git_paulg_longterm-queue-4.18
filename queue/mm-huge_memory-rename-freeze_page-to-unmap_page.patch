@@ -1,4 +1,4 @@
-From 906f9cdfc2a0800f13683f9e4ebdfd08c12ee81b Mon Sep 17 00:00:00 2001
+From 7fb0859d792d4e6994c7f5c479c2ae5b1ad4a119 Mon Sep 17 00:00:00 2001
 From: Hugh Dickins <hughd@google.com>
 Date: Fri, 30 Nov 2018 14:10:13 -0800
 Subject: [PATCH] mm/huge_memory: rename freeze_page() to unmap_page()
@@ -24,12 +24,13 @@ Cc: Matthew Wilcox <willy@infradead.org>
 Cc: <stable@vger.kernel.org>	[4.8+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 55478ab3c83b..30100fac2341 100644
+index 3238bb2d0c93..88501e7495ed 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -2350,7 +2350,7 @@ void vma_adjust_trans_huge(struct vm_area_struct *vma,
+@@ -2320,7 +2320,7 @@ void vma_adjust_trans_huge(struct vm_area_struct *vma,
  	}
  }
  
@@ -38,7 +39,7 @@ index 55478ab3c83b..30100fac2341 100644
  {
  	enum ttu_flags ttu_flags = TTU_IGNORE_MLOCK | TTU_IGNORE_ACCESS |
  		TTU_RMAP_LOCKED | TTU_SPLIT_HUGE_PMD;
-@@ -2365,7 +2365,7 @@ static void freeze_page(struct page *page)
+@@ -2335,7 +2335,7 @@ static void freeze_page(struct page *page)
  	VM_BUG_ON_PAGE(!unmap_success, page);
  }
  
@@ -47,7 +48,7 @@ index 55478ab3c83b..30100fac2341 100644
  {
  	int i;
  	if (PageTransHuge(page)) {
-@@ -2483,7 +2483,7 @@ static void __split_huge_page(struct page *page, struct list_head *list,
+@@ -2452,7 +2452,7 @@ static void __split_huge_page(struct page *page, struct list_head *list,
  
  	spin_unlock_irqrestore(zone_lru_lock(page_zone(head)), flags);
  
@@ -56,7 +57,7 @@ index 55478ab3c83b..30100fac2341 100644
  
  	for (i = 0; i < HPAGE_PMD_NR; i++) {
  		struct page *subpage = head + i;
-@@ -2664,7 +2664,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
+@@ -2633,7 +2633,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
  	}
  
  	/*
@@ -65,7 +66,7 @@ index 55478ab3c83b..30100fac2341 100644
  	 * split PMDs
  	 */
  	if (!can_split_huge_page(head, &extra_pins)) {
-@@ -2673,7 +2673,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
+@@ -2642,7 +2642,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
  	}
  
  	mlocked = PageMlocked(page);
@@ -74,7 +75,7 @@ index 55478ab3c83b..30100fac2341 100644
  	VM_BUG_ON_PAGE(compound_mapcount(head), head);
  
  	/* Make sure the page is not on per-CPU pagevec as it takes pin */
-@@ -2727,7 +2727,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
+@@ -2699,7 +2699,7 @@ int split_huge_page_to_list(struct page *page, struct list_head *list)
  fail:		if (mapping)
  			xa_unlock(&mapping->i_pages);
  		spin_unlock_irqrestore(zone_lru_lock(page_zone(head)), flags);

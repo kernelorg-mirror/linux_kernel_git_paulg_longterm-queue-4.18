@@ -1,4 +1,4 @@
-From 2177e75918eef540a5fe86cd4f6347b5c75a37f9 Mon Sep 17 00:00:00 2001
+From 82c34bfcf767274d450ead6d840ebe9251e567be Mon Sep 17 00:00:00 2001
 From: Laura Abbott <labbott@redhat.com>
 Date: Wed, 19 Sep 2018 18:59:01 -0700
 Subject: [PATCH] kgdboc: Fix warning with module build
@@ -19,6 +19,7 @@ Fixes: 2dd453168643 ("kgdboc: Fix restrict error")
 Reported-by: Stephen Rothwell <sfr@canb.auug.org.au>
 Signed-off-by: Laura Abbott <labbott@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/kgdboc.c b/drivers/tty/serial/kgdboc.c
 index 464b71ed44b3..8a111ab33b50 100644

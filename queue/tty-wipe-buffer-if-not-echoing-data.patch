@@ -1,4 +1,4 @@
-From b97b3d9fb57860a60592859e332de7759fd54c2e Mon Sep 17 00:00:00 2001
+From 7393451e472a6526f5426532f355d7d306baa814 Mon Sep 17 00:00:00 2001
 From: Greg KH <greg@kroah.com>
 Date: Thu, 4 Oct 2018 11:06:14 -0700
 Subject: [PATCH] tty: wipe buffer if not echoing data
@@ -17,6 +17,7 @@ Tested-by: Daniel Zatovic <daniel.zatovic@gmail.com>
 Tested-by: aszlig <aszlig@nix.build>
 Cc: Willy Tarreau <w@1wt.eu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
 index 431742201709..3ad460219fd6 100644

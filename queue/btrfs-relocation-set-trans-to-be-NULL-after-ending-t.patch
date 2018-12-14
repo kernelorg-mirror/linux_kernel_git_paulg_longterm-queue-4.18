@@ -1,4 +1,4 @@
-From 42a657f57628402c73237547f0134e083e2f6764 Mon Sep 17 00:00:00 2001
+From 7266ca8b6175f38a1b79940824688726a163cede Mon Sep 17 00:00:00 2001
 From: Pan Bian <bianpan2016@163.com>
 Date: Fri, 23 Nov 2018 18:10:15 +0800
 Subject: [PATCH] btrfs: relocation: set trans to be NULL after ending
@@ -19,12 +19,13 @@ Reviewed-by: Qu Wenruo <wqu@suse.com>
 Signed-off-by: Pan Bian <bianpan2016@163.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
-index 924116f654a1..a3f75b8926d4 100644
+index 5ee49b796815..9fdee0f7063d 100644
 --- a/fs/btrfs/relocation.c
 +++ b/fs/btrfs/relocation.c
-@@ -3959,6 +3959,7 @@ static noinline_for_stack int relocate_block_group(struct reloc_control *rc)
+@@ -4067,6 +4067,7 @@ static noinline_for_stack int relocate_block_group(struct reloc_control *rc)
  restart:
  		if (update_backref_cache(trans, &rc->backref_cache)) {
  			btrfs_end_transaction(trans);

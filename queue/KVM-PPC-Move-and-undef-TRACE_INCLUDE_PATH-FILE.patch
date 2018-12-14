@@ -1,4 +1,4 @@
-From 28c5bcf74fa07c25d5bd118d1271920f51ce2a98 Mon Sep 17 00:00:00 2001
+From 0ac417843ded40104c33bd4bf4a654c0fef6e8af Mon Sep 17 00:00:00 2001
 From: Scott Wood <oss@buserror.net>
 Date: Tue, 6 Nov 2018 19:49:34 -0600
 Subject: [PATCH] KVM: PPC: Move and undef TRACE_INCLUDE_PATH/FILE
@@ -31,6 +31,7 @@ cc1: all warnings being treated as errors
 Reported-by: Christian Zigotzky <chzigotzky@xenosoft.de>
 Signed-off-by: Scott Wood <oss@buserror.net>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kvm/trace.h b/arch/powerpc/kvm/trace.h
 index 491b0f715d6b..ea1d7c808319 100644

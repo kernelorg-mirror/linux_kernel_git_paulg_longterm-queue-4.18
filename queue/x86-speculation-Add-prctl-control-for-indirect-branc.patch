@@ -1,4 +1,4 @@
-From 9137bb27e60e554dab694eafa4cca241fa3a694f Mon Sep 17 00:00:00 2001
+From 7db3a63b8ef0ea73ecb9fcd861915b6223b6749d Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:53 +0100
 Subject: [PATCH] x86/speculation: Add prctl() control for indirect branch
@@ -48,6 +48,7 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185005.866780996@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/userspace-api/spec_ctrl.rst b/Documentation/userspace-api/spec_ctrl.rst
 index 32f3d55c54b7..c4dbe6f7cdae 100644
@@ -67,10 +68,10 @@ index 32f3d55c54b7..c4dbe6f7cdae 100644
 +   * prctl(PR_SET_SPECULATION_CTRL, PR_SPEC_INDIRECT_BRANCH, PR_SPEC_DISABLE, 0, 0);
 +   * prctl(PR_SET_SPECULATION_CTRL, PR_SPEC_INDIRECT_BRANCH, PR_SPEC_FORCE_DISABLE, 0, 0);
 diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
-index d4d35baf0430..2adbe7b047fa 100644
+index ac37c2b11888..37f20cc5c68f 100644
 --- a/arch/x86/include/asm/nospec-branch.h
 +++ b/arch/x86/include/asm/nospec-branch.h
-@@ -232,6 +232,7 @@ enum spectre_v2_mitigation {
+@@ -233,6 +233,7 @@ enum spectre_v2_mitigation {
  enum spectre_v2_user_mitigation {
  	SPECTRE_V2_USER_NONE,
  	SPECTRE_V2_USER_STRICT,
@@ -79,10 +80,10 @@ index d4d35baf0430..2adbe7b047fa 100644
  
  /* The Speculative Store Bypass disable variants */
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 9cab538e10f1..74359fff87fd 100644
+index 987e6775ddd0..6315c68f5dbc 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
-@@ -566,6 +566,8 @@ void arch_smt_update(void)
+@@ -564,6 +564,8 @@ void arch_smt_update(void)
  	case SPECTRE_V2_USER_STRICT:
  		update_stibp_strict();
  		break;
@@ -91,7 +92,7 @@ index 9cab538e10f1..74359fff87fd 100644
  	}
  
  	mutex_unlock(&spec_ctrl_mutex);
-@@ -752,12 +754,50 @@ static int ssb_prctl_set(struct task_struct *task, unsigned long ctrl)
+@@ -750,12 +752,50 @@ static int ssb_prctl_set(struct task_struct *task, unsigned long ctrl)
  	return 0;
  }
  
@@ -142,7 +143,7 @@ index 9cab538e10f1..74359fff87fd 100644
  	default:
  		return -ENODEV;
  	}
-@@ -790,11 +830,34 @@ static int ssb_prctl_get(struct task_struct *task)
+@@ -788,11 +828,34 @@ static int ssb_prctl_get(struct task_struct *task)
  	}
  }
  
@@ -177,7 +178,7 @@ index 9cab538e10f1..74359fff87fd 100644
  	default:
  		return -ENODEV;
  	}
-@@ -974,6 +1037,8 @@ static char *stibp_state(void)
+@@ -972,6 +1035,8 @@ static char *stibp_state(void)
  		return ", STIBP: disabled";
  	case SPECTRE_V2_USER_STRICT:
  		return ", STIBP: forced";
@@ -186,7 +187,7 @@ index 9cab538e10f1..74359fff87fd 100644
  	}
  	return "";
  }
-@@ -986,6 +1051,8 @@ static char *ibpb_state(void)
+@@ -984,6 +1049,8 @@ static char *ibpb_state(void)
  			return ", IBPB: disabled";
  		case SPECTRE_V2_USER_STRICT:
  			return ", IBPB: always-on";
@@ -196,10 +197,10 @@ index 9cab538e10f1..74359fff87fd 100644
  	}
  	return "";
 diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
-index afbe2eb4a1c6..7d31192296a8 100644
+index 592706e9e1e3..b5e233c80662 100644
 --- a/arch/x86/kernel/process.c
 +++ b/arch/x86/kernel/process.c
-@@ -450,6 +450,11 @@ static unsigned long speculation_ctrl_update_tif(struct task_struct *tsk)
+@@ -452,6 +452,11 @@ static unsigned long speculation_ctrl_update_tif(struct task_struct *tsk)
  			set_tsk_thread_flag(tsk, TIF_SSBD);
  		else
  			clear_tsk_thread_flag(tsk, TIF_SSBD);
@@ -212,10 +213,10 @@ index afbe2eb4a1c6..7d31192296a8 100644
  	/* Return the updated threadinfo flags*/
  	return task_thread_info(tsk)->flags;
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index a51c13c2b1a0..d607db5fcc6a 100644
+index 43731fe51c97..53d3becf29f1 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1453,6 +1453,8 @@ static inline bool is_percpu_thread(void)
+@@ -1447,6 +1447,8 @@ static inline bool is_percpu_thread(void)
  #define PFA_SPREAD_SLAB			2	/* Spread some slab caches over cpuset */
  #define PFA_SPEC_SSB_DISABLE		3	/* Speculative Store Bypass disabled */
  #define PFA_SPEC_SSB_FORCE_DISABLE	4	/* Speculative Store Bypass force disabled*/
@@ -224,7 +225,7 @@ index a51c13c2b1a0..d607db5fcc6a 100644
  
  #define TASK_PFA_TEST(name, func)					\
  	static inline bool task_##func(struct task_struct *p)		\
-@@ -1484,6 +1486,13 @@ TASK_PFA_CLEAR(SPEC_SSB_DISABLE, spec_ssb_disable)
+@@ -1478,6 +1480,13 @@ TASK_PFA_CLEAR(SPEC_SSB_DISABLE, spec_ssb_disable)
  TASK_PFA_TEST(SPEC_SSB_FORCE_DISABLE, spec_ssb_force_disable)
  TASK_PFA_SET(SPEC_SSB_FORCE_DISABLE, spec_ssb_force_disable)
  

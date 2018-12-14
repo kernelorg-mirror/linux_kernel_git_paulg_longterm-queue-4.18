@@ -1,4 +1,4 @@
-From 6d991ba509ebcfcc908e009d1db51972a4f7a064 Mon Sep 17 00:00:00 2001
+From cecd202b5851e76dd8184c5889e2ec7aea548e55 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 28 Nov 2018 10:56:57 +0100
 Subject: [PATCH] x86/speculation: Prevent stale SPEC_CTRL msr content
@@ -67,6 +67,7 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/alpine.DEB.2.21.1811272247140.1875@nanos.tec.linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/spec-ctrl.h b/arch/x86/include/asm/spec-ctrl.h
 index 27b0bce3933b..5393babc0598 100644
@@ -114,10 +115,10 @@ index 6d201699c651..82b73b75d67c 100644
  /*
   * Avoid calls to __switch_to_xtra() on UP as STIBP is not evaluated.
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 3b65a53d2c33..29f40a92f5a8 100644
+index ebb7323bdd7f..c024d56203c6 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
-@@ -702,14 +702,10 @@ static void ssb_select_mitigation(void)
+@@ -700,14 +700,10 @@ static void ssb_select_mitigation(void)
  #undef pr_fmt
  #define pr_fmt(fmt)     "Speculation prctl: " fmt
  
@@ -135,7 +136,7 @@ index 3b65a53d2c33..29f40a92f5a8 100644
  
  	/*
  	 * Immediately update the speculation control MSRs for the current
-@@ -719,7 +715,7 @@ static void task_update_spec_tif(struct task_struct *tsk, int tifbit, bool on)
+@@ -717,7 +713,7 @@ static void task_update_spec_tif(struct task_struct *tsk, int tifbit, bool on)
  	 * This can only happen for SECCOMP mitigation. For PRCTL it's
  	 * always the current task.
  	 */
@@ -144,7 +145,7 @@ index 3b65a53d2c33..29f40a92f5a8 100644
  		speculation_ctrl_update_current();
  }
  
-@@ -735,16 +731,16 @@ static int ssb_prctl_set(struct task_struct *task, unsigned long ctrl)
+@@ -733,16 +729,16 @@ static int ssb_prctl_set(struct task_struct *task, unsigned long ctrl)
  		if (task_spec_ssb_force_disable(task))
  			return -EPERM;
  		task_clear_spec_ssb_disable(task);
@@ -165,10 +166,10 @@ index 3b65a53d2c33..29f40a92f5a8 100644
  	default:
  		return -ERANGE;
 diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
-index cdf8e6694f71..afbe2eb4a1c6 100644
+index 1db11922c61f..592706e9e1e3 100644
 --- a/arch/x86/kernel/process.c
 +++ b/arch/x86/kernel/process.c
-@@ -443,6 +443,18 @@ static __always_inline void __speculation_ctrl_update(unsigned long tifp,
+@@ -445,6 +445,18 @@ static __always_inline void __speculation_ctrl_update(unsigned long tifp,
  		wrmsrl(MSR_IA32_SPEC_CTRL, msr);
  }
  
@@ -187,7 +188,7 @@ index cdf8e6694f71..afbe2eb4a1c6 100644
  void speculation_ctrl_update(unsigned long tif)
  {
  	/* Forced update. Make sure all relevant TIF flags are different */
-@@ -451,6 +463,14 @@ void speculation_ctrl_update(unsigned long tif)
+@@ -453,6 +465,14 @@ void speculation_ctrl_update(unsigned long tif)
  	preempt_enable();
  }
  
@@ -202,7 +203,7 @@ index cdf8e6694f71..afbe2eb4a1c6 100644
  void __switch_to_xtra(struct task_struct *prev_p, struct task_struct *next_p)
  {
  	struct thread_struct *prev, *next;
-@@ -482,7 +502,15 @@ void __switch_to_xtra(struct task_struct *prev_p, struct task_struct *next_p)
+@@ -484,7 +504,15 @@ void __switch_to_xtra(struct task_struct *prev_p, struct task_struct *next_p)
  	if ((tifp ^ tifn) & _TIF_NOCPUID)
  		set_cpuid_faulting(!!(tifn & _TIF_NOCPUID));
  

@@ -1,4 +1,4 @@
-From a43608fa77213ad5ac5f75994254b9f65d57cfa0 Mon Sep 17 00:00:00 2001
+From c01b0e2a375a375911380d0af47ef3c0e44ffd7e Mon Sep 17 00:00:00 2001
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 Date: Wed, 24 Oct 2018 10:27:12 +0200
 Subject: [PATCH] can: raw: check for CAN FD capable netdev in raw_sendmsg()
@@ -15,6 +15,7 @@ that CAN FD frame anyway - but with this patch the user gets a proper
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/can/raw.c b/net/can/raw.c
 index 1051eee82581..3aab7664933f 100644

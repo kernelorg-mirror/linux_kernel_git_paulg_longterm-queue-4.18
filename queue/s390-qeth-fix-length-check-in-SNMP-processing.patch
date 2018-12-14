@@ -1,4 +1,4 @@
-From 9a764c1e59684c0358e16ccaafd870629f2cfe67 Mon Sep 17 00:00:00 2001
+From 1d72eb45c18048a69334d72f9aee26de8ea4fdcf Mon Sep 17 00:00:00 2001
 From: Julian Wiedmann <jwi@linux.ibm.com>
 Date: Wed, 28 Nov 2018 16:20:50 +0100
 Subject: [PATCH] s390/qeth: fix length check in SNMP processing
@@ -20,12 +20,13 @@ Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Julian Wiedmann <jwi@linux.ibm.com>
 Reviewed-by: Ursula Braun <ubraun@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/net/qeth_core_main.c b/drivers/s390/net/qeth_core_main.c
-index 4bce5ae65a55..254065271867 100644
+index b0f0d4e86f67..02e09fde01f0 100644
 --- a/drivers/s390/net/qeth_core_main.c
 +++ b/drivers/s390/net/qeth_core_main.c
-@@ -4518,8 +4518,8 @@ static int qeth_snmp_command_cb(struct qeth_card *card,
+@@ -4563,8 +4563,8 @@ static int qeth_snmp_command_cb(struct qeth_card *card,
  {
  	struct qeth_ipa_cmd *cmd;
  	struct qeth_arp_query_info *qinfo;
@@ -35,7 +36,7 @@ index 4bce5ae65a55..254065271867 100644
  	__u16 data_len;
  
  	QETH_CARD_TEXT(card, 3, "snpcmdcb");
-@@ -4527,7 +4527,6 @@ static int qeth_snmp_command_cb(struct qeth_card *card,
+@@ -4572,7 +4572,6 @@ static int qeth_snmp_command_cb(struct qeth_card *card,
  	cmd = (struct qeth_ipa_cmd *) sdata;
  	data = (unsigned char *)((char *)cmd - reply->offset);
  	qinfo = (struct qeth_arp_query_info *) reply->param;
@@ -43,7 +44,7 @@ index 4bce5ae65a55..254065271867 100644
  
  	if (cmd->hdr.return_code) {
  		QETH_CARD_TEXT_(card, 4, "scer1%x", cmd->hdr.return_code);
-@@ -4540,10 +4539,15 @@ static int qeth_snmp_command_cb(struct qeth_card *card,
+@@ -4585,10 +4584,15 @@ static int qeth_snmp_command_cb(struct qeth_card *card,
  		return 0;
  	}
  	data_len = *((__u16 *)QETH_IPA_PDU_LEN_PDU1(data));
@@ -63,7 +64,7 @@ index 4bce5ae65a55..254065271867 100644
  
  	/* check if there is enough room in userspace */
  	if ((qinfo->udata_len - qinfo->udata_offset) < data_len) {
-@@ -4556,16 +4560,9 @@ static int qeth_snmp_command_cb(struct qeth_card *card,
+@@ -4601,16 +4605,9 @@ static int qeth_snmp_command_cb(struct qeth_card *card,
  	QETH_CARD_TEXT_(card, 4, "sseqn%i",
  		cmd->data.setadapterparms.hdr.seq_no);
  	/*copy entries to user buffer*/

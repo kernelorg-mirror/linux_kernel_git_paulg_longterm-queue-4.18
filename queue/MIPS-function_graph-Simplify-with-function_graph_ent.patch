@@ -1,4 +1,4 @@
-From 8712b27c5723c26400a2b350faf1d6d9fd7ffaad Mon Sep 17 00:00:00 2001
+From ad6716fac67a9c96e2e51110cf58861dd26bfb7f Mon Sep 17 00:00:00 2001
 From: "Steven Rostedt (VMware)" <rostedt@goodmis.org>
 Date: Sun, 18 Nov 2018 17:25:18 -0500
 Subject: [PATCH] MIPS: function_graph: Simplify with function_graph_enter()
@@ -23,6 +23,7 @@ Cc: stable@kernel.org
 Fixes: 03274a3ffb449 ("tracing/fgraph: Adjust fgraph depth before calling trace return callback")
 Reviewed-by: Masami Hiramatsu <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/ftrace.c b/arch/mips/kernel/ftrace.c
 index 7f3dfdbc3657..b122cbb4aad1 100644

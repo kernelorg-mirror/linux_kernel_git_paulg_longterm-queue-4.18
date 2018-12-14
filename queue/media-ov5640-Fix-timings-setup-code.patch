@@ -1,4 +1,4 @@
-From 06230ece8cb8ba538aaec68b9bbf8f7e8aa272b6 Mon Sep 17 00:00:00 2001
+From 46baa37bd36f60a30b5dc2e2e9c74951a054d0bd Mon Sep 17 00:00:00 2001
 From: Jacopo Mondi <jacopo@jmondi.org>
 Date: Wed, 18 Jul 2018 06:06:23 -0400
 Subject: [PATCH] media: ov5640: Fix timings setup code
@@ -27,6 +27,7 @@ Signed-off-by: Maxime Ripard <maxime.ripard@bootlin.com>
 Signed-off-by: Jacopo Mondi <jacopo@jmondi.org>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/ov5640.c b/drivers/media/i2c/ov5640.c
 index 607201795aee..3d481a283034 100644

@@ -1,4 +1,4 @@
-From dbfe2953f63c640463c630746cd5d9de8b2f63ae Mon Sep 17 00:00:00 2001
+From 97c63f06829213b22b564efb67ff00ee1a698c6d Mon Sep 17 00:00:00 2001
 From: Jiri Kosina <jkosina@suse.cz>
 Date: Tue, 25 Sep 2018 14:38:18 +0200
 Subject: [PATCH] x86/speculation: Apply IBPB more strictly to avoid
@@ -36,9 +36,10 @@ Cc:  "WoodhouseDavid" <dwmw@amazon.co.uk>
 Cc: Andi Kleen <ak@linux.intel.com>
 Cc:  "SchauflerCasey" <casey.schaufler@intel.com>
 Link: https://lkml.kernel.org/r/nycvar.YFH.7.76.1809251437340.15880@cbobk.fhfr.pm
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/mm/tlb.c b/arch/x86/mm/tlb.c
-index e96b99eb800c..073b8df349a0 100644
+index cd2617285e2e..80c33a856e3a 100644
 --- a/arch/x86/mm/tlb.c
 +++ b/arch/x86/mm/tlb.c
 @@ -7,6 +7,7 @@
@@ -95,7 +96,7 @@ index e96b99eb800c..073b8df349a0 100644
  
  		if (IS_ENABLED(CONFIG_VMAP_STACK)) {
 diff --git a/include/linux/ptrace.h b/include/linux/ptrace.h
-index 4f36431c380b..e5e5ef513df3 100644
+index 037bf0ef1ae9..e456fcd0ab30 100644
 --- a/include/linux/ptrace.h
 +++ b/include/linux/ptrace.h
 @@ -62,14 +62,17 @@ extern void exit_ptrace(struct task_struct *tracer, struct list_head *dead);

@@ -1,4 +1,4 @@
-From a5baeaeabcca3244782a9b6382ebab6f8a58f583 Mon Sep 17 00:00:00 2001
+From 16958f7b016b0222337c32f47f62fec23456af66 Mon Sep 17 00:00:00 2001
 From: Aaron Ma <aaron.ma@canonical.com>
 Date: Fri, 9 Nov 2018 17:21:21 +0200
 Subject: [PATCH] usb: xhci: fix timeout for transition from RExit to U0
@@ -15,9 +15,10 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Aaron Ma <aaron.ma@canonical.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-hub.c b/drivers/usb/host/xhci-hub.c
-index 60e4ac7ae4f8..da98a11244e2 100644
+index 5651ec835b99..7abc8dd47a7f 100644
 --- a/drivers/usb/host/xhci-hub.c
 +++ b/drivers/usb/host/xhci-hub.c
 @@ -921,7 +921,7 @@ static u32 xhci_get_port_status(struct usb_hcd *hcd,
@@ -39,10 +40,10 @@ index 60e4ac7ae4f8..da98a11244e2 100644
  				status |= USB_PORT_STAT_SUSPEND;
  				clear_bit(wIndex, &bus_state->rexit_ports);
 diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index bf0b3692dc9a..5f0c4f197f13 100644
+index 841e89ffe2e9..b2519b390b97 100644
 --- a/drivers/usb/host/xhci.h
 +++ b/drivers/usb/host/xhci.h
-@@ -1680,7 +1680,7 @@ struct xhci_bus_state {
+@@ -1678,7 +1678,7 @@ struct xhci_bus_state {
   * It can take up to 20 ms to transition from RExit to U0 on the
   * Intel Lynx Point LP xHCI host.
   */

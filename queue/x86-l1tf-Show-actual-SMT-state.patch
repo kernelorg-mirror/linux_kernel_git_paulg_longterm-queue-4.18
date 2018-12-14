@@ -1,4 +1,4 @@
-From 130d6f946f6f2a972ee3ec8540b7243ab99abe97 Mon Sep 17 00:00:00 2001
+From 0e217fb238b691338c46136132fc11e93f8e13dd Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:40 +0100
 Subject: [PATCH] x86/l1tf: Show actual SMT state
@@ -36,12 +36,13 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185004.613357354@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 5625b323ff32..2dc4ee2bedcb 100644
+index 2c4f51b586a8..7a252641f7c7 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
-@@ -832,13 +832,14 @@ static ssize_t l1tf_show_state(char *buf)
+@@ -830,13 +830,14 @@ static ssize_t l1tf_show_state(char *buf)
  
  	if (l1tf_vmx_mitigation == VMENTER_L1D_FLUSH_EPT_DISABLED ||
  	    (l1tf_vmx_mitigation == VMENTER_L1D_FLUSH_NEVER &&

@@ -1,4 +1,4 @@
-From 81c99089bce693b94b775b6eb888115d2d540086 Mon Sep 17 00:00:00 2001
+From ae3701411d2f28664d3c34eb4f5234af29604d99 Mon Sep 17 00:00:00 2001
 From: Dominique Martinet <dominique.martinet@cea.fr>
 Date: Mon, 27 Aug 2018 15:12:05 +0900
 Subject: [PATCH] v9fs_dir_readdir: fix double-free on p9stat_read error
@@ -15,6 +15,7 @@ we are here.
 Link: http://lkml.kernel.org/r/1535410108-20650-1-git-send-email-asmadeus@codewreck.org
 Signed-off-by: Dominique Martinet <dominique.martinet@cea.fr>
 Reported-by: syzbot+d4252148d198410b864f@syzkaller.appspotmail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/9p/vfs_dir.c b/fs/9p/vfs_dir.c
 index b0405d6aac85..48db9a9f13f9 100644

@@ -1,4 +1,4 @@
-From a432a9e40018536f5401441e781fa64d492de9b2 Mon Sep 17 00:00:00 2001
+From 5042c77b9203e67bbd5b38b9c49c714373e0f21d Mon Sep 17 00:00:00 2001
 From: "Paul E. McKenney" <paulmck@linux.vnet.ibm.com>
 Date: Mon, 9 Jul 2018 13:47:30 -0700
 Subject: [PATCH] rcu: Make need_resched() respond to urgent RCU-QS needs
@@ -28,6 +28,7 @@ Reported-by: Marius Hillenbrand <mhillenb@amazon.de>
 Reported-by: David Woodhouse <dwmw2@infradead.org>
 Suggested-by: Peter Zijlstra <peterz@infradead.org>
 Signed-off-by: Paul E. McKenney <paulmck@linux.vnet.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
 index aa7cade1b9f3..f4271b8747d5 100644

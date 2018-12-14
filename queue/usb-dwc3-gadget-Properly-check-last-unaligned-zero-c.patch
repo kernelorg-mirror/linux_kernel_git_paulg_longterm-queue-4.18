@@ -1,4 +1,4 @@
-From ba3a51ac32ebcf8d0a54b37f1af268ad8a31c52f Mon Sep 17 00:00:00 2001
+From e1ff9c459aef87fd606e074a7c86f4b17d8638e8 Mon Sep 17 00:00:00 2001
 From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 Date: Thu, 2 Aug 2018 20:17:16 -0700
 Subject: [PATCH] usb: dwc3: gadget: Properly check last unaligned/zero chain
@@ -20,12 +20,13 @@ Fixes: c6267a51639b ("usb: dwc3: gadget: align transfers to wMaxPacketSize")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Thinh Nguyen <thinhn@synopsys.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 679c12e14522..06e22afdf3d1 100644
+index 84fe3c4c92c1..46e967b046c3 100644
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
-@@ -2259,7 +2259,7 @@ static int dwc3_gadget_ep_reclaim_completed_trb(struct dwc3_ep *dep,
+@@ -2251,7 +2251,7 @@ static int dwc3_gadget_ep_reclaim_completed_trb(struct dwc3_ep *dep,
  	 * with one TRB pending in the ring. We need to manually clear HWO bit
  	 * from that TRB.
  	 */

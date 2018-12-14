@@ -1,4 +1,4 @@
-From 995b278e4723b26f8ebf0e7c119286d16c712747 Mon Sep 17 00:00:00 2001
+From e9677c6e2a06168d38470f035fd82e5b234c8f2b Mon Sep 17 00:00:00 2001
 From: Lyude Paul <lyude@redhat.com>
 Date: Sat, 24 Nov 2018 14:12:38 -0500
 Subject: [PATCH] drm/meson: Enable fast_io in meson_dw_hdmi_regmap_config
@@ -147,12 +147,13 @@ Acked-by: Neil Armstrong <narmstrong@baylibre.com>
 Signed-off-by: Neil Armstrong <narmstrong@baylibre.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181124191238.28276-1-lyude@redhat.com
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meson/meson_dw_hdmi.c
-index df7247cd93f9..2cb2ad26d716 100644
+index c9ad45686e7a..211c0f8dd57b 100644
 --- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
 +++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
-@@ -706,6 +706,7 @@ static const struct regmap_config meson_dw_hdmi_regmap_config = {
+@@ -700,6 +700,7 @@ static const struct regmap_config meson_dw_hdmi_regmap_config = {
  	.reg_read = meson_dw_hdmi_reg_read,
  	.reg_write = meson_dw_hdmi_reg_write,
  	.max_register = 0x10000,

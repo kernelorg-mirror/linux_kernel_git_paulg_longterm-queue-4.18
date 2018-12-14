@@ -1,4 +1,4 @@
-From 437ccdc8ce629470babdda1a7086e2f477048cbd Mon Sep 17 00:00:00 2001
+From 43f829312dee2321f37d2d14bf9022ad1d443be5 Mon Sep 17 00:00:00 2001
 From: Satheesh Rajendran <sathnaga@linux.vnet.ibm.com>
 Date: Thu, 8 Nov 2018 10:47:56 +0530
 Subject: [PATCH] powerpc/numa: Suppress "VPHN is not supported" messages
@@ -13,12 +13,13 @@ just print once and suppress further kernel prints.
 
 Signed-off-by: Satheesh Rajendran <sathnaga@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/mm/numa.c b/arch/powerpc/mm/numa.c
-index 3a048e98a132..ce28ae5ca080 100644
+index 055b211b7126..5500e4edabc6 100644
 --- a/arch/powerpc/mm/numa.c
 +++ b/arch/powerpc/mm/numa.c
-@@ -1178,7 +1178,7 @@ static long vphn_get_associativity(unsigned long cpu,
+@@ -1179,7 +1179,7 @@ static long vphn_get_associativity(unsigned long cpu,
  
  	switch (rc) {
  	case H_FUNCTION:

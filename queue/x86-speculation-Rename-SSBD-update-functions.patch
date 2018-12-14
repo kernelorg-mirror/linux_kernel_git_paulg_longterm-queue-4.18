@@ -1,4 +1,4 @@
-From 26c4d75b234040c11728a8acb796b3a85ba7507c Mon Sep 17 00:00:00 2001
+From 858d78b58c441c14968e361f53536aea60ef93e4 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:34 +0100
 Subject: [PATCH] x86/speculation: Rename SSBD update functions
@@ -41,6 +41,7 @@ Cc: Dave Stewart <david.c.stewart@intel.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185004.058866968@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/spec-ctrl.h b/arch/x86/include/asm/spec-ctrl.h
 index ae7c2c5cd7f0..8e2f8411c7a7 100644
@@ -62,7 +63,7 @@ index ae7c2c5cd7f0..8e2f8411c7a7 100644
  
  #endif
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 924cd06dd43b..a723af0c4400 100644
+index 9717a4831d24..5859c158a2ed 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -200,7 +200,7 @@ x86_virt_spec_ctrl(u64 guest_spec_ctrl, u64 guest_virt_spec_ctrl, bool setguest)
@@ -74,7 +75,7 @@ index 924cd06dd43b..a723af0c4400 100644
  	}
  }
  EXPORT_SYMBOL_GPL(x86_virt_spec_ctrl);
-@@ -632,7 +632,7 @@ static int ssb_prctl_set(struct task_struct *task, unsigned long ctrl)
+@@ -630,7 +630,7 @@ static int ssb_prctl_set(struct task_struct *task, unsigned long ctrl)
  	 * mitigation until it is next scheduled.
  	 */
  	if (task == current && update)
@@ -84,10 +85,10 @@ index 924cd06dd43b..a723af0c4400 100644
  	return 0;
  }
 diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
-index c93fcfdf1673..8aa49604f9ae 100644
+index 30ca2d1a9231..395917edb573 100644
 --- a/arch/x86/kernel/process.c
 +++ b/arch/x86/kernel/process.c
-@@ -395,27 +395,27 @@ static __always_inline void amd_set_ssb_virt_state(unsigned long tifn)
+@@ -397,27 +397,27 @@ static __always_inline void amd_set_ssb_virt_state(unsigned long tifn)
  	wrmsrl(MSR_AMD64_VIRT_SPEC_CTRL, ssbd_tif_to_spec_ctrl(tifn));
  }
  
@@ -120,7 +121,7 @@ index c93fcfdf1673..8aa49604f9ae 100644
  	preempt_enable();
  }
  
-@@ -452,7 +452,7 @@ void __switch_to_xtra(struct task_struct *prev_p, struct task_struct *next_p,
+@@ -454,7 +454,7 @@ void __switch_to_xtra(struct task_struct *prev_p, struct task_struct *next_p,
  		set_cpuid_faulting(!!(tifn & _TIF_NOCPUID));
  
  	if ((tifp ^ tifn) & _TIF_SSBD)

@@ -1,4 +1,4 @@
-From 2958b66694e018c552be0b60521fec27e8d12988 Mon Sep 17 00:00:00 2001
+From 07771f02c22d749fcf4ea4d15094eb9df9b54634 Mon Sep 17 00:00:00 2001
 From: Max Filippov <jcmvbkbc@gmail.com>
 Date: Mon, 26 Nov 2018 13:29:41 -0800
 Subject: [PATCH] xtensa: enable coprocessors that are being flushed
@@ -35,6 +35,7 @@ in native gdb:
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Filippov <jcmvbkbc@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/xtensa/kernel/process.c b/arch/xtensa/kernel/process.c
 index 483dcfb6e681..4bb68133a72a 100644

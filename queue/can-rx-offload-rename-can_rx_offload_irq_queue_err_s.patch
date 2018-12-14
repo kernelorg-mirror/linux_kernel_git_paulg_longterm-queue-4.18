@@ -1,4 +1,4 @@
-From 4530ec36bb1e0d24f41c33229694adacda3d5d89 Mon Sep 17 00:00:00 2001
+From 84455c12bc984ec263daa0cc646e75b9695c621f Mon Sep 17 00:00:00 2001
 From: Oleksij Rempel <o.rempel@pengutronix.de>
 Date: Tue, 18 Sep 2018 11:40:40 +0200
 Subject: [PATCH] can: rx-offload: rename can_rx_offload_irq_queue_err_skb() to
@@ -11,12 +11,13 @@ This function has nothing todo with error.
 Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 Cc: linux-stable <stable@vger.kernel.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/flexcan.c b/drivers/net/can/flexcan.c
-index 41a175f80c4b..5923bd0ec118 100644
+index 746b71a4b93e..ca7b9d107fb3 100644
 --- a/drivers/net/can/flexcan.c
 +++ b/drivers/net/can/flexcan.c
-@@ -610,7 +610,7 @@ static void flexcan_irq_bus_err(struct net_device *dev, u32 reg_esr)
+@@ -623,7 +623,7 @@ static void flexcan_irq_bus_err(struct net_device *dev, u32 reg_esr)
  	if (tx_errors)
  		dev->stats.tx_errors++;
  
@@ -25,7 +26,7 @@ index 41a175f80c4b..5923bd0ec118 100644
  }
  
  static void flexcan_irq_state(struct net_device *dev, u32 reg_esr)
-@@ -650,7 +650,7 @@ static void flexcan_irq_state(struct net_device *dev, u32 reg_esr)
+@@ -663,7 +663,7 @@ static void flexcan_irq_state(struct net_device *dev, u32 reg_esr)
  	if (unlikely(new_state == CAN_STATE_BUS_OFF))
  		can_bus_off(dev);
  
@@ -35,10 +36,10 @@ index 41a175f80c4b..5923bd0ec118 100644
  
  static inline struct flexcan_priv *rx_offload_to_priv(struct can_rx_offload *offload)
 diff --git a/drivers/net/can/rx-offload.c b/drivers/net/can/rx-offload.c
-index c368686e2164..2ce4fa8698c7 100644
+index d21266898bc9..727691dd08fb 100644
 --- a/drivers/net/can/rx-offload.c
 +++ b/drivers/net/can/rx-offload.c
-@@ -257,7 +257,8 @@ unsigned int can_rx_offload_get_echo_skb(struct can_rx_offload *offload,
+@@ -255,7 +255,8 @@ unsigned int can_rx_offload_get_echo_skb(struct can_rx_offload *offload,
  }
  EXPORT_SYMBOL_GPL(can_rx_offload_get_echo_skb);
  
@@ -48,7 +49,7 @@ index c368686e2164..2ce4fa8698c7 100644
  {
  	if (skb_queue_len(&offload->skb_queue) >
  	    offload->skb_queue_len_max)
-@@ -268,7 +269,7 @@ int can_rx_offload_irq_queue_err_skb(struct can_rx_offload *offload, struct sk_b
+@@ -266,7 +267,7 @@ int can_rx_offload_irq_queue_err_skb(struct can_rx_offload *offload, struct sk_b
  
  	return 0;
  }

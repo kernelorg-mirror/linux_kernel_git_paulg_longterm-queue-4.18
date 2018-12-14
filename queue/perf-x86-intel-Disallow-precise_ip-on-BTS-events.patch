@@ -1,4 +1,4 @@
-From 472de49fdc53365c880ab81ae2b5cfdd83db0b06 Mon Sep 17 00:00:00 2001
+From 8c4abd15f834fddf973e3db2173034d3111dad97 Mon Sep 17 00:00:00 2001
 From: Jiri Olsa <jolsa@kernel.org>
 Date: Wed, 21 Nov 2018 11:16:12 +0100
 Subject: [PATCH] perf/x86/intel: Disallow precise_ip on BTS events
@@ -62,12 +62,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Fixes: 6cbc304f2f36 ("perf/x86/intel: Fix unwind errors from PEBS entries (mk-II)")
 Link: http://lkml.kernel.org/r/20181121101612.16272-3-jolsa@kernel.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index a15a73788693..ecc3e34ca955 100644
+index 801e6361f068..71488745d8f2 100644
 --- a/arch/x86/events/intel/core.c
 +++ b/arch/x86/events/intel/core.c
-@@ -3106,6 +3106,10 @@ static int intel_pmu_bts_config(struct perf_event *event)
+@@ -2985,6 +2985,10 @@ static int intel_pmu_bts_config(struct perf_event *event)
  		if (!attr->exclude_kernel)
  			return -EOPNOTSUPP;
  

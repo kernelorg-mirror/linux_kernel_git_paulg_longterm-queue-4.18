@@ -1,4 +1,4 @@
-From cdcefe6bd9df754f528ffc339d3cc143cea4ddf6 Mon Sep 17 00:00:00 2001
+From 4d6d5459d5629ec100a4c2b5eefb99a45a4b1556 Mon Sep 17 00:00:00 2001
 From: Rajat Jain <rajatja@google.com>
 Date: Mon, 29 Oct 2018 15:17:01 -0700
 Subject: [PATCH] mmc: sdhci-pci: Try "cd" for card-detect lookup before using
@@ -70,12 +70,13 @@ Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Fixes: f10e4bf6632b ("gpio: acpi: Even more tighten up ACPI GPIO lookups")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-pci-core.c b/drivers/mmc/host/sdhci-pci-core.c
-index 7bfd366d970d..e53333c695b3 100644
+index 77dd3521daae..6d55ec2e1952 100644
 --- a/drivers/mmc/host/sdhci-pci-core.c
 +++ b/drivers/mmc/host/sdhci-pci-core.c
-@@ -1762,8 +1762,13 @@ static struct sdhci_pci_slot *sdhci_pci_probe_slot(
+@@ -1759,8 +1759,13 @@ static struct sdhci_pci_slot *sdhci_pci_probe_slot(
  		device_init_wakeup(&pdev->dev, true);
  
  	if (slot->cd_idx >= 0) {

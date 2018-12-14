@@ -1,4 +1,4 @@
-From 544b03da39e2d7b4961d3163976ed4bfb1fac509 Mon Sep 17 00:00:00 2001
+From d99d4a0df9a6e64f544add2984654254206ffb06 Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Mon, 19 Nov 2018 11:07:18 +0000
 Subject: [PATCH] Documentation/security-bugs: Postpone fix publication in
@@ -55,6 +55,7 @@ Signed-off-by: Will Deacon <will.deacon@arm.com>
 Reviewed-by: Tyler Hicks <tyhicks@canonical.com>
 Acked-by: Peter Zijlstra <peterz@infradead.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/security-bugs.rst b/Documentation/admin-guide/security-bugs.rst
 index 164bf71149fd..30187d49dc2c 100644

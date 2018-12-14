@@ -1,4 +1,4 @@
-From a8f438c684eaa4cbe6c98828eb996d5ec53e24fb Mon Sep 17 00:00:00 2001
+From 3db020fb64479b9b9137c9410474a90d9065e804 Mon Sep 17 00:00:00 2001
 From: Hugues Fruchet <hugues.fruchet@st.com>
 Date: Tue, 11 Sep 2018 09:48:20 -0400
 Subject: [PATCH] media: ov5640: fix auto controls values when switching to
@@ -14,12 +14,13 @@ Signed-off-by: Hugues Fruchet <hugues.fruchet@st.com>
 Tested-by: Jacopo Mondi <jacopo@jmondi.org>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/ov5640.c b/drivers/media/i2c/ov5640.c
-index 41182564ad55..61ae9a8ca3be 100644
+index 06b4860e20a5..43a59bad5699 100644
 --- a/drivers/media/i2c/ov5640.c
 +++ b/drivers/media/i2c/ov5640.c
-@@ -2334,16 +2334,12 @@ static int ov5640_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
+@@ -2272,16 +2272,12 @@ static int ov5640_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
  
  	switch (ctrl->id) {
  	case V4L2_CID_AUTOGAIN:

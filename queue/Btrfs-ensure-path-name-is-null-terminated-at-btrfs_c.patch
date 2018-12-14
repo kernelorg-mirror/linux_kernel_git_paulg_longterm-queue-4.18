@@ -1,4 +1,4 @@
-From f505754fd6599230371cb01b9332754ddc104be1 Mon Sep 17 00:00:00 2001
+From 91f4bff8a8a47391280aab3204c4fb8fd1963ed4 Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Wed, 14 Nov 2018 11:35:24 +0000
 Subject: [PATCH] Btrfs: ensure path name is null terminated at
@@ -20,9 +20,10 @@ Reviewed-by: Anand Jain <anand.jain@oracle.com>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/super.c b/fs/btrfs/super.c
-index cbc9d0d2c12d..645fc81e2a94 100644
+index 9b25f29d0e73..9f4ee0d4199e 100644
 --- a/fs/btrfs/super.c
 +++ b/fs/btrfs/super.c
 @@ -2237,6 +2237,7 @@ static long btrfs_control_ioctl(struct file *file, unsigned int cmd,

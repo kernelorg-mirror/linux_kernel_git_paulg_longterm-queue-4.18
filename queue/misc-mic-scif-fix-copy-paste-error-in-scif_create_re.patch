@@ -1,4 +1,4 @@
-From 6484a677294aa5d08c0210f2f387ebb9be646115 Mon Sep 17 00:00:00 2001
+From bbc3072b8f1d60e57c8bbc855c6ffcff9290e79d Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Wed, 14 Nov 2018 01:57:03 +0000
 Subject: [PATCH] misc: mic/scif: fix copy-paste error in
@@ -19,6 +19,7 @@ Fixes: ba612aa8b487 ("misc: mic: SCIF memory registration and unregistration")
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/mic/scif/scif_rma.c b/drivers/misc/mic/scif/scif_rma.c
 index c824329f7012..0e4193cb08cf 100644

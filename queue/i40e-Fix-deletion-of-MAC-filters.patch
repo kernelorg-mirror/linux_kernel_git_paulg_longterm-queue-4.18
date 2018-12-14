@@ -1,4 +1,4 @@
-From eab077aa84331afbda071a213925d4cdbca58941 Mon Sep 17 00:00:00 2001
+From ea66ebc5b2d0786f7e3ad09ee90f1bea32f58c2f Mon Sep 17 00:00:00 2001
 From: Lihong Yang <lihong.yang@intel.com>
 Date: Wed, 21 Nov 2018 09:15:37 -0800
 Subject: [PATCH] i40e: Fix deletion of MAC filters
@@ -14,12 +14,13 @@ CC: stable <stable@vger.kernel.org>
 Signed-off-by: Lihong Yang <lihong.yang@intel.com>
 Tested-by: Andrew Bowers <andrewx.bowers@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
-index 21c2688d6308..a3f45335437c 100644
+index 84b12acd0aec..277d80887b4b 100644
 --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
 +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-@@ -1413,7 +1413,7 @@ void __i40e_del_filter(struct i40e_vsi *vsi, struct i40e_mac_filter *f)
+@@ -1409,7 +1409,7 @@ void __i40e_del_filter(struct i40e_vsi *vsi, struct i40e_mac_filter *f)
  	}
  
  	vsi->flags |= I40E_VSI_FLAG_FILTER_CHANGED;
