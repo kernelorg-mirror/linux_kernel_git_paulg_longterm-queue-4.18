@@ -254,4 +254,3 @@ Input-elan_i2c-add-ACPI-ID-for-Lenovo-IdeaPad-330-15.patch
 ARC-change-defconfig-defaults-to-ARCv2.patch
 arc-devboards-Add-support-of-NFSv3-ACL.patch
 tipc-use-destination-length-for-copy-string.patch
-blk-mq-punt-failed-direct-issue-to-dispatch-list.patch
