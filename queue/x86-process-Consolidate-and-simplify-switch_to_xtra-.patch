@@ -1,4 +1,4 @@
-From ff16701a29cba3aafa0bd1656d766813b2d0a811 Mon Sep 17 00:00:00 2001
+From 6c5f7d6a908ecfd2c2d88799525a95112a5031c0 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:47 +0100
 Subject: [PATCH] x86/process: Consolidate and simplify switch_to_xtra() code
@@ -40,7 +40,7 @@ Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185005.280855518@linutronix.de
 
 diff --git a/arch/x86/include/asm/switch_to.h b/arch/x86/include/asm/switch_to.h
-index 36bd243843d6..7cf1a270d891 100644
+index eb5f7999a893..ae62fbc26310 100644
 --- a/arch/x86/include/asm/switch_to.h
 +++ b/arch/x86/include/asm/switch_to.h
 @@ -11,9 +11,6 @@ struct task_struct *__switch_to_asm(struct task_struct *prev,
@@ -54,7 +54,7 @@ index 36bd243843d6..7cf1a270d891 100644
  /* This runs runs on the previous thread's stack. */
  static inline void prepare_switch_to(struct task_struct *next)
 diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
-index 574b144d2b53..cdf8e6694f71 100644
+index 0d4d1b4dd276..1db11922c61f 100644
 --- a/arch/x86/kernel/process.c
 +++ b/arch/x86/kernel/process.c
 @@ -40,6 +40,8 @@
@@ -66,7 +66,7 @@ index 574b144d2b53..cdf8e6694f71 100644
  /*
   * per-CPU TSS segments. Threads are completely 'soft' on Linux,
   * no more per-task TSS's. The TSS size is kept cacheline-aligned
-@@ -252,11 +254,12 @@ void arch_setup_new_exec(void)
+@@ -254,11 +256,12 @@ void arch_setup_new_exec(void)
  		enable_cpuid();
  }
  
@@ -81,7 +81,7 @@ index 574b144d2b53..cdf8e6694f71 100644
  	if (tifn & _TIF_IO_BITMAP) {
  		/*
  		 * Copy the relevant range of the IO bitmap.
-@@ -448,8 +451,7 @@ void speculation_ctrl_update(unsigned long tif)
+@@ -450,8 +453,7 @@ void speculation_ctrl_update(unsigned long tif)
  	preempt_enable();
  }
  
@@ -91,7 +91,7 @@ index 574b144d2b53..cdf8e6694f71 100644
  {
  	struct thread_struct *prev, *next;
  	unsigned long tifp, tifn;
-@@ -459,7 +461,7 @@ void __switch_to_xtra(struct task_struct *prev_p, struct task_struct *next_p,
+@@ -461,7 +463,7 @@ void __switch_to_xtra(struct task_struct *prev_p, struct task_struct *next_p,
  
  	tifn = READ_ONCE(task_thread_info(next_p)->flags);
  	tifp = READ_ONCE(task_thread_info(prev_p)->flags);
@@ -131,7 +131,7 @@ index 000000000000..020fbfac3a27
 +		__switch_to_xtra(prev, next);
 +}
 diff --git a/arch/x86/kernel/process_32.c b/arch/x86/kernel/process_32.c
-index 5046a3c9dec2..d3e593eb189f 100644
+index 666d1825390d..f261b0806991 100644
 --- a/arch/x86/kernel/process_32.c
 +++ b/arch/x86/kernel/process_32.c
 @@ -59,6 +59,8 @@
@@ -166,19 +166,19 @@ index 5046a3c9dec2..d3e593eb189f 100644
  	/*
  	 * Leave lazy mode, flushing any hypercalls made here.
 diff --git a/arch/x86/kernel/process_64.c b/arch/x86/kernel/process_64.c
-index 0e0b4288a4b2..bbfbf017065c 100644
+index 0091a733c1cf..2ac9fdcc348d 100644
 --- a/arch/x86/kernel/process_64.c
 +++ b/arch/x86/kernel/process_64.c
-@@ -60,6 +60,8 @@
- #include <asm/unistd_32_ia32.h>
- #endif
+@@ -61,6 +61,8 @@
+ 
+ __visible DEFINE_PER_CPU(unsigned long, rsp_scratch);
  
 +#include "process.h"
 +
  /* Prints also some state that isn't saved in the pt_regs */
  void __show_regs(struct pt_regs *regs, enum show_regs_mode mode)
  {
-@@ -553,7 +555,6 @@ __switch_to(struct task_struct *prev_p, struct task_struct *next_p)
+@@ -422,7 +424,6 @@ __switch_to(struct task_struct *prev_p, struct task_struct *next_p)
  	struct fpu *prev_fpu = &prev->fpu;
  	struct fpu *next_fpu = &next->fpu;
  	int cpu = smp_processor_id();
@@ -186,9 +186,9 @@ index 0e0b4288a4b2..bbfbf017065c 100644
  
  	WARN_ON_ONCE(IS_ENABLED(CONFIG_DEBUG_ENTRY) &&
  		     this_cpu_read(irq_count) != -1);
-@@ -617,12 +618,7 @@ __switch_to(struct task_struct *prev_p, struct task_struct *next_p)
+@@ -489,12 +490,7 @@ __switch_to(struct task_struct *prev_p, struct task_struct *next_p)
  	/* Reload sp0. */
- 	update_task_stack(next_p);
+ 	update_sp0(next_p);
  
 -	/*
 -	 * Now maybe reload the debug registers and handle I/O bitmaps
