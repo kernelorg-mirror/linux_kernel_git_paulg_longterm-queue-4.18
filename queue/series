@@ -117,7 +117,6 @@ virtio-net-disable-guest-csum-during-XDP-set.patch
 virtio-net-fail-XDP-set-if-guest-csum-is-negotiated.patch
 net-dim-Update-DIM-start-sample-after-each-DIM-itera.patch
 tcp-defer-SACK-compression-after-DupThresh.patch
-x86-speculation-Enable-cross-hyperthread-spectre-v2-.patch
 x86-speculation-Apply-IBPB-more-strictly-to-avoid-cr.patch
 x86-speculation-Propagate-information-about-RSB-fill.patch
 x86-speculation-Add-RETPOLINE_AMD-support-to-the-inl.patch
