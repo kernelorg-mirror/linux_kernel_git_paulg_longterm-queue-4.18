@@ -1,4 +1,4 @@
-From a74cfffb03b73d41e08f84c2e5c87dec0ce3db9f Mon Sep 17 00:00:00 2001
+From 9265424ce3829117d0e2dca26e9b60919fbadd09 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 25 Nov 2018 19:33:39 +0100
 Subject: [PATCH] x86/speculation: Rework SMT state change
@@ -40,7 +40,7 @@ Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20181125185004.521974984@linutronix.de
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index a723af0c4400..5625b323ff32 100644
+index 5859c158a2ed..2c4f51b586a8 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -14,6 +14,7 @@
@@ -51,7 +51,7 @@ index a723af0c4400..5625b323ff32 100644
  
  #include <asm/spec-ctrl.h>
  #include <asm/cmdline.h>
-@@ -344,16 +345,14 @@ void arch_smt_update(void)
+@@ -343,16 +344,14 @@ void arch_smt_update(void)
  		return;
  
  	mutex_lock(&spec_ctrl_mutex);
@@ -84,7 +84,7 @@ index c9e0be514110..59d3736c454c 100644
 +
  #endif
 diff --git a/kernel/cpu.c b/kernel/cpu.c
-index 3c7f3b4c453c..91d5c38eb7e5 100644
+index 3ec5a37e3068..b8094cf9d96e 100644
 --- a/kernel/cpu.c
 +++ b/kernel/cpu.c
 @@ -10,6 +10,7 @@
@@ -95,8 +95,8 @@ index 3c7f3b4c453c..91d5c38eb7e5 100644
  #include <linux/unistd.h>
  #include <linux/cpu.h>
  #include <linux/oom.h>
-@@ -367,6 +368,12 @@ static void lockdep_release_cpus_lock(void)
- 
+@@ -343,6 +344,12 @@ void cpu_hotplug_enable(void)
+ EXPORT_SYMBOL_GPL(cpu_hotplug_enable);
  #endif	/* CONFIG_HOTPLUG_CPU */
  
 +/*
@@ -108,7 +108,7 @@ index 3c7f3b4c453c..91d5c38eb7e5 100644
  #ifdef CONFIG_HOTPLUG_SMT
  enum cpuhp_smt_control cpu_smt_control __read_mostly = CPU_SMT_ENABLED;
  EXPORT_SYMBOL_GPL(cpu_smt_control);
-@@ -1011,6 +1018,7 @@ static int __ref _cpu_down(unsigned int cpu, int tasks_frozen,
+@@ -994,6 +1001,7 @@ static int __ref _cpu_down(unsigned int cpu, int tasks_frozen,
  	 * concurrent CPU hotplug via cpu_add_remove_lock.
  	 */
  	lockup_detector_cleanup();
@@ -116,7 +116,7 @@ index 3c7f3b4c453c..91d5c38eb7e5 100644
  	return ret;
  }
  
-@@ -1139,6 +1147,7 @@ static int _cpu_up(unsigned int cpu, int tasks_frozen, enum cpuhp_state target)
+@@ -1122,6 +1130,7 @@ static int _cpu_up(unsigned int cpu, int tasks_frozen, enum cpuhp_state target)
  	ret = cpuhp_up_callbacks(cpu, st, target);
  out:
  	cpus_write_unlock();
@@ -124,7 +124,7 @@ index 3c7f3b4c453c..91d5c38eb7e5 100644
  	return ret;
  }
  
-@@ -2055,12 +2064,6 @@ static void cpuhp_online_cpu_device(unsigned int cpu)
+@@ -2033,12 +2042,6 @@ static void cpuhp_online_cpu_device(unsigned int cpu)
  	kobject_uevent(&dev->kobj, KOBJ_ONLINE);
  }
  
