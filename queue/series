@@ -231,7 +231,6 @@ mips-fix-mips_get_syscall_arg-o32-check.patch
 IB-mlx5-Avoid-load-failure-due-to-unknown-link-width.patch
 tracing-fgraph-Fix-set_graph_function-from-showing-i.patch
 drm-ast-Fix-incorrect-free-on-ioregs.patch
-drm-amd-dm-Don-t-forget-to-attach-MST-encoders.patch
 drm-set-is_master-to-0-upon-drm_new_set_master-failu.patch
 drm-meson-Fixes-for-drm_crtc_vblank_on-off-support.patch
 drm-meson-Enable-fast_io-in-meson_dw_hdmi_regmap_con.patch
