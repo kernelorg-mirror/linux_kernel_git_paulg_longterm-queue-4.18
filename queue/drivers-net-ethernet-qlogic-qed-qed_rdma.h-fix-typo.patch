@@ -1,0 +1,32 @@
+From a97b9565338350d70d8d971c4ee6f0d4fa967418 Mon Sep 17 00:00:00 2001
+From: Andrew Morton <akpm@linux-foundation.org>
+Date: Thu, 15 Nov 2018 16:15:20 -0800
+Subject: [PATCH] drivers/net/ethernet/qlogic/qed/qed_rdma.h: fix typo
+
+commit a97b9565338350d70d8d971c4ee6f0d4fa967418 upstream.
+
+Add missing semicolon.
+
+Fixes: 291d57f67d244973 ("qed: Fix rdma_info structure allocation")
+Cc: Michal Kalderon <michal.kalderon@cavium.com>
+Cc: Denis Bolotin <denis.bolotin@cavium.com>
+Cc: David S. Miller <davem@davemloft.net>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+
+diff --git a/drivers/net/ethernet/qlogic/qed/qed_rdma.h b/drivers/net/ethernet/qlogic/qed/qed_rdma.h
+index 50d609c0e108..3689fe3e5935 100644
+--- a/drivers/net/ethernet/qlogic/qed/qed_rdma.h
++++ b/drivers/net/ethernet/qlogic/qed/qed_rdma.h
+@@ -183,7 +183,7 @@ void qed_rdma_info_free(struct qed_hwfn *p_hwfn);
+ static inline void qed_rdma_dpm_conf(struct qed_hwfn *p_hwfn, struct qed_ptt *p_ptt) {}
+ static inline void qed_rdma_dpm_bar(struct qed_hwfn *p_hwfn,
+ 				    struct qed_ptt *p_ptt) {}
+-static inline int qed_rdma_info_alloc(struct qed_hwfn *p_hwfn) {return -EINVAL}
++static inline int qed_rdma_info_alloc(struct qed_hwfn *p_hwfn) {return -EINVAL;}
+ static inline void qed_rdma_info_free(struct qed_hwfn *p_hwfn) {}
+ #endif
+ 
+-- 
+2.7.4
+
