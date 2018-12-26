@@ -63,7 +63,6 @@ ALSA-hda-realtek-Add-support-for-Acer-Aspire-C24-860.patch
 ALSA-hda-realtek-Fix-mic-issue-on-Acer-AIO-Veriton-Z.patch
 ALSA-hda-realtek-Fix-mic-issue-on-Acer-AIO-Veriton-Z.patch
 media-gspca-fix-frame-overflow-error.patch
-media-vicodec-fix-memchr-kernel-oops.patch
 Revert-mfd-cros_ec-Use-devm_kzalloc-for-private-data.patch
 parisc-Enable-ffunction-sections-for-modules-on-32-b.patch
 virtio-s390-avoid-race-on-vcdev-config.patch
