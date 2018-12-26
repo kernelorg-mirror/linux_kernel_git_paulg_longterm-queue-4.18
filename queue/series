@@ -1,4 +1,3 @@
-media-vicodec-lower-minimum-height-to-360.patch
 media-cec-check-for-non-OK-NACK-conditions-while-cla.patch
 media-omap3isp-Unregister-media-device-as-first.patch
 media-ipu3-cio2-Unregister-device-nodes-first-then-r.patch
