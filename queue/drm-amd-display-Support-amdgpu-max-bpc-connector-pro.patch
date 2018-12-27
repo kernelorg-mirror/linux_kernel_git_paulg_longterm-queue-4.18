@@ -1,4 +1,4 @@
-From 07e3a1cfb0568b6d8d7862077029af96af6690ea Mon Sep 17 00:00:00 2001
+From 8a82eca9ce754f450963772a23b30ff197f2e264 Mon Sep 17 00:00:00 2001
 From: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Date: Thu, 15 Nov 2018 17:21:34 -0500
 Subject: [PATCH] drm/amd/display: Support amdgpu "max bpc" connector property
@@ -40,10 +40,10 @@ Reviewed-by: Harry Wentland <harry.wentland@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index c1262f62cd9f..ca925200fe09 100644
+index dd364c612958..1d25f5cd7e44 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -2358,8 +2358,15 @@ static void update_stream_scaling_settings(const struct drm_display_mode *mode,
+@@ -2095,8 +2095,15 @@ static void update_stream_scaling_settings(const struct drm_display_mode *mode,
  static enum dc_color_depth
  convert_color_depth_from_display_info(const struct drm_connector *connector)
  {
@@ -58,8 +58,8 @@ index c1262f62cd9f..ca925200fe09 100644
 +
  	switch (bpc) {
  	case 0:
- 		/*
-@@ -2943,6 +2950,9 @@ int amdgpu_dm_connector_atomic_set_property(struct drm_connector *connector,
+ 		/* Temporary Work around, DRM don't parse color depth for
+@@ -2678,6 +2685,9 @@ int amdgpu_dm_connector_atomic_set_property(struct drm_connector *connector,
  	} else if (property == adev->mode_info.underscan_property) {
  		dm_new_state->underscan_enable = val;
  		ret = 0;
@@ -69,7 +69,7 @@ index c1262f62cd9f..ca925200fe09 100644
  	}
  
  	return ret;
-@@ -2985,6 +2995,9 @@ int amdgpu_dm_connector_atomic_get_property(struct drm_connector *connector,
+@@ -2720,6 +2730,9 @@ int amdgpu_dm_connector_atomic_get_property(struct drm_connector *connector,
  	} else if (property == adev->mode_info.underscan_property) {
  		*val = dm_state->underscan_enable;
  		ret = 0;
@@ -79,7 +79,7 @@ index c1262f62cd9f..ca925200fe09 100644
  	}
  	return ret;
  }
-@@ -3795,6 +3808,9 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
+@@ -3524,6 +3537,9 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
  	drm_object_attach_property(&aconnector->base.base,
  				adev->mode_info.underscan_vborder_property,
  				0);
@@ -90,16 +90,16 @@ index c1262f62cd9f..ca925200fe09 100644
  }
  
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-index 924a38a1fc44..6e069d777ab2 100644
+index 6095a56da6f5..0729c34dbb7f 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-@@ -204,6 +204,7 @@ struct dm_connector_state {
+@@ -216,6 +216,7 @@ struct dm_connector_state {
  	enum amdgpu_rmx_type scaling;
  	uint8_t underscan_vborder;
  	uint8_t underscan_hborder;
 +	uint8_t max_bpc;
  	bool underscan_enable;
- 	bool freesync_enable;
+ 	struct mod_freesync_user_enable user_enable;
  	bool freesync_capable;
 -- 
 2.7.4
