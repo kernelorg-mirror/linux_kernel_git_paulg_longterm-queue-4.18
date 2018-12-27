@@ -37,7 +37,6 @@ net-ibmnvic-Fix-deadlock-problem-in-reset.patch
 riscv-fix-warning-in-arch-riscv-include-asm-module.h.patch
 net-faraday-ftmac100-remove-netif_running-netdev-che.patch
 iommu-vt-d-Use-memunmap-to-free-memremap.patch
-NFSv4.2-copy-do-not-allocate-memory-under-the-lock.patch
 flexfiles-use-per-mirror-specified-stateid-for-IO.patch
 ibmvnic-Fix-RX-queue-buffer-cleanup.patch
 ibmvnic-Update-driver-queues-after-change-in-ring-si.patch
