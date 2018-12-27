@@ -117,7 +117,6 @@ ARM-dts-logicpd-somlv-Fix-interrupt-on-mmc3_dat1.patch
 ARM-OMAP1-ams-delta-Fix-possible-use-of-uninitialize.patch
 tools-bpftool-prevent-infinite-loop-in-get_fdinfo.patch
 ASoC-sun8i-codec-fix-crash-on-module-removal.patch
-arm64-dts-sdm845-mtp-Reserve-reserved-gpios.patch
 sysv-return-err-instead-of-0-in-__sysv_write_inode.patch
 netfilter-nf_tables-don-t-skip-inactive-chains-durin.patch
 selftests-add-script-to-stress-test-nft-packet-path-.patch
