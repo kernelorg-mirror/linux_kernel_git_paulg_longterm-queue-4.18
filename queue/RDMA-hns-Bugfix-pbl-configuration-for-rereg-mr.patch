@@ -1,4 +1,4 @@
-From ca088320a02537f36c243ac21794525d8eabb3bd Mon Sep 17 00:00:00 2001
+From 11130a6ec2797460911f9584b9e75b49a4d626db Mon Sep 17 00:00:00 2001
 From: Yixian Liu <liuyixian@huawei.com>
 Date: Fri, 23 Nov 2018 15:46:07 +0800
 Subject: [PATCH] RDMA/hns: Bugfix pbl configuration for rereg mr
@@ -16,11 +16,11 @@ Signed-off-by: Yixian Liu <liuyixian@huawei.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
 
 diff --git a/drivers/infiniband/hw/hns/hns_roce_hw_v2.c b/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
-index a4c62ae23a9a..3beb1523e17c 100644
+index c00925ed9da8..49a04d376d04 100644
 --- a/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
 +++ b/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
-@@ -1756,10 +1756,9 @@ static int hns_roce_v2_set_mac(struct hns_roce_dev *hr_dev, u8 phy_port,
- 	return hns_roce_cmq_send(hr_dev, &desc, 1);
+@@ -1375,10 +1375,9 @@ static int hns_roce_v2_set_mac(struct hns_roce_dev *hr_dev, u8 phy_port,
+ 	return 0;
  }
  
 -static int hns_roce_v2_write_mtpt(void *mb_buf, struct hns_roce_mr *mr,
@@ -32,7 +32,7 @@ index a4c62ae23a9a..3beb1523e17c 100644
  	struct scatterlist *sg;
  	u64 page_addr;
  	u64 *pages;
-@@ -1767,6 +1766,53 @@ static int hns_roce_v2_write_mtpt(void *mb_buf, struct hns_roce_mr *mr,
+@@ -1386,6 +1385,53 @@ static int hns_roce_v2_write_mtpt(void *mb_buf, struct hns_roce_mr *mr,
  	int len;
  	int entry;
  
@@ -86,7 +86,7 @@ index a4c62ae23a9a..3beb1523e17c 100644
  	mpt_entry = mb_buf;
  	memset(mpt_entry, 0, sizeof(*mpt_entry));
  
-@@ -1781,7 +1827,6 @@ static int hns_roce_v2_write_mtpt(void *mb_buf, struct hns_roce_mr *mr,
+@@ -1400,7 +1446,6 @@ static int hns_roce_v2_write_mtpt(void *mb_buf, struct hns_roce_mr *mr,
  		       mr->pbl_ba_pg_sz + PG_SHIFT_OFFSET);
  	roce_set_field(mpt_entry->byte_4_pd_hop_st, V2_MPT_BYTE_4_PD_M,
  		       V2_MPT_BYTE_4_PD_S, mr->pd);
@@ -94,7 +94,7 @@ index a4c62ae23a9a..3beb1523e17c 100644
  
  	roce_set_bit(mpt_entry->byte_8_mw_cnt_en, V2_MPT_BYTE_8_RA_EN_S, 0);
  	roce_set_bit(mpt_entry->byte_8_mw_cnt_en, V2_MPT_BYTE_8_R_INV_EN_S, 1);
-@@ -1796,13 +1841,11 @@ static int hns_roce_v2_write_mtpt(void *mb_buf, struct hns_roce_mr *mr,
+@@ -1414,13 +1459,11 @@ static int hns_roce_v2_write_mtpt(void *mb_buf, struct hns_roce_mr *mr,
  		     (mr->access & IB_ACCESS_REMOTE_WRITE ? 1 : 0));
  	roce_set_bit(mpt_entry->byte_8_mw_cnt_en, V2_MPT_BYTE_8_LW_EN_S,
  		     (mr->access & IB_ACCESS_LOCAL_WRITE ? 1 : 0));
@@ -108,7 +108,7 @@ index a4c62ae23a9a..3beb1523e17c 100644
  
  	mpt_entry->len_l = cpu_to_le32(lower_32_bits(mr->size));
  	mpt_entry->len_h = cpu_to_le32(upper_32_bits(mr->size));
-@@ -1813,53 +1856,9 @@ static int hns_roce_v2_write_mtpt(void *mb_buf, struct hns_roce_mr *mr,
+@@ -1431,53 +1474,9 @@ static int hns_roce_v2_write_mtpt(void *mb_buf, struct hns_roce_mr *mr,
  	if (mr->type == MR_TYPE_DMA)
  		return 0;
  
@@ -138,7 +138,8 @@ index a4c62ae23a9a..3beb1523e17c 100644
 -			i++;
 -		}
 -	}
--
++	ret = set_mtpt_pbl(mpt_entry, mr);
+ 
 -found:
 -	mpt_entry->pa0_l = cpu_to_le32(lower_32_bits(pages[0]));
 -	roce_set_field(mpt_entry->byte_56_pa0_h, V2_MPT_BYTE_56_PA0_H_M,
@@ -149,8 +150,7 @@ index a4c62ae23a9a..3beb1523e17c 100644
 -	mpt_entry->pa1_l = cpu_to_le32(lower_32_bits(pages[1]));
 -	roce_set_field(mpt_entry->byte_64_buf_pa1, V2_MPT_BYTE_64_PA1_H_M,
 -		       V2_MPT_BYTE_64_PA1_H_S, upper_32_bits(pages[1]));
-+	ret = set_mtpt_pbl(mpt_entry, mr);
- 
+-
 -	free_page((unsigned long)pages);
 -
 -	roce_set_field(mpt_entry->byte_64_buf_pa1,
@@ -164,7 +164,7 @@ index a4c62ae23a9a..3beb1523e17c 100644
  }
  
  static int hns_roce_v2_rereg_write_mtpt(struct hns_roce_dev *hr_dev,
-@@ -1868,6 +1867,7 @@ static int hns_roce_v2_rereg_write_mtpt(struct hns_roce_dev *hr_dev,
+@@ -1486,6 +1485,7 @@ static int hns_roce_v2_rereg_write_mtpt(struct hns_roce_dev *hr_dev,
  					u64 size, void *mb_buf)
  {
  	struct hns_roce_v2_mpt_entry *mpt_entry = mb_buf;
@@ -172,7 +172,7 @@ index a4c62ae23a9a..3beb1523e17c 100644
  
  	if (flags & IB_MR_REREG_PD) {
  		roce_set_field(mpt_entry->byte_4_pd_hop_st, V2_MPT_BYTE_4_PD_M,
-@@ -1880,14 +1880,14 @@ static int hns_roce_v2_rereg_write_mtpt(struct hns_roce_dev *hr_dev,
+@@ -1498,14 +1498,14 @@ static int hns_roce_v2_rereg_write_mtpt(struct hns_roce_dev *hr_dev,
  			     V2_MPT_BYTE_8_BIND_EN_S,
  			     (mr_access_flags & IB_ACCESS_MW_BIND ? 1 : 0));
  		roce_set_bit(mpt_entry->byte_8_mw_cnt_en,
@@ -192,7 +192,7 @@ index a4c62ae23a9a..3beb1523e17c 100644
  	}
  
  	if (flags & IB_MR_REREG_TRANS) {
-@@ -1896,21 +1896,13 @@ static int hns_roce_v2_rereg_write_mtpt(struct hns_roce_dev *hr_dev,
+@@ -1514,21 +1514,13 @@ static int hns_roce_v2_rereg_write_mtpt(struct hns_roce_dev *hr_dev,
  		mpt_entry->len_l = cpu_to_le32(lower_32_bits(size));
  		mpt_entry->len_h = cpu_to_le32(upper_32_bits(size));
  
@@ -216,7 +216,7 @@ index a4c62ae23a9a..3beb1523e17c 100644
 +	return ret;
  }
  
- static int hns_roce_v2_frmr_write_mtpt(void *mb_buf, struct hns_roce_mr *mr)
+ static void *get_cqe_v2(struct hns_roce_cq *hr_cq, int n)
 -- 
 2.7.4
 
