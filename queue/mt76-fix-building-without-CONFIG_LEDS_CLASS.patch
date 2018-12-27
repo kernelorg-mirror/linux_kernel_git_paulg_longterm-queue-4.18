@@ -1,4 +1,4 @@
-From b374e8686fc35ae124e62dc78725ea656ba1ef8a Mon Sep 17 00:00:00 2001
+From b2779122a93dd7526b37bdf8d1192e16b6d90304 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 5 Nov 2018 16:51:47 +0100
 Subject: [PATCH] mt76: fix building without CONFIG_LEDS_CLASS
@@ -21,9 +21,11 @@ Fixes: 17f1de56df05 ("mt76: add common code shared between multiple chipsets")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+[PG: account for file rename in 1613c621e19.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/mediatek/mt76/Kconfig b/drivers/net/wireless/mediatek/mt76/Kconfig
-index 0ccbcd7e887d..c30d8f5bbf2a 100644
+index fc05d79c80d0..b6194d7203b2 100644
 --- a/drivers/net/wireless/mediatek/mt76/Kconfig
 +++ b/drivers/net/wireless/mediatek/mt76/Kconfig
 @@ -1,6 +1,12 @@
@@ -36,14 +38,14 @@ index 0ccbcd7e887d..c30d8f5bbf2a 100644
 +	depends on LEDS_CLASS=y || MT76_CORE=LEDS_CLASS
 +	default y
 +
- config MT76_USB
- 	tristate
- 	depends on MT76_CORE
+ config MT76x2E
+ 	tristate "MediaTek MT76x2E (PCIe) support"
+ 	select MT76_CORE
 diff --git a/drivers/net/wireless/mediatek/mt76/mac80211.c b/drivers/net/wireless/mediatek/mt76/mac80211.c
-index 2a699e8b79bf..7d219ff2d480 100644
+index d62e34e7eadf..00e9c039aa4d 100644
 --- a/drivers/net/wireless/mediatek/mt76/mac80211.c
 +++ b/drivers/net/wireless/mediatek/mt76/mac80211.c
-@@ -345,9 +345,11 @@ int mt76_register_device(struct mt76_dev *dev, bool vht,
+@@ -350,9 +350,11 @@ int mt76_register_device(struct mt76_dev *dev, bool vht,
  	mt76_check_sband(dev, NL80211_BAND_2GHZ);
  	mt76_check_sband(dev, NL80211_BAND_5GHZ);
  
@@ -58,11 +60,11 @@ index 2a699e8b79bf..7d219ff2d480 100644
  
  	return ieee80211_register_hw(hw);
  }
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/pci_init.c b/drivers/net/wireless/mediatek/mt76/mt76x2/pci_init.c
-index 3824290b219d..fd125722d1fb 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x2/pci_init.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x2/pci_init.c
-@@ -507,8 +507,10 @@ int mt76x2_register_device(struct mt76x02_dev *dev)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2_init.c b/drivers/net/wireless/mediatek/mt76/mt76x2_init.c
+index 79ab93613e06..4d164477624c 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x2_init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x2_init.c
+@@ -859,8 +859,10 @@ int mt76x2_register_device(struct mt76x2_dev *dev)
  	mt76x2_dfs_init_detector(dev);
  
  	/* init led callbacks */
@@ -73,8 +75,8 @@ index 3824290b219d..fd125722d1fb 100644
 +		dev->mt76.led_cdev.blink_set = mt76x2_led_set_blink;
 +	}
  
- 	ret = mt76_register_device(&dev->mt76, true, mt76x02_rates,
- 				   ARRAY_SIZE(mt76x02_rates));
+ 	/* init antenna configuration */
+ 	dev->mt76.antenna_mask = 3;
 -- 
 2.7.4
 
