@@ -1,4 +1,4 @@
-From 436c9453a1ac0944b82870ef2e0d9be956b396d9 Mon Sep 17 00:00:00 2001
+From 0a1c5141f8decb823e023fe53a0fb57f83882c99 Mon Sep 17 00:00:00 2001
 From: Jason Wang <jasowang@redhat.com>
 Date: Thu, 29 Nov 2018 13:53:16 +0800
 Subject: [PATCH] virtio-net: keep vnet header zeroed after processing XDP
@@ -19,10 +19,10 @@ Signed-off-by: Jason Wang <jasowang@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index cecfd77c9f3c..ea672145f6a6 100644
+index 020b0d44ac14..3ee61e34c937 100644
 --- a/drivers/net/virtio_net.c
 +++ b/drivers/net/virtio_net.c
-@@ -365,7 +365,8 @@ static unsigned int mergeable_ctx_to_truesize(void *mrg_ctx)
+@@ -347,7 +347,8 @@ static unsigned int mergeable_ctx_to_truesize(void *mrg_ctx)
  static struct sk_buff *page_to_skb(struct virtnet_info *vi,
  				   struct receive_queue *rq,
  				   struct page *page, unsigned int offset,
@@ -32,7 +32,7 @@ index cecfd77c9f3c..ea672145f6a6 100644
  {
  	struct sk_buff *skb;
  	struct virtio_net_hdr_mrg_rxbuf *hdr;
-@@ -387,7 +388,8 @@ static struct sk_buff *page_to_skb(struct virtnet_info *vi,
+@@ -369,7 +370,8 @@ static struct sk_buff *page_to_skb(struct virtnet_info *vi,
  	else
  		hdr_padded_len = sizeof(struct padded_vnet_hdr);
  
@@ -42,17 +42,17 @@ index cecfd77c9f3c..ea672145f6a6 100644
  
  	len -= hdr_len;
  	offset += hdr_padded_len;
-@@ -739,7 +741,8 @@ static struct sk_buff *receive_big(struct net_device *dev,
- 				   struct virtnet_rq_stats *stats)
+@@ -712,7 +714,8 @@ static struct sk_buff *receive_big(struct net_device *dev,
+ 				   unsigned int *rbytes)
  {
  	struct page *page = buf;
 -	struct sk_buff *skb = page_to_skb(vi, rq, page, 0, len, PAGE_SIZE);
 +	struct sk_buff *skb = page_to_skb(vi, rq, page, 0, len,
 +					  PAGE_SIZE, true);
  
- 	stats->bytes += len - vi->hdr_len;
+ 	*rbytes += len - vi->hdr_len;
  	if (unlikely(!skb))
-@@ -842,7 +845,8 @@ static struct sk_buff *receive_mergeable(struct net_device *dev,
+@@ -814,7 +817,8 @@ static struct sk_buff *receive_mergeable(struct net_device *dev,
  				rcu_read_unlock();
  				put_page(page);
  				head_skb = page_to_skb(vi, rq, xdp_page,
@@ -62,7 +62,7 @@ index cecfd77c9f3c..ea672145f6a6 100644
  				return head_skb;
  			}
  			break;
-@@ -898,7 +902,7 @@ static struct sk_buff *receive_mergeable(struct net_device *dev,
+@@ -866,7 +870,7 @@ static struct sk_buff *receive_mergeable(struct net_device *dev,
  		goto err_skb;
  	}
  
