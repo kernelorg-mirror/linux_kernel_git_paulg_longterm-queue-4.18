@@ -132,7 +132,6 @@ hwmon-ina2xx-Fix-current-value-calculation.patch
 ASoC-omap-abe-twl6040-Fix-missing-audio-card-caused-.patch
 ASoC-dapm-Recalculate-audio-map-forcely-when-card-in.patch
 spi-omap2-mcspi-Add-missing-suspend-and-resume-calls.patch
-bpf-allocate-local-storage-buffers-using-GFP_ATOMIC.patch
 aio-fix-failure-to-put-the-file-pointer.patch
 netfilter-xt_hashlimit-fix-a-possible-memory-leak-in.patch
 hwmon-w83795-temp4_type-has-writable-permission.patch
