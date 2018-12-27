@@ -61,10 +61,6 @@ virtio-s390-fix-race-in-ccw_io_helper.patch
 vhost-vsock-fix-use-after-free-in-network-stack-call.patch
 SUNRPC-Fix-leak-of-krb5p-encode-pages.patch
 dmaengine-dw-Fix-FIFO-size-for-Intel-Merrifield.patch
-Revert-dmaengine-imx-sdma-Use-GFP_NOWAIT-for-dma-all.patch
-Revert-dmaengine-imx-sdma-alloclate-bd-memory-from-d.patch
-dmaengine-imx-sdma-implement-channel-termination-via.patch
-dmaengine-imx-sdma-use-GFP_NOWAIT-for-dma-descriptor.patch
 dmaengine-cppi41-delete-channel-from-pending-list-wh.patch
 ARM-8806-1-kprobes-Fix-false-positive-with-FORTIFY_S.patch
 xhci-workaround-CSS-timeout-on-AMD-SNPS-3.0-xHC.patch
