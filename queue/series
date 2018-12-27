@@ -4,7 +4,6 @@ media-ipu3-cio2-Unregister-device-nodes-first-then-r.patch
 iommu-vt-d-Fix-NULL-pointer-dereference-in-prq_event.patch
 mt76-fix-building-without-CONFIG_LEDS_CLASS.patch
 iommu-ipmmu-vmsa-Fix-crash-on-early-domain-free.patch
-can-ucan-remove-set-but-not-used-variable-udev.patch
 can-rcar_can-Fix-erroneous-registration.patch
 test_firmware-fix-error-return-getting-clobbered.patch
 HID-input-Ignore-battery-reported-by-Symbol-DS4308.patch
