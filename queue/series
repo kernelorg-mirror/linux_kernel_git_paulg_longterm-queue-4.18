@@ -209,8 +209,6 @@ flexfiles-enforce-per-mirror-stateid-only-for-v4-DSe.patch
 ALSA-fireface-fix-reference-to-wrong-register-for-cl.patch
 ALSA-hda-realtek-Fixed-headphone-issue-for-ALC700.patch
 ALSA-hda-realtek-ALC294-mic-and-headset-mode-fixups-.patch
-ALSA-hda-realtek-Enable-audio-jacks-of-ASUS-UX533FD-.patch
-ALSA-hda-realtek-Enable-audio-jacks-of-ASUS-UX433FN-.patch
 IB-hfi1-Fix-an-out-of-bounds-access-in-get_hw_stats.patch
 bpf-fix-off-by-one-error-in-adjust_subprog_starts.patch
 scsi-raid_attrs-fix-unused-variable-warning.patch
