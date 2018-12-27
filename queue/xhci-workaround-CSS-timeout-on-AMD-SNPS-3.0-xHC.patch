@@ -1,4 +1,4 @@
-From a7d57abcc8a5bdeb53bbf8e87558e8e0a2c2a29d Mon Sep 17 00:00:00 2001
+From 4a5250ced5abb8946c68e8ed868491f6fb6e3991 Mon Sep 17 00:00:00 2001
 From: Sandeep Singh <sandeep.singh@amd.com>
 Date: Wed, 5 Dec 2018 14:22:38 +0200
 Subject: [PATCH] xhci: workaround CSS timeout on AMD SNPS 3.0 xHC
@@ -26,10 +26,10 @@ Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
-index a9515265db4d..a9ec7051f286 100644
+index beeda27b3789..09bf6b4b741b 100644
 --- a/drivers/usb/host/xhci-pci.c
 +++ b/drivers/usb/host/xhci-pci.c
-@@ -139,6 +139,10 @@ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
+@@ -132,6 +132,10 @@ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
  		 pdev->device == 0x43bb))
  		xhci->quirks |= XHCI_SUSPEND_DELAY;
  
@@ -41,7 +41,7 @@ index a9515265db4d..a9ec7051f286 100644
  		xhci->quirks |= XHCI_TRUST_TX_LENGTH;
  
 diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index c928dbbff881..c20b85e28d81 100644
+index 84fd0d8534d7..4fe0d4853805 100644
 --- a/drivers/usb/host/xhci.c
 +++ b/drivers/usb/host/xhci.c
 @@ -968,6 +968,7 @@ int xhci_suspend(struct xhci_hcd *xhci, bool do_wakeup)
@@ -94,18 +94,18 @@ index c928dbbff881..c20b85e28d81 100644
  
  	if (!hibernated) {
 diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index 260b259b72bc..c3515bad5dbb 100644
+index ad113e12f7ac..0ea39f76f6f0 100644
 --- a/drivers/usb/host/xhci.h
 +++ b/drivers/usb/host/xhci.h
-@@ -1850,6 +1850,7 @@ struct xhci_hcd {
+@@ -1847,6 +1847,7 @@ struct xhci_hcd {
+ #define XHCI_INTEL_USB_ROLE_SW	BIT_ULL(31)
  #define XHCI_ZERO_64B_REGS	BIT_ULL(32)
- #define XHCI_DEFAULT_PM_RUNTIME_ALLOW	BIT_ULL(33)
  #define XHCI_RESET_PLL_ON_DISCONNECT	BIT_ULL(34)
 +#define XHCI_SNPS_BROKEN_SUSPEND    BIT_ULL(35)
  
  	unsigned int		num_active_eps;
  	unsigned int		limit_active_eps;
-@@ -1879,6 +1880,8 @@ struct xhci_hcd {
+@@ -1876,6 +1877,8 @@ struct xhci_hcd {
  	void			*dbc;
  	/* platform-specific data -- must come last */
  	unsigned long		priv[0] __aligned(sizeof(s64));
