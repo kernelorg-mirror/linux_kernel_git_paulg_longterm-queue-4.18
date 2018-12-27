@@ -106,7 +106,6 @@ tun-forbid-iface-creation-with-rtnl-ops.patch
 virtio-net-keep-vnet-header-zeroed-after-processing-.patch
 net-phy-sfp-correct-store-of-detected-link-modes.patch
 sctp-update-frag_point-when-stream_interleave-is-set.patch
-net-restore-call-to-netdev_queue_numa_node_write-whe.patch
 ARM-OMAP2-prm44xx-Fix-section-annotation-on-omap44xx.patch
 ASoC-rsnd-fixup-clock-start-checker.patch
 ASoC-qdsp6-q6afe-Fix-wrong-MI2S-SD-line-mask.patch
