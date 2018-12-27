@@ -109,7 +109,6 @@ sctp-update-frag_point-when-stream_interleave-is-set.patch
 ARM-OMAP2-prm44xx-Fix-section-annotation-on-omap44xx.patch
 ASoC-rsnd-fixup-clock-start-checker.patch
 ASoC-qdsp6-q6afe-Fix-wrong-MI2S-SD-line-mask.patch
-ASoC-qdsp6-q6afe-dai-Fix-the-dai-widgets.patch
 staging-rtl8723bs-Fix-the-return-value-in-case-of-er.patch
 ARM-dts-am3517-Fix-pinmuxing-for-CD-on-MMC1.patch
 ARM-dts-LogicPD-Torpedo-Fix-mmc3_dat1-interrupt.patch
