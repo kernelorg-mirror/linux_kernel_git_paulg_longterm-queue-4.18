@@ -51,6 +51,7 @@ ALSA-usb-audio-Fix-UAF-decrement-if-card-has-no-live.patch
 ALSA-hda-Add-support-for-AMD-Stoney-Ridge.patch
 ALSA-pcm-Fix-starvation-on-down_write_nonblock.patch
 ALSA-pcm-Call-snd_pcm_unlink-conditionally-at-closin.patch
+ALSA-hda-realtek-ALC294-mic-and-headset-mode-fixups-.patch
 ALSA-hda-realtek-Fix-speaker-output-regression-on-Th.patch
 ALSA-hda-realtek-Add-support-for-Acer-Aspire-C24-860.patch
 media-gspca-fix-frame-overflow-error.patch
@@ -208,7 +209,6 @@ ocfs2-fix-potential-use-after-free.patch
 flexfiles-enforce-per-mirror-stateid-only-for-v4-DSe.patch
 ALSA-fireface-fix-reference-to-wrong-register-for-cl.patch
 ALSA-hda-realtek-Fixed-headphone-issue-for-ALC700.patch
-ALSA-hda-realtek-ALC294-mic-and-headset-mode-fixups-.patch
 IB-hfi1-Fix-an-out-of-bounds-access-in-get_hw_stats.patch
 bpf-fix-off-by-one-error-in-adjust_subprog_starts.patch
 scsi-raid_attrs-fix-unused-variable-warning.patch
