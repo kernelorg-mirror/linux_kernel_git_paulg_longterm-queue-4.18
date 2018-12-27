@@ -77,7 +77,6 @@ drm-amdgpu-gmc8-update-MC-firmware-for-polaris.patch
 drm-amdgpu-gmc8-always-load-MC-firmware-in-the-drive.patch
 drm-i915-Downgrade-Gen9-Plane-WM-latency-error.patch
 kprobes-x86-Fix-instruction-patching-corruption-when.patch
-x86-efi-Allocate-e820-buffer-before-calling-efi_exit.patch
 Drivers-hv-vmbus-Offload-the-handling-of-channels-to.patch
 tty-serial-8250_mtk-always-resume-the-device-in-prob.patch
 tty-do-not-set-TTY_IO_ERROR-flag-if-console-port.patch
