@@ -1,4 +1,4 @@
-From e7f4ffffa972db4820c23ff9831a6a4f3f6d8cc5 Mon Sep 17 00:00:00 2001
+From 3ccafba9c1a6afc1301ec80cf852740a4731fefc Mon Sep 17 00:00:00 2001
 From: Adam Ford <aford173@gmail.com>
 Date: Sun, 28 Oct 2018 15:13:48 -0500
 Subject: [PATCH] ARM: dts: am3517: Fix pinmuxing for CD on MMC1
@@ -16,10 +16,10 @@ Signed-off-by: Adam Ford <aford173@gmail.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
 
 diff --git a/arch/arm/boot/dts/am3517-evm.dts b/arch/arm/boot/dts/am3517-evm.dts
-index d4d33cd7adad..1e2bb68231ad 100644
+index 98aadb0f81c5..38cf5c9fa5a2 100644
 --- a/arch/arm/boot/dts/am3517-evm.dts
 +++ b/arch/arm/boot/dts/am3517-evm.dts
-@@ -228,7 +228,7 @@
+@@ -217,7 +217,7 @@
  	vmmc-supply = <&vmmc_fixed>;
  	bus-width = <4>;
  	wp-gpios = <&gpio4 30 GPIO_ACTIVE_HIGH>; /* gpio_126 */
@@ -27,7 +27,7 @@ index d4d33cd7adad..1e2bb68231ad 100644
 +	cd-gpios = <&gpio4 31 GPIO_ACTIVE_LOW>; /* gpio_127 */
  };
  
- &mmc3 {
+ &mmc2 {
 -- 
 2.7.4
 
