@@ -1,4 +1,4 @@
-From ebaf39e6032faf77218220707fc3fa22487784e0 Mon Sep 17 00:00:00 2001
+From 4dd4f85e07e15200cb278166ec6211a9f87599dc Mon Sep 17 00:00:00 2001
 From: Jiri Wiesner <jwiesner@suse.com>
 Date: Wed, 5 Dec 2018 16:55:29 +0100
 Subject: [PATCH] ipv4: ipv6: netfilter: Adjust the frag mem limit when
@@ -41,18 +41,18 @@ Acked-by: Peter Oskolkov <posk@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index d6ee343fdb86..aa0b22697998 100644
+index 9d3bdce1ad8a..c53f898e7eeb 100644
 --- a/net/ipv4/ip_fragment.c
 +++ b/net/ipv4/ip_fragment.c
-@@ -515,6 +515,7 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
- 	struct rb_node *rbn;
+@@ -479,6 +479,7 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *prev,
+ 	struct sk_buff *fp, *head = qp->q.fragments;
  	int len;
  	int ihlen;
 +	int delta;
  	int err;
  	u8 ecn;
  
-@@ -556,10 +557,16 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
+@@ -519,10 +520,16 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *prev,
  	if (len > 65535)
  		goto out_oversize;
  
@@ -70,10 +70,10 @@ index d6ee343fdb86..aa0b22697998 100644
  	 * it to two chunks: the first with data and paged part
  	 * and the second, holding only fragments. */
 diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index d219979c3e52..181da2c40f9a 100644
+index b81ade9eba64..4a23f25d1229 100644
 --- a/net/ipv6/netfilter/nf_conntrack_reasm.c
 +++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -341,7 +341,7 @@ static bool
+@@ -342,7 +342,7 @@ static bool
  nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *prev,  struct net_device *dev)
  {
  	struct sk_buff *fp, *head = fq->q.fragments;
@@ -82,7 +82,7 @@ index d219979c3e52..181da2c40f9a 100644
  	u8 ecn;
  
  	inet_frag_kill(&fq->q);
-@@ -363,10 +363,16 @@ nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *prev,  struct net_devic
+@@ -364,10 +364,16 @@ nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *prev,  struct net_devic
  		return false;
  	}
  
@@ -100,10 +100,10 @@ index d219979c3e52..181da2c40f9a 100644
  	 * it to two chunks: the first with data and paged part
  	 * and the second, holding only fragments. */
 diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
-index 5c3c92713096..aa26c45486d9 100644
+index b939b94e7e91..1ae71e5a95f4 100644
 --- a/net/ipv6/reassembly.c
 +++ b/net/ipv6/reassembly.c
-@@ -281,7 +281,7 @@ static int ip6_frag_reasm(struct frag_queue *fq, struct sk_buff *prev,
+@@ -336,7 +336,7 @@ static int ip6_frag_reasm(struct frag_queue *fq, struct sk_buff *prev,
  {
  	struct net *net = container_of(fq->q.net, struct net, ipv6.frags);
  	struct sk_buff *fp, *head = fq->q.fragments;
@@ -112,7 +112,7 @@ index 5c3c92713096..aa26c45486d9 100644
  	unsigned int nhoff;
  	int sum_truesize;
  	u8 ecn;
-@@ -322,10 +322,16 @@ static int ip6_frag_reasm(struct frag_queue *fq, struct sk_buff *prev,
+@@ -377,10 +377,16 @@ static int ip6_frag_reasm(struct frag_queue *fq, struct sk_buff *prev,
  	if (payload_len > IPV6_MAXPLEN)
  		goto out_oversize;
  
