@@ -145,7 +145,6 @@ phy-qcom-qusb2-Fix-HSTX_TRIM-tuning-with-fused-value.patch
 ARM-dts-at91-sama5d2-use-the-divided-clock-for-SMC.patch
 Btrfs-send-fix-infinite-loop-due-to-directory-rename.patch
 RDMA-mlx5-Fix-fence-type-for-IB_WR_LOCAL_INV-WR.patch
-RDMA-core-Add-GIDs-while-changing-MAC-addr-only-for-.patch
 RDMA-bnxt_re-Avoid-accessing-the-device-structure-af.patch
 RDMA-rdmavt-Fix-rvt_create_ah-function-signature.patch
 ASoC-omap-mcbsp-Fix-latency-value-calculation-for-pm.patch
