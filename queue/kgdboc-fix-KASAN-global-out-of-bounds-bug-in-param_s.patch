@@ -1,4 +1,4 @@
-From dada6a43b0402eba438a17ac86fdc64ac56a4607 Mon Sep 17 00:00:00 2001
+From b4b74231d008d5a4c7ba725c7e42cfbcb21e0694 Mon Sep 17 00:00:00 2001
 From: Macpaul Lin <macpaul@gmail.com>
 Date: Wed, 17 Oct 2018 23:08:38 +0800
 Subject: [PATCH] kgdboc: fix KASAN global-out-of-bounds bug in
@@ -55,10 +55,10 @@ Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/tty/serial/kgdboc.c b/drivers/tty/serial/kgdboc.c
-index baeeeaec3f03..6fb312e7af71 100644
+index 8a111ab33b50..93d3a0ec5e11 100644
 --- a/drivers/tty/serial/kgdboc.c
 +++ b/drivers/tty/serial/kgdboc.c
-@@ -233,7 +233,7 @@ static void kgdboc_put_char(u8 chr)
+@@ -230,7 +230,7 @@ static void kgdboc_put_char(u8 chr)
  static int param_set_kgdboc_var(const char *kmessage,
  				const struct kernel_param *kp)
  {
@@ -66,8 +66,8 @@ index baeeeaec3f03..6fb312e7af71 100644
 +	size_t len = strlen(kmessage);
  
  	if (len >= MAX_CONFIG_LEN) {
- 		pr_err("config string too long\n");
-@@ -254,7 +254,7 @@ static int param_set_kgdboc_var(const char *kmessage,
+ 		printk(KERN_ERR "kgdboc: config string too long\n");
+@@ -252,7 +252,7 @@ static int param_set_kgdboc_var(const char *kmessage,
  
  	strcpy(config, kmessage);
  	/* Chop out \n char as a result of echo */
