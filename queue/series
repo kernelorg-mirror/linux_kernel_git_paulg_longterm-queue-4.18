@@ -12,7 +12,6 @@ batman-adv-Expand-merged-fragment-buffer-for-full-pa.patch
 amd-iommu-Fix-Guest-Virtual-APIC-Log-Tail-Address-Re.patch
 bnx2x-Assign-unique-DMAE-channel-number-for-FW-DMAE-.patch
 qed-Fix-PTT-leak-in-qed_drain.patch
-qed-Fix-overriding-offload_tc-by-protocols-without-A.patch
 qed-Fix-reading-wrong-value-in-loop-condition.patch
 usb-dwc2-pci-Fix-an-error-code-in-probe.patch
 Revert-usb-gadget-ffs-Fix-BUG-when-userland-exits-wi.patch
