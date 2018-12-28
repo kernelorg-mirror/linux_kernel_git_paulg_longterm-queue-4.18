@@ -186,7 +186,6 @@ afs-Fix-validation-callback-interaction.patch
 fscache-fix-race-between-enablement-and-dropping-of-.patch
 cachefiles-Explicitly-cast-enumerated-type-in-put_ob.patch
 fscache-cachefiles-remove-redundant-variable-cache.patch
-nvme-warn-when-finding-multi-port-subsystems-without.patch
 nvme-flush-namespace-scanning-work-just-before-remov.patch
 nvme-rdma-fix-double-freeing-of-async-event-data.patch
 ACPI-IORT-Fix-iort_get_platform_device_domain-uninit.patch
