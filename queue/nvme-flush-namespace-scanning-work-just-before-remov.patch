@@ -1,4 +1,4 @@
-From f6c8e432cb0479255322c5d0335b9f1699a0270c Mon Sep 17 00:00:00 2001
+From ab77683009d79e3cf5a1e2897fbbf891e124ac65 Mon Sep 17 00:00:00 2001
 From: Sagi Grimberg <sagi@grimberg.me>
 Date: Wed, 21 Nov 2018 15:17:37 -0800
 Subject: [PATCH] nvme: flush namespace scanning work just before removing
@@ -24,10 +24,10 @@ Tested-by: Ewan D. Milne <emilne@redhat.com>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
 
 diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index bb39b91253c2..3cf1b773158e 100644
+index 67bb21d67d1e..cf98c41fd9a6 100644
 --- a/drivers/nvme/host/core.c
 +++ b/drivers/nvme/host/core.c
-@@ -3314,6 +3314,9 @@ void nvme_remove_namespaces(struct nvme_ctrl *ctrl)
+@@ -3283,6 +3283,9 @@ void nvme_remove_namespaces(struct nvme_ctrl *ctrl)
  	struct nvme_ns *ns, *next;
  	LIST_HEAD(ns_list);
  
@@ -37,8 +37,8 @@ index bb39b91253c2..3cf1b773158e 100644
  	/*
  	 * The dead states indicates the controller was not gracefully
  	 * disconnected. In that case, we won't be able to flush any data while
-@@ -3476,7 +3479,6 @@ void nvme_stop_ctrl(struct nvme_ctrl *ctrl)
- 	nvme_mpath_stop(ctrl);
+@@ -3430,7 +3433,6 @@ void nvme_stop_ctrl(struct nvme_ctrl *ctrl)
+ {
  	nvme_stop_keep_alive(ctrl);
  	flush_work(&ctrl->async_event_work);
 -	flush_work(&ctrl->scan_work);
