@@ -1,4 +1,4 @@
-From afd594240806acc138cf696c09f2f4829d55d02f Mon Sep 17 00:00:00 2001
+From 357157974f2704df723e890b968a73aa94f36a5a Mon Sep 17 00:00:00 2001
 From: Edward Cree <ecree@solarflare.com>
 Date: Fri, 16 Nov 2018 12:00:07 +0000
 Subject: [PATCH] bpf: fix off-by-one error in adjust_subprog_starts
@@ -17,10 +17,10 @@ Acked-by: Yonghong Song <yhs@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 1971ca325fb4..6dd419550aba 100644
+index d565ec6af97c..87a8ecb59a85 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -5650,7 +5650,7 @@ static void adjust_subprog_starts(struct bpf_verifier_env *env, u32 off, u32 len
+@@ -5238,7 +5238,7 @@ static void adjust_subprog_starts(struct bpf_verifier_env *env, u32 off, u32 len
  		return;
  	/* NOTE: fake 'exit' subprog should be updated as well. */
  	for (i = 0; i <= env->subprog_cnt; i++) {
@@ -30,12 +30,12 @@ index 1971ca325fb4..6dd419550aba 100644
  		env->subprog_info[i].start += len - 1;
  	}
 diff --git a/tools/testing/selftests/bpf/test_verifier.c b/tools/testing/selftests/bpf/test_verifier.c
-index 6f61df62f690..550b7e46bf4a 100644
+index f9c856c8e472..9fca4e38304a 100644
 --- a/tools/testing/selftests/bpf/test_verifier.c
 +++ b/tools/testing/selftests/bpf/test_verifier.c
-@@ -13896,6 +13896,25 @@ static struct bpf_test tests[] = {
- 		.prog_type = BPF_PROG_TYPE_SCHED_CLS,
- 		.result = ACCEPT,
+@@ -12372,6 +12372,25 @@ static struct bpf_test tests[] = {
+ 		.result = REJECT,
+ 		.errstr = "variable ctx access var_off=(0x0; 0x4)",
  	},
 +	{
 +		"calls: ctx read at start of subprog",
