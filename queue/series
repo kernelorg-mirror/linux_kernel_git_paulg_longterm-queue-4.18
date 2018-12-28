@@ -53,7 +53,6 @@ ALSA-pcm-Fix-starvation-on-down_write_nonblock.patch
 ALSA-pcm-Call-snd_pcm_unlink-conditionally-at-closin.patch
 ALSA-hda-realtek-ALC294-mic-and-headset-mode-fixups-.patch
 ALSA-hda-realtek-Fix-speaker-output-regression-on-Th.patch
-ALSA-hda-realtek-Add-support-for-Acer-Aspire-C24-860.patch
 media-gspca-fix-frame-overflow-error.patch
 Revert-mfd-cros_ec-Use-devm_kzalloc-for-private-data.patch
 parisc-Enable-ffunction-sections-for-modules-on-32-b.patch
