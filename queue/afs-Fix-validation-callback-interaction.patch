@@ -1,4 +1,4 @@
-From ae3b7361dc0ee9a425bf7d77ce211f533500b39b Mon Sep 17 00:00:00 2001
+From 52212863168d35f9ce1ddf72638cfe8f95450d26 Mon Sep 17 00:00:00 2001
 From: David Howells <dhowells@redhat.com>
 Date: Tue, 13 Nov 2018 23:20:21 +0000
 Subject: [PATCH] afs: Fix validation/callback interaction
@@ -48,10 +48,10 @@ Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
 
 diff --git a/fs/afs/inode.c b/fs/afs/inode.c
-index 4c6d8e1112c2..6b17d3620414 100644
+index 479b7fdda124..071075d775a9 100644
 --- a/fs/afs/inode.c
 +++ b/fs/afs/inode.c
-@@ -382,7 +382,7 @@ void afs_zap_data(struct afs_vnode *vnode)
+@@ -379,7 +379,7 @@ void afs_zap_data(struct afs_vnode *vnode)
  int afs_validate(struct afs_vnode *vnode, struct key *key)
  {
  	time64_t now = ktime_get_real_seconds();
@@ -59,8 +59,8 @@ index 4c6d8e1112c2..6b17d3620414 100644
 +	bool valid;
  	int ret;
  
- 	_enter("{v={%llx:%llu} fl=%lx},%x",
-@@ -402,15 +402,21 @@ int afs_validate(struct afs_vnode *vnode, struct key *key)
+ 	_enter("{v={%x:%u} fl=%lx},%x",
+@@ -399,15 +399,21 @@ int afs_validate(struct afs_vnode *vnode, struct key *key)
  			vnode->cb_v_break = vnode->volume->cb_v_break;
  			valid = false;
  		} else if (vnode->status.type == AFS_FTYPE_DIR &&
