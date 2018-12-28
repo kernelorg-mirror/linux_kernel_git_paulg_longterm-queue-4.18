@@ -1,4 +1,4 @@
-From 123664101aa2156d05251704fc63f9bcbf77741a Mon Sep 17 00:00:00 2001
+From de186b3f48d423c69f4bc6d873d8d3f573439441 Mon Sep 17 00:00:00 2001
 From: Igor Druzhinin <igor.druzhinin@citrix.com>
 Date: Tue, 27 Nov 2018 20:58:21 +0000
 Subject: [PATCH] Revert "xen/balloon: Mark unallocated host memory as
@@ -25,18 +25,18 @@ Reviewed-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
 Signed-off-by: Juergen Gross <jgross@suse.com>
 
 diff --git a/arch/x86/xen/enlighten.c b/arch/x86/xen/enlighten.c
-index 67b2f31a1265..aa1cc483bd2a 100644
+index 2eeddd814653..c6c7c9b7b5c1 100644
 --- a/arch/x86/xen/enlighten.c
 +++ b/arch/x86/xen/enlighten.c
-@@ -10,7 +10,6 @@
- #include <xen/xen.h>
+@@ -7,7 +7,6 @@
+ 
  #include <xen/features.h>
  #include <xen/page.h>
 -#include <xen/interface/memory.h>
  
  #include <asm/xen/hypercall.h>
  #include <asm/xen/hypervisor.h>
-@@ -346,80 +345,3 @@ void xen_arch_unregister_cpu(int num)
+@@ -343,80 +342,3 @@ void xen_arch_unregister_cpu(int num)
  }
  EXPORT_SYMBOL(xen_arch_unregister_cpu);
  #endif
@@ -118,7 +118,7 @@ index 67b2f31a1265..aa1cc483bd2a 100644
 -}
 -#endif /* CONFIG_XEN_BALLOON_MEMORY_HOTPLUG */
 diff --git a/arch/x86/xen/setup.c b/arch/x86/xen/setup.c
-index 1163e33121fb..075ed47993bb 100644
+index 6e0d2086eacb..c114ca767b3b 100644
 --- a/arch/x86/xen/setup.c
 +++ b/arch/x86/xen/setup.c
 @@ -808,6 +808,7 @@ char * __init xen_memory_setup(void)
@@ -144,10 +144,10 @@ index 1163e33121fb..075ed47993bb 100644
  		addr += chunk_size;
  		size -= chunk_size;
 diff --git a/drivers/xen/balloon.c b/drivers/xen/balloon.c
-index e12bb256036f..7ab6caef599c 100644
+index 065f0b607373..f77e499afddd 100644
 --- a/drivers/xen/balloon.c
 +++ b/drivers/xen/balloon.c
-@@ -251,25 +251,10 @@ static void release_memory_resource(struct resource *resource)
+@@ -257,25 +257,10 @@ static void release_memory_resource(struct resource *resource)
  	kfree(resource);
  }
  
@@ -175,7 +175,7 @@ index e12bb256036f..7ab6caef599c 100644
  
  	res = kzalloc(sizeof(*res), GFP_KERNEL);
  	if (!res)
-@@ -278,42 +263,13 @@ static struct resource *additional_memory_resource(phys_addr_t size)
+@@ -284,42 +269,13 @@ static struct resource *additional_memory_resource(phys_addr_t size)
  	res->name = "System RAM";
  	res->flags = IORESOURCE_SYSTEM_RAM | IORESOURCE_BUSY;
  
@@ -225,7 +225,7 @@ index e12bb256036f..7ab6caef599c 100644
  	}
  
  #ifdef CONFIG_SPARSEMEM
-@@ -325,7 +281,6 @@ static struct resource *additional_memory_resource(phys_addr_t size)
+@@ -331,7 +287,6 @@ static struct resource *additional_memory_resource(phys_addr_t size)
  			pr_err("New System RAM resource outside addressable RAM (%lu > %lu)\n",
  			       pfn, limit);
  			release_memory_resource(res);
@@ -233,7 +233,7 @@ index e12bb256036f..7ab6caef599c 100644
  			return NULL;
  		}
  	}
-@@ -747,8 +702,6 @@ static int __init balloon_init(void)
+@@ -810,8 +765,6 @@ static int __init balloon_init(void)
  	set_online_page_callback(&xen_online_page);
  	register_memory_notifier(&xen_memory_nb);
  	register_sysctl_table(xen_root);
