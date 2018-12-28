@@ -159,7 +159,6 @@ USB-omap_udc-fix-crashes-on-probe-error-and-module-r.patch
 USB-omap_udc-fix-omap_udc_start-on-15xx-machines.patch
 USB-omap_udc-fix-USB-gadget-functionality-on-Palm-Tu.patch
 USB-omap_udc-fix-rejection-of-out-transfers-when-DMA.patch
-thunderbolt-Prevent-root-port-runtime-suspend-during.patch
 drm-meson-add-support-for-1080p25-mode.patch
 netfilter-ipv6-Preserve-link-scope-traffic-original-.patch
 IB-mlx5-Fix-page-fault-handling-for-MW.patch
