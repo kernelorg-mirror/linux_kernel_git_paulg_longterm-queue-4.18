@@ -1,4 +1,4 @@
-From 33f49571d75024b1044cd02689ad2bdb4924cc80 Mon Sep 17 00:00:00 2001
+From ce704c1881b04c62810931fb97d147ec9ab006d9 Mon Sep 17 00:00:00 2001
 From: Lubomir Rintel <lkundrak@v3.sk>
 Date: Tue, 18 Sep 2018 14:36:20 +0200
 Subject: [PATCH] staging: olpc_dcon: add a missing dependency
@@ -15,7 +15,7 @@ Signed-off-by: Lubomir Rintel <lkundrak@v3.sk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/staging/olpc_dcon/Kconfig b/drivers/staging/olpc_dcon/Kconfig
-index c91a56f77bcb..192cc8d0853f 100644
+index d277f048789e..8c6cc61d634b 100644
 --- a/drivers/staging/olpc_dcon/Kconfig
 +++ b/drivers/staging/olpc_dcon/Kconfig
 @@ -2,6 +2,7 @@ config FB_OLPC_DCON
@@ -25,7 +25,7 @@ index c91a56f77bcb..192cc8d0853f 100644
 +	depends on BACKLIGHT_LCD_SUPPORT
  	depends on (GPIO_CS5535 || GPIO_CS5535=n)
  	select BACKLIGHT_CLASS_DEVICE
- 	help
+ 	---help---
 -- 
 2.7.4
 
