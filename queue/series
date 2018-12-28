@@ -232,4 +232,5 @@ drm-amdkfd-add-new-vega10-pci-ids.patch
 drm-amdgpu-add-some-additional-vega10-pci-ids.patch
 drm-amdgpu-update-smu-firmware-images-for-VI-variant.patch
 drm-amdgpu-update-SMC-firmware-image-for-polaris10-v.patch
+dm-zoned-target-use-refcount_t-for-dm-zoned-referenc.patch
 dm-zoned-Fix-target-BIO-completion-handling.patch
