@@ -1,4 +1,4 @@
-From 756e16bf79f2815e7c83a04881b5545b55a99fd3 Mon Sep 17 00:00:00 2001
+From f74dbe7b7be505800507a74b6146a0ae668ebcee Mon Sep 17 00:00:00 2001
 From: Alex Deucher <alexander.deucher@amd.com>
 Date: Fri, 7 Dec 2018 16:23:19 -0500
 Subject: [PATCH] drm/amdkfd: add new vega10 pci ids
@@ -12,10 +12,10 @@ Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Cc: stable@vger.kernel.org
 
 diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-index a9f18ea7e354..5edefc742863 100644
+index 6881b5a9275f..0c7aad074c11 100644
 --- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
 +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-@@ -337,7 +337,13 @@ static const struct kfd_deviceid supported_devices[] = {
+@@ -292,7 +292,13 @@ static const struct kfd_deviceid supported_devices[] = {
  	{ 0x6864, &vega10_device_info },	/* Vega10 */
  	{ 0x6867, &vega10_device_info },	/* Vega10 */
  	{ 0x6868, &vega10_device_info },	/* Vega10 */
@@ -27,8 +27,8 @@ index a9f18ea7e354..5edefc742863 100644
 +	{ 0x686E, &vega10_device_info },	/* Vega10 */
 +	{ 0x686F, &vega10_device_info },	/* Vega10 */
  	{ 0x687F, &vega10_device_info },	/* Vega10 */
- 	{ 0x66a0, &vega20_device_info },	/* Vega20 */
- 	{ 0x66a1, &vega20_device_info },	/* Vega20 */
+ };
+ 
 -- 
 2.7.4
 
