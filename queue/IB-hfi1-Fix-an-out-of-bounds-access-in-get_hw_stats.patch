@@ -1,4 +1,4 @@
-From 36d842194a57f1b21fbc6a6875f2fa2f9a7f8679 Mon Sep 17 00:00:00 2001
+From 0fc5201a104a8c27fcedf08bebc5042d7ebb0b3d Mon Sep 17 00:00:00 2001
 From: Piotr Stankiewicz <piotr.stankiewicz@intel.com>
 Date: Wed, 28 Nov 2018 06:44:46 -0800
 Subject: [PATCH] IB/hfi1: Fix an out-of-bounds access in get_hw_stats
@@ -175,12 +175,13 @@ Reviewed-by: Mike Ruhl <michael.j.ruhl@intel.com>
 Signed-off-by: Piotr Stankiewicz <piotr.stankiewicz@intel.com>
 Signed-off-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/hfi1/chip.c b/drivers/infiniband/hw/hfi1/chip.c
-index 9b20479dc710..7e6d70936c63 100644
+index b49351914feb..91f94a6f2dd7 100644
 --- a/drivers/infiniband/hw/hfi1/chip.c
 +++ b/drivers/infiniband/hw/hfi1/chip.c
-@@ -12500,7 +12500,8 @@ static int init_cntrs(struct hfi1_devdata *dd)
+@@ -12476,7 +12476,8 @@ static int init_cntrs(struct hfi1_devdata *dd)
  	}
  
  	/* allocate space for the counter values */
@@ -191,10 +192,10 @@ index 9b20479dc710..7e6d70936c63 100644
  		goto bail;
  
 diff --git a/drivers/infiniband/hw/hfi1/hfi.h b/drivers/infiniband/hw/hfi1/hfi.h
-index 1401b6ea4a28..2b882347d0c2 100644
+index 4ab8b5bfbed1..0c7614d5b228 100644
 --- a/drivers/infiniband/hw/hfi1/hfi.h
 +++ b/drivers/infiniband/hw/hfi1/hfi.h
-@@ -155,6 +155,8 @@ struct hfi1_ib_stats {
+@@ -154,6 +154,8 @@ struct hfi1_ib_stats {
  extern struct hfi1_ib_stats hfi1_stats;
  extern const struct pci_error_handlers hfi1_pci_err_handler;
  
@@ -204,10 +205,10 @@ index 1401b6ea4a28..2b882347d0c2 100644
   * First-cut criterion for "device is active" is
   * two thousand dwords combined Tx, Rx traffic per
 diff --git a/drivers/infiniband/hw/hfi1/verbs.c b/drivers/infiniband/hw/hfi1/verbs.c
-index 48e11e510358..a365089a9305 100644
+index a1040a142aac..858ae1ae9515 100644
 --- a/drivers/infiniband/hw/hfi1/verbs.c
 +++ b/drivers/infiniband/hw/hfi1/verbs.c
-@@ -1479,7 +1479,7 @@ static const char * const driver_cntr_names[] = {
+@@ -1709,7 +1709,7 @@ static const char * const driver_cntr_names[] = {
  static DEFINE_MUTEX(cntr_names_lock); /* protects the *_cntr_names bufers */
  static const char **dev_cntr_names;
  static const char **port_cntr_names;

@@ -1,4 +1,4 @@
-From 3ea7e7ea53c9f6ee41cb69a29c375fe9dd9a56a7 Mon Sep 17 00:00:00 2001
+From e168addb10ca89b948ccf40150b6c1eb93ad14d5 Mon Sep 17 00:00:00 2001
 From: Tariq Toukan <tariqt@mellanox.com>
 Date: Thu, 15 Nov 2018 18:05:14 +0200
 Subject: [PATCH] net/mlx4_core: Fix uninitialized variable compilation warning
@@ -10,9 +10,10 @@ Initialize the uid variable to zero to avoid the compilation warning.
 Fixes: 7a89399ffad7 ("net/mlx4: Add mlx4_bitmap zone allocator")
 Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/alloc.c b/drivers/net/ethernet/mellanox/mlx4/alloc.c
-index deef5a998985..9af34e03892c 100644
+index 4bdf25059542..21788d4f9881 100644
 --- a/drivers/net/ethernet/mellanox/mlx4/alloc.c
 +++ b/drivers/net/ethernet/mellanox/mlx4/alloc.c
 @@ -337,7 +337,7 @@ void mlx4_zone_allocator_destroy(struct mlx4_zone_allocator *zone_alloc)

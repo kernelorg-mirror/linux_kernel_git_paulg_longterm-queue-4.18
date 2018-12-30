@@ -1,4 +1,4 @@
-From 1a5d21b24e219392a2e6111fb652d5844d5bbacc Mon Sep 17 00:00:00 2001
+From 207b4891dad3fd9d570bc514d91e6e65da25a09d Mon Sep 17 00:00:00 2001
 From: Trent Piepho <tpiepho@impinj.com>
 Date: Mon, 5 Nov 2018 18:11:36 +0000
 Subject: [PATCH] PCI: imx6: Fix link training status detection in link up
@@ -45,6 +45,7 @@ Cc: Bjorn Helgaas <bhelgaas@google.com>
 Cc: Joao Pinto <Joao.Pinto@synopsys.com>
 Cc: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 Cc: Richard Zhu <hongxing.zhu@nxp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
 index 80f604602783..d2d751dcd831 100644

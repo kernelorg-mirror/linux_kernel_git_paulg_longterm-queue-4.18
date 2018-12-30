@@ -1,4 +1,4 @@
-From ab77683009d79e3cf5a1e2897fbbf891e124ac65 Mon Sep 17 00:00:00 2001
+From c54b87be0e03b7bb15a6664d144984d59a491d2c Mon Sep 17 00:00:00 2001
 From: Sagi Grimberg <sagi@grimberg.me>
 Date: Wed, 21 Nov 2018 15:17:37 -0800
 Subject: [PATCH] nvme: flush namespace scanning work just before removing
@@ -22,6 +22,7 @@ Reviewed-by: Keith Busch <keith.busch@intel.com>
 Reviewed by: James Smart <jsmart2021@gmail.com>
 Tested-by: Ewan D. Milne <emilne@redhat.com>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
 index 67bb21d67d1e..cf98c41fd9a6 100644

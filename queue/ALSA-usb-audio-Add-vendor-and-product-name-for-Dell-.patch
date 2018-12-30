@@ -1,4 +1,4 @@
-From 8159a6a4a7d2a092d5375f695ecfca22b4562b5f Mon Sep 17 00:00:00 2001
+From 0dcf9e0aa7a357b107ab6f3e28fdf2430c56eab3 Mon Sep 17 00:00:00 2001
 From: Hui Wang <hui.wang@canonical.com>
 Date: Wed, 28 Nov 2018 17:11:26 +0800
 Subject: [PATCH] ALSA: usb-audio: Add vendor and product name for Dell WD19
@@ -12,12 +12,13 @@ the UCM with WD15, here we keep the profile_name same as the WD15.
 
 Signed-off-by: Hui Wang <hui.wang@canonical.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/usb/quirks-table.h b/sound/usb/quirks-table.h
-index 849953e5775c..37fc0447c071 100644
+index 08aa78007020..1c73b9ed44a6 100644
 --- a/sound/usb/quirks-table.h
 +++ b/sound/usb/quirks-table.h
-@@ -3382,5 +3382,15 @@ AU0828_DEVICE(0x2040, 0x7270, "Hauppauge", "HVR-950Q"),
+@@ -3387,5 +3387,15 @@ AU0828_DEVICE(0x2040, 0x7270, "Hauppauge", "HVR-950Q"),
  		.ifnum = QUIRK_NO_INTERFACE
  	}
  },

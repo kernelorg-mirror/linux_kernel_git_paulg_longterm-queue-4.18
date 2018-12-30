@@ -1,4 +1,4 @@
-From 99f700366fcea1aa2fa3c49c99f371670c3c62f8 Mon Sep 17 00:00:00 2001
+From 508298e23dc70fc98659f6bb7369c6e713d867a5 Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@iki.fi>
 Date: Sun, 25 Nov 2018 00:17:05 +0200
 Subject: [PATCH] USB: omap_udc: fix crashes on probe error and module removal
@@ -21,6 +21,7 @@ modprobe -r omap_udc" in a loop.
 
 Signed-off-by: Aaro Koskinen <aaro.koskinen@iki.fi>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/omap_udc.c b/drivers/usb/gadget/udc/omap_udc.c
 index 1c77218c82af..240ccba44592 100644

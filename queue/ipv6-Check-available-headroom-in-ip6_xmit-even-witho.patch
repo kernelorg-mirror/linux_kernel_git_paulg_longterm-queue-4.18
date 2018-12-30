@@ -1,4 +1,4 @@
-From 66033f47ca60294a95fc85ec3a3cc909dab7b765 Mon Sep 17 00:00:00 2001
+From a9b283a2e8f2d6016357d9f3a40b67ef30eaebe3 Mon Sep 17 00:00:00 2001
 From: Stefano Brivio <sbrivio@redhat.com>
 Date: Thu, 6 Dec 2018 19:30:36 +0100
 Subject: [PATCH] ipv6: Check available headroom in ip6_xmit() even without
@@ -68,9 +68,10 @@ This issue is older than git history.
 Reported-by: Jianlin Shi <jishi@redhat.com>
 Signed-off-by: Stefano Brivio <sbrivio@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index 827a3f5ff3bb..fcd3c66ded16 100644
+index 4f607aace43c..94d4369f6896 100644
 --- a/net/ipv6/ip6_output.c
 +++ b/net/ipv6/ip6_output.c
 @@ -195,37 +195,37 @@ int ip6_xmit(const struct sock *sk, struct sk_buff *skb, struct flowi6 *fl6,

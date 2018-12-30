@@ -1,4 +1,4 @@
-From a463146e67c848cbab5ce706d6528281b7cded08 Mon Sep 17 00:00:00 2001
+From 5f0ee62d434e3dc249c0636f94a4e1d1dd6c57ca Mon Sep 17 00:00:00 2001
 From: Aya Levin <ayal@mellanox.com>
 Date: Thu, 15 Nov 2018 18:05:15 +0200
 Subject: [PATCH] net/mlx4: Fix UBSAN warning of signed integer overflow
@@ -20,12 +20,13 @@ Fixes: 5a0d0a6161ae ("mlx4: Structures and init/teardown for VF resource quotas"
 Signed-off-by: Aya Levin <ayal@mellanox.com>
 Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/mlx4.h b/drivers/net/ethernet/mellanox/mlx4/mlx4.h
-index ebcd2778eeb3..23f1b5b512c2 100644
+index cb9e923e8399..d27ce31b77e3 100644
 --- a/drivers/net/ethernet/mellanox/mlx4/mlx4.h
 +++ b/drivers/net/ethernet/mellanox/mlx4/mlx4.h
-@@ -540,8 +540,8 @@ struct slave_list {
+@@ -541,8 +541,8 @@ struct slave_list {
  struct resource_allocator {
  	spinlock_t alloc_lock; /* protect quotas */
  	union {

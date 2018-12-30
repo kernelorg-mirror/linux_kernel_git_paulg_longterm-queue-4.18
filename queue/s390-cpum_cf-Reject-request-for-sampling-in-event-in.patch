@@ -1,4 +1,4 @@
-From 613a41b0d16e617f46776a93b975a1eeea96417c Mon Sep 17 00:00:00 2001
+From 55fcffb4fdab458f27dc55a4e585cd3cde17213a Mon Sep 17 00:00:00 2001
 From: Thomas Richter <tmricht@linux.ibm.com>
 Date: Tue, 13 Nov 2018 15:38:22 +0000
 Subject: [PATCH] s390/cpum_cf: Reject request for sampling in event
@@ -91,6 +91,7 @@ Fixes: 97b1198fece0 (" "s390, perf: Use common PMU interrupt disabled code")
 Signed-off-by: Thomas Richter <tmricht@linux.ibm.com>
 Reviewed-by: Hendrik Brueckner <brueckner@linux.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kernel/perf_cpum_cf.c b/arch/s390/kernel/perf_cpum_cf.c
 index 74091fd3101e..d5523adeddbf 100644

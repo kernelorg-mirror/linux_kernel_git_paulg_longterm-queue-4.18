@@ -1,4 +1,4 @@
-From 2f2dde6ba89b1ef1fe23c1138131b315d9aa4019 Mon Sep 17 00:00:00 2001
+From eb4a52b6de82aaa0ff78a1aac960c0335db1d8fb Mon Sep 17 00:00:00 2001
 From: Harry Pan <harry.pan@intel.com>
 Date: Thu, 29 Nov 2018 00:40:41 +0800
 Subject: [PATCH] usb: quirk: add no-LPM quirk on SanDisk Ultra Flair device
@@ -44,6 +44,7 @@ The same odd occures in SanDisk Ultra Fit 16GB, VID:PID in 0781:5583.
 Signed-off-by: Harry Pan <harry.pan@intel.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
 index 0690fcff0ea2..514c5214ddb2 100644

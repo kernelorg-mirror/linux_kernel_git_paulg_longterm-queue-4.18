@@ -1,4 +1,4 @@
-From f6c367585d0d851349d3a9e607c43e5bea993fa1 Mon Sep 17 00:00:00 2001
+From 12409a8338a053e1ef000ffde9092a77c5aefe73 Mon Sep 17 00:00:00 2001
 From: Mike Snitzer <snitzer@redhat.com>
 Date: Tue, 11 Dec 2018 13:31:40 -0500
 Subject: [PATCH] dm thin: send event about thin-pool state change _after_
@@ -20,9 +20,10 @@ thin-pool's state.
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-thin.c b/drivers/md/dm-thin.c
-index 0bd8d498b3b9..53f8d03f76f7 100644
+index b512efd4050c..a8cff321df35 100644
 --- a/drivers/md/dm-thin.c
 +++ b/drivers/md/dm-thin.c
 @@ -195,7 +195,7 @@ static void throttle_unlock(struct throttle *t)
@@ -74,7 +75,7 @@ index 0bd8d498b3b9..53f8d03f76f7 100644
  /*
   * Target context for a pool.
   */
-@@ -2351,8 +2380,6 @@ static void do_waker(struct work_struct *ws)
+@@ -2368,8 +2397,6 @@ static void do_waker(struct work_struct *ws)
  	queue_delayed_work(pool->wq, &pool->waker, COMMIT_PERIOD);
  }
  
@@ -83,7 +84,7 @@ index 0bd8d498b3b9..53f8d03f76f7 100644
  /*
   * We're holding onto IO to allow userland time to react.  After the
   * timeout either the pool will have been resized (and thus back in
-@@ -2365,7 +2392,7 @@ static void do_no_space_timeout(struct work_struct *ws)
+@@ -2382,7 +2409,7 @@ static void do_no_space_timeout(struct work_struct *ws)
  
  	if (get_pool_mode(pool) == PM_OUT_OF_DATA_SPACE && !pool->pf.error_if_no_space) {
  		pool->pf.error_if_no_space = true;
@@ -92,7 +93,7 @@ index 0bd8d498b3b9..53f8d03f76f7 100644
  		error_retry_list_with_code(pool, BLK_STS_NOSPC);
  	}
  }
-@@ -2433,26 +2460,6 @@ static void noflush_work(struct thin_c *tc, void (*fn)(struct work_struct *))
+@@ -2450,26 +2477,6 @@ static void noflush_work(struct thin_c *tc, void (*fn)(struct work_struct *))
  
  /*----------------------------------------------------------------*/
  
@@ -119,7 +120,7 @@ index 0bd8d498b3b9..53f8d03f76f7 100644
  static bool passdown_enabled(struct pool_c *pt)
  {
  	return pt->adjusted_pf.discard_passdown;
-@@ -2501,8 +2508,6 @@ static void set_pool_mode(struct pool *pool, enum pool_mode new_mode)
+@@ -2518,8 +2525,6 @@ static void set_pool_mode(struct pool *pool, enum pool_mode new_mode)
  
  	switch (new_mode) {
  	case PM_FAIL:
@@ -128,7 +129,7 @@ index 0bd8d498b3b9..53f8d03f76f7 100644
  		dm_pool_metadata_read_only(pool->pmd);
  		pool->process_bio = process_bio_fail;
  		pool->process_discard = process_bio_fail;
-@@ -2516,8 +2521,6 @@ static void set_pool_mode(struct pool *pool, enum pool_mode new_mode)
+@@ -2533,8 +2538,6 @@ static void set_pool_mode(struct pool *pool, enum pool_mode new_mode)
  
  	case PM_OUT_OF_METADATA_SPACE:
  	case PM_READ_ONLY:
@@ -137,7 +138,7 @@ index 0bd8d498b3b9..53f8d03f76f7 100644
  		dm_pool_metadata_read_only(pool->pmd);
  		pool->process_bio = process_bio_read_only;
  		pool->process_discard = process_bio_success;
-@@ -2538,8 +2541,6 @@ static void set_pool_mode(struct pool *pool, enum pool_mode new_mode)
+@@ -2555,8 +2558,6 @@ static void set_pool_mode(struct pool *pool, enum pool_mode new_mode)
  		 * alarming rate.  Adjust your low water mark if you're
  		 * frequently seeing this mode.
  		 */
@@ -146,7 +147,7 @@ index 0bd8d498b3b9..53f8d03f76f7 100644
  		pool->out_of_data_space = true;
  		pool->process_bio = process_bio_read_only;
  		pool->process_discard = process_discard_bio;
-@@ -2552,8 +2553,6 @@ static void set_pool_mode(struct pool *pool, enum pool_mode new_mode)
+@@ -2569,8 +2570,6 @@ static void set_pool_mode(struct pool *pool, enum pool_mode new_mode)
  		break;
  
  	case PM_WRITE:
@@ -155,7 +156,7 @@ index 0bd8d498b3b9..53f8d03f76f7 100644
  		if (old_mode == PM_OUT_OF_DATA_SPACE)
  			cancel_delayed_work_sync(&pool->no_space_timeout);
  		pool->out_of_data_space = false;
-@@ -2573,6 +2572,9 @@ static void set_pool_mode(struct pool *pool, enum pool_mode new_mode)
+@@ -2590,6 +2589,9 @@ static void set_pool_mode(struct pool *pool, enum pool_mode new_mode)
  	 * doesn't cause an unexpected mode transition on resume.
  	 */
  	pt->adjusted_pf.mode = new_mode;

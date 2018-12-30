@@ -1,4 +1,4 @@
-From cf66b8a0ba142fbd1bf10ac8f3ae92d1b0cb7b8f Mon Sep 17 00:00:00 2001
+From f1b11fcb2715b33f77abcc34190686151b40fa0b Mon Sep 17 00:00:00 2001
 From: Chris Wilson <chris@chris-wilson.co.uk>
 Date: Thu, 6 Dec 2018 08:44:31 +0000
 Subject: [PATCH] drm/i915/execlists: Apply a full mb before execution for
@@ -24,12 +24,13 @@ Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181206084431.9805-3-chris@chris-wilson.co.uk
 (cherry picked from commit 490b8c65b9db45896769e1095e78725775f47b3e)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/intel_lrc.c b/drivers/gpu/drm/i915/intel_lrc.c
-index 4acb24c90c68..e2cf4f750c66 100644
+index 0328ee704ee5..ac836c045664 100644
 --- a/drivers/gpu/drm/i915/intel_lrc.c
 +++ b/drivers/gpu/drm/i915/intel_lrc.c
-@@ -442,8 +442,13 @@ static u64 execlists_update_context(struct i915_request *rq)
+@@ -443,8 +443,13 @@ static u64 execlists_update_context(struct i915_request *rq)
  	 * may not be visible to the HW prior to the completion of the UC
  	 * register write and that we may begin execution from the context
  	 * before its image is complete leading to invalid PD chasing.

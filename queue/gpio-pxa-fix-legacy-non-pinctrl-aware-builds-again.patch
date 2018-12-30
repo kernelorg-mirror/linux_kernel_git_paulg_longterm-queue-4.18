@@ -1,4 +1,4 @@
-From 70cdb6ad6dc342d9643a00c9092e88f0075f2b9a Mon Sep 17 00:00:00 2001
+From ec61ba8dd5f2ba4d59e293f9448dc41b3e99a95e Mon Sep 17 00:00:00 2001
 From: Robert Jarzmik <robert.jarzmik@free.fr>
 Date: Thu, 15 Nov 2018 18:16:38 +0100
 Subject: [PATCH] gpio: pxa: fix legacy non pinctrl aware builds again
@@ -29,9 +29,10 @@ Fixes: c4e5ffb6f224 ("gpio: pxa: fix legacy non pinctrl aware builds")
 Tested-by: Greg <greguu@null.net>
 Signed-off-by: Robert Jarzmik <robert.jarzmik@free.fr>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-pxa.c b/drivers/gpio/gpio-pxa.c
-index bfe4c5c9f41c..e9600b556f39 100644
+index 99070e2ac3cd..5c4b6b214470 100644
 --- a/drivers/gpio/gpio-pxa.c
 +++ b/drivers/gpio/gpio-pxa.c
 @@ -268,8 +268,8 @@ static int pxa_gpio_direction_input(struct gpio_chip *chip, unsigned offset)

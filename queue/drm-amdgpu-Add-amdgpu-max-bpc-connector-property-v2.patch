@@ -1,4 +1,4 @@
-From 69756c6ff0de478c10100481f16c966dde3b5339 Mon Sep 17 00:00:00 2001
+From cbeaf4005907ede0a15e947ec1b924145362c770 Mon Sep 17 00:00:00 2001
 From: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Date: Thu, 15 Nov 2018 17:19:12 -0500
 Subject: [PATCH] drm/amdgpu: Add amdgpu "max bpc" connector property (v2)
@@ -31,12 +31,13 @@ Signed-off-by: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Acked-by: Alex Deucher <alexander.deucher@amd.com>
 Reviewed-by: Harry Wentland <harry.wentland@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
-index 6748cd7fc129..686a26de50f9 100644
+index 76ee8e04ff11..5fbb02936846 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
-@@ -626,6 +626,13 @@ int amdgpu_display_modeset_create_props(struct amdgpu_device *adev)
+@@ -621,6 +621,13 @@ int amdgpu_display_modeset_create_props(struct amdgpu_device *adev)
  					 "dither",
  					 amdgpu_dither_enum_list, sz);
  

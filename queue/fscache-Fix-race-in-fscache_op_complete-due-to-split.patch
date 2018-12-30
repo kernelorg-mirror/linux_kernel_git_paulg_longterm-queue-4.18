@@ -1,4 +1,4 @@
-From 3f2b7b9035107d6096ea438ea3d97dcf0481b6d2 Mon Sep 17 00:00:00 2001
+From 9256ec715d3f4798f194ccf3be96c5ca6ce7cc1f Mon Sep 17 00:00:00 2001
 From: "kiran.modukuri" <kiran.modukuri@gmail.com>
 Date: Mon, 26 Nov 2018 15:41:48 +0000
 Subject: [PATCH] fscache: Fix race in fscache_op_complete() due to split
@@ -50,6 +50,7 @@ upstreams kernels.
 Fixes: 1bb4b7f98f36 ("FS-Cache: The retrieval remaining-pages counter needs to be atomic_t")
 Signed-off-by: Kiran Kumar Modukuri <kiran.modukuri@gmail.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/fscache-cache.h b/include/linux/fscache-cache.h
 index 34cf0fdd7dc7..610815e3f1aa 100644

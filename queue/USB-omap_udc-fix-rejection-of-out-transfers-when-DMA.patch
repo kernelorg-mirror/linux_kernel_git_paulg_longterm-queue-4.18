@@ -1,4 +1,4 @@
-From 069caf5950dfa75d0526cd89c439ff9d9d3136d8 Mon Sep 17 00:00:00 2001
+From f91f8e6d8045c96b2ad059e2c32f60c279caf88f Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@iki.fi>
 Date: Sun, 25 Nov 2018 00:17:08 +0200
 Subject: [PATCH] USB: omap_udc: fix rejection of out transfers when DMA is
@@ -14,6 +14,7 @@ the old behaviour.
 Fixes: 387f869d2579 ("usb: gadget: u_ether: conditionally align transfer size")
 Signed-off-by: Aaro Koskinen <aaro.koskinen@iki.fi>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/omap_udc.c b/drivers/usb/gadget/udc/omap_udc.c
 index 9b23e04c8f02..fcf13ef33b31 100644

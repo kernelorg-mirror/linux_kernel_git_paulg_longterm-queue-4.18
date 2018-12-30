@@ -1,4 +1,4 @@
-From 78b1a52e05c9db11d293342e8d6d8a230a04b4e7 Mon Sep 17 00:00:00 2001
+From a7b1e185f943675e6c1e7d0bb7435de331f6a461 Mon Sep 17 00:00:00 2001
 From: Halil Pasic <pasic@linux.ibm.com>
 Date: Wed, 26 Sep 2018 18:48:30 +0200
 Subject: [PATCH] virtio/s390: fix race in ccw_io_helper()
@@ -32,9 +32,10 @@ Cc: stable@vger.kernel.org
 Message-Id: <20180925121309.58524-3-pasic@linux.ibm.com>
 Signed-off-by: Cornelia Huck <cohuck@redhat.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/virtio/virtio_ccw.c b/drivers/s390/virtio/virtio_ccw.c
-index c94f38ef9a94..c9c57b4a0b71 100644
+index a5e8530a3391..b67dc4974f23 100644
 --- a/drivers/s390/virtio/virtio_ccw.c
 +++ b/drivers/s390/virtio/virtio_ccw.c
 @@ -56,6 +56,7 @@ struct virtio_ccw_device {

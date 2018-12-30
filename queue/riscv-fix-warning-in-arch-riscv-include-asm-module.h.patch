@@ -1,4 +1,4 @@
-From 0138ebb90c633f76bc71617f8f23635ce41c84fd Mon Sep 17 00:00:00 2001
+From 85a9180a5b905efc8c981ad229c8716b72f7dc77 Mon Sep 17 00:00:00 2001
 From: David Abdurachmanov <david.abdurachmanov@gmail.com>
 Date: Thu, 8 Nov 2018 20:07:00 +0100
 Subject: [PATCH] riscv: fix warning in arch/riscv/include/asm/module.h
@@ -11,6 +11,7 @@ visible outside of this definition or declaration
 Signed-off-by: David Abdurachmanov <david.abdurachmanov@gmail.com>
 Acked-by: Olof Johansson <olof@lixom.net>
 Signed-off-by: Palmer Dabbelt <palmer@sifive.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/riscv/include/asm/module.h b/arch/riscv/include/asm/module.h
 index 349df33808c4..cd2af4b013e3 100644

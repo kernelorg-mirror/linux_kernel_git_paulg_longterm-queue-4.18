@@ -1,4 +1,4 @@
-From c88520db18ba0b9a41326c3b8680e7c09eb4c381 Mon Sep 17 00:00:00 2001
+From 8a579827c338c2a22c2dde45e737e5184bbceb55 Mon Sep 17 00:00:00 2001
 From: Manu Gautam <mgautam@codeaurora.org>
 Date: Tue, 16 Oct 2018 12:52:07 +0530
 Subject: [PATCH] phy: qcom-qusb2: Fix HSTX_TRIM tuning with fused value for
@@ -16,9 +16,10 @@ Reviewed-by: Douglas Anderson <dianders@chromium.org>
 Reviewed-by: Stephen Boyd <swboyd@chromium.org>
 Acked-by: Vivek Gautam <vivek.gautam@codeaurora.org>
 Signed-off-by: Kishon Vijay Abraham I <kishon@ti.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/phy/qualcomm/phy-qcom-qusb2.c b/drivers/phy/qualcomm/phy-qcom-qusb2.c
-index a710118b00a8..6d4b44b569bc 100644
+index 9d6c88064158..69c92843eb3b 100644
 --- a/drivers/phy/qualcomm/phy-qcom-qusb2.c
 +++ b/drivers/phy/qualcomm/phy-qcom-qusb2.c
 @@ -231,6 +231,7 @@ static const struct qusb2_phy_cfg sdm845_phy_cfg = {

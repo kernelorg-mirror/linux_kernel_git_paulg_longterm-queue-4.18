@@ -1,4 +1,4 @@
-From c515792634154763cd995b8cd2d957c2c5e15b46 Mon Sep 17 00:00:00 2001
+From cccfed4a5a577a863559e914b2bcafdeb588db18 Mon Sep 17 00:00:00 2001
 From: Thor Thayer <thor.thayer@linux.intel.com>
 Date: Fri, 16 Nov 2018 08:25:49 -0600
 Subject: [PATCH] mtd: spi-nor: Fix Cadence QSPI page fault kernel panic
@@ -28,6 +28,7 @@ copies only the bytes required from the tx buffer.
 Reported-by: Adrian Amborzewicz <adrian.ambrozewicz@intel.com>
 Signed-off-by: Thor Thayer <thor.thayer@linux.intel.com>
 Signed-off-by: Boris Brezillon <boris.brezillon@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mtd/spi-nor/cadence-quadspi.c b/drivers/mtd/spi-nor/cadence-quadspi.c
 index 0f0126901ac5..1268c894e559 100644

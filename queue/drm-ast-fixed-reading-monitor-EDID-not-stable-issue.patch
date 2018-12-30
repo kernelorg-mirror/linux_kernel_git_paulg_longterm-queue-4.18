@@ -1,4 +1,4 @@
-From 300625620314194d9e6d4f6dda71f2dc9cf62d9f Mon Sep 17 00:00:00 2001
+From 8ad9f6b2f5531b82994643740edbbfc472ea9aaa Mon Sep 17 00:00:00 2001
 From: "Y.C. Chen" <yc_chen@aspeedtech.com>
 Date: Thu, 22 Nov 2018 11:56:28 +0800
 Subject: [PATCH] drm/ast: fixed reading monitor EDID not stable issue
@@ -14,9 +14,10 @@ v3: remove un-necessary "volatile" declaration
 Signed-off-by: Y.C. Chen <yc_chen@aspeedtech.com>
 Signed-off-by: Dave Airlie <airlied@redhat.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/1542858988-1127-1-git-send-email-yc_chen@aspeedtech.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/ast/ast_mode.c b/drivers/gpu/drm/ast/ast_mode.c
-index 7c6ac3cadb6b..8bb355d5d43d 100644
+index 5ae1189f56ce..89b67e07b6c2 100644
 --- a/drivers/gpu/drm/ast/ast_mode.c
 +++ b/drivers/gpu/drm/ast/ast_mode.c
 @@ -973,9 +973,21 @@ static int get_clock(void *i2c_priv)

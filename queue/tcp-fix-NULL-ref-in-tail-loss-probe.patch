@@ -1,4 +1,4 @@
-From b2b7af861122a0c0f6260155c29a1b2e594cd5b5 Mon Sep 17 00:00:00 2001
+From ff53d055cb29479635593a000956789dc9f52b2b Mon Sep 17 00:00:00 2001
 From: Yuchung Cheng <ycheng@google.com>
 Date: Wed, 5 Dec 2018 14:38:38 -0800
 Subject: [PATCH] tcp: fix NULL ref in tail loss probe
@@ -18,12 +18,13 @@ Signed-off-by: Yuchung Cheng <ycheng@google.com>
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: Neal Cardwell <ncardwell@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index 318690234758..5aa600900695 100644
+index 55bbd6846caf..835bc3789916 100644
 --- a/net/ipv4/tcp_output.c
 +++ b/net/ipv4/tcp_output.c
-@@ -2497,15 +2497,18 @@ void tcp_send_loss_probe(struct sock *sk)
+@@ -2489,15 +2489,18 @@ void tcp_send_loss_probe(struct sock *sk)
  		goto rearm_timer;
  	}
  	skb = skb_rb_last(&sk->tcp_rtx_queue);

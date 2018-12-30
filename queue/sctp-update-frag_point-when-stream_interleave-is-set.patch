@@ -1,4 +1,4 @@
-From 34adfd3d8bf20f335ecc634bb6cae16c672a56cb Mon Sep 17 00:00:00 2001
+From 521824bfba01e89f7f10cf4f36dd581a145ff0c6 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Tue, 27 Nov 2018 19:11:50 +0800
 Subject: [PATCH] sctp: update frag_point when stream_interleave is set
@@ -32,6 +32,7 @@ Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Acked-by: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
 Acked-by: Neil Horman <nhorman@tuxdriver.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sctp/associola.c b/net/sctp/associola.c
 index 6283d079bbf6..842dd1b02f42 100644

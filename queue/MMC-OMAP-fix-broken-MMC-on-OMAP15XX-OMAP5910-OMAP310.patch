@@ -1,4 +1,4 @@
-From e8cde625bfe8a714a856e1366bcbb259d7346095 Mon Sep 17 00:00:00 2001
+From 4b0bec1982642fb9f6a2f4fd16e490ae2d8a5e09 Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@iki.fi>
 Date: Tue, 20 Nov 2018 01:14:00 +0200
 Subject: [PATCH] MMC: OMAP: fix broken MMC on OMAP15XX/OMAP5910/OMAP310
@@ -56,6 +56,7 @@ Acked-by: Tony Lindgren <tony@atomide.com>
 Signed-off-by: Aaro Koskinen <aaro.koskinen@iki.fi>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/omap.c b/drivers/mmc/host/omap.c
 index adf32682f27a..c60a7625b1fa 100644

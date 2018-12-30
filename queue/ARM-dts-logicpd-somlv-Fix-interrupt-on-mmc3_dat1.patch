@@ -1,4 +1,4 @@
-From 3d8b804bc528d3720ec0c39c212af92dafaf6e84 Mon Sep 17 00:00:00 2001
+From 7b1973212df25ab8e23ec4dc99c9308a5d28ca04 Mon Sep 17 00:00:00 2001
 From: Adam Ford <aford173@gmail.com>
 Date: Sun, 28 Oct 2018 15:29:27 -0500
 Subject: [PATCH] ARM: dts: logicpd-somlv: Fix interrupt on mmc3_dat1
@@ -13,9 +13,10 @@ DM3730 SOM-LV") #Kernel 4.9+
 
 Signed-off-by: Adam Ford <aford173@gmail.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/logicpd-som-lv.dtsi b/arch/arm/boot/dts/logicpd-som-lv.dtsi
-index ac343330d0c8..98b682a8080c 100644
+index 3bb28c03ca74..39340f1b0667 100644
 --- a/arch/arm/boot/dts/logicpd-som-lv.dtsi
 +++ b/arch/arm/boot/dts/logicpd-som-lv.dtsi
 @@ -129,7 +129,7 @@

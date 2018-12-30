@@ -1,4 +1,4 @@
-From 70df9ebbd82c794ddfbb49d45b337f18d5588dc2 Mon Sep 17 00:00:00 2001
+From 1c8bad5d17ee51fa6861998c78037e57b5320102 Mon Sep 17 00:00:00 2001
 From: Nicolin Chen <nicoleotsuka@gmail.com>
 Date: Fri, 9 Nov 2018 16:42:14 -0800
 Subject: [PATCH] hwmon (ina2xx) Fix NULL id pointer in probe()
@@ -36,6 +36,7 @@ to play safe and to align with hwmon->name.
 Fixes: bd0ddd4d0883 ("hwmon: (ina2xx) Add OF device ID table")
 Signed-off-by: Nicolin Chen <nicoleotsuka@gmail.com>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/ina2xx.c b/drivers/hwmon/ina2xx.c
 index 71d3445ba869..c2252cf452f5 100644

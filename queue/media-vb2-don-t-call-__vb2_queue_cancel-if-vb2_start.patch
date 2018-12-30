@@ -1,4 +1,4 @@
-From 04990215dec43c424daff00d1f622167b8aafd1f Mon Sep 17 00:00:00 2001
+From 6daf82dbba1c11425624e084714ce506bc8e4b77 Mon Sep 17 00:00:00 2001
 From: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Date: Wed, 28 Nov 2018 03:37:43 -0500
 Subject: [PATCH] media: vb2: don't call __vb2_queue_cancel if
@@ -20,12 +20,13 @@ Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Cc: <stable@vger.kernel.org>      # for v4.16 and up
 Acked-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
-index 975ff5669f72..e006698807fa 100644
+index 5653e8eebe2b..16c7b20cbf61 100644
 --- a/drivers/media/common/videobuf2/videobuf2-core.c
 +++ b/drivers/media/common/videobuf2/videobuf2-core.c
-@@ -1940,10 +1940,8 @@ int vb2_core_streamon(struct vb2_queue *q, unsigned int type)
+@@ -1755,10 +1755,8 @@ int vb2_core_streamon(struct vb2_queue *q, unsigned int type)
  		if (ret)
  			return ret;
  		ret = vb2_start_streaming(q);

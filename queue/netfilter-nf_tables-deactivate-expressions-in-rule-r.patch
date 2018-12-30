@@ -1,4 +1,4 @@
-From ca08987885a147643817d02bf260bc4756ce8cd4 Mon Sep 17 00:00:00 2001
+From 2dc27d879d95e4ac18400d67899f23242ed2d59a Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Wed, 28 Nov 2018 11:27:28 +0900
 Subject: [PATCH] netfilter: nf_tables: deactivate expressions in rule
@@ -54,12 +54,13 @@ Link: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=914505
 Link: https://bugzilla.kernel.org/show_bug.cgi?id=201791
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index ddeaa1990e1e..2e61aab6ed73 100644
+index 09435722ecd5..8e4016686a3f 100644
 --- a/net/netfilter/nf_tables_api.c
 +++ b/net/netfilter/nf_tables_api.c
-@@ -2667,21 +2667,14 @@ static int nf_tables_newrule(struct net *net, struct sock *nlsk,
+@@ -2589,21 +2589,14 @@ static int nf_tables_newrule(struct net *net, struct sock *nlsk,
  	}
  
  	if (nlh->nlmsg_flags & NLM_F_REPLACE) {

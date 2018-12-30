@@ -1,4 +1,4 @@
-From 2c2322fbcab8102b8cadc09d66714700a2da42c2 Mon Sep 17 00:00:00 2001
+From 969ade296225d965b31d764617fac08b0e3cd66f Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@iki.fi>
 Date: Sun, 25 Nov 2018 00:17:07 +0200
 Subject: [PATCH] USB: omap_udc: fix USB gadget functionality on Palm Tungsten
@@ -11,6 +11,7 @@ the USB cable. Fix by adding the board to the vbus sense quirk list.
 
 Signed-off-by: Aaro Koskinen <aaro.koskinen@iki.fi>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/omap_udc.c b/drivers/usb/gadget/udc/omap_udc.c
 index 33250e569af8..9b23e04c8f02 100644

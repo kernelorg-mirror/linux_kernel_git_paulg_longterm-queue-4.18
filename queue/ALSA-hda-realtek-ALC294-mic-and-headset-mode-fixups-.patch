@@ -1,4 +1,4 @@
-From 6f2d029f47c54737b587a4148792309dd5bdafe0 Mon Sep 17 00:00:00 2001
+From caa3af583df70ef85763d7196df6148b546f0cc4 Mon Sep 17 00:00:00 2001
 From: Chris Chiu <chiu@endlessm.com>
 Date: Fri, 7 Dec 2018 17:17:11 +0800
 Subject: [PATCH] ALSA: hda/realtek: ALC294 mic and headset-mode fixups for
@@ -16,6 +16,7 @@ Signed-off-by: Daniel Drake <drake@endlessm.com>
 Signed-off-by: Chris Chiu <chiu@endlessm.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
 index f3af9f534c3d..5520ab13d060 100644

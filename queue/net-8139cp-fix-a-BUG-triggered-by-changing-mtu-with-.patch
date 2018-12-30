@@ -1,4 +1,4 @@
-From a5d4a89245ead1f37ed135213653c5beebea4237 Mon Sep 17 00:00:00 2001
+From e3d62591d397d38d8c5cf112fecb4f7382f60d50 Mon Sep 17 00:00:00 2001
 From: Su Yanjun <suyj.fnst@cn.fujitsu.com>
 Date: Mon, 3 Dec 2018 15:33:07 +0800
 Subject: [PATCH] net: 8139cp: fix a BUG triggered by changing mtu with network
@@ -114,6 +114,7 @@ When 8139cp interrupt is disabled, just return.
 
 Signed-off-by: Su Yanjun <suyj.fnst@cn.fujitsu.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/realtek/8139cp.c b/drivers/net/ethernet/realtek/8139cp.c
 index 81045dfa1cd8..44f6e4873aad 100644

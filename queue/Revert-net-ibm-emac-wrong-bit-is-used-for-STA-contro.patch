@@ -1,4 +1,4 @@
-From 5b3279e2cba2238b37f6c18adfdea8bddb32715a Mon Sep 17 00:00:00 2001
+From 8a5ecf466dfed9c0b6d9e14df2877da29d60f166 Mon Sep 17 00:00:00 2001
 From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 Date: Fri, 7 Dec 2018 15:05:04 +1100
 Subject: [PATCH] Revert "net/ibm/emac: wrong bit is used for STA control"
@@ -23,6 +23,7 @@ device-tree for the variant used on his board.
 
 Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/ibm/emac/emac.h b/drivers/net/ethernet/ibm/emac/emac.h
 index e2f80cca9bed..0d2de6f67676 100644

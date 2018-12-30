@@ -1,4 +1,4 @@
-From 19ed3e2dd8549c1a34914e8dad01b64e7837645a Mon Sep 17 00:00:00 2001
+From 8ed86701b6661a689e34610d1454a4068cc94783 Mon Sep 17 00:00:00 2001
 From: Lu Baolu <baolu.lu@linux.intel.com>
 Date: Mon, 5 Nov 2018 10:18:58 +0800
 Subject: [PATCH] iommu/vt-d: Fix NULL pointer dereference in
@@ -16,12 +16,13 @@ Cc: Sohil Mehta <sohil.mehta@intel.com>
 Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
 Fixes: a222a7f0bb6c9 'iommu/vt-d: Implement page request handling'
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/intel-svm.c b/drivers/iommu/intel-svm.c
-index db301efe126d..887150907526 100644
+index 45f6e581cd56..646edc6679f1 100644
 --- a/drivers/iommu/intel-svm.c
 +++ b/drivers/iommu/intel-svm.c
-@@ -595,7 +595,7 @@ static irqreturn_t prq_event_thread(int irq, void *d)
+@@ -607,7 +607,7 @@ static irqreturn_t prq_event_thread(int irq, void *d)
  			pr_err("%s: Page request without PASID: %08llx %08llx\n",
  			       iommu->name, ((unsigned long long *)req)[0],
  			       ((unsigned long long *)req)[1]);

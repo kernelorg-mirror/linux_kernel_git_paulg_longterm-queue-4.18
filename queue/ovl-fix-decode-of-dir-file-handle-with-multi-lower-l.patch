@@ -1,4 +1,4 @@
-From 155b8a0492a90a4c6e22f046a3568b92a6bc48da Mon Sep 17 00:00:00 2001
+From 8616af51b5edaf9abca59591ad811c7a020d7571 Mon Sep 17 00:00:00 2001
 From: Amir Goldstein <amir73il@gmail.com>
 Date: Mon, 5 Nov 2018 07:50:10 +0200
 Subject: [PATCH] ovl: fix decode of dir file handle with multi lower layers
@@ -31,12 +31,13 @@ Fixes: 8b58924ad55c ("ovl: lookup in inode cache first when decoding...")
 Cc: <stable@vger.kernel.org> # v4.17
 Signed-off-by: Amir Goldstein <amir73il@gmail.com>
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/overlayfs/export.c b/fs/overlayfs/export.c
-index 8fa37cd7818a..54e5d17d7f3e 100644
+index 9941ece61a14..9a5ccbb08bf3 100644
 --- a/fs/overlayfs/export.c
 +++ b/fs/overlayfs/export.c
-@@ -754,9 +754,8 @@ static struct dentry *ovl_lower_fh_to_d(struct super_block *sb,
+@@ -751,9 +751,8 @@ static struct dentry *ovl_lower_fh_to_d(struct super_block *sb,
  		goto out;
  	}
  
@@ -48,7 +49,7 @@ index 8fa37cd7818a..54e5d17d7f3e 100644
  		dput(origin.dentry);
  		origin.dentry = NULL;
  		err = ovl_check_origin_fh(ofs, fh, true, NULL, &stack);
-@@ -769,6 +768,7 @@ static struct dentry *ovl_lower_fh_to_d(struct super_block *sb,
+@@ -766,6 +765,7 @@ static struct dentry *ovl_lower_fh_to_d(struct super_block *sb,
  			goto out_err;
  	}
  

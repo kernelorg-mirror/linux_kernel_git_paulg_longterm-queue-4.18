@@ -1,4 +1,4 @@
-From e5bde04ccce64d808f8b00a489a1fe5825d285cb Mon Sep 17 00:00:00 2001
+From f79b9476cf09ffc01352cb869894c791e48cc7e2 Mon Sep 17 00:00:00 2001
 From: Pan Bian <bianpan2016@163.com>
 Date: Thu, 22 Nov 2018 18:00:16 +0800
 Subject: [PATCH] crypto: do not free algorithm before using
@@ -16,6 +16,7 @@ Fixes: 043a44001b9e ("crypto: pcbc - Convert to skcipher")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Pan Bian <bianpan2016@163.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/cbc.c b/crypto/cbc.c
 index b761b1f9c6ca..dd5f332fd566 100644

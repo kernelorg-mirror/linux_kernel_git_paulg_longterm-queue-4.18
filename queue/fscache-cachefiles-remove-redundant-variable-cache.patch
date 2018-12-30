@@ -1,4 +1,4 @@
-From 31ffa563833576bd49a8bf53120568312755e6e2 Mon Sep 17 00:00:00 2001
+From 99d2909632a46d12fc7a11d428fab156f2143c2c Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Tue, 17 Jul 2018 09:53:42 +0100
 Subject: [PATCH] fscache, cachefiles: remove redundant variable 'cache'
@@ -13,6 +13,7 @@ warning: variable 'cache' set but not used [-Wunused-but-set-variable]
 
 Signed-off-by: Colin Ian King <colin.king@canonical.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cachefiles/rdwr.c b/fs/cachefiles/rdwr.c
 index db233588a69a..8a577409d030 100644

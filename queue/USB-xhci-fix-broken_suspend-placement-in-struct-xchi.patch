@@ -1,4 +1,4 @@
-From 2419f30a4a4fcaa5f35111563b4c61f1b2b26841 Mon Sep 17 00:00:00 2001
+From 20b55836109b8a64952fbe099727ffbfdfc7ac77 Mon Sep 17 00:00:00 2001
 From: Nicolas Saenz Julienne <nsaenzjulienne@suse.de>
 Date: Mon, 17 Dec 2018 14:37:40 +0100
 Subject: [PATCH] USB: xhci: fix 'broken_suspend' placement in struct xchi_hcd
@@ -17,12 +17,13 @@ Signed-off-by: Nicolas Saenz Julienne <nsaenzjulienne@suse.de>
 Acked-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index c3515bad5dbb..011dd45f8718 100644
+index 0ea39f76f6f0..844f140a6973 100644
 --- a/drivers/usb/host/xhci.h
 +++ b/drivers/usb/host/xhci.h
-@@ -1863,6 +1863,8 @@ struct xhci_hcd {
+@@ -1860,6 +1860,8 @@ struct xhci_hcd {
  	unsigned		sw_lpm_support:1;
  	/* support xHCI 1.0 spec USB2 hardware LPM */
  	unsigned		hw_lpm_support:1;
@@ -31,7 +32,7 @@ index c3515bad5dbb..011dd45f8718 100644
  	/* cached usb2 extened protocol capabilites */
  	u32                     *ext_caps;
  	unsigned int            num_ext_caps;
-@@ -1880,8 +1882,6 @@ struct xhci_hcd {
+@@ -1877,8 +1879,6 @@ struct xhci_hcd {
  	void			*dbc;
  	/* platform-specific data -- must come last */
  	unsigned long		priv[0] __aligned(sizeof(s64));

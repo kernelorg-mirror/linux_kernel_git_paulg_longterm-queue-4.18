@@ -1,4 +1,4 @@
-From 2a31e4bd9ad255ee40809b5c798c4b1c2b09703b Mon Sep 17 00:00:00 2001
+From 87c4f3cbc2e59b5c1c2de19db29c01930d910552 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Thu, 15 Nov 2018 15:14:30 +0800
 Subject: [PATCH] ipvs: call ip_vs_dst_notifier earlier than ipv6_dev_notf
@@ -33,9 +33,10 @@ Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Acked-by: Julian Anastasov <ja@ssi.bg>
 Acked-by: Simon Horman <horms@verge.net.au>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/ipvs/ip_vs_ctl.c b/net/netfilter/ipvs/ip_vs_ctl.c
-index 83395bf6dc35..432141f04af3 100644
+index dd21782e2f12..a7a984d307a1 100644
 --- a/net/netfilter/ipvs/ip_vs_ctl.c
 +++ b/net/netfilter/ipvs/ip_vs_ctl.c
 @@ -3980,6 +3980,9 @@ static void __net_exit ip_vs_control_net_cleanup_sysctl(struct netns_ipvs *ipvs)

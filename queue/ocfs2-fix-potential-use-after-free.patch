@@ -1,4 +1,4 @@
-From 164f7e586739d07eb56af6f6d66acebb11f315c8 Mon Sep 17 00:00:00 2001
+From 8bf79210522b4badd97e3c3bd92e453d63b4c0f6 Mon Sep 17 00:00:00 2001
 From: Pan Bian <bianpan2016@163.com>
 Date: Fri, 30 Nov 2018 14:10:54 -0800
 Subject: [PATCH] ocfs2: fix potential use after free
@@ -21,6 +21,7 @@ Cc: Joseph Qi <jiangqi903@gmail.com>
 Cc: Changwei Ge <ge.changwei@h3c.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ocfs2/export.c b/fs/ocfs2/export.c
 index 9f88188060db..4bf8d5854b27 100644

@@ -1,4 +1,4 @@
-From 478b6767ad26ab86d9ecc341027dd09a87b1f997 Mon Sep 17 00:00:00 2001
+From 64f86225a1244805ab25db16b3529d3efa9a4036 Mon Sep 17 00:00:00 2001
 From: Chen-Yu Tsai <wens@csie.org>
 Date: Tue, 4 Dec 2018 17:04:57 +0800
 Subject: [PATCH] pinctrl: sunxi: a83t: Fix IRQ offset typo for PH11
@@ -16,6 +16,7 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Chen-Yu Tsai <wens@csie.org>
 Acked-by: Maxime Ripard <maxime.ripard@bootlin.com>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pinctrl/sunxi/pinctrl-sun8i-a83t.c b/drivers/pinctrl/sunxi/pinctrl-sun8i-a83t.c
 index 6624499eae72..4ada80317a3b 100644

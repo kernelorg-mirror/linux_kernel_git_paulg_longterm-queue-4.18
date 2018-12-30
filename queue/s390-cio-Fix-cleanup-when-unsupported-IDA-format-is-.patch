@@ -1,4 +1,4 @@
-From b89e242eee8d4cd8261d8d821c62c5d1efc454d0 Mon Sep 17 00:00:00 2001
+From 8d87749297f8aca799ffee752b21fa1573d2e6f7 Mon Sep 17 00:00:00 2001
 From: Eric Farman <farman@linux.ibm.com>
 Date: Fri, 9 Nov 2018 03:39:29 +0100
 Subject: [PATCH] s390/cio: Fix cleanup when unsupported IDA format is used
@@ -14,6 +14,7 @@ Reviewed-by: Farhan Ali <alifm@linux.ibm.com>
 Reviewed-by: Pierre Morel <pmorel@linux.ibm.com>
 Acked-by: Halil Pasic <pasic@linux.ibm.com>
 Signed-off-by: Cornelia Huck <cohuck@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/cio/vfio_ccw_cp.c b/drivers/s390/cio/vfio_ccw_cp.c
 index ef5ab45d94b3..70a006ba4d05 100644

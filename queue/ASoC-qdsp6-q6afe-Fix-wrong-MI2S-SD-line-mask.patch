@@ -1,4 +1,4 @@
-From 112b57fa737445b2361be332ce8cc0fd3e2b994e Mon Sep 17 00:00:00 2001
+From 38a17018a74bae43cd7da1943017b780b80c1839 Mon Sep 17 00:00:00 2001
 From: Rohit kumar <rohitkr@codeaurora.org>
 Date: Thu, 1 Nov 2018 17:21:07 +0530
 Subject: [PATCH] ASoC: qdsp6: q6afe: Fix wrong MI2S SD line mask
@@ -10,9 +10,10 @@ Fix all bit mask for MI2S SD lines.
 
 Signed-off-by: Rohit kumar <rohitkr@codeaurora.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/qcom/qdsp6/q6afe.c b/sound/soc/qcom/qdsp6/q6afe.c
-index 000775b4bba8..829b5e987b2a 100644
+index 69a7896cb713..230020454e1d 100644
 --- a/sound/soc/qcom/qdsp6/q6afe.c
 +++ b/sound/soc/qcom/qdsp6/q6afe.c
 @@ -49,14 +49,14 @@

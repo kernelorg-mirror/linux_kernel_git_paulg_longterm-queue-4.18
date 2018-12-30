@@ -1,4 +1,4 @@
-From 77e461d14ed141253573eeeb4d34eccc51e38328 Mon Sep 17 00:00:00 2001
+From 3a9542327ab21781ce0d62c955ba9f04c55f1009 Mon Sep 17 00:00:00 2001
 From: Sudarsana Reddy Kalluru <sudarsana.kalluru@cavium.com>
 Date: Sun, 11 Nov 2018 18:27:34 -0800
 Subject: [PATCH] bnx2x: Assign unique DMAE channel number for FW DMAE
@@ -25,6 +25,7 @@ v2: Incorporated the review comments.
 Signed-off-by: Sudarsana Reddy Kalluru <Sudarsana.Kalluru@cavium.com>
 Signed-off-by: Michal Kalderon <Michal.Kalderon@cavium.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/broadcom/bnx2x/bnx2x.h b/drivers/net/ethernet/broadcom/bnx2x/bnx2x.h
 index be1506169076..0de487a8f0eb 100644
@@ -45,7 +46,7 @@ index be1506169076..0de487a8f0eb 100644
  #define PCICFG_LINK_WIDTH		0x1f00000
  #define PCICFG_LINK_WIDTH_SHIFT		20
 diff --git a/drivers/net/ethernet/broadcom/bnx2x/bnx2x_sp.c b/drivers/net/ethernet/broadcom/bnx2x/bnx2x_sp.c
-index 3f4d2c8da21a..a9eaaf3e73a4 100644
+index 8baf9d3eb4b1..453bfd83a070 100644
 --- a/drivers/net/ethernet/broadcom/bnx2x/bnx2x_sp.c
 +++ b/drivers/net/ethernet/broadcom/bnx2x/bnx2x_sp.c
 @@ -6149,6 +6149,7 @@ static inline int bnx2x_func_send_start(struct bnx2x *bp,

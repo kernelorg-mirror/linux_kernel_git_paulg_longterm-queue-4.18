@@ -1,4 +1,4 @@
-From b4b74231d008d5a4c7ba725c7e42cfbcb21e0694 Mon Sep 17 00:00:00 2001
+From 0fbb52abaab2da0298480a879e81985b0e1d5c0e Mon Sep 17 00:00:00 2001
 From: Macpaul Lin <macpaul@gmail.com>
 Date: Wed, 17 Oct 2018 23:08:38 +0800
 Subject: [PATCH] kgdboc: fix KASAN global-out-of-bounds bug in
@@ -53,6 +53,7 @@ Signed-off-by: Macpaul Lin <macpaul@gmail.com>
 Acked-by: Daniel Thompson <daniel.thompson@linaro.org>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/kgdboc.c b/drivers/tty/serial/kgdboc.c
 index 8a111ab33b50..93d3a0ec5e11 100644

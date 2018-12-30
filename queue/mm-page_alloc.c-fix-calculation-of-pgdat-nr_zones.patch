@@ -1,4 +1,4 @@
-From 8f416836c0d50b198cad1225132e5abebf8980dc Mon Sep 17 00:00:00 2001
+From 7f95c8fd035c68e1398927e0ff2a35e281601bf1 Mon Sep 17 00:00:00 2001
 From: Wei Yang <richard.weiyang@gmail.com>
 Date: Fri, 30 Nov 2018 14:09:07 -0800
 Subject: [PATCH] mm/page_alloc.c: fix calculation of pgdat->nr_zones
@@ -61,12 +61,13 @@ Cc: Anshuman Khandual <anshuman.khandual@arm.com>
 Cc: Dave Hansen <dave.hansen@intel.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 6847177dc4a1..2ec9cc407216 100644
+index 7d5b7bef5774..2a600aa53397 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -5813,8 +5813,10 @@ void __meminit init_currently_empty_zone(struct zone *zone,
+@@ -5737,8 +5737,10 @@ void __meminit init_currently_empty_zone(struct zone *zone,
  					unsigned long size)
  {
  	struct pglist_data *pgdat = zone->zone_pgdat;

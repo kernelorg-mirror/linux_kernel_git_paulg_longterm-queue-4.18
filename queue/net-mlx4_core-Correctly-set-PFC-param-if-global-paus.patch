@@ -1,4 +1,4 @@
-From bd5122cd1e0644d8bd8dd84517c932773e999766 Mon Sep 17 00:00:00 2001
+From 8471a8f287fbb5bccc7b6000ca3516a4fb843501 Mon Sep 17 00:00:00 2001
 From: Tarick Bedeir <tarick@google.com>
 Date: Fri, 7 Dec 2018 00:30:26 -0800
 Subject: [PATCH] net/mlx4_core: Correctly set PFC param if global pause is
@@ -12,6 +12,7 @@ Fixes: 6e8814ceb7e8 ("net/mlx4_en: Fix mixed PFC and Global pause user control r
 Signed-off-by: Tarick Bedeir <tarick@google.com>
 Reviewed-by: Eran Ben Elisha <eranbe@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/en_ethtool.c b/drivers/net/ethernet/mellanox/mlx4/en_ethtool.c
 index f11b45001cad..d290f0787dfb 100644

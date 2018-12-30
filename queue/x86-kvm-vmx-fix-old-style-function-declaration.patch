@@ -1,4 +1,4 @@
-From 1e4329ee2c52692ea42cc677fb2133519718b34a Mon Sep 17 00:00:00 2001
+From 3d47e1ffbb0249263531f7c2ce189389fac4d692 Mon Sep 17 00:00:00 2001
 From: Yi Wang <wang.yi59@zte.com.cn>
 Date: Thu, 8 Nov 2018 11:22:21 +0800
 Subject: [PATCH] x86/kvm/vmx: fix old-style function declaration
@@ -18,12 +18,13 @@ arch/x86/kvm/vmx.c:6023:1: warning: ‘inline’ is not at beginning of declarat
 
 Signed-off-by: Yi Wang <wang.yi59@zte.com.cn>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
-index d09d67310012..5f43fcfc225b 100644
+index 22717c0c8555..0802b43ac9a4 100644
 --- a/arch/x86/kvm/vmx.c
 +++ b/arch/x86/kvm/vmx.c
-@@ -1308,7 +1308,7 @@ static void vmx_set_nmi_mask(struct kvm_vcpu *vcpu, bool masked);
+@@ -1248,7 +1248,7 @@ static void vmx_set_nmi_mask(struct kvm_vcpu *vcpu, bool masked);
  static bool nested_vmx_is_page_fault_vmexit(struct vmcs12 *vmcs12,
  					    u16 error_code);
  static void vmx_update_msr_bitmap(struct kvm_vcpu *vcpu);
@@ -32,7 +33,7 @@ index d09d67310012..5f43fcfc225b 100644
  							  u32 msr, int type);
  
  static DEFINE_PER_CPU(struct vmcs *, vmxarea);
-@@ -5956,7 +5956,7 @@ static void free_vpid(int vpid)
+@@ -5757,7 +5757,7 @@ static void free_vpid(int vpid)
  	spin_unlock(&vmx_vpid_lock);
  }
  
@@ -41,7 +42,7 @@ index d09d67310012..5f43fcfc225b 100644
  							  u32 msr, int type)
  {
  	int f = sizeof(unsigned long);
-@@ -5994,7 +5994,7 @@ static void __always_inline vmx_disable_intercept_for_msr(unsigned long *msr_bit
+@@ -5795,7 +5795,7 @@ static void __always_inline vmx_disable_intercept_for_msr(unsigned long *msr_bit
  	}
  }
  
@@ -50,7 +51,7 @@ index d09d67310012..5f43fcfc225b 100644
  							 u32 msr, int type)
  {
  	int f = sizeof(unsigned long);
-@@ -6032,7 +6032,7 @@ static void __always_inline vmx_enable_intercept_for_msr(unsigned long *msr_bitm
+@@ -5833,7 +5833,7 @@ static void __always_inline vmx_enable_intercept_for_msr(unsigned long *msr_bitm
  	}
  }
  

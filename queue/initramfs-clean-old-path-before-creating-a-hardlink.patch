@@ -1,4 +1,4 @@
-From 7c0950d455d6ab610d2990a13120f935b75abf2c Mon Sep 17 00:00:00 2001
+From 80d2e550bee985185eaaf3be766f2e4defa9e1d4 Mon Sep 17 00:00:00 2001
 From: Li Zhijian <lizhijian@cn.fujitsu.com>
 Date: Fri, 30 Nov 2018 14:10:09 -0800
 Subject: [PATCH] initramfs: clean old path before creating a hardlink
@@ -61,12 +61,13 @@ Cc: Li Zhijian <zhijianx.li@intel.com>
 Cc: Al Viro <viro@zeniv.linux.org.uk>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/init/initramfs.c b/init/initramfs.c
-index 640557788026..f6f4a1e4cd54 100644
+index 13643c46ebab..42ba58db6ae9 100644
 --- a/init/initramfs.c
 +++ b/init/initramfs.c
-@@ -291,16 +291,6 @@ static int __init do_reset(void)
+@@ -301,16 +301,6 @@ static int __init do_reset(void)
  	return 1;
  }
  
@@ -83,7 +84,7 @@ index 640557788026..f6f4a1e4cd54 100644
  static void __init clean_path(char *path, umode_t fmode)
  {
  	struct kstat st;
-@@ -313,6 +303,18 @@ static void __init clean_path(char *path, umode_t fmode)
+@@ -323,6 +313,18 @@ static void __init clean_path(char *path, umode_t fmode)
  	}
  }
  

@@ -1,4 +1,4 @@
-From 11130a6ec2797460911f9584b9e75b49a4d626db Mon Sep 17 00:00:00 2001
+From f905323429f289f9a52d5e981f86c1c6f91dc25a Mon Sep 17 00:00:00 2001
 From: Yixian Liu <liuyixian@huawei.com>
 Date: Fri, 23 Nov 2018 15:46:07 +0800
 Subject: [PATCH] RDMA/hns: Bugfix pbl configuration for rereg mr
@@ -14,6 +14,7 @@ page address from new allocated PBL.
 Fixes: a2c80b7b4119 ("RDMA/hns: Add rereg mr support for hip08")
 Signed-off-by: Yixian Liu <liuyixian@huawei.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/hns/hns_roce_hw_v2.c b/drivers/infiniband/hw/hns/hns_roce_hw_v2.c
 index c00925ed9da8..49a04d376d04 100644

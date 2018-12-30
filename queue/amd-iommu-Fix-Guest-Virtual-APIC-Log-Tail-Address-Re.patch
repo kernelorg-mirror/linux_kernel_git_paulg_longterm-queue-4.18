@@ -1,4 +1,4 @@
-From ab99be4683d9db33b100497d463274ebd23bd67e Mon Sep 17 00:00:00 2001
+From 32d3abdcb55edd983f6d3dcf5547e831f4908e1a Mon Sep 17 00:00:00 2001
 From: Filippo Sironi <sironi@amazon.de>
 Date: Mon, 12 Nov 2018 12:26:30 +0000
 Subject: [PATCH] amd/iommu: Fix Guest Virtual APIC Log Tail Address Register
@@ -14,12 +14,13 @@ Signed-off-by: Filippo Sironi <sironi@amazon.de>
 Signed-off-by: Wei Wang <wawei@amazon.de>
 Signed-off-by: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/amd_iommu_init.c b/drivers/iommu/amd_iommu_init.c
-index bb2cd29e1658..d8f7000a466a 100644
+index 904c575d1677..9a7f42e730bc 100644
 --- a/drivers/iommu/amd_iommu_init.c
 +++ b/drivers/iommu/amd_iommu_init.c
-@@ -797,7 +797,8 @@ static int iommu_init_ga_log(struct amd_iommu *iommu)
+@@ -796,7 +796,8 @@ static int iommu_init_ga_log(struct amd_iommu *iommu)
  	entry = iommu_virt_to_phys(iommu->ga_log) | GA_LOG_SIZE_512;
  	memcpy_toio(iommu->mmio_base + MMIO_GA_LOG_BASE_OFFSET,
  		    &entry, sizeof(entry));

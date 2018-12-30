@@ -1,4 +1,4 @@
-From 286afdde1640d8ea8916a0f05e811441fbbf4b9d Mon Sep 17 00:00:00 2001
+From 6fc5bf33b5f9ea305b264123eff2f45bc5351acb Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@iki.fi>
 Date: Sun, 25 Nov 2018 00:17:04 +0200
 Subject: [PATCH] USB: omap_udc: use devm_request_irq()
@@ -12,6 +12,7 @@ devm_request_irq().
 
 Signed-off-by: Aaro Koskinen <aaro.koskinen@iki.fi>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/omap_udc.c b/drivers/usb/gadget/udc/omap_udc.c
 index 3a16431da321..1c77218c82af 100644

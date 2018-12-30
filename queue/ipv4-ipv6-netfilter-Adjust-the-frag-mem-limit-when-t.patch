@@ -1,4 +1,4 @@
-From 4dd4f85e07e15200cb278166ec6211a9f87599dc Mon Sep 17 00:00:00 2001
+From 42331b14c3e5e21d734333cb0f9155f4d74e0d05 Mon Sep 17 00:00:00 2001
 From: Jiri Wiesner <jwiesner@suse.com>
 Date: Wed, 5 Dec 2018 16:55:29 +0100
 Subject: [PATCH] ipv4: ipv6: netfilter: Adjust the frag mem limit when
@@ -39,6 +39,7 @@ Signed-off-by: Jiri Wiesner <jwiesner@suse.com>
 Reported-by: Per Sundstrom <per.sundstrom@redqube.se>
 Acked-by: Peter Oskolkov <posk@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
 index 9d3bdce1ad8a..c53f898e7eeb 100644

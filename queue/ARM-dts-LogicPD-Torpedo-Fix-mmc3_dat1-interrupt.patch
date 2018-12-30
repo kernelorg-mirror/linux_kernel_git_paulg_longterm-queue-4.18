@@ -1,4 +1,4 @@
-From 6809564d64ff1301d44c13334cc0e8369e825a20 Mon Sep 17 00:00:00 2001
+From 2f266d5405ddabe7fac272efd825035aec12be0e Mon Sep 17 00:00:00 2001
 From: Adam Ford <aford173@gmail.com>
 Date: Sun, 28 Oct 2018 15:28:32 -0500
 Subject: [PATCH] ARM: dts: LogicPD Torpedo: Fix mmc3_dat1 interrupt
@@ -16,9 +16,10 @@ logicpd-torpedo-37xx-devkit") # v4.18+
 
 Signed-off-by: Adam Ford <aford173@gmail.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/logicpd-torpedo-37xx-devkit.dts b/arch/arm/boot/dts/logicpd-torpedo-37xx-devkit.dts
-index 9d5d53fbe9c0..c39cf2ca54da 100644
+index 234afd6d60ec..4cafcb52fb63 100644
 --- a/arch/arm/boot/dts/logicpd-torpedo-37xx-devkit.dts
 +++ b/arch/arm/boot/dts/logicpd-torpedo-37xx-devkit.dts
 @@ -35,7 +35,7 @@

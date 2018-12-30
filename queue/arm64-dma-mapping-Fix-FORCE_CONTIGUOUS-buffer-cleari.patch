@@ -1,4 +1,4 @@
-From 3238c359acee4ab57f15abb5a82b8ab38a661ee7 Mon Sep 17 00:00:00 2001
+From 270aa0aba1c6b0763c87e585bd6640141726d704 Mon Sep 17 00:00:00 2001
 From: Robin Murphy <robin.murphy@arm.com>
 Date: Mon, 10 Dec 2018 19:33:31 +0000
 Subject: [PATCH] arm64: dma-mapping: Fix FORCE_CONTIGUOUS buffer clearing
@@ -14,12 +14,13 @@ Cc: <stable@vger.kernel.org> # 4.18.x-
 Acked-by: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/mm/dma-mapping.c b/arch/arm64/mm/dma-mapping.c
-index a3ac26284845..a53704406099 100644
+index 61e93f0b5482..935c7871dc75 100644
 --- a/arch/arm64/mm/dma-mapping.c
 +++ b/arch/arm64/mm/dma-mapping.c
-@@ -429,9 +429,9 @@ static void *__iommu_alloc_attrs(struct device *dev, size_t size,
+@@ -587,9 +587,9 @@ static void *__iommu_alloc_attrs(struct device *dev, size_t size,
  						   prot,
  						   __builtin_return_address(0));
  		if (addr) {

@@ -1,4 +1,4 @@
-From ea2412dc21cc790335d319181dddc43682aef164 Mon Sep 17 00:00:00 2001
+From 2b9e8b2a2ebce9fe7920e6a7706af47d65e1a535 Mon Sep 17 00:00:00 2001
 From: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 Date: Thu, 29 Nov 2018 09:55:59 +0000
 Subject: [PATCH] ACPI/IORT: Fix iort_get_platform_device_domain()
@@ -31,9 +31,10 @@ Cc: Sudeep Holla <sudeep.holla@arm.com>
 Cc: "Rafael J. Wysocki" <rjw@rjwysocki.net>
 Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/arm64/iort.c b/drivers/acpi/arm64/iort.c
-index 2a361e22d38d..70f4e80b9246 100644
+index 7a3a541046ed..08180c3ee6ad 100644
 --- a/drivers/acpi/arm64/iort.c
 +++ b/drivers/acpi/arm64/iort.c
 @@ -700,7 +700,7 @@ static void iort_set_device_domain(struct device *dev,

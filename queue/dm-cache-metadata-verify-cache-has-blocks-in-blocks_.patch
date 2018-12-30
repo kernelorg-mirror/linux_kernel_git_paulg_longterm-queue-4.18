@@ -1,4 +1,4 @@
-From 687cf4412a343a63928a5c9d91bdc0f522939d43 Mon Sep 17 00:00:00 2001
+From 0acd9116b876df6446285f590f04f2dc26cc9c6d Mon Sep 17 00:00:00 2001
 From: Mike Snitzer <snitzer@redhat.com>
 Date: Fri, 9 Nov 2018 11:56:03 -0500
 Subject: [PATCH] dm cache metadata: verify cache has blocks in
@@ -16,6 +16,7 @@ Fixes: 0d963b6e65 ("dm cache metadata: fix metadata2 format's blocks_are_clean_s
 Cc: stable@vger.kernel.org
 Reported-by: David Teigland <teigland@redhat.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-cache-metadata.c b/drivers/md/dm-cache-metadata.c
 index 5936de71883f..6fc93834da44 100644

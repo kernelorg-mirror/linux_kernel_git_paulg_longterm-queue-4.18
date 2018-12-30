@@ -1,4 +1,4 @@
-From d2a36971ef595069b7a600d1144c2e0881a930a1 Mon Sep 17 00:00:00 2001
+From cc69fdb5d427a5acaa786db33de056e630a5deda Mon Sep 17 00:00:00 2001
 From: Heiner Kallweit <hkallweit1@gmail.com>
 Date: Mon, 3 Dec 2018 08:19:33 +0100
 Subject: [PATCH] net: phy: don't allow __set_phy_supported to add unsupported
@@ -17,12 +17,13 @@ Fixes: f3a6bd393c2c ("phylib: Add phy_set_max_speed helper")
 Signed-off-by: Heiner Kallweit <hkallweit1@gmail.com>
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 23ee3967c166..18e92c19c5ab 100644
+index b9f5f40a7ac1..4409c18d2126 100644
 --- a/drivers/net/phy/phy_device.c
 +++ b/drivers/net/phy/phy_device.c
-@@ -1880,20 +1880,17 @@ EXPORT_SYMBOL(genphy_loopback);
+@@ -1724,20 +1724,17 @@ EXPORT_SYMBOL(genphy_loopback);
  
  static int __set_phy_supported(struct phy_device *phydev, u32 max_speed)
  {

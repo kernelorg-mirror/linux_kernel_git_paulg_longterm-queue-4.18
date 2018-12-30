@@ -1,4 +1,4 @@
-From 9fd61bc95130d4971568b89c9548b5e0a4e18e0e Mon Sep 17 00:00:00 2001
+From bcaefa437ec42e3ad36a3b256d8b6471d9d9df04 Mon Sep 17 00:00:00 2001
 From: Masayoshi Mizuma <m.mizuma@jp.fujitsu.com>
 Date: Fri, 26 Oct 2018 15:10:24 -0700
 Subject: [PATCH] Revert "x86/e820: put !E820_TYPE_RAM regions into
@@ -40,6 +40,7 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Oscar Salvador <osalvador@suse.de>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/e820.c b/arch/x86/kernel/e820.c
 index c88c23c658c1..d1f25c831447 100644

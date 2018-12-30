@@ -1,4 +1,4 @@
-From e5b78f2e349eef5d4fca5dc1cf5a3b4b2cc27abd Mon Sep 17 00:00:00 2001
+From ed5aad3d0963e66b619b9b045b3991c614972200 Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Wed, 7 Nov 2018 14:18:50 +0100
 Subject: [PATCH] iommu/ipmmu-vmsa: Fix crash on early domain free
@@ -31,12 +31,13 @@ Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Reviewed-by: Robin Murphy <robin.murphy@arm.com>
 Fixes: d25a2a16f0889 ('iommu: Add driver for Renesas VMSA-compatible IPMMU')
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/ipmmu-vmsa.c b/drivers/iommu/ipmmu-vmsa.c
-index b98a03189580..ddf3a492e1d5 100644
+index 6e2882cda55d..f942577eb8bd 100644
 --- a/drivers/iommu/ipmmu-vmsa.c
 +++ b/drivers/iommu/ipmmu-vmsa.c
-@@ -498,6 +498,9 @@ static int ipmmu_domain_init_context(struct ipmmu_vmsa_domain *domain)
+@@ -497,6 +497,9 @@ static int ipmmu_domain_init_context(struct ipmmu_vmsa_domain *domain)
  
  static void ipmmu_domain_destroy_context(struct ipmmu_vmsa_domain *domain)
  {

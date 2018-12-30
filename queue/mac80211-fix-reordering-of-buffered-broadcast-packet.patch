@@ -1,4 +1,4 @@
-From 9ec1190d065998650fd9260dea8cf3e1f56c0e8c Mon Sep 17 00:00:00 2001
+From f890a2eaa69aba8f7db0e33a32dacb09f65061c1 Mon Sep 17 00:00:00 2001
 From: Felix Fietkau <nbd@nbd.name>
 Date: Wed, 28 Nov 2018 22:39:16 +0100
 Subject: [PATCH] mac80211: fix reordering of buffered broadcast packets
@@ -15,12 +15,13 @@ is in powersave mode).
 Cc: stable@vger.kernel.org
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index e0ccee23fbcd..1f536ba573b4 100644
+index 361f2f6cc839..9e906b566a48 100644
 --- a/net/mac80211/tx.c
 +++ b/net/mac80211/tx.c
-@@ -439,8 +439,8 @@ ieee80211_tx_h_multicast_ps_buf(struct ieee80211_tx_data *tx)
+@@ -435,8 +435,8 @@ ieee80211_tx_h_multicast_ps_buf(struct ieee80211_tx_data *tx)
  	if (ieee80211_hw_check(&tx->local->hw, QUEUE_CONTROL))
  		info->hw_queue = tx->sdata->vif.cab_queue;
  

@@ -1,4 +1,4 @@
-From 20e00db2f59bdddf8a8e241473ef8be94631d3ae Mon Sep 17 00:00:00 2001
+From 48d131f134b2be9a60304b387ab8f2333c492603 Mon Sep 17 00:00:00 2001
 From: Richard Fitzgerald <rf@opensource.cirrus.com>
 Date: Mon, 12 Nov 2018 13:36:38 +0000
 Subject: [PATCH] ASoC: wm_adsp: Fix dma-unsafe read of scratch registers
@@ -15,12 +15,13 @@ A simple regmap_read for each register is sufficient.
 
 Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/wm_adsp.c b/sound/soc/codecs/wm_adsp.c
-index a53dc174bbf0..66501b8dc46f 100644
+index 86c7805da997..75f31cdea55e 100644
 --- a/sound/soc/codecs/wm_adsp.c
 +++ b/sound/soc/codecs/wm_adsp.c
-@@ -765,38 +765,41 @@ static unsigned int wm_adsp_region_to_reg(struct wm_adsp_region const *mem,
+@@ -786,38 +786,41 @@ static unsigned int wm_adsp_region_to_reg(struct wm_adsp_region const *mem,
  
  static void wm_adsp2_show_fw_status(struct wm_adsp *dsp)
  {

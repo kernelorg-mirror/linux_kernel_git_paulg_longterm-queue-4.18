@@ -1,4 +1,4 @@
-From 43a1b0cb4cd6dbfd3cd9c10da663368394d299d8 Mon Sep 17 00:00:00 2001
+From 8b73c026d3405a05fade57a769ac4894b992cbb6 Mon Sep 17 00:00:00 2001
 From: Masami Hiramatsu <mhiramat@kernel.org>
 Date: Fri, 24 Aug 2018 02:16:12 +0900
 Subject: [PATCH] kprobes/x86: Fix instruction patching corruption when copying
@@ -72,9 +72,10 @@ Cc: stable@vger.kernel.org # v4.15+
 Fixes: 63fef14fc98a ("kprobes/x86: Make insn buffer always ROX and use text_poke()")
 Link: http://lkml.kernel.org/r/153504457253.22602.1314289671019919596.stgit@devbox
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/kprobes/opt.c b/arch/x86/kernel/kprobes/opt.c
-index 40b16b270656..6adf6e6c2933 100644
+index 1467f966cfec..72e1286a4df3 100644
 --- a/arch/x86/kernel/kprobes/opt.c
 +++ b/arch/x86/kernel/kprobes/opt.c
 @@ -189,7 +189,7 @@ static int copy_optimized_instructions(u8 *dest, u8 *src, u8 *real)

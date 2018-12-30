@@ -1,4 +1,4 @@
-From 4cff280a5fccf6513ed9e895bb3a4e7ad8b0cedc Mon Sep 17 00:00:00 2001
+From 15371bbc96602c1e8a0070ca819d27d21d20d440 Mon Sep 17 00:00:00 2001
 From: James Smart <jsmart2021@gmail.com>
 Date: Wed, 14 Nov 2018 16:35:10 -0800
 Subject: [PATCH] nvme-fc: resolve io failures during connect
@@ -29,12 +29,13 @@ The changes:
 
 Signed-off-by: James Smart <jsmart2021@gmail.com>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-index 0b70c8bab045..54032c466636 100644
+index 9bac912173ba..484903de837d 100644
 --- a/drivers/nvme/host/fc.c
 +++ b/drivers/nvme/host/fc.c
-@@ -152,6 +152,7 @@ struct nvme_fc_ctrl {
+@@ -144,6 +144,7 @@ struct nvme_fc_ctrl {
  
  	bool			ioq_live;
  	bool			assoc_active;
@@ -42,7 +43,7 @@ index 0b70c8bab045..54032c466636 100644
  	u64			association_id;
  
  	struct list_head	ctrl_list;	/* rport->ctrl_list */
-@@ -160,6 +161,7 @@ struct nvme_fc_ctrl {
+@@ -152,6 +153,7 @@ struct nvme_fc_ctrl {
  	struct blk_mq_tag_set	tag_set;
  
  	struct delayed_work	connect_work;
@@ -50,7 +51,7 @@ index 0b70c8bab045..54032c466636 100644
  
  	struct kref		ref;
  	u32			flags;
-@@ -1531,6 +1533,10 @@ nvme_fc_abort_aen_ops(struct nvme_fc_ctrl *ctrl)
+@@ -1523,6 +1525,10 @@ nvme_fc_abort_aen_ops(struct nvme_fc_ctrl *ctrl)
  	struct nvme_fc_fcp_op *aen_op = ctrl->aen_ops;
  	int i;
  
@@ -61,7 +62,7 @@ index 0b70c8bab045..54032c466636 100644
  	for (i = 0; i < NVME_NR_AEN_COMMANDS; i++, aen_op++)
  		__nvme_fc_abort_op(ctrl, aen_op);
  }
-@@ -2049,7 +2055,25 @@ nvme_fc_nvme_ctrl_freed(struct nvme_ctrl *nctrl)
+@@ -2035,7 +2041,25 @@ nvme_fc_nvme_ctrl_freed(struct nvme_ctrl *nctrl)
  static void
  nvme_fc_error_recovery(struct nvme_fc_ctrl *ctrl, char *errmsg)
  {
@@ -88,7 +89,7 @@ index 0b70c8bab045..54032c466636 100644
  	if (ctrl->ctrl.state != NVME_CTRL_LIVE)
  		return;
  
-@@ -2814,6 +2838,7 @@ nvme_fc_delete_ctrl(struct nvme_ctrl *nctrl)
+@@ -2801,6 +2825,7 @@ nvme_fc_delete_ctrl(struct nvme_ctrl *nctrl)
  {
  	struct nvme_fc_ctrl *ctrl = to_fc_ctrl(nctrl);
  
@@ -96,7 +97,7 @@ index 0b70c8bab045..54032c466636 100644
  	cancel_delayed_work_sync(&ctrl->connect_work);
  	/*
  	 * kill the association on the link side.  this will block
-@@ -2866,23 +2891,30 @@ nvme_fc_reconnect_or_delete(struct nvme_fc_ctrl *ctrl, int status)
+@@ -2853,23 +2878,30 @@ nvme_fc_reconnect_or_delete(struct nvme_fc_ctrl *ctrl, int status)
  }
  
  static void
@@ -136,7 +137,7 @@ index 0b70c8bab045..54032c466636 100644
  
  	if (ctrl->rport->remoteport.port_state == FC_OBJSTATE_ONLINE)
  		ret = nvme_fc_create_association(ctrl);
-@@ -2897,6 +2929,24 @@ nvme_fc_reset_ctrl_work(struct work_struct *work)
+@@ -2884,6 +2916,24 @@ nvme_fc_reset_ctrl_work(struct work_struct *work)
  			ctrl->cnum);
  }
  
@@ -161,7 +162,7 @@ index 0b70c8bab045..54032c466636 100644
  static const struct nvme_ctrl_ops nvme_fc_ctrl_ops = {
  	.name			= "fc",
  	.module			= THIS_MODULE,
-@@ -3007,6 +3057,7 @@ nvme_fc_init_ctrl(struct device *dev, struct nvmf_ctrl_options *opts,
+@@ -2994,6 +3044,7 @@ nvme_fc_init_ctrl(struct device *dev, struct nvmf_ctrl_options *opts,
  	ctrl->cnum = idx;
  	ctrl->ioq_live = false;
  	ctrl->assoc_active = false;
@@ -169,7 +170,7 @@ index 0b70c8bab045..54032c466636 100644
  	init_waitqueue_head(&ctrl->ioabort_wait);
  
  	get_device(ctrl->dev);
-@@ -3014,6 +3065,7 @@ nvme_fc_init_ctrl(struct device *dev, struct nvmf_ctrl_options *opts,
+@@ -3001,6 +3052,7 @@ nvme_fc_init_ctrl(struct device *dev, struct nvmf_ctrl_options *opts,
  
  	INIT_WORK(&ctrl->ctrl.reset_work, nvme_fc_reset_ctrl_work);
  	INIT_DELAYED_WORK(&ctrl->connect_work, nvme_fc_connect_ctrl_work);
@@ -177,7 +178,7 @@ index 0b70c8bab045..54032c466636 100644
  	spin_lock_init(&ctrl->lock);
  
  	/* io queue count */
-@@ -3103,6 +3155,7 @@ nvme_fc_init_ctrl(struct device *dev, struct nvmf_ctrl_options *opts,
+@@ -3091,6 +3143,7 @@ nvme_fc_init_ctrl(struct device *dev, struct nvmf_ctrl_options *opts,
  fail_ctrl:
  	nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_DELETING);
  	cancel_work_sync(&ctrl->ctrl.reset_work);

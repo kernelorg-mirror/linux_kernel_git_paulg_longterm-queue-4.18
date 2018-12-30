@@ -1,4 +1,4 @@
-From d7d8bbb40a5b1f682ee6589e212934f4c6b8ad60 Mon Sep 17 00:00:00 2001
+From 1ef6a4323c42a17994854185f8c9d61bae134978 Mon Sep 17 00:00:00 2001
 From: Sven Eckelmann <sven@narfation.org>
 Date: Wed, 7 Nov 2018 23:09:12 +0100
 Subject: [PATCH] batman-adv: Expand merged fragment buffer for full packet
@@ -30,6 +30,7 @@ Reported-by: Martin Weinelt <martin@darmstadt.freifunk.net>
 Co-authored-by: Linus Lüssing <linus.luessing@c0d3.blue>
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/batman-adv/fragmentation.c b/net/batman-adv/fragmentation.c
 index 0fddc17106bd..5b71a289d04f 100644

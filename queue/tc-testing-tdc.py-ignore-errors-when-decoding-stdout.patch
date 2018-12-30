@@ -1,4 +1,4 @@
-From 5aaf6428526bcad98d6f51f2f679c919bb75d7e9 Mon Sep 17 00:00:00 2001
+From dbcd8ce63a30cc47c4584a0b4bbb625920442ed6 Mon Sep 17 00:00:00 2001
 From: Lucas Bates <lucasb@mojatatu.com>
 Date: Fri, 16 Nov 2018 17:37:55 -0500
 Subject: [PATCH] tc-testing: tdc.py: ignore errors when decoding stdout/stderr
@@ -12,6 +12,7 @@ match.
 
 Signed-off-by: Lucas Bates <lucasb@mojatatu.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/tc-testing/tdc.py b/tools/testing/selftests/tc-testing/tdc.py
 index 87a04a8a5945..9b3f414ff1e9 100755

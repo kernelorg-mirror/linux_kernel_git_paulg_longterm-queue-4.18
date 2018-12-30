@@ -1,4 +1,4 @@
-From 89d328f637b9904b6d4c9af73c8a608b8dd4d6f8 Mon Sep 17 00:00:00 2001
+From a7b80c5eb9cc1473c4d1e5864d3dbf627605b756 Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Thu, 1 Nov 2018 16:17:22 -0700
 Subject: [PATCH] pstore/ram: Correctly calculate usable PRZ bytes
@@ -25,12 +25,13 @@ Reported-by: Joel Fernandes <joel@joelfernandes.org>
 Fixes: b0aad7a99c1d ("pstore: Add compression support to pstore")
 Signed-off-by: Kees Cook <keescook@chromium.org>
 Reviewed-by: Joel Fernandes (Google) <joel@joelfernandes.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/pstore/ram.c b/fs/pstore/ram.c
-index 712960e117fe..8646fe6e916f 100644
+index f4fd2e72add4..03cd59375abe 100644
 --- a/fs/pstore/ram.c
 +++ b/fs/pstore/ram.c
-@@ -816,17 +816,14 @@ static int ramoops_probe(struct platform_device *pdev)
+@@ -806,17 +806,14 @@ static int ramoops_probe(struct platform_device *pdev)
  
  	cxt->pstore.data = cxt;
  	/*

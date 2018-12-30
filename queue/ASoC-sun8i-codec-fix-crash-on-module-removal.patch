@@ -1,4 +1,4 @@
-From 278df5e5527b633f4882f1680ad58b62a7c07bfe Mon Sep 17 00:00:00 2001
+From b86d4ccebb6f17a2af1c3439faef95957dc040a8 Mon Sep 17 00:00:00 2001
 From: Vasily Khoruzhick <anarsoul@gmail.com>
 Date: Thu, 8 Nov 2018 20:31:35 -0800
 Subject: [PATCH] ASoC: sun8i-codec: fix crash on module removal
@@ -18,12 +18,13 @@ Fixes: 36c684936fae7 ("ASoC: Add sun8i digital audio codec")
 Signed-off-by: Vasily Khoruzhick <anarsoul@gmail.com>
 Acked-by: Maxime Ripard <maxime.ripard@bootlin.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/sunxi/sun8i-codec.c b/sound/soc/sunxi/sun8i-codec.c
-index 522a72fde78d..c4196d4e5915 100644
+index fb37dd927e33..bf615fa16dc8 100644
 --- a/sound/soc/sunxi/sun8i-codec.c
 +++ b/sound/soc/sunxi/sun8i-codec.c
-@@ -605,16 +605,10 @@ static int sun8i_codec_probe(struct platform_device *pdev)
+@@ -589,16 +589,10 @@ static int sun8i_codec_probe(struct platform_device *pdev)
  
  static int sun8i_codec_remove(struct platform_device *pdev)
  {

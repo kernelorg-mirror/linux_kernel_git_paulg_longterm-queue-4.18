@@ -1,4 +1,4 @@
-From 30efae3d789cd0714ef795545a46749236e29558 Mon Sep 17 00:00:00 2001
+From 25c85c933b82aabbf650b9e1e8d08af7b90ded2d Mon Sep 17 00:00:00 2001
 From: Sakari Ailus <sakari.ailus@linux.intel.com>
 Date: Tue, 9 Oct 2018 07:49:49 -0400
 Subject: [PATCH] media: omap3isp: Unregister media device as first
@@ -12,9 +12,10 @@ safer.
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/omap3isp/isp.c b/drivers/media/platform/omap3isp/isp.c
-index 77fb7987b42f..13f2828d880d 100644
+index ae0ef8b241a7..835404215425 100644
 --- a/drivers/media/platform/omap3isp/isp.c
 +++ b/drivers/media/platform/omap3isp/isp.c
 @@ -1587,6 +1587,8 @@ static void isp_pm_complete(struct device *dev)

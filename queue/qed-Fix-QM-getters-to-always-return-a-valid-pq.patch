@@ -1,4 +1,4 @@
-From ec8af8e3a5ece57d7c882a6db6ae8d9b8656c4bc Mon Sep 17 00:00:00 2001
+From facf189ca69c4a923bde878ee52c041b22a1d0a1 Mon Sep 17 00:00:00 2001
 From: Denis Bolotin <denis.bolotin@cavium.com>
 Date: Mon, 19 Nov 2018 16:28:31 +0200
 Subject: [PATCH] qed: Fix QM getters to always return a valid pq
@@ -25,6 +25,7 @@ Fixes: b5a9ee7cf3be ("qed: Revise QM cofiguration")
 Signed-off-by: Denis Bolotin <denis.bolotin@cavium.com>
 Signed-off-by: Michal Kalderon <michal.kalderon@cavium.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_dev.c b/drivers/net/ethernet/qlogic/qed/qed_dev.c
 index 221a9198a291..2832891a8d5d 100644

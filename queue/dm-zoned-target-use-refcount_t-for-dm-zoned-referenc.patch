@@ -1,4 +1,4 @@
-From 092b5648760a23656f6dcc83b74f4cf661094aca Mon Sep 17 00:00:00 2001
+From 96ad547a5c45726921a51a6b3021ff1ff45bbb4c Mon Sep 17 00:00:00 2001
 From: John Pittman <jpittman@redhat.com>
 Date: Thu, 23 Aug 2018 13:35:57 -0400
 Subject: [PATCH] dm zoned: target: use refcount_t for dm zoned reference
@@ -17,6 +17,7 @@ Signed-off-by: John Pittman <jpittman@redhat.com>
 Reviewed-by: Damien Le Moal <damien.lemoal@wdc.com>
 Tested-by: Damien Le Moal <damien.lemoal@wdc.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-zoned-target.c b/drivers/md/dm-zoned-target.c
 index a44183ff4be0..fa36825c1eff 100644

@@ -1,4 +1,4 @@
-From 38cd989ee38c16388cde89db5b734f9d55b905f9 Mon Sep 17 00:00:00 2001
+From 150667454d037e29c9835df10d1dc84cc6f434e5 Mon Sep 17 00:00:00 2001
 From: Nicolin Chen <nicoleotsuka@gmail.com>
 Date: Tue, 13 Nov 2018 19:48:54 -0800
 Subject: [PATCH] hwmon: (ina2xx) Fix current value calculation
@@ -16,6 +16,7 @@ This patch simply fixes this by adding a casting to s16.
 Fixes: 5d389b125186c ("hwmon: (ina2xx) Make calibration register value fixed")
 Signed-off-by: Nicolin Chen <nicoleotsuka@gmail.com>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/ina2xx.c b/drivers/hwmon/ina2xx.c
 index c2252cf452f5..07ee19573b3f 100644

@@ -1,4 +1,4 @@
-From de186b3f48d423c69f4bc6d873d8d3f573439441 Mon Sep 17 00:00:00 2001
+From e18769adf9d942075748c6d4ca3fc96e8c7ab1aa Mon Sep 17 00:00:00 2001
 From: Igor Druzhinin <igor.druzhinin@citrix.com>
 Date: Tue, 27 Nov 2018 20:58:21 +0000
 Subject: [PATCH] Revert "xen/balloon: Mark unallocated host memory as
@@ -23,6 +23,7 @@ original fix to Xen ballooning unnecessary.
 Signed-off-by: Igor Druzhinin <igor.druzhinin@citrix.com>
 Reviewed-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
 Signed-off-by: Juergen Gross <jgross@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/xen/enlighten.c b/arch/x86/xen/enlighten.c
 index 2eeddd814653..c6c7c9b7b5c1 100644

@@ -1,4 +1,4 @@
-From b4e955e9f372035361fbc6f07b21fe2cc6a5be4a Mon Sep 17 00:00:00 2001
+From 86f8db1d8e9a9b4503d99604f4b654d24d0c781a Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Fri, 16 Nov 2018 21:32:35 +0900
 Subject: [PATCH] netfilter: xt_hashlimit: fix a possible memory leak in
@@ -12,6 +12,7 @@ So that if error occurred, hinfo should be freed.
 Fixes: 11d5f15723c9 ("netfilter: xt_hashlimit: Create revision 2 to support higher pps rates")
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/xt_hashlimit.c b/net/netfilter/xt_hashlimit.c
 index 3e7d259e5d8d..1ad4017f9b73 100644

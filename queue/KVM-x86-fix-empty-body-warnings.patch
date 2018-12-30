@@ -1,4 +1,4 @@
-From 354cb410d87314e2eda344feea84809e4261570a Mon Sep 17 00:00:00 2001
+From 48ccc307ce97e26cca38aeb2ae4392c6e846db91 Mon Sep 17 00:00:00 2001
 From: Yi Wang <wang.yi59@zte.com.cn>
 Date: Thu, 8 Nov 2018 16:48:36 +0800
 Subject: [PATCH] KVM: x86: fix empty-body warnings
@@ -20,9 +20,10 @@ Rework the debug helper macro to get rid of these warnings.
 
 Signed-off-by: Yi Wang <wang.yi59@zte.com.cn>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
-index 02f2291dcf7e..c4533d05c214 100644
+index 83c4e8cc7eb9..115e28e6fa56 100644
 --- a/arch/x86/kvm/lapic.c
 +++ b/arch/x86/kvm/lapic.c
 @@ -55,7 +55,7 @@

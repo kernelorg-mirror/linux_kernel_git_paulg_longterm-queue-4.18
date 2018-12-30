@@ -1,4 +1,4 @@
-From 4f32fb921b153ae9ea280e02a3e91509fffc03d3 Mon Sep 17 00:00:00 2001
+From 203748d2a302728e3f67bb80f876c122b0e8356b Mon Sep 17 00:00:00 2001
 From: Kamal Heib <kamalheib1@gmail.com>
 Date: Thu, 15 Nov 2018 09:49:38 -0800
 Subject: [PATCH] RDMA/rdmavt: Fix rvt_create_ah function signature
@@ -17,9 +17,10 @@ Fixes: 477864c8fcd9 ("IB/core: Let create_ah return extended response to user")
 Signed-off-by: Kamal Heib <kamalheib1@gmail.com>
 Reviewed-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/sw/rdmavt/ah.c b/drivers/infiniband/sw/rdmavt/ah.c
-index 89ec0f64abfc..084bb4baebb5 100644
+index ba3639a0d77c..48ea5b8207f0 100644
 --- a/drivers/infiniband/sw/rdmavt/ah.c
 +++ b/drivers/infiniband/sw/rdmavt/ah.c
 @@ -91,13 +91,15 @@ EXPORT_SYMBOL(rvt_check_ah);

@@ -1,4 +1,4 @@
-From 91b9deefedf4c35a01027ce38bed7299605026a3 Mon Sep 17 00:00:00 2001
+From e7e9998048fac0d0b876766e440076c3232e1ae6 Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Thu, 15 Nov 2018 15:59:39 -0800
 Subject: [PATCH] spi: omap2-mcspi: Add missing suspend and resume calls
@@ -16,12 +16,13 @@ further.
 
 Signed-off-by: Tony Lindgren <tony@atomide.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/spi/spi-omap2-mcspi.c b/drivers/spi/spi-omap2-mcspi.c
-index f024c3fc3679..2fd8881fcd65 100644
+index 6c628a54e946..e131f56fccd5 100644
 --- a/drivers/spi/spi-omap2-mcspi.c
 +++ b/drivers/spi/spi-omap2-mcspi.c
-@@ -1540,13 +1540,26 @@ static int omap2_mcspi_remove(struct platform_device *pdev)
+@@ -1464,13 +1464,26 @@ static int omap2_mcspi_remove(struct platform_device *pdev)
  /* work with hotplug and coldplug */
  MODULE_ALIAS("platform:omap2_mcspi");
  
@@ -52,7 +53,7 @@ index f024c3fc3679..2fd8881fcd65 100644
  {
  	struct spi_master *master = dev_get_drvdata(dev);
  	struct omap2_mcspi *mcspi = spi_master_get_devdata(master);
-@@ -1557,17 +1570,17 @@ static int omap2_mcspi_resume_noirq(struct device *dev)
+@@ -1481,17 +1494,17 @@ static int omap2_mcspi_resume_noirq(struct device *dev)
  		dev_warn(mcspi->dev, "%s: failed to set pins: %i\n",
  			 __func__, error);
  

@@ -1,4 +1,4 @@
-From 4d26d1d1e8065bb3326a7c06d5d4698e581443a9 Mon Sep 17 00:00:00 2001
+From 1012d4e11fbf2cc44849120aa7f0772327c80af9 Mon Sep 17 00:00:00 2001
 From: David Herrmann <dh.herrmann@gmail.com>
 Date: Wed, 14 Nov 2018 14:16:42 +0100
 Subject: [PATCH] Revert "HID: uhid: use strlcpy() instead of strncpy()"
@@ -24,6 +24,7 @@ least make people reconsider.
 
 Signed-off-by: David Herrmann <dh.herrmann@gmail.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/uhid.c b/drivers/hid/uhid.c
 index 051639c09f72..840634e0f1e3 100644

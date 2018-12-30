@@ -1,4 +1,4 @@
-From ce85882860f0e756f7066cbda1c43e8b50b73ab6 Mon Sep 17 00:00:00 2001
+From 553aeec2c8e707d73ba2f20d3871e6b0f4b451b4 Mon Sep 17 00:00:00 2001
 From: Daniel Vetter <daniel.vetter@ffwll.ch>
 Date: Thu, 29 Nov 2018 10:42:26 +0100
 Subject: [PATCH] drm/lease: Send a distinct uevent
@@ -30,12 +30,13 @@ Cc: stable@vger.kernel.org
 Reviewed-by: Keith Packard <keithp@keithp.com>
 Signed-off-by: Daniel Vetter <daniel.vetter@intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181129094226.30591-1-daniel.vetter@ffwll.ch
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_internal.h b/drivers/gpu/drm/drm_internal.h
-index 0c4eb4a9ab31..51e06defc8d8 100644
+index b72242e93ea4..f9e829406e69 100644
 --- a/drivers/gpu/drm/drm_internal.h
 +++ b/drivers/gpu/drm/drm_internal.h
-@@ -104,6 +104,8 @@ struct device *drm_sysfs_minor_alloc(struct drm_minor *minor);
+@@ -97,6 +97,8 @@ struct device *drm_sysfs_minor_alloc(struct drm_minor *minor);
  int drm_sysfs_connector_add(struct drm_connector *connector);
  void drm_sysfs_connector_remove(struct drm_connector *connector);
  
@@ -45,7 +46,7 @@ index 0c4eb4a9ab31..51e06defc8d8 100644
  int drm_gem_init(struct drm_device *dev);
  void drm_gem_destroy(struct drm_device *dev);
 diff --git a/drivers/gpu/drm/drm_lease.c b/drivers/gpu/drm/drm_lease.c
-index 24a177ea5417..c61680ad962d 100644
+index 23a5643a4b98..0021fdda6173 100644
 --- a/drivers/gpu/drm/drm_lease.c
 +++ b/drivers/gpu/drm/drm_lease.c
 @@ -296,7 +296,7 @@ void drm_lease_destroy(struct drm_master *master)

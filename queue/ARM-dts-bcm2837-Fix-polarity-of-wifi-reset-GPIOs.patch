@@ -1,4 +1,4 @@
-From e25b6783c7b1bb79103d4617336879423f86b05e Mon Sep 17 00:00:00 2001
+From ac4e06dae7c6af7b70b4c549857f336d0b13698a Mon Sep 17 00:00:00 2001
 From: Stefan Wahren <stefan.wahren@i2se.com>
 Date: Mon, 3 Dec 2018 19:37:08 +0100
 Subject: [PATCH] ARM: dts: bcm2837: Fix polarity of wifi reset GPIOs
@@ -18,6 +18,7 @@ Link: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=911443
 Signed-off-by: Stefan Wahren <stefan.wahren@i2se.com>
 Reviewed-by: Eric Anholt <eric@anholt.net>
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/bcm2837-rpi-3-b-plus.dts b/arch/arm/boot/dts/bcm2837-rpi-3-b-plus.dts
 index 4adb85e66be3..93762244be7f 100644

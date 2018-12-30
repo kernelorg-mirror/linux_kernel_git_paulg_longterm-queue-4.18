@@ -1,4 +1,4 @@
-From 24199c5436f267399afed0c4f1f57663c0408f57 Mon Sep 17 00:00:00 2001
+From 69b431c330247827628e0c42a0b3d95caa0140d5 Mon Sep 17 00:00:00 2001
 From: Lyude Paul <lyude@redhat.com>
 Date: Tue, 11 Dec 2018 18:56:20 -0500
 Subject: [PATCH] drm/nouveau/kms: Fix memory leak in nv50_mstm_del()
@@ -14,12 +14,13 @@ Fixes: f479c0ba4a17 ("drm/nouveau/kms/nv50: initial support for DP 1.2 multi-str
 Signed-off-by: Lyude Paul <lyude@redhat.com>
 Cc: <stable@vger.kernel.org> # v4.10+
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index 03e3ce9e6f28..b7fc471056ad 100644
+index c1e4aab9932e..0d0bfb0be247 100644
 --- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
 +++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -1264,6 +1264,7 @@ nv50_mstm_del(struct nv50_mstm **pmstm)
+@@ -1201,6 +1201,7 @@ nv50_mstm_del(struct nv50_mstm **pmstm)
  {
  	struct nv50_mstm *mstm = *pmstm;
  	if (mstm) {

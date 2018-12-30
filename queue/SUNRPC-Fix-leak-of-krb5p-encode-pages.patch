@@ -1,4 +1,4 @@
-From 8dae5398ab1ac107b1517e8195ed043d5f422bd0 Mon Sep 17 00:00:00 2001
+From dc3bcfa4e75f8ea95a5ee18c82ef3e3cd23ccf36 Mon Sep 17 00:00:00 2001
 From: Chuck Lever <chuck.lever@oracle.com>
 Date: Fri, 30 Nov 2018 15:39:57 -0500
 Subject: [PATCH] SUNRPC: Fix leak of krb5p encode pages
@@ -12,12 +12,13 @@ previously allocated memory.
 Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
 Cc: stable@kernel.org
 Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sunrpc/auth_gss/auth_gss.c b/net/sunrpc/auth_gss/auth_gss.c
-index 5d3f252659f1..ba765473d1f0 100644
+index be8f103d22fd..27e2b2230d03 100644
 --- a/net/sunrpc/auth_gss/auth_gss.c
 +++ b/net/sunrpc/auth_gss/auth_gss.c
-@@ -1791,6 +1791,7 @@ priv_release_snd_buf(struct rpc_rqst *rqstp)
+@@ -1736,6 +1736,7 @@ priv_release_snd_buf(struct rpc_rqst *rqstp)
  	for (i=0; i < rqstp->rq_enc_pages_num; i++)
  		__free_page(rqstp->rq_enc_pages[i]);
  	kfree(rqstp->rq_enc_pages);
@@ -25,7 +26,7 @@ index 5d3f252659f1..ba765473d1f0 100644
  }
  
  static int
-@@ -1799,6 +1800,9 @@ alloc_enc_pages(struct rpc_rqst *rqstp)
+@@ -1744,6 +1745,9 @@ alloc_enc_pages(struct rpc_rqst *rqstp)
  	struct xdr_buf *snd_buf = &rqstp->rq_snd_buf;
  	int first, last, i;
  

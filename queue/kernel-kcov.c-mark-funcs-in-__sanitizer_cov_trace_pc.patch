@@ -1,4 +1,4 @@
-From 903e8ff86753e6f327bb92166a0665e4ecb8e2e7 Mon Sep 17 00:00:00 2001
+From cc42ff50f79ed6777cd448e37f0c8b5143391024 Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Fri, 30 Nov 2018 14:10:05 -0800
 Subject: [PATCH] kernel/kcov.c: mark funcs in __sanitizer_cov_trace_pc() as
@@ -32,6 +32,7 @@ Cc: Dmitry Vyukov <dvyukov@google.com>
 Cc: Ingo Molnar <mingo@elte.hu>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/kcov.c b/kernel/kcov.c
 index 3ebd09efe72a..97959d7b77e2 100644

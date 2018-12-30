@@ -1,4 +1,4 @@
-From dd2f52d8991af9fe0928d59ec502ba52be7bc38d Mon Sep 17 00:00:00 2001
+From 6da6e9625eacb7ba2491265e48848dffb8ea94b3 Mon Sep 17 00:00:00 2001
 From: Peter Ujfalusi <peter.ujfalusi@ti.com>
 Date: Wed, 14 Nov 2018 13:06:21 +0200
 Subject: [PATCH] ASoC: omap-mcbsp: Fix latency value calculation for pm_qos
@@ -11,6 +11,7 @@ give us the time in usec
 Signed-off-by: Peter Ujfalusi <peter.ujfalusi@ti.com>
 Acked-by: Jarkko Nikula <jarkko.nikula@bitmer.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/omap/omap-mcbsp.c b/sound/soc/omap/omap-mcbsp.c
 index d0ebb6b9bfac..2d6decbfc99e 100644

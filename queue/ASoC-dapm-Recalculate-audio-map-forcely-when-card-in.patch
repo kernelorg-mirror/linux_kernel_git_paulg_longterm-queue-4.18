@@ -1,4 +1,4 @@
-From 882eab6c28d23a970ae73b7eb831b169a672d456 Mon Sep 17 00:00:00 2001
+From 968fe536aeb195162030de5cb74b32081593d06a Mon Sep 17 00:00:00 2001
 From: Tzung-Bi Shih <tzungbi@google.com>
 Date: Wed, 14 Nov 2018 17:06:13 +0800
 Subject: [PATCH] ASoC: dapm: Recalculate audio map forcely when card
@@ -36,12 +36,13 @@ To correct the state of audio map, recalculate the whole map forcely.
 
 Signed-off-by: Tzung-Bi Shih <tzungbi@google.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/soc-core.c b/sound/soc/soc-core.c
-index 6ddcf12bc030..b29d0f65611e 100644
+index 0b4896d411f9..89f8da52ddc6 100644
 --- a/sound/soc/soc-core.c
 +++ b/sound/soc/soc-core.c
-@@ -2131,6 +2131,7 @@ static int snd_soc_instantiate_card(struct snd_soc_card *card)
+@@ -2017,6 +2017,7 @@ static int snd_soc_instantiate_card(struct snd_soc_card *card)
  	}
  
  	card->instantiated = 1;

@@ -1,4 +1,4 @@
-From 35b827b6d06199841a83839e8bb69c0cd13a28be Mon Sep 17 00:00:00 2001
+From 7b1816d85611c2cb7d2e3725c7ae016ae232ce21 Mon Sep 17 00:00:00 2001
 From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 Date: Thu, 29 Nov 2018 14:45:39 +0100
 Subject: [PATCH] tun: forbid iface creation with rtnl ops
@@ -22,12 +22,13 @@ Fixes: f019a7a594d9 ("tun: Implement ip link del tunXXX")
 CC: Eric W. Biederman <ebiederm@xmission.com>
 Signed-off-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index e244f5d7512a..cf349e65a66b 100644
+index b69975c6d309..e06a4dec6b08 100644
 --- a/drivers/net/tun.c
 +++ b/drivers/net/tun.c
-@@ -2293,9 +2293,9 @@ static void tun_setup(struct net_device *dev)
+@@ -2308,9 +2308,9 @@ static void tun_setup(struct net_device *dev)
  static int tun_validate(struct nlattr *tb[], struct nlattr *data[],
  			struct netlink_ext_ack *extack)
  {

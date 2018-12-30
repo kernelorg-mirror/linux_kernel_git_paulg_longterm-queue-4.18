@@ -1,4 +1,4 @@
-From d57f9da890696af1484f4a47f7f123560197865a Mon Sep 17 00:00:00 2001
+From f4be13608831961374fa1c377f0c933b3cc4e97b Mon Sep 17 00:00:00 2001
 From: Damien Le Moal <damien.lemoal@wdc.com>
 Date: Fri, 30 Nov 2018 15:31:48 +0900
 Subject: [PATCH] dm zoned: Fix target BIO completion handling
@@ -35,9 +35,10 @@ Fixes: 3b1a94c88b79 ("dm zoned: drive-managed zoned block device target")
 Cc: stable@vger.kernel.org
 Signed-off-by: Damien Le Moal <damien.lemoal@wdc.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-zoned-target.c b/drivers/md/dm-zoned-target.c
-index 981154e59461..6af5babe6837 100644
+index fa36825c1eff..71d221d58182 100644
 --- a/drivers/md/dm-zoned-target.c
 +++ b/drivers/md/dm-zoned-target.c
 @@ -20,7 +20,6 @@ struct dmz_bioctx {
@@ -246,7 +247,7 @@ index 981154e59461..6af5babe6837 100644
   * Get zoned device information.
   */
  static int dmz_get_zoned_device(struct dm_target *ti, char *path)
-@@ -946,7 +901,6 @@ static struct target_type dmz_type = {
+@@ -947,7 +902,6 @@ static struct target_type dmz_type = {
  	.ctr		 = dmz_ctr,
  	.dtr		 = dmz_dtr,
  	.map		 = dmz_map,

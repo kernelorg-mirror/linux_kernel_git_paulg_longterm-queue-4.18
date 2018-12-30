@@ -1,4 +1,4 @@
-From f51ccf46217c28758b1f3b5bc0ccfc00eca658b2 Mon Sep 17 00:00:00 2001
+From 97e0aa60feb9693111774a3cba9e6532217ca0ee Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Tue, 4 Dec 2018 17:00:36 +0100
 Subject: [PATCH] USB: serial: console: fix reported terminal settings
@@ -36,12 +36,13 @@ Reported-by: Jarkko Nikula <jarkko.nikula@linux.intel.com>
 Tested-by: Jarkko Nikula <jarkko.nikula@linux.intel.com>
 Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index ee80dfbd5442..687250ec8032 100644
+index da45120d9453..e5dcaabe71b8 100644
 --- a/drivers/tty/tty_io.c
 +++ b/drivers/tty/tty_io.c
-@@ -1373,7 +1373,13 @@ struct tty_struct *tty_init_dev(struct tty_driver *driver, int idx)
+@@ -1381,7 +1381,13 @@ struct tty_struct *tty_init_dev(struct tty_driver *driver, int idx)
  	return ERR_PTR(retval);
  }
  
@@ -56,7 +57,7 @@ index ee80dfbd5442..687250ec8032 100644
  {
  	struct ktermios *tp;
  	int idx = tty->index;
-@@ -1392,6 +1398,7 @@ static void tty_free_termios(struct tty_struct *tty)
+@@ -1400,6 +1406,7 @@ static void tty_free_termios(struct tty_struct *tty)
  	}
  	*tp = tty->termios;
  }
@@ -64,7 +65,7 @@ index ee80dfbd5442..687250ec8032 100644
  
  /**
   *	tty_flush_works		-	flush all works of a tty/pty pair
-@@ -1491,7 +1498,7 @@ static void release_tty(struct tty_struct *tty, int idx)
+@@ -1499,7 +1506,7 @@ static void release_tty(struct tty_struct *tty, int idx)
  	WARN_ON(!mutex_is_locked(&tty_mutex));
  	if (tty->ops->shutdown)
  		tty->ops->shutdown(tty);
@@ -94,7 +95,7 @@ index 17940589c647..7d289302ff6c 100644
  		}
  		tty_port_set_initialized(&port->port, 1);
 diff --git a/include/linux/tty.h b/include/linux/tty.h
-index 414db2bce715..392138fe59b6 100644
+index c56e3978b00f..808fbfe86f85 100644
 --- a/include/linux/tty.h
 +++ b/include/linux/tty.h
 @@ -556,6 +556,7 @@ extern struct tty_struct *tty_init_dev(struct tty_driver *driver, int idx);

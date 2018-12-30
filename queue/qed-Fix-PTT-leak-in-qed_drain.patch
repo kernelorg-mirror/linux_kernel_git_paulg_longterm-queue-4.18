@@ -1,4 +1,4 @@
-From 9aaa4e8ba12972d674caeefbc5f88d83235dd697 Mon Sep 17 00:00:00 2001
+From fbbfba0453afc0c1817d923bbb44e6fda4e49d1e Mon Sep 17 00:00:00 2001
 From: Denis Bolotin <denis.bolotin@cavium.com>
 Date: Mon, 12 Nov 2018 12:50:20 +0200
 Subject: [PATCH] qed: Fix PTT leak in qed_drain()
@@ -10,12 +10,13 @@ Release PTT before entering error flow.
 Signed-off-by: Denis Bolotin <denis.bolotin@cavium.com>
 Signed-off-by: Michal Kalderon <michal.kalderon@cavium.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_main.c b/drivers/net/ethernet/qlogic/qed/qed_main.c
-index 35fd0db6a677..fff7f04d4525 100644
+index 758a9a5127fa..b665d65a5f5b 100644
 --- a/drivers/net/ethernet/qlogic/qed/qed_main.c
 +++ b/drivers/net/ethernet/qlogic/qed/qed_main.c
-@@ -1782,9 +1782,9 @@ static int qed_drain(struct qed_dev *cdev)
+@@ -1633,9 +1633,9 @@ static int qed_drain(struct qed_dev *cdev)
  			return -EBUSY;
  		}
  		rc = qed_mcp_drain(hwfn, ptt);

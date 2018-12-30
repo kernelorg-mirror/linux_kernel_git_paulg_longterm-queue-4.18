@@ -1,4 +1,4 @@
-From ce96a407adef126870b3f4a1b73529dd8aa80f49 Mon Sep 17 00:00:00 2001
+From d5067cddce00c299377d463f42f7c5fc276dce6a Mon Sep 17 00:00:00 2001
 From: Pan Bian <bianpan2016@163.com>
 Date: Fri, 30 Nov 2018 14:09:14 -0800
 Subject: [PATCH] hfs: do not free node before using
@@ -19,12 +19,13 @@ Cc: Ernesto A. Fernandez <ernesto.mnd.fernandez@gmail.com>
 Cc: Viacheslav Dubeyko <slava@dubeyko.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/hfs/btree.c b/fs/hfs/btree.c
-index 98b96ffb95ed..19017d296173 100644
+index 374b5688e29e..9bdff5e40626 100644
 --- a/fs/hfs/btree.c
 +++ b/fs/hfs/btree.c
-@@ -338,13 +338,14 @@ void hfs_bmap_free(struct hfs_bnode *node)
+@@ -329,13 +329,14 @@ void hfs_bmap_free(struct hfs_bnode *node)
  
  		nidx -= len * 8;
  		i = node->next;

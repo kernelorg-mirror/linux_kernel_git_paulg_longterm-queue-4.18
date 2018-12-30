@@ -1,4 +1,4 @@
-From 2189463dba3eac10d7264a40ede12fc1a3c06fb1 Mon Sep 17 00:00:00 2001
+From a90b95ba7639616fa6d40c970694f3426db2a6d8 Mon Sep 17 00:00:00 2001
 From: Robert Foss <robert.foss@collabora.com>
 Date: Mon, 5 Nov 2018 11:13:12 +0100
 Subject: [PATCH] drm/msm: Move fence put to where failure occurs
@@ -15,12 +15,13 @@ Reviewed-by: Chris Wilson <chris@chris-wilson.co.uk>
 Cc: stable@vger.kernel.org
 Signed-off-by: Rob Clark <robdclark@gmail.com>
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/msm/msm_gem_submit.c b/drivers/gpu/drm/msm/msm_gem_submit.c
-index 66673ea9bf6f..6942604ad9a8 100644
+index 7bd83e0afa97..c3ae7507d1c7 100644
 --- a/drivers/gpu/drm/msm/msm_gem_submit.c
 +++ b/drivers/gpu/drm/msm/msm_gem_submit.c
-@@ -413,7 +413,6 @@ int msm_ioctl_gem_submit(struct drm_device *dev, void *data,
+@@ -410,7 +410,6 @@ int msm_ioctl_gem_submit(struct drm_device *dev, void *data,
  	struct msm_file_private *ctx = file->driver_priv;
  	struct msm_gem_submit *submit;
  	struct msm_gpu *gpu = priv->gpu;
@@ -28,7 +29,7 @@ index 66673ea9bf6f..6942604ad9a8 100644
  	struct sync_file *sync_file = NULL;
  	struct msm_gpu_submitqueue *queue;
  	struct msm_ringbuffer *ring;
-@@ -446,6 +445,8 @@ int msm_ioctl_gem_submit(struct drm_device *dev, void *data,
+@@ -443,6 +442,8 @@ int msm_ioctl_gem_submit(struct drm_device *dev, void *data,
  	ring = gpu->rb[queue->prio];
  
  	if (args->flags & MSM_SUBMIT_FENCE_FD_IN) {
@@ -37,7 +38,7 @@ index 66673ea9bf6f..6942604ad9a8 100644
  		in_fence = sync_file_get_fence(args->fence_fd);
  
  		if (!in_fence)
-@@ -455,11 +456,13 @@ int msm_ioctl_gem_submit(struct drm_device *dev, void *data,
+@@ -452,11 +453,13 @@ int msm_ioctl_gem_submit(struct drm_device *dev, void *data,
  		 * Wait if the fence is from a foreign context, or if the fence
  		 * array contains any fence from a foreign context.
  		 */
@@ -55,7 +56,7 @@ index 66673ea9bf6f..6942604ad9a8 100644
  	}
  
  	ret = mutex_lock_interruptible(&dev->struct_mutex);
-@@ -585,8 +588,6 @@ int msm_ioctl_gem_submit(struct drm_device *dev, void *data,
+@@ -582,8 +585,6 @@ int msm_ioctl_gem_submit(struct drm_device *dev, void *data,
  	}
  
  out:

@@ -1,4 +1,4 @@
-From 3ccafba9c1a6afc1301ec80cf852740a4731fefc Mon Sep 17 00:00:00 2001
+From 80c08acd6c275938f84ec9190a2a8b386449475b Mon Sep 17 00:00:00 2001
 From: Adam Ford <aford173@gmail.com>
 Date: Sun, 28 Oct 2018 15:13:48 -0500
 Subject: [PATCH] ARM: dts: am3517: Fix pinmuxing for CD on MMC1
@@ -14,6 +14,7 @@ WP for MMC1") #kernel 4.18+
 
 Signed-off-by: Adam Ford <aford173@gmail.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/am3517-evm.dts b/arch/arm/boot/dts/am3517-evm.dts
 index 98aadb0f81c5..38cf5c9fa5a2 100644

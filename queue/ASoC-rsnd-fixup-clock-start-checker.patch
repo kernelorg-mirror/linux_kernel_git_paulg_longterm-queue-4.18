@@ -1,4 +1,4 @@
-From 3ee9a76a8c5a10e1bfb04b81db767c6d562ddaf3 Mon Sep 17 00:00:00 2001
+From 18c9781ddb46d07a8d107b128e34890be6054977 Mon Sep 17 00:00:00 2001
 From: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 Date: Wed, 31 Oct 2018 00:48:12 +0000
 Subject: [PATCH] ASoC: rsnd: fixup clock start checker
@@ -20,12 +20,13 @@ Reported-by: Yusuke Goda <yusuke.goda.sx@renesas.com>
 Signed-off-by: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 Tested-by: Yusuke Goda <yusuke.goda.sx@renesas.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/sh/rcar/ssi.c b/sound/soc/sh/rcar/ssi.c
-index fcb4df23248c..6ec78f3096dd 100644
+index c675058b908b..2523a4101c33 100644
 --- a/sound/soc/sh/rcar/ssi.c
 +++ b/sound/soc/sh/rcar/ssi.c
-@@ -306,7 +306,7 @@ static int rsnd_ssi_master_clk_start(struct rsnd_mod *mod,
+@@ -287,7 +287,7 @@ static int rsnd_ssi_master_clk_start(struct rsnd_mod *mod,
  	if (rsnd_ssi_is_multi_slave(mod, io))
  		return 0;
  

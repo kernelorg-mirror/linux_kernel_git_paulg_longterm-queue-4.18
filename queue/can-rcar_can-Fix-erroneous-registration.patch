@@ -1,4 +1,4 @@
-From 68c8d209cd4337da4fa04c672f0b62bb735969bc Mon Sep 17 00:00:00 2001
+From c4e097e9bfcad5b615948c017d8173f5c7bb359a Mon Sep 17 00:00:00 2001
 From: Fabrizio Castro <fabrizio.castro@bp.renesas.com>
 Date: Mon, 10 Sep 2018 11:43:13 +0100
 Subject: [PATCH] can: rcar_can: Fix erroneous registration
@@ -14,6 +14,7 @@ Signed-off-by: Fabrizio Castro <fabrizio.castro@bp.renesas.com>
 Signed-off-by: Chris Paterson <Chris.Paterson2@renesas.com>
 Reviewed-by: Simon Horman <horms+renesas@verge.net.au>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/rcar/rcar_can.c b/drivers/net/can/rcar/rcar_can.c
 index 11662f479e76..771a46083739 100644

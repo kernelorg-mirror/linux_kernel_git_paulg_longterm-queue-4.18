@@ -1,4 +1,4 @@
-From 6e34d358b24ffc40764eb3681164c79091765429 Mon Sep 17 00:00:00 2001
+From 5ac66a9e992e8bc73db3c0442f1772786c685f86 Mon Sep 17 00:00:00 2001
 From: Manu Gautam <mgautam@codeaurora.org>
 Date: Tue, 16 Oct 2018 12:52:06 +0530
 Subject: [PATCH] phy: qcom-qusb2: Use HSTX_TRIM fused value as is
@@ -15,9 +15,10 @@ Reviewed-by: Douglas Anderson <dianders@chromium.org>
 Reviewed-by: Stephen Boyd <swboyd@chromium.org>
 Acked-by: Vivek Gautam <vivek.gautam@codeaurora.org>
 Signed-off-by: Kishon Vijay Abraham I <kishon@ti.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/phy/qualcomm/phy-qcom-qusb2.c b/drivers/phy/qualcomm/phy-qcom-qusb2.c
-index 9ce531194f8a..a710118b00a8 100644
+index e70e425f26f5..9d6c88064158 100644
 --- a/drivers/phy/qualcomm/phy-qcom-qusb2.c
 +++ b/drivers/phy/qualcomm/phy-qcom-qusb2.c
 @@ -402,10 +402,10 @@ static void qusb2_phy_set_tune2_param(struct qusb2_phy *qphy)

@@ -1,4 +1,4 @@
-From e46daee53bb50bde38805f1823a182979724c229 Mon Sep 17 00:00:00 2001
+From 5a98c8c9c87e065519a9add4ca1d55e38eb0f346 Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Tue, 30 Oct 2018 22:12:56 +0100
 Subject: [PATCH] ARM: 8806/1: kprobes: Fix false positive with FORTIFY_SOURCE
@@ -21,6 +21,7 @@ Acked-by: Masami Hiramatsu <mhiramat@kernel.org>
 Tested-by: William Cohen <wcohen@redhat.com>
 Signed-off-by: Kees Cook <keescook@chromium.org>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/probes/kprobes/opt-arm.c b/arch/arm/probes/kprobes/opt-arm.c
 index b2aa9b32bff2..2c118a6ab358 100644

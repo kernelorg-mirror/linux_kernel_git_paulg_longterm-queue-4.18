@@ -1,4 +1,4 @@
-From c752cac9db1b0c469db7ba9d17af4ba708984db5 Mon Sep 17 00:00:00 2001
+From a026937975bde26681ed83c00623fe83b87353e8 Mon Sep 17 00:00:00 2001
 From: Yan-Hsuan Chuang <yhchuang@realtek.com>
 Date: Tue, 23 Oct 2018 11:24:44 +0800
 Subject: [PATCH] mac80211: fix GFP_KERNEL under tasklet context
@@ -14,12 +14,13 @@ Fixes: ff84e7bfe176 ("mac80211: Add support to notify ht/vht opmode modification
 Signed-off-by: Yan-Hsuan Chuang <yhchuang@realtek.com>
 ACKed-by: Larry Finger <Larry.Finger@lwfinger.net>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index 3bd3b5769797..a69ecfb212ed 100644
+index 3f80a5ca4050..0b7cd37c8771 100644
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -3063,7 +3063,7 @@ ieee80211_rx_h_action(struct ieee80211_rx_data *rx)
+@@ -2913,7 +2913,7 @@ ieee80211_rx_h_action(struct ieee80211_rx_data *rx)
  			cfg80211_sta_opmode_change_notify(sdata->dev,
  							  rx->sta->addr,
  							  &sta_opmode,
@@ -28,7 +29,7 @@ index 3bd3b5769797..a69ecfb212ed 100644
  			goto handled;
  		}
  		case WLAN_HT_ACTION_NOTIFY_CHANWIDTH: {
-@@ -3100,7 +3100,7 @@ ieee80211_rx_h_action(struct ieee80211_rx_data *rx)
+@@ -2950,7 +2950,7 @@ ieee80211_rx_h_action(struct ieee80211_rx_data *rx)
  			cfg80211_sta_opmode_change_notify(sdata->dev,
  							  rx->sta->addr,
  							  &sta_opmode,

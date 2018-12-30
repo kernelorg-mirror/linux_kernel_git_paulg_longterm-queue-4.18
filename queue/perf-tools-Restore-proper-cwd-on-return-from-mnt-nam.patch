@@ -1,4 +1,4 @@
-From b01c1f69c8660eaeab7d365cd570103c5c073a02 Mon Sep 17 00:00:00 2001
+From 701c41c45b55c852be4f8bfd7cff78c34aaa4bf5 Mon Sep 17 00:00:00 2001
 From: Jiri Olsa <jolsa@kernel.org>
 Date: Thu, 1 Nov 2018 18:00:01 +0100
 Subject: [PATCH] perf tools: Restore proper cwd on return from mnt namespace
@@ -39,6 +39,7 @@ Fixes: 843ff37bb59e ("perf symbols: Find symbols in different mount namespace")
 Link: http://lkml.kernel.org/r/20181101170001.30019-1-jolsa@kernel.org
 [ No need to check for NULL args for free(), use zfree() for struct members ]
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/namespaces.c b/tools/perf/util/namespaces.c
 index cf8bd123cf73..aed170bd4384 100644

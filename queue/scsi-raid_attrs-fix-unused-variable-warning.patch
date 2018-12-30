@@ -1,4 +1,4 @@
-From 0eeec01488da9b1403c8c29e73eacac8af9e4bf2 Mon Sep 17 00:00:00 2001
+From 6b1616dd89db29179432c16d1dfdc2a7a43b4cde Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Tue, 14 Aug 2018 00:27:10 +0200
 Subject: [PATCH] scsi: raid_attrs: fix unused variable warning
@@ -17,6 +17,7 @@ with a simpler IS_ENABLED() check.
 Fixes: fac829fdcaf4 ("[SCSI] raid_attrs: fix dependency problems")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/raid_class.c b/drivers/scsi/raid_class.c
 index ea88906d2cc5..5c3d6e1e0145 100644

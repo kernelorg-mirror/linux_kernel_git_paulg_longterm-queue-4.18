@@ -1,4 +1,4 @@
-From 8de456cf87ba863e028c4dd01bae44255ce3d835 Mon Sep 17 00:00:00 2001
+From 747261290ef3c74d097f4a3c0fd4c9c9befbadf3 Mon Sep 17 00:00:00 2001
 From: Qian Cai <cai@gmx.us>
 Date: Fri, 30 Nov 2018 14:09:48 -0800
 Subject: [PATCH] debugobjects: avoid recursive calls with kmemleak
@@ -34,9 +34,10 @@ Cc: Yang Shi <yang.shi@linux.alibaba.com>
 Cc: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/debugobjects.c b/lib/debugobjects.c
-index 70935ed91125..14afeeb7d6ef 100644
+index 24c1df0d7466..f80cef7568eb 100644
 --- a/lib/debugobjects.c
 +++ b/lib/debugobjects.c
 @@ -135,7 +135,6 @@ static void fill_pool(void)

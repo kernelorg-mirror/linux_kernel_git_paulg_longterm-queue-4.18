@@ -1,4 +1,4 @@
-From 76836fd354922ebe4798a64fda01f8dc6a8b0984 Mon Sep 17 00:00:00 2001
+From ed9ef9e37ff34ab618259a7424b9a1961b497f01 Mon Sep 17 00:00:00 2001
 From: Peter Ujfalusi <peter.ujfalusi@ti.com>
 Date: Wed, 14 Nov 2018 14:58:20 +0200
 Subject: [PATCH] ASoC: omap-abe-twl6040: Fix missing audio card caused by
@@ -32,9 +32,10 @@ probes.
 
 Signed-off-by: Peter Ujfalusi <peter.ujfalusi@ti.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/omap/omap-abe-twl6040.c b/sound/soc/omap/omap-abe-twl6040.c
-index d5ae9eb8c756..fed45b41f9d3 100644
+index 15ccbf479c96..d7ac847b2ad1 100644
 --- a/sound/soc/omap/omap-abe-twl6040.c
 +++ b/sound/soc/omap/omap-abe-twl6040.c
 @@ -36,6 +36,8 @@

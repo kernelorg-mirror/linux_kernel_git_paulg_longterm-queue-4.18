@@ -1,4 +1,4 @@
-From 78e7b15e17ac175e7eed9e21c6f92d03d3b0a6fa Mon Sep 17 00:00:00 2001
+From 4eae422b6d42fe43fcffdee5131cbeebd4d59045 Mon Sep 17 00:00:00 2001
 From: Radu Rendec <radu.rendec@gmail.com>
 Date: Tue, 27 Nov 2018 22:20:48 -0500
 Subject: [PATCH] powerpc/msi: Fix NULL pointer access in teardown code
@@ -30,6 +30,7 @@ Fixes: 6b2fd7efeb88 ("PCI/MSI/PPC: Remove arch_msi_check_device()")
 Cc: stable@vger.kernel.org # v3.18+
 Signed-off-by: Radu Rendec <radu.rendec@gmail.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/msi.c b/arch/powerpc/kernel/msi.c
 index dab616a33b8d..f2197654be07 100644

@@ -1,4 +1,4 @@
-From bf3d6afbb234156749b640b6c50f714967a85964 Mon Sep 17 00:00:00 2001
+From 34edd83798fbbf87ac4f929a427e016baf9196f1 Mon Sep 17 00:00:00 2001
 From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 Date: Fri, 30 Nov 2018 14:54:09 +1100
 Subject: [PATCH] powerpc: Look for "stdout-path" when setting up legacy
@@ -19,6 +19,7 @@ Cc: stable@vger.kernel.org # v4.17+
 Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 Reviewed-by: Rob Herring <robh@kernel.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/legacy_serial.c b/arch/powerpc/kernel/legacy_serial.c
 index 33b34a58fc62..5b9dce17f0c9 100644

@@ -1,4 +1,4 @@
-From 5c21e8100dfd57c806e833ae905e26efbb87840f Mon Sep 17 00:00:00 2001
+From 69975cc52f17f8a9a90f6c7a3d02e66cc849a7dd Mon Sep 17 00:00:00 2001
 From: Ben Greear <greearb@candelatech.com>
 Date: Tue, 23 Oct 2018 13:36:52 -0700
 Subject: [PATCH] mac80211: Clear beacon_int in ieee80211_do_stop
@@ -22,9 +22,10 @@ reconfigure vap2 to have beacon-int 100 and start it.
 Cc: stable@vger.kernel.org
 Signed-off-by: Ben Greear <greearb@candelatech.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/iface.c b/net/mac80211/iface.c
-index 5836ddeac9e3..5f3c81e705c7 100644
+index 5d22c058ae23..d5392b4e9f1b 100644
 --- a/net/mac80211/iface.c
 +++ b/net/mac80211/iface.c
 @@ -1015,6 +1015,8 @@ static void ieee80211_do_stop(struct ieee80211_sub_if_data *sdata,

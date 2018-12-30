@@ -1,4 +1,4 @@
-From 3deef52ce10514ccdebba8e8ab85f9cebd0eb3f7 Mon Sep 17 00:00:00 2001
+From ee9d3f97abf4545f30ebc0cb18fd3e2833f682a8 Mon Sep 17 00:00:00 2001
 From: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Date: Thu, 29 Nov 2018 08:57:37 +0000
 Subject: [PATCH] ALSA: hda: Add support for AMD Stoney Ridge
@@ -11,12 +11,13 @@ save some power drain.
 Signed-off-by: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/hda_intel.c b/sound/pci/hda/hda_intel.c
-index 0bbdf1a01e76..76f03abd15ab 100644
+index fff050cc2cb3..db05c7e59a37 100644
 --- a/sound/pci/hda/hda_intel.c
 +++ b/sound/pci/hda/hda_intel.c
-@@ -2498,6 +2498,10 @@ static const struct pci_device_id azx_ids[] = {
+@@ -2544,6 +2544,10 @@ static const struct pci_device_id azx_ids[] = {
  	/* AMD Hudson */
  	{ PCI_DEVICE(0x1022, 0x780d),
  	  .driver_data = AZX_DRIVER_GENERIC | AZX_DCAPS_PRESET_ATI_SB },

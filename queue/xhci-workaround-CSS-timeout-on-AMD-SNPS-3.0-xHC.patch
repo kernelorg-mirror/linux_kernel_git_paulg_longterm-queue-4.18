@@ -1,4 +1,4 @@
-From 4a5250ced5abb8946c68e8ed868491f6fb6e3991 Mon Sep 17 00:00:00 2001
+From a87d67e991443a8f5bd89ea9f270acaecf74dc91 Mon Sep 17 00:00:00 2001
 From: Sandeep Singh <sandeep.singh@amd.com>
 Date: Wed, 5 Dec 2018 14:22:38 +0200
 Subject: [PATCH] xhci: workaround CSS timeout on AMD SNPS 3.0 xHC
@@ -24,6 +24,7 @@ Cc: <stable@vger.kernel.org>
 Tested-by: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
 index beeda27b3789..09bf6b4b741b 100644

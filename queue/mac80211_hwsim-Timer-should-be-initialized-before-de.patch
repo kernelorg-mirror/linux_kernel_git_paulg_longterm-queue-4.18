@@ -1,4 +1,4 @@
-From a1881c9b8a1edef0a5ae1d5c1b61406fe3402114 Mon Sep 17 00:00:00 2001
+From 346cea8074e30614b38077801b42ea242affb252 Mon Sep 17 00:00:00 2001
 From: Vasyl Vavrychuk <vasyl.vavrychuk@globallogic.com>
 Date: Thu, 18 Oct 2018 01:02:12 +0300
 Subject: [PATCH] mac80211_hwsim: Timer should be initialized before device
@@ -21,12 +21,13 @@ NULL pointer dereference:
 Cc: stable@vger.kernel.org
 Signed-off-by: Vasyl Vavrychuk <vasyl.vavrychuk@globallogic.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/mac80211_hwsim.c b/drivers/net/wireless/mac80211_hwsim.c
-index 07f958c63334..d1464e3e1be2 100644
+index 58dd217811c8..1eb2f4727bc5 100644
 --- a/drivers/net/wireless/mac80211_hwsim.c
 +++ b/drivers/net/wireless/mac80211_hwsim.c
-@@ -2884,6 +2884,10 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
+@@ -2766,6 +2766,10 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
  
  	wiphy_ext_feature_set(hw->wiphy, NL80211_EXT_FEATURE_CQM_RSSI_LIST);
  
@@ -37,7 +38,7 @@ index 07f958c63334..d1464e3e1be2 100644
  	err = ieee80211_register_hw(hw);
  	if (err < 0) {
  		pr_debug("mac80211_hwsim: ieee80211_register_hw failed (%d)\n",
-@@ -2908,10 +2912,6 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
+@@ -2790,10 +2794,6 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
  				    data->debugfs,
  				    data, &hwsim_simulate_radar);
  

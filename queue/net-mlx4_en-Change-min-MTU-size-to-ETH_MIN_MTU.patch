@@ -1,4 +1,4 @@
-From 24be19e47779d604d1492c114459dca9a92acf78 Mon Sep 17 00:00:00 2001
+From 4f84e76b5c7eaa40e0de235e8d1603529acef339 Mon Sep 17 00:00:00 2001
 From: Eran Ben Elisha <eranbe@mellanox.com>
 Date: Sun, 2 Dec 2018 14:34:36 +0200
 Subject: [PATCH] net/mlx4_en: Change min MTU size to ETH_MIN_MTU
@@ -13,12 +13,13 @@ Fixes: b80f71f5816f ("ethernet/mellanox: use core min/max MTU checking")
 Signed-off-by: Eran Ben Elisha <eranbe@mellanox.com>
 Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/en_netdev.c b/drivers/net/ethernet/mellanox/mlx4/en_netdev.c
-index b744cd49a785..6b88881b8e35 100644
+index 65eb06e017e4..c65e72009f62 100644
 --- a/drivers/net/ethernet/mellanox/mlx4/en_netdev.c
 +++ b/drivers/net/ethernet/mellanox/mlx4/en_netdev.c
-@@ -3493,8 +3493,8 @@ int mlx4_en_init_netdev(struct mlx4_en_dev *mdev, int port,
+@@ -3515,8 +3515,8 @@ int mlx4_en_init_netdev(struct mlx4_en_dev *mdev, int port,
  		dev->gso_partial_features = NETIF_F_GSO_UDP_TUNNEL_CSUM;
  	}
  
@@ -30,7 +31,7 @@ index b744cd49a785..6b88881b8e35 100644
  
  	mdev->pndev[port] = dev;
 diff --git a/drivers/net/ethernet/mellanox/mlx4/mlx4_en.h b/drivers/net/ethernet/mellanox/mlx4/mlx4_en.h
-index 485d856546c6..8137454e2534 100644
+index ace6545f82e6..3a80aa926f94 100644
 --- a/drivers/net/ethernet/mellanox/mlx4/mlx4_en.h
 +++ b/drivers/net/ethernet/mellanox/mlx4/mlx4_en.h
 @@ -161,7 +161,6 @@

@@ -1,4 +1,4 @@
-From 24a6d2dd263bc910de018c78d1148b3e33b94512 Mon Sep 17 00:00:00 2001
+From 59e9698e26e31b901e9ca57acb5437b49ad7cb3a Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Mon, 26 Nov 2018 15:07:16 +0100
 Subject: [PATCH] net: thunderx: fix NULL pointer dereference in nic_remove
@@ -58,6 +58,7 @@ $rmmod nicpf
 Fixes: 4863dea3fab0 ("net: Adding support for Cavium ThunderX network controller")
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cavium/thunder/nic_main.c b/drivers/net/ethernet/cavium/thunder/nic_main.c
 index 55af04fa03a7..6c8dcb65ff03 100644

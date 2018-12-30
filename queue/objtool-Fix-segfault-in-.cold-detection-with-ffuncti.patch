@@ -1,4 +1,4 @@
-From 22566c1603030f0a036ad564634b064ad1a55db2 Mon Sep 17 00:00:00 2001
+From 917117943c37f6d0979a4a8b36643c162a7c2493 Mon Sep 17 00:00:00 2001
 From: Artem Savkov <asavkov@redhat.com>
 Date: Tue, 20 Nov 2018 11:52:16 -0600
 Subject: [PATCH] objtool: Fix segfault in .cold detection with
@@ -25,9 +25,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Fixes: 13810435b9a7 ("objtool: Support GCC 8's cold subfunctions")
 Link: http://lkml.kernel.org/r/910abd6b5a4945130fd44f787c24e07b9e07c8da.1542736240.git.jpoimboe@redhat.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
-index e7a7ac40e045..b8f3cca8e58b 100644
+index a6f543e0b387..b75d004f6482 100644
 --- a/tools/objtool/elf.c
 +++ b/tools/objtool/elf.c
 @@ -31,6 +31,8 @@

@@ -1,4 +1,4 @@
-From a538e3ff9dabcdf6c3f477a373c629213d1c3066 Mon Sep 17 00:00:00 2001
+From dae9555cd300377c071322dbf7a52a1a27d87aef Mon Sep 17 00:00:00 2001
 From: Jeff Moyer <jmoyer@redhat.com>
 Date: Tue, 11 Dec 2018 12:37:49 -0500
 Subject: [PATCH] aio: fix spectre gadget in lookup_ioctx
@@ -14,12 +14,13 @@ Reported-by: Matthew Wilcox <willy@infradead.org>
 Reported-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Jeff Moyer <jmoyer@redhat.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/aio.c b/fs/aio.c
-index 301e6314183b..20c07664314a 100644
+index fd55739ffa23..1beab81329d7 100644
 --- a/fs/aio.c
 +++ b/fs/aio.c
-@@ -45,6 +45,7 @@
+@@ -43,6 +43,7 @@
  
  #include <asm/kmap_types.h>
  #include <linux/uaccess.h>
@@ -27,7 +28,7 @@ index 301e6314183b..20c07664314a 100644
  
  #include "internal.h"
  
-@@ -1038,6 +1039,7 @@ static struct kioctx *lookup_ioctx(unsigned long ctx_id)
+@@ -1039,6 +1040,7 @@ static struct kioctx *lookup_ioctx(unsigned long ctx_id)
  	if (!table || id >= table->nr)
  		goto out;
  

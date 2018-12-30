@@ -1,4 +1,4 @@
-From e4c39f7926b4de355f7df75651d75003806aae09 Mon Sep 17 00:00:00 2001
+From f6b1ec10427733b45fcebd7c52498bf87e487d65 Mon Sep 17 00:00:00 2001
 From: Yunjian Wang <wangyunjian@huawei.com>
 Date: Tue, 6 Nov 2018 16:27:12 +0800
 Subject: [PATCH] igb: fix uninitialized variables
@@ -10,6 +10,7 @@ This patch fixes the variable 'phy_word' may be used uninitialized.
 Signed-off-by: Yunjian Wang <wangyunjian@huawei.com>
 Tested-by: Aaron Brown <aaron.f.brown@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/igb/e1000_i210.c b/drivers/net/ethernet/intel/igb/e1000_i210.c
 index c54ebedca6da..c393cb2c0f16 100644

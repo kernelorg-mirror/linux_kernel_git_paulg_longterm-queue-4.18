@@ -1,4 +1,4 @@
-From 0472bf06c6fd33c1a18aaead4c8f91e5a03d8d7b Mon Sep 17 00:00:00 2001
+From f779b8261b4bd71187a61779651ba88da4909496 Mon Sep 17 00:00:00 2001
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 Date: Wed, 5 Dec 2018 14:22:39 +0200
 Subject: [PATCH] xhci: Prevent U1/U2 link pm states if exit latency is too
@@ -21,9 +21,10 @@ internal scheduling, and new devices may fail to enumerate with a
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index c20b85e28d81..dae3be1b9c8f 100644
+index 4fe0d4853805..fb8deed60392 100644
 --- a/drivers/usb/host/xhci.c
 +++ b/drivers/usb/host/xhci.c
 @@ -4514,6 +4514,14 @@ static u16 xhci_calculate_u1_timeout(struct xhci_hcd *xhci,

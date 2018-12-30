@@ -1,4 +1,4 @@
-From a6c66d6a08b88cc10aca9d3f65cfae31e7652a99 Mon Sep 17 00:00:00 2001
+From 6c3f7108f6be205b5abdeb8fdae8b0ac61445183 Mon Sep 17 00:00:00 2001
 From: Selvin Xavier <selvin.xavier@broadcom.com>
 Date: Wed, 21 Nov 2018 00:05:01 -0800
 Subject: [PATCH] RDMA/bnxt_re: Avoid accessing the device structure after it
@@ -45,12 +45,13 @@ Avoid accessing the device structure once it is freed.
 Fixes: 497158aa5f52 ("RDMA/bnxt_re: Fix the ib_reg failure cleanup")
 Signed-off-by: Selvin Xavier <selvin.xavier@broadcom.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/bnxt_re/main.c b/drivers/infiniband/hw/bnxt_re/main.c
-index bd5ded5809f5..77f095e5fbe3 100644
+index 85cd1a3593d6..16a3c941a91e 100644
 --- a/drivers/infiniband/hw/bnxt_re/main.c
 +++ b/drivers/infiniband/hw/bnxt_re/main.c
-@@ -1467,6 +1467,7 @@ static void bnxt_re_task(struct work_struct *work)
+@@ -1461,6 +1461,7 @@ static void bnxt_re_task(struct work_struct *work)
  				"Failed to register with IB: %#x", rc);
  			bnxt_re_remove_one(rdev);
  			bnxt_re_dev_unreg(rdev);
@@ -58,7 +59,7 @@ index bd5ded5809f5..77f095e5fbe3 100644
  		}
  		break;
  	case NETDEV_UP:
-@@ -1490,6 +1491,7 @@ static void bnxt_re_task(struct work_struct *work)
+@@ -1484,6 +1485,7 @@ static void bnxt_re_task(struct work_struct *work)
  	}
  	smp_mb__before_atomic();
  	atomic_dec(&rdev->sched_count);

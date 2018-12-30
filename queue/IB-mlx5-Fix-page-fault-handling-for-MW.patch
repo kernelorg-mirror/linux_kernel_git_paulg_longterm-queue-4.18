@@ -1,4 +1,4 @@
-From 75b7b86bdb0df37e08e44b6c1f99010967f81944 Mon Sep 17 00:00:00 2001
+From bf7a0064c35c48f9ce0b2ed49633059353ed40a2 Mon Sep 17 00:00:00 2001
 From: Artemy Kovalyov <artemyko@mellanox.com>
 Date: Sun, 25 Nov 2018 20:34:26 +0200
 Subject: [PATCH] IB/mlx5: Fix page fault handling for MW
@@ -18,12 +18,13 @@ Signed-off-by: Artemy Kovalyov <artemyko@mellanox.com>
 Signed-off-by: Moni Shoua <monis@mellanox.com>
 Signed-off-by: Leon Romanovsky <leonro@mellanox.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/mlx5/odp.c b/drivers/infiniband/hw/mlx5/odp.c
-index 2a0743808bd8..b711a0f3aa35 100644
+index f1a87a690a4c..82e09fb7b629 100644
 --- a/drivers/infiniband/hw/mlx5/odp.c
 +++ b/drivers/infiniband/hw/mlx5/odp.c
-@@ -743,6 +743,7 @@ static int pagefault_single_data_segment(struct mlx5_ib_dev *dev,
+@@ -724,6 +724,7 @@ static int pagefault_single_data_segment(struct mlx5_ib_dev *dev,
  			head = frame;
  
  			bcnt -= frame->bcnt;

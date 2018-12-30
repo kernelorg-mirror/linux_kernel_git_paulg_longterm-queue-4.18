@@ -1,4 +1,4 @@
-From a44f7cb937321d4961bfc8f28912126b06e701c5 Mon Sep 17 00:00:00 2001
+From f2d962db96dc6aaff144adcfaf0e8074396ed171 Mon Sep 17 00:00:00 2001
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Date: Mon, 26 Nov 2018 14:38:13 +0100
 Subject: [PATCH] mmc: core: use mrq->sbc when sending CMD23 for RPMB
@@ -31,9 +31,10 @@ Reviewed-by: Avri Altman <avri.altman@wdc.com>
 Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/core/block.c b/drivers/mmc/core/block.c
-index c35b5b08bb33..111934838da2 100644
+index e201ccb3fda4..f6755b86eba2 100644
 --- a/drivers/mmc/core/block.c
 +++ b/drivers/mmc/core/block.c
 @@ -472,7 +472,7 @@ static int ioctl_do_sanitize(struct mmc_card *card)

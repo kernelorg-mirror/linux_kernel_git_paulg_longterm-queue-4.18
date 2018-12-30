@@ -1,4 +1,4 @@
-From c44c749d3b6fdfca39002e7e48e03fe9f9fe37a3 Mon Sep 17 00:00:00 2001
+From 9f21228bd11c8f1c8c05bb94b961db3c3966158f Mon Sep 17 00:00:00 2001
 From: Yangtao Li <tiny.windzz@gmail.com>
 Date: Thu, 22 Nov 2018 07:34:41 -0500
 Subject: [PATCH] net: amd: add missing of_node_put()
@@ -11,9 +11,10 @@ This place doesn't do that, so fix it.
 
 Signed-off-by: Yangtao Li <tiny.windzz@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/amd/sunlance.c b/drivers/net/ethernet/amd/sunlance.c
-index b4fc0ed5bce8..9d4899826823 100644
+index cdd7a611479b..19f89d9b1781 100644
 --- a/drivers/net/ethernet/amd/sunlance.c
 +++ b/drivers/net/ethernet/amd/sunlance.c
 @@ -1419,7 +1419,7 @@ static int sparc_lance_probe_one(struct platform_device *op,

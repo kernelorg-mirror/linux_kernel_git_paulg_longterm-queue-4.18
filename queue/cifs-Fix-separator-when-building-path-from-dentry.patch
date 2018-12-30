@@ -1,4 +1,4 @@
-From c988de29ca161823db6a7125e803d597ef75b49c Mon Sep 17 00:00:00 2001
+From 962312b8d062a6c1cd92af10bc6d8dcfea6220fd Mon Sep 17 00:00:00 2001
 From: Paulo Alcantara <palcantara@suse.com>
 Date: Thu, 15 Nov 2018 15:20:52 +0100
 Subject: [PATCH] cifs: Fix separator when building path from dentry
@@ -13,9 +13,10 @@ Signed-off-by: Paulo Alcantara <palcantara@suse.com>
 Reviewed-by: Aurelien Aptel <aaptel@suse.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 CC: Stable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/dir.c b/fs/cifs/dir.c
-index 3713d22b95a7..907e85d65bb4 100644
+index ddae52bd1993..f08b83359009 100644
 --- a/fs/cifs/dir.c
 +++ b/fs/cifs/dir.c
 @@ -174,7 +174,7 @@ build_path_from_dentry_optional_prefix(struct dentry *direntry, bool prefix)

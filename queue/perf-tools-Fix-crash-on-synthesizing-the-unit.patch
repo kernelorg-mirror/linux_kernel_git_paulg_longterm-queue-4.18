@@ -1,4 +1,4 @@
-From fb50c09e923870a358d68b0d58891bd145b8d7c7 Mon Sep 17 00:00:00 2001
+From c13a6be760f0993af2eaf44516f85f391361141b Mon Sep 17 00:00:00 2001
 From: Jiri Olsa <jolsa@kernel.org>
 Date: Mon, 12 Nov 2018 14:00:12 +0100
 Subject: [PATCH] perf tools: Fix crash on synthesizing the unit
@@ -36,6 +36,7 @@ Bugzilla: https://bugzilla.kernel.org/show_bug.cgi?id=201477
 Fixes: bfd8f72c2778 ("perf record: Synthesize unit/scale/... in event update")
 Link: http://lkml.kernel.org/r/20181112130012.5424-1-jolsa@kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/tests/attr/base-record b/tools/perf/tests/attr/base-record
 index 37940665f736..efd0157b9d22 100644
@@ -51,10 +52,10 @@ index 37940665f736..efd0157b9d22 100644
  inherit=1
  pinned=0
 diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-index d37bb1566cd9..dbc0466db368 100644
+index ffc76fdd423e..1eec16b0843d 100644
 --- a/tools/perf/util/evsel.c
 +++ b/tools/perf/util/evsel.c
-@@ -1092,7 +1092,7 @@ void perf_evsel__config(struct perf_evsel *evsel, struct record_opts *opts,
+@@ -1077,7 +1077,7 @@ void perf_evsel__config(struct perf_evsel *evsel, struct record_opts *opts,
  		attr->exclude_user   = 1;
  	}
  

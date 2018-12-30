@@ -1,4 +1,4 @@
-From 9a24ce5b66f9c8190d63b15f4473600db4935f1f Mon Sep 17 00:00:00 2001
+From 64a566450b747cf2597b72e1a60a4bdf4226470d Mon Sep 17 00:00:00 2001
 From: Kiran Kumar Modukuri <kiran.modukuri@gmail.com>
 Date: Mon, 24 Sep 2018 12:02:39 +1000
 Subject: [PATCH] cachefiles: Fix page leak in cachefiles_read_backing_file
@@ -51,6 +51,7 @@ Signed-off-by: Kiran Kumar Modukuri <kiran.modukuri@gmail.com>
 [dja: forward ported to current upstream]
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 Signed-off-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cachefiles/rdwr.c b/fs/cachefiles/rdwr.c
 index 40f7595aad10..db233588a69a 100644

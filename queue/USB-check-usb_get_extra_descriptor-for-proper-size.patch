@@ -1,4 +1,4 @@
-From 704620afc70cf47abb9d6a1a57f3825d2bca49cf Mon Sep 17 00:00:00 2001
+From 58bb260aebb8e83525d612a0d30036a9271ff37e Mon Sep 17 00:00:00 2001
 From: Mathias Payer <mathias.payer@nebelwelt.net>
 Date: Wed, 5 Dec 2018 21:19:59 +0100
 Subject: [PATCH] USB: check usb_get_extra_descriptor for proper size
@@ -17,12 +17,13 @@ Signed-off-by: Mathias Payer <mathias.payer@nebelwelt.net>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: stable <stable@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 528664059a12..f76b2e0aba9d 100644
+index a92f247a5c8e..3d6d191c6d98 100644
 --- a/drivers/usb/core/hub.c
 +++ b/drivers/usb/core/hub.c
-@@ -2251,7 +2251,7 @@ static int usb_enumerate_device_otg(struct usb_device *udev)
+@@ -2250,7 +2250,7 @@ static int usb_enumerate_device_otg(struct usb_device *udev)
  		/* descriptor may appear anywhere in config */
  		err = __usb_get_extra_descriptor(udev->rawdescriptors[0],
  				le16_to_cpu(udev->config[0].desc.wTotalLength),

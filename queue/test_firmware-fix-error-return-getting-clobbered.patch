@@ -1,4 +1,4 @@
-From 8bb0a88600f0267cfcc245d34f8c4abe8c282713 Mon Sep 17 00:00:00 2001
+From a1f4f1af574812c93893cb1e8cbb3a7adffdbcfc Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Fri, 19 Oct 2018 13:58:01 +0100
 Subject: [PATCH] test_firmware: fix error return getting clobbered
@@ -16,6 +16,7 @@ Detected by CoverityScan, CID#1453465 ("Unused value")
 Fixes: c92316bf8e94 ("test_firmware: add batched firmware tests")
 Signed-off-by: Colin Ian King <colin.king@canonical.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/test_firmware.c b/lib/test_firmware.c
 index b984806d7d7b..7cab9a9869ac 100644

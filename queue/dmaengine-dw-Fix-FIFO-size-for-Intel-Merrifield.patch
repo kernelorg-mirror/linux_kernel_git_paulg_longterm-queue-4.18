@@ -1,4 +1,4 @@
-From ffe843b18211301ad25893eba09f402c19d12304 Mon Sep 17 00:00:00 2001
+From 6b4e75d31ab6189ac3a3f0f5589cb2aa35afdfdf Mon Sep 17 00:00:00 2001
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Date: Wed, 5 Dec 2018 18:33:59 +0200
 Subject: [PATCH] dmaengine: dw: Fix FIFO size for Intel Merrifield
@@ -17,12 +17,13 @@ Fixes: 199244d69458 ("dmaengine: dw: add support of iDMA 32-bit hardware")
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/dw/core.c b/drivers/dma/dw/core.c
-index d0c3e50b39fb..1fc488e90f36 100644
+index f43e6dafe446..0f389e008ce6 100644
 --- a/drivers/dma/dw/core.c
 +++ b/drivers/dma/dw/core.c
-@@ -1059,12 +1059,12 @@ static void dwc_issue_pending(struct dma_chan *chan)
+@@ -1064,12 +1064,12 @@ static void dwc_issue_pending(struct dma_chan *chan)
  /*
   * Program FIFO size of channels.
   *
@@ -37,7 +38,7 @@ index d0c3e50b39fb..1fc488e90f36 100644
  		    IDMA32C_FP_UPDATE;
  	u64 fifo_partition = 0;
  
-@@ -1077,7 +1077,7 @@ static void idma32_fifo_partition(struct dw_dma *dw)
+@@ -1082,7 +1082,7 @@ static void idma32_fifo_partition(struct dw_dma *dw)
  	/* Fill FIFO_PARTITION high bits (Channels 2..3, 6..7) */
  	fifo_partition |= value << 32;
  

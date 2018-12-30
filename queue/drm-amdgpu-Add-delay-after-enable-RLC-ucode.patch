@@ -1,4 +1,4 @@
-From ad97d9de45835b6a0f71983b0ae0cffd7306730a Mon Sep 17 00:00:00 2001
+From 5fd3159dde90e6be4eb4155c3003d93c2333d5bc Mon Sep 17 00:00:00 2001
 From: shaoyunl <shaoyun.liu@amd.com>
 Date: Thu, 22 Nov 2018 11:45:24 -0500
 Subject: [PATCH] drm/amdgpu: Add delay after enable RLC ucode
@@ -18,12 +18,13 @@ which requires more cycles to setup more registers than normal
 Signed-off-by: shaoyunl <shaoyun.liu@amd.com>
 Acked-by: Felix Kuehling <Felix.Kuehling@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-index 6d7baf59d6e1..21363b2b2ee5 100644
+index 8f0ac805ecd2..523e47f740a8 100644
 --- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
 +++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-@@ -2440,12 +2440,13 @@ static void gfx_v9_0_rlc_start(struct amdgpu_device *adev)
+@@ -2189,12 +2189,13 @@ static void gfx_v9_0_rlc_start(struct amdgpu_device *adev)
  #endif
  
  	WREG32_FIELD15(GC, 0, RLC_CNTL, RLC_ENABLE_F32, 1);

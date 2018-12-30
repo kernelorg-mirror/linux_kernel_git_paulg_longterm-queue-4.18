@@ -1,4 +1,4 @@
-From 508b09046c0f21678652fb66fd1e9959d55591d2 Mon Sep 17 00:00:00 2001
+From a4a5769716c07d0e6c3e8182a4ec598efb44a8b1 Mon Sep 17 00:00:00 2001
 From: Alin Nastac <alin.nastac@gmail.com>
 Date: Wed, 21 Nov 2018 14:00:30 +0100
 Subject: [PATCH] netfilter: ipv6: Preserve link scope traffic original oif
@@ -16,12 +16,13 @@ ip6_route_me_harder is called.
 
 Signed-off-by: Alin Nastac <alin.nastac@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/netfilter.c b/net/ipv6/netfilter.c
-index 5ae8e1c51079..8b075f0bc351 100644
+index 531d6957af36..c698a052b354 100644
 --- a/net/ipv6/netfilter.c
 +++ b/net/ipv6/netfilter.c
-@@ -24,7 +24,8 @@ int ip6_route_me_harder(struct net *net, struct sk_buff *skb)
+@@ -25,7 +25,8 @@ int ip6_route_me_harder(struct net *net, struct sk_buff *skb)
  	unsigned int hh_len;
  	struct dst_entry *dst;
  	struct flowi6 fl6 = {

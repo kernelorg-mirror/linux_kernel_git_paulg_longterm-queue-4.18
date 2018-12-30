@@ -1,4 +1,4 @@
-From db2039fcfd5754d15986340152e4503737f68f8d Mon Sep 17 00:00:00 2001
+From 3ecf3bb3becedd3c6503d992622da63743bd1a14 Mon Sep 17 00:00:00 2001
 From: Faiz Abbas <faiz_abbas@ti.com>
 Date: Wed, 21 Nov 2018 16:03:55 +0530
 Subject: [PATCH] mmc: sdhci-omap: Fix DCRC error handling during tuning
@@ -16,6 +16,7 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Faiz Abbas <faiz_abbas@ti.com>
 Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-omap.c b/drivers/mmc/host/sdhci-omap.c
 index 88347ce78f23..d264391616f9 100644

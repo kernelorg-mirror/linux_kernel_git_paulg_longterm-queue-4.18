@@ -1,4 +1,4 @@
-From 357157974f2704df723e890b968a73aa94f36a5a Mon Sep 17 00:00:00 2001
+From 73bab800da7f02b2ac6206196497df3540aaf5e5 Mon Sep 17 00:00:00 2001
 From: Edward Cree <ecree@solarflare.com>
 Date: Fri, 16 Nov 2018 12:00:07 +0000
 Subject: [PATCH] bpf: fix off-by-one error in adjust_subprog_starts
@@ -15,6 +15,7 @@ Reported-by: syzbot+4fc427c7af994b0948be@syzkaller.appspotmail.com
 Signed-off-by: Edward Cree <ecree@solarflare.com>
 Acked-by: Yonghong Song <yhs@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
 index d565ec6af97c..87a8ecb59a85 100644

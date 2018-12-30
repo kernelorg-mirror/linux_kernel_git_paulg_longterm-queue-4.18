@@ -1,4 +1,4 @@
-From 33bf5519ae5dd356b182a94e3622f42860274a38 Mon Sep 17 00:00:00 2001
+From 274131bba7846b08f5ea1efd7fb0d77981b1cd96 Mon Sep 17 00:00:00 2001
 From: Olof Johansson <olof@lixom.net>
 Date: Fri, 16 Nov 2018 19:43:27 -0800
 Subject: [PATCH] mtd: rawnand: qcom: Namespace prefix some commands
@@ -22,12 +22,13 @@ Caught by riscv allmodconfig.
 Signed-off-by: Olof Johansson <olof@lixom.net>
 Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
 Signed-off-by: Boris Brezillon <boris.brezillon@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mtd/nand/raw/qcom_nandc.c b/drivers/mtd/nand/raw/qcom_nandc.c
-index ef75dfa62a4f..699d3cf49c6d 100644
+index 49b4e70fefe7..bbc499354270 100644
 --- a/drivers/mtd/nand/raw/qcom_nandc.c
 +++ b/drivers/mtd/nand/raw/qcom_nandc.c
-@@ -150,15 +150,15 @@
+@@ -151,15 +151,15 @@
  #define	NAND_VERSION_MINOR_SHIFT	16
  
  /* NAND OP_CMDs */
@@ -67,7 +68,7 @@ index ef75dfa62a4f..699d3cf49c6d 100644
  	}
  
  	if (host->use_ecc) {
-@@ -1170,7 +1170,7 @@ static int nandc_param(struct qcom_nand_host *host)
+@@ -1163,7 +1163,7 @@ static int nandc_param(struct qcom_nand_host *host)
  	 * in use. we configure the controller to perform a raw read of 512
  	 * bytes to read onfi params
  	 */
@@ -76,7 +77,7 @@ index ef75dfa62a4f..699d3cf49c6d 100644
  	nandc_set_reg(nandc, NAND_ADDR0, 0);
  	nandc_set_reg(nandc, NAND_ADDR1, 0);
  	nandc_set_reg(nandc, NAND_DEV0_CFG0, 0 << CW_PER_PAGE
-@@ -1224,7 +1224,7 @@ static int erase_block(struct qcom_nand_host *host, int page_addr)
+@@ -1217,7 +1217,7 @@ static int erase_block(struct qcom_nand_host *host, int page_addr)
  	struct qcom_nand_controller *nandc = get_qcom_nand_controller(chip);
  
  	nandc_set_reg(nandc, NAND_FLASH_CMD,
@@ -85,7 +86,7 @@ index ef75dfa62a4f..699d3cf49c6d 100644
  	nandc_set_reg(nandc, NAND_ADDR0, page_addr);
  	nandc_set_reg(nandc, NAND_ADDR1, 0);
  	nandc_set_reg(nandc, NAND_DEV0_CFG0,
-@@ -1255,7 +1255,7 @@ static int read_id(struct qcom_nand_host *host, int column)
+@@ -1248,7 +1248,7 @@ static int read_id(struct qcom_nand_host *host, int column)
  	if (column == -1)
  		return 0;
  
@@ -94,7 +95,7 @@ index ef75dfa62a4f..699d3cf49c6d 100644
  	nandc_set_reg(nandc, NAND_ADDR0, column);
  	nandc_set_reg(nandc, NAND_ADDR1, 0);
  	nandc_set_reg(nandc, NAND_FLASH_CHIP_SELECT,
-@@ -1276,7 +1276,7 @@ static int reset(struct qcom_nand_host *host)
+@@ -1269,7 +1269,7 @@ static int reset(struct qcom_nand_host *host)
  	struct nand_chip *chip = &host->chip;
  	struct qcom_nand_controller *nandc = get_qcom_nand_controller(chip);
  

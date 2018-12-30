@@ -1,4 +1,4 @@
-From 100bc3e2bebf95506da57cbdf5f26b25f6da4c81 Mon Sep 17 00:00:00 2001
+From 8246e31a2f7e1d150e17d6b2c1dea2ab74feafce Mon Sep 17 00:00:00 2001
 From: Peter Shih <pihsun@chromium.org>
 Date: Tue, 27 Nov 2018 12:49:50 +0800
 Subject: [PATCH] tty: serial: 8250_mtk: always resume the device in probe.
@@ -19,6 +19,7 @@ Fixes: 68e5fc4a255a ("tty: serial: 8250_mtk: use pm_runtime callbacks for enabli
 Signed-off-by: Peter Shih <pihsun@chromium.org>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250/8250_mtk.c
 index dd5e1cede2b5..c3f933d10295 100644

@@ -1,4 +1,4 @@
-From 87e4a5405f087427fbf8b437d2796283dce2b38f Mon Sep 17 00:00:00 2001
+From bddf41dd64232dd5b9178b70494d876297f8c07a Mon Sep 17 00:00:00 2001
 From: Young Xiao <YangX92@hotmail.com>
 Date: Tue, 27 Nov 2018 09:12:20 +0000
 Subject: [PATCH] Revert commit ef9209b642f "staging: rtl8723bs: Fix indenting
@@ -14,12 +14,13 @@ Signed-off-by: Young Xiao <YangX92@hotmail.com>
 Reviewed-by: Dan Carpenter <dan.carpenter@oracle.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/rtl8723bs/core/rtw_mlme_ext.c b/drivers/staging/rtl8723bs/core/rtw_mlme_ext.c
-index 69c7abc0e3a5..8445d516c93d 100644
+index a81e13011c49..4bb10a385d60 100644
 --- a/drivers/staging/rtl8723bs/core/rtw_mlme_ext.c
 +++ b/drivers/staging/rtl8723bs/core/rtw_mlme_ext.c
-@@ -1565,7 +1565,7 @@ unsigned int OnAssocReq(struct adapter *padapter, union recv_frame *precv_frame)
+@@ -1564,7 +1564,7 @@ unsigned int OnAssocReq(struct adapter *padapter, union recv_frame *precv_frame)
  	if (pstat->aid > 0) {
  		DBG_871X("  old AID %d\n", pstat->aid);
  	} else {

@@ -1,4 +1,4 @@
-From f96d84488f7d5f9123428c700cea82a292bca53e Mon Sep 17 00:00:00 2001
+From 64a405793dc5c0a3b76ee40b2a0cd0828c80804a Mon Sep 17 00:00:00 2001
 From: Hans Verkuil <hverkuil@xs4all.nl>
 Date: Tue, 20 Nov 2018 05:13:04 -0500
 Subject: [PATCH] media: gspca: fix frame overflow error
@@ -19,9 +19,10 @@ Signed-off-by: Hans Verkuil <hans.verkuil@cisco.com>
 Reported-by: softwarebugs <softwarebugs@protonmail.com>
 Cc: <stable@vger.kernel.org>      # for v4.18 and up
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/gspca/gspca.c b/drivers/media/usb/gspca/gspca.c
-index fce9d6f4b7c9..3137f5d89d80 100644
+index 57aa521e16b1..405a6a76d820 100644
 --- a/drivers/media/usb/gspca/gspca.c
 +++ b/drivers/media/usb/gspca/gspca.c
 @@ -426,10 +426,10 @@ void gspca_frame_add(struct gspca_dev *gspca_dev,

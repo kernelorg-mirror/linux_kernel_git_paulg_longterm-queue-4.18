@@ -1,4 +1,4 @@
-From 834e772c8db0c6a275d75315d90aba4ebbb1e249 Mon Sep 17 00:00:00 2001
+From acb78a4a893dd4b57fe215ce7bf13e8548032a73 Mon Sep 17 00:00:00 2001
 From: Stefan Hajnoczi <stefanha@redhat.com>
 Date: Mon, 5 Nov 2018 10:35:47 +0000
 Subject: [PATCH] vhost/vsock: fix use-after-free in network stack callers
@@ -24,9 +24,10 @@ Reported-by: syzbot+d5a0a170c5069658b141@syzkaller.appspotmail.com
 Signed-off-by: Stefan Hajnoczi <stefanha@redhat.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Acked-by: Jason Wang <jasowang@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-index 731e2ea2aeca..98ed5be132c6 100644
+index 34bc3ab40c6d..51879ed18652 100644
 --- a/drivers/vhost/vsock.c
 +++ b/drivers/vhost/vsock.c
 @@ -15,6 +15,7 @@
@@ -152,7 +153,7 @@ index 731e2ea2aeca..98ed5be132c6 100644
  	return 0;
  
  out:
-@@ -585,9 +585,13 @@ static int vhost_vsock_dev_release(struct inode *inode, struct file *file)
+@@ -577,9 +577,13 @@ static int vhost_vsock_dev_release(struct inode *inode, struct file *file)
  	struct vhost_vsock *vsock = file->private_data;
  
  	spin_lock_bh(&vhost_vsock_lock);
@@ -167,7 +168,7 @@ index 731e2ea2aeca..98ed5be132c6 100644
  	/* Iterating over all connections for all CIDs to find orphans is
  	 * inefficient.  Room for improvement here. */
  	vsock_for_each_connected_socket(vhost_vsock_reset_orphans);
-@@ -628,12 +632,17 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+@@ -620,12 +624,17 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
  
  	/* Refuse if CID is already in use */
  	spin_lock_bh(&vhost_vsock_lock);

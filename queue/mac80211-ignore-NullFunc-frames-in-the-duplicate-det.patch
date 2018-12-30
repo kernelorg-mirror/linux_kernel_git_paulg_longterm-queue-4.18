@@ -1,4 +1,4 @@
-From 990d71846a0b7281bd933c34d734e6afc7408e7e Mon Sep 17 00:00:00 2001
+From fcaf3787963d394aa084b269444b15284c7b236c Mon Sep 17 00:00:00 2001
 From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Date: Mon, 3 Dec 2018 21:16:07 +0200
 Subject: [PATCH] mac80211: ignore NullFunc frames in the duplicate detection
@@ -24,12 +24,13 @@ This fixes https://bugzilla.kernel.org/show_bug.cgi?id=201449
 CC: <stable@vger.kernel.org>
 Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index a69ecfb212ed..428f7ad5f9b5 100644
+index 0b7cd37c8771..0fbbe3321377 100644
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -1403,6 +1403,7 @@ ieee80211_rx_h_check_dup(struct ieee80211_rx_data *rx)
+@@ -1256,6 +1256,7 @@ ieee80211_rx_h_check_dup(struct ieee80211_rx_data *rx)
  		return RX_CONTINUE;
  
  	if (ieee80211_is_ctl(hdr->frame_control) ||

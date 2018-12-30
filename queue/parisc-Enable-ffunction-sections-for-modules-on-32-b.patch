@@ -1,4 +1,4 @@
-From 1e8249b8a4e960018e4baca6b523b8a4500af600 Mon Sep 17 00:00:00 2001
+From 2ab102f0c7b48d3e1907468a57b484d94f527d9a Mon Sep 17 00:00:00 2001
 From: Helge Deller <deller@gmx.de>
 Date: Thu, 29 Nov 2018 17:05:47 +0100
 Subject: [PATCH] parisc: Enable -ffunction-sections for modules on 32-bit
@@ -35,9 +35,10 @@ Reported-by: Frank Scheiner <frank.scheiner@web.de>
 Fixes: 24b6c22504a2 ("parisc: Build kernel without -ffunction-sections")
 Cc: <stable@vger.kernel.org> # v4.18+
 Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/parisc/Makefile b/arch/parisc/Makefile
-index d047a09d660f..1085385e1f06 100644
+index 5ce030266e7d..253d7ca71472 100644
 --- a/arch/parisc/Makefile
 +++ b/arch/parisc/Makefile
 @@ -71,6 +71,13 @@ ifdef CONFIG_MLONGCALLS

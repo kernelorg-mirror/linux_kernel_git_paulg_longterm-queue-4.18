@@ -1,4 +1,4 @@
-From eef3dc34a1e0b01d53328b88c25237bcc7323777 Mon Sep 17 00:00:00 2001
+From 2d39388d64565aa5490ed58a834a59a79dbf0539 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Wed, 17 Oct 2018 17:54:00 -0700
 Subject: [PATCH] ARM: OMAP2+: prm44xx: Fix section annotation on
@@ -22,6 +22,7 @@ is no more mismatch.
 
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-omap2/prm44xx.c b/arch/arm/mach-omap2/prm44xx.c
 index 7b95729e8359..38a1be6c3694 100644

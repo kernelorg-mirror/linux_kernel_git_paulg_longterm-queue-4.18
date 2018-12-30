@@ -1,4 +1,4 @@
-From f4156f9656feac21f4de712fac94fae964c5d402 Mon Sep 17 00:00:00 2001
+From ca199f3b26f922748e0cc6f5485b9000577de9ed Mon Sep 17 00:00:00 2001
 From: Sven Eckelmann <sven@narfation.org>
 Date: Tue, 30 Oct 2018 12:17:10 +0100
 Subject: [PATCH] batman-adv: Use explicit tvlv padding for ELP packets
@@ -26,6 +26,7 @@ Fixes: d6f94d91f766 ("batman-adv: ELP - adding basic infrastructure")
 Reported-by: Linus Lüssing <linus.luessing@c0d3.blue>
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/batman-adv/bat_v_elp.c b/net/batman-adv/bat_v_elp.c
 index 9f481cfdf77d..e8090f099eb8 100644

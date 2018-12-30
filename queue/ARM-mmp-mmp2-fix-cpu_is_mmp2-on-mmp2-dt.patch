@@ -1,4 +1,4 @@
-From 76f4e2c3b6a560cdd7a75b87df543e04d05a9e5f Mon Sep 17 00:00:00 2001
+From fe4ae4097e3bc5f4d55cbf1710432ea2627f2080 Mon Sep 17 00:00:00 2001
 From: Lubomir Rintel <lkundrak@v3.sk>
 Date: Sun, 2 Dec 2018 12:12:24 +0100
 Subject: [PATCH] ARM: mmp/mmp2: fix cpu_is_mmp2() on mmp2-dt
@@ -20,6 +20,7 @@ Signed-off-by: Lubomir Rintel <lkundrak@v3.sk>
 Acked-by: Arnd Bergmann <arnd@arndb.de>
 Cc: stable@vger.kernel.org
 Signed-off-by: Olof Johansson <olof@lixom.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-mmp/cputype.h b/arch/arm/mach-mmp/cputype.h
 index 446edaeb78a7..a96abcf521b4 100644

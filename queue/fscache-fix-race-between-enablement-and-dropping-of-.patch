@@ -1,4 +1,4 @@
-From c5a94f434c82529afda290df3235e4d85873c5b4 Mon Sep 17 00:00:00 2001
+From 4dc09e14972bc1399579bf09fd9458e4c09dc6e9 Mon Sep 17 00:00:00 2001
 From: NeilBrown <neilb@suse.com>
 Date: Fri, 26 Oct 2018 17:16:29 +1100
 Subject: [PATCH] fscache: fix race between enablement and dropping of object
@@ -50,6 +50,7 @@ PID: 29360  TASK: ffff881ff2ac0f80  CPU: 3   COMMAND: "zsh"
 
 Signed-off-by: NeilBrown <neilb@suse.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/fscache/object.c b/fs/fscache/object.c
 index 9edc920f651f..6d9cb1719de5 100644

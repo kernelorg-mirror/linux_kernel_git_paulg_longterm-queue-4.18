@@ -1,4 +1,4 @@
-From c6cecf4ae44e4ce9158ef8806358142c3512cd33 Mon Sep 17 00:00:00 2001
+From 7bae33fa24eaebfc4be0fa0a65c1c47163bdd75f Mon Sep 17 00:00:00 2001
 From: "Brenda J. Butler" <bjb@mojatatu.com>
 Date: Fri, 16 Nov 2018 17:37:56 -0500
 Subject: [PATCH] tc-testing: tdc.py: Guard against lack of returncode in
@@ -13,6 +13,7 @@ halt with an unhandled exception.
 Signed-off-by: Brenda J. Butler <bjb@mojatatu.com>
 Signed-off-by: Lucas Bates <lucasb@mojatatu.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/tc-testing/tdc.py b/tools/testing/selftests/tc-testing/tdc.py
 index 9b3f414ff1e9..7607ba3e3cbe 100755

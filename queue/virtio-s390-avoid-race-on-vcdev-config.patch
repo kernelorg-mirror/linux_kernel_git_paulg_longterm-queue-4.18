@@ -1,4 +1,4 @@
-From 2448a299ec416a80f699940a86f4a6d9a4f643b1 Mon Sep 17 00:00:00 2001
+From cc822cdc817e8999a5ade602f335b38b5308ae51 Mon Sep 17 00:00:00 2001
 From: Halil Pasic <pasic@linux.ibm.com>
 Date: Wed, 26 Sep 2018 18:48:29 +0200
 Subject: [PATCH] virtio/s390: avoid race on vcdev->config
@@ -18,9 +18,10 @@ Cc: stable@vger.kernel.org
 Message-Id: <20180925121309.58524-2-pasic@linux.ibm.com>
 Signed-off-by: Cornelia Huck <cohuck@redhat.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/virtio/virtio_ccw.c b/drivers/s390/virtio/virtio_ccw.c
-index 97b6f197f007..c94f38ef9a94 100644
+index 8f5c1d7f751a..a5e8530a3391 100644
 --- a/drivers/s390/virtio/virtio_ccw.c
 +++ b/drivers/s390/virtio/virtio_ccw.c
 @@ -828,6 +828,7 @@ static void virtio_ccw_get_config(struct virtio_device *vdev,

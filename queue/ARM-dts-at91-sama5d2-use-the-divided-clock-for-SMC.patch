@@ -1,4 +1,4 @@
-From 4ab7ca092c3c7ac8b16aa28eba723a8868f82f14 Mon Sep 17 00:00:00 2001
+From 5bd4d5793708fdb2aa766b85d718a9efc4eebeab Mon Sep 17 00:00:00 2001
 From: Romain Izard <romain.izard.pro@gmail.com>
 Date: Tue, 20 Nov 2018 17:57:37 +0100
 Subject: [PATCH] ARM: dts: at91: sama5d2: use the divided clock for SMC
@@ -18,12 +18,13 @@ Fix the device tree, and the performance of Flash access is improved.
 
 Signed-off-by: Romain Izard <romain.izard.pro@gmail.com>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/sama5d2.dtsi b/arch/arm/boot/dts/sama5d2.dtsi
-index 843052f14f1c..dd0dda6ed44b 100644
+index 61f68e5c48e9..b405992eb601 100644
 --- a/arch/arm/boot/dts/sama5d2.dtsi
 +++ b/arch/arm/boot/dts/sama5d2.dtsi
-@@ -314,7 +314,7 @@
+@@ -308,7 +308,7 @@
  				  0x1 0x0 0x60000000 0x10000000
  				  0x2 0x0 0x70000000 0x10000000
  				  0x3 0x0 0x80000000 0x10000000>;

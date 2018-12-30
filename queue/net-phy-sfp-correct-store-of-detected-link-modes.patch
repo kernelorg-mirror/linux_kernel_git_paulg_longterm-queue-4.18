@@ -1,4 +1,4 @@
-From d7f7e0018b96fd1a30a968faa9464eb57372c1ec Mon Sep 17 00:00:00 2001
+From 33924de728f57443c9286a52747f2d2d79a0ec82 Mon Sep 17 00:00:00 2001
 From: Baruch Siach <baruch@tkos.co.il>
 Date: Thu, 29 Nov 2018 12:40:11 +0200
 Subject: [PATCH] net: phy: sfp: correct store of detected link modes
@@ -13,6 +13,7 @@ Fixes: 03145864bd0f ("sfp: support 1G BiDi (eg, FiberStore SFP-GE-BX) modules")
 Signed-off-by: Baruch Siach <baruch@tkos.co.il>
 Acked-by: Russell King <rmk+kernel@armlinux.org.uk>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/sfp-bus.c b/drivers/net/phy/sfp-bus.c
 index 83060fb349f4..ad9db652874d 100644

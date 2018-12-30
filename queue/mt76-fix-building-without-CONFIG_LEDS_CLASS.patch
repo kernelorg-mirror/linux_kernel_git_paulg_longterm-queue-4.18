@@ -1,4 +1,4 @@
-From b2779122a93dd7526b37bdf8d1192e16b6d90304 Mon Sep 17 00:00:00 2001
+From a360c7901bd7dd99ffac0ca100d24cd21a436afd Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 5 Nov 2018 16:51:47 +0100
 Subject: [PATCH] mt76: fix building without CONFIG_LEDS_CLASS

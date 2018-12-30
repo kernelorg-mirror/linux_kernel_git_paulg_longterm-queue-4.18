@@ -1,4 +1,4 @@
-From a9c859033f6ec772f8e3228c343bb1321584ae0e Mon Sep 17 00:00:00 2001
+From 88a881befcb2b75b9198a91405dc0a4470038000 Mon Sep 17 00:00:00 2001
 From: Shen Jing <jingx.shen@intel.com>
 Date: Thu, 1 Nov 2018 15:35:17 +0530
 Subject: [PATCH] Revert "usb: gadget: ffs: Fix BUG when userland exits with
@@ -31,6 +31,7 @@ This issue is seen with warm reboot stability testing.
 Signed-off-by: Shen Jing <jingx.shen@intel.com>
 Signed-off-by: Saranya Gopal <saranya.gopal@intel.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
 index 3ada83d81bda..31e8bf3578c8 100644

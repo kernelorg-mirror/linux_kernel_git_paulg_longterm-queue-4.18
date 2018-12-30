@@ -1,4 +1,4 @@
-From 688838934c231bb08f46db687e57f6d8bf82709c Mon Sep 17 00:00:00 2001
+From e30ef99849e1010f856c5e5774079e1522a91fa8 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Tue, 4 Dec 2018 09:40:35 -0800
 Subject: [PATCH] rtnetlink: ndo_dflt_fdb_dump() only work for ARPHRD_ETHER
@@ -132,12 +132,13 @@ Cc: Ido Schimmel <idosch@mellanox.com>
 Cc: David Ahern <dsahern@gmail.com>
 Reviewed-by: Ido Schimmel <idosch@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
-index 33d9227a8b80..7819f7804eeb 100644
+index 4b25fd14bc5a..5d7288b6e0da 100644
 --- a/net/core/rtnetlink.c
 +++ b/net/core/rtnetlink.c
-@@ -3800,6 +3800,9 @@ int ndo_dflt_fdb_dump(struct sk_buff *skb,
+@@ -3680,6 +3680,9 @@ int ndo_dflt_fdb_dump(struct sk_buff *skb,
  {
  	int err;
  

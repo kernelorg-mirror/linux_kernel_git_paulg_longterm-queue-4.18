@@ -1,4 +1,4 @@
-From c9287fa657b3328b4549c0ab39ea7f197a3d6a50 Mon Sep 17 00:00:00 2001
+From 497940a2bd9ce5495c5b5a4a014400a060302bb1 Mon Sep 17 00:00:00 2001
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 Date: Mon, 19 Nov 2018 16:49:05 +0100
 Subject: [PATCH] usb: gadget: u_ether: fix unsafe list iteration
@@ -45,6 +45,7 @@ Exception stack(0xee7fbfb0 to 0xee7fbff8)
 Fixes: fea14e68ff5e ("usb: gadget: u_ether: use better list accessors")
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/function/u_ether.c b/drivers/usb/gadget/function/u_ether.c
 index 1000d864929c..0f026d445e31 100644

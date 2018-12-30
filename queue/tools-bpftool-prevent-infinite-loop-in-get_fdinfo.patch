@@ -1,4 +1,4 @@
-From 53909030aa29bffe1f8490df62176c2375135652 Mon Sep 17 00:00:00 2001
+From 3b744d2bc42106703cbbfbfe73ec35785c821cbd Mon Sep 17 00:00:00 2001
 From: Quentin Monnet <quentin.monnet@netronome.com>
 Date: Thu, 8 Nov 2018 11:52:25 +0000
 Subject: [PATCH] tools: bpftool: prevent infinite loop in get_fdinfo()
@@ -16,12 +16,13 @@ Fixes: 71bb428fe2c1 ("tools: bpf: add bpftool")
 Signed-off-by: Quentin Monnet <quentin.monnet@netronome.com>
 Reviewed-by: Jakub Kicinski <jakub.kicinski@netronome.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/bpf/bpftool/common.c b/tools/bpf/bpftool/common.c
-index 25af85304ebe..e070b00ac309 100644
+index 3f140eff039f..01e5c85a3298 100644
 --- a/tools/bpf/bpftool/common.c
 +++ b/tools/bpf/bpftool/common.c
-@@ -304,7 +304,7 @@ char *get_fdinfo(int fd, const char *key)
+@@ -306,7 +306,7 @@ char *get_fdinfo(int fd, const char *key)
  		return NULL;
  	}
  

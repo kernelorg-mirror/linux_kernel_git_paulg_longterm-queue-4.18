@@ -1,4 +1,4 @@
-From 095faf45e64be00bff4da2d6182dface3d69c9b7 Mon Sep 17 00:00:00 2001
+From 56620bec8b09a5dc021bae01fdae42ed842d66f0 Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Thu, 22 Nov 2018 19:59:57 +0900
 Subject: [PATCH] netfilter: nat: fix double register in masquerade modules
@@ -78,12 +78,13 @@ Fixes: 8dd33cc93ec9 ("netfilter: nf_nat: generalize IPv4 masquerading support fo
 Fixes: be6b635cd674 ("netfilter: nf_nat: generalize IPv6 masquerading support for nf_tables")
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/netfilter/nf_nat_masquerade_ipv4.c b/net/ipv4/netfilter/nf_nat_masquerade_ipv4.c
-index c7d7fa4fc369..41327bb99093 100644
+index 4a7c1f207d6e..4c7fcd32f8e6 100644
 --- a/net/ipv4/netfilter/nf_nat_masquerade_ipv4.c
 +++ b/net/ipv4/netfilter/nf_nat_masquerade_ipv4.c
-@@ -147,15 +147,17 @@ static struct notifier_block masq_inet_notifier = {
+@@ -131,15 +131,17 @@ static struct notifier_block masq_inet_notifier = {
  	.notifier_call	= masq_inet_event,
  };
  
@@ -105,7 +106,7 @@ index c7d7fa4fc369..41327bb99093 100644
  
  	/* Register for device down reports */
  	ret = register_netdevice_notifier(&masq_dev_notifier);
-@@ -166,22 +168,29 @@ int nf_nat_masquerade_ipv4_register_notifier(void)
+@@ -150,22 +152,29 @@ int nf_nat_masquerade_ipv4_register_notifier(void)
  	if (ret)
  		goto err_unregister;
  
@@ -139,10 +140,10 @@ index c7d7fa4fc369..41327bb99093 100644
  }
  EXPORT_SYMBOL_GPL(nf_nat_masquerade_ipv4_unregister_notifier);
 diff --git a/net/ipv6/netfilter/nf_nat_masquerade_ipv6.c b/net/ipv6/netfilter/nf_nat_masquerade_ipv6.c
-index 7afd1e63d2db..0ad0da5a2600 100644
+index 10012fc687b6..37b1d413c825 100644
 --- a/net/ipv6/netfilter/nf_nat_masquerade_ipv6.c
 +++ b/net/ipv6/netfilter/nf_nat_masquerade_ipv6.c
-@@ -175,15 +175,17 @@ static struct notifier_block masq_inet6_notifier = {
+@@ -162,15 +162,17 @@ static struct notifier_block masq_inet6_notifier = {
  	.notifier_call	= masq_inet6_event,
  };
  
@@ -164,7 +165,7 @@ index 7afd1e63d2db..0ad0da5a2600 100644
  
  	ret = register_netdevice_notifier(&masq_dev_notifier);
  	if (ret)
-@@ -193,22 +195,29 @@ int nf_nat_masquerade_ipv6_register_notifier(void)
+@@ -180,22 +182,29 @@ int nf_nat_masquerade_ipv6_register_notifier(void)
  	if (ret)
  		goto err_unregister;
  

@@ -1,4 +1,4 @@
-From 5ed9dc99107144f83b6c1bb52a69b58875baf540 Mon Sep 17 00:00:00 2001
+From c573a9b814a79ca2fe5df263e665bc9cc0587efb Mon Sep 17 00:00:00 2001
 From: Hangbin Liu <liuhangbin@gmail.com>
 Date: Thu, 22 Nov 2018 16:15:28 +0800
 Subject: [PATCH] team: no need to do team_notify_peers or team_mcast_rejoin
@@ -25,12 +25,13 @@ Fixes: fc423ff00df3a ("team: add peer notification")
 Fixes: 492b200efdd20 ("team: add support for sending multicast rejoins")
 Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/team/team.c b/drivers/net/team/team.c
-index db633ae9f784..364f514d56d8 100644
+index 286c947cb48d..00fbff43fad7 100644
 --- a/drivers/net/team/team.c
 +++ b/drivers/net/team/team.c
-@@ -985,8 +985,6 @@ static void team_port_disable(struct team *team,
+@@ -990,8 +990,6 @@ static void team_port_disable(struct team *team,
  	team->en_port_count--;
  	team_queue_override_port_del(team, port);
  	team_adjust_ops(team);

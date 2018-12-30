@@ -1,4 +1,4 @@
-From b7e768b7e3522695ed36dcb48ecdcd344bd30a9b Mon Sep 17 00:00:00 2001
+From 5c0f7b2c4606aed02af97c608143b561ae080202 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Mon, 24 Sep 2018 10:33:44 -0700
 Subject: [PATCH] cachefiles: Explicitly cast enumerated type in put_object
@@ -19,6 +19,7 @@ which is also done in put_object.
 Reported-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cachefiles/namei.c b/fs/cachefiles/namei.c
 index 95983c744164..5ab411d4bc59 100644

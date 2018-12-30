@@ -1,4 +1,4 @@
-From 59861547ec9a9736e7882f6fb0c096a720ff811a Mon Sep 17 00:00:00 2001
+From ddbf358d49dc764eb7f0271f73d710b878a65458 Mon Sep 17 00:00:00 2001
 From: Bin Liu <b-liu@ti.com>
 Date: Mon, 12 Nov 2018 09:43:22 -0600
 Subject: [PATCH] dmaengine: cppi41: delete channel from pending list when stop
@@ -27,6 +27,7 @@ Cc: stable@vger.kernel.org # v3.15+
 Signed-off-by: Bin Liu <b-liu@ti.com>
 Reviewed-by: Peter Ujfalusi <peter.ujfalusi@ti.com>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/ti/cppi41.c b/drivers/dma/ti/cppi41.c
 index 1497da367710..e507ec36c0d3 100644

@@ -1,4 +1,4 @@
-From 153573d8870e1c173721bdc1ced72b3ad0d85de4 Mon Sep 17 00:00:00 2001
+From 6c22740615f48c61c7aa25e52f83f3f2f7b78496 Mon Sep 17 00:00:00 2001
 From: Alex Deucher <alexander.deucher@amd.com>
 Date: Wed, 17 Oct 2018 11:24:26 -0500
 Subject: [PATCH] drm/amdgpu: update smu firmware images for VI variants (v2)
@@ -16,9 +16,10 @@ Reviewed-by: Huang Rui <ray.huang@amd.com> (v1)
 Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cgs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cgs.c
-index 8816c697b205..ceadeeadfa56 100644
+index 5a6e7e1cb351..9cb0506e1cd5 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cgs.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cgs.c
 @@ -330,7 +330,9 @@ static int amdgpu_cgs_get_firmware_info(struct cgs_device *cgs_device,
@@ -90,7 +91,7 @@ index 8816c697b205..ceadeeadfa56 100644
  			case CHIP_VEGAM:
  				strcpy(fw_name, "amdgpu/vegam_smc.bin");
 diff --git a/drivers/gpu/drm/amd/powerplay/smumgr/smumgr.c b/drivers/gpu/drm/amd/powerplay/smumgr/smumgr.c
-index 99d5e4f98f49..a6edd5df33b0 100644
+index c9837935f0f5..92622b4d6d3a 100644
 --- a/drivers/gpu/drm/amd/powerplay/smumgr/smumgr.c
 +++ b/drivers/gpu/drm/amd/powerplay/smumgr/smumgr.c
 @@ -37,10 +37,13 @@ MODULE_FIRMWARE("amdgpu/fiji_smc.bin");

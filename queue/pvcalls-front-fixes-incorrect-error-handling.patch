@@ -1,4 +1,4 @@
-From 975ef94a0284648fb0137bd5e949b18cef604e33 Mon Sep 17 00:00:00 2001
+From 5aea13529e410a51c8dde6b146cea15bde93f331 Mon Sep 17 00:00:00 2001
 From: Pan Bian <bianpan2016@163.com>
 Date: Thu, 22 Nov 2018 10:07:12 +0800
 Subject: [PATCH] pvcalls-front: fixes incorrect error handling
@@ -12,6 +12,7 @@ i.e., free_page() and free_pages(), respectively.
 Signed-off-by: Pan Bian <bianpan2016@163.com>
 Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
 Signed-off-by: Juergen Gross <jgross@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/xen/pvcalls-front.c b/drivers/xen/pvcalls-front.c
 index 2f11ca72a281..77224d8f3e6f 100644

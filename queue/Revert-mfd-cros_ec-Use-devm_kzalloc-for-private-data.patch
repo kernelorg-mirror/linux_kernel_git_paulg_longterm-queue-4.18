@@ -1,4 +1,4 @@
-From 48a2ca0ee3994df53da230c7079a18a70ec914f9 Mon Sep 17 00:00:00 2001
+From 657fa9060484632c301d95660a26fb5b74fb05d2 Mon Sep 17 00:00:00 2001
 From: Enric Balletbo i Serra <enric.balletbo@collabora.com>
 Date: Tue, 4 Dec 2018 16:58:43 +0100
 Subject: [PATCH] Revert "mfd: cros_ec: Use devm_kzalloc for private data"
@@ -66,12 +66,13 @@ Signed-off-by: Enric Balletbo i Serra <enric.balletbo@collabora.com>
 Reviewed-by: Guenter Roeck <groeck@chromium.org>
 Reviewed-by: Dmitry Torokhov <dtor@chromium.org>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mfd/cros_ec_dev.c b/drivers/mfd/cros_ec_dev.c
-index 8f9d6964173e..b99a194ce5a4 100644
+index 306e1fd109bd..f257b53b6927 100644
 --- a/drivers/mfd/cros_ec_dev.c
 +++ b/drivers/mfd/cros_ec_dev.c
-@@ -263,6 +263,11 @@ static const struct file_operations fops = {
+@@ -262,6 +262,11 @@ static const struct file_operations fops = {
  #endif
  };
  
@@ -83,7 +84,7 @@ index 8f9d6964173e..b99a194ce5a4 100644
  static void cros_ec_sensors_register(struct cros_ec_dev *ec)
  {
  	/*
-@@ -395,7 +400,7 @@ static int ec_device_probe(struct platform_device *pdev)
+@@ -386,7 +391,7 @@ static int ec_device_probe(struct platform_device *pdev)
  	int retval = -ENOMEM;
  	struct device *dev = &pdev->dev;
  	struct cros_ec_platform *ec_platform = dev_get_platdata(dev);
@@ -92,7 +93,7 @@ index 8f9d6964173e..b99a194ce5a4 100644
  
  	if (!ec)
  		return retval;
-@@ -417,6 +422,7 @@ static int ec_device_probe(struct platform_device *pdev)
+@@ -408,6 +413,7 @@ static int ec_device_probe(struct platform_device *pdev)
  	ec->class_dev.devt = MKDEV(ec_major, pdev->id);
  	ec->class_dev.class = &cros_class;
  	ec->class_dev.parent = dev;

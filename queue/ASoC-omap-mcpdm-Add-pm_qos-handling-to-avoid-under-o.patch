@@ -1,4 +1,4 @@
-From 373a500e34aea97971c9d71e45edad458d3da98f Mon Sep 17 00:00:00 2001
+From 22dcd58af29a421be0e7e64147310038edc29ffc Mon Sep 17 00:00:00 2001
 From: Peter Ujfalusi <peter.ujfalusi@ti.com>
 Date: Wed, 14 Nov 2018 13:06:22 +0200
 Subject: [PATCH] ASoC: omap-mcpdm: Add pm_qos handling to avoid under/overruns
@@ -13,9 +13,10 @@ serviced without under of overrun.
 Signed-off-by: Peter Ujfalusi <peter.ujfalusi@ti.com>
 Acked-by: Jarkko Nikula <jarkko.nikula@bitmer.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/omap/omap-mcpdm.c b/sound/soc/omap/omap-mcpdm.c
-index 4c1be36c2207..7d5bdc5a2890 100644
+index 0e97360f9890..05508bc4cb1c 100644
 --- a/sound/soc/omap/omap-mcpdm.c
 +++ b/sound/soc/omap/omap-mcpdm.c
 @@ -54,6 +54,8 @@ struct omap_mcpdm {
@@ -61,7 +62,7 @@ index 4c1be36c2207..7d5bdc5a2890 100644
  	int link_mask = 0;
  
  	channels = params_channels(params);
-@@ -344,14 +357,25 @@ static int omap_mcpdm_dai_hw_params(struct snd_pcm_substream *substream,
+@@ -340,14 +353,25 @@ static int omap_mcpdm_dai_hw_params(struct snd_pcm_substream *substream,
  
  		dma_data->maxburst =
  				(MCPDM_DN_THRES_MAX - threshold) * channels;
@@ -87,7 +88,7 @@ index 4c1be36c2207..7d5bdc5a2890 100644
  	/* Check if we need to restart McPDM with this stream */
  	if (mcpdm->config[stream].link_mask &&
  	    mcpdm->config[stream].link_mask != link_mask)
-@@ -366,6 +390,20 @@ static int omap_mcpdm_prepare(struct snd_pcm_substream *substream,
+@@ -362,6 +386,20 @@ static int omap_mcpdm_prepare(struct snd_pcm_substream *substream,
  				  struct snd_soc_dai *dai)
  {
  	struct omap_mcpdm *mcpdm = snd_soc_dai_get_drvdata(dai);
@@ -108,7 +109,7 @@ index 4c1be36c2207..7d5bdc5a2890 100644
  
  	if (!omap_mcpdm_active(mcpdm)) {
  		omap_mcpdm_start(mcpdm);
-@@ -427,6 +465,9 @@ static int omap_mcpdm_remove(struct snd_soc_dai *dai)
+@@ -423,6 +461,9 @@ static int omap_mcpdm_remove(struct snd_soc_dai *dai)
  	free_irq(mcpdm->irq, (void *)mcpdm);
  	pm_runtime_disable(mcpdm->dev);
  

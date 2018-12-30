@@ -1,4 +1,4 @@
-From 312ca38ddda64bac6513ec68e0ac3789b4eb44dc Mon Sep 17 00:00:00 2001
+From 2a963d01bb62125498de1939e3735b6931101c87 Mon Sep 17 00:00:00 2001
 From: Jouni Malinen <jouni@codeaurora.org>
 Date: Wed, 5 Dec 2018 12:55:54 +0200
 Subject: [PATCH] cfg80211: Fix busy loop regression in
@@ -27,12 +27,13 @@ Fixes: 2512b1b18d07 ("mac80211: extend ieee80211_ie_split to support EXTENSION")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jouni Malinen <jouni@codeaurora.org>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/wireless/util.c b/net/wireless/util.c
-index ef14d80ca03e..d473bd135da8 100644
+index 908bf5b6d89e..77791c1aa02c 100644
 --- a/net/wireless/util.c
 +++ b/net/wireless/util.c
-@@ -1421,6 +1421,8 @@ size_t ieee80211_ie_split_ric(const u8 *ies, size_t ielen,
+@@ -1336,6 +1336,8 @@ size_t ieee80211_ie_split_ric(const u8 *ies, size_t ielen,
  							  ies[pos + ext],
  							  ext == 2))
  					pos = skip_ie(ies, ielen, pos);

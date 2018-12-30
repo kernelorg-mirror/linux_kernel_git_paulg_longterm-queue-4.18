@@ -1,4 +1,4 @@
-From 0fbcc5b568edab7d848b7c7fa66d44ffbd4133c0 Mon Sep 17 00:00:00 2001
+From 0de71c369aa434123ad8f724ca4e649c81415fdb Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Fri, 19 Oct 2018 00:27:57 +0900
 Subject: [PATCH] netfilter: xt_RATEEST: remove netns exit routine
@@ -60,6 +60,7 @@ splat looks like:
 Fixes: 3427b2ab63fa ("netfilter: make xt_rateest hash table per net")
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/xt_RATEEST.c b/net/netfilter/xt_RATEEST.c
 index dec843cadf46..9e05c86ba5c4 100644

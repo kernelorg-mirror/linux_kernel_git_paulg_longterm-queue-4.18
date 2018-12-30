@@ -1,4 +1,4 @@
-From 8a82eca9ce754f450963772a23b30ff197f2e264 Mon Sep 17 00:00:00 2001
+From 6366ed9a1c7a09717ff4411c6872029c8868c4c8 Mon Sep 17 00:00:00 2001
 From: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Date: Thu, 15 Nov 2018 17:21:34 -0500
 Subject: [PATCH] drm/amd/display: Support amdgpu "max bpc" connector property
@@ -38,6 +38,7 @@ Signed-off-by: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Acked-by: Alex Deucher <alexander.deucher@amd.com>
 Reviewed-by: Harry Wentland <harry.wentland@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 index dd364c612958..1d25f5cd7e44 100644

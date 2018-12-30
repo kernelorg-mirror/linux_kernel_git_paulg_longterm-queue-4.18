@@ -1,4 +1,4 @@
-From cec83ff1241ec98113a19385ea9e9cfa9aa4125b Mon Sep 17 00:00:00 2001
+From e1f41cf62b1af4c1ec65994f1582dc9e2866839d Mon Sep 17 00:00:00 2001
 From: Janusz Krzysztofik <jmkrzyszt@gmail.com>
 Date: Wed, 7 Nov 2018 22:30:31 +0100
 Subject: [PATCH] ARM: OMAP1: ams-delta: Fix possible use of uninitialized
@@ -17,12 +17,13 @@ it in modem_pm().
 Fixes: aabf31737a6a ("ARM: OMAP1: ams-delta: update the modem to use regulator API")
 Signed-off-by: Janusz Krzysztofik <jmkrzyszt@gmail.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-omap1/board-ams-delta.c b/arch/arm/mach-omap1/board-ams-delta.c
-index 3d191fd52910..17886744dbe6 100644
+index 80f54cb54276..6d5d144a98b6 100644
 --- a/arch/arm/mach-omap1/board-ams-delta.c
 +++ b/arch/arm/mach-omap1/board-ams-delta.c
-@@ -750,6 +750,9 @@ static void modem_pm(struct uart_port *port, unsigned int state, unsigned old)
+@@ -600,6 +600,9 @@ static void modem_pm(struct uart_port *port, unsigned int state, unsigned old)
  	struct modem_private_data *priv = port->private_data;
  	int ret;
  

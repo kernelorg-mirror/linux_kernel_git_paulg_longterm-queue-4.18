@@ -1,4 +1,4 @@
-From c7d7d620dcbd2a1c595092280ca943f2fced7bbd Mon Sep 17 00:00:00 2001
+From bd23fc674f32f559085d7d6e4a04439995beb9ba Mon Sep 17 00:00:00 2001
 From: Pan Bian <bianpan2016@163.com>
 Date: Fri, 30 Nov 2018 14:09:18 -0800
 Subject: [PATCH] hfsplus: do not free node before using
@@ -18,12 +18,13 @@ Cc: Joe Perches <joe@perches.com>
 Cc: Viacheslav Dubeyko <slava@dubeyko.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/hfsplus/btree.c b/fs/hfsplus/btree.c
-index 236efe51eca6..66774f4cb4fd 100644
+index de14b2b6881b..3de3bc4918b5 100644
 --- a/fs/hfsplus/btree.c
 +++ b/fs/hfsplus/btree.c
-@@ -466,14 +466,15 @@ void hfs_bmap_free(struct hfs_bnode *node)
+@@ -454,14 +454,15 @@ void hfs_bmap_free(struct hfs_bnode *node)
  
  		nidx -= len * 8;
  		i = node->next;

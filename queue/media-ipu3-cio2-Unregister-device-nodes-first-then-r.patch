@@ -1,4 +1,4 @@
-From 32388d6ef7cffc7d8291b67f8dfa26acd45217fd Mon Sep 17 00:00:00 2001
+From 33f2d92604476d96abb8ea2e9f2e1c4f60a4c1a6 Mon Sep 17 00:00:00 2001
 From: Sakari Ailus <sakari.ailus@linux.intel.com>
 Date: Wed, 10 Oct 2018 04:01:05 -0400
 Subject: [PATCH] media: ipu3-cio2: Unregister device nodes first, then release
@@ -15,9 +15,10 @@ Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Tested-by: Bingbu Cao <bingbu.cao@intel.com>
 Reviewed-by: Bingbu Cao <bingbu.cao@intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/pci/intel/ipu3/ipu3-cio2.c b/drivers/media/pci/intel/ipu3/ipu3-cio2.c
-index 452eb9b42140..723022ef3662 100644
+index 29027159eced..ca1a4d8e972e 100644
 --- a/drivers/media/pci/intel/ipu3/ipu3-cio2.c
 +++ b/drivers/media/pci/intel/ipu3/ipu3-cio2.c
 @@ -1846,12 +1846,12 @@ static void cio2_pci_remove(struct pci_dev *pci_dev)

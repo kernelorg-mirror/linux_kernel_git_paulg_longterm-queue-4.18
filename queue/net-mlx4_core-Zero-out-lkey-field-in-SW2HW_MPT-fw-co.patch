@@ -1,4 +1,4 @@
-From bd85fbc2038a1bbe84990b23ff69b6fc81a32b2c Mon Sep 17 00:00:00 2001
+From 9892d0901a7bfcd1af89c2aafa117e9638d38cfb Mon Sep 17 00:00:00 2001
 From: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Date: Thu, 15 Nov 2018 18:05:13 +0200
 Subject: [PATCH] net/mlx4_core: Zero out lkey field in SW2HW_MPT fw command
@@ -25,6 +25,7 @@ Fixes: e630664c8383 ("mlx4_core: Add helper functions to support MR re-registrat
 Signed-off-by: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/mr.c b/drivers/net/ethernet/mellanox/mlx4/mr.c
 index 2e84f10f59ba..1a11bc0e1612 100644

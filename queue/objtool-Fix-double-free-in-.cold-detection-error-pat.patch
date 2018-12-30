@@ -1,4 +1,4 @@
-From 0b9301fb632f7111a3293a30cc5b20f1b82ed08d Mon Sep 17 00:00:00 2001
+From cd2368507e8810c119702ceedf65bfc0b4da1628 Mon Sep 17 00:00:00 2001
 From: Artem Savkov <asavkov@redhat.com>
 Date: Tue, 20 Nov 2018 11:52:15 -0600
 Subject: [PATCH] objtool: Fix double-free in .cold detection error path
@@ -19,9 +19,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Fixes: 13810435b9a7 ("objtool: Support GCC 8's cold subfunctions")
 Link: http://lkml.kernel.org/r/beac5a9b7da9e8be90223459dcbe07766ae437dd.1542736240.git.jpoimboe@redhat.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
-index 6dbb9fae0f9d..e7a7ac40e045 100644
+index 7ec85d567598..a6f543e0b387 100644
 --- a/tools/objtool/elf.c
 +++ b/tools/objtool/elf.c
 @@ -312,7 +312,7 @@ static int read_symbols(struct elf *elf)

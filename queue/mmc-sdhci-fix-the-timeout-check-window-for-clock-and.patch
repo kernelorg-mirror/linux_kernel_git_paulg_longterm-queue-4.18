@@ -1,4 +1,4 @@
-From b704441e38f645dcfba1348ca3cc1ba43d1a9f31 Mon Sep 17 00:00:00 2001
+From 1ae3a626cdfae66b499a422d11db89079dcf891e Mon Sep 17 00:00:00 2001
 From: Alek Du <alek.du@intel.com>
 Date: Thu, 6 Dec 2018 17:24:59 +0800
 Subject: [PATCH] mmc: sdhci: fix the timeout check window for clock and reset
@@ -31,12 +31,13 @@ Cc: stable@vger.kernel.org      # v4.12+
 Signed-off-by: Alek Du <alek.du@intel.com>
 Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci.c b/drivers/mmc/host/sdhci.c
-index 99bdae53fa2e..451b08a818a9 100644
+index a7b5602ef6f7..d3fb916c48b6 100644
 --- a/drivers/mmc/host/sdhci.c
 +++ b/drivers/mmc/host/sdhci.c
-@@ -216,8 +216,12 @@ void sdhci_reset(struct sdhci_host *host, u8 mask)
+@@ -193,8 +193,12 @@ void sdhci_reset(struct sdhci_host *host, u8 mask)
  	timeout = ktime_add_ms(ktime_get(), 100);
  
  	/* hw clears the bit when it's done */
@@ -51,7 +52,7 @@ index 99bdae53fa2e..451b08a818a9 100644
  			pr_err("%s: Reset 0x%x never completed.\n",
  				mmc_hostname(host->mmc), (int)mask);
  			sdhci_dumpregs(host);
-@@ -1608,9 +1612,13 @@ void sdhci_enable_clk(struct sdhci_host *host, u16 clk)
+@@ -1493,9 +1497,13 @@ void sdhci_enable_clk(struct sdhci_host *host, u16 clk)
  
  	/* Wait max 20 ms */
  	timeout = ktime_add_ms(ktime_get(), 20);

@@ -1,4 +1,4 @@
-From 31e1ab494559fb46de304cc6c2aed1528f94b298 Mon Sep 17 00:00:00 2001
+From 9b3fb69fcbec4d26679cfd361e91349cca6d79ee Mon Sep 17 00:00:00 2001
 From: Christian Hewitt <christianshewitt@gmail.com>
 Date: Wed, 21 Nov 2018 13:39:29 +0400
 Subject: [PATCH] drm/meson: add support for 1080p25 mode
@@ -13,12 +13,13 @@ Acked-by: Neil Armstrong <narmstrong@baylibre.com>
 Signed-off-by: Neil Armstrong <narmstrong@baylibre.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/1542793169-13008-1-git-send-email-christianshewitt@gmail.com
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/meson/meson_venc.c b/drivers/gpu/drm/meson/meson_venc.c
-index 2f9c3814a290..be76f3d64bf2 100644
+index 2bd946a80adf..85cd639dc39d 100644
 --- a/drivers/gpu/drm/meson/meson_venc.c
 +++ b/drivers/gpu/drm/meson/meson_venc.c
-@@ -715,6 +715,7 @@ struct meson_hdmi_venc_vic_mode {
+@@ -1023,6 +1023,7 @@ struct meson_hdmi_venc_vic_mode {
  	{ 5, &meson_hdmi_encp_mode_1080i60 },
  	{ 20, &meson_hdmi_encp_mode_1080i50 },
  	{ 32, &meson_hdmi_encp_mode_1080p24 },
