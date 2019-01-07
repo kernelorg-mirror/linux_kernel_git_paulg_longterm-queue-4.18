@@ -1,4 +1,4 @@
-From 0b57436f15bf40e432487086c4f2d01fd3529393 Mon Sep 17 00:00:00 2001
+From cb98b870746fd12ba5c98a3f045d7202bc867b9f Mon Sep 17 00:00:00 2001
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Date: Tue, 13 Nov 2018 12:15:42 +0100
 Subject: [PATCH] i2c: rcar: check bus state before reinitializing
@@ -17,7 +17,7 @@ Fixes: ae481cc13965 ("i2c: rcar: fix resume by always initializing registers bef
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
 
 diff --git a/drivers/i2c/busses/i2c-rcar.c b/drivers/i2c/busses/i2c-rcar.c
-index 4aa7dde876f3..254e6219e538 100644
+index e152716bf07f..ab62351ce199 100644
 --- a/drivers/i2c/busses/i2c-rcar.c
 +++ b/drivers/i2c/busses/i2c-rcar.c
 @@ -779,6 +779,11 @@ static int rcar_i2c_master_xfer(struct i2c_adapter *adap,
@@ -40,9 +40,9 @@ index 4aa7dde876f3..254e6219e538 100644
 -	if (ret < 0)
 -		goto out;
 -
- 	for (i = 0; i < num; i++)
- 		rcar_i2c_request_dma(priv, msgs + i);
- 
+ 	for (i = 0; i < num; i++) {
+ 		/* This HW can't send STOP after address phase */
+ 		if (msgs[i].len == 0) {
 -- 
 2.7.4
 
