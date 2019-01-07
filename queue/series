@@ -132,7 +132,6 @@ ipv6-route-Fix-return-value-of-ip6_neigh_lookup-on-n.patch
 mscc-Configured-MAC-entries-should-be-locked.patch
 net-mlx5e-Cancel-DIM-work-on-close-SQ.patch
 net-mlx5e-RX-Verify-MPWQE-stride-size-is-in-range.patch
-net-mvpp2-fix-the-phylink-mode-validation.patch
 qed-Fix-command-number-mismatch-between-driver-and-t.patch
 mlxsw-core-Increase-timeout-during-firmware-flash-pr.patch
 net-mlx5e-RX-Fix-wrong-early-return-in-receive-queue.patch
