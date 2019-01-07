@@ -1,4 +1,4 @@
-From ecb239d96d369c23c33d41708646df646de669f4 Mon Sep 17 00:00:00 2001
+From 4729fce2bae7c1a875f566cc0305c254195feacc Mon Sep 17 00:00:00 2001
 From: Nicolas Saenz Julienne <nsaenzjulienne@suse.de>
 Date: Mon, 3 Dec 2018 13:21:01 +0100
 Subject: [PATCH] ethernet: fman: fix wrong of_node_put() in probe function
@@ -17,7 +17,7 @@ Signed-off-by: Nicolas Saenz Julienne <nsaenzjulienne@suse.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/freescale/fman/fman.c b/drivers/net/ethernet/freescale/fman/fman.c
-index c415ac67cb7b..e80fedb27cee 100644
+index 9530405030a7..97425d94e280 100644
 --- a/drivers/net/ethernet/freescale/fman/fman.c
 +++ b/drivers/net/ethernet/freescale/fman/fman.c
 @@ -2786,7 +2786,7 @@ static struct fman *read_dts_node(struct platform_device *of_dev)
@@ -40,8 +40,8 @@ index c415ac67cb7b..e80fedb27cee 100644
  	of_node_put(muram_node);
 -	of_node_put(fm_node);
  
- 	err = devm_request_irq(&of_dev->dev, irq, fman_irq, IRQF_SHARED,
- 			       "fman", fman);
+ 	err = devm_request_irq(&of_dev->dev, irq, fman_irq, 0, "fman", fman);
+ 	if (err < 0) {
 -- 
 2.7.4
 
