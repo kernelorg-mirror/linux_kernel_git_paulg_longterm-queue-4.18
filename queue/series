@@ -154,7 +154,6 @@ USB-serial-pl2303-add-ids-for-Hewlett-Packard-HP-POS.patch
 USB-serial-option-add-Fibocom-NL678-series.patch
 usb-r8a66597-Fix-a-possible-concurrency-use-after-fr.patch
 usb-dwc2-disable-power_down-on-Amlogic-devices.patch
-Revert-usb-dwc3-pci-Use-devm-functions-to-get-the-ph.patch
 usb-roles-Add-a-description-for-the-class-to-Kconfig.patch
 media-dvb-usb-v2-Fix-incorrect-use-of-transfer_flags.patch
 staging-wilc1000-fix-missing-read_write-setting-when.patch
