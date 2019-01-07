@@ -1,4 +1,4 @@
-From ee4456359640defe3f51cc6b728bfce4bc444c9e Mon Sep 17 00:00:00 2001
+From 958dbefb0c920c2c976d93a7963439c9f12aac84 Mon Sep 17 00:00:00 2001
 From: Todor Tomov <todor.tomov@linaro.org>
 Date: Fri, 19 Oct 2018 17:07:22 +0300
 Subject: [PATCH] drm/msm/hdmi: Enable HPD after HDMI IRQ is set up
@@ -64,7 +64,7 @@ index accc9a61611d..5c5df6ab2a57 100644
  /*
   * i2c adapter for ddc:
 diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_connector.c b/drivers/gpu/drm/msm/hdmi/hdmi_connector.c
-index e9c9a0af508e..30e908dfded7 100644
+index c0848dfedd50..65134b308b73 100644
 --- a/drivers/gpu/drm/msm/hdmi/hdmi_connector.c
 +++ b/drivers/gpu/drm/msm/hdmi/hdmi_connector.c
 @@ -167,8 +167,9 @@ static void enable_hpd_clocks(struct hdmi *hdmi, bool enable)
@@ -96,7 +96,7 @@ index e9c9a0af508e..30e908dfded7 100644
 -		return ERR_PTR(ret);
 -	}
 -
- 	drm_connector_attach_encoder(connector, hdmi->encoder);
+ 	drm_mode_connector_attach_encoder(connector, hdmi->encoder);
  
  	return connector;
 -- 
