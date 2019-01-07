@@ -53,7 +53,6 @@ i2c-scmi-Fix-probe-error-on-devices-with-an-empty-SM.patch
 i2c-uniphier-fix-violation-of-tLOW-requirement-for-F.patch
 i2c-uniphier-f-fix-violation-of-tLOW-requirement-for.patch
 nvme-validate-controller-state-before-rescheduling-k.patch
-iomap-Revert-fs-iomap.c-get-put-the-page-in-iomap_pa.patch
 Revert-vfs-Allow-userns-root-to-call-mknod-on-owned-.patch
 USB-hso-Fix-OOB-memory-access-in-hso_probe-hso_get_c.patch
 USB-serial-option-add-GosunCn-ZTE-WeLink-ME3630.patch
