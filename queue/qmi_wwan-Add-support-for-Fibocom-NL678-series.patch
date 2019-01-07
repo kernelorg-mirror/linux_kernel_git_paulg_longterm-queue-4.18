@@ -1,4 +1,4 @@
-From 7c3db4105ce8d69bcb5c04bfa9acd1e9119af8d5 Mon Sep 17 00:00:00 2001
+From 295f84150586b767d915f4460b7e7a02fdac1afd Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?J=C3=B6rgen=20Storvist?= <jorgen.storvist@gmail.com>
 Date: Fri, 21 Dec 2018 15:38:52 +0100
 Subject: [PATCH] qmi_wwan: Add support for Fibocom NL678 series
@@ -15,13 +15,13 @@ Signed-off-by: Jörgen Storvist <jorgen.storvist@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
-index c8872dd5ff5e..f5bac5075386 100644
+index 53a6c41fc4bd..88c67e911f1b 100644
 --- a/drivers/net/usb/qmi_wwan.c
 +++ b/drivers/net/usb/qmi_wwan.c
-@@ -1265,6 +1265,7 @@ static const struct usb_device_id products[] = {
- 	{QMI_QUIRK_SET_DTR(0x2c7c, 0x0121, 4)},	/* Quectel EC21 Mini PCIe */
+@@ -1259,6 +1259,7 @@ static const struct usb_device_id products[] = {
  	{QMI_QUIRK_SET_DTR(0x2c7c, 0x0191, 4)},	/* Quectel EG91 */
  	{QMI_FIXED_INTF(0x2c7c, 0x0296, 4)},	/* Quectel BG96 */
+ 	{QMI_QUIRK_SET_DTR(0x2c7c, 0x0306, 4)},	/* Quectel EP06 Mini PCIe */
 +	{QMI_QUIRK_SET_DTR(0x2cb7, 0x0104, 4)},	/* Fibocom NL678 series */
  
  	/* 4. Gobi 1000 devices */
