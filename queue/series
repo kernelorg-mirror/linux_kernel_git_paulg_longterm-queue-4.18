@@ -42,7 +42,6 @@ ARM-8814-1-mm-improve-fix-ARM-v7_dma_inv_range-unali.patch
 ARM-8815-1-V7M-align-v7m_dma_inv_range-with-v7-count.patch
 ARM-8816-1-dma-mapping-fix-potential-uninitialized-r.patch
 ethernet-fman-fix-wrong-of_node_put-in-probe-functio.patch
-net-mvpp2-fix-phylink-handling-of-invalid-PHY-modes.patch
 drm-amdgpu-vcn-Update-vcn.cur_state-during-suspend.patch
 tools-testing-nvdimm-Align-test-resources-to-128M.patch
 drm-ast-Fix-connector-leak-during-driver-unload.patch
