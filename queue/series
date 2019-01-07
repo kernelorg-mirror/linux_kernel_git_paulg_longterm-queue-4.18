@@ -203,4 +203,3 @@ brcmfmac-fix-roamoff-1-modparam.patch
 brcmfmac-Fix-out-of-bounds-memory-access-during-fw-l.patch
 powerpc-tm-Set-MSR-TS-just-prior-to-recheckpoint.patch
 powerpc-tm-Unset-MSR-TS-if-not-recheckpointing.patch
-dax-Use-non-exclusive-wait-in-wait_entry_unlocked.patch
