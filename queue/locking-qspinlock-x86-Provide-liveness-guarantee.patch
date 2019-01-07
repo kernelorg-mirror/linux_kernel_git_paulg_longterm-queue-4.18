@@ -1,4 +1,4 @@
-From 7aa54be2976550f17c11a1c3e3630002dea39303 Mon Sep 17 00:00:00 2001
+From 83d434df83aff4fe6f09afcbb2e586e9e51b9d73 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 26 Sep 2018 13:01:20 +0200
 Subject: [PATCH] locking/qspinlock, x86: Provide liveness guarantee
@@ -101,7 +101,7 @@ index 3e70bed8a978..87623c6b13db 100644
  extern void native_queued_spin_lock_slowpath(struct qspinlock *lock, u32 val);
  extern void __pv_init_lock_hash(void);
 diff --git a/kernel/locking/qspinlock.c b/kernel/locking/qspinlock.c
-index 47cb99787e4d..341ca666bc60 100644
+index ec343276f975..be0f20a0e906 100644
 --- a/kernel/locking/qspinlock.c
 +++ b/kernel/locking/qspinlock.c
 @@ -232,6 +232,20 @@ static __always_inline u32 xchg_tail(struct qspinlock *lock, u32 tail)
@@ -125,15 +125,15 @@ index 47cb99787e4d..341ca666bc60 100644
   * set_locked - Set the lock bit and own the lock
   * @lock: Pointer to queued spinlock structure
   *
-@@ -328,7 +342,7 @@ void queued_spin_lock_slowpath(struct qspinlock *lock, u32 val)
- 	 *
- 	 * 0,0,* -> 0,1,* -> 0,0,1 pending, trylock
+@@ -329,7 +343,7 @@ void queued_spin_lock_slowpath(struct qspinlock *lock, u32 val)
+ 	 * 0,0,0 -> 0,0,1 ; trylock
+ 	 * 0,0,1 -> 0,1,1 ; pending
  	 */
 -	val = atomic_fetch_or_acquire(_Q_PENDING_VAL, &lock->val);
 +	val = queued_fetch_set_pending_acquire(lock);
- 
  	/*
- 	 * If we observe contention, there is a concurrent locker.
+ 	 * If we observe any contention; undo and queue.
+ 	 */
 -- 
 2.7.4
 
