@@ -1,0 +1,29 @@
+From fa4600734b74f74d9169c3015946d4722f8bcf79 Mon Sep 17 00:00:00 2001
+From: Dmitry Eremin-Solenikov <dbaryshkov@gmail.com>
+Date: Sat, 20 Oct 2018 02:01:52 +0300
+Subject: [PATCH] crypto: cfb - fix decryption
+
+crypto_cfb_decrypt_segment() incorrectly XOR'ed generated keystream with
+IV, rather than with data stream, resulting in incorrect decryption.
+Test vectors will be added in the next patch.
+
+Signed-off-by: Dmitry Eremin-Solenikov <dbaryshkov@gmail.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+
+diff --git a/crypto/cfb.c b/crypto/cfb.c
+index a0d68c09e1b9..fd4e8500e121 100644
+--- a/crypto/cfb.c
++++ b/crypto/cfb.c
+@@ -144,7 +144,7 @@ static int crypto_cfb_decrypt_segment(struct skcipher_walk *walk,
+ 
+ 	do {
+ 		crypto_cfb_encrypt_one(tfm, iv, dst);
+-		crypto_xor(dst, iv, bsize);
++		crypto_xor(dst, src, bsize);
+ 		iv = src;
+ 
+ 		src += bsize;
+-- 
+2.7.4
+

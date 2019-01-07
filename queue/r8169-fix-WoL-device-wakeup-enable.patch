@@ -1,0 +1,39 @@
+From 3bd8264511035dc97c902f03fa9f1d07f95f8f62 Mon Sep 17 00:00:00 2001
+From: Heiner Kallweit <hkallweit1@gmail.com>
+Date: Sun, 30 Dec 2018 13:16:12 +0100
+Subject: [PATCH] r8169: fix WoL device wakeup enable
+
+In rtl8169_runtime_resume() we configure WoL but don't set the device
+to wakeup-enabled. This prevents PME generation once the cable is
+re-plugged. Fix this by moving the call to device_set_wakeup_enable()
+to __rtl8169_set_wol().
+
+Fixes: 433f9d0ddcc6 ("r8169: improve saved_wolopts handling")
+Signed-off-by: Heiner Kallweit <hkallweit1@gmail.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+
+diff --git a/drivers/net/ethernet/realtek/r8169.c b/drivers/net/ethernet/realtek/r8169.c
+index 99bc3de906e2..298930d39b79 100644
+--- a/drivers/net/ethernet/realtek/r8169.c
++++ b/drivers/net/ethernet/realtek/r8169.c
+@@ -1477,6 +1477,8 @@ static void __rtl8169_set_wol(struct rtl8169_private *tp, u32 wolopts)
+ 	}
+ 
+ 	RTL_W8(tp, Cfg9346, Cfg9346_Lock);
++
++	device_set_wakeup_enable(tp_to_dev(tp), wolopts);
+ }
+ 
+ static int rtl8169_set_wol(struct net_device *dev, struct ethtool_wolinfo *wol)
+@@ -1498,8 +1500,6 @@ static int rtl8169_set_wol(struct net_device *dev, struct ethtool_wolinfo *wol)
+ 
+ 	rtl_unlock_work(tp);
+ 
+-	device_set_wakeup_enable(d, tp->saved_wolopts);
+-
+ 	pm_runtime_put_noidle(d);
+ 
+ 	return 0;
+-- 
+2.7.4
+

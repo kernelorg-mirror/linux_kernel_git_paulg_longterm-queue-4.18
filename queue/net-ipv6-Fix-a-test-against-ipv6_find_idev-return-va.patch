@@ -1,0 +1,31 @@
+From 178fe94405bffbd1acd83b6ff3b40211185ae9c9 Mon Sep 17 00:00:00 2001
+From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+Date: Fri, 28 Dec 2018 23:28:21 +0100
+Subject: [PATCH] net/ipv6: Fix a test against 'ipv6_find_idev()' return value
+
+'ipv6_find_idev()' returns NULL on error, not an error pointer.
+Update the test accordingly and return -ENOBUFS, as already done in
+'addrconf_add_dev()', if NULL is returned.
+
+Fixes: ("ipv6: allow userspace to add IFA_F_OPTIMISTIC addresses")
+Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+
+diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
+index 521e471f1cf9..8eeec6eb2bd3 100644
+--- a/net/ipv6/addrconf.c
++++ b/net/ipv6/addrconf.c
+@@ -4736,8 +4736,8 @@ inet6_rtm_newaddr(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 			 IFA_F_MCAUTOJOIN | IFA_F_OPTIMISTIC;
+ 
+ 	idev = ipv6_find_idev(dev);
+-	if (IS_ERR(idev))
+-		return PTR_ERR(idev);
++	if (!idev)
++		return -ENOBUFS;
+ 
+ 	if (!ipv6_allow_optimistic_dad(net, idev))
+ 		cfg.ifa_flags &= ~IFA_F_OPTIMISTIC;
+-- 
+2.7.4
+
