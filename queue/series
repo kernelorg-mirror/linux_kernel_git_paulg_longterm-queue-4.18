@@ -27,8 +27,6 @@ drivers-sbus-char-add-of_node_put.patch
 drivers-tty-add-missing-of_node_put.patch
 ide-pmac-add-of_node_put.patch
 drm-msm-hdmi-Enable-HPD-after-HDMI-IRQ-is-set-up.patch
-drm-msm-dpu-Don-t-set-legacy-plane-crtc-pointer.patch
-drm-msm-dpu-Fix-WARNING-invalid-free-of-devm_-alloca.patch
 drm-msm-Fix-error-return-checking.patch
 drm-amd-powerplay-issue-pre-display-settings-for-dis.patch
 clk-mvebu-Off-by-one-bugs-in-cp110_of_clk_get.patch
