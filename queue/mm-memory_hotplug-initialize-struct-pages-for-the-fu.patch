@@ -1,4 +1,4 @@
-From 2830bf6f05fb3e05bc4743274b806c821807a684 Mon Sep 17 00:00:00 2001
+From b391f2d5d36cdb2a4351d742eba2453d3121335e Mon Sep 17 00:00:00 2001
 From: Mikhail Zaslonko <zaslonko@linux.ibm.com>
 Date: Fri, 21 Dec 2018 14:30:46 -0800
 Subject: [PATCH] mm, memory_hotplug: initialize struct pages for the full
@@ -85,10 +85,10 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 2ec9cc407216..e2afdb2dc2c5 100644
+index 2a600aa53397..bfed2066d79c 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -5542,6 +5542,18 @@ void __meminit memmap_init_zone(unsigned long size, int nid, unsigned long zone,
+@@ -5541,6 +5541,18 @@ void __meminit memmap_init_zone(unsigned long size, int nid, unsigned long zone,
  			cond_resched();
  		}
  	}
@@ -106,7 +106,7 @@ index 2ec9cc407216..e2afdb2dc2c5 100644
 +#endif
  }
  
- #ifdef CONFIG_ZONE_DEVICE
+ static void __meminit zone_init_free_lists(struct zone *zone)
 -- 
 2.7.4
 
