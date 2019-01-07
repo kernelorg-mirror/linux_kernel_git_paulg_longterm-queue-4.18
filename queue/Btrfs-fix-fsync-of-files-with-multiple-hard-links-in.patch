@@ -1,4 +1,4 @@
-From 41bd60676923822de1df2c50b3f9a10171f4338a Mon Sep 17 00:00:00 2001
+From b65fb37892852a425475dc4f5dc4ce0ec42d9660 Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Wed, 28 Nov 2018 14:54:28 +0000
 Subject: [PATCH] Btrfs: fix fsync of files with multiple hard links in new
@@ -61,10 +61,10 @@ Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 
 diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
-index fc25607304f2..6f5d07415dab 100644
+index 7e075343daa5..80ce47525baa 100644
 --- a/fs/btrfs/btrfs_inode.h
 +++ b/fs/btrfs/btrfs_inode.h
-@@ -148,6 +148,12 @@ struct btrfs_inode {
+@@ -147,6 +147,12 @@ struct btrfs_inode {
  	u64 last_unlink_trans;
  
  	/*
@@ -78,10 +78,10 @@ index fc25607304f2..6f5d07415dab 100644
  	 * used in ENOSPC accounting.
  	 */
 diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index d54bdef16d8d..b4129d9072ec 100644
+index f12dfe330f30..1c71ffa026ed 100644
 --- a/fs/btrfs/inode.c
 +++ b/fs/btrfs/inode.c
-@@ -3658,6 +3658,21 @@ cache_index:
+@@ -3698,6 +3698,21 @@ static int btrfs_read_locked_inode(struct inode *inode)
  	 * inode is not a directory, logging its parent unnecessarily.
  	 */
  	BTRFS_I(inode)->last_unlink_trans = BTRFS_I(inode)->last_trans;
@@ -103,15 +103,15 @@ index d54bdef16d8d..b4129d9072ec 100644
  
  	path->slots[0]++;
  	if (inode->i_nlink != 1 ||
-@@ -6597,6 +6612,7 @@ static int btrfs_link(struct dentry *old_dentry, struct inode *dir,
+@@ -6672,6 +6687,7 @@ static int btrfs_link(struct dentry *old_dentry, struct inode *dir,
  			if (err)
  				goto fail;
  		}
 +		BTRFS_I(inode)->last_link_trans = trans->transid;
  		d_instantiate(dentry, inode);
- 		ret = btrfs_log_new_name(trans, BTRFS_I(inode), NULL, parent,
- 					 true, NULL);
-@@ -9123,6 +9139,7 @@ struct inode *btrfs_alloc_inode(struct super_block *sb)
+ 		btrfs_log_new_name(trans, BTRFS_I(inode), NULL, parent);
+ 	}
+@@ -9198,6 +9214,7 @@ struct inode *btrfs_alloc_inode(struct super_block *sb)
  	ei->index_cnt = (u64)-1;
  	ei->dir_index = 0;
  	ei->last_unlink_trans = 0;
@@ -120,10 +120,10 @@ index d54bdef16d8d..b4129d9072ec 100644
  
  	spin_lock_init(&ei->lock);
 diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index 013d0abcd46b..5baad9bebc62 100644
+index 8b3f14a1adf0..2ebfd61fec79 100644
 --- a/fs/btrfs/tree-log.c
 +++ b/fs/btrfs/tree-log.c
-@@ -5758,6 +5758,22 @@ static int btrfs_log_inode_parent(struct btrfs_trans_handle *trans,
+@@ -5918,6 +5918,22 @@ static int btrfs_log_inode_parent(struct btrfs_trans_handle *trans,
  			goto end_trans;
  	}
  
