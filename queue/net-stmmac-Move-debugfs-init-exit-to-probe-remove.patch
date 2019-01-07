@@ -1,4 +1,4 @@
-From 5f2b8b62786853341a20d4cd4948f9cbca3db002 Mon Sep 17 00:00:00 2001
+From 0ffbb0edaf9aea26fcbd365b7c3e112cfe589662 Mon Sep 17 00:00:00 2001
 From: Thierry Reding <treding@nvidia.com>
 Date: Tue, 27 Nov 2018 14:21:43 +0100
 Subject: [PATCH] net: stmmac: Move debugfs init/exit to ->probe()/->remove()
@@ -27,10 +27,10 @@ Acked-by: Jose Abreu <joabreu@synopsys.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 076a8be18d67..5551fead8f66 100644
+index 1c6ba74e294b..c76158020225 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -2550,12 +2550,6 @@ static int stmmac_hw_setup(struct net_device *dev, bool init_ptp)
+@@ -2526,12 +2526,6 @@ static int stmmac_hw_setup(struct net_device *dev, bool init_ptp)
  			netdev_warn(priv->dev, "PTP init failed\n");
  	}
  
@@ -40,10 +40,10 @@ index 076a8be18d67..5551fead8f66 100644
 -		netdev_warn(priv->dev, "%s: failed debugFS registration\n",
 -			    __func__);
 -#endif
- 	priv->tx_lpi_timer = STMMAC_DEFAULT_TWT_LS;
+ 	/* Start the ball rolling... */
+ 	stmmac_start_all_dma(priv);
  
- 	if (priv->use_riwt) {
-@@ -2756,10 +2750,6 @@ static int stmmac_release(struct net_device *dev)
+@@ -2732,10 +2726,6 @@ static int stmmac_release(struct net_device *dev)
  
  	netif_carrier_off(dev);
  
@@ -54,7 +54,7 @@ index 076a8be18d67..5551fead8f66 100644
  	stmmac_release_ptp(priv);
  
  	return 0;
-@@ -3899,6 +3889,9 @@ static int stmmac_sysfs_ring_read(struct seq_file *seq, void *v)
+@@ -3868,6 +3858,9 @@ static int stmmac_sysfs_ring_read(struct seq_file *seq, void *v)
  	u32 tx_count = priv->plat->tx_queues_to_use;
  	u32 queue;
  
@@ -64,7 +64,7 @@ index 076a8be18d67..5551fead8f66 100644
  	for (queue = 0; queue < rx_count; queue++) {
  		struct stmmac_rx_queue *rx_q = &priv->rx_queue[queue];
  
-@@ -4397,6 +4390,13 @@ int stmmac_dvr_probe(struct device *device,
+@@ -4363,6 +4356,13 @@ int stmmac_dvr_probe(struct device *device,
  		goto error_netdev_register;
  	}
  
@@ -78,7 +78,7 @@ index 076a8be18d67..5551fead8f66 100644
  	return ret;
  
  error_netdev_register:
-@@ -4432,6 +4432,9 @@ int stmmac_dvr_remove(struct device *dev)
+@@ -4398,6 +4398,9 @@ int stmmac_dvr_remove(struct device *dev)
  
  	netdev_info(priv->dev, "%s: removing driver", __func__);
  
