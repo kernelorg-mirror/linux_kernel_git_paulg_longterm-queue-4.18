@@ -1,4 +1,4 @@
-From 2a9d92fb3a1282a4659f1bb6d5684018846537b7 Mon Sep 17 00:00:00 2001
+From 1526f471666354c5ba1becdb309c7f037a01dc5a Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 10 Dec 2018 21:38:16 +0100
 Subject: [PATCH] mtd: atmel-quadspi: disallow building on ebsa110
@@ -25,12 +25,14 @@ Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Reviewed-by: Boris Brezillon <boris.brezillon@bootlin.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
+[PG: revector path to drivers/mtd/spi-nor/Kconfig ]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
-diff --git a/drivers/spi/Kconfig b/drivers/spi/Kconfig
-index ca68ac63c6c3..3135f80ec853 100644
---- a/drivers/spi/Kconfig
-+++ b/drivers/spi/Kconfig
-@@ -93,7 +93,7 @@ config SPI_AT91_USART
+diff --git a/drivers/mtd/spi-nor/Kconfig b/drivers/mtd/spi-nor/Kconfig
+index 6cc9c929ff57..37775fc09e09 100644
+--- a/drivers/mtd/spi-nor/Kconfig
++++ b/drivers/mtd/spi-nor/Kconfig
+@@ -41,7 +41,7 @@ config SPI_ASPEED_SMC
  
  config SPI_ATMEL_QUADSPI
  	tristate "Atmel Quad SPI Controller"
