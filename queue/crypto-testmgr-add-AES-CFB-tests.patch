@@ -1,4 +1,4 @@
-From 7da66670775d201f633577f5b15a4bbeebaaa2b0 Mon Sep 17 00:00:00 2001
+From 1a95a532d1aa57ce1a9ea2af7ab0c2982909f2f7 Mon Sep 17 00:00:00 2001
 From: Dmitry Eremin-Solenikov <dbaryshkov@gmail.com>
 Date: Sat, 20 Oct 2018 02:01:53 +0300
 Subject: [PATCH] crypto: testmgr - add AES-CFB tests
@@ -13,18 +13,18 @@ Signed-off-by: Dmitry Eremin-Solenikov <dbaryshkov@gmail.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 
 diff --git a/crypto/tcrypt.c b/crypto/tcrypt.c
-index c20c9f5c18f2..1026173d721a 100644
+index ee4f2a175bda..5b84109808ce 100644
 --- a/crypto/tcrypt.c
 +++ b/crypto/tcrypt.c
-@@ -1736,6 +1736,7 @@ static int do_test(const char *alg, u32 type, u32 mask, int m, u32 num_mb)
+@@ -1724,6 +1724,7 @@ static int do_test(const char *alg, u32 type, u32 mask, int m, u32 num_mb)
+ 		ret += tcrypt_test("xts(aes)");
  		ret += tcrypt_test("ctr(aes)");
  		ret += tcrypt_test("rfc3686(ctr(aes))");
- 		ret += tcrypt_test("ofb(aes)");
 +		ret += tcrypt_test("cfb(aes)");
  		break;
  
  	case 11:
-@@ -2060,6 +2061,10 @@ static int do_test(const char *alg, u32 type, u32 mask, int m, u32 num_mb)
+@@ -2050,6 +2051,10 @@ static int do_test(const char *alg, u32 type, u32 mask, int m, u32 num_mb)
  				speed_template_16_24_32);
  		test_cipher_speed("ctr(aes)", DECRYPT, sec, NULL, 0,
  				speed_template_16_24_32);
@@ -36,10 +36,10 @@ index c20c9f5c18f2..1026173d721a 100644
  
  	case 201:
 diff --git a/crypto/testmgr.c b/crypto/testmgr.c
-index b1f79c6bf409..84937ceb4bd8 100644
+index 1ed03bf6a977..aa3d9fb17fea 100644
 --- a/crypto/testmgr.c
 +++ b/crypto/testmgr.c
-@@ -2691,6 +2691,13 @@ static const struct alg_test_desc alg_test_descs[] = {
+@@ -2648,6 +2648,13 @@ static const struct alg_test_desc alg_test_descs[] = {
  			}
  		}
  	}, {
@@ -54,10 +54,10 @@ index b1f79c6bf409..84937ceb4bd8 100644
  		.test = alg_test_skcipher,
  		.suite = {
 diff --git a/crypto/testmgr.h b/crypto/testmgr.h
-index 1fe7b97ba03f..b5b0d29761ce 100644
+index 36572c665026..4b0f75b6597e 100644
 --- a/crypto/testmgr.h
 +++ b/crypto/testmgr.h
-@@ -11449,6 +11449,82 @@ static const struct cipher_testvec aes_cbc_tv_template[] = {
+@@ -11286,6 +11286,82 @@ static const struct cipher_testvec aes_cbc_tv_template[] = {
  	},
  };
  
