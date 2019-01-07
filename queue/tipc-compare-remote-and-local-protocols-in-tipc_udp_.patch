@@ -1,4 +1,4 @@
-From fb83ed496b9a654f60cd1d58a0e1e79ec5694808 Mon Sep 17 00:00:00 2001
+From 9b375c48709f6a8ea0f0e2594eccecb27bacc6b2 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Mon, 10 Dec 2018 15:23:30 -0800
 Subject: [PATCH] tipc: compare remote and local protocols in tipc_udp_enable()
@@ -21,10 +21,10 @@ Acked-by: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/tipc/udp_media.c b/net/tipc/udp_media.c
-index 1b1ba1310ea7..4d85d71f16e2 100644
+index 9783101bc4a9..2b70da59a7b8 100644
 --- a/net/tipc/udp_media.c
 +++ b/net/tipc/udp_media.c
-@@ -679,6 +679,11 @@ static int tipc_udp_enable(struct net *net, struct tipc_bearer *b,
+@@ -676,6 +676,11 @@ static int tipc_udp_enable(struct net *net, struct tipc_bearer *b,
  	if (err)
  		goto err;
  
@@ -33,9 +33,9 @@ index 1b1ba1310ea7..4d85d71f16e2 100644
 +		goto err;
 +	}
 +
- 	/* Checking remote ip address */
- 	rmcast = tipc_udp_is_mcast_addr(&remote);
- 
+ 	err = tipc_parse_udp_addr(opts[TIPC_NLA_UDP_REMOTE], &remote, NULL);
+ 	if (err)
+ 		goto err;
 -- 
 2.7.4
 
