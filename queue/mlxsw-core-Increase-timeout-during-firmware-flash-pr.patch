@@ -3,6 +3,8 @@ From: Shalom Toledo <shalomt@mellanox.com>
 Date: Tue, 18 Dec 2018 15:59:20 +0000
 Subject: [PATCH] mlxsw: core: Increase timeout during firmware flash process
 
+commit cf0b70e71b32137ccf9c1f3dd9fb30cbf89b4322 upstream.
+
 During the firmware flash process, some of the EMADs get timed out, which
 causes the driver to send them again with a limit of 5 retries. There are
 some situations in which 5 retries is not enough and the EMAD access fails.

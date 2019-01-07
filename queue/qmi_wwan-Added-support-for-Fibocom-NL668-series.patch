@@ -6,6 +6,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit 110a1cc28bc383adb4885eff27e18c61ddebffb4 upstream.
+
 Added support for Fibocom NL668 series QMI interface.
 Using QMI_QUIRK_SET_DTR required for Qualcomm MDM9x07 chipsets.
 

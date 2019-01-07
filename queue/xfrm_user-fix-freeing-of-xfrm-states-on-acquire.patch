@@ -3,6 +3,8 @@ From: Mathias Krause <minipli@googlemail.com>
 Date: Wed, 21 Nov 2018 21:09:23 +0100
 Subject: [PATCH] xfrm_user: fix freeing of xfrm states on acquire
 
+commit 4a135e538962cb00a9667c82e7d2b9e4d7cd7177 upstream.
+
 Commit 565f0fa902b6 ("xfrm: use a dedicated slab cache for struct
 xfrm_state") moved xfrm state objects to use their own slab cache.
 However, it missed to adapt xfrm_user to use this new cache when

@@ -6,6 +6,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit e647e29196b7f802f8242c39ecb7cc937f5ef217 upstream.
+
 Commit e2b911c53584 ("ext4: clean up feature test macros with
 predicate functions") broke the EXT4_IOC_GROUP_ADD ioctl.  This was
 not noticed since only very old versions of resize2fs (before

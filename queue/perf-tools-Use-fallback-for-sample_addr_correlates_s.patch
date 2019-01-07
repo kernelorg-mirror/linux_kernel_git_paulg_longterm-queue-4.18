@@ -4,6 +4,8 @@ Date: Tue, 6 Nov 2018 23:07:11 +0200
 Subject: [PATCH] perf tools: Use fallback for sample_addr_correlates_sym()
  cases
 
+commit 225f99e0c811e23836c4911a2ff147e167dd1fe8 upstream.
+
 thread__resolve() is used in the sample_addr_correlates_sym() cases
 where 'addr' is a destination of a branch which does not necessarily
 have the same cpumode as the 'ip'. Use the fallback function in that

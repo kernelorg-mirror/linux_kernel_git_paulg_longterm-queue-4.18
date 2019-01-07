@@ -3,6 +3,8 @@ From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Wed, 19 Dec 2018 18:00:15 -0600
 Subject: [PATCH] drm/ioctl: Fix Spectre v1 vulnerabilities
 
+commit 505b5240329b922f21f91d5b5d1e535c805eca6d upstream.
+
 nr is indirectly controlled by user-space, hence leading to a
 potential exploitation of the Spectre variant 1 vulnerability.
 

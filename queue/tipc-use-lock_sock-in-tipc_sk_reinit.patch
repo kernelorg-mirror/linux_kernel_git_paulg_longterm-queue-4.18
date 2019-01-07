@@ -3,6 +3,8 @@ From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Mon, 10 Dec 2018 11:49:55 -0800
 Subject: [PATCH] tipc: use lock_sock() in tipc_sk_reinit()
 
+commit 15ef70e286176165d28b0b8a969b422561a68dfc upstream.
+
 lock_sock() must be used in process context to be race-free with
 other lock_sock() callers, for example, tipc_release(). Otherwise
 using the spinlock directly can't serialize a parallel tipc_release().

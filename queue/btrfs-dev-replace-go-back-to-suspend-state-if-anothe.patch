@@ -4,6 +4,8 @@ Date: Sun, 11 Nov 2018 22:22:18 +0800
 Subject: [PATCH] btrfs: dev-replace: go back to suspend state if another
  EXCL_OP is running
 
+commit 05c49e6bc1e8866ecfd674ebeeb58cdbff9145c2 upstream.
+
 In a secnario where balance and replace co-exists as below,
 
   - start balance

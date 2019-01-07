@@ -3,6 +3,8 @@ From: Jens Axboe <axboe@kernel.dk>
 Date: Wed, 12 Dec 2018 06:46:55 -0700
 Subject: [PATCH] scsi: sd: use mempool for discard special page
 
+commit 61cce6f6eeced5ddd9cac55e807fe28b4f18c1ba upstream.
+
 When boxes are run near (or to) OOM, we have a problem with the discard
 page allocation in sd. If we fail allocating the special page, we return
 busy, and it'll get retried. But since ordering is honored for dispatch

@@ -4,6 +4,8 @@ Date: Fri, 23 Nov 2018 12:20:45 +0100
 Subject: [PATCH] ARM: 8814/1: mm: improve/fix ARM v7_dma_inv_range() unaligned
  address handling
 
+commit a1208f6a822ac29933e772ef1f637c5d67838da9 upstream.
+
 This patch addresses possible memory corruption when
 v7_dma_inv_range(start_address, end_address) address parameters are not
 aligned to whole cache lines. This function issues "invalidate" cache

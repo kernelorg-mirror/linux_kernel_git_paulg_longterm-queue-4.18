@@ -3,6 +3,8 @@ From: Claudiu Beznea <claudiu.beznea@microchip.com>
 Date: Mon, 17 Dec 2018 10:02:42 +0000
 Subject: [PATCH] net: macb: restart tx after tx used bit read
 
+commit 4298388574dae6168fa8940b3edc7ba965e8a7ab upstream.
+
 On some platforms (currently detected only on SAMA5D4) TX might stuck
 even the pachets are still present in DMA memories and TX start was
 issued for them. This happens due to race condition between MACB driver

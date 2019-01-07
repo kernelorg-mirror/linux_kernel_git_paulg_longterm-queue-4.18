@@ -6,6 +6,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit 4b2c01ad902ec02fa962b233decd2f14be3714ba upstream.
+
 Added USB serial option driver support for Fibocom NL678 series cellular
 module: VID 2cb7 and PIDs 0x0104 and 0x0105.
 Reserved network and ADB interfaces.

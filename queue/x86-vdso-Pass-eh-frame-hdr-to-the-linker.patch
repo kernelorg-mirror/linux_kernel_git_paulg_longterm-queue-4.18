@@ -3,6 +3,8 @@ From: Alistair Strachan <astrachan@google.com>
 Date: Fri, 14 Dec 2018 14:36:37 -0800
 Subject: [PATCH] x86/vdso: Pass --eh-frame-hdr to the linker
 
+commit cd01544a268ad8ee5b1dfe42c4393f1095f86879 upstream.
+
 Commit
 
   379d98ddf413 ("x86: vdso: Use $LD instead of $CC to link")

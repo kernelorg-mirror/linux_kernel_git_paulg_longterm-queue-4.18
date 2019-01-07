@@ -4,6 +4,8 @@ Date: Sun, 25 Nov 2018 11:46:09 +0200
 Subject: [PATCH] net/mlx5e: Remove the false indication of software
  timestamping support
 
+commit 4765420439e758bfa4808392d18b0a4cb6f06065 upstream.
+
 mlx5 driver falsely advertises support of software timestamping.
 Fix it by removing the false indication.
 

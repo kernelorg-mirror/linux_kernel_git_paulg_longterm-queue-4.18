@@ -3,6 +3,8 @@ From: Macpaul Lin <macpaul.lin@mediatek.com>
 Date: Wed, 19 Dec 2018 12:11:03 +0800
 Subject: [PATCH] cdc-acm: fix abnormal DATA RX issue for Mediatek Preloader.
 
+commit eafb27fa5283599ce6c5492ea18cf636a28222bb upstream.
+
 Mediatek Preloader is a proprietary embedded boot loader for loading
 Little Kernel and Linux into device DRAM.
 

@@ -3,6 +3,8 @@ From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Sun, 16 Dec 2018 23:25:12 -0800
 Subject: [PATCH] tipc: check group dests after tipc_wait_for_cond()
 
+commit 3c6306d44082ef007a258ae1b86ea58e6974ee3f upstream.
+
 Similar to commit 143ece654f9f ("tipc: check tsk->group in tipc_wait_for_cond()")
 we have to reload grp->dests too after we re-take the sock lock.
 This means we need to move the dsts check after tipc_wait_for_cond()

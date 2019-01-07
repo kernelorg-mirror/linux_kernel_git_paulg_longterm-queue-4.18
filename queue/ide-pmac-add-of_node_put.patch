@@ -3,6 +3,8 @@ From: Yangtao Li <tiny.windzz@gmail.com>
 Date: Tue, 20 Nov 2018 08:02:49 -0500
 Subject: [PATCH] ide: pmac: add of_node_put()
 
+commit a51921c0db3fd26c4ed83dc0ec5d32988fa02aa5 upstream.
+
 use of_node_put() to release the refcount.
 
 Signed-off-by: Yangtao Li <tiny.windzz@gmail.com>

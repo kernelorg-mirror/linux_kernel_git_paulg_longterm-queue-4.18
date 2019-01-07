@@ -3,6 +3,8 @@ From: Tyrel Datwyler <tyreld@linux.vnet.ibm.com>
 Date: Mon, 31 Dec 2018 15:43:01 -0600
 Subject: [PATCH] ibmveth: fix DMA unmap error in ibmveth_xmit_start error path
 
+commit 756af9c642329d54f048bac2a62f829b391f6944 upstream.
+
 Commit 33a48ab105a7 ("ibmveth: Fix DMA unmap error") fixed an issue in the
 normal code path of ibmveth_xmit_start() that was originally introduced by
 Commit 6e8ab30ec677 ("ibmveth: Add scatter-gather support"). This original

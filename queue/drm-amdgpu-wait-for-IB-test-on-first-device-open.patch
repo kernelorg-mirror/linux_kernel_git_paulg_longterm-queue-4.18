@@ -6,6 +6,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit 3bfa8897e4d08f822d1d58cf6cbbffbccef82e08 upstream.
+
 Instead of delaying that to the first query. Otherwise we could try to use the
 SDMA for VM updates before the IB tests are done.
 

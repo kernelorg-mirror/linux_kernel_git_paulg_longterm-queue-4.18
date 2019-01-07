@@ -3,6 +3,8 @@ From: Nathan Jones <nathanj439@gmail.com>
 Date: Tue, 4 Dec 2018 10:05:32 +0100
 Subject: [PATCH] ARM: 8816/1: dma-mapping: fix potential uninitialized return
 
+commit c2a3831df6dc164af66d8d86cf356a90c021b86f upstream.
+
 While trying to use the dma_mmap_*() interface, it was noticed that this
 interface returns strange values when passed an incorrect length.
 

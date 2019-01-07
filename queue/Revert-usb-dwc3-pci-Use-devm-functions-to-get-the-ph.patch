@@ -4,6 +4,8 @@ Date: Thu, 6 Dec 2018 19:42:28 +0100
 Subject: [PATCH] Revert "usb: dwc3: pci: Use devm functions to get the phy
  GPIOs"
 
+commit 3004cfd6204927c1294060b849029cf0c2651074 upstream.
+
 Commit 211f658b7b40 ("usb: dwc3: pci: Use devm functions to get
 the phy GPIOs") changed the code to claim the PHY GPIOs permanently
 for Intel Baytrail devices.

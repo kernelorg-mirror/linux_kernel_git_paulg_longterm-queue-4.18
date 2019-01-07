@@ -4,6 +4,8 @@ Date: Thu, 29 Nov 2018 17:08:37 +0900
 Subject: [PATCH] net: ethernet: ave: Replace NET_IP_ALIGN with
  AVE_FRAME_HEADROOM
 
+commit 88113957ddb7b7d5451e28cd708c82ea7e63b097 upstream.
+
 In commit 26a4676faa1a ("arm64: mm: define NET_IP_ALIGN to 0"),
 AVE controller affects this modification because the controller forces
 to ignore lower 2bits of buffer start address, and make 2-byte headroom,

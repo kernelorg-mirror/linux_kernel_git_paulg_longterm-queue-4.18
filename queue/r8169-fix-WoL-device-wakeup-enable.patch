@@ -3,6 +3,8 @@ From: Heiner Kallweit <hkallweit1@gmail.com>
 Date: Sun, 30 Dec 2018 13:16:12 +0100
 Subject: [PATCH] r8169: fix WoL device wakeup enable
 
+commit 3bd8264511035dc97c902f03fa9f1d07f95f8f62 upstream.
+
 In rtl8169_runtime_resume() we configure WoL but don't set the device
 to wakeup-enabled. This prevents PME generation once the cable is
 re-plugged. Fix this by moving the call to device_set_wakeup_enable()

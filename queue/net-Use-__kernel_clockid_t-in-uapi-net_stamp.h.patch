@@ -6,6 +6,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit e2c4cf7f98a519eb4d95532bfa06bcaf3562fed5 upstream.
+
 Herton reports the following error when building a userspace program that
 includes net_stamp.h:
 

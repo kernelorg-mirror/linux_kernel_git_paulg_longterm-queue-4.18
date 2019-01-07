@@ -4,6 +4,8 @@ Date: Wed, 19 Dec 2018 12:28:13 -0500
 Subject: [PATCH] ext4: include terminating u32 in size of xattr entries when
  expanding inodes
 
+commit a805622a757b6d7f65def4141d29317d8e37b8a1 upstream.
+
 In ext4_expand_extra_isize_ea(), we calculate the total size of the
 xattr header, plus the xattr entries so we know how much of the
 beginning part of the xattrs to move when expanding the inode extra

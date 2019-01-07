@@ -4,6 +4,8 @@ Date: Sat, 3 Nov 2018 15:02:44 -0500
 Subject: [PATCH] cifs: In Kconfig CONFIG_CIFS_POSIX needs depends on legacy
  (insecure cifs)
 
+commit 6e785302dad32228819d8066e5376acd15d0e6ba upstream.
+
 Missing a dependency.  Shouldn't show cifs posix extensions
 in Kconfig if CONFIG_CIFS_ALLOW_INSECURE_DIALECTS (ie SMB1
 protocol) is disabled.

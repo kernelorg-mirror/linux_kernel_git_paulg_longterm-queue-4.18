@@ -3,6 +3,8 @@ From: Peter Xu <peterx@redhat.com>
 Date: Fri, 21 Dec 2018 14:30:50 -0800
 Subject: [PATCH] mm: thp: fix flags for pmd migration when split
 
+commit 2e83ee1d8694a61d0d95a5b694f2e61e8dde8627 upstream.
+
 When splitting a huge migrating PMD, we'll transfer all the existing PMD
 bits and apply them again onto the small PTEs.  However we are fetching
 the bits unconditionally via pmd_soft_dirty(), pmd_write() or

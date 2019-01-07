@@ -3,6 +3,8 @@ From: Yuval Avnery <yuvalav@mellanox.com>
 Date: Thu, 13 Dec 2018 02:26:46 +0200
 Subject: [PATCH] net/mlx5: Typo fix in del_sw_hw_rule
 
+commit f0337889147c956721696553ffcc97212b0948fe upstream.
+
 Expression terminated with "," instead of ";", resulted in
 set_fte getting bad value for modify_enable_mask field.
 

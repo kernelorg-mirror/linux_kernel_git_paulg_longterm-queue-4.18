@@ -3,6 +3,8 @@ From: YiFei Zhu <zhuyifei1999@gmail.com>
 Date: Thu, 29 Nov 2018 18:12:30 +0100
 Subject: [PATCH] x86/earlyprintk/efi: Fix infinite loop on some screen widths
 
+commit 79c2206d369b87b19ac29cb47601059b6bf5c291 upstream.
+
 An affected screen resolution is 1366 x 768, which width is not
 divisible by 8, the default font width. On such screens, when longer
 lines are earlyprintk'ed, overflow-to-next-line can never trigger,

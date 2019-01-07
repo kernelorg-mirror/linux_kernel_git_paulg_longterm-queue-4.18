@@ -3,6 +3,8 @@ From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Tue, 18 Dec 2018 21:17:44 -0800
 Subject: [PATCH] ipv6: explicitly initialize udp6_addr in udp_sock_create6()
 
+commit fb24274546310872eeeaf3d1d53799d8414aa0f2 upstream.
+
 syzbot reported the use of uninitialized udp6_addr::sin6_scope_id.
 We can just set ::sin6_scope_id to zero, as tunnels are unlikely
 to use an IPv6 address that needs a scope id and there is no

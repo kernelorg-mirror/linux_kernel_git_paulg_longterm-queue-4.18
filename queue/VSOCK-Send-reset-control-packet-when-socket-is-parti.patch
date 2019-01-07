@@ -4,6 +4,8 @@ Date: Tue, 18 Dec 2018 00:34:06 -0800
 Subject: [PATCH] VSOCK: Send reset control packet when socket is partially
  bound
 
+commit a915b982d8f5e4295f64b8dd37ce753874867e88 upstream.
+
 If a server side socket is bound to an address, but not in the listening
 state yet, incoming connection requests should receive a reset control
 packet in response. However, the function used to send the reset

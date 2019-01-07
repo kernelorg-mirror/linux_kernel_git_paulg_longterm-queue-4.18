@@ -3,6 +3,8 @@ From: Trond Myklebust <trond.myklebust@hammerspace.com>
 Date: Sat, 1 Dec 2018 23:18:00 -0500
 Subject: [PATCH] SUNRPC: Fix a potential race in xprt_connect()
 
+commit 0a9a4304f3614e25d9de9b63502ca633c01c0d70 upstream.
+
 If an asynchronous connection attempt completes while another task is
 in xprt_connect(), then the call to rpc_sleep_on() could end up
 racing with the call to xprt_wake_pending_tasks().

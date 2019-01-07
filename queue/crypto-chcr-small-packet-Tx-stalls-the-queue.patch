@@ -3,6 +3,8 @@ From: Atul Gupta <atul.gupta@chelsio.com>
 Date: Fri, 30 Nov 2018 14:31:48 +0530
 Subject: [PATCH] crypto: chcr - small packet Tx stalls the queue
 
+commit c35828ea906a7c76632a0211e59c392903cd4615 upstream.
+
 Immediate packets sent to hardware should include the work
 request length in calculating the flits. WR occupy one flit and
 if not accounted result in invalid request which stalls the HW

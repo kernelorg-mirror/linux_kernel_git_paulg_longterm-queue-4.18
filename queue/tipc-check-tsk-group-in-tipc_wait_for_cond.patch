@@ -3,6 +3,8 @@ From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Tue, 11 Dec 2018 21:43:51 -0800
 Subject: [PATCH] tipc: check tsk->group in tipc_wait_for_cond()
 
+commit 143ece654f9f5b37bedea252a990be37e48ae3a5 upstream.
+
 tipc_wait_for_cond() drops socket lock before going to sleep,
 but tsk->group could be freed right after that release_sock().
 So we have to re-check and reload tsk->group after it wakes up.

@@ -3,6 +3,8 @@ From: "Michael J. Ruhl" <michael.j.ruhl@intel.com>
 Date: Mon, 10 Sep 2018 09:39:11 -0700
 Subject: [PATCH] IB/hfi1: Remove race conditions in user_sdma send path
 
+commit 28a9a9e83ceae2cee25b9af9ad20d53aaa9ab951 upstream.
+
 Packet queue state is over used to determine SDMA descriptor
 availablitity and packet queue request state.
 

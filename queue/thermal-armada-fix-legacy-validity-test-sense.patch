@@ -3,6 +3,8 @@ From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Fri, 9 Nov 2018 16:44:14 +0000
 Subject: [PATCH] thermal: armada: fix legacy validity test sense
 
+commit 70bb27b79adf63ea39e37371d09c823c7a8f93ce upstream.
+
 Commit 8c0e64ac4075 ("thermal: armada: get rid of the ->is_valid()
 pointer") removed the unnecessary indirection through a function
 pointer, but in doing so, also removed the negation operator too:

@@ -4,6 +4,8 @@ Date: Thu, 13 Dec 2018 06:01:47 -0500
 Subject: [PATCH] USB: serial: pl2303: add ids for Hewlett-Packard HP POS pole
  displays
 
+commit 8d503f206c336677954160ac62f0c7d9c219cd89 upstream.
+
 Add device ids to pl2303 for the HP POS pole displays:
 LM920:   03f0:026b
 TD620:   03f0:0956

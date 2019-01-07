@@ -4,6 +4,8 @@ Date: Sat, 15 Dec 2018 19:03:21 +0900
 Subject: [PATCH] ALSA: firewire-lib: use the same print format for
  'without_header' tracepoints
 
+commit 5ef108c53e6efd695e32aad969638ccbc35b4be9 upstream.
+
 An initial commit to add tracepoints for packets without CIP headers
 uses different print formats for added tracepoints. However this is not
 convenient for users/developers to prepare debug tools.

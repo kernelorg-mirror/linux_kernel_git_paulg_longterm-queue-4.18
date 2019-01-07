@@ -3,6 +3,8 @@ From: Dave Kleikamp <dave.kleikamp@oracle.com>
 Date: Tue, 27 Nov 2018 19:31:30 +0000
 Subject: [PATCH] nfs: don't dirty kernel pages read by direct-io
 
+commit ad3cba223ac02dc769c3bbe88efe277bbb457566 upstream.
+
 When we use direct_IO with an NFS backing store, we can trigger a
 WARNING in __set_page_dirty(), as below, since we're dirtying the page
 unnecessarily in nfs_direct_read_completion().

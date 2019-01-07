@@ -3,6 +3,8 @@ From: Alexey Brodkin <alexey.brodkin@synopsys.com>
 Date: Mon, 19 Nov 2018 14:29:17 +0300
 Subject: [PATCH] clocksource/drivers/arc_timer: Utilize generic sched_clock
 
+commit bf287607c80f24387fedb431a346dc67f25be12c upstream.
+
 It turned out we used to use default implementation of sched_clock()
 from kernel/sched/clock.c which was as precise as 1/HZ, i.e.
 by default we had 10 msec granularity of time measurement.

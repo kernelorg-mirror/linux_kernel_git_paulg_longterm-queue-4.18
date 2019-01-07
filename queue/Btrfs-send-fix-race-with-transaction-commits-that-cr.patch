@@ -4,6 +4,8 @@ Date: Tue, 11 Dec 2018 10:19:45 +0000
 Subject: [PATCH] Btrfs: send, fix race with transaction commits that create
  snapshots
 
+commit be6821f82c3cc36e026f5afd10249988852b35ea upstream.
+
 If we create a snapshot of a snapshot currently being used by a send
 operation, we can end up with send failing unexpectedly (returning
 -ENOENT error to user space for example). The following diagram shows

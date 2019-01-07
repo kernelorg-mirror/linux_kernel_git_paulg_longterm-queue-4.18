@@ -3,6 +3,8 @@ From: Greg Kurz <groug@kaod.org>
 Date: Tue, 11 Dec 2018 18:58:21 +0100
 Subject: [PATCH] ocxl: Fix endiannes bug in read_afu_name()
 
+commit 2f07229f02d4c55affccd11a61af4fd4b94dc436 upstream.
+
 The AFU Descriptor Template in the PCI config space has a Name Space
 field which is a 24 Byte ASCII character string of descriptive name
 space for the AFU. The OCXL driver read the string four characters at

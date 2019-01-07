@@ -3,6 +3,8 @@ From: Jernej Skrabec <jernej.skrabec@siol.net>
 Date: Sun, 4 Nov 2018 19:26:40 +0100
 Subject: [PATCH] clk: sunxi-ng: Use u64 for calculation of NM rate
 
+commit 65b6657672388b72822e0367f06d41c1e3ffb5bb upstream.
+
 Allwinner H6 SoC has multiplier N range between 1 and 254. Since parent
 rate is 24MHz, intermediate result when calculating final rate easily
 overflows 32 bit variable.

@@ -3,6 +3,8 @@ From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Date: Fri, 14 Dec 2018 18:30:22 +0200
 Subject: [PATCH] iwlwifi: mvm: don't send GEO_TX_POWER_LIMIT to old firmwares
 
+commit eca1e56ceedd9cc185eb18baf307d3ff2e4af376 upstream.
+
 Old firmware versions don't support this command. Sending it
 to any firmware before -41.ucode will crash the firmware.
 

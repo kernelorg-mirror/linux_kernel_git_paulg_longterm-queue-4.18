@@ -4,6 +4,8 @@ Date: Mon, 3 Dec 2018 10:30:25 -0800
 Subject: [PATCH] acpi/nfit: Fix user-initiated ARS to be "ARS-long" rather
  than "ARS-short"
 
+commit b5fd2e00a60248902315fb32210550ac3cb9f44c upstream.
+
 A "short" ARS (address range scrub) instructs the platform firmware to
 return known errors. In contrast, a "long" ARS instructs platform
 firmware to arrange every data address on the DIMM to be read / checked

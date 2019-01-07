@@ -4,6 +4,8 @@ Date: Tue, 27 Nov 2018 17:04:44 -0800
 Subject: [PATCH] nvme: validate controller state before rescheduling keep
  alive
 
+commit 86880d646122240596d6719b642fee3213239994 upstream.
+
 Delete operations are seeing NULL pointer references in call_timer_fn.
 Tracking these back, the timer appears to be the keep alive timer.
 

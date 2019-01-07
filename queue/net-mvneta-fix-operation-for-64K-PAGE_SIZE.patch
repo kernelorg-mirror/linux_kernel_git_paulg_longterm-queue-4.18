@@ -3,6 +3,8 @@ From: Marcin Wojtas <mw@semihalf.com>
 Date: Tue, 11 Dec 2018 13:56:49 +0100
 Subject: [PATCH] net: mvneta: fix operation for 64K PAGE_SIZE
 
+commit e735fd55b94bb48363737db3b1d57627c1a16b47 upstream.
+
 Recent changes in the mvneta driver reworked allocation
 and handling of the ingress buffers to use entire pages.
 Apart from that in SW BM scenario the HW must be informed

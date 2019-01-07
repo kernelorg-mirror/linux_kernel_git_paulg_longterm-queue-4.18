@@ -3,6 +3,8 @@ From: Sean Paul <seanpaul@chromium.org>
 Date: Tue, 16 Oct 2018 11:52:45 -0400
 Subject: [PATCH] drm/msm: dpu: Don't set legacy plane->crtc pointer
 
+commit 081679c51ef2fd7b23cf9ddb7d775b17f75de18c upstream.
+
 It causes a WARN in drm_atomic_get_plane_state(), and is not used by
 atomic (or dpu).
 

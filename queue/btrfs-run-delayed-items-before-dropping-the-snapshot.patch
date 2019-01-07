@@ -3,6 +3,8 @@ From: Josef Bacik <jbacik@fb.com>
 Date: Fri, 30 Nov 2018 11:52:14 -0500
 Subject: [PATCH] btrfs: run delayed items before dropping the snapshot
 
+commit 0568e82dbe2510fc1fa664f58e5c997d3f1e649e upstream.
+
 With my delayed refs patches in place we started seeing a large amount
 of aborts in __btrfs_free_extent:
 

@@ -4,6 +4,8 @@ Date: Thu, 27 Dec 2018 16:46:31 +0800
 Subject: [PATCH] ALSA: hda/realtek: Enable the headset mic auto detection for
  ASUS laptops
 
+commit 82b01149ec94d746867d7f9156c44d775d4d2d67 upstream.
+
 The headset mic of ASUS laptops like UX533FD, UX433FN and UX333FA, whose
 CODEC is Realtek ALC294 has jack auto detection feature. This patch
 enables the feature.

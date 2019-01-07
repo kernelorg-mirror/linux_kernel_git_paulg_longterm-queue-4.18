@@ -3,6 +3,8 @@ From: Stefan Hajnoczi <stefanha@redhat.com>
 Date: Thu, 6 Dec 2018 19:14:34 +0000
 Subject: [PATCH] vhost/vsock: fix reset orphans race with close timeout
 
+commit c38f57da428b033f2721b611d84b1f40bde674a8 upstream.
+
 If a local process has closed a connected socket and hasn't received a
 RST packet yet, then the socket remains in the table until a timeout
 expires.

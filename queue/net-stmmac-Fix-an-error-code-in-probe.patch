@@ -3,6 +3,8 @@ From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Mon, 17 Dec 2018 11:06:06 +0300
 Subject: [PATCH] net: stmmac: Fix an error code in probe()
 
+commit b26322d2ac6c1c1087af73856531bb836f6963ca upstream.
+
 The function should return an error if create_singlethread_workqueue()
 fails.
 

@@ -4,6 +4,8 @@ Date: Wed, 19 Dec 2018 14:52:44 +0100
 Subject: [PATCH] ALSA: hda/realtek: Enable audio jacks of ASUS UX391UA with
  ALC294
 
+commit 9cf6533e8060d3896b88ea14b27f620e6504b84b upstream.
+
 By default, there is no sound on Asus UX391UA on Linux.
 
 This patch adds sound support on Asus UX391UA. Tested working by three

@@ -3,6 +3,8 @@ From: Sean Paul <seanpaul@chromium.org>
 Date: Wed, 3 Oct 2018 16:22:31 -0400
 Subject: [PATCH] drm/msm: Grab a vblank reference when waiting for commit_done
 
+commit 3b712e43e3876b42b38321ecf790a1f5fe59c834 upstream.
+
 Similar to the atomic helpers, we should enable vblank while we're
 waiting for the commit to finish. DPU needs this, MDP5 seems to work
 fine without it.

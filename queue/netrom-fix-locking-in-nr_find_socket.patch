@@ -3,6 +3,8 @@ From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Sat, 29 Dec 2018 13:56:38 -0800
 Subject: [PATCH] netrom: fix locking in nr_find_socket()
 
+commit 7314f5480f3e37e570104dc5e0f28823ef849e72 upstream.
+
 nr_find_socket(), nr_find_peer() and nr_find_listener() lock the
 sock after finding it in the global list. However, the call path
 requires BH disabled for the sock lock consistently.

@@ -3,6 +3,8 @@ From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Date: Tue, 13 Nov 2018 12:15:42 +0100
 Subject: [PATCH] i2c: rcar: check bus state before reinitializing
 
+commit 0b57436f15bf40e432487086c4f2d01fd3529393 upstream.
+
 We should check the bus state before reinitializing the IP core.
 Otherwise, the internal bus busy state which also tracks multi-master
 activity is lost.

@@ -3,6 +3,8 @@ From: Dmitry Eremin-Solenikov <dbaryshkov@gmail.com>
 Date: Sat, 20 Oct 2018 02:01:53 +0300
 Subject: [PATCH] crypto: testmgr - add AES-CFB tests
 
+commit 7da66670775d201f633577f5b15a4bbeebaaa2b0 upstream.
+
 Add AES128/192/256-CFB testvectors from NIST SP800-38A.
 
 Signed-off-by: Dmitry Eremin-Solenikov <dbaryshkov@gmail.com>

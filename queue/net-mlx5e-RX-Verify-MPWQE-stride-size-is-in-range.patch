@@ -3,6 +3,8 @@ From: Moshe Shemesh <moshe@mellanox.com>
 Date: Fri, 2 Nov 2018 06:10:49 +0200
 Subject: [PATCH] net/mlx5e: RX, Verify MPWQE stride size is in range
 
+commit e1c15b62b7015119d3e5915cd2ae3b89d59c2576 upstream.
+
 Add check of MPWQE stride size is within range supported by HW. In case
 calculated MPWQE stride size exceed range, linear SKB can't be used and
 we should use non linear MPWQE instead.

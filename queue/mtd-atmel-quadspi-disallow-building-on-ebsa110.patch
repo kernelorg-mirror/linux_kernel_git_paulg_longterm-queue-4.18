@@ -3,6 +3,8 @@ From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 10 Dec 2018 21:38:16 +0100
 Subject: [PATCH] mtd: atmel-quadspi: disallow building on ebsa110
 
+commit 2a9d92fb3a1282a4659f1bb6d5684018846537b7 upstream.
+
 I ran into a link-time error with the atmel-quadspi driver on the
 EBSA110 platform:
 

@@ -4,6 +4,8 @@ Date: Tue, 18 Dec 2018 20:04:25 +0800
 Subject: [PATCH] usb: r8a66597: Fix a possible concurrency use-after-free bug
  in r8a66597_endpoint_disable()
 
+commit c85400f886e3d41e69966470879f635a2b50084c upstream.
+
 The function r8a66597_endpoint_disable() and r8a66597_urb_enqueue() may
 be concurrently executed.
 The two functions both access a possible shared variable "hep->hcpriv".

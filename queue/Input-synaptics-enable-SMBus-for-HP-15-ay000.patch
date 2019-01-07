@@ -3,6 +3,8 @@ From: Teika Kazura <teika@gmx.com>
 Date: Mon, 3 Dec 2018 11:26:03 -0800
 Subject: [PATCH] Input: synaptics - enable SMBus for HP 15-ay000
 
+commit 5a6dab15f7a79817cab4af612ddd99eda793fce6 upstream.
+
 SMBus works fine for the touchpad with id SYN3221, used in the HP 15-ay000
 series,
 

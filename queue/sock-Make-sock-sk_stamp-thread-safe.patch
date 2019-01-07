@@ -3,6 +3,8 @@ From: Deepa Dinamani <deepa.kernel@gmail.com>
 Date: Thu, 27 Dec 2018 18:55:09 -0800
 Subject: [PATCH] sock: Make sock->sk_stamp thread-safe
 
+commit 3a0ed3e9619738067214871e9cb826fa23b2ddb9 upstream.
+
 Al Viro mentioned (Message-ID
 <20170626041334.GZ10672@ZenIV.linux.org.uk>)
 that there is probably a race condition

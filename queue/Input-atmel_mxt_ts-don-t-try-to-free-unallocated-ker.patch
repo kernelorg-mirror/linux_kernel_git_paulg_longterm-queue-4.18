@@ -4,6 +4,8 @@ Date: Fri, 28 Dec 2018 17:04:31 -0800
 Subject: [PATCH] Input: atmel_mxt_ts - don't try to free unallocated kernel
  memory
 
+commit 1e3c336ad8f40f88a8961c434640920fe35cc08b upstream.
+
 If the user attempts to update Atmel device with an invalid configuration
 cfg file, error handling code is trying to free cfg file memory which is
 not allocated yet hence results into kernel crash.

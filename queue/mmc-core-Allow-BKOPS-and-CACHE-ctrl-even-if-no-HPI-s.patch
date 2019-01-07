@@ -3,6 +3,8 @@ From: Ulf Hansson <ulf.hansson@linaro.org>
 Date: Mon, 10 Dec 2018 17:52:37 +0100
 Subject: [PATCH] mmc: core: Allow BKOPS and CACHE ctrl even if no HPI support
 
+commit ba9f39a785a9977e72233000711ef1eb48203551 upstream.
+
 In commit 5320226a0512 ("mmc: core: Disable HPI for certain Hynix eMMC
 cards"), then intent was to prevent HPI from being used for some eMMC
 cards, which didn't properly support it. However, that went too far, as

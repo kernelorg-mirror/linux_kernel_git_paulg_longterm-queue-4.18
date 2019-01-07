@@ -4,6 +4,8 @@ Date: Thu, 13 Dec 2018 15:20:52 -0800
 Subject: [PATCH] proc/sysctl: don't return ENOMEM on lookup when a table is
  unregistering
 
+commit ea5751ccd665a2fd1b24f9af81f6167f0718c5f6 upstream.
+
 proc_sys_lookup can fail with ENOMEM instead of ENOENT when the
 corresponding sysctl table is being unregistered. In our case we see
 this upon opening /proc/sys/net/*/conf files while network interfaces

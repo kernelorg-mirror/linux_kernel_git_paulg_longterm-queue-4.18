@@ -6,6 +6,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit 30360224441ce89a98ed627861e735beb4010775 upstream.
+
 Added USB serial option driver support for Fibocom NL668 series cellular
 modules. Reserved USB endpoints 4, 5 and 6 for network + ADB interfaces.
 

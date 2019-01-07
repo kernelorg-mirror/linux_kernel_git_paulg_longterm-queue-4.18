@@ -3,6 +3,8 @@ From: Theodore Ts'o <tytso@mit.edu>
 Date: Wed, 19 Dec 2018 14:07:58 -0500
 Subject: [PATCH] ext4: force inode writes when nfsd calls commit_metadata()
 
+commit fde872682e175743e0c3ef939c89e3c6008a1529 upstream.
+
 Some time back, nfsd switched from calling vfs_fsync() to using a new
 commit_metadata() hook in export_operations().  If the file system did
 not provide a commit_metadata() hook, it fell back to using

@@ -4,6 +4,8 @@ Date: Mon, 15 Oct 2018 10:30:23 +0200
 Subject: [PATCH] mm: add mm_pxd_folded checks to pgtable_bytes accounting
  functions
 
+commit 6d212db11947ae5464e4717536ed9faf61c01e86 upstream.
+
 The common mm code calls mm_dec_nr_pmds() and mm_dec_nr_puds()
 in free_pgtables() if the address range spans a full pud or pmd.
 If mm_dec_nr_puds/mm_dec_nr_pmds are non-empty due to configuration

@@ -3,6 +3,8 @@ From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
 Date: Fri, 28 Dec 2018 23:28:21 +0100
 Subject: [PATCH] net/ipv6: Fix a test against 'ipv6_find_idev()' return value
 
+commit 178fe94405bffbd1acd83b6ff3b40211185ae9c9 upstream.
+
 'ipv6_find_idev()' returns NULL on error, not an error pointer.
 Update the test accordingly and return -ENOBUFS, as already done in
 'addrconf_add_dev()', if NULL is returned.

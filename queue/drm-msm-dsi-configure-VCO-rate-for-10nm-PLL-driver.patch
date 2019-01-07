@@ -3,6 +3,8 @@ From: Abhinav Kumar <abhinavk@codeaurora.org>
 Date: Thu, 14 Jun 2018 21:01:10 -0700
 Subject: [PATCH] drm/msm/dsi: configure VCO rate for 10nm PLL driver
 
+commit 8531f0587f5c9e1a74cd9543a97617349f5e0706 upstream.
+
 Currenty the VCO rate in the 10nm PLL driver relies
 on the parent rate which is not configured.
 

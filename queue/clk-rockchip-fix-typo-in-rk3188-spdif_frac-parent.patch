@@ -3,6 +3,8 @@ From: Johan Jonker <jbx9999@hotmail.com>
 Date: Sat, 3 Nov 2018 23:54:13 +0100
 Subject: [PATCH] clk: rockchip: fix typo in rk3188 spdif_frac parent
 
+commit 8b19faf6fae2867e2c177212c541e8ae36aa4d32 upstream.
+
 Fix typo in common_clk_branches.
 Make spdif_pre parent of spdif_frac.
 

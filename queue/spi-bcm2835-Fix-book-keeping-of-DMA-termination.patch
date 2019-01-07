@@ -6,6 +6,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit dbc944115eed48af110646992893dc43321368d8 upstream.
+
 If submission of a DMA TX transfer succeeds but submission of the
 corresponding RX transfer does not, the BCM2835 SPI driver terminates
 the TX transfer but neglects to reset the dma_pending flag to false.

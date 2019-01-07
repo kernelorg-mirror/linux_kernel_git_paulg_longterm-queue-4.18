@@ -3,6 +3,8 @@ From: James Zhu <James.Zhu@amd.com>
 Date: Mon, 3 Dec 2018 22:04:28 -0500
 Subject: [PATCH] drm/amdgpu/vcn: Update vcn.cur_state during suspend
 
+commit 0a9b89b2e2e7b6d90f81ddc47e489be1043e01b1 upstream.
+
 Replace vcn_v1_0_stop with vcn_v1_0_set_powergating_state during suspend,
 to keep adev->vcn.cur_state update. It will fix VCN S3 hung issue.
 

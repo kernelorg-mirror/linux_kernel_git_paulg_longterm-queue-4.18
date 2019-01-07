@@ -4,6 +4,8 @@ Date: Wed, 28 Nov 2018 16:36:12 +0800
 Subject: [PATCH] drm/amd/powerplay: issue pre-display settings for display
  change event
 
+commit 10cb3e6b63bf4266a5198813526fdd7259ffb8be upstream.
+
 For display config change event only, pre-display config settings are
 needed.
 

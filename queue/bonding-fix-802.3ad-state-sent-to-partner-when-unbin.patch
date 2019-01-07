@@ -4,6 +4,8 @@ Date: Tue, 27 Nov 2018 16:56:57 +0200
 Subject: [PATCH] bonding: fix 802.3ad state sent to partner when unbinding
  slave
 
+commit 3b5b3a3331d141e8f2a7aaae3a94dfa1e61ecbe4 upstream.
+
 Previously when unbinding a slave the 802.3ad implementation only told
 partner that the port is not suitable for aggregation by setting the port
 aggregation state from aggregatable to individual. This is not enough. If the

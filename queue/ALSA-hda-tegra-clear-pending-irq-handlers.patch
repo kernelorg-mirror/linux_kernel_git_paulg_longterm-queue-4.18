@@ -3,6 +3,8 @@ From: Sameer Pujar <spujar@nvidia.com>
 Date: Wed, 26 Dec 2018 16:04:49 +0530
 Subject: [PATCH] ALSA: hda/tegra: clear pending irq handlers
 
+commit 63d2a9ec310d8bcc955574220d4631aa55c1a80c upstream.
+
 Even after disabling interrupts on the module, it could be possible
 that irq handlers are still running. System hang is seen during
 suspend path. It was found that, there were pending writes on the

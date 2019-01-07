@@ -4,6 +4,8 @@ Date: Sat, 15 Dec 2018 19:03:19 +0900
 Subject: [PATCH] ALSA: firewire-lib: fix wrong handling payload_length as
  payload_quadlet
 
+commit ada79fa5a0b374dd2c2262137c734da7524a8263 upstream.
+
 In IEC 61883-1/6 engine of ALSA firewire stack, a packet handler has a
 second argument for 'the number of bytes in payload of isochronous
 packet'. However, an incoming packet handler without CIP header uses the

@@ -3,6 +3,8 @@ From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Thu, 29 Nov 2018 14:01:50 +0800
 Subject: [PATCH] drm/msm: Fix error return checking
 
+commit 098336deb946f37a70afc0979af388b615c378bf upstream.
+
 The error checks on ret for a negative error return always fails because
 the return value of iommu_map_sg() is unsigned and can never be negative.
 

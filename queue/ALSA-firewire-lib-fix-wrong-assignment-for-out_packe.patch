@@ -4,6 +4,8 @@ Date: Sat, 15 Dec 2018 19:03:20 +0900
 Subject: [PATCH] ALSA: firewire-lib: fix wrong assignment for
  'out_packet_without_header' tracepoint
 
+commit aa9a9e39b4f65733bf19d90cbd026e85a74efb99 upstream.
+
 An initial commit to add tracepoints for packets without CIP headers
 introduces a wrong assignment to 'data_blocks' value of
 'out_packet_without_header' tracepoint.

@@ -3,6 +3,8 @@ From: Myungho Jung <mhjungk@gmail.com>
 Date: Tue, 18 Dec 2018 09:02:25 -0800
 Subject: [PATCH] net/smc: fix TCP fallback socket release
 
+commit 78abe3d0dfad196959b1246003366e2610775ea6 upstream.
+
 clcsock can be released while kernel_accept() references it in TCP
 listen worker. Also, clcsock needs to wake up before released if TCP
 fallback is used and the clcsock is blocked by accept. Add a lock to

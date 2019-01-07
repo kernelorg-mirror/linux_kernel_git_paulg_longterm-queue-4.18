@@ -4,6 +4,8 @@ Date: Tue, 20 Nov 2018 20:22:45 -0500
 Subject: [PATCH] scsi: libiscsi: Fix NULL pointer dereference in
  iscsi_eh_session_reset
 
+commit 5db6dd14b31397e8cccaaddab2ff44ebec1acf25 upstream.
+
 This commit addresses NULL pointer dereference in iscsi_eh_session_reset.
 Reference should not be made to session->leadconn when session->state is
 set to ISCSI_STATE_TERMINATE.

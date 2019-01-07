@@ -3,6 +3,8 @@ From: Dan Williams <dan.j.williams@intel.com>
 Date: Tue, 11 Dec 2018 07:49:39 -0800
 Subject: [PATCH] x86/mm: Fix decoy address handling vs 32-bit builds
 
+commit 51c3fbd89d7554caa3290837604309f8d8669d99 upstream.
+
 A decoy address is used by set_mce_nospec() to update the cache attributes
 for a page that may contain poison (multi-bit ECC error) while attempting
 to minimize the possibility of triggering a speculative access to that

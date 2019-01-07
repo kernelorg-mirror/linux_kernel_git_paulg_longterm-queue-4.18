@@ -4,6 +4,8 @@ Date: Wed, 19 Dec 2018 12:29:13 -0500
 Subject: [PATCH] ext4: avoid declaring fs inconsistent due to invalid file
  handles
 
+commit 8a363970d1dc38c4ec4ad575c862f776f468d057 upstream.
+
 If we receive a file handle, either from NFS or open_by_handle_at(2),
 and it points at an inode which has not been initialized, and the file
 system has metadata checksums enabled, we shouldn't try to get the

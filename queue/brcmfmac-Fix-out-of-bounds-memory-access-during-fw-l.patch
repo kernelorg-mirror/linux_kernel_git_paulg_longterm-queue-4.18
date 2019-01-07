@@ -3,6 +3,8 @@ From: Lyude Paul <lyude@redhat.com>
 Date: Sat, 24 Nov 2018 17:57:05 -0500
 Subject: [PATCH] brcmfmac: Fix out of bounds memory access during fw load
 
+commit b72c51a58e6d63ef673ac96b8ab5bc98799c5f7b upstream.
+
 I ended up tracking down some rather nasty issues with f2fs (and other
 filesystem modules) constantly crashing on my kernel down to a
 combination of out of bounds memory accesses, one of which was coming

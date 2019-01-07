@@ -4,6 +4,8 @@ Date: Fri, 23 Nov 2018 12:25:21 +0100
 Subject: [PATCH] ARM: 8815/1: V7M: align v7m_dma_inv_range() with v7
  counterpart
 
+commit 3d0358d0ba048c5afb1385787aaec8fa5ad78fcc upstream.
+
 Chris has discovered and reported that v7_dma_inv_range() may corrupt
 memory if address range is not aligned to cache line size.
 

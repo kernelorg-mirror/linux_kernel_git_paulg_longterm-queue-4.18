@@ -3,6 +3,8 @@ From: Dmitry Eremin-Solenikov <dbaryshkov@gmail.com>
 Date: Sat, 20 Oct 2018 02:01:52 +0300
 Subject: [PATCH] crypto: cfb - fix decryption
 
+commit fa4600734b74f74d9169c3015946d4722f8bcf79 upstream.
+
 crypto_cfb_decrypt_segment() incorrectly XOR'ed generated keystream with
 IV, rather than with data stream, resulting in incorrect decryption.
 Test vectors will be added in the next patch.

@@ -3,6 +3,8 @@ From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Sun, 23 Dec 2018 21:45:56 -0800
 Subject: [PATCH] tipc: fix a double free in tipc_enable_bearer()
 
+commit dc4501ff287547dea7ca10f1c580c741291a8760 upstream.
+
 bearer_disable() already calls kfree_rcu() to free struct tipc_bearer,
 we don't need to call kfree() again.
 

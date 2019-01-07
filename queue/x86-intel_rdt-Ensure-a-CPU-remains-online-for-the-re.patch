@@ -4,6 +4,8 @@ Date: Mon, 10 Dec 2018 13:21:54 -0800
 Subject: [PATCH] x86/intel_rdt: Ensure a CPU remains online for the region's
  pseudo-locking sequence
 
+commit 80b71c340f17705ec145911b9a193ea781811b16 upstream.
+
 The user triggers the creation of a pseudo-locked region when writing
 the requested schemata to the schemata resctrl file. The pseudo-locking
 of a region is required to be done on a CPU that is associated with the

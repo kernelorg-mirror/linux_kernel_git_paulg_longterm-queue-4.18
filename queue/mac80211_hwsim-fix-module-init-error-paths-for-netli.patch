@@ -3,6 +3,8 @@ From: Alexey Khoroshilov <khoroshilov@ispras.ru>
 Date: Fri, 5 Oct 2018 23:22:06 +0300
 Subject: [PATCH] mac80211_hwsim: fix module init error paths for netlink
 
+commit 05cc09de4c017663a217630682041066f2f9a5cd upstream.
+
 There is no unregister netlink notifier and family on error paths
 in init_mac80211_hwsim(). Also there is an error path where
 hwsim_class is not destroyed.

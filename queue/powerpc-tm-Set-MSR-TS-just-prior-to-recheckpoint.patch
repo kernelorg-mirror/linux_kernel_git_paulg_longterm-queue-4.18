@@ -3,6 +3,8 @@ From: Breno Leitao <leitao@debian.org>
 Date: Wed, 21 Nov 2018 17:21:09 -0200
 Subject: [PATCH] powerpc/tm: Set MSR[TS] just prior to recheckpoint
 
+commit e1c3743e1a20647c53b719dbf28b48f45d23f2cd upstream.
+
 On a signal handler return, the user could set a context with MSR[TS] bits
 set, and these bits would be copied to task regs->msr.
 

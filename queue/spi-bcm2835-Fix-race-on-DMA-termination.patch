@@ -6,6 +6,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit e82b0b3828451c1cd331d9f304c6078fcd43b62e upstream.
+
 If a DMA transfer finishes orderly right when spi_transfer_one_message()
 determines that it has timed out, the callbacks bcm2835_spi_dma_done()
 and bcm2835_spi_handle_err() race to call dmaengine_terminate_all(),

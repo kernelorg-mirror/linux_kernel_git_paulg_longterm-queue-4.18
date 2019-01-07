@@ -6,6 +6,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit 28a86092b1753b802ef7e3de8a4c4a69a9c1bb03 upstream.
+
 Added USB serial option driver support for Telit LN940 series cellular
 modules. Covering both QMI and MBIM modes.
 

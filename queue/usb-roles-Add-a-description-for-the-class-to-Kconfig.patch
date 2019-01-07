@@ -3,6 +3,8 @@ From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Date: Wed, 12 Dec 2018 20:13:55 +0300
 Subject: [PATCH] usb: roles: Add a description for the class to Kconfig
 
+commit c3788cd9963eb2e77de3c24142fb7c67b61f1a26 upstream.
+
 That makes the USB role switch support option visible and
 selectable for the user. The class driver is also moved to
 drivers/usb/roles/ directory.

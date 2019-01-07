@@ -3,6 +3,8 @@ From: Baruch Siach <baruch@tkos.co.il>
 Date: Tue, 4 Dec 2018 16:03:52 +0200
 Subject: [PATCH] net: mvpp2: fix detection of 10G SFP modules
 
+commit 01b3fd5ac97caffb8e5d5bd85086da33db3b361f upstream.
+
 The mvpp2_phylink_validate() relies on the interface field of
 phylink_link_state to determine valid link modes. However, when called
 from phylink_sfp_module_insert() this field in not initialized. The

@@ -4,6 +4,8 @@ Date: Tue, 4 Dec 2018 20:58:33 -0500
 Subject: [PATCH] scsi: t10-pi: Return correct ref tag when queue has no
  integrity profile
 
+commit 60a89a3ce0cce515dc663bc1b45ac89202ad6c79 upstream.
+
 Commit ddd0bc756983 ("block: move ref_tag calculation func to the block
 layer") moved ref tag calculation from SCSI to a library function. However,
 this change broke returning the correct ref tag for devices operating in

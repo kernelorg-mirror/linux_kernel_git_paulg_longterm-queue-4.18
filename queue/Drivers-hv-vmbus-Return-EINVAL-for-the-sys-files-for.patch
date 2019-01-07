@@ -4,6 +4,8 @@ Date: Thu, 13 Dec 2018 16:35:43 +0000
 Subject: [PATCH] Drivers: hv: vmbus: Return -EINVAL for the sys files for
  unopened channels
 
+commit fc96df16a1ce80cbb3c316ab7d4dc8cd5c2852ce upstream.
+
 Before 98f4c651762c, we returned zeros for unopened channels.
 With 98f4c651762c, we started to return random on-stack values.
 

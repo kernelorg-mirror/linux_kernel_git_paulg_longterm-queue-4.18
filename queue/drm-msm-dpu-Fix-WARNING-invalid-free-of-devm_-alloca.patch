@@ -4,6 +4,8 @@ Date: Fri, 16 Nov 2018 19:25:26 +0800
 Subject: [PATCH] drm/msm: dpu: Fix "WARNING: invalid free of devm_ allocated
  data"
 
+commit ce25aa3ee6939d83979cccf7adc5737cba9a0cb7 upstream.
+
 'dpu_enc' is a member of 'drm_enc'
 And 'drm_enc' got allocated with devm_kzalloc in dpu_encoder_init.
 

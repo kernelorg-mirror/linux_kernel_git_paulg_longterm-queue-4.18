@@ -3,6 +3,8 @@ From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Wed, 19 Dec 2018 23:23:00 +0100
 Subject: [PATCH] gro_cell: add napi_disable in gro_cells_destroy
 
+commit 8e1da73acded4751a93d4166458a7e640f37d26c upstream.
+
 Add napi_disable routine in gro_cells_destroy since starting from
 commit c42858eaf492 ("gro_cells: remove spinlock protecting receive
 queues") gro_cell_poll and gro_cells_destroy can run concurrently on

@@ -3,6 +3,8 @@ From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Thu, 20 Dec 2018 14:21:08 -0800
 Subject: [PATCH] KVM: x86: Use jmp to invoke kvm_spurious_fault() from .fixup
 
+commit e81434995081fd7efb755fd75576b35dbb0850b1 upstream.
+
 ____kvm_handle_fault_on_reboot() provides a generic exception fixup
 handler that is used to cleanly handle faults on VMX/SVM instructions
 during reboot (or at least try to).  If there isn't a reboot in

@@ -3,6 +3,8 @@ From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 17 Dec 2018 13:31:05 +0100
 Subject: [PATCH] posix-timers: Fix division by zero bug
 
+commit 0e334db6bb4b1fd1e2d72c1f3d8f004313cd9f94 upstream.
+
 The signal delivery path of posix-timers can try to rearm the timer even if
 the interval is zero. That's handled for the common case (hrtimer) but not
 for alarm timers. In that case the forwarding function raises a division by

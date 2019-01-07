@@ -4,6 +4,8 @@ Date: Wed, 12 Dec 2018 12:42:24 +0100
 Subject: [PATCH] USB: hso: Fix OOB memory access in
  hso_probe/hso_get_config_data
 
+commit 5146f95df782b0ac61abde36567e718692725c89 upstream.
+
 The function hso_probe reads if_num from the USB device (as an u8) and uses
 it without a length check to index an array, resulting in an OOB memory read
 in hso_probe or hso_get_config_data.

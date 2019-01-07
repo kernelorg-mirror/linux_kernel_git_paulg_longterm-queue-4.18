@@ -3,6 +3,8 @@ From: Oscar Salvador <osalvador@suse.de>
 Date: Fri, 21 Dec 2018 14:31:00 -0800
 Subject: [PATCH] mm, page_alloc: fix has_unmovable_pages for HugePages
 
+commit 17e2e7d7e1b83fa324b3f099bfe426659aa3c2a4 upstream.
+
 While playing with gigantic hugepages and memory_hotplug, I triggered
 the following #PF when "cat memoryX/removable":
 

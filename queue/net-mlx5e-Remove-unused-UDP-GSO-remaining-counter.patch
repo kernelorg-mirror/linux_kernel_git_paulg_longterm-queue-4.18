@@ -3,6 +3,8 @@ From: Mikhael Goikhman <migo@mellanox.com>
 Date: Mon, 19 Nov 2018 19:11:12 +0200
 Subject: [PATCH] net/mlx5e: Remove unused UDP GSO remaining counter
 
+commit d13b224f431579fe2d712871d4265d7a22ca6c9c upstream.
+
 Remove tx_udp_seg_rem counter from ethtool output, as it is no longer
 being updated in the driver's data flow.
 

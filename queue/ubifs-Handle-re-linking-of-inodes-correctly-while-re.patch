@@ -6,6 +6,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit e58725d51fa8da9133f3f1c54170aa2e43056b91 upstream.
+
 UBIFS's recovery code strictly assumes that a deleted inode will never
 come back, therefore it removes all data which belongs to that inode
 as soon it faces an inode with link count 0 in the replay list.

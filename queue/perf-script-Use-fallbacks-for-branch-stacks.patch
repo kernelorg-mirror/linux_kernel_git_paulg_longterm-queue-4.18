@@ -3,6 +3,8 @@ From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Tue, 6 Nov 2018 23:07:12 +0200
 Subject: [PATCH] perf script: Use fallbacks for branch stacks
 
+commit 692d0e63324d2954a0c63a812a8588e97023a295 upstream.
+
 Branch stacks do not necessarily have the same cpumode as the 'ip'. Use
 the fallback functions in those cases.
 

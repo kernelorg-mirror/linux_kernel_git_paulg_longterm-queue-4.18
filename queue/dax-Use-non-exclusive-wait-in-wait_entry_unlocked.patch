@@ -3,6 +3,8 @@ From: Dan Williams <dan.j.williams@intel.com>
 Date: Fri, 21 Dec 2018 11:35:53 -0800
 Subject: [PATCH] dax: Use non-exclusive wait in wait_entry_unlocked()
 
+commit d8a706414af4827fc0b4b1c0c631c607351938b9 upstream.
+
 get_unlocked_entry() uses an exclusive wait because it is guaranteed to
 eventually obtain the lock and follow on with an unlock+wakeup cycle.
 The wait_entry_unlocked() path does not have the same guarantee. Rather

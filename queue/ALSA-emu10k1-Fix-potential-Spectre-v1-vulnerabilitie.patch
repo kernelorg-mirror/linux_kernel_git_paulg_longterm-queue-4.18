@@ -3,6 +3,8 @@ From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Tue, 18 Dec 2018 11:52:16 -0600
 Subject: [PATCH] ALSA: emu10k1: Fix potential Spectre v1 vulnerabilities
 
+commit 5ae4f61f012a097df93de2285070ec8e34716d29 upstream.
+
 ipcm->substream is indirectly controlled by user-space, hence leading to
 a potential exploitation of the Spectre variant 1 vulnerability.
 

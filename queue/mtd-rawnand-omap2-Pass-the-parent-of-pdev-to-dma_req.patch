@@ -4,6 +4,8 @@ Date: Thu, 13 Dec 2018 20:22:27 +0100
 Subject: [PATCH] mtd: rawnand: omap2: Pass the parent of pdev to
  dma_request_chan()
 
+commit 9b432630e0150b777c423fdef6a7b8d17dfa70b6 upstream.
+
 Commit e1e6255c311b ("mtd: rawnand: omap2: convert driver to
 nand_scan()") moved part of the init code in the ->attach_chip hook
 and at the same time changed the struct device object passed to

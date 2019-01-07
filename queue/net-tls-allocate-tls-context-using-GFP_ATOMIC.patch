@@ -3,6 +3,8 @@ From: Ganesh Goudar <ganeshgr@chelsio.com>
 Date: Wed, 19 Dec 2018 17:18:22 +0530
 Subject: [PATCH] net/tls: allocate tls context using GFP_ATOMIC
 
+commit c6ec179a0082e2e76e3a72050c2b99d3d0f3da3f upstream.
+
 create_ctx can be called from atomic context, hence use
 GFP_ATOMIC instead of GFP_KERNEL.
 

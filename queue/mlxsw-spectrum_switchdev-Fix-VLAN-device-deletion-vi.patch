@@ -3,6 +3,8 @@ From: Ido Schimmel <idosch@mellanox.com>
 Date: Thu, 6 Dec 2018 17:44:53 +0000
 Subject: [PATCH] mlxsw: spectrum_switchdev: Fix VLAN device deletion via ioctl
 
+commit 993107fea5eefdfdfde1ca38d3f01f0bebf76e77 upstream.
+
 When deleting a VLAN device using an ioctl the netdev is unregistered
 before the VLAN filter is updated via ndo_vlan_rx_kill_vid(). It can
 lead to a use-after-free in mlxsw in case the VLAN device is deleted

@@ -3,6 +3,8 @@ From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 26 Sep 2018 13:01:18 +0200
 Subject: [PATCH] locking/qspinlock: Re-order code
 
+commit 53bf57fab7321fb42b703056a4c80fc9d986d170 upstream.
+
 Flip the branch condition after atomic_fetch_or_acquire(_Q_PENDING_VAL)
 such that we loose the indent. This also result in a more natural code
 flow IMO.

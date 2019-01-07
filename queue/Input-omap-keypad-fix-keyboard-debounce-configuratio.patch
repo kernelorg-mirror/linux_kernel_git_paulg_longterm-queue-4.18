@@ -3,6 +3,8 @@ From: Tony Lindgren <tony@atomide.com>
 Date: Mon, 3 Dec 2018 11:24:30 -0800
 Subject: [PATCH] Input: omap-keypad - fix keyboard debounce configuration
 
+commit 6c3516fed7b61a3527459ccfa67fab130d910610 upstream.
+
 I noticed that the Android v3.0.8 kernel on droid4 is using different
 keypad values from the mainline kernel and does not have issues with
 keys occasionally being stuck until pressed again. Turns out there was

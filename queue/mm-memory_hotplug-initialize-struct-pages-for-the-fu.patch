@@ -4,6 +4,8 @@ Date: Fri, 21 Dec 2018 14:30:46 -0800
 Subject: [PATCH] mm, memory_hotplug: initialize struct pages for the full
  memory section
 
+commit 2830bf6f05fb3e05bc4743274b806c821807a684 upstream.
+
 If memory end is not aligned with the sparse memory section boundary,
 the mapping of such a section is only partly initialized.  This may lead
 to VM_BUG_ON due to uninitialized struct page access from

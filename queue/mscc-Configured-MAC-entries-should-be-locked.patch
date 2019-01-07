@@ -3,6 +3,8 @@ From: "Allan W. Nielsen" <allan.nielsen@microchip.com>
 Date: Thu, 20 Dec 2018 09:37:17 +0100
 Subject: [PATCH] mscc: Configured MAC entries should be locked.
 
+commit 8fd1a4affbdafda592f80cd01bf7a382a5ff2fe8 upstream.
+
 The MAC table in Ocelot supports auto aging (normal) and static entries.
 MAC entries that is manually configured should be static and not subject
 to aging.

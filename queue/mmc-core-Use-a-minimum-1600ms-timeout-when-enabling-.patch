@@ -4,6 +4,8 @@ Date: Mon, 10 Dec 2018 17:52:38 +0100
 Subject: [PATCH] mmc: core: Use a minimum 1600ms timeout when enabling CACHE
  ctrl
 
+commit e3ae3401aa19432ee4943eb0bbc2ec704d07d793 upstream.
+
 Some eMMCs from Micron have been reported to need ~800 ms timeout, while
 enabling the CACHE ctrl after running sudden power failure tests. The
 needed timeout is greater than what the card specifies as its generic CMD6

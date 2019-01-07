@@ -3,6 +3,8 @@ From: Matthew Wilcox <willy@infradead.org>
 Date: Tue, 27 Nov 2018 13:16:34 -0800
 Subject: [PATCH] dax: Don't access a freed inode
 
+commit 55e56f06ed71d9441f3abd5b1d3c1a870812b3fe upstream.
+
 After we drop the i_pages lock, the inode can be freed at any time.
 The get_unlocked_entry() code has no choice but to reacquire the lock,
 so it can't be used here.  Create a new wait_entry_unlocked() which takes

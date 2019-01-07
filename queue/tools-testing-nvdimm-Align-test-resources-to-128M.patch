@@ -3,6 +3,8 @@ From: Dan Williams <dan.j.williams@intel.com>
 Date: Wed, 5 Dec 2018 14:11:48 -0800
 Subject: [PATCH] tools/testing/nvdimm: Align test resources to 128M
 
+commit e3f5df762d4a6ef6326c3c09bc9f89ea8a2eab2c upstream.
+
 In preparation for libnvdimm growing new restrictions to detect section
 conflicts between persistent memory regions, enable nfit_test to
 allocate aligned resources. Use a gen_pool to allocate nfit_test's fake

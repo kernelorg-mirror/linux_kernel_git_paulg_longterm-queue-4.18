@@ -3,6 +3,8 @@ From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 2 Jan 2019 09:20:27 -0800
 Subject: [PATCH] isdn: fix kernel-infoleak in capi_unlocked_ioctl
 
+commit d63967e475ae10f286dbd35e189cb241e0b1f284 upstream.
+
 Since capi_ioctl() copies 64 bytes after calling
 capi20_get_manufacturer() we need to ensure to not leak
 information to user.

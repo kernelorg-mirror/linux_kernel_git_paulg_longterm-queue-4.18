@@ -3,6 +3,8 @@ From: Willem de Bruijn <willemb@google.com>
 Date: Sun, 30 Dec 2018 17:24:36 -0500
 Subject: [PATCH] ip: validate header length on virtual device xmit
 
+commit cb9f1b783850b14cbd7f87d061d784a666dfba1f upstream.
+
 KMSAN detected read beyond end of buffer in vti and sit devices when
 passing truncated packets with PF_PACKET. The issue affects additional
 ip tunnel devices.

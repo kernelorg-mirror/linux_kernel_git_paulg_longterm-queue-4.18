@@ -3,6 +3,8 @@ From: Sharat Masetty <smasetty@codeaurora.org>
 Date: Fri, 12 Oct 2018 14:26:56 +0530
 Subject: [PATCH] drm/msm: Fix task dump in gpu recovery
 
+commit 482f96324a4e08818db7d75bb12beaaea6c9561d upstream.
+
 The current recovery code gets a pointer to the task struct and does a
 few things all within the rcu_read_lock. This puts constraints on the
 types of gfp flags that can be used within the rcu lock. This patch

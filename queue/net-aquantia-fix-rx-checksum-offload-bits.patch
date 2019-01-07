@@ -3,6 +3,8 @@ From: Dmitry Bogdanov <dmitry.bogdanov@aquantia.com>
 Date: Tue, 27 Nov 2018 14:51:17 +0000
 Subject: [PATCH] net: aquantia: fix rx checksum offload bits
 
+commit 37c4b91f955fdd5f4ad771956b97d35f1321098e upstream.
+
 The last set of csum offload fixes had a leak:
 
 Checksum enabled status bits from rx descriptor were incorrectly

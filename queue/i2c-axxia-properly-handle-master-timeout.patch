@@ -3,6 +3,8 @@ From: "Adamski, Krzysztof (Nokia - PL/Wroclaw)" <krzysztof.adamski@nokia.com>
 Date: Fri, 16 Nov 2018 13:24:41 +0000
 Subject: [PATCH] i2c: axxia: properly handle master timeout
 
+commit 6c7f25cae54b840302e4f1b371dbf318fbf09ab2 upstream.
+
 According to Intel (R) Axxia TM Lionfish Communication Processor
 Peripheral Subsystem Hardware Reference Manual, the AXXIA I2C module
 have a programmable Master Wait Timer, which among others, checks the

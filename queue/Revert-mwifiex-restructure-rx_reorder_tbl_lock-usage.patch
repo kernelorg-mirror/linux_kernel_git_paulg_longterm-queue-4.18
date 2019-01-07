@@ -3,6 +3,8 @@ From: Brian Norris <briannorris@chromium.org>
 Date: Fri, 30 Nov 2018 09:59:57 -0800
 Subject: [PATCH] Revert "mwifiex: restructure rx_reorder_tbl_lock usage"
 
+commit 1aa48f088615ebfa5e139951a0d3e7dc2c2af4ec upstream.
+
 This reverts commit 5188d5453bc9380ccd4ae1086138dd485d13aef2, because it
 introduced lock recursion:
 

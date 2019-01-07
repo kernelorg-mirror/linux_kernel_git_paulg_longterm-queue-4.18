@@ -3,6 +3,8 @@ From: Pan Bian <bianpan2016@163.com>
 Date: Thu, 29 Nov 2018 07:54:22 +0800
 Subject: [PATCH] liquidio: read sc->iq_no before release sc
 
+commit c0f53771ba45745e5870daf880127925c93f232f upstream.
+
 The function lio_vf_rep_packet_sent_callback releases the occupation of
 sc via octeon_free_soft_command. sc should not be used after that.
 Unfortunately, sc->iq_no is read. To fix this, the patch stores sc->iq_no

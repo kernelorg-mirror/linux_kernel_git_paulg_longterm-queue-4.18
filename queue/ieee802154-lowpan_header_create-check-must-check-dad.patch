@@ -3,6 +3,8 @@ From: Willem de Bruijn <willemb@google.com>
 Date: Sun, 23 Dec 2018 12:52:18 -0500
 Subject: [PATCH] ieee802154: lowpan_header_create check must check daddr
 
+commit 40c3ff6d5e0809505a067dd423c110c5658c478c upstream.
+
 Packet sockets may call dev_header_parse with NULL daddr. Make
 lowpan_header_ops.create fail.
 

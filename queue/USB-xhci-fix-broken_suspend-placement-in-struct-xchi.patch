@@ -3,6 +3,8 @@ From: Nicolas Saenz Julienne <nsaenzjulienne@suse.de>
 Date: Mon, 17 Dec 2018 14:37:40 +0100
 Subject: [PATCH] USB: xhci: fix 'broken_suspend' placement in struct xchi_hcd
 
+commit 2419f30a4a4fcaa5f35111563b4c61f1b2b26841 upstream.
+
 As commented in the struct's definition there shouldn't be anything
 underneath its 'priv[0]' member as it would break some macros.
 

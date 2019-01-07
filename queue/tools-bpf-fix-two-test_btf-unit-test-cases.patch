@@ -3,6 +3,8 @@ From: Martin KaFai Lau <kafai@fb.com>
 Date: Tue, 27 Nov 2018 13:23:29 -0800
 Subject: [PATCH] tools/bpf: fix two test_btf unit test cases
 
+commit 8800cd031af085807028656c6ba7eb7908d78262 upstream.
+
 There are two unit test cases, which should encode
 TYPEDEF type, but instead encode PTR type.
 The error is flagged out after enforcing name

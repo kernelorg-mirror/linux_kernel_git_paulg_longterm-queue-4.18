@@ -6,6 +6,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit 6f5b9f018f4c7686fd944d920209d1382d320e4e upstream.
+
 There is a TM Bad Thing bug that can be caused when you return from a
 signal context in a suspended transaction but with ucontext MSR[TS] unset.
 

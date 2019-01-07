@@ -3,6 +3,8 @@ From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 2 Jan 2019 04:24:20 -0800
 Subject: [PATCH] net/hamradio/6pack: use mod_timer() to rearm timers
 
+commit 202700e30740c6568b5a6943662f3829566dd533 upstream.
+
 Using del_timer() + add_timer() is generally unsafe on SMP,
 as noticed by syzbot. Use mod_timer() instead.
 

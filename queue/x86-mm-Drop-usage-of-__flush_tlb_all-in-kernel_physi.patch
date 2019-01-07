@@ -4,6 +4,8 @@ Date: Tue, 4 Dec 2018 13:37:27 -0800
 Subject: [PATCH] x86/mm: Drop usage of __flush_tlb_all() in
  kernel_physical_mapping_init()
 
+commit ba6f508d0ec4adb09f0a939af6d5e19cdfa8667d upstream.
+
 Commit:
 
   f77084d96355 "x86/mm/pat: Disable preemption around __flush_tlb_all()"

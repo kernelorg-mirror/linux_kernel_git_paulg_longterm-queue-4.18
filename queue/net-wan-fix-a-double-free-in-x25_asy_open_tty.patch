@@ -3,6 +3,8 @@ From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Sat, 29 Dec 2018 13:56:37 -0800
 Subject: [PATCH] net/wan: fix a double free in x25_asy_open_tty()
 
+commit d5c7c745f254c6cb98b3b3f15fe789b8bd770c72 upstream.
+
 When x25_asy_open() fails, it already cleans up by itself,
 so its caller doesn't need to free the memory again.
 

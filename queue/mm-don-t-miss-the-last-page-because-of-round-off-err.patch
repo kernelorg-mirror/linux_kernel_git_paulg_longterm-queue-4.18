@@ -3,6 +3,8 @@ From: Roman Gushchin <guro@fb.com>
 Date: Fri, 26 Oct 2018 15:03:27 -0700
 Subject: [PATCH] mm: don't miss the last page because of round-off error
 
+commit 68600f623d69da428c6163275f97ca126e1a8ec5 upstream.
+
 I've noticed, that dying memory cgroups are often pinned in memory by a
 single pagecache page.  Even under moderate memory pressure they sometimes
 stayed in such state for a long time.  That looked strange.

@@ -3,6 +3,8 @@ From: Terin Stock <terin@terinstock.com>
 Date: Sun, 9 Sep 2018 21:24:31 -0700
 Subject: [PATCH] usb: dwc2: host: use hrtimer for NAK retries
 
+commit 6ed30a7d8ec29d3aba46e47aa8b4a44f077dda4e upstream.
+
 Modify the wait delay utilize the high resolution timer API to allow for
 more precisely scheduled callbacks.
 

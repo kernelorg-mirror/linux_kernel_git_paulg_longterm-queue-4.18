@@ -4,6 +4,8 @@ Date: Tue, 4 Dec 2018 00:06:53 -0500
 Subject: [PATCH] ext4: missing unlock/put_page() in
  ext4_try_to_write_inline_data()
 
+commit 132d00becb31e88469334e1e62751c81345280e0 upstream.
+
 In case of error, ext4_try_to_write_inline_data() should unlock
 and release the page it holds.
 

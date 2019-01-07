@@ -3,6 +3,8 @@ From: Eric Dumazet <edumazet@google.com>
 Date: Thu, 20 Dec 2018 15:28:56 -0800
 Subject: [PATCH] tcp: fix a race in inet_diag_dump_icsk()
 
+commit f0c928d878e7d01b613c9ae5c971a6b1e473a938 upstream.
+
 Alexei reported use after frees in inet_diag_dump_icsk() [1]
 
 Because we use refcount_set() when various sockets are setup and

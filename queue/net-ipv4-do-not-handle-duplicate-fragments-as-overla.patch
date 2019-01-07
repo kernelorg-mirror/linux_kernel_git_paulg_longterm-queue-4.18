@@ -3,6 +3,8 @@ From: Michal Kubecek <mkubecek@suse.cz>
 Date: Thu, 13 Dec 2018 17:23:32 +0100
 Subject: [PATCH] net: ipv4: do not handle duplicate fragments as overlapping
 
+commit ade446403bfb79d3528d56071a84b15351a139ad upstream.
+
 Since commit 7969e5c40dfd ("ip: discard IPv4 datagrams with overlapping
 segments.") IPv4 reassembly code drops the whole queue whenever an
 overlapping fragment is received. However, the test is written in a way

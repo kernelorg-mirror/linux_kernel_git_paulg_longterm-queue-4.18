@@ -3,6 +3,8 @@ From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Date: Sun, 9 Dec 2018 20:01:29 +0100
 Subject: [PATCH] usb: dwc2: disable power_down on Amlogic devices
 
+commit cc10ce0c51b13d1566d0ec1dcb472fb86330b391 upstream.
+
 Disable power_down by setting the parameter to
 DWC2_POWER_DOWN_PARAM_NONE. This fixes a problem on various Amlogic
 Meson SoCs where USB devices are only recognized when plugged in before

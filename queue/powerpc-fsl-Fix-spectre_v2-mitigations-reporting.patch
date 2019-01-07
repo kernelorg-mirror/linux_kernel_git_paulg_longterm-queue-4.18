@@ -3,6 +3,8 @@ From: Diana Craciun <diana.craciun@nxp.com>
 Date: Wed, 12 Dec 2018 16:03:02 +0200
 Subject: [PATCH] powerpc/fsl: Fix spectre_v2 mitigations reporting
 
+commit 7d8bad99ba5a22892f0cad6881289fdc3875a930 upstream.
+
 Currently for CONFIG_PPC_FSL_BOOK3E the spectre_v2 file is incorrect:
 
   $ cat /sys/devices/system/cpu/vulnerabilities/spectre_v2

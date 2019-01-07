@@ -4,6 +4,8 @@ Date: Mon, 3 Dec 2018 13:52:51 -0800
 Subject: [PATCH] KVM: nVMX: Free the VMREAD/VMWRITE bitmaps if
  alloc_kvm_area() fails
 
+commit 1b3ab5ad1b8ad99bae76ec583809c5f5a31c707c upstream.
+
 Fixes: 34a1cd60d17f ("kvm: x86: vmx: move some vmx setting from vmx_init() to hardware_setup()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>

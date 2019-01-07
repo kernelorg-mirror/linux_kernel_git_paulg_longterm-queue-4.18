@@ -6,6 +6,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit 70a7444c550a75584ffcfae95267058817eff6a7 upstream.
+
 Added USB serial option driver support for GosunCn ZTE WeLink ME3630
 series cellular modules for USB modes ECM/NCM and MBIM.
 

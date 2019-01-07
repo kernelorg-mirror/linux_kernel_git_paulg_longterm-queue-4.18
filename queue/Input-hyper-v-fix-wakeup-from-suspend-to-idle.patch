@@ -3,6 +3,8 @@ From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Thu, 15 Nov 2018 11:05:10 -0800
 Subject: [PATCH] Input: hyper-v - fix wakeup from suspend-to-idle
 
+commit 10f91c73cc41ceead210a905dbd196398e99c7d2 upstream.
+
 It makes little sense but still possible to put Hyper-V guests into
 suspend-to-idle state. To wake them up two wakeup sources were registered
 in the past: hyperv-keyboard and hid-hyperv. However, since

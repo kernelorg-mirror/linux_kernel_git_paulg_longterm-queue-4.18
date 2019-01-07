@@ -3,6 +3,8 @@ From: Tejun Heo <tj@kernel.org>
 Date: Thu, 8 Nov 2018 12:15:15 -0800
 Subject: [PATCH] cgroup: fix CSS_TASK_ITER_PROCS
 
+commit e9d81a1bc2c48ea9782e3e8b53875f419766ef47 upstream.
+
 CSS_TASK_ITER_PROCS implements process-only iteration by making
 css_task_iter_advance() skip tasks which aren't threadgroup leaders;
 however, when an iteration is started css_task_iter_start() calls the

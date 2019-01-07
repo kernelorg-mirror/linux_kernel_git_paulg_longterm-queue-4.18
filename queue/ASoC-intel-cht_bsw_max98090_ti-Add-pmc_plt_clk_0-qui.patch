@@ -7,6 +7,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit 94ea56cff506c769a509c5dd87904c7fe3806a81 upstream.
+
 The Gnawty model Chromebook uses pmc_plt_clk_0 instead of pmc_plt_clk_3
 for the mclk, just like the Clapper and Swanky models.
 

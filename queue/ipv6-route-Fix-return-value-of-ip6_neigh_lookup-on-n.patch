@@ -4,6 +4,8 @@ Date: Wed, 2 Jan 2019 13:29:27 +0100
 Subject: [PATCH] ipv6: route: Fix return value of ip6_neigh_lookup() on
  neigh_create() error
 
+commit 7adf3246092f5e87ed0fa610e8088fae416c581f upstream.
+
 In ip6_neigh_lookup(), we must not return errors coming from
 neigh_create(): if creation of a neighbour entry fails, the lookup should
 return NULL, in the same way as it's done in __neigh_lookup().

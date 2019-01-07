@@ -3,6 +3,8 @@ From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Mon, 10 Dec 2018 12:45:45 -0800
 Subject: [PATCH] tipc: fix a double kfree_skb()
 
+commit acb4a33e9856d5fa3384b87d3d8369229be06d31 upstream.
+
 tipc_udp_xmit() drops the packet on error, there is no
 need to drop it again.
 

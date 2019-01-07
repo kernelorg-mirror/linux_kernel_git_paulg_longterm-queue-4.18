@@ -3,6 +3,8 @@ From: "Michael J. Ruhl" <michael.j.ruhl@intel.com>
 Date: Wed, 28 Nov 2018 10:19:36 -0800
 Subject: [PATCH] IB/hfi1: Incorrect sizing of sge for PIO will OOPs
 
+commit dbc2970caef74e8ff41923d302aa6fb5a4812d0e upstream.
+
 An incorrect sge sizing in the HFI PIO path will cause an OOPs similar to
 this:
 

@@ -4,6 +4,8 @@ Date: Wed, 19 Dec 2018 14:36:58 -0500
 Subject: [PATCH] ext4: check for shutdown and r/o file system in
  ext4_write_inode()
 
+commit 18f2c4fcebf2582f96cbd5f2238f4f354a0e4847 upstream.
+
 If the file system has been shut down or is read-only, then
 ext4_write_inode() needs to bail out early.
 

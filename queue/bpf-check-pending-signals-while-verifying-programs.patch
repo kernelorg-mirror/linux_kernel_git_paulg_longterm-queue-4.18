@@ -3,6 +3,8 @@ From: Alexei Starovoitov <ast@kernel.org>
 Date: Mon, 3 Dec 2018 22:46:04 -0800
 Subject: [PATCH] bpf: check pending signals while verifying programs
 
+commit c3494801cd1785e2c25f1a5735fa19ddcf9665da upstream.
+
 Malicious user space may try to force the verifier to use as much cpu
 time and memory as possible. Hence check for pending signals
 while verifying the program.

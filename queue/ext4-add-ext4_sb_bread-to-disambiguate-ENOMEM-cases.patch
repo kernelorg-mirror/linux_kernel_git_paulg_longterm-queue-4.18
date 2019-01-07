@@ -3,6 +3,8 @@ From: Theodore Ts'o <tytso@mit.edu>
 Date: Sun, 25 Nov 2018 17:20:31 -0500
 Subject: [PATCH] ext4: add ext4_sb_bread() to disambiguate ENOMEM cases
 
+commit fb265c9cb49e2074ddcdd4de99728aefdd3b3592 upstream.
+
 Today, when sb_bread() returns NULL, this can either be because of an
 I/O error or because the system failed to allocate the buffer.  Since
 it's an old interface, changing would require changing many call

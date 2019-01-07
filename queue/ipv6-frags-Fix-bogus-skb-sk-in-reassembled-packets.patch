@@ -3,6 +3,8 @@ From: Herbert Xu <herbert@gondor.apana.org.au>
 Date: Thu, 20 Dec 2018 21:20:10 +0800
 Subject: [PATCH] ipv6: frags: Fix bogus skb->sk in reassembled packets
 
+commit d15f5ac8deea936d3adf629421a66a88b42b8a2f upstream.
+
 It was reported that IPsec would crash when it encounters an IPv6
 reassembled packet because skb->sk is non-zero and not a valid
 pointer.

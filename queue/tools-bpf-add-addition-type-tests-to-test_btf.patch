@@ -3,6 +3,8 @@ From: Yonghong Song <yhs@fb.com>
 Date: Tue, 27 Nov 2018 13:23:30 -0800
 Subject: [PATCH] tools/bpf: add addition type tests to test_btf
 
+commit d08489125e04a9f73d9323caea43270fd22d395f upstream.
+
 The following additional unit testcases are added to test_btf:
 ...
 BTF raw test[42] (typedef (invalid name, name_off = 0)): OK

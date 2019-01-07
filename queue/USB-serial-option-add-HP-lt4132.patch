@@ -3,6 +3,8 @@ From: Tore Anderson <tore@fud.no>
 Date: Sat, 8 Dec 2018 19:05:12 +0100
 Subject: [PATCH] USB: serial: option: add HP lt4132
 
+commit d57ec3c83b5153217a70b561d4fb6ed96f2f7a25 upstream.
+
 The HP lt4132 is a rebranded Huawei ME906s-158 LTE modem.
 
 The interface with protocol 0x16 is "CDC ECM & NCM" according to the *.inf

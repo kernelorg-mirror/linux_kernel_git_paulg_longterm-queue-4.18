@@ -3,6 +3,8 @@ From: Omar Sandoval <osandov@fb.com>
 Date: Wed, 31 Oct 2018 10:06:08 -0700
 Subject: [PATCH] Btrfs: fix missing delayed iputs on unmount
 
+commit d6fd0ae25c6495674dc5a41a8d16bc8e0073276d upstream.
+
 There's a race between close_ctree() and cleaner_kthread().
 close_ctree() sets btrfs_fs_closing(), and the cleaner stops when it
 sees it set, but this is racy; the cleaner might have already checked

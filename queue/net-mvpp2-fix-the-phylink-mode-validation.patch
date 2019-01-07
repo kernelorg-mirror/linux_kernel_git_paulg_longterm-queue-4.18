@@ -3,6 +3,8 @@ From: Antoine Tenart <antoine.tenart@bootlin.com>
 Date: Wed, 19 Dec 2018 18:00:12 +0100
 Subject: [PATCH] net: mvpp2: fix the phylink mode validation
 
+commit 1b451fb2051b464b9758c09a3492104403252e2b upstream.
+
 The mvpp2_phylink_validate() sets all modes that are supported by a
 given PPv2 port. An mistake made the 10000baseT_Full mode being
 advertised in some cases when a port wasn't configured to perform at

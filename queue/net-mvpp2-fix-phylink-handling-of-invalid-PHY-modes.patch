@@ -3,6 +3,8 @@ From: Baruch Siach <baruch@tkos.co.il>
 Date: Tue, 4 Dec 2018 16:03:53 +0200
 Subject: [PATCH] net: mvpp2: fix phylink handling of invalid PHY modes
 
+commit 0fb628f0f250c74b1023edd0ca4a57c8b35b9b2c upstream.
+
 The .validate phylink callback should empty the supported bitmap when
 the interface mode is invalid.
 

@@ -4,6 +4,8 @@ Date: Thu, 5 Jul 2018 17:51:20 +0200
 Subject: [PATCH] Revert "vfs: Allow userns root to call mknod on owned
  filesystems."
 
+commit 94f82008ce30e2624537d240d64ce718255e0b80 upstream.
+
 This reverts commit 55956b59df336f6738da916dbb520b6e37df9fbd.
 
 commit 55956b59df33 ("vfs: Allow userns root to call mknod on owned filesystems.")

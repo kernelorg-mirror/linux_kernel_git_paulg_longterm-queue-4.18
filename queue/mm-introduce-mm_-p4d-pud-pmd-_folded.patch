@@ -3,6 +3,8 @@ From: Martin Schwidefsky <schwidefsky@de.ibm.com>
 Date: Mon, 15 Oct 2018 10:25:57 +0200
 Subject: [PATCH] mm: introduce mm_[p4d|pud|pmd]_folded
 
+commit 1071fc5779d9846fec56a4ff6089ab08cac1ab72 upstream.
+
 Add three architecture overrideable functions to test if the
 p4d, pud, or pmd layer of a page table is folded or not.
 

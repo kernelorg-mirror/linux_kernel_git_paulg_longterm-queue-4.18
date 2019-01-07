@@ -6,6 +6,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit dcbd3e49c2f0b2c2d8a321507ff8f3de4af76d7c upstream.
+
 Reported by syzkaller:
 
     CPU: 1 PID: 5962 Comm: syz-executor118 Not tainted 4.20.0-rc6+ #374

@@ -3,6 +3,8 @@ From: Sam Bobroff <sbobroff@linux.ibm.com>
 Date: Mon, 3 Dec 2018 11:53:21 +1100
 Subject: [PATCH] drm/ast: Fix connector leak during driver unload
 
+commit e594a5e349ddbfdaca1951bb3f8d72f3f1660d73 upstream.
+
 When unloading the ast driver, a warning message is printed by
 drm_mode_config_cleanup() because a reference is still held to one of
 the drm_connector structs.

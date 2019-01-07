@@ -3,6 +3,8 @@ From: Yangtao Li <tiny.windzz@gmail.com>
 Date: Tue, 20 Nov 2018 08:30:40 -0500
 Subject: [PATCH] sbus: char: add of_node_put()
 
+commit 87d81a23e24f24ebe014891e8bdf3ff8785031e8 upstream.
+
 use of_node_put() to release the refcount.
 
 Signed-off-by: Yangtao Li <tiny.windzz@gmail.com>

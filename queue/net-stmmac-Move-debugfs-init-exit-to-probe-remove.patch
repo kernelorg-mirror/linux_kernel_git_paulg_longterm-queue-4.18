@@ -3,6 +3,8 @@ From: Thierry Reding <treding@nvidia.com>
 Date: Tue, 27 Nov 2018 14:21:43 +0100
 Subject: [PATCH] net: stmmac: Move debugfs init/exit to ->probe()/->remove()
 
+commit 5f2b8b62786853341a20d4cd4948f9cbca3db002 upstream.
+
 Setting up and tearing down debugfs is current unbalanced, as seen by
 this error during resume from suspend:
 

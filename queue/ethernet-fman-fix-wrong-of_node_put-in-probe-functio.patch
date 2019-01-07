@@ -3,6 +3,8 @@ From: Nicolas Saenz Julienne <nsaenzjulienne@suse.de>
 Date: Mon, 3 Dec 2018 13:21:01 +0100
 Subject: [PATCH] ethernet: fman: fix wrong of_node_put() in probe function
 
+commit ecb239d96d369c23c33d41708646df646de669f4 upstream.
+
 After getting a reference to the platform device's of_node the probe
 function ends up calling of_find_matching_node() using the node as an
 argument. The function takes care of decreasing the refcount on it. We

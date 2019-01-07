@@ -3,6 +3,8 @@ From: Pieter Jansen van Vuuren <pieter.jansenvanvuuren@netronome.com>
 Date: Mon, 10 Dec 2018 15:03:43 -0800
 Subject: [PATCH] nfp: flower: ensure TCP flags can be placed in IPv6 frame
 
+commit 290974d434783624c13a9530a23c45f9c5ffe018 upstream.
+
 Previously we did not ensure tcp flags have a place to be stored
 when using IPv6. We correct this by including IPv6 key layer when
 we match tcp flags and the IPv6 key layer has not been included

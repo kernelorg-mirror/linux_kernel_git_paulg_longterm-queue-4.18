@@ -3,6 +3,8 @@ From: Cfir Cohen <cfir@google.com>
 Date: Tue, 18 Dec 2018 08:18:41 -0800
 Subject: [PATCH] KVM: Fix UAF in nested posted interrupt processing
 
+commit c2dd5146e9fe1f22c77c1b011adf84eea0245806 upstream.
+
 nested_get_vmcs12_pages() processes the posted_intr address in vmcs12. It
 caches the kmap()ed page object and pointer, however, it doesn't handle
 errors correctly: it's possible to cache a valid pointer, then release

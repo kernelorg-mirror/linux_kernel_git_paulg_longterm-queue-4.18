@@ -3,6 +3,8 @@ From: Antoine Tenart <antoine.tenart@bootlin.com>
 Date: Tue, 11 Dec 2018 17:32:28 +0100
 Subject: [PATCH] net: mvpp2: 10G modes aren't supported on all ports
 
+commit 006791772084383de779ef29f2e06f3a6e111e7d upstream.
+
 The mvpp2_phylink_validate() function sets all modes that are
 supported by a given PPv2 port. A recent change made all ports to
 advertise they support 10G modes in certain cases. This is not true,

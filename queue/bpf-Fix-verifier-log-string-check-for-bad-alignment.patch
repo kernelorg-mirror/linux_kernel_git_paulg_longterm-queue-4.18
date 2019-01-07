@@ -3,6 +3,8 @@ From: David Miller <davem@davemloft.net>
 Date: Wed, 28 Nov 2018 22:33:53 -0800
 Subject: [PATCH] bpf: Fix verifier log string check for bad alignment.
 
+commit c01ac66b38660f2b507ccd0b75d28e3002d56fbb upstream.
+
 The message got changed a lot time ago.
 
 This was responsible for 36 test case failures on sparc64.

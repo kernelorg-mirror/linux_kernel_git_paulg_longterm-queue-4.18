@@ -4,6 +4,8 @@ Date: Wed, 28 Nov 2018 14:54:28 +0000
 Subject: [PATCH] Btrfs: fix fsync of files with multiple hard links in new
  directories
 
+commit 41bd60676923822de1df2c50b3f9a10171f4338a upstream.
+
 The log tree has a long standing problem that when a file is fsync'ed we
 only check for new ancestors, created in the current transaction, by
 following only the hard link for which the fsync was issued. We follow the

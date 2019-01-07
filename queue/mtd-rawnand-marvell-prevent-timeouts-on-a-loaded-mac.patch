@@ -3,6 +3,8 @@ From: Miquel Raynal <miquel.raynal@bootlin.com>
 Date: Tue, 11 Dec 2018 18:38:28 +0100
 Subject: [PATCH] mtd: rawnand: marvell: prevent timeouts on a loaded machine
 
+commit cafb56dd741e61c99709bcd2b193a9a1d36def3b upstream.
+
 marvell_nfc_wait_op() waits for completion during 'timeout_ms'
 milliseconds before throwing an error. While the logic is fine, the
 value of 'timeout_ms' is given by the core and actually correspond to

@@ -3,6 +3,8 @@ From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Tue, 11 Dec 2018 14:41:31 +0000
 Subject: [PATCH] mmc: omap_hsmmc: fix DMA API warning
 
+commit 0b479790684192ab7024ce6a621f93f6d0a64d92 upstream.
+
 While booting with rootfs on MMC, the following warning is encountered
 on OMAP4430:
 

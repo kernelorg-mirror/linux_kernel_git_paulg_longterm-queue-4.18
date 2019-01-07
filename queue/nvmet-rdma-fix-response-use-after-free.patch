@@ -3,6 +3,8 @@ From: Israel Rukshin <israelr@mellanox.com>
 Date: Wed, 5 Dec 2018 16:54:57 +0000
 Subject: [PATCH] nvmet-rdma: fix response use after free
 
+commit d7dcdf9d4e15189ecfda24cc87339a3425448d5c upstream.
+
 nvmet_rdma_release_rsp() may free the response before using it at error
 flow.
 

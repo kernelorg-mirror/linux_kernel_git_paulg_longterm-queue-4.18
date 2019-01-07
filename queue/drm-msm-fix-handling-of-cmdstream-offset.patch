@@ -3,6 +3,8 @@ From: Rob Clark <robdclark@gmail.com>
 Date: Mon, 15 Oct 2018 11:22:57 -0400
 Subject: [PATCH] drm/msm: fix handling of cmdstream offset
 
+commit 47e7f506ee6590ceb2efa1f08aca7f9f2ee5c1d3 upstream.
+
 Userspace hasn't used submit cmds with submit_offset != 0 for a while,
 but this starts cropping up again with cmdstream sub-buffer-allocation
 in libdrm_freedreno.

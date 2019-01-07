@@ -3,6 +3,8 @@ From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 10 Dec 2018 14:35:14 +0100
 Subject: [PATCH] futex: Cure exit race
 
+commit da791a667536bf8322042e38ca85d55a78d3c273 upstream.
+
 Stefan reported, that the glibc tst-robustpi4 test case fails
 occasionally. That case creates the following race between
 sys_exit() and sys_futex_lock_pi():

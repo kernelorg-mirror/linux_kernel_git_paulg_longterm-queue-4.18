@@ -4,6 +4,8 @@ Date: Mon, 26 Nov 2018 15:18:25 -0500
 Subject: [PATCH] media: dvb-usb-v2: Fix incorrect use of transfer_flags
  URB_FREE_BUFFER
 
+commit 255095fa7f62ff09b6f61393414535c59c6b4cb0 upstream.
+
 commit 1a0c10ed7bb1 ("media: dvb-usb-v2: stop using coherent memory for
 URBs") incorrectly adds URB_FREE_BUFFER after every urb transfer.
 

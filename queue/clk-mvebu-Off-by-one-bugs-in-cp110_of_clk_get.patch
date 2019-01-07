@@ -3,6 +3,8 @@ From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Mon, 3 Dec 2018 17:50:55 +0300
 Subject: [PATCH] clk: mvebu: Off by one bugs in cp110_of_clk_get()
 
+commit d9f5b7f5dd0fa74a89de5a7ac1e26366f211ccee upstream.
+
 These > comparisons should be >= to prevent reading beyond the end of
 of the clk_data->hws[] buffer.
 

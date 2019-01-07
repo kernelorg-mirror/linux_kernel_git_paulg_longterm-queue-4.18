@@ -4,6 +4,8 @@ Date: Tue, 6 Nov 2018 23:07:10 +0200
 Subject: [PATCH] perf thread: Add fallback functions for cases where cpumode
  is insufficient
 
+commit 8e80ad9983caeee09c3a0a1a37e05bff93becce4 upstream.
+
 For branch stacks or branch samples, the sample cpumode might not be
 correct because it applies only to the sample 'ip' and not necessary to
 'addr' or branch stack addresses. Add fallback functions that can be

@@ -3,6 +3,8 @@ From: Anderson Luiz Alves <alacn1@gmail.com>
 Date: Fri, 30 Nov 2018 21:58:36 -0200
 Subject: [PATCH] mv88e6060: disable hardware level MAC learning
 
+commit a74515604a7b171f2702bdcbd1e231225fb456d0 upstream.
+
 Disable hardware level MAC learning because it breaks station roaming.
 When enabled it drops all frames that arrive from a MAC address
 that is on a different port at learning table.

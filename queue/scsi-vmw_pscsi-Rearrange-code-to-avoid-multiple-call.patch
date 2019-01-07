@@ -4,6 +4,8 @@ Date: Tue, 27 Nov 2018 14:28:53 -0500
 Subject: [PATCH] scsi: vmw_pscsi: Rearrange code to avoid multiple calls to
  free_irq during unload
 
+commit 02f425f811cefcc4d325d7a72272651e622dc97e upstream.
+
 Currently pvscsi_remove calls free_irq more than once as
 pvscsi_release_resources and __pvscsi_shutdown both call
 pvscsi_shutdown_intr. This results in a 'Trying to free already-free IRQ'

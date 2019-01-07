@@ -4,6 +4,8 @@ Date: Mon, 10 Dec 2018 17:52:36 +0100
 Subject: [PATCH] mmc: core: Reset HPI enabled state during re-init and in case
  of errors
 
+commit a0741ba40a009f97c019ae7541dc61c1fdf41efb upstream.
+
 During a re-initialization of the eMMC card, we may fail to re-enable HPI.
 In these cases, that isn't properly reflected in the card->ext_csd.hpi_en
 bit, as it keeps being set. This may cause following attempts to use HPI,

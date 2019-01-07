@@ -7,6 +7,8 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+commit 56c1723426d3cfd4723bfbfce531d7b38bae6266 upstream.
+
 The IRQ handler bcm2835_spi_interrupt() first reads as much as possible
 from the RX FIFO, then writes as much as possible to the TX FIFO.
 Afterwards it decides whether the transfer is finished by checking if

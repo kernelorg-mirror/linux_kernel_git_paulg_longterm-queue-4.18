@@ -3,6 +3,8 @@ From: Stijn Tintel <stijn@linux-ipv6.be>
 Date: Tue, 4 Dec 2018 20:29:05 +0200
 Subject: [PATCH] brcmfmac: fix roamoff=1 modparam
 
+commit 8c892df41500469729e0d662816300196e4f463d upstream.
+
 When the update_connect_param callback is set, nl80211 expects the flag
 WIPHY_FLAG_SUPPORTS_FW_ROAM to be set as well. However, this flag is
 only set when modparam roamoff=0, while the callback is set

@@ -4,6 +4,8 @@ Date: Wed, 28 Nov 2018 17:57:55 +0100
 Subject: [PATCH] gpiolib-acpi: Only defer request_irq for GpioInt ACPI event
  handlers
 
+commit e59f5e08ece1060073d92c66ded52e1f2c43b5bb upstream.
+
 Commit 78d3a92edbfb ("gpiolib-acpi: Register GpioInt ACPI event handlers
 from a late_initcall") deferred the entire acpi_gpiochip_request_interrupt
 call for each event resource.

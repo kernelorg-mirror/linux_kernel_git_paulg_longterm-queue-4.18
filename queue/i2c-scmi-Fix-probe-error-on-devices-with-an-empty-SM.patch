@@ -4,6 +4,8 @@ Date: Wed, 21 Nov 2018 10:19:55 +0100
 Subject: [PATCH] i2c: scmi: Fix probe error on devices with an empty SMB0001
  ACPI device node
 
+commit 0544ee4b1ad574aec3b6379af5f5cdee42840971 upstream.
+
 Some AMD based HP laptops have a SMB0001 ACPI device node which does not
 define any methods.
 

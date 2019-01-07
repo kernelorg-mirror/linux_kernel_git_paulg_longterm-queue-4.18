@@ -4,6 +4,8 @@ Date: Mon, 10 Dec 2018 18:00:52 +0800
 Subject: [PATCH] sctp: initialize sin6_flowinfo for ipv6 addrs in
  sctp_inet6addr_event
 
+commit 4a2eb0c37b4759416996fbb4c45b932500cf06d3 upstream.
+
 syzbot reported a kernel-infoleak, which is caused by an uninitialized
 field(sin6_flowinfo) of addr->a.v6 in sctp_inet6addr_event().
 The call trace is as below:

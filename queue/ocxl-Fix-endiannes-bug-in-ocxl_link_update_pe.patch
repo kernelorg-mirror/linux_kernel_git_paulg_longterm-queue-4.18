@@ -3,6 +3,8 @@ From: Greg Kurz <groug@kaod.org>
 Date: Sun, 16 Dec 2018 22:28:50 +0100
 Subject: [PATCH] ocxl: Fix endiannes bug in ocxl_link_update_pe()
 
+commit e1e71e201703500f708bdeaf64660a2a178cb6a0 upstream.
+
 All fields in the PE are big-endian. Use cpu_to_be32() like everywhere
 else something is written to the PE. Otherwise a wrong TID will be used
 by the NPU. If this TID happens to point to an existing thread sharing

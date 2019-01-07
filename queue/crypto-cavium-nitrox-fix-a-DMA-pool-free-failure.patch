@@ -3,6 +3,8 @@ From: Wenwen Wang <wang6495@umn.edu>
 Date: Thu, 18 Oct 2018 19:50:43 -0500
 Subject: [PATCH] crypto: cavium/nitrox - fix a DMA pool free failure
 
+commit 7172122be6a4712d699da4d261f92aa5ab3a78b8 upstream.
+
 In crypto_alloc_context(), a DMA pool is allocated through dma_pool_alloc()
 to hold the crypto context. The meta data of the DMA pool, including the
 pool used for the allocation 'ndev->ctx_pool' and the base address of the

@@ -3,6 +3,8 @@ From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 21 Dec 2018 07:47:51 -0800
 Subject: [PATCH] ipv6: tunnels: fix two use-after-free
 
+commit cbb49697d5512ce9e61b45ce75d3ee43d7ea5524 upstream.
+
 xfrm6_policy_check() might have re-allocated skb->head, we need
 to reload ipv6 header pointer.
 

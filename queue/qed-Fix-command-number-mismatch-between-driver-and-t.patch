@@ -3,6 +3,8 @@ From: Sudarsana Reddy Kalluru <sudarsana.kalluru@cavium.com>
 Date: Sun, 9 Dec 2018 23:27:01 -0800
 Subject: [PATCH] qed: Fix command number mismatch between driver and the mfw
 
+commit c3db8d531045774aeee6e0f731ab15b0c450de45 upstream.
+
 The value for OEM_CFG_UPDATE command differs between driver and the
 Management firmware (mfw). Fix this gap with adding a reserved field.
 

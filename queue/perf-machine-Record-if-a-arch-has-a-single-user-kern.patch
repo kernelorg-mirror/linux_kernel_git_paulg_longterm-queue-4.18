@@ -4,6 +4,8 @@ Date: Tue, 6 Nov 2018 23:07:10 +0200
 Subject: [PATCH] perf machine: Record if a arch has a single user/kernel
  address space
 
+commit ec1891afae740be581ecf5abc8bda74c4549203f upstream.
+
 Some architectures have a single address space for kernel and user
 addresses, which makes it possible to determine if an address is in
 kernel space or user space. Some don't, e.g.: sparc.
