@@ -11,11 +11,9 @@ tools-bpf-add-addition-type-tests-to-test_btf.patch
 net-ethernet-ave-Replace-NET_IP_ALIGN-with-AVE_FRAME.patch
 drm-amd-display-Fix-6x4K-displays-light-up-on-Vega20.patch
 x86-earlyprintk-efi-Fix-infinite-loop-on-some-screen.patch
-drm-msm-Fix-task-dump-in-gpu-recovery.patch
 drm-msm-fix-handling-of-cmdstream-offset.patch
 drm-msm-dsi-configure-VCO-rate-for-10nm-PLL-driver.patch
 drm-msm-Grab-a-vblank-reference-when-waiting-for-com.patch
-drm-ttm-fix-LRU-handling-in-ttm_buffer_object_transf.patch
 drm-amdgpu-wait-for-IB-test-on-first-device-open.patch
 ARC-io.h-Implement-reads-x-writes-x.patch
 net-stmmac-Move-debugfs-init-exit-to-probe-remove.patch
