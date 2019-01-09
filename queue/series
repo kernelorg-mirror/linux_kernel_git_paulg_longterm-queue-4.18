@@ -98,7 +98,6 @@ ipv6-explicitly-initialize-udp6_addr-in-udp_sock_cre.patch
 ipv6-tunnels-fix-two-use-after-free.patch
 ip-validate-header-length-on-virtual-device-xmit.patch
 isdn-fix-kernel-infoleak-in-capi_unlocked_ioctl.patch
-net-core-Fix-Spectre-v1-vulnerability.patch
 net-hamradio-6pack-use-mod_timer-to-rearm-timers.patch
 net-macb-restart-tx-after-tx-used-bit-read.patch
 net-phy-Fix-the-issue-that-netif-always-links-up-aft.patch
@@ -106,7 +105,6 @@ netrom-fix-locking-in-nr_find_socket.patch
 net-smc-fix-TCP-fallback-socket-release.patch
 net-stmmac-Fix-an-error-code-in-probe.patch
 net-wan-fix-a-double-free-in-x25_asy_open_tty.patch
-phonet-af_phonet-Fix-Spectre-v1-vulnerability.patch
 ptr_ring-wrap-back-producer-in-__ptr_ring_swap_queue.patch
 qmi_wwan-Added-support-for-Fibocom-NL668-series.patch
 qmi_wwan-Added-support-for-Telit-LN940-series.patch
