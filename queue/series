@@ -142,7 +142,6 @@ ALSA-emux-Fix-potential-Spectre-v1-vulnerabilities.patch
 mtd-atmel-quadspi-disallow-building-on-ebsa110.patch
 mtd-rawnand-marvell-prevent-timeouts-on-a-loaded-mac.patch
 ALSA-hda-add-mute-LED-support-for-HP-EliteBook-840-G.patch
-ALSA-hda-realtek-Enable-audio-jacks-of-ASUS-UX391UA-.patch
 ALSA-fireface-fix-for-state-to-fetch-PCM-frames.patch
 ALSA-firewire-lib-fix-wrong-handling-payload_length-.patch
 ALSA-firewire-lib-fix-wrong-assignment-for-out_packe.patch
