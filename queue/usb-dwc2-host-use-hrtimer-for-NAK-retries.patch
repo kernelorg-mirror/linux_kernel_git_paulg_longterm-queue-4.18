@@ -1,4 +1,4 @@
-From 6ed30a7d8ec29d3aba46e47aa8b4a44f077dda4e Mon Sep 17 00:00:00 2001
+From 40192a151c1790f199d0f01673d1ffd07a559743 Mon Sep 17 00:00:00 2001
 From: Terin Stock <terin@terinstock.com>
 Date: Sun, 9 Sep 2018 21:24:31 -0700
 Subject: [PATCH] usb: dwc2: host: use hrtimer for NAK retries
@@ -46,9 +46,10 @@ Reviewed-by: Douglas Anderson <dianders@chromium.org>
 Acked-by: Minas Harutyunyan <hminas@synopsys.com>
 Signed-off-by: Terin Stock <terin@terinstock.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc2/hcd.h b/drivers/usb/dwc2/hcd.h
-index 3f9bccc95add..c089ffa1f0a8 100644
+index 5502a501f516..93483dc37801 100644
 --- a/drivers/usb/dwc2/hcd.h
 +++ b/drivers/usb/dwc2/hcd.h
 @@ -366,7 +366,7 @@ struct dwc2_qh {
@@ -61,7 +62,7 @@ index 3f9bccc95add..c089ffa1f0a8 100644
  	int ttport;
  	unsigned tt_buffer_dirty:1;
 diff --git a/drivers/usb/dwc2/hcd_queue.c b/drivers/usb/dwc2/hcd_queue.c
-index 40839591d2ec..ea3aa640c15c 100644
+index 301ced1618f8..60caf8e0b762 100644
 --- a/drivers/usb/dwc2/hcd_queue.c
 +++ b/drivers/usb/dwc2/hcd_queue.c
 @@ -59,7 +59,7 @@

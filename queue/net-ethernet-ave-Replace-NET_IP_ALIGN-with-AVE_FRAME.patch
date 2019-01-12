@@ -1,4 +1,4 @@
-From 88113957ddb7b7d5451e28cd708c82ea7e63b097 Mon Sep 17 00:00:00 2001
+From 9fe799d6cafd82cbd236725336839b51ec81e733 Mon Sep 17 00:00:00 2001
 From: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
 Date: Thu, 29 Nov 2018 17:08:37 +0900
 Subject: [PATCH] net: ethernet: ave: Replace NET_IP_ALIGN with
@@ -16,9 +16,10 @@ and replaces NET_IP_ALIGN with it.
 
 Signed-off-by: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/socionext/sni_ave.c b/drivers/net/ethernet/socionext/sni_ave.c
-index 29b5b12bce6c..0da11344d035 100644
+index f7ecceeb1e28..f27d67a4d304 100644
 --- a/drivers/net/ethernet/socionext/sni_ave.c
 +++ b/drivers/net/ethernet/socionext/sni_ave.c
 @@ -194,6 +194,7 @@
@@ -29,7 +30,7 @@ index 29b5b12bce6c..0da11344d035 100644
  
  /* Parameter for interrupt */
  #define AVE_INTM_COUNT		20
-@@ -576,12 +577,13 @@ static int ave_rxdesc_prepare(struct net_device *ndev, int entry)
+@@ -585,12 +586,13 @@ static int ave_rxdesc_prepare(struct net_device *ndev, int entry)
  
  	skb = priv->rx.desc[entry].skbs;
  	if (!skb) {
@@ -45,7 +46,7 @@ index 29b5b12bce6c..0da11344d035 100644
  	}
  
  	/* set disable to cmdsts */
-@@ -594,12 +596,12 @@ static int ave_rxdesc_prepare(struct net_device *ndev, int entry)
+@@ -603,12 +605,12 @@ static int ave_rxdesc_prepare(struct net_device *ndev, int entry)
  	 * - Rx buffer begins with 2 byte headroom, and data will be put from
  	 *   (buffer + 2).
  	 * To satisfy this, specify the address to put back the buffer

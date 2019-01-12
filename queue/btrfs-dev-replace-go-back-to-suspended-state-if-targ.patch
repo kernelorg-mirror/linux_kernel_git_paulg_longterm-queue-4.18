@@ -1,4 +1,4 @@
-From 0d228ece59a35a9b9e8ff0d40653234a6d90f61e Mon Sep 17 00:00:00 2001
+From a11873b56fba9ce14f77dbfbf4fa1e50337cad39 Mon Sep 17 00:00:00 2001
 From: Anand Jain <anand.jain@oracle.com>
 Date: Sun, 11 Nov 2018 22:22:17 +0800
 Subject: [PATCH] btrfs: dev-replace: go back to suspended state if target
@@ -20,12 +20,13 @@ CC: stable@vger.kernel.org # 4.4+
 Signed-off-by: Anand Jain <anand.jain@oracle.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
-index 32da6901dc88..11df8f778b63 100644
+index e129a595f811..73e0af8f2f5e 100644
 --- a/fs/btrfs/dev-replace.c
 +++ b/fs/btrfs/dev-replace.c
-@@ -890,6 +890,8 @@ int btrfs_resume_dev_replace_async(struct btrfs_fs_info *fs_info)
+@@ -892,6 +892,8 @@ int btrfs_resume_dev_replace_async(struct btrfs_fs_info *fs_info)
  			   "cannot continue dev_replace, tgtdev is missing");
  		btrfs_info(fs_info,
  			   "you may cancel the operation after 'mount -o degraded'");

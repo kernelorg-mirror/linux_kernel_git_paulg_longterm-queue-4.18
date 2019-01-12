@@ -1,4 +1,4 @@
-From a1208f6a822ac29933e772ef1f637c5d67838da9 Mon Sep 17 00:00:00 2001
+From 62978c8a6019dfe5015e061921c1dcf0ac3a600c Mon Sep 17 00:00:00 2001
 From: Chris Cole <chris@sageembedded.com>
 Date: Fri, 23 Nov 2018 12:20:45 +0100
 Subject: [PATCH] ARM: 8814/1: mm: improve/fix ARM v7_dma_inv_range() unaligned
@@ -40,6 +40,7 @@ outside the buffer.
 
 Signed-off-by: Chris Cole <chris@sageembedded.com>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mm/cache-v7.S b/arch/arm/mm/cache-v7.S
 index 215df435bfb9..2149b47a0c5a 100644

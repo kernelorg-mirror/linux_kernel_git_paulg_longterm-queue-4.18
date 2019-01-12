@@ -1,4 +1,4 @@
-From 79c2206d369b87b19ac29cb47601059b6bf5c291 Mon Sep 17 00:00:00 2001
+From 477c7806d9bc5919a2713c735e57fb6b73b01501 Mon Sep 17 00:00:00 2001
 From: YiFei Zhu <zhuyifei1999@gmail.com>
 Date: Thu, 29 Nov 2018 18:12:30 +0100
 Subject: [PATCH] x86/earlyprintk/efi: Fix infinite loop on some screen widths
@@ -40,12 +40,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: linux-efi@vger.kernel.org
 Link: http://lkml.kernel.org/r/20181129171230.18699-12-ard.biesheuvel@linaro.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/platform/efi/early_printk.c b/arch/x86/platform/efi/early_printk.c
-index 7476b3b097e1..7138bc7a265c 100644
+index 5fdacb322ceb..c3e6be110b7d 100644
 --- a/arch/x86/platform/efi/early_printk.c
 +++ b/arch/x86/platform/efi/early_printk.c
-@@ -183,7 +183,7 @@ early_efi_write(struct console *con, const char *str, unsigned int num)
+@@ -179,7 +179,7 @@ early_efi_write(struct console *con, const char *str, unsigned int num)
  			num--;
  		}
  

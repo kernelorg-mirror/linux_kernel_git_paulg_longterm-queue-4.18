@@ -1,4 +1,4 @@
-From c3db8d531045774aeee6e0f731ab15b0c450de45 Mon Sep 17 00:00:00 2001
+From 58a0946ee89f1c6e6b9c6f36e6f74bb0441bdcc4 Mon Sep 17 00:00:00 2001
 From: Sudarsana Reddy Kalluru <sudarsana.kalluru@cavium.com>
 Date: Sun, 9 Dec 2018 23:27:01 -0800
 Subject: [PATCH] qed: Fix command number mismatch between driver and the mfw
@@ -12,12 +12,13 @@ Fixes: cac6f691546b ("qed: Add support for Unified Fabric Port.")
 Signed-off-by: Sudarsana Reddy Kalluru <Sudarsana.Kalluru@cavium.com>
 Signed-off-by: Ariel Elior <ariel.elior@cavium.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_hsi.h b/drivers/net/ethernet/qlogic/qed/qed_hsi.h
-index 5c221ebaa7b3..b38e12c9de9d 100644
+index ec5de7cf1af4..8ccbdddd6b35 100644
 --- a/drivers/net/ethernet/qlogic/qed/qed_hsi.h
 +++ b/drivers/net/ethernet/qlogic/qed/qed_hsi.h
-@@ -12831,8 +12831,9 @@ enum MFW_DRV_MSG_TYPE {
+@@ -12655,8 +12655,9 @@ enum MFW_DRV_MSG_TYPE {
  	MFW_DRV_MSG_BW_UPDATE10,
  	MFW_DRV_MSG_TRANSCEIVER_STATE_CHANGE,
  	MFW_DRV_MSG_BW_UPDATE11,

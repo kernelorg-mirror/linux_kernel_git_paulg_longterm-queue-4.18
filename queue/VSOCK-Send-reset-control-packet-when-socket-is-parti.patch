@@ -1,4 +1,4 @@
-From a915b982d8f5e4295f64b8dd37ce753874867e88 Mon Sep 17 00:00:00 2001
+From 888b9562b5aad0d79b5f22d42e0609a5670784e8 Mon Sep 17 00:00:00 2001
 From: Jorgen Hansen <jhansen@vmware.com>
 Date: Tue, 18 Dec 2018 00:34:06 -0800
 Subject: [PATCH] VSOCK: Send reset control packet when socket is partially
@@ -20,6 +20,7 @@ Reviewed-by: Adit Ranadive <aditr@vmware.com>
 Reviewed-by: Vishnu Dasa <vdasa@vmware.com>
 Signed-off-by: Jorgen Hansen <jhansen@vmware.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/vmw_vsock/vmci_transport.c b/net/vmw_vsock/vmci_transport.c
 index cb332adb84cd..c361ce782412 100644

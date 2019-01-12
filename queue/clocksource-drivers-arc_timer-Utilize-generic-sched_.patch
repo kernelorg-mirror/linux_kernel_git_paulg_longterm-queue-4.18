@@ -1,4 +1,4 @@
-From bf287607c80f24387fedb431a346dc67f25be12c Mon Sep 17 00:00:00 2001
+From d26d511373f7c3418134732551cc8a19e17d1fed Mon Sep 17 00:00:00 2001
 From: Alexey Brodkin <alexey.brodkin@synopsys.com>
 Date: Mon, 19 Nov 2018 14:29:17 +0300
 Subject: [PATCH] clocksource/drivers/arc_timer: Utilize generic sched_clock
@@ -69,12 +69,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: stable@vger.kernel.org
 Acked-by: Vineet Gupta <vgupta@synopsys.com>
 Signed-off-by: Daniel Lezcano <daniel.lezcano@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arc/Kconfig b/arch/arc/Kconfig
-index c9e2a1323536..74b5a654f664 100644
+index a1facfcd8e78..223040dea59f 100644
 --- a/arch/arc/Kconfig
 +++ b/arch/arc/Kconfig
-@@ -26,6 +26,7 @@ config ARC
+@@ -25,6 +25,7 @@ config ARC
  	select GENERIC_IRQ_SHOW
  	select GENERIC_PCI_IOMAP
  	select GENERIC_PENDING_IRQ if SMP
@@ -83,10 +84,10 @@ index c9e2a1323536..74b5a654f664 100644
  	select HAVE_ARCH_KGDB
  	select HAVE_ARCH_TRACEHOOK
 diff --git a/drivers/clocksource/Kconfig b/drivers/clocksource/Kconfig
-index 8761a1c21b6c..c57b156f49a2 100644
+index dec0dd88ec15..3268dad4effe 100644
 --- a/drivers/clocksource/Kconfig
 +++ b/drivers/clocksource/Kconfig
-@@ -277,6 +277,7 @@ config CLKSRC_MPS2
+@@ -290,6 +290,7 @@ config CLKSRC_MPS2
  
  config ARC_TIMERS
  	bool "Support for 32-bit TIMERn counters in ARC Cores" if COMPILE_TEST

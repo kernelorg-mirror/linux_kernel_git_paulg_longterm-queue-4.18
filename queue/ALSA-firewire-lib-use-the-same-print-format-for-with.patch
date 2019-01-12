@@ -1,4 +1,4 @@
-From 5ef108c53e6efd695e32aad969638ccbc35b4be9 Mon Sep 17 00:00:00 2001
+From a80f6931a23bb76a4dff5ed80db4039879c8da63 Mon Sep 17 00:00:00 2001
 From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Date: Sat, 15 Dec 2018 19:03:21 +0900
 Subject: [PATCH] ALSA: firewire-lib: use the same print format for
@@ -16,6 +16,7 @@ Cc: <stable@vger.kernel.org> # v4.12+
 Fixes: b164d2fd6e49 ('ALSA: firewire_lib: add tracepoints for packets without CIP headers')
 Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/firewire/amdtp-stream-trace.h b/sound/firewire/amdtp-stream-trace.h
 index c05b3da0aa1c..ac20acf48fc6 100644

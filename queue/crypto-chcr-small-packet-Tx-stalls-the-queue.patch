@@ -1,4 +1,4 @@
-From c35828ea906a7c76632a0211e59c392903cd4615 Mon Sep 17 00:00:00 2001
+From bac1cfdc1d5f7a2d267e034a27ada9cee632d754 Mon Sep 17 00:00:00 2001
 From: Atul Gupta <atul.gupta@chelsio.com>
 Date: Fri, 30 Nov 2018 14:31:48 +0530
 Subject: [PATCH] crypto: chcr - small packet Tx stalls the queue
@@ -13,6 +13,7 @@ queue.
 Cc: stable@vger.kernel.org
 Signed-off-by: Atul Gupta <atul.gupta@chelsio.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/chelsio/chcr_ipsec.c b/drivers/crypto/chelsio/chcr_ipsec.c
 index 461b97e2f1fd..1ff8738631a3 100644

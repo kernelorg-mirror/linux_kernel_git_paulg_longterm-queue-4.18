@@ -1,4 +1,4 @@
-From 505b5240329b922f21f91d5b5d1e535c805eca6d Mon Sep 17 00:00:00 2001
+From 43e4cd83761f2e2a04023d2bad2540d6eafc2925 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Wed, 19 Dec 2018 18:00:15 -0600
 Subject: [PATCH] drm/ioctl: Fix Spectre v1 vulnerabilities
@@ -27,9 +27,10 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Signed-off-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181220000015.GA18973@embeddedor
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_ioctl.c b/drivers/gpu/drm/drm_ioctl.c
-index 94bd872d56c4..7e6746b2d704 100644
+index 0d4cfb232576..745501a53784 100644
 --- a/drivers/gpu/drm/drm_ioctl.c
 +++ b/drivers/gpu/drm/drm_ioctl.c
 @@ -37,6 +37,7 @@
@@ -40,7 +41,7 @@ index 94bd872d56c4..7e6746b2d704 100644
  
  /**
   * DOC: getunique and setversion story
-@@ -800,13 +801,17 @@ long drm_ioctl(struct file *filp,
+@@ -787,13 +788,17 @@ long drm_ioctl(struct file *filp,
  
  	if (is_driver_ioctl) {
  		/* driver ioctl */
@@ -60,7 +61,7 @@ index 94bd872d56c4..7e6746b2d704 100644
  		ioctl = &drm_ioctls[nr];
  	}
  
-@@ -888,6 +893,7 @@ bool drm_ioctl_flags(unsigned int nr, unsigned int *flags)
+@@ -875,6 +880,7 @@ bool drm_ioctl_flags(unsigned int nr, unsigned int *flags)
  
  	if (nr >= DRM_CORE_IOCTL_COUNT)
  		return false;

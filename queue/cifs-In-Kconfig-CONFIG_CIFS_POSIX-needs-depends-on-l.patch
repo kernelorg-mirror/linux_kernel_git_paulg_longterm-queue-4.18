@@ -1,4 +1,4 @@
-From 6e785302dad32228819d8066e5376acd15d0e6ba Mon Sep 17 00:00:00 2001
+From f80dca6f47bfbda59f9b9f3089b684f61f80717d Mon Sep 17 00:00:00 2001
 From: Steve French <stfrench@microsoft.com>
 Date: Sat, 3 Nov 2018 15:02:44 -0500
 Subject: [PATCH] cifs: In Kconfig CONFIG_CIFS_POSIX needs depends on legacy
@@ -12,12 +12,13 @@ protocol) is disabled.
 
 Signed-off-by: Steve French <stfrench@microsoft.com>
 Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/Kconfig b/fs/cifs/Kconfig
-index abcd78e332fe..85dadb93c992 100644
+index 5f132d59dfc2..a3a76539dc06 100644
 --- a/fs/cifs/Kconfig
 +++ b/fs/cifs/Kconfig
-@@ -133,7 +133,7 @@ config CIFS_XATTR
+@@ -120,7 +120,7 @@ config CIFS_XATTR
  
  config CIFS_POSIX
          bool "CIFS POSIX Extensions"

@@ -1,4 +1,4 @@
-From eafb27fa5283599ce6c5492ea18cf636a28222bb Mon Sep 17 00:00:00 2001
+From ecd7d9cc9cfff2fd7f237509a69dd79ec43001ab Mon Sep 17 00:00:00 2001
 From: Macpaul Lin <macpaul.lin@mediatek.com>
 Date: Wed, 19 Dec 2018 12:11:03 +0800
 Subject: [PATCH] cdc-acm: fix abnormal DATA RX issue for Mediatek Preloader.
@@ -37,12 +37,13 @@ Cc: stable@vger.kernel.org
 Reviewed-by: Johan Hovold <johan@kernel.org>
 Acked-by: Oliver Neukum <oneukum@suse.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
-index 1b68fed464cb..ed8c62b2d9d1 100644
+index 40f823930e62..561d161f0ad9 100644
 --- a/drivers/usb/class/cdc-acm.c
 +++ b/drivers/usb/class/cdc-acm.c
-@@ -581,6 +581,13 @@ static int acm_tty_install(struct tty_driver *driver, struct tty_struct *tty)
+@@ -580,6 +580,13 @@ static int acm_tty_install(struct tty_driver *driver, struct tty_struct *tty)
  	if (retval)
  		goto error_init_termios;
  
@@ -56,7 +57,7 @@ index 1b68fed464cb..ed8c62b2d9d1 100644
  	tty->driver_data = acm;
  
  	return 0;
-@@ -1657,6 +1664,9 @@ static const struct usb_device_id acm_ids[] = {
+@@ -1672,6 +1679,9 @@ static const struct usb_device_id acm_ids[] = {
  	{ USB_DEVICE(0x0e8d, 0x0003), /* FIREFLY, MediaTek Inc; andrey.arapov@gmail.com */
  	.driver_info = NO_UNION_NORMAL, /* has no union descriptor */
  	},

@@ -1,4 +1,4 @@
-From ac791f19a273a7fe254a7596f193af6534582a9f Mon Sep 17 00:00:00 2001
+From 8662225fd63b419cee3d9f3cf4df3923fb5f0836 Mon Sep 17 00:00:00 2001
 From: Hans Verkuil <hverkuil@xs4all.nl>
 Date: Wed, 14 Nov 2018 03:37:53 -0500
 Subject: [PATCH] media: cec-pin: fix broken tx_ignore_nack_until_eom error
@@ -20,9 +20,10 @@ Signed-off-by: Hans Verkuil <hans.verkuil@cisco.com>
 Cc: <stable@vger.kernel.org>      # for v4.17 and up
 Signed-off-by: Hans Verkuil <hansverk@cisco.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/cec/cec-pin.c b/drivers/media/cec/cec-pin.c
-index 635db8e70ead..8f987bc0dd88 100644
+index 6e311424f0dc..0496d93b2b8f 100644
 --- a/drivers/media/cec/cec-pin.c
 +++ b/drivers/media/cec/cec-pin.c
 @@ -601,8 +601,9 @@ static void cec_pin_tx_states(struct cec_pin *pin, ktime_t ts)

@@ -1,4 +1,4 @@
-From fd6f32f78645db32b6b95a42e45da2ddd6de0e67 Mon Sep 17 00:00:00 2001
+From 08441f3c2f8325b579198857fa5e99493ca1d16f Mon Sep 17 00:00:00 2001
 From: Juha-Matti Tilli <juha-matti.tilli@iki.fi>
 Date: Sun, 2 Dec 2018 12:47:08 +0200
 Subject: [PATCH] libata: whitelist all SAMSUNG MZ7KM* solid-state disks
@@ -12,12 +12,13 @@ explicitly whitelisted.
 Acked-by: Martin K. Petersen <martin.petersen@oracle.com>
 Signed-off-by: Juha-Matti Tilli <juha-matti.tilli@iki.fi>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
-index a7f5202a4815..b8c3f9e6af89 100644
+index a9a8440a4945..567fa603e3eb 100644
 --- a/drivers/ata/libata-core.c
 +++ b/drivers/ata/libata-core.c
-@@ -4602,6 +4602,7 @@ static const struct ata_blacklist_entry ata_device_blacklist [] = {
+@@ -4601,6 +4601,7 @@ static const struct ata_blacklist_entry ata_device_blacklist [] = {
  	{ "SSD*INTEL*",			NULL,	ATA_HORKAGE_ZERO_AFTER_TRIM, },
  	{ "Samsung*SSD*",		NULL,	ATA_HORKAGE_ZERO_AFTER_TRIM, },
  	{ "SAMSUNG*SSD*",		NULL,	ATA_HORKAGE_ZERO_AFTER_TRIM, },

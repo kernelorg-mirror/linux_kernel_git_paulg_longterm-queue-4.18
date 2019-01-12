@@ -1,4 +1,4 @@
-From c0f53771ba45745e5870daf880127925c93f232f Mon Sep 17 00:00:00 2001
+From ab18fc467767887b1cf59e1154799f4dc6896803 Mon Sep 17 00:00:00 2001
 From: Pan Bian <bianpan2016@163.com>
 Date: Thu, 29 Nov 2018 07:54:22 +0800
 Subject: [PATCH] liquidio: read sc->iq_no before release sc
@@ -13,12 +13,13 @@ instead of sc->iq_no.
 
 Signed-off-by: Pan Bian <bianpan2016@163.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cavium/liquidio/lio_vf_rep.c b/drivers/net/ethernet/cavium/liquidio/lio_vf_rep.c
-index ea9859e028d4..de61060721c4 100644
+index ddd7431579f4..c99b59fe4c8f 100644
 --- a/drivers/net/ethernet/cavium/liquidio/lio_vf_rep.c
 +++ b/drivers/net/ethernet/cavium/liquidio/lio_vf_rep.c
-@@ -349,13 +349,15 @@ lio_vf_rep_packet_sent_callback(struct octeon_device *oct,
+@@ -367,13 +367,15 @@ lio_vf_rep_packet_sent_callback(struct octeon_device *oct,
  	struct octeon_soft_command *sc = (struct octeon_soft_command *)buf;
  	struct sk_buff *skb = sc->ctxptr;
  	struct net_device *ndev = skb->dev;

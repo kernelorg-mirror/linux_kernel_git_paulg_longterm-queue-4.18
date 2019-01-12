@@ -1,4 +1,4 @@
-From 8800cd031af085807028656c6ba7eb7908d78262 Mon Sep 17 00:00:00 2001
+From b2fc4d489e4a74c97a14cd7b833e3aa9dc69dd2d Mon Sep 17 00:00:00 2001
 From: Martin KaFai Lau <kafai@fb.com>
 Date: Tue, 27 Nov 2018 13:23:29 -0800
 Subject: [PATCH] tools/bpf: fix two test_btf unit test cases
@@ -14,9 +14,10 @@ Fixes: c0fa1b6c3efc ("bpf: btf: Add BTF tests")
 Signed-off-by: Martin KaFai Lau <kafai@fb.com>
 Signed-off-by: Yonghong Song <yhs@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/bpf/test_btf.c b/tools/testing/selftests/bpf/test_btf.c
-index f42b3396d622..b361bb851829 100644
+index ffdd27737c9e..4e2bd57479cc 100644
 --- a/tools/testing/selftests/bpf/test_btf.c
 +++ b/tools/testing/selftests/bpf/test_btf.c
 @@ -432,11 +432,11 @@ static struct btf_raw_test raw_tests[] = {

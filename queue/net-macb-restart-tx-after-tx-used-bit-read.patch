@@ -1,4 +1,4 @@
-From 4298388574dae6168fa8940b3edc7ba965e8a7ab Mon Sep 17 00:00:00 2001
+From ee580b2ef43159c71d04b02d7e02b5ec45824b63 Mon Sep 17 00:00:00 2001
 From: Claudiu Beznea <claudiu.beznea@microchip.com>
 Date: Mon, 17 Dec 2018 10:02:42 +0000
 Subject: [PATCH] net: macb: restart tx after tx used bit read
@@ -18,12 +18,13 @@ TX queue if TX was successful for them (see macb_tx_interrupt()).
 Signed-off-by: Claudiu Beznea <claudiu.beznea@microchip.com>
 Acked-by: Nicolas Ferre <nicolas.ferre@microchip.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-index 1d86b4d5645a..dfaefe91b96a 100644
+index db568232ff3e..cd6ce051a537 100644
 --- a/drivers/net/ethernet/cadence/macb_main.c
 +++ b/drivers/net/ethernet/cadence/macb_main.c
-@@ -61,7 +61,8 @@
+@@ -60,7 +60,8 @@
  #define MACB_TX_ERR_FLAGS	(MACB_BIT(ISR_TUND)			\
  					| MACB_BIT(ISR_RLE)		\
  					| MACB_BIT(TXERR))

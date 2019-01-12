@@ -1,4 +1,4 @@
-From 260683137ab5276113fc322fdbbc578024185fee Mon Sep 17 00:00:00 2001
+From ba9e1bf446d825390a811af52546e9320ccf93fb Mon Sep 17 00:00:00 2001
 From: Nava kishore Manne <nava.manne@xilinx.com>
 Date: Tue, 18 Dec 2018 13:18:42 +0100
 Subject: [PATCH] serial: uartps: Fix interrupt mask issue to handle the RX
@@ -14,12 +14,13 @@ Signed-off-by: Nava kishore Manne <nava.manne@xilinx.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Michal Simek <michal.simek@xilinx.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/xilinx_uartps.c b/drivers/tty/serial/xilinx_uartps.c
-index c6d38617d622..094f2958cb2b 100644
+index 8a3e34234e98..b5eef11b3251 100644
 --- a/drivers/tty/serial/xilinx_uartps.c
 +++ b/drivers/tty/serial/xilinx_uartps.c
-@@ -123,7 +123,7 @@ MODULE_PARM_DESC(rx_timeout, "Rx timeout, 1-255");
+@@ -125,7 +125,7 @@ MODULE_PARM_DESC(rx_timeout, "Rx timeout, 1-255");
  #define CDNS_UART_IXR_RXTRIG	0x00000001 /* RX FIFO trigger interrupt */
  #define CDNS_UART_IXR_RXFULL	0x00000004 /* RX FIFO full interrupt. */
  #define CDNS_UART_IXR_RXEMPTY	0x00000002 /* RX FIFO empty interrupt. */
@@ -28,7 +29,7 @@ index c6d38617d622..094f2958cb2b 100644
  
  	/*
  	 * Do not enable parity error interrupt for the following
-@@ -364,7 +364,7 @@ static irqreturn_t cdns_uart_isr(int irq, void *dev_id)
+@@ -361,7 +361,7 @@ static irqreturn_t cdns_uart_isr(int irq, void *dev_id)
  		cdns_uart_handle_tx(dev_id);
  		isrstatus &= ~CDNS_UART_IXR_TXEMPTY;
  	}

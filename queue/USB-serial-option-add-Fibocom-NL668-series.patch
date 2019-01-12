@@ -1,4 +1,4 @@
-From 30360224441ce89a98ed627861e735beb4010775 Mon Sep 17 00:00:00 2001
+From e0aa2d8676eb1f7734b9dcf3a9ca31974c4c7c0e Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?J=C3=B6rgen=20Storvist?= <jorgen.storvist@gmail.com>
 Date: Wed, 12 Dec 2018 21:47:36 +0100
 Subject: [PATCH] USB: serial: option: add Fibocom NL668 series
@@ -45,9 +45,10 @@ I:  If#= 6 Alt= 0 #EPs= 2 Cls=ff(vend.) Sub=42 Prot=01 Driver=(none)
 Signed-off-by: Jörgen Storvist <jorgen.storvist@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/option.c b/drivers/usb/serial/option.c
-index 53e8de5f8acd..2304433d5021 100644
+index e6aeaafb00ab..497ed7cc9490 100644
 --- a/drivers/usb/serial/option.c
 +++ b/drivers/usb/serial/option.c
 @@ -1949,6 +1949,8 @@ static const struct usb_device_id option_ids[] = {

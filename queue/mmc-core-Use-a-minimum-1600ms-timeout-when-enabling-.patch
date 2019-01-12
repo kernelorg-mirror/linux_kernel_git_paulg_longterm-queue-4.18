@@ -1,4 +1,4 @@
-From e3ae3401aa19432ee4943eb0bbc2ec704d07d793 Mon Sep 17 00:00:00 2001
+From 5dfde86b4cce36683ecb8b776c81460bd4b510d8 Mon Sep 17 00:00:00 2001
 From: Ulf Hansson <ulf.hansson@linaro.org>
 Date: Mon, 10 Dec 2018 17:52:38 +0100
 Subject: [PATCH] mmc: core: Use a minimum 1600ms timeout when enabling CACHE
@@ -22,9 +22,10 @@ Reported-by: Andreas Dannenberg <dannenberg@ti.com>
 Reported-by: Faiz Abbas <faiz_abbas@ti.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/core/mmc.c b/drivers/mmc/core/mmc.c
-index a9b6e64cdcd7..55997cf84b39 100644
+index 6505d7e9b1d7..e12108e35358 100644
 --- a/drivers/mmc/core/mmc.c
 +++ b/drivers/mmc/core/mmc.c
 @@ -30,6 +30,7 @@
@@ -35,7 +36,7 @@ index a9b6e64cdcd7..55997cf84b39 100644
  
  static const unsigned int tran_exp[] = {
  	10000,		100000,		1000000,	10000000,
-@@ -1789,13 +1790,18 @@ static int mmc_init_card(struct mmc_host *host, u32 ocr,
+@@ -1775,13 +1776,18 @@ static int mmc_init_card(struct mmc_host *host, u32 ocr,
  	}
  
  	/*

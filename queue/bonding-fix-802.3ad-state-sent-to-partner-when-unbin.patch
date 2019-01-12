@@ -1,4 +1,4 @@
-From 3b5b3a3331d141e8f2a7aaae3a94dfa1e61ecbe4 Mon Sep 17 00:00:00 2001
+From 768220d34a708c292dc04b8266aad71b146e7af4 Mon Sep 17 00:00:00 2001
 From: Toni Peltonen <peltzi@peltzi.fi>
 Date: Tue, 27 Nov 2018 16:56:57 +0200
 Subject: [PATCH] bonding: fix 802.3ad state sent to partner when unbinding
@@ -37,6 +37,7 @@ Signed-off-by: Toni Peltonen <peltzi@peltzi.fi>
 Signed-off-by: Jay Vosburgh <jay.vosburgh@canonical.com>
 Acked-by: Jonathan Toppins <jtoppins@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/bonding/bond_3ad.c b/drivers/net/bonding/bond_3ad.c
 index f43fb2f958a5..93dfcef8afc4 100644

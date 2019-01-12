@@ -1,4 +1,4 @@
-From 0a9a4304f3614e25d9de9b63502ca633c01c0d70 Mon Sep 17 00:00:00 2001
+From dd27c7734ef9710143eb0171b36e68f838541e59 Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trond.myklebust@hammerspace.com>
 Date: Sat, 1 Dec 2018 23:18:00 -0500
 Subject: [PATCH] SUNRPC: Fix a potential race in xprt_connect()
@@ -14,12 +14,13 @@ can be no asynchronous connection attempts still in progress.
 
 Fixes: 0b9e79431377d ("SUNRPC: Move the test for XPRT_CONNECTING into...")
 Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sunrpc/xprt.c b/net/sunrpc/xprt.c
-index 122c91c28e7c..ce927002862a 100644
+index 3fabf9f6a0f9..0a2133ead854 100644
 --- a/net/sunrpc/xprt.c
 +++ b/net/sunrpc/xprt.c
-@@ -826,8 +826,15 @@ void xprt_connect(struct rpc_task *task)
+@@ -781,8 +781,15 @@ void xprt_connect(struct rpc_task *task)
  			return;
  		if (xprt_test_and_set_connecting(xprt))
  			return;

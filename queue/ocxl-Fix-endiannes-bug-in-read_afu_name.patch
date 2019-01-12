@@ -1,4 +1,4 @@
-From 2f07229f02d4c55affccd11a61af4fd4b94dc436 Mon Sep 17 00:00:00 2001
+From 42db238de074952d2caa7f978c2d4f9db6d8eb08 Mon Sep 17 00:00:00 2001
 From: Greg Kurz <groug@kaod.org>
 Date: Tue, 11 Dec 2018 18:58:21 +0100
 Subject: [PATCH] ocxl: Fix endiannes bug in read_afu_name()
@@ -24,6 +24,7 @@ Signed-off-by: Greg Kurz <groug@kaod.org>
 Acked-by: Frederic Barrat <fbarrat@linux.ibm.com>
 Acked-by: Andrew Donnellan <andrew.donnellan@au1.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/ocxl/config.c b/drivers/misc/ocxl/config.c
 index 57a6bb1fd3c9..8f2c5d8bd2ee 100644

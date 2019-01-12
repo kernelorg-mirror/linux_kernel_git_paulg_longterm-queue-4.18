@@ -1,4 +1,4 @@
-From f0337889147c956721696553ffcc97212b0948fe Mon Sep 17 00:00:00 2001
+From 12fcc04590e4c48f08d12635e7c0e8e94a54b260 Mon Sep 17 00:00:00 2001
 From: Yuval Avnery <yuvalav@mellanox.com>
 Date: Thu, 13 Dec 2018 02:26:46 +0200
 Subject: [PATCH] net/mlx5: Typo fix in del_sw_hw_rule
@@ -12,12 +12,13 @@ Fixes: bd5251dbf156 ("net/mlx5_core: Introduce flow steering destination of type
 Signed-off-by: Yuval Avnery <yuvalav@mellanox.com>
 Reviewed-by: Daniel Jurgens <danielj@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c b/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
-index 9d73eb955f75..08233cf44871 100644
+index 0031c510ab68..fcad353be824 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
-@@ -452,7 +452,7 @@ static void del_sw_hw_rule(struct fs_node *node)
+@@ -504,7 +504,7 @@ static void del_sw_hw_rule(struct fs_node *node)
  
  	if ((fte->action.action & MLX5_FLOW_CONTEXT_ACTION_FWD_DEST) &&
  	    --fte->dests_size) {

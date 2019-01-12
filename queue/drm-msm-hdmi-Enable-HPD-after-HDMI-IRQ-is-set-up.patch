@@ -1,4 +1,4 @@
-From 958dbefb0c920c2c976d93a7963439c9f12aac84 Mon Sep 17 00:00:00 2001
+From 4e4e6999d817d6acc5934d24adb2126fa1711c99 Mon Sep 17 00:00:00 2001
 From: Todor Tomov <todor.tomov@linaro.org>
 Date: Fri, 19 Oct 2018 17:07:22 +0300
 Subject: [PATCH] drm/msm/hdmi: Enable HPD after HDMI IRQ is set up
@@ -33,6 +33,7 @@ mapped to the MDSS irq domain.
 Signed-off-by: Todor Tomov <todor.tomov@linaro.org>
 Signed-off-by: Rob Clark <robdclark@gmail.com>
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/msm/hdmi/hdmi.c b/drivers/gpu/drm/msm/hdmi/hdmi.c
 index c79659ca5706..33e083f71a17 100644

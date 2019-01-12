@@ -1,4 +1,4 @@
-From 255095fa7f62ff09b6f61393414535c59c6b4cb0 Mon Sep 17 00:00:00 2001
+From 9121d4f57c63490134384e3a17c07e4ceea585cd Mon Sep 17 00:00:00 2001
 From: Malcolm Priestley <tvboxspy@gmail.com>
 Date: Mon, 26 Nov 2018 15:18:25 -0500
 Subject: [PATCH] media: dvb-usb-v2: Fix incorrect use of transfer_flags
@@ -19,9 +19,10 @@ Signed-off-by: Malcolm Priestley <tvboxspy@gmail.com>
 CC: stable@vger.kernel.org # v4.18+
 Signed-off-by: Sean Young <sean@mess.org>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/dvb-usb-v2/usb_urb.c b/drivers/media/usb/dvb-usb-v2/usb_urb.c
-index 024c751eb165..2ad2ddeaff51 100644
+index b0499f95ec45..eb91a3fb42df 100644
 --- a/drivers/media/usb/dvb-usb-v2/usb_urb.c
 +++ b/drivers/media/usb/dvb-usb-v2/usb_urb.c
 @@ -155,7 +155,6 @@ static int usb_urb_alloc_bulk_urbs(struct usb_data_stream *stream)

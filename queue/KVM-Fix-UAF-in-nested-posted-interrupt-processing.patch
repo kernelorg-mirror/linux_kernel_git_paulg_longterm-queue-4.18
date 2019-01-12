@@ -1,4 +1,4 @@
-From c2dd5146e9fe1f22c77c1b011adf84eea0245806 Mon Sep 17 00:00:00 2001
+From ed16501f9684e9216ed0a37139202cf6b491b45e Mon Sep 17 00:00:00 2001
 From: Cfir Cohen <cfir@google.com>
 Date: Tue, 18 Dec 2018 08:18:41 -0800
 Subject: [PATCH] KVM: Fix UAF in nested posted interrupt processing
@@ -39,12 +39,13 @@ Reviewed-by: Andy Honig <ahonig@google.com>
 Signed-off-by: Cfir Cohen <cfir@google.com>
 Reviewed-by: Liran Alon <liran.alon@oracle.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
-index 02edd9960e9d..8d5d984541be 100644
+index 0802b43ac9a4..954a02da1d58 100644
 --- a/arch/x86/kvm/vmx.c
 +++ b/arch/x86/kvm/vmx.c
-@@ -11985,6 +11985,8 @@ static void nested_get_vmcs12_pages(struct kvm_vcpu *vcpu)
+@@ -11026,6 +11026,8 @@ static void nested_get_vmcs12_pages(struct kvm_vcpu *vcpu,
  			kunmap(vmx->nested.pi_desc_page);
  			kvm_release_page_dirty(vmx->nested.pi_desc_page);
  			vmx->nested.pi_desc_page = NULL;

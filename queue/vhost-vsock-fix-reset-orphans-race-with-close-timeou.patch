@@ -1,4 +1,4 @@
-From c38f57da428b033f2721b611d84b1f40bde674a8 Mon Sep 17 00:00:00 2001
+From db053ea76b50f929d00c4b349055de0b477b724d Mon Sep 17 00:00:00 2001
 From: Stefan Hajnoczi <stefanha@redhat.com>
 Date: Thu, 6 Dec 2018 19:14:34 +0000
 Subject: [PATCH] vhost/vsock: fix reset orphans race with close timeout
@@ -20,9 +20,10 @@ Reported-by: Maximilian Riemensberger <riemensberger@cadami.net>
 Cc: Graham Whaley <graham.whaley@gmail.com>
 Signed-off-by: Stefan Hajnoczi <stefanha@redhat.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-index 34bc3ab40c6d..731e2ea2aeca 100644
+index 51879ed18652..98ed5be132c6 100644
 --- a/drivers/vhost/vsock.c
 +++ b/drivers/vhost/vsock.c
 @@ -563,13 +563,21 @@ static void vhost_vsock_reset_orphans(struct sock *sk)

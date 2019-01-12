@@ -1,4 +1,4 @@
-From 5ae4f61f012a097df93de2285070ec8e34716d29 Mon Sep 17 00:00:00 2001
+From 673bd7b94c2d51ddb5844b20505ceef9ccb7a3d5 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Tue, 18 Dec 2018 11:52:16 -0600
 Subject: [PATCH] ALSA: emu10k1: Fix potential Spectre v1 vulnerabilities
@@ -24,9 +24,10 @@ completed with a dependent load/store [1].
 Cc: stable@vger.kernel.org
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/emu10k1/emufx.c b/sound/pci/emu10k1/emufx.c
-index 6ebe817801ea..1f25e6d029d8 100644
+index 2c54d26f30a6..e6a120e18625 100644
 --- a/sound/pci/emu10k1/emufx.c
 +++ b/sound/pci/emu10k1/emufx.c
 @@ -36,6 +36,7 @@

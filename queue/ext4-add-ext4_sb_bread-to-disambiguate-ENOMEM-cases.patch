@@ -1,4 +1,4 @@
-From fb265c9cb49e2074ddcdd4de99728aefdd3b3592 Mon Sep 17 00:00:00 2001
+From a2e118fb802f2ea4f74da7b506ef39e97bd15b62 Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Sun, 25 Nov 2018 17:20:31 -0500
 Subject: [PATCH] ext4: add ext4_sb_bread() to disambiguate ENOMEM cases
@@ -20,12 +20,13 @@ lead to the wrong error getting returned to userspace.
 Fixes: ac27a0ec112a ("ext4: initial copy of files from ext3")
 Cc: stable@kernel.org # 2.6.19
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index 3f89d0ab08fc..b4621277e259 100644
+index 7fcc11fcbbbd..22ad700bf255 100644
 --- a/fs/ext4/ext4.h
 +++ b/fs/ext4/ext4.h
-@@ -2538,6 +2538,8 @@ extern int ext4_group_extend(struct super_block *sb,
+@@ -2527,6 +2527,8 @@ extern int ext4_group_extend(struct super_block *sb,
  extern int ext4_resize_fs(struct super_block *sb, ext4_fsblk_t n_blocks_count);
  
  /* super.c */
@@ -300,7 +301,7 @@ index a5efee34415f..87350b642681 100644
  		}
  		gdbackups = verify_reserved_gdb(sb, group, primary[res]);
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 53ff6c2a26ed..361624460431 100644
+index 8b8c351fa9c5..a8d43f3ab8a5 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
 @@ -140,6 +140,29 @@ MODULE_ALIAS_FS("ext3");
@@ -334,7 +335,7 @@ index 53ff6c2a26ed..361624460431 100644
  				 struct ext4_super_block *es)
  {
 diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-index 7643d52c776c..510c9bb7ce71 100644
+index 4380c8630539..52856d98afd3 100644
 --- a/fs/ext4/xattr.c
 +++ b/fs/ext4/xattr.c
 @@ -522,14 +522,13 @@ ext4_xattr_block_get(struct inode *inode, int name_index, const char *name,
@@ -402,7 +403,7 @@ index 7643d52c776c..510c9bb7ce71 100644
  			goto out;
  		}
  
-@@ -1821,16 +1817,15 @@ ext4_xattr_block_find(struct inode *inode, struct ext4_xattr_info *i,
+@@ -1825,16 +1821,15 @@ ext4_xattr_block_find(struct inode *inode, struct ext4_xattr_info *i,
  
  	if (EXT4_I(inode)->i_file_acl) {
  		/* The inode already has an extended attribute block. */
@@ -423,7 +424,7 @@ index 7643d52c776c..510c9bb7ce71 100644
  		/* Find the named attribute. */
  		bs->s.base = BHDR(bs->bh);
  		bs->s.first = BFIRST(bs->bh);
-@@ -1839,13 +1834,10 @@ ext4_xattr_block_find(struct inode *inode, struct ext4_xattr_info *i,
+@@ -1843,13 +1838,10 @@ ext4_xattr_block_find(struct inode *inode, struct ext4_xattr_info *i,
  		error = xattr_find_entry(inode, &bs->s.here, bs->s.end,
  					 i->name_index, i->name, 1);
  		if (error && error != -ENODATA)
@@ -439,7 +440,7 @@ index 7643d52c776c..510c9bb7ce71 100644
  }
  
  static int
-@@ -2274,9 +2266,9 @@ static struct buffer_head *ext4_xattr_get_block(struct inode *inode)
+@@ -2278,9 +2270,9 @@ static struct buffer_head *ext4_xattr_get_block(struct inode *inode)
  
  	if (!EXT4_I(inode)->i_file_acl)
  		return NULL;
@@ -452,7 +453,7 @@ index 7643d52c776c..510c9bb7ce71 100644
  	error = ext4_xattr_check_block(inode, bh);
  	if (error) {
  		brelse(bh);
-@@ -2746,10 +2738,11 @@ retry:
+@@ -2750,10 +2742,11 @@ int ext4_expand_extra_isize_ea(struct inode *inode, int new_extra_isize,
  	if (EXT4_I(inode)->i_file_acl) {
  		struct buffer_head *bh;
  
@@ -467,7 +468,7 @@ index 7643d52c776c..510c9bb7ce71 100644
  		error = ext4_xattr_check_block(inode, bh);
  		if (error) {
  			brelse(bh);
-@@ -2903,11 +2896,12 @@ int ext4_xattr_delete_inode(handle_t *handle, struct inode *inode,
+@@ -2907,11 +2900,12 @@ int ext4_xattr_delete_inode(handle_t *handle, struct inode *inode,
  	}
  
  	if (EXT4_I(inode)->i_file_acl) {
@@ -485,7 +486,7 @@ index 7643d52c776c..510c9bb7ce71 100644
  			goto cleanup;
  		}
  		error = ext4_xattr_check_block(inode, bh);
-@@ -3060,8 +3054,10 @@ ext4_xattr_block_cache_find(struct inode *inode,
+@@ -3064,8 +3058,10 @@ ext4_xattr_block_cache_find(struct inode *inode,
  	while (ce) {
  		struct buffer_head *bh;
  

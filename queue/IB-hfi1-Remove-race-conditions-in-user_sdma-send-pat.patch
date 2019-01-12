@@ -1,4 +1,4 @@
-From 28a9a9e83ceae2cee25b9af9ad20d53aaa9ab951 Mon Sep 17 00:00:00 2001
+From e90b5a5af9ccf9acc9eef1a7e171cb136b648cd5 Mon Sep 17 00:00:00 2001
 From: "Michael J. Ruhl" <michael.j.ruhl@intel.com>
 Date: Mon, 10 Sep 2018 09:39:11 -0700
 Subject: [PATCH] IB/hfi1: Remove race conditions in user_sdma send path
@@ -29,9 +29,10 @@ Reviewed-by: Mike Marciniszyn <mike.marciniszyn@intel.com>
 Signed-off-by: Michael J. Ruhl <michael.j.ruhl@intel.com>
 Signed-off-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/hfi1/user_sdma.c b/drivers/infiniband/hw/hfi1/user_sdma.c
-index 9f471672e2d5..fd6e9f56f53e 100644
+index 39134dd305f5..51831bfbf90f 100644
 --- a/drivers/infiniband/hw/hfi1/user_sdma.c
 +++ b/drivers/infiniband/hw/hfi1/user_sdma.c
 @@ -187,7 +187,6 @@ int hfi1_user_sdma_alloc_queues(struct hfi1_ctxtdata *uctxt,

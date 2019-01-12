@@ -1,4 +1,4 @@
-From c7c3f05e341a9a2bd1a92993d4f996cfd6e7348e Mon Sep 17 00:00:00 2001
+From 95005398f8633daddda37a14909bdeee43e0a650 Mon Sep 17 00:00:00 2001
 From: Sergey Senozhatsky <sergey.senozhatsky.work@gmail.com>
 Date: Thu, 25 Oct 2018 19:10:36 +0900
 Subject: [PATCH] panic: avoid deadlocks in re-entrant console drivers
@@ -81,6 +81,7 @@ Cc: Sergey Senozhatsky <sergey.senozhatsky.work@gmail.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Sergey Senozhatsky <sergey.senozhatsky@gmail.com>
 Signed-off-by: Petr Mladek <pmladek@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/panic.c b/kernel/panic.c
 index 8b2e002d52eb..6a6df23acd1a 100644

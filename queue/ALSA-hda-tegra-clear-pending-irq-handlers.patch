@@ -1,4 +1,4 @@
-From 63d2a9ec310d8bcc955574220d4631aa55c1a80c Mon Sep 17 00:00:00 2001
+From 880827db17d9b03bbe93b3cd33444a761a268102 Mon Sep 17 00:00:00 2001
 From: Sameer Pujar <spujar@nvidia.com>
 Date: Wed, 26 Dec 2018 16:04:49 +0530
 Subject: [PATCH] ALSA: hda/tegra: clear pending irq handlers
@@ -18,12 +18,13 @@ Suggested-by: Dara Ramesh <dramesh@nvidia.com>
 Signed-off-by: Sameer Pujar <spujar@nvidia.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/hda_tegra.c b/sound/pci/hda/hda_tegra.c
-index 83befd8d43e8..97a176d817a0 100644
+index 0621920f7617..e85fb04ec7be 100644
 --- a/sound/pci/hda/hda_tegra.c
 +++ b/sound/pci/hda/hda_tegra.c
-@@ -234,10 +234,12 @@ static int hda_tegra_suspend(struct device *dev)
+@@ -249,10 +249,12 @@ static int hda_tegra_suspend(struct device *dev)
  	struct snd_card *card = dev_get_drvdata(dev);
  	struct azx *chip = card->private_data;
  	struct hda_tegra *hda = container_of(chip, struct hda_tegra, chip);

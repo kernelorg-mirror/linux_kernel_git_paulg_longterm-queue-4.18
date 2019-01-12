@@ -1,4 +1,4 @@
-From 143ece654f9f5b37bedea252a990be37e48ae3a5 Mon Sep 17 00:00:00 2001
+From b4fdb3352318ee4ba7879bb314d9c449309d8242 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Tue, 11 Dec 2018 21:43:51 -0800
 Subject: [PATCH] tipc: check tsk->group in tipc_wait_for_cond()
@@ -27,9 +27,10 @@ Cc: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Acked-by: Ying Xue <ying.xue@windriver.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/socket.c b/net/tipc/socket.c
-index e1396fb87779..656940692a44 100644
+index c7e4aff8935f..5ae4c7eb3b94 100644
 --- a/net/tipc/socket.c
 +++ b/net/tipc/socket.c
 @@ -880,7 +880,6 @@ static int tipc_send_group_unicast(struct socket *sock, struct msghdr *m,

@@ -1,4 +1,4 @@
-From e81434995081fd7efb755fd75576b35dbb0850b1 Mon Sep 17 00:00:00 2001
+From e9523afb0f6dc654c92f24390ffd6636d86399f0 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Thu, 20 Dec 2018 14:21:08 -0800
 Subject: [PATCH] KVM: x86: Use jmp to invoke kvm_spurious_fault() from .fixup
@@ -115,12 +115,13 @@ Fixes: b7c4145ba2eb ("KVM: Don't spin on virt instruction faults during reboot")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
-index 35638ace7387..4660ce90de7f 100644
+index 6beb81d21403..3ee64e49835e 100644
 --- a/arch/x86/include/asm/kvm_host.h
 +++ b/arch/x86/include/asm/kvm_host.h
-@@ -1501,7 +1501,7 @@ asmlinkage void kvm_spurious_fault(void);
+@@ -1404,7 +1404,7 @@ asmlinkage void kvm_spurious_fault(void);
  	"cmpb $0, kvm_rebooting \n\t"	      \
  	"jne 668b \n\t"      		      \
  	__ASM_SIZE(push) " $666b \n\t"	      \

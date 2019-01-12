@@ -1,4 +1,4 @@
-From 1a95a532d1aa57ce1a9ea2af7ab0c2982909f2f7 Mon Sep 17 00:00:00 2001
+From 6aea640e7b252018d976e3447c2d493525920e58 Mon Sep 17 00:00:00 2001
 From: Dmitry Eremin-Solenikov <dbaryshkov@gmail.com>
 Date: Sat, 20 Oct 2018 02:01:53 +0300
 Subject: [PATCH] crypto: testmgr - add AES-CFB tests
@@ -11,6 +11,7 @@ Signed-off-by: Dmitry Eremin-Solenikov <dbaryshkov@gmail.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Eremin-Solenikov <dbaryshkov@gmail.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/tcrypt.c b/crypto/tcrypt.c
 index ee4f2a175bda..5b84109808ce 100644

@@ -1,4 +1,4 @@
-From c6888879fd55b1ba903c2a770127edbf6aef6f27 Mon Sep 17 00:00:00 2001
+From 500d1521d60783a99e808d94a7027d7204c1866c Mon Sep 17 00:00:00 2001
 From: Roman Li <Roman.Li@amd.com>
 Date: Tue, 27 Nov 2018 17:16:37 -0500
 Subject: [PATCH] drm/amd/display: Fix 6x4K displays light-up on Vega20 (v2)
@@ -20,12 +20,13 @@ Reviewed-by: Evan Quan <evan.quan@amd.com>
 Acked-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Roman Li <Roman.Li@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/dc/dce110/dce110_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/dce110/dce110_hw_sequencer.c
-index b459867a05b2..a6bcb90e8419 100644
+index 7c0b1d7aa9b8..1017eaa556bf 100644
 --- a/drivers/gpu/drm/amd/display/dc/dce110/dce110_hw_sequencer.c
 +++ b/drivers/gpu/drm/amd/display/dc/dce110/dce110_hw_sequencer.c
-@@ -2512,6 +2512,8 @@ static void pplib_apply_display_requirements(
+@@ -2626,6 +2626,8 @@ static void pplib_apply_display_requirements(
  			dc,
  			context->bw.dce.sclk_khz);
  

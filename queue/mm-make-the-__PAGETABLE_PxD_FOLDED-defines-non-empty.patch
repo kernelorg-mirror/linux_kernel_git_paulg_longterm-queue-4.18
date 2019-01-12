@@ -1,4 +1,4 @@
-From a8874e7e8a8896f2b6c641f4b8e2473eafd35204 Mon Sep 17 00:00:00 2001
+From 6ef8d7f9641d44678bf0084ae4ffb415692f05bb Mon Sep 17 00:00:00 2001
 From: Martin Schwidefsky <schwidefsky@de.ibm.com>
 Date: Wed, 31 Oct 2018 12:11:48 +0100
 Subject: [PATCH] mm: make the __PAGETABLE_PxD_FOLDED defines non-empty
@@ -12,6 +12,7 @@ preprocessor define exists.
 
 Acked-by: Kirill A. Shutemov <kirill.shutemov@linux.intel.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/pgtable-2level.h b/arch/arm/include/asm/pgtable-2level.h
 index 92fd2c8a9af0..12659ce5c1f3 100644
@@ -46,7 +47,7 @@ index 6181e4134483..fe3ddd73a0cc 100644
  #define PTRS_PER_PGD	1024
  #else
 diff --git a/arch/microblaze/include/asm/pgtable.h b/arch/microblaze/include/asm/pgtable.h
-index f64ebb9c9a41..e14b6621c933 100644
+index db8b1fa83452..ad4c50902fbf 100644
 --- a/arch/microblaze/include/asm/pgtable.h
 +++ b/arch/microblaze/include/asm/pgtable.h
 @@ -63,7 +63,7 @@ extern int mem_init_done;
@@ -72,10 +73,10 @@ index d3e19a55cf53..9f52db930c00 100644
  #include <asm-generic/sizes.h>
  
 diff --git a/arch/parisc/include/asm/pgtable.h b/arch/parisc/include/asm/pgtable.h
-index b941ac7d4e70..c7bb74e22436 100644
+index fa6b7c78f18a..ff0860b2b21a 100644
 --- a/arch/parisc/include/asm/pgtable.h
 +++ b/arch/parisc/include/asm/pgtable.h
-@@ -111,7 +111,7 @@ static inline void purge_tlb_entries(struct mm_struct *mm, unsigned long addr)
+@@ -117,7 +117,7 @@ static inline void purge_tlb_entries(struct mm_struct *mm, unsigned long addr)
  #if CONFIG_PGTABLE_LEVELS == 3
  #define BITS_PER_PMD	(PAGE_SHIFT + PMD_ORDER - BITS_PER_PMD_ENTRY)
  #else

@@ -1,4 +1,4 @@
-From 28a86092b1753b802ef7e3de8a4c4a69a9c1bb03 Mon Sep 17 00:00:00 2001
+From 97d44ca7c8bce24d96cea3d5c538f242e4f745e7 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?J=C3=B6rgen=20Storvist?= <jorgen.storvist@gmail.com>
 Date: Thu, 13 Dec 2018 17:32:08 +0100
 Subject: [PATCH] USB: serial: option: add Telit LN940 series
@@ -43,9 +43,10 @@ I:  If#= 5 Alt= 1 #EPs= 2 Cls=0a(data ) Sub=00 Prot=02 Driver=cdc_mbim
 Signed-off-by: Jörgen Storvist <jorgen.storvist@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/option.c b/drivers/usb/serial/option.c
-index 2304433d5021..1ce27f3ff7a7 100644
+index 497ed7cc9490..17787dc349f8 100644
 --- a/drivers/usb/serial/option.c
 +++ b/drivers/usb/serial/option.c
 @@ -1164,6 +1164,10 @@ static const struct usb_device_id option_ids[] = {

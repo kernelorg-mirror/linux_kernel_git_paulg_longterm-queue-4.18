@@ -1,4 +1,4 @@
-From aff6db454599d62191aabc208930e891748e4322 Mon Sep 17 00:00:00 2001
+From 48205bab7094c5772f6032c099e2ae980b34a7fe Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Sun, 30 Dec 2018 12:43:42 -0800
 Subject: [PATCH] ptr_ring: wrap back ->producer in __ptr_ring_swap_queue()
@@ -19,6 +19,7 @@ Cc: Jason Wang <jasowang@redhat.com>
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Acked-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/ptr_ring.h b/include/linux/ptr_ring.h
 index 6894976b54e3..186cd8e970c7 100644

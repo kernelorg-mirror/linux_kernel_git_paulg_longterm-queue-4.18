@@ -1,4 +1,4 @@
-From 8ac686d7dfed721102860ff2571e6b9f529ae81a Mon Sep 17 00:00:00 2001
+From f856630cd24b481f183cc19d69f4b7aec0daa2e8 Mon Sep 17 00:00:00 2001
 From: Sylwester Nawrocki <s.nawrocki@samsung.com>
 Date: Wed, 12 Dec 2018 18:57:44 +0100
 Subject: [PATCH] ARM: dts: exynos: Specify I2S assigned clocks in proper node
@@ -27,6 +27,7 @@ with not enabled EXYNOS_SCLK_I2S.
 Cc: <stable@vger.kernel.org> # 4.17.x
 Signed-off-by: Sylwester Nawrocki <s.nawrocki@samsung.com>
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/exynos5422-odroidxu3-audio.dtsi b/arch/arm/boot/dts/exynos5422-odroidxu3-audio.dtsi
 index 03611d50c5a9..e84544b220b9 100644

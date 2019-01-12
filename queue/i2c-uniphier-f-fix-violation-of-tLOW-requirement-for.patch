@@ -1,4 +1,4 @@
-From ece27a337d42a3197935711997f2880f0957ed7e Mon Sep 17 00:00:00 2001
+From 6fd7a8c58bfb4cdbd5dd275e6ad0a8cf32c40295 Mon Sep 17 00:00:00 2001
 From: Masahiro Yamada <yamada.masahiro@socionext.com>
 Date: Thu, 6 Dec 2018 12:55:28 +0900
 Subject: [PATCH] i2c: uniphier-f: fix violation of tLOW requirement for
@@ -15,12 +15,13 @@ tLOW/tHIGH = 5/4 would meet both Standard-mode and Fast-mode:
 
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-uniphier-f.c b/drivers/i2c/busses/i2c-uniphier-f.c
-index d8a5db14da79..03da4a539a2f 100644
+index a403e8579b65..bc26ec822e26 100644
 --- a/drivers/i2c/busses/i2c-uniphier-f.c
 +++ b/drivers/i2c/busses/i2c-uniphier-f.c
-@@ -518,9 +518,26 @@ static void uniphier_fi2c_hw_init(struct uniphier_fi2c_priv *priv)
+@@ -470,9 +470,26 @@ static void uniphier_fi2c_hw_init(struct uniphier_fi2c_priv *priv)
  
  	uniphier_fi2c_reset(priv);
  

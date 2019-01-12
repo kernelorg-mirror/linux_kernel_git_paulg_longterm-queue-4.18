@@ -1,4 +1,4 @@
-From b26322d2ac6c1c1087af73856531bb836f6963ca Mon Sep 17 00:00:00 2001
+From 4a8f6ac6005f931d47e2c2ccf5d69645e83859a6 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Mon, 17 Dec 2018 11:06:06 +0300
 Subject: [PATCH] net: stmmac: Fix an error code in probe()
@@ -11,12 +11,13 @@ fails.
 Fixes: 34877a15f787 ("net: stmmac: Rework and fix TX Timeout code")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 5551fead8f66..c4a35e932f05 100644
+index c76158020225..8917b524a051 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -4250,6 +4250,7 @@ int stmmac_dvr_probe(struct device *device,
+@@ -4219,6 +4219,7 @@ int stmmac_dvr_probe(struct device *device,
  	priv->wq = create_singlethread_workqueue("stmmac_wq");
  	if (!priv->wq) {
  		dev_err(priv->device, "failed to create workqueue\n");

@@ -1,4 +1,4 @@
-From acb4a33e9856d5fa3384b87d3d8369229be06d31 Mon Sep 17 00:00:00 2001
+From efd72049550f0c886134a1dcc7d2c3d36b8dbe53 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Mon, 10 Dec 2018 12:45:45 -0800
 Subject: [PATCH] tipc: fix a double kfree_skb()
@@ -14,9 +14,10 @@ Cc: Ying Xue <ying.xue@windriver.com>
 Cc: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/udp_media.c b/net/tipc/udp_media.c
-index 10dc59ce9c82..1b1ba1310ea7 100644
+index 2b70da59a7b8..58b65d1b78e6 100644
 --- a/net/tipc/udp_media.c
 +++ b/net/tipc/udp_media.c
 @@ -245,10 +245,8 @@ static int tipc_udp_send_msg(struct net *net, struct sk_buff *skb,

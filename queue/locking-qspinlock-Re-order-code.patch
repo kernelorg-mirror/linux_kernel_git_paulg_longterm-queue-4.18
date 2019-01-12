@@ -1,4 +1,4 @@
-From 53bf57fab7321fb42b703056a4c80fc9d986d170 Mon Sep 17 00:00:00 2001
+From c4323ce37ab98a2b04abed90692519d815fcf573 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 26 Sep 2018 13:01:18 +0200
 Subject: [PATCH] locking/qspinlock: Re-order code
@@ -18,6 +18,7 @@ Cc: andrea.parri@amarulasolutions.com
 Cc: longman@redhat.com
 Link: https://lkml.kernel.org/r/20181003130257.156322446@infradead.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/locking/qspinlock.c b/kernel/locking/qspinlock.c
 index bfaeb05123ff..ec343276f975 100644

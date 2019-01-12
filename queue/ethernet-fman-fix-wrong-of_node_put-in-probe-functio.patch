@@ -1,4 +1,4 @@
-From 4729fce2bae7c1a875f566cc0305c254195feacc Mon Sep 17 00:00:00 2001
+From ad7ae1a31ad32a46625115121f636184a0283523 Mon Sep 17 00:00:00 2001
 From: Nicolas Saenz Julienne <nsaenzjulienne@suse.de>
 Date: Mon, 3 Dec 2018 13:21:01 +0100
 Subject: [PATCH] ethernet: fman: fix wrong of_node_put() in probe function
@@ -15,6 +15,7 @@ This patch removes the unwarranted call to of_node_put().
 Fixes: 414fd46e7762 ("fsl/fman: Add FMan support")
 Signed-off-by: Nicolas Saenz Julienne <nsaenzjulienne@suse.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/freescale/fman/fman.c b/drivers/net/ethernet/freescale/fman/fman.c
 index 9530405030a7..97425d94e280 100644

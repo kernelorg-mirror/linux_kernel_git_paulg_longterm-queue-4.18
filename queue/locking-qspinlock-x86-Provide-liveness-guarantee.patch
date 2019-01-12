@@ -1,4 +1,4 @@
-From 83d434df83aff4fe6f09afcbb2e586e9e51b9d73 Mon Sep 17 00:00:00 2001
+From aca94a9a7880c5bfb2bfc76acd0846a77596b1ac Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 26 Sep 2018 13:01:20 +0200
 Subject: [PATCH] locking/qspinlock, x86: Provide liveness guarantee
@@ -70,6 +70,7 @@ Cc: longman@redhat.com
 Fixes: 59fb586b4a07 ("locking/qspinlock: Remove unbounded cmpxchg() loop from locking slowpath")
 Link: https://lkml.kernel.org/r/20181003130957.183726335@infradead.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/qspinlock.h b/arch/x86/include/asm/qspinlock.h
 index 3e70bed8a978..87623c6b13db 100644

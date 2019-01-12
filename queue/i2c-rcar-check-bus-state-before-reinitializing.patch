@@ -1,4 +1,4 @@
-From cb98b870746fd12ba5c98a3f045d7202bc867b9f Mon Sep 17 00:00:00 2001
+From e54c470611035a7c3b1adbffe1de52347713d482 Mon Sep 17 00:00:00 2001
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Date: Tue, 13 Nov 2018 12:15:42 +0100
 Subject: [PATCH] i2c: rcar: check bus state before reinitializing
@@ -15,6 +15,7 @@ Reported-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
 Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Fixes: ae481cc13965 ("i2c: rcar: fix resume by always initializing registers before transfer")
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-rcar.c b/drivers/i2c/busses/i2c-rcar.c
 index e152716bf07f..ab62351ce199 100644

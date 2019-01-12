@@ -1,4 +1,4 @@
-From 29bdedfd9cf40e59456110ca417a8cb672ac9b92 Mon Sep 17 00:00:00 2001
+From 71685f2e0d93111e6a24f885071a159813b191bf Mon Sep 17 00:00:00 2001
 From: Lukas Wunner <lukas@wunner.de>
 Date: Thu, 29 Nov 2018 15:14:49 +0100
 Subject: [PATCH] spi: bcm2835: Unbreak the build of esoteric configs
@@ -20,6 +20,7 @@ Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: Frank Pavlic <f.pavlic@kunbus.de>
 Cc: Martin Sperl <kernel@martin.sperl.org>
 Cc: Noralf Trønnes <noralf@tronnes.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/spi/spi-bcm2835.c b/drivers/spi/spi-bcm2835.c
 index 774161bbcb2e..25abf2d1732a 100644

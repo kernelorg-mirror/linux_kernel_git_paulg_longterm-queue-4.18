@@ -1,4 +1,4 @@
-From 110a1cc28bc383adb4885eff27e18c61ddebffb4 Mon Sep 17 00:00:00 2001
+From 77371817168d268194d73158a1dfc28e8040bfc8 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?J=C3=B6rgen=20Storvist?= <jorgen.storvist@gmail.com>
 Date: Wed, 12 Dec 2018 22:45:34 +0100
 Subject: [PATCH] qmi_wwan: Added support for Fibocom NL668 series
@@ -13,12 +13,13 @@ Using QMI_QUIRK_SET_DTR required for Qualcomm MDM9x07 chipsets.
 
 Signed-off-by: Jörgen Storvist <jorgen.storvist@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
-index 72a55b6b4211..dada68f279bc 100644
+index 1bb01a9e5f92..f50551e41c58 100644
 --- a/drivers/net/usb/qmi_wwan.c
 +++ b/drivers/net/usb/qmi_wwan.c
-@@ -1117,6 +1117,7 @@ static const struct usb_device_id products[] = {
+@@ -1110,6 +1110,7 @@ static const struct usb_device_id products[] = {
  	{QMI_FIXED_INTF(0x1435, 0xd181, 4)},	/* Wistron NeWeb D18Q1 */
  	{QMI_FIXED_INTF(0x1435, 0xd181, 5)},	/* Wistron NeWeb D18Q1 */
  	{QMI_FIXED_INTF(0x1435, 0xd191, 4)},	/* Wistron NeWeb D19Q1 */

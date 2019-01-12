@@ -1,4 +1,4 @@
-From fb24274546310872eeeaf3d1d53799d8414aa0f2 Mon Sep 17 00:00:00 2001
+From 3628078c01a8b5d1cbfe1e4eda362c683a1fcf99 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Tue, 18 Dec 2018 21:17:44 -0800
 Subject: [PATCH] ipv6: explicitly initialize udp6_addr in udp_sock_create6()
@@ -20,6 +20,7 @@ Reported-by: syzbot+c56449ed3652e6720f30@syzkaller.appspotmail.com
 Cc: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_udp_tunnel.c b/net/ipv6/ip6_udp_tunnel.c
 index b283f293ee4a..caad40d6e74d 100644

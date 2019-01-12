@@ -1,4 +1,4 @@
-From 1986af16e8ed355822600c24b3d2f0be46b573df Mon Sep 17 00:00:00 2001
+From 908799c2b18be52aa105a95dcff0efb5b8d2a889 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?J=C3=B6rgen=20Storvist?= <jorgen.storvist@gmail.com>
 Date: Thu, 13 Dec 2018 17:00:35 +0100
 Subject: [PATCH] qmi_wwan: Added support for Telit LN940 series
@@ -14,12 +14,13 @@ QMI_QUIRK_SET_DTR quirk requied for Qualcomm MDM9x40 chipset.
 Signed-off-by: Jörgen Storvist <jorgen.storvist@gmail.com>
 Acked-by: Bjørn Mork <bjorn@mork.no>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
-index dada68f279bc..c8872dd5ff5e 100644
+index f50551e41c58..53a6c41fc4bd 100644
 --- a/drivers/net/usb/qmi_wwan.c
 +++ b/drivers/net/usb/qmi_wwan.c
-@@ -1230,6 +1230,7 @@ static const struct usb_device_id products[] = {
+@@ -1223,6 +1223,7 @@ static const struct usb_device_id products[] = {
  	{QMI_FIXED_INTF(0x1bc7, 0x1101, 3)},	/* Telit ME910 dual modem */
  	{QMI_FIXED_INTF(0x1bc7, 0x1200, 5)},	/* Telit LE920 */
  	{QMI_QUIRK_SET_DTR(0x1bc7, 0x1201, 2)},	/* Telit LE920, LE920A4 */

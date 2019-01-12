@@ -1,4 +1,4 @@
-From 3b712e43e3876b42b38321ecf790a1f5fe59c834 Mon Sep 17 00:00:00 2001
+From 39be8c94fd6755db18ac54aa787fd1cbb721c080 Mon Sep 17 00:00:00 2001
 From: Sean Paul <seanpaul@chromium.org>
 Date: Wed, 3 Oct 2018 16:22:31 -0400
 Subject: [PATCH] drm/msm: Grab a vblank reference when waiting for commit_done
@@ -12,12 +12,13 @@ fine without it.
 Reviewed-by: Abhinav Kumar <abhinavk@codeaurora.org>
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
 Signed-off-by: Rob Clark <robdclark@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/msm/msm_atomic.c b/drivers/gpu/drm/msm/msm_atomic.c
-index 4bcdeca7479d..2088a20eb270 100644
+index f0635c3da7f4..8908a3afeeed 100644
 --- a/drivers/gpu/drm/msm/msm_atomic.c
 +++ b/drivers/gpu/drm/msm/msm_atomic.c
-@@ -34,7 +34,12 @@ static void msm_atomic_wait_for_commit_done(struct drm_device *dev,
+@@ -32,7 +32,12 @@ static void msm_atomic_wait_for_commit_done(struct drm_device *dev,
  		if (!new_crtc_state->active)
  			continue;
  

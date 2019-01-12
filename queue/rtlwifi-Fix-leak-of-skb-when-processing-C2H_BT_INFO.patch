@@ -1,4 +1,4 @@
-From 8cfa272b0d321160ebb5b45073e39ef0a6ad73f2 Mon Sep 17 00:00:00 2001
+From 77b642034801b8ff3063b98cca614d772a03b87a Mon Sep 17 00:00:00 2001
 From: Larry Finger <Larry.Finger@lwfinger.net>
 Date: Sat, 17 Nov 2018 20:55:03 -0600
 Subject: [PATCH] rtlwifi: Fix leak of skb when processing C2H_BT_INFO
@@ -22,9 +22,10 @@ Cc: Ping-Ke Shih <pkshih@realtek.com>
 Cc: Stable <stable@vger.kernel.org> # 4.18+
 Signed-off-by: Larry Finger <Larry.Finger@lwfinger.net>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/realtek/rtlwifi/base.c b/drivers/net/wireless/realtek/rtlwifi/base.c
-index f4122c8fdd97..ef9b502ce576 100644
+index 54c9f6ab0c8c..a46bcf676e42 100644
 --- a/drivers/net/wireless/realtek/rtlwifi/base.c
 +++ b/drivers/net/wireless/realtek/rtlwifi/base.c
 @@ -2289,6 +2289,7 @@ void rtl_c2hcmd_enqueue(struct ieee80211_hw *hw, struct sk_buff *skb)

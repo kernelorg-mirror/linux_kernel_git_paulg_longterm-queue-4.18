@@ -1,4 +1,4 @@
-From 6c3516fed7b61a3527459ccfa67fab130d910610 Mon Sep 17 00:00:00 2001
+From dc0c76a1cc6069dece5d32647ab890bfb164a808 Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Mon, 3 Dec 2018 11:24:30 -0800
 Subject: [PATCH] Input: omap-keypad - fix keyboard debounce configuration
@@ -20,9 +20,10 @@ in the earlier patch.
 Reported-by: Pavel Machek <pavel@ucw.cz>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/keyboard/omap4-keypad.c b/drivers/input/keyboard/omap4-keypad.c
-index 940d38b08e6b..ce8e2baf31bb 100644
+index 46406345742b..a7dc286f406c 100644
 --- a/drivers/input/keyboard/omap4-keypad.c
 +++ b/drivers/input/keyboard/omap4-keypad.c
 @@ -60,8 +60,18 @@

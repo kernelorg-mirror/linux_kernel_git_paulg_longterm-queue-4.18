@@ -1,4 +1,4 @@
-From edefae94b7b9f10d5efe32dece5a36e9d9ecc29e Mon Sep 17 00:00:00 2001
+From b24c5c3ef40b3aa7654447b0a2ec7734edab8dcc Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@iki.fi>
 Date: Wed, 2 Jan 2019 20:43:01 +0200
 Subject: [PATCH] MIPS: OCTEON: mark RGMII interface disabled on OCTEON III
@@ -24,12 +24,13 @@ Cc: Ralf Baechle <ralf@linux-mips.org>
 Cc: James Hogan <jhogan@kernel.org>
 Cc: linux-mips@vger.kernel.org
 Cc: stable@vger.kernel.org # 4.7+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/cavium-octeon/executive/cvmx-helper.c b/arch/mips/cavium-octeon/executive/cvmx-helper.c
-index d2251bb1f369..539dd30d6188 100644
+index 6c79e8a16a26..3ddbb98dff84 100644
 --- a/arch/mips/cavium-octeon/executive/cvmx-helper.c
 +++ b/arch/mips/cavium-octeon/executive/cvmx-helper.c
-@@ -266,7 +266,8 @@ static cvmx_helper_interface_mode_t __cvmx_get_mode_cn7xxx(int interface)
+@@ -286,7 +286,8 @@ static cvmx_helper_interface_mode_t __cvmx_get_mode_cn7xxx(int interface)
  	case 3:
  		return CVMX_HELPER_INTERFACE_MODE_LOOP;
  	case 4:

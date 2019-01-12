@@ -1,4 +1,4 @@
-From 098336deb946f37a70afc0979af388b615c378bf Mon Sep 17 00:00:00 2001
+From 6bfba69db7bc27b37c0c6867309a0552bd27eafe Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Thu, 29 Nov 2018 14:01:50 +0800
 Subject: [PATCH] drm/msm: Fix error return checking
@@ -21,6 +21,7 @@ CC: dri-devel@lists.freedesktop.org
 CC: freedreno@lists.freedesktop.org
 CC: linux-kernel@vger.kernel.org
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/msm/msm_iommu.c b/drivers/gpu/drm/msm/msm_iommu.c
 index b23d33622f37..2a90aa4caec0 100644

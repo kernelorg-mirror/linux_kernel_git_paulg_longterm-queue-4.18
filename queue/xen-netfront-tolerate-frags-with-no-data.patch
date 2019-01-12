@@ -1,4 +1,4 @@
-From d81c5054a5d1d4999c7cdead7636b6cd4af83d36 Mon Sep 17 00:00:00 2001
+From e84f1c70745acd7030776bcd6c37ca7b867a2d77 Mon Sep 17 00:00:00 2001
 From: Juergen Gross <jgross@suse.com>
 Date: Tue, 18 Dec 2018 16:06:19 +0100
 Subject: [PATCH] xen/netfront: tolerate frags with no data
@@ -15,12 +15,13 @@ Modify the BUG_ON() condition accordingly.
 Tested-by: Dietmar Hahn <dietmar.hahn@ts.fujitsu.com>
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/xen-netfront.c b/drivers/net/xen-netfront.c
-index f17f602e6171..5b97cc946d70 100644
+index f49c2a60a6eb..91e9589ae568 100644
 --- a/drivers/net/xen-netfront.c
 +++ b/drivers/net/xen-netfront.c
-@@ -905,7 +905,7 @@ static RING_IDX xennet_fill_frags(struct netfront_queue *queue,
+@@ -904,7 +904,7 @@ static RING_IDX xennet_fill_frags(struct netfront_queue *queue,
  		if (skb_shinfo(skb)->nr_frags == MAX_SKB_FRAGS) {
  			unsigned int pull_to = NETFRONT_SKB_CB(skb)->pull_to;
  

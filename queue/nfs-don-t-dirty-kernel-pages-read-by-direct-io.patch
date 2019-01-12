@@ -1,4 +1,4 @@
-From ad3cba223ac02dc769c3bbe88efe277bbb457566 Mon Sep 17 00:00:00 2001
+From b5a939ba486c376c0917708bf5332246c9cf885d Mon Sep 17 00:00:00 2001
 From: Dave Kleikamp <dave.kleikamp@oracle.com>
 Date: Tue, 27 Nov 2018 19:31:30 +0000
 Subject: [PATCH] nfs: don't dirty kernel pages read by direct-io
@@ -63,9 +63,10 @@ Signed-off-by: Calum Mackay <calum.mackay@oracle.com>
 Reviewed-by: Dave Kleikamp <dave.kleikamp@oracle.com>
 Reviewed-by: Chuck Lever <chuck.lever@oracle.com>
 Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/direct.c b/fs/nfs/direct.c
-index aa12c3063bae..33824a0a57bf 100644
+index 621c517b325c..89c03a507dd9 100644
 --- a/fs/nfs/direct.c
 +++ b/fs/nfs/direct.c
 @@ -98,8 +98,11 @@ struct nfs_direct_req {

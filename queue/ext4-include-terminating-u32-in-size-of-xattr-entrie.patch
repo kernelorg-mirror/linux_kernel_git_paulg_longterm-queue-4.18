@@ -1,4 +1,4 @@
-From a805622a757b6d7f65def4141d29317d8e37b8a1 Mon Sep 17 00:00:00 2001
+From f6ca0b4618e6219c89f48d4faf001a341399e36d Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Wed, 19 Dec 2018 12:28:13 -0500
 Subject: [PATCH] ext4: include terminating u32 in size of xattr entries when
@@ -17,12 +17,13 @@ won't be properly terminated.
 Reported-by: Steve Graham <stgraham2000@gmail.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-index 510c9bb7ce71..91037890a90b 100644
+index 52856d98afd3..8ebf0967424f 100644
 --- a/fs/ext4/xattr.c
 +++ b/fs/ext4/xattr.c
-@@ -2721,7 +2721,7 @@ retry:
+@@ -2725,7 +2725,7 @@ int ext4_expand_extra_isize_ea(struct inode *inode, int new_extra_isize,
  	base = IFIRST(header);
  	end = (void *)raw_inode + EXT4_SB(inode->i_sb)->s_inode_size;
  	min_offs = end - base;

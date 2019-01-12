@@ -1,4 +1,4 @@
-From fa2bf86bab4bbc61e5678a42a14e40075093a98f Mon Sep 17 00:00:00 2001
+From d4fce0372521763bd09edf10ba774dd4949564ce Mon Sep 17 00:00:00 2001
 From: Tal Gilboa <talgi@mellanox.com>
 Date: Thu, 22 Nov 2018 14:20:45 +0200
 Subject: [PATCH] net/mlx5e: Cancel DIM work on close SQ
@@ -17,12 +17,13 @@ Fixes: cbce4f444798 ("net/mlx5e: Enable adaptive-TX moderation")
 Signed-off-by: Tal Gilboa <talgi@mellanox.com>
 Reviewed-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index c17de6a990ff..b70cb6fd164c 100644
+index 10c57859fd44..d53442fc41c3 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -1401,6 +1401,7 @@ static void mlx5e_close_txqsq(struct mlx5e_txqsq *sq)
+@@ -1370,6 +1370,7 @@ static void mlx5e_close_txqsq(struct mlx5e_txqsq *sq)
  	struct mlx5_core_dev *mdev = c->mdev;
  	struct mlx5_rate_limit rl = {0};
  

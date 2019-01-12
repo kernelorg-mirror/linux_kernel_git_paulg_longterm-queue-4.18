@@ -1,4 +1,4 @@
-From 61157b24e60fb3cd1f85f2c76a7b1d628f970144 Mon Sep 17 00:00:00 2001
+From c004f64225bc3986fc490de5b5bdee059277c1e7 Mon Sep 17 00:00:00 2001
 From: Pan Bian <bianpan2016@163.com>
 Date: Mon, 3 Dec 2018 23:28:02 -0500
 Subject: [PATCH] ext4: fix possible use after free in ext4_quota_enable
@@ -14,12 +14,13 @@ Cc: stable@kernel.org # 4.6
 Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Pan Bian <bianpan2016@163.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 361624460431..d22e761aaa18 100644
+index a8d43f3ab8a5..496dc854650e 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
-@@ -5713,9 +5713,9 @@ static int ext4_quota_enable(struct super_block *sb, int type, int format_id,
+@@ -5687,9 +5687,9 @@ static int ext4_quota_enable(struct super_block *sb, int type, int format_id,
  	qf_inode->i_flags |= S_NOQUOTA;
  	lockdep_set_quota_inode(qf_inode, I_DATA_SEM_QUOTA);
  	err = dquot_enable(qf_inode, type, format_id, flags);

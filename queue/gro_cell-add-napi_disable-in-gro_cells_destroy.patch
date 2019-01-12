@@ -1,4 +1,4 @@
-From 8e1da73acded4751a93d4166458a7e640f37d26c Mon Sep 17 00:00:00 2001
+From 6ddff72b6756e227bb2908c9857e057c1e878238 Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Wed, 19 Dec 2018 23:23:00 +0100
 Subject: [PATCH] gro_cell: add napi_disable in gro_cells_destroy
@@ -58,6 +58,7 @@ Fixes: c42858eaf492 ("gro_cells: remove spinlock protecting receive queues")
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Acked-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/gro_cells.c b/net/core/gro_cells.c
 index 4b54e5f107c6..acf45ddbe924 100644

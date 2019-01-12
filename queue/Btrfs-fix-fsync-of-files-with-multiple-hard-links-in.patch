@@ -1,4 +1,4 @@
-From b65fb37892852a425475dc4f5dc4ce0ec42d9660 Mon Sep 17 00:00:00 2001
+From b7af5a005bb590940059e1ff3a2e182d045e9a31 Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Wed, 28 Nov 2018 14:54:28 +0000
 Subject: [PATCH] Btrfs: fix fsync of files with multiple hard links in new
@@ -59,6 +59,7 @@ Reported-by: Vijay Chidambaram <vvijay03@gmail.com>
 Reported-by: Jayashree Mohan <jayashree2912@gmail.com>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
 index 7e075343daa5..80ce47525baa 100644

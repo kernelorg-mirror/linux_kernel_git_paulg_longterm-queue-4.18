@@ -1,4 +1,4 @@
-From fc96df16a1ce80cbb3c316ab7d4dc8cd5c2852ce Mon Sep 17 00:00:00 2001
+From 05bb1ae9f03ddbbd1734707e926bdcb84d73dcd8 Mon Sep 17 00:00:00 2001
 From: Dexuan Cui <decui@microsoft.com>
 Date: Thu, 13 Dec 2018 16:35:43 +0000
 Subject: [PATCH] Drivers: hv: vmbus: Return -EINVAL for the sys files for
@@ -18,12 +18,13 @@ Cc: Haiyang Zhang <haiyangz@microsoft.com>
 Cc: Stephen Hemminger <sthemmin@microsoft.com>
 Signed-off-by: Dexuan Cui <decui@microsoft.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hv/vmbus_drv.c b/drivers/hv/vmbus_drv.c
-index 283d184280af..d0ff65675292 100644
+index c9a466be7709..5675f1beb1c6 100644
 --- a/drivers/hv/vmbus_drv.c
 +++ b/drivers/hv/vmbus_drv.c
-@@ -316,6 +316,8 @@ static ssize_t out_intr_mask_show(struct device *dev,
+@@ -300,6 +300,8 @@ static ssize_t out_intr_mask_show(struct device *dev,
  
  	if (!hv_dev->channel)
  		return -ENODEV;
@@ -32,7 +33,7 @@ index 283d184280af..d0ff65675292 100644
  	hv_ringbuffer_get_debuginfo(&hv_dev->channel->outbound, &outbound);
  	return sprintf(buf, "%d\n", outbound.current_interrupt_mask);
  }
-@@ -329,6 +331,8 @@ static ssize_t out_read_index_show(struct device *dev,
+@@ -313,6 +315,8 @@ static ssize_t out_read_index_show(struct device *dev,
  
  	if (!hv_dev->channel)
  		return -ENODEV;
@@ -41,7 +42,7 @@ index 283d184280af..d0ff65675292 100644
  	hv_ringbuffer_get_debuginfo(&hv_dev->channel->outbound, &outbound);
  	return sprintf(buf, "%d\n", outbound.current_read_index);
  }
-@@ -343,6 +347,8 @@ static ssize_t out_write_index_show(struct device *dev,
+@@ -327,6 +331,8 @@ static ssize_t out_write_index_show(struct device *dev,
  
  	if (!hv_dev->channel)
  		return -ENODEV;
@@ -50,7 +51,7 @@ index 283d184280af..d0ff65675292 100644
  	hv_ringbuffer_get_debuginfo(&hv_dev->channel->outbound, &outbound);
  	return sprintf(buf, "%d\n", outbound.current_write_index);
  }
-@@ -357,6 +363,8 @@ static ssize_t out_read_bytes_avail_show(struct device *dev,
+@@ -341,6 +347,8 @@ static ssize_t out_read_bytes_avail_show(struct device *dev,
  
  	if (!hv_dev->channel)
  		return -ENODEV;
@@ -59,7 +60,7 @@ index 283d184280af..d0ff65675292 100644
  	hv_ringbuffer_get_debuginfo(&hv_dev->channel->outbound, &outbound);
  	return sprintf(buf, "%d\n", outbound.bytes_avail_toread);
  }
-@@ -371,6 +379,8 @@ static ssize_t out_write_bytes_avail_show(struct device *dev,
+@@ -355,6 +363,8 @@ static ssize_t out_write_bytes_avail_show(struct device *dev,
  
  	if (!hv_dev->channel)
  		return -ENODEV;
@@ -68,7 +69,7 @@ index 283d184280af..d0ff65675292 100644
  	hv_ringbuffer_get_debuginfo(&hv_dev->channel->outbound, &outbound);
  	return sprintf(buf, "%d\n", outbound.bytes_avail_towrite);
  }
-@@ -384,6 +394,8 @@ static ssize_t in_intr_mask_show(struct device *dev,
+@@ -368,6 +378,8 @@ static ssize_t in_intr_mask_show(struct device *dev,
  
  	if (!hv_dev->channel)
  		return -ENODEV;
@@ -77,7 +78,7 @@ index 283d184280af..d0ff65675292 100644
  	hv_ringbuffer_get_debuginfo(&hv_dev->channel->inbound, &inbound);
  	return sprintf(buf, "%d\n", inbound.current_interrupt_mask);
  }
-@@ -397,6 +409,8 @@ static ssize_t in_read_index_show(struct device *dev,
+@@ -381,6 +393,8 @@ static ssize_t in_read_index_show(struct device *dev,
  
  	if (!hv_dev->channel)
  		return -ENODEV;
@@ -86,7 +87,7 @@ index 283d184280af..d0ff65675292 100644
  	hv_ringbuffer_get_debuginfo(&hv_dev->channel->inbound, &inbound);
  	return sprintf(buf, "%d\n", inbound.current_read_index);
  }
-@@ -410,6 +424,8 @@ static ssize_t in_write_index_show(struct device *dev,
+@@ -394,6 +408,8 @@ static ssize_t in_write_index_show(struct device *dev,
  
  	if (!hv_dev->channel)
  		return -ENODEV;
@@ -95,7 +96,7 @@ index 283d184280af..d0ff65675292 100644
  	hv_ringbuffer_get_debuginfo(&hv_dev->channel->inbound, &inbound);
  	return sprintf(buf, "%d\n", inbound.current_write_index);
  }
-@@ -424,6 +440,8 @@ static ssize_t in_read_bytes_avail_show(struct device *dev,
+@@ -408,6 +424,8 @@ static ssize_t in_read_bytes_avail_show(struct device *dev,
  
  	if (!hv_dev->channel)
  		return -ENODEV;
@@ -104,7 +105,7 @@ index 283d184280af..d0ff65675292 100644
  	hv_ringbuffer_get_debuginfo(&hv_dev->channel->inbound, &inbound);
  	return sprintf(buf, "%d\n", inbound.bytes_avail_toread);
  }
-@@ -438,6 +456,8 @@ static ssize_t in_write_bytes_avail_show(struct device *dev,
+@@ -422,6 +440,8 @@ static ssize_t in_write_bytes_avail_show(struct device *dev,
  
  	if (!hv_dev->channel)
  		return -ENODEV;

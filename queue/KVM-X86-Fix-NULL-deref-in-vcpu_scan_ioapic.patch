@@ -1,4 +1,4 @@
-From dcbd3e49c2f0b2c2d8a321507ff8f3de4af76d7c Mon Sep 17 00:00:00 2001
+From 78d9582aacf37f6a34f9f437929cb5cdb0df698b Mon Sep 17 00:00:00 2001
 From: Wanpeng Li <wanpengli@tencent.com>
 Date: Mon, 17 Dec 2018 10:43:23 +0800
 Subject: [PATCH] KVM: X86: Fix NULL deref in vcpu_scan_ioapic
@@ -42,12 +42,13 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>
 Cc: Radim Krčmář <rkrcmar@redhat.com>
 Signed-off-by: Wanpeng Li <wanpengli@tencent.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index d02937760c3b..477563e7ccbd 100644
+index ed5474c46af4..47a900aff30b 100644
 --- a/arch/x86/kvm/x86.c
 +++ b/arch/x86/kvm/x86.c
-@@ -7446,7 +7446,7 @@ void kvm_make_scan_ioapic_request(struct kvm *kvm)
+@@ -7216,7 +7216,7 @@ void kvm_make_scan_ioapic_request(struct kvm *kvm)
  
  static void vcpu_scan_ioapic(struct kvm_vcpu *vcpu)
  {

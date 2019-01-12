@@ -1,4 +1,4 @@
-From 8469636ab5d8c77645b953746c10fda6983a8830 Mon Sep 17 00:00:00 2001
+From 658cc6eaabe588d102f0e39cec09e0e06a342b1c Mon Sep 17 00:00:00 2001
 From: Masahiro Yamada <yamada.masahiro@socionext.com>
 Date: Thu, 6 Dec 2018 12:55:27 +0900
 Subject: [PATCH] i2c: uniphier: fix violation of tLOW requirement for
@@ -15,6 +15,7 @@ tLOW/tHIGH = 5/4 would meet both Standard-mode and Fast-mode:
 
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-uniphier.c b/drivers/i2c/busses/i2c-uniphier.c
 index 454f914ae66d..c488e558aef7 100644

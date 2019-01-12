@@ -1,4 +1,4 @@
-From 9a2ace731929ec04e99b1f43960de16194edfbc7 Mon Sep 17 00:00:00 2001
+From 7c5d8eeb3cd91100e94602921873bc3767a94997 Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Thu, 13 Dec 2018 16:06:14 +0000
 Subject: [PATCH] arm64: KVM: Avoid setting the upper 32 bits of VTCR_EL2 to 1
@@ -17,6 +17,7 @@ Cc: Marc Zyngier <marc.zyngier@arm.com>
 Cc: Christoffer Dall <christoffer.dall@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/include/asm/kvm_arm.h b/arch/arm64/include/asm/kvm_arm.h
 index 6dd285e979c9..274d3cd021ae 100644

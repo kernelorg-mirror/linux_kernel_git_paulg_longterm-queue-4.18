@@ -1,4 +1,4 @@
-From 3cc9ffbb1f51eb4320575a48e4805a8f52e0e26b Mon Sep 17 00:00:00 2001
+From bdf4c3d34e2cb34fd683a156a77892f59e584273 Mon Sep 17 00:00:00 2001
 From: "Maciej W. Rozycki" <macro@linux-mips.org>
 Date: Wed, 7 Nov 2018 02:39:13 +0000
 Subject: [PATCH] rtc: m41t80: Correct alarm month range with RTC reads
@@ -20,9 +20,10 @@ Fixes: 9c6dfed92c3e ("rtc: m41t80: add alarm functionality")
 References: 48e9766726eb ("drivers/rtc/rtc-m41t80.c: remove disabled alarm functionality")
 Cc: stable@vger.kernel.org # 4.7+
 Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/rtc/rtc-m41t80.c b/drivers/rtc/rtc-m41t80.c
-index a3fb235fea0d..7431a795a624 100644
+index ad03e2f12f5d..5808a1e4c2e9 100644
 --- a/drivers/rtc/rtc-m41t80.c
 +++ b/drivers/rtc/rtc-m41t80.c
 @@ -393,7 +393,7 @@ static int m41t80_read_alarm(struct device *dev, struct rtc_wkalrm *alrm)

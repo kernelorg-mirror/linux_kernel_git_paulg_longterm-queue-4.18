@@ -1,4 +1,4 @@
-From 295f84150586b767d915f4460b7e7a02fdac1afd Mon Sep 17 00:00:00 2001
+From 7a76c0d72b9cab70c371966a7016a164d6b36b8c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?J=C3=B6rgen=20Storvist?= <jorgen.storvist@gmail.com>
 Date: Fri, 21 Dec 2018 15:38:52 +0100
 Subject: [PATCH] qmi_wwan: Add support for Fibocom NL678 series
@@ -13,6 +13,7 @@ Using QMI_QUIRK_SET_DTR required for Qualcomm MDM9x40 series chipsets.
 
 Signed-off-by: Jörgen Storvist <jorgen.storvist@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
 index 53a6c41fc4bd..88c67e911f1b 100644

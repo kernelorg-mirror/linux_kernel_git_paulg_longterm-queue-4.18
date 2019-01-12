@@ -1,4 +1,4 @@
-From d08489125e04a9f73d9323caea43270fd22d395f Mon Sep 17 00:00:00 2001
+From c137c49234a5715cef7dbb0df4599bc0d47c8892 Mon Sep 17 00:00:00 2001
 From: Yonghong Song <yhs@fb.com>
 Date: Tue, 27 Nov 2018 13:23:30 -0800
 Subject: [PATCH] tools/bpf: add addition type tests to test_btf
@@ -30,9 +30,10 @@ Fixes: c0fa1b6c3efc ("bpf: btf: Add BTF tests")
 Acked-by: Martin KaFai Lau <kafai@fb.com>
 Signed-off-by: Yonghong Song <yhs@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/bpf/test_btf.c b/tools/testing/selftests/bpf/test_btf.c
-index b361bb851829..38e1cbaaffdb 100644
+index 4e2bd57479cc..9cfc182ad1d3 100644
 --- a/tools/testing/selftests/bpf/test_btf.c
 +++ b/tools/testing/selftests/bpf/test_btf.c
 @@ -1293,6 +1293,367 @@ static struct btf_raw_test raw_tests[] = {

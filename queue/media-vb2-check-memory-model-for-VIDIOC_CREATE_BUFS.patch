@@ -1,4 +1,4 @@
-From 62dcb4f41836bd3c44b5b651bb6df07ea4cb1551 Mon Sep 17 00:00:00 2001
+From c07e49b89eff053583de86a1fae54a806979033e Mon Sep 17 00:00:00 2001
 From: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Date: Thu, 8 Nov 2018 07:23:37 -0500
 Subject: [PATCH] media: vb2: check memory model for VIDIOC_CREATE_BUFS
@@ -13,12 +13,13 @@ Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Reported-by: syzbot+e1fb118a2ebb88031d21@syzkaller.appspotmail.com
 Cc: <stable@vger.kernel.org>      # for v4.16 and up
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
-index 2fcab61b8ff5..03954c13024c 100644
+index 16c7b20cbf61..1faa64abc74f 100644
 --- a/drivers/media/common/videobuf2/videobuf2-core.c
 +++ b/drivers/media/common/videobuf2/videobuf2-core.c
-@@ -812,6 +812,9 @@ int vb2_core_create_bufs(struct vb2_queue *q, enum vb2_memory memory,
+@@ -800,6 +800,9 @@ int vb2_core_create_bufs(struct vb2_queue *q, enum vb2_memory memory,
  		memset(q->alloc_devs, 0, sizeof(q->alloc_devs));
  		q->memory = memory;
  		q->waiting_for_buffers = !q->is_output;

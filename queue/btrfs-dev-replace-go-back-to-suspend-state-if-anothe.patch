@@ -1,4 +1,4 @@
-From 05c49e6bc1e8866ecfd674ebeeb58cdbff9145c2 Mon Sep 17 00:00:00 2001
+From 76c99e78b1309d57feefc38c7d19b032028c03a0 Mon Sep 17 00:00:00 2001
 From: Anand Jain <anand.jain@oracle.com>
 Date: Sun, 11 Nov 2018 22:22:18 +0800
 Subject: [PATCH] btrfs: dev-replace: go back to suspend state if another
@@ -23,12 +23,13 @@ CC: stable@vger.kernel.org # 4.18+
 Signed-off-by: Anand Jain <anand.jain@oracle.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
-index 11df8f778b63..33d07c426c59 100644
+index 73e0af8f2f5e..f4eb9d8be677 100644
 --- a/fs/btrfs/dev-replace.c
 +++ b/fs/btrfs/dev-replace.c
-@@ -903,6 +903,10 @@ int btrfs_resume_dev_replace_async(struct btrfs_fs_info *fs_info)
+@@ -905,6 +905,10 @@ int btrfs_resume_dev_replace_async(struct btrfs_fs_info *fs_info)
  	 * dev-replace to start anyway.
  	 */
  	if (test_and_set_bit(BTRFS_FS_EXCL_OP, &fs_info->flags)) {

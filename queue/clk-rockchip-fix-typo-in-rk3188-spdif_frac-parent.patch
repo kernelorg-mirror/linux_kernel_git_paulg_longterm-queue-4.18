@@ -1,4 +1,4 @@
-From 8b19faf6fae2867e2c177212c541e8ae36aa4d32 Mon Sep 17 00:00:00 2001
+From e646516a07c166cbc6cc89b72af1a958a9fc15a6 Mon Sep 17 00:00:00 2001
 From: Johan Jonker <jbx9999@hotmail.com>
 Date: Sat, 3 Nov 2018 23:54:13 +0100
 Subject: [PATCH] clk: rockchip: fix typo in rk3188 spdif_frac parent
@@ -13,9 +13,10 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Johan Jonker <jbx9999@hotmail.com>
 Acked-by: Elaine Zhang <zhangqing@rock-chips.com>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/rockchip/clk-rk3188.c b/drivers/clk/rockchip/clk-rk3188.c
-index fa25e35ce7d5..08b42b053fce 100644
+index 67e73fd71f09..69fb3afc970f 100644
 --- a/drivers/clk/rockchip/clk-rk3188.c
 +++ b/drivers/clk/rockchip/clk-rk3188.c
 @@ -382,7 +382,7 @@ static struct rockchip_clk_branch common_clk_branches[] __initdata = {

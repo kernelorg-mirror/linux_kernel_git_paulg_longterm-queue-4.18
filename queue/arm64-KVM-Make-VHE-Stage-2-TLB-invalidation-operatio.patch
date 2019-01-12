@@ -1,4 +1,4 @@
-From 558b9f3708daaacecda34c268cf6c3cc4facc1b4 Mon Sep 17 00:00:00 2001
+From f80b3467dc85fd6e47d59c500adf46ce288cf3dc Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Thu, 6 Dec 2018 17:31:19 +0000
 Subject: [PATCH] arm64: KVM: Make VHE Stage-2 TLB invalidation operations
@@ -23,6 +23,7 @@ Acked-by: Christoffer Dall <christoffer.dall@arm.com>
 Reviewed-by: James Morse <james.morse@arm.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kvm/hyp/tlb.c b/arch/arm64/kvm/hyp/tlb.c
 index 131c7772703c..c041eab3dce0 100644

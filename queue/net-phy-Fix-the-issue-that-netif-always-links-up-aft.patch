@@ -1,4 +1,4 @@
-From 8742beb50f2db903d3b6d69ddd81d67ce9914453 Mon Sep 17 00:00:00 2001
+From 485a399767cf9efadf9b16838a51cf1df6b55a40 Mon Sep 17 00:00:00 2001
 From: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
 Date: Tue, 18 Dec 2018 16:57:04 +0900
 Subject: [PATCH] net: phy: Fix the issue that netif always links up after
@@ -27,12 +27,13 @@ Fixes: bc87922ff59d ("phy: Move PHY PM operations into phy_device")
 Suggested-by: Heiner Kallweit <hkallweit1@gmail.com>
 Signed-off-by: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 18e92c19c5ab..26c41ede54a4 100644
+index 4409c18d2126..c10fc2bc9f46 100644
 --- a/drivers/net/phy/phy_device.c
 +++ b/drivers/net/phy/phy_device.c
-@@ -308,11 +308,8 @@ static int mdio_bus_phy_restore(struct device *dev)
+@@ -159,11 +159,8 @@ static int mdio_bus_phy_restore(struct device *dev)
  	if (ret < 0)
  		return ret;
  

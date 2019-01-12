@@ -1,4 +1,4 @@
-From bec0de4cfad21bd284dbddee016ed1767a5d2823 Mon Sep 17 00:00:00 2001
+From ef2ba8b97adf82e6bb6d3dba9e507230e4a57543 Mon Sep 17 00:00:00 2001
 From: Huacai Chen <chenhc@lemote.com>
 Date: Thu, 15 Nov 2018 15:53:56 +0800
 Subject: [PATCH] MIPS: Align kernel load address to 64KB
@@ -22,6 +22,7 @@ Cc: linux-mips@linux-mips.org
 Cc: Fuxin Zhang <zhangfx@lemote.com>
 Cc: Zhangjin Wu <wuzhangjin@gmail.com>
 Cc: <stable@vger.kernel.org> # 2.6.36+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/boot/compressed/calc_vmlinuz_load_addr.c b/arch/mips/boot/compressed/calc_vmlinuz_load_addr.c
 index 37fe58c19a90..542c3ede9722 100644

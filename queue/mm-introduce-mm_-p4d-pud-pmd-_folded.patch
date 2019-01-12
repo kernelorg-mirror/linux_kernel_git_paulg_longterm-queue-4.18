@@ -1,4 +1,4 @@
-From 1071fc5779d9846fec56a4ff6089ab08cac1ab72 Mon Sep 17 00:00:00 2001
+From 5add502d3b4cb5906eae15115d06211b8554664e Mon Sep 17 00:00:00 2001
 From: Martin Schwidefsky <schwidefsky@de.ibm.com>
 Date: Mon, 15 Oct 2018 10:25:57 +0200
 Subject: [PATCH] mm: introduce mm_[p4d|pud|pmd]_folded
@@ -10,12 +10,13 @@ p4d, pud, or pmd layer of a page table is folded or not.
 
 Acked-by: Kirill A. Shutemov <kirill.shutemov@linux.intel.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/asm-generic/pgtable.h b/include/asm-generic/pgtable.h
-index 88ebc6102c7c..15fd0277ffa6 100644
+index a75cb371cd19..592b4c0f02c7 100644
 --- a/include/asm-generic/pgtable.h
 +++ b/include/asm-generic/pgtable.h
-@@ -1127,4 +1127,20 @@ static inline bool arch_has_pfn_modify_check(void)
+@@ -1109,4 +1109,20 @@ static inline bool arch_has_pfn_modify_check(void)
  #endif
  #endif
  

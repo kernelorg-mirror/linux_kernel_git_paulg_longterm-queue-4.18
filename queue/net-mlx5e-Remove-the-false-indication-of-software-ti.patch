@@ -1,4 +1,4 @@
-From 2d051c51382a5047c99de6b582d7682b62087fb0 Mon Sep 17 00:00:00 2001
+From 8601269c5898946e92cceba28ed38a2aa086e5c1 Mon Sep 17 00:00:00 2001
 From: Alaa Hleihel <alaa@mellanox.com>
 Date: Sun, 25 Nov 2018 11:46:09 +0200
 Subject: [PATCH] net/mlx5e: Remove the false indication of software
@@ -13,6 +13,7 @@ Fixes: ef9814deafd0 ("net/mlx5e: Add HW timestamping (TS) support")
 Signed-off-by: Alaa Hleihel <alaa@mellanox.com>
 Reviewed-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c b/drivers/net/ethernet/mellanox/mlx5/core/en_ethtool.c
 index fffe514ba855..836bdb87e737 100644

@@ -1,4 +1,4 @@
-From 9b375c48709f6a8ea0f0e2594eccecb27bacc6b2 Mon Sep 17 00:00:00 2001
+From e9e9baa33138ecec35fcf9a42454ab41a91688d1 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Mon, 10 Dec 2018 15:23:30 -0800
 Subject: [PATCH] tipc: compare remote and local protocols in tipc_udp_enable()
@@ -19,6 +19,7 @@ Cc: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Acked-by: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/udp_media.c b/net/tipc/udp_media.c
 index 9783101bc4a9..2b70da59a7b8 100644

@@ -1,4 +1,4 @@
-From 692d0e63324d2954a0c63a812a8588e97023a295 Mon Sep 17 00:00:00 2001
+From 637ad163e7c6675b8752bfa77185dcb23727e92a Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Tue, 6 Nov 2018 23:07:12 +0200
 Subject: [PATCH] perf script: Use fallbacks for branch stacks
@@ -20,12 +20,13 @@ Cc: Mathieu Poirier <mathieu.poirier@linaro.org>
 Cc: stable@vger.kernel.org # 4.19
 Link: http://lkml.kernel.org/r/20181106210712.12098-4-adrian.hunter@intel.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-index 04913136bac9..3ea98fe72f7f 100644
+index 568ddfac3213..c93563d3569c 100644
 --- a/tools/perf/builtin-script.c
 +++ b/tools/perf/builtin-script.c
-@@ -724,8 +724,8 @@ static int perf_sample__fprintf_brstack(struct perf_sample *sample,
+@@ -727,8 +727,8 @@ static int perf_sample__fprintf_brstack(struct perf_sample *sample,
  		if (PRINT_FIELD(DSO)) {
  			memset(&alf, 0, sizeof(alf));
  			memset(&alt, 0, sizeof(alt));
@@ -36,7 +37,7 @@ index 04913136bac9..3ea98fe72f7f 100644
  		}
  
  		printed += fprintf(fp, " 0x%"PRIx64, from);
-@@ -771,8 +771,8 @@ static int perf_sample__fprintf_brstacksym(struct perf_sample *sample,
+@@ -774,8 +774,8 @@ static int perf_sample__fprintf_brstacksym(struct perf_sample *sample,
  		from = br->entries[i].from;
  		to   = br->entries[i].to;
  
@@ -47,7 +48,7 @@ index 04913136bac9..3ea98fe72f7f 100644
  
  		printed += symbol__fprintf_symname_offs(alf.sym, &alf, fp);
  		if (PRINT_FIELD(DSO)) {
-@@ -816,11 +816,11 @@ static int perf_sample__fprintf_brstackoff(struct perf_sample *sample,
+@@ -819,11 +819,11 @@ static int perf_sample__fprintf_brstackoff(struct perf_sample *sample,
  		from = br->entries[i].from;
  		to   = br->entries[i].to;
  
@@ -62,7 +63,7 @@ index 04913136bac9..3ea98fe72f7f 100644
  			to = map__map_ip(alt.map, to);
  
 diff --git a/tools/perf/util/scripting-engines/trace-event-python.c b/tools/perf/util/scripting-engines/trace-event-python.c
-index 69aa93d4ee99..0c4b050f6fc2 100644
+index bc32e57d17be..e2ce4356a248 100644
 --- a/tools/perf/util/scripting-engines/trace-event-python.c
 +++ b/tools/perf/util/scripting-engines/trace-event-python.c
 @@ -494,14 +494,14 @@ static PyObject *python_process_brstack(struct perf_sample *sample,

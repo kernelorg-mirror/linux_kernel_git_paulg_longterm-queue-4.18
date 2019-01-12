@@ -1,4 +1,4 @@
-From d57ec3c83b5153217a70b561d4fb6ed96f2f7a25 Mon Sep 17 00:00:00 2001
+From e9f272d266781760b9463feb68d346db05c59825 Mon Sep 17 00:00:00 2001
 From: Tore Anderson <tore@fud.no>
 Date: Sat, 8 Dec 2018 19:05:12 +0100
 Subject: [PATCH] USB: serial: option: add HP lt4132
@@ -57,12 +57,13 @@ Signed-off-by: Tore Anderson <tore@fud.no>
 Cc: stable@vger.kernel.org
 [ johan: drop id defines ]
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/option.c b/drivers/usb/serial/option.c
-index e24ff16d4147..642624fc75ad 100644
+index 9c2b6e571a14..bf5c1d60fe85 100644
 --- a/drivers/usb/serial/option.c
 +++ b/drivers/usb/serial/option.c
-@@ -1940,7 +1940,12 @@ static const struct usb_device_id option_ids[] = {
+@@ -1942,7 +1942,12 @@ static const struct usb_device_id option_ids[] = {
  	{ USB_DEVICE_AND_INTERFACE_INFO(WETELECOM_VENDOR_ID, WETELECOM_PRODUCT_WMD200, 0xff, 0xff, 0xff) },
  	{ USB_DEVICE_AND_INTERFACE_INFO(WETELECOM_VENDOR_ID, WETELECOM_PRODUCT_6802, 0xff, 0xff, 0xff) },
  	{ USB_DEVICE_AND_INTERFACE_INFO(WETELECOM_VENDOR_ID, WETELECOM_PRODUCT_WMD300, 0xff, 0xff, 0xff) },

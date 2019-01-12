@@ -1,4 +1,4 @@
-From c85400f886e3d41e69966470879f635a2b50084c Mon Sep 17 00:00:00 2001
+From c9a15151252d3fb73ec7855b4c532d55f484f199 Mon Sep 17 00:00:00 2001
 From: Jia-Ju Bai <baijiaju1990@gmail.com>
 Date: Tue, 18 Dec 2018 20:04:25 +0800
 Subject: [PATCH] usb: r8a66597: Fix a possible concurrency use-after-free bug
@@ -32,6 +32,7 @@ r8a66597_endpoint_disable() are moved to protect the free operation.
 Signed-off-by: Jia-Ju Bai <baijiaju1990@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/r8a66597-hcd.c b/drivers/usb/host/r8a66597-hcd.c
 index 984892dd72f5..42668aeca57c 100644

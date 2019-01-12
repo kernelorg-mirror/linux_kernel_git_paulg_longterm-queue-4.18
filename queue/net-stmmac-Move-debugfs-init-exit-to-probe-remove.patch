@@ -1,4 +1,4 @@
-From 0ffbb0edaf9aea26fcbd365b7c3e112cfe589662 Mon Sep 17 00:00:00 2001
+From fb51190c01c2aebdbe89a4e677287547062e5989 Mon Sep 17 00:00:00 2001
 From: Thierry Reding <treding@nvidia.com>
 Date: Tue, 27 Nov 2018 14:21:43 +0100
 Subject: [PATCH] net: stmmac: Move debugfs init/exit to ->probe()/->remove()
@@ -25,6 +25,7 @@ debugfs file is read.
 Signed-off-by: Thierry Reding <treding@nvidia.com>
 Acked-by: Jose Abreu <joabreu@synopsys.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 index 1c6ba74e294b..c76158020225 100644

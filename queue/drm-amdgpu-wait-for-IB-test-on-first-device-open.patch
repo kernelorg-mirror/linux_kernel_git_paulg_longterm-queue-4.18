@@ -1,4 +1,4 @@
-From 3bfa8897e4d08f822d1d58cf6cbbffbccef82e08 Mon Sep 17 00:00:00 2001
+From 6ef9bdd006b83ce297ef90963bfdb5028f77842c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
 Date: Fri, 26 Oct 2018 15:59:05 +0200
 Subject: [PATCH] drm/amdgpu: wait for IB test on first device open
@@ -15,12 +15,13 @@ Signed-off-by: Christian König <christian.koenig@amd.com>
 Reviewed-by: Chunming Zhou <david1.zhou@amd.com>
 Reviewed-by: Junwei Zhang <Jerry.Zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-index 81732a84c2ab..8f3d44e5e787 100644
+index 063f9aa96946..3fb648c7c727 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-@@ -467,9 +467,6 @@ static int amdgpu_info_ioctl(struct drm_device *dev, void *data, struct drm_file
+@@ -292,9 +292,6 @@ static int amdgpu_info_ioctl(struct drm_device *dev, void *data, struct drm_file
  	if (!info->return_size || !info->return_pointer)
  		return -EINVAL;
  
@@ -30,7 +31,7 @@ index 81732a84c2ab..8f3d44e5e787 100644
  	switch (info->query) {
  	case AMDGPU_INFO_ACCEL_WORKING:
  		ui32 = adev->accel_working;
-@@ -950,6 +947,9 @@ int amdgpu_driver_open_kms(struct drm_device *dev, struct drm_file *file_priv)
+@@ -850,6 +847,9 @@ int amdgpu_driver_open_kms(struct drm_device *dev, struct drm_file *file_priv)
  	struct amdgpu_fpriv *fpriv;
  	int r, pasid;
  

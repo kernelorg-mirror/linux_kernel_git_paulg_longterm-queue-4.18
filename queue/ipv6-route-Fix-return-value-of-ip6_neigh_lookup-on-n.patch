@@ -1,4 +1,4 @@
-From 7adf3246092f5e87ed0fa610e8088fae416c581f Mon Sep 17 00:00:00 2001
+From 207f10d7dbdef46fa1dbee70f7674c81192efcb7 Mon Sep 17 00:00:00 2001
 From: Stefano Brivio <sbrivio@redhat.com>
 Date: Wed, 2 Jan 2019 13:29:27 +0100
 Subject: [PATCH] ipv6: route: Fix return value of ip6_neigh_lookup() on
@@ -21,9 +21,10 @@ Fixes: f8a1b43b709d ("net/ipv6: Create a neigh_lookup for FIB entries")
 Signed-off-by: Stefano Brivio <sbrivio@redhat.com>
 Reviewed-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index a94e0b02a8ac..40b225f87d5e 100644
+index b2edcf724cb8..b8731cfd9355 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
 @@ -210,7 +210,9 @@ struct neighbour *ip6_neigh_lookup(const struct in6_addr *gw,

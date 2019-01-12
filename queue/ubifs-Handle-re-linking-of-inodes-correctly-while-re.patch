@@ -1,4 +1,4 @@
-From e58725d51fa8da9133f3f1c54170aa2e43056b91 Mon Sep 17 00:00:00 2001
+From 20340a3fd6de0f5e867e5b7749405881f227ad4c Mon Sep 17 00:00:00 2001
 From: Richard Weinberger <richard@nod.at>
 Date: Wed, 7 Nov 2018 23:04:43 +0100
 Subject: [PATCH] ubifs: Handle re-linking of inodes correctly while recovery
@@ -34,12 +34,13 @@ Reported-by: Russell Senior <russell@personaltelco.net>
 Reported-by: Rafał Miłecki <zajec5@gmail.com>
 Tested-by: Rafał Miłecki <rafal@milecki.pl>
 Signed-off-by: Richard Weinberger <richard@nod.at>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ubifs/replay.c b/fs/ubifs/replay.c
-index a08c5b7030ea..0a0e65c07c6d 100644
+index 85c2a43082b7..e4237def19b0 100644
 --- a/fs/ubifs/replay.c
 +++ b/fs/ubifs/replay.c
-@@ -213,6 +213,38 @@ static int trun_remove_range(struct ubifs_info *c, struct replay_entry *r)
+@@ -210,6 +210,38 @@ static int trun_remove_range(struct ubifs_info *c, struct replay_entry *r)
  }
  
  /**
@@ -78,7 +79,7 @@ index a08c5b7030ea..0a0e65c07c6d 100644
   * apply_replay_entry - apply a replay entry to the TNC.
   * @c: UBIFS file-system description object
   * @r: replay entry to apply
-@@ -239,6 +271,11 @@ static int apply_replay_entry(struct ubifs_info *c, struct replay_entry *r)
+@@ -236,6 +268,11 @@ static int apply_replay_entry(struct ubifs_info *c, struct replay_entry *r)
  			{
  				ino_t inum = key_inum(c, &r->key);
  

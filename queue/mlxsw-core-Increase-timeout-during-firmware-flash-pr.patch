@@ -1,4 +1,4 @@
-From cf0b70e71b32137ccf9c1f3dd9fb30cbf89b4322 Mon Sep 17 00:00:00 2001
+From e298fc1e9e772d8e3e2b5dd21e32d839546e5efa Mon Sep 17 00:00:00 2001
 From: Shalom Toledo <shalomt@mellanox.com>
 Date: Tue, 18 Dec 2018 15:59:20 +0000
 Subject: [PATCH] mlxsw: core: Increase timeout during firmware flash process
@@ -23,12 +23,13 @@ Fixes: ce6ef68f433f ("mlxsw: spectrum: Implement the ethtool flash_device callba
 Signed-off-by: Shalom Toledo <shalomt@mellanox.com>
 Signed-off-by: Ido Schimmel <idosch@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlxsw/core.c b/drivers/net/ethernet/mellanox/mlxsw/core.c
-index 30f751e69698..f7154f358f27 100644
+index 13636a537f37..eef1b9c4f860 100644
 --- a/drivers/net/ethernet/mellanox/mlxsw/core.c
 +++ b/drivers/net/ethernet/mellanox/mlxsw/core.c
-@@ -81,6 +81,7 @@ struct mlxsw_core {
+@@ -114,6 +114,7 @@ struct mlxsw_core {
  	struct mlxsw_core_port *ports;
  	unsigned int max_ports;
  	bool reload_fail;
@@ -36,7 +37,7 @@ index 30f751e69698..f7154f358f27 100644
  	unsigned long driver_priv[0];
  	/* driver_priv has to be always the last item */
  };
-@@ -428,12 +429,16 @@ struct mlxsw_reg_trans {
+@@ -461,12 +462,16 @@ struct mlxsw_reg_trans {
  	struct rcu_head rcu;
  };
  
@@ -54,7 +55,7 @@ index 30f751e69698..f7154f358f27 100644
  	queue_delayed_work(trans->core->emad_wq, &trans->timeout_dw, timeout);
  }
  
-@@ -1854,6 +1859,18 @@ int mlxsw_core_kvd_sizes_get(struct mlxsw_core *mlxsw_core,
+@@ -1897,6 +1902,18 @@ int mlxsw_core_kvd_sizes_get(struct mlxsw_core *mlxsw_core,
  }
  EXPORT_SYMBOL(mlxsw_core_kvd_sizes_get);
  
@@ -74,10 +75,10 @@ index 30f751e69698..f7154f358f27 100644
  {
  	int err;
 diff --git a/drivers/net/ethernet/mellanox/mlxsw/core.h b/drivers/net/ethernet/mellanox/mlxsw/core.h
-index c35be477856f..c4e4971764e5 100644
+index 552cfa29c2f7..1464e92336d1 100644
 --- a/drivers/net/ethernet/mellanox/mlxsw/core.h
 +++ b/drivers/net/ethernet/mellanox/mlxsw/core.h
-@@ -292,6 +292,9 @@ int mlxsw_core_kvd_sizes_get(struct mlxsw_core *mlxsw_core,
+@@ -325,6 +325,9 @@ int mlxsw_core_kvd_sizes_get(struct mlxsw_core *mlxsw_core,
  			     u64 *p_single_size, u64 *p_double_size,
  			     u64 *p_linear_size);
  
@@ -88,10 +89,10 @@ index c35be477856f..c4e4971764e5 100644
  			  enum mlxsw_res_id res_id);
  
 diff --git a/drivers/net/ethernet/mellanox/mlxsw/spectrum.c b/drivers/net/ethernet/mellanox/mlxsw/spectrum.c
-index 9bec940330a4..75a2f1495455 100644
+index 9171d21576ad..e1e6fb1e3535 100644
 --- a/drivers/net/ethernet/mellanox/mlxsw/spectrum.c
 +++ b/drivers/net/ethernet/mellanox/mlxsw/spectrum.c
-@@ -309,8 +309,13 @@ static int mlxsw_sp_firmware_flash(struct mlxsw_sp *mlxsw_sp,
+@@ -331,8 +331,13 @@ static int mlxsw_sp_firmware_flash(struct mlxsw_sp *mlxsw_sp,
  		},
  		.mlxsw_sp = mlxsw_sp
  	};

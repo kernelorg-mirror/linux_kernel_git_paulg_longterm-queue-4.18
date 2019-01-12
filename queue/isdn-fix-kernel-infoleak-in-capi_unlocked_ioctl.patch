@@ -1,4 +1,4 @@
-From d63967e475ae10f286dbd35e189cb241e0b1f284 Mon Sep 17 00:00:00 2001
+From ac51c1ae4fe1d4e1a39ea8852a0603f8cb21b264 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 2 Jan 2019 09:20:27 -0800
 Subject: [PATCH] isdn: fix kernel-infoleak in capi_unlocked_ioctl
@@ -51,6 +51,7 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Cc: Karsten Keil <isdn@linux-pingi.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/isdn/capi/kcapi.c b/drivers/isdn/capi/kcapi.c
 index 0ff517d3c98f..a4ceb61c5b60 100644

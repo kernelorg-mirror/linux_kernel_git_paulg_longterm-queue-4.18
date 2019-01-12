@@ -1,4 +1,4 @@
-From f0c928d878e7d01b613c9ae5c971a6b1e473a938 Mon Sep 17 00:00:00 2001
+From e770ed4331f19de23486c17d31d6a4e23ca91eef Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Thu, 20 Dec 2018 15:28:56 -0800
 Subject: [PATCH] tcp: fix a race in inet_diag_dump_icsk()
@@ -100,12 +100,13 @@ Reported-by: Alexei Starovoitov <ast@kernel.org>
 Cc: Jonathan Lemon <jonathan.lemon@gmail.com>
 Acked-by: Jonathan Lemon <jonathan.lemon@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/inet_diag.c b/net/ipv4/inet_diag.c
 index 4e5bc4b2f14e..1a4e9ff02762 100644
 --- a/net/ipv4/inet_diag.c
 +++ b/net/ipv4/inet_diag.c
-@@ -998,7 +998,9 @@ next_chunk:
+@@ -998,7 +998,9 @@ void inet_diag_dump_icsk(struct inet_hashinfo *hashinfo, struct sk_buff *skb,
  			if (!inet_diag_bc_sk(bc, sk))
  				goto next_normal;
  

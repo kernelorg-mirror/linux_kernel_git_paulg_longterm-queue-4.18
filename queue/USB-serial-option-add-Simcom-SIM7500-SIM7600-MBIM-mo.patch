@@ -1,4 +1,4 @@
-From cc6730df08a291e51e145bc65e24ffb5e2f17ab6 Mon Sep 17 00:00:00 2001
+From 48f86d09852f63000c08f934cc0bb17ee01f1773 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?J=C3=B6rgen=20Storvist?= <jorgen.storvist@gmail.com>
 Date: Wed, 12 Dec 2018 08:39:39 +0100
 Subject: [PATCH] USB: serial: option: add Simcom SIM7500/SIM7600 (MBIM mode)
@@ -29,9 +29,10 @@ I:  If#= 6 Alt= 1 #EPs= 2 Cls=0a(data ) Sub=00 Prot=02 Driver=cdc_mbim
 Signed-off-by: Jörgen Storvist <jorgen.storvist@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/option.c b/drivers/usb/serial/option.c
-index f7b96f15d938..53e8de5f8acd 100644
+index bf5c1d60fe85..e6aeaafb00ab 100644
 --- a/drivers/usb/serial/option.c
 +++ b/drivers/usb/serial/option.c
 @@ -1760,6 +1760,7 @@ static const struct usb_device_id option_ids[] = {

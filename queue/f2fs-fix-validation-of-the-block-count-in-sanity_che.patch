@@ -1,4 +1,4 @@
-From 88960068f25fcc3759455d85460234dcc9d43fef Mon Sep 17 00:00:00 2001
+From bf1a3e7a736f9e189fd61b379f0fc7766a1cf412 Mon Sep 17 00:00:00 2001
 From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Date: Sat, 22 Dec 2018 11:22:26 +0100
 Subject: [PATCH] f2fs: fix validation of the block count in
@@ -32,12 +32,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Reviewed-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index cec7ef27b389..9b17e367aa8c 100644
+index a3e90e6f72a8..b9694432c559 100644
 --- a/fs/f2fs/super.c
 +++ b/fs/f2fs/super.c
-@@ -2493,10 +2493,10 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
+@@ -2235,10 +2235,10 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
  		return 1;
  	}
  

@@ -1,4 +1,4 @@
-From ea5751ccd665a2fd1b24f9af81f6167f0718c5f6 Mon Sep 17 00:00:00 2001
+From 8b118cc6a5905cf2431a8b3eb7bd4d0a54ee0c4b Mon Sep 17 00:00:00 2001
 From: Ivan Delalande <colona@arista.com>
 Date: Thu, 13 Dec 2018 15:20:52 -0800
 Subject: [PATCH] proc/sysctl: don't return ENOMEM on lookup when a table is
@@ -21,6 +21,7 @@ Fixes: ace0c791e6c3 ("proc/sysctl: Don't grab i_lock under sysctl_lock.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ivan Delalande <colona@arista.com>
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/proc/proc_sysctl.c b/fs/proc/proc_sysctl.c
 index 89921a0d2ebb..4d598a399bbf 100644

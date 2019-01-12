@@ -1,4 +1,4 @@
-From bb53fdf395eed103f85061bfff3b116cee123895 Mon Sep 17 00:00:00 2001
+From 2704ad8fe4224af31e2576bf5ea3a101f1ac6fee Mon Sep 17 00:00:00 2001
 From: Huacai Chen <chenhc@lemote.com>
 Date: Thu, 15 Nov 2018 15:53:53 +0800
 Subject: [PATCH] MIPS: c-r4k: Add r4k_blast_scache_node for Loongson-3
@@ -23,6 +23,7 @@ Cc: linux-mips@linux-mips.org
 Cc: Fuxin Zhang <zhangfx@lemote.com>
 Cc: Zhangjin Wu <wuzhangjin@gmail.com>
 Cc: <stable@vger.kernel.org> # 3.15+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/include/asm/mach-generic/mmzone.h b/arch/mips/include/asm/mach-generic/mmzone.h
 new file mode 100644
@@ -64,7 +65,7 @@ index f085fba41da5..2a0fe1d0eac6 100644
  
  #define pfn_to_nid(pfn)		pa_to_nid((pfn) << PAGE_SHIFT)
 diff --git a/arch/mips/include/asm/r4kcache.h b/arch/mips/include/asm/r4kcache.h
-index d19b2d65336b..7f4a32d3345a 100644
+index 7f12d7e27c94..e5190126080e 100644
 --- a/arch/mips/include/asm/r4kcache.h
 +++ b/arch/mips/include/asm/r4kcache.h
 @@ -20,6 +20,7 @@
@@ -75,7 +76,7 @@ index d19b2d65336b..7f4a32d3345a 100644
  #include <linux/uaccess.h> /* for uaccess_kernel() */
  
  extern void (*r4k_blast_dcache)(void);
-@@ -674,4 +675,25 @@ __BUILD_BLAST_CACHE_RANGE(s, scache, Hit_Writeback_Inv_SD, , )
+@@ -747,4 +748,25 @@ __BUILD_BLAST_CACHE_RANGE(s, scache, Hit_Writeback_Inv_SD, , )
  __BUILD_BLAST_CACHE_RANGE(inv_d, dcache, Hit_Invalidate_D, , )
  __BUILD_BLAST_CACHE_RANGE(inv_s, scache, Hit_Invalidate_SD, , )
  
@@ -102,7 +103,7 @@ index d19b2d65336b..7f4a32d3345a 100644
 +
  #endif /* _ASM_R4KCACHE_H */
 diff --git a/arch/mips/mm/c-r4k.c b/arch/mips/mm/c-r4k.c
-index 7e430b4d8778..96d666a0f4a0 100644
+index a5893b2cdc0e..bacd67f5d71d 100644
 --- a/arch/mips/mm/c-r4k.c
 +++ b/arch/mips/mm/c-r4k.c
 @@ -459,11 +459,28 @@ static void r4k_blast_scache_setup(void)
@@ -181,7 +182,7 @@ index 7e430b4d8778..96d666a0f4a0 100644
  			/*
  			 * There is no clearly documented alignment requirement
  			 * for the cache instruction on MIPS processors and
-@@ -1918,6 +1947,7 @@ void r4k_cache_init(void)
+@@ -1910,6 +1939,7 @@ void r4k_cache_init(void)
  	r4k_blast_scache_page_setup();
  	r4k_blast_scache_page_indexed_setup();
  	r4k_blast_scache_setup();

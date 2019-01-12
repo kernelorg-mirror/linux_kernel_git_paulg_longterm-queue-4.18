@@ -1,4 +1,4 @@
-From cafb56dd741e61c99709bcd2b193a9a1d36def3b Mon Sep 17 00:00:00 2001
+From f3e6ee00b23ad49b5be7bb28b09c173ef1b98004 Mon Sep 17 00:00:00 2001
 From: Miquel Raynal <miquel.raynal@bootlin.com>
 Date: Tue, 11 Dec 2018 18:38:28 +0100
 Subject: [PATCH] mtd: rawnand: marvell: prevent timeouts on a loaded machine
@@ -30,12 +30,13 @@ Fixes: 02f26ecf8c77 ("mtd: nand: add reworked Marvell NAND controller driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 Reviewed-by: Boris Brezillon <boris.brezillon@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mtd/nand/raw/marvell_nand.c b/drivers/mtd/nand/raw/marvell_nand.c
-index e6c3739cea73..84283c6bb0ff 100644
+index a3477cbf6115..e4a47c1bbc5a 100644
 --- a/drivers/mtd/nand/raw/marvell_nand.c
 +++ b/drivers/mtd/nand/raw/marvell_nand.c
-@@ -514,9 +514,14 @@ static void marvell_nfc_enable_int(struct marvell_nfc *nfc, u32 int_mask)
+@@ -444,9 +444,14 @@ static void marvell_nfc_enable_int(struct marvell_nfc *nfc, u32 int_mask)
  	writel_relaxed(reg & ~int_mask, nfc->regs + NDCR);
  }
  
@@ -51,7 +52,7 @@ index e6c3739cea73..84283c6bb0ff 100644
  }
  
  static void marvell_nfc_force_byte_access(struct nand_chip *chip,
-@@ -683,6 +688,7 @@ static int marvell_nfc_wait_cmdd(struct nand_chip *chip)
+@@ -613,6 +618,7 @@ static int marvell_nfc_wait_cmdd(struct nand_chip *chip)
  static int marvell_nfc_wait_op(struct nand_chip *chip, unsigned int timeout_ms)
  {
  	struct marvell_nfc *nfc = to_marvell_nfc(chip->controller);
@@ -59,7 +60,7 @@ index e6c3739cea73..84283c6bb0ff 100644
  	int ret;
  
  	/* Timeout is expressed in ms */
-@@ -695,8 +701,13 @@ static int marvell_nfc_wait_op(struct nand_chip *chip, unsigned int timeout_ms)
+@@ -625,8 +631,13 @@ static int marvell_nfc_wait_op(struct nand_chip *chip, unsigned int timeout_ms)
  	ret = wait_for_completion_timeout(&nfc->complete,
  					  msecs_to_jiffies(timeout_ms));
  	marvell_nfc_disable_int(nfc, NDCR_RDYM);

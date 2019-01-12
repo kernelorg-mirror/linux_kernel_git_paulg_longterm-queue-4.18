@@ -1,4 +1,4 @@
-From 94f82008ce30e2624537d240d64ce718255e0b80 Mon Sep 17 00:00:00 2001
+From d6e9ac740bd1b9f230fb21632645c8186ae29aa4 Mon Sep 17 00:00:00 2001
 From: Christian Brauner <christian@brauner.io>
 Date: Thu, 5 Jul 2018 17:51:20 +0200
 Subject: [PATCH] Revert "vfs: Allow userns root to call mknod on owned
@@ -58,12 +58,13 @@ Cc: "Eric W. Biederman" <ebiederm@xmission.com>
 Cc: Seth Forshee <seth.forshee@canonical.com>
 Cc: Serge Hallyn <serge@hallyn.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/namei.c b/fs/namei.c
-index 0cab6494978c..914178cdbe94 100644
+index 734cef54fdf8..389e48e93542 100644
 --- a/fs/namei.c
 +++ b/fs/namei.c
-@@ -3701,8 +3701,7 @@ int vfs_mknod(struct inode *dir, struct dentry *dentry, umode_t mode, dev_t dev)
+@@ -3711,8 +3711,7 @@ int vfs_mknod(struct inode *dir, struct dentry *dentry, umode_t mode, dev_t dev)
  	if (error)
  		return error;
  

@@ -1,4 +1,4 @@
-From d5c7c745f254c6cb98b3b3f15fe789b8bd770c72 Mon Sep 17 00:00:00 2001
+From a6f3ef14f0d94caf450730e0e56cbc162accb8f9 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Sat, 29 Dec 2018 13:56:37 -0800
 Subject: [PATCH] net/wan: fix a double free in x25_asy_open_tty()
@@ -15,12 +15,13 @@ Reported-and-tested-by: syzbot+5e5e969e525129229052@syzkaller.appspotmail.com
 Fixes: 3b780bed3138 ("x25_asy: Free x25_asy on x25_asy_open() failure.")
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wan/x25_asy.c b/drivers/net/wan/x25_asy.c
-index 1098263ab862..46c3d983b7b7 100644
+index 74c06a5f586f..4f25c2d8fff0 100644
 --- a/drivers/net/wan/x25_asy.c
 +++ b/drivers/net/wan/x25_asy.c
-@@ -485,8 +485,10 @@ static int x25_asy_open(struct net_device *dev)
+@@ -486,8 +486,10 @@ static int x25_asy_open(struct net_device *dev)
  
  	/* Cleanup */
  	kfree(sl->xbuff);

@@ -1,4 +1,4 @@
-From 86880d646122240596d6719b642fee3213239994 Mon Sep 17 00:00:00 2001
+From dff2839f899e5a9c567b8ee3d4efe35da2115751 Mon Sep 17 00:00:00 2001
 From: James Smart <jsmart2021@gmail.com>
 Date: Tue, 27 Nov 2018 17:04:44 -0800
 Subject: [PATCH] nvme: validate controller state before rescheduling keep
@@ -29,12 +29,13 @@ alive. Testing with the fix has confirmed the condition above was hit.
 Signed-off-by: James Smart <jsmart2021@gmail.com>
 Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 3cf1b773158e..962012135b62 100644
+index cf98c41fd9a6..f2c921b11b03 100644
 --- a/drivers/nvme/host/core.c
 +++ b/drivers/nvme/host/core.c
-@@ -831,6 +831,8 @@ static int nvme_submit_user_cmd(struct request_queue *q,
+@@ -816,6 +816,8 @@ static int nvme_submit_user_cmd(struct request_queue *q,
  static void nvme_keep_alive_end_io(struct request *rq, blk_status_t status)
  {
  	struct nvme_ctrl *ctrl = rq->end_io_data;
@@ -43,7 +44,7 @@ index 3cf1b773158e..962012135b62 100644
  
  	blk_mq_free_request(rq);
  
-@@ -841,7 +843,13 @@ static void nvme_keep_alive_end_io(struct request *rq, blk_status_t status)
+@@ -826,7 +828,13 @@ static void nvme_keep_alive_end_io(struct request *rq, blk_status_t status)
  		return;
  	}
  

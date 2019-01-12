@@ -1,4 +1,4 @@
-From 89e393d368260555eb9c3df5cb25e818489eed62 Mon Sep 17 00:00:00 2001
+From f1b76f68b8d47a6e10ee6e6446c2d2f15c12deb7 Mon Sep 17 00:00:00 2001
 From: Wenwen Wang <wang6495@umn.edu>
 Date: Thu, 18 Oct 2018 19:50:43 -0500
 Subject: [PATCH] crypto: cavium/nitrox - fix a DMA pool free failure
@@ -23,6 +23,7 @@ the original structure ctx_hdr is not changed to ensure the compatibility.
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Wenwen Wang <wang6495@umn.edu>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/cavium/nitrox/nitrox_algs.c b/drivers/crypto/cavium/nitrox/nitrox_algs.c
 index 2ae6124e5da6..5d54ebc20cb3 100644

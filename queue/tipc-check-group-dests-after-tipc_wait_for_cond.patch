@@ -1,4 +1,4 @@
-From 3c6306d44082ef007a258ae1b86ea58e6974ee3f Mon Sep 17 00:00:00 2001
+From cd8e948dd9018598da5e4d150b4c88d7bc66de09 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Sun, 16 Dec 2018 23:25:12 -0800
 Subject: [PATCH] tipc: check group dests after tipc_wait_for_cond()
@@ -17,9 +17,10 @@ Cc: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Acked-by: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/socket.c b/net/tipc/socket.c
-index 656940692a44..8f34db2a9785 100644
+index 3d7a69de8caa..805078f1e45b 100644
 --- a/net/tipc/socket.c
 +++ b/net/tipc/socket.c
 @@ -1009,7 +1009,7 @@ static int tipc_send_group_bcast(struct socket *sock, struct msghdr *m,

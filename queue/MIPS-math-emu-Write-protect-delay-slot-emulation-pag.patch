@@ -1,4 +1,4 @@
-From adcc81f148d733b7e8e641300c5590a2cdc13bf3 Mon Sep 17 00:00:00 2001
+From 6d41de8c458f8b960f3ec48b8221b3243f34ebc2 Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@mips.com>
 Date: Thu, 20 Dec 2018 17:45:43 +0000
 Subject: [PATCH] MIPS: math-emu: Write-protect delay slot emulation pages
@@ -31,6 +31,7 @@ Cc: linux-mips@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
 Cc: Rich Felker <dalias@libc.org>
 Cc: David Daney <david.daney@cavium.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/vdso.c b/arch/mips/kernel/vdso.c
 index 48a9c6b90e07..9df3ebdc7b0f 100644

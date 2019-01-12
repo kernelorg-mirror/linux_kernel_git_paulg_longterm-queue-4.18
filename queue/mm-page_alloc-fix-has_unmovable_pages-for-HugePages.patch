@@ -1,4 +1,4 @@
-From 17e2e7d7e1b83fa324b3f099bfe426659aa3c2a4 Mon Sep 17 00:00:00 2001
+From f64ad5f8442f4125778af2a53cb15ea8c8fdb5cf Mon Sep 17 00:00:00 2001
 From: Oscar Salvador <osalvador@suse.de>
 Date: Fri, 21 Dec 2018 14:31:00 -0800
 Subject: [PATCH] mm, page_alloc: fix has_unmovable_pages for HugePages
@@ -53,12 +53,13 @@ Cc: Mike Rapoport <rppt@linux.vnet.ibm.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index e2afdb2dc2c5..e95b5b7c9c3d 100644
+index bfed2066d79c..478317ecf0c2 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -7814,11 +7814,14 @@ bool has_unmovable_pages(struct zone *zone, struct page *page, int count,
+@@ -7669,11 +7669,14 @@ bool has_unmovable_pages(struct zone *zone, struct page *page, int count,
  		 * handle each tail page individually in migration.
  		 */
  		if (PageHuge(page)) {

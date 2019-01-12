@@ -1,4 +1,4 @@
-From da791a667536bf8322042e38ca85d55a78d3c273 Mon Sep 17 00:00:00 2001
+From 8fd77a7355a138f974d3f43703d6b12e9f2b6ada Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 10 Dec 2018 14:35:14 +0100
 Subject: [PATCH] futex: Cure exit race
@@ -53,12 +53,13 @@ Cc: Sasha Levin <sashal@kernel.org>
 Cc: stable@vger.kernel.org
 Link: https://bugzilla.kernel.org/show_bug.cgi?id=200467
 Link: https://lkml.kernel.org/r/20181210152311.986181245@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/futex.c b/kernel/futex.c
-index f423f9b6577e..5cc8083a4c89 100644
+index 1f450e092c74..e1ced8dc85dc 100644
 --- a/kernel/futex.c
 +++ b/kernel/futex.c
-@@ -1148,11 +1148,65 @@ out_error:
+@@ -1148,11 +1148,65 @@ static int attach_to_pi_state(u32 __user *uaddr, u32 uval,
  	return ret;
  }
  

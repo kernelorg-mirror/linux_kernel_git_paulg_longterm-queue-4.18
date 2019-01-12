@@ -1,4 +1,4 @@
-From 132d00becb31e88469334e1e62751c81345280e0 Mon Sep 17 00:00:00 2001
+From 5f23b8a596a5768c868c85415625c824bf2dd48b Mon Sep 17 00:00:00 2001
 From: Maurizio Lombardi <mlombard@redhat.com>
 Date: Tue, 4 Dec 2018 00:06:53 -0500
 Subject: [PATCH] ext4: missing unlock/put_page() in
@@ -13,6 +13,7 @@ Fixes: f19d5870cbf7 ("ext4: add normal write support for inline data")
 Cc: stable@kernel.org # 3.8
 Signed-off-by: Maurizio Lombardi <mlombard@redhat.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
 index 9c4bac18cc6c..27373d88b5f0 100644

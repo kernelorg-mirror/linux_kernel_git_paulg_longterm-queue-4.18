@@ -1,4 +1,4 @@
-From e3f5df762d4a6ef6326c3c09bc9f89ea8a2eab2c Mon Sep 17 00:00:00 2001
+From 6b26fd2f031a01c3326fb6ef4392d9a3dbb1fe48 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Wed, 5 Dec 2018 14:11:48 -0800
 Subject: [PATCH] tools/testing/nvdimm: Align test resources to 128M
@@ -14,9 +14,10 @@ the same.
 Reviewed-by: Vishal Verma <vishal.l.verma@intel.com>
 Tested-by: Vishal Verma <vishal.l.verma@intel.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/nvdimm/test/nfit.c b/tools/testing/nvdimm/test/nfit.c
-index 01ec04bf91b5..6c16ac36d482 100644
+index 94c3bdf82ff7..e0812b26c241 100644
 --- a/tools/testing/nvdimm/test/nfit.c
 +++ b/tools/testing/nvdimm/test/nfit.c
 @@ -15,6 +15,7 @@
@@ -27,7 +28,7 @@ index 01ec04bf91b5..6c16ac36d482 100644
  #include <linux/vmalloc.h>
  #include <linux/device.h>
  #include <linux/module.h>
-@@ -215,6 +216,8 @@ struct nfit_test {
+@@ -191,6 +192,8 @@ struct nfit_test {
  
  static struct workqueue_struct *nfit_wq;
  
@@ -36,7 +37,7 @@ index 01ec04bf91b5..6c16ac36d482 100644
  static struct nfit_test *to_nfit_test(struct device *dev)
  {
  	struct platform_device *pdev = to_platform_device(dev);
-@@ -1132,6 +1135,9 @@ static void release_nfit_res(void *data)
+@@ -1078,6 +1081,9 @@ static void release_nfit_res(void *data)
  	list_del(&nfit_res->list);
  	spin_unlock(&nfit_test_lock);
  
@@ -46,7 +47,7 @@ index 01ec04bf91b5..6c16ac36d482 100644
  	vfree(nfit_res->buf);
  	kfree(nfit_res);
  }
-@@ -1144,7 +1150,7 @@ static void *__test_alloc(struct nfit_test *t, size_t size, dma_addr_t *dma,
+@@ -1090,7 +1096,7 @@ static void *__test_alloc(struct nfit_test *t, size_t size, dma_addr_t *dma,
  			GFP_KERNEL);
  	int rc;
  
@@ -55,7 +56,7 @@ index 01ec04bf91b5..6c16ac36d482 100644
  		goto err;
  	rc = devm_add_action(dev, release_nfit_res, nfit_res);
  	if (rc)
-@@ -1164,6 +1170,8 @@ static void *__test_alloc(struct nfit_test *t, size_t size, dma_addr_t *dma,
+@@ -1110,6 +1116,8 @@ static void *__test_alloc(struct nfit_test *t, size_t size, dma_addr_t *dma,
  
  	return nfit_res->buf;
   err:
@@ -64,7 +65,7 @@ index 01ec04bf91b5..6c16ac36d482 100644
  	if (buf)
  		vfree(buf);
  	kfree(nfit_res);
-@@ -1172,9 +1180,16 @@ static void *__test_alloc(struct nfit_test *t, size_t size, dma_addr_t *dma,
+@@ -1118,9 +1126,16 @@ static void *__test_alloc(struct nfit_test *t, size_t size, dma_addr_t *dma,
  
  static void *test_alloc(struct nfit_test *t, size_t size, dma_addr_t *dma)
  {
@@ -82,7 +83,7 @@ index 01ec04bf91b5..6c16ac36d482 100644
  	return __test_alloc(t, size, dma, buf);
  }
  
-@@ -2839,6 +2854,17 @@ static __init int nfit_test_init(void)
+@@ -2806,6 +2821,17 @@ static __init int nfit_test_init(void)
  		goto err_register;
  	}
  
@@ -100,7 +101,7 @@ index 01ec04bf91b5..6c16ac36d482 100644
  	for (i = 0; i < NUM_NFITS; i++) {
  		struct nfit_test *nfit_test;
  		struct platform_device *pdev;
-@@ -2894,6 +2920,9 @@ static __init int nfit_test_init(void)
+@@ -2861,6 +2887,9 @@ static __init int nfit_test_init(void)
  	return 0;
  
   err_register:
@@ -110,7 +111,7 @@ index 01ec04bf91b5..6c16ac36d482 100644
  	destroy_workqueue(nfit_wq);
  	for (i = 0; i < NUM_NFITS; i++)
  		if (instances[i])
-@@ -2917,6 +2946,8 @@ static __exit void nfit_test_exit(void)
+@@ -2884,6 +2913,8 @@ static __exit void nfit_test_exit(void)
  	platform_driver_unregister(&nfit_test_driver);
  	nfit_test_teardown();
  

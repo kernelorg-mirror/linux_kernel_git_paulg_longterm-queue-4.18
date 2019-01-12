@@ -1,4 +1,4 @@
-From 6c7f25cae54b840302e4f1b371dbf318fbf09ab2 Mon Sep 17 00:00:00 2001
+From c032454fa385719b6cd7da1cc2b9aa988709d8e0 Mon Sep 17 00:00:00 2001
 From: "Adamski, Krzysztof (Nokia - PL/Wroclaw)" <krzysztof.adamski@nokia.com>
 Date: Fri, 16 Nov 2018 13:24:41 +0000
 Subject: [PATCH] i2c: axxia: properly handle master timeout
@@ -48,6 +48,7 @@ that happens so it's skipped.
 Signed-off-by: Krzysztof Adamski <krzysztof.adamski@nokia.com>
 Reviewed-by: Alexander Sverdlin <alexander.sverdlin@nokia.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-axxia.c b/drivers/i2c/busses/i2c-axxia.c
 index 8e60048a33f8..51d34959709b 100644

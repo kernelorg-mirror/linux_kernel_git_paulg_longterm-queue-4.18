@@ -1,4 +1,4 @@
-From 2219ddd4d8ce9474ed767ebb6dbe322fa5c4bfac Mon Sep 17 00:00:00 2001
+From dec6c007d35c94d0a4dc34169d560d7909b7af9b Mon Sep 17 00:00:00 2001
 From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Date: Sun, 9 Dec 2018 20:01:29 +0100
 Subject: [PATCH] usb: dwc2: disable power_down on Amlogic devices
@@ -25,6 +25,7 @@ Acked-by: Minas Harutyunyan <hminas@synopsys.com>
 Suggested-by: Christian Hewitt <christianshewitt@gmail.com>
 Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc2/params.c b/drivers/usb/dwc2/params.c
 index af075d4da895..341c40bc8dbf 100644

@@ -1,4 +1,4 @@
-From c3494801cd1785e2c25f1a5735fa19ddcf9665da Mon Sep 17 00:00:00 2001
+From f37eafe5940e46942f47e7cc1123744a78507b74 Mon Sep 17 00:00:00 2001
 From: Alexei Starovoitov <ast@kernel.org>
 Date: Mon, 3 Dec 2018 22:46:04 -0800
 Subject: [PATCH] bpf: check pending signals while verifying programs
@@ -16,12 +16,13 @@ Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Acked-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Edward Cree <ecree@solarflare.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 6dd419550aba..751bb30b7c5c 100644
+index 87a8ecb59a85..97bc2f754b83 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -5148,6 +5148,9 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -4759,6 +4759,9 @@ static int do_check(struct bpf_verifier_env *env)
  			goto process_bpf_exit;
  		}
  

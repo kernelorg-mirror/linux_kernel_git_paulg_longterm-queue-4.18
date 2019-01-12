@@ -1,4 +1,4 @@
-From 32043fa065b51e0b1433e48d118821c71b5cd65d Mon Sep 17 00:00:00 2001
+From 5f21e6c526317814325cbf4b4e3ff24091d7269d Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Tue, 18 Dec 2018 17:29:56 +0000
 Subject: [PATCH] x86/mtrr: Don't copy uninitialized gentry fields back to
@@ -21,9 +21,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Reviewed-by: Tyler Hicks <tyhicks@canonical.com>
 Cc: security@kernel.org
 Link: https://lkml.kernel.org/r/20181218172956.1440-1-colin.king@canonical.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/mtrr/if.c b/arch/x86/kernel/cpu/mtrr/if.c
-index 2e173d47b450..4d36dcc1cf87 100644
+index 40eee6cc4124..254683b503a9 100644
 --- a/arch/x86/kernel/cpu/mtrr/if.c
 +++ b/arch/x86/kernel/cpu/mtrr/if.c
 @@ -165,6 +165,8 @@ mtrr_ioctl(struct file *file, unsigned int cmd, unsigned long __arg)

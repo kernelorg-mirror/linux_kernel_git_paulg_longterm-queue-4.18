@@ -1,4 +1,4 @@
-From 92aa0718c9fa5160ad2f0e7b5bffb52f1ea1e51a Mon Sep 17 00:00:00 2001
+From 4d02f5f2db13fb001350a62da2aeb1ffc323007c Mon Sep 17 00:00:00 2001
 From: Huacai Chen <chenhc@lemote.com>
 Date: Thu, 15 Nov 2018 15:53:54 +0800
 Subject: [PATCH] MIPS: Ensure pmd_present() returns false after
@@ -21,6 +21,7 @@ Cc: linux-mips@linux-mips.org
 Cc: Fuxin Zhang <zhangfx@lemote.com>
 Cc: Zhangjin Wu <wuzhangjin@gmail.com>
 Cc: <stable@vger.kernel.org> # 3.8+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/include/asm/pgtable-64.h b/arch/mips/include/asm/pgtable-64.h
 index 0036ea0c7173..93a9dce31f25 100644

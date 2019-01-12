@@ -1,4 +1,4 @@
-From 1526f471666354c5ba1becdb309c7f037a01dc5a Mon Sep 17 00:00:00 2001
+From b5a35d0306cd85d740fbf2b3e83de88c5d419875 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 10 Dec 2018 21:38:16 +0100
 Subject: [PATCH] mtd: atmel-quadspi: disallow building on ebsa110

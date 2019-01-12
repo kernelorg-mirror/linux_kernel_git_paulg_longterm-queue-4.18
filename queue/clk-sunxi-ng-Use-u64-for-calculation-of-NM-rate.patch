@@ -1,4 +1,4 @@
-From 65b6657672388b72822e0367f06d41c1e3ffb5bb Mon Sep 17 00:00:00 2001
+From 642502dce78da1c9a8a1684bc5075092353436b4 Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@siol.net>
 Date: Sun, 4 Nov 2018 19:26:40 +0100
 Subject: [PATCH] clk: sunxi-ng: Use u64 for calculation of NM rate
@@ -18,9 +18,10 @@ Fixes: ee28648cb2b4 ("clk: sunxi-ng: Remove the use of rational computations")
 CC: <stable@vger.kernel.org>
 Signed-off-by: Jernej Skrabec <jernej.skrabec@siol.net>
 Signed-off-by: Maxime Ripard <maxime.ripard@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/sunxi-ng/ccu_nm.c b/drivers/clk/sunxi-ng/ccu_nm.c
-index 6fe3c14f7b2d..424d8635b053 100644
+index 4e2073307f34..9e3944f868ff 100644
 --- a/drivers/clk/sunxi-ng/ccu_nm.c
 +++ b/drivers/clk/sunxi-ng/ccu_nm.c
 @@ -19,6 +19,17 @@ struct _ccu_nm {
@@ -60,7 +61,7 @@ index 6fe3c14f7b2d..424d8635b053 100644
  
  	if (nm->common.features & CCU_FEATURE_FIXED_POSTDIV)
  		rate /= nm->fixed_post_div;
-@@ -149,7 +161,7 @@ static long ccu_nm_round_rate(struct clk_hw *hw, unsigned long rate,
+@@ -142,7 +154,7 @@ static long ccu_nm_round_rate(struct clk_hw *hw, unsigned long rate,
  	_nm.max_m = nm->m.max ?: 1 << nm->m.width;
  
  	ccu_nm_find_best(*parent_rate, rate, &_nm);

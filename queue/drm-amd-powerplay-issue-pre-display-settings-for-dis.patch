@@ -1,4 +1,4 @@
-From 10cb3e6b63bf4266a5198813526fdd7259ffb8be Mon Sep 17 00:00:00 2001
+From e8de1e17fb7bfd13bbfc73d95e0bf3d999ce0df6 Mon Sep 17 00:00:00 2001
 From: Evan Quan <evan.quan@amd.com>
 Date: Wed, 28 Nov 2018 16:36:12 +0800
 Subject: [PATCH] drm/amd/powerplay: issue pre-display settings for display
@@ -12,12 +12,13 @@ needed.
 Signed-off-by: Evan Quan <evan.quan@amd.com>
 Acked-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/powerplay/hwmgr/hwmgr.c b/drivers/gpu/drm/amd/powerplay/hwmgr/hwmgr.c
-index 47ac92369739..0173d0480024 100644
+index e63bc47dc715..854a2e858b40 100644
 --- a/drivers/gpu/drm/amd/powerplay/hwmgr/hwmgr.c
 +++ b/drivers/gpu/drm/amd/powerplay/hwmgr/hwmgr.c
-@@ -352,6 +352,9 @@ int hwmgr_handle_task(struct pp_hwmgr *hwmgr, enum amd_pp_task task_id,
+@@ -361,6 +361,9 @@ int hwmgr_handle_task(struct pp_hwmgr *hwmgr, enum amd_pp_task task_id,
  
  	switch (task_id) {
  	case AMD_PP_TASK_DISPLAY_CONFIG_CHANGE:

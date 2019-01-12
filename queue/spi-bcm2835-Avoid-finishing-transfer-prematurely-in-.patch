@@ -1,4 +1,4 @@
-From 56c1723426d3cfd4723bfbfce531d7b38bae6266 Mon Sep 17 00:00:00 2001
+From b036d17c02656bd7cf0b2190eac99f1daca525f0 Mon Sep 17 00:00:00 2001
 From: Lukas Wunner <lukas@wunner.de>
 Date: Thu, 8 Nov 2018 08:06:10 +0100
 Subject: [PATCH] spi: bcm2835: Avoid finishing transfer prematurely in IRQ
@@ -39,9 +39,10 @@ Cc: Frank Pavlic <f.pavlic@kunbus.de>
 Cc: Martin Sperl <kernel@martin.sperl.org>
 Cc: Noralf Trønnes <noralf@tronnes.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/spi/spi-bcm2835.c b/drivers/spi/spi-bcm2835.c
-index f35cc10772f6..fa7844a956c7 100644
+index a011189b698c..774161bbcb2e 100644
 --- a/drivers/spi/spi-bcm2835.c
 +++ b/drivers/spi/spi-bcm2835.c
 @@ -155,8 +155,7 @@ static irqreturn_t bcm2835_spi_interrupt(int irq, void *dev_id)

@@ -1,4 +1,4 @@
-From d21ff5d7f8c397261e095393a1a8e199934720bc Mon Sep 17 00:00:00 2001
+From 97de799feb09064010a81d2ca85472a87a966729 Mon Sep 17 00:00:00 2001
 From: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Date: Fri, 21 Dec 2018 00:42:38 -0800
 Subject: [PATCH] Input: elantech - disable elan-i2c for P52 and P72
@@ -23,9 +23,10 @@ Cc: stable@vger.kernel.org  # v4.18+
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Acked-by: Peter Hutterer <peter.hutterer@who-t.net>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/elantech.c b/drivers/input/mouse/elantech.c
-index 2d95e8d93cc7..9fe075c137dc 100644
+index 88564f729e93..c7e5d232e21b 100644
 --- a/drivers/input/mouse/elantech.c
 +++ b/drivers/input/mouse/elantech.c
 @@ -1767,6 +1767,18 @@ static int elantech_smbus = IS_ENABLED(CONFIG_MOUSE_ELAN_I2C_SMBUS) ?

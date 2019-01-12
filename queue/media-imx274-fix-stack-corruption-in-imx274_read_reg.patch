@@ -1,4 +1,4 @@
-From cea8c0077d6cf3a0cea2f18a8e914af78d46b2ff Mon Sep 17 00:00:00 2001
+From d895cd14f6cda502f7e197c380e564b459c90ce6 Mon Sep 17 00:00:00 2001
 From: Luca Ceresoli <luca@lucaceresoli.net>
 Date: Mon, 26 Nov 2018 11:35:07 -0500
 Subject: [PATCH] media: imx274: fix stack corruption in imx274_read_reg
@@ -15,12 +15,13 @@ Cc: stable@vger.kernel.org # for 4.15 and up
 Signed-off-by: Luca Ceresoli <luca@lucaceresoli.net>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/imx274.c b/drivers/media/i2c/imx274.c
-index 11c69281692e..95a0e7d9851a 100644
+index 63fb94e7da37..3ef4c5997028 100644
 --- a/drivers/media/i2c/imx274.c
 +++ b/drivers/media/i2c/imx274.c
-@@ -619,16 +619,19 @@ static int imx274_write_table(struct stimx274 *priv, const struct reg_8 table[])
+@@ -668,16 +668,19 @@ static int imx274_regmap_util_write_table_8(struct regmap *regmap,
  
  static inline int imx274_read_reg(struct stimx274 *priv, u16 addr, u8 *val)
  {

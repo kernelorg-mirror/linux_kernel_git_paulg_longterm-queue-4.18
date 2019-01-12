@@ -1,4 +1,4 @@
-From 7db54c89f0b30a101584e09d3729144e6170059d Mon Sep 17 00:00:00 2001
+From 2d3c35b5273ed08ca6ec17f877348981aaa3bc69 Mon Sep 17 00:00:00 2001
 From: Patrick Dreyer <Patrick@Dreyer.name>
 Date: Sun, 23 Dec 2018 10:06:35 -0800
 Subject: [PATCH] Input: elan_i2c - add ACPI ID for touchpad in ASUS Aspire
@@ -12,6 +12,7 @@ Aspire F5-573G.
 Signed-off-by: Patrick Dreyer <Patrick.Dreyer@gmail.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/elan_i2c_core.c b/drivers/input/mouse/elan_i2c_core.c
 index a94b6494e71a..f322a1768fbb 100644

@@ -1,4 +1,4 @@
-From bea2ef803ade3359026d5d357348842bca9edcf1 Mon Sep 17 00:00:00 2001
+From 75de1b82d55acb08b3592026999ccea23ed7dd9f Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Tue, 4 Dec 2018 17:11:19 +0000
 Subject: [PATCH] KVM: arm/arm64: vgic: Cap SPIs to the VM-defined maximum
@@ -10,12 +10,13 @@ not the architectural maximum.
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/kvm/arm/vgic/vgic.c b/virt/kvm/arm/vgic/vgic.c
-index 7cfdfbc910e0..8ab0491bcc94 100644
+index 33c8325c8f35..d1da3166f740 100644
 --- a/virt/kvm/arm/vgic/vgic.c
 +++ b/virt/kvm/arm/vgic/vgic.c
-@@ -108,8 +108,8 @@ struct vgic_irq *vgic_get_irq(struct kvm *kvm, struct kvm_vcpu *vcpu,
+@@ -114,8 +114,8 @@ struct vgic_irq *vgic_get_irq(struct kvm *kvm, struct kvm_vcpu *vcpu,
  	}
  
  	/* SPIs */

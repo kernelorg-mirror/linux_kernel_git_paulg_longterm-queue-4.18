@@ -1,4 +1,4 @@
-From 3d0358d0ba048c5afb1385787aaec8fa5ad78fcc Mon Sep 17 00:00:00 2001
+From 058361b9c0c7cd123415a8903da43da8642f9d3d Mon Sep 17 00:00:00 2001
 From: Vladimir Murzin <vladimir.murzin@arm.com>
 Date: Fri, 23 Nov 2018 12:25:21 +0100
 Subject: [PATCH] ARM: 8815/1: V7M: align v7m_dma_inv_range() with v7
@@ -16,6 +16,7 @@ what has been done for v7 with a little specific of M-class.
 Cc: Chris Cole <chris@sageembedded.com>
 Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mm/cache-v7m.S b/arch/arm/mm/cache-v7m.S
 index 788486e830d3..32aa2a2aa260 100644

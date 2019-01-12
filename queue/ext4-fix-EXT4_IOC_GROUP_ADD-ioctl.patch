@@ -1,4 +1,4 @@
-From e647e29196b7f802f8242c39ecb7cc937f5ef217 Mon Sep 17 00:00:00 2001
+From 37cbd7bc07eba6a32b24fed956d1e60ee4c8183c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?ruippan=20=28=E6=BD=98=E7=9D=BF=29?= <ruippan@tencent.com>
 Date: Tue, 4 Dec 2018 01:04:12 -0500
 Subject: [PATCH] ext4: fix EXT4_IOC_GROUP_ADD ioctl
@@ -19,6 +19,7 @@ Fixes: e2b911c53584 ("ext4: clean up feature test macros with predicate...")
 Cc: stable@kernel.org # v4.4
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: ruippan (潘睿) <ruippan@tencent.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
 index 87350b642681..bc8ee0c498cc 100644

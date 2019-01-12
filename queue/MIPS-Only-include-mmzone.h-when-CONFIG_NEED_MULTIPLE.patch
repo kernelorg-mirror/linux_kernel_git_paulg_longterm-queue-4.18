@@ -1,4 +1,4 @@
-From 66a4059ba72c23ae74a7c702894ff76c4b7eac1f Mon Sep 17 00:00:00 2001
+From 4068640e2c72fde408e0473446b752c8d69e53e9 Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@mips.com>
 Date: Wed, 21 Nov 2018 19:47:57 -0800
 Subject: [PATCH] MIPS: Only include mmzone.h when CONFIG_NEED_MULTIPLE_NODES=y
@@ -36,6 +36,7 @@ mach-generic version of the header which we delete.
 
 Signed-off-by: Paul Burton <paul.burton@mips.com>
 Fixes: bb53fdf395ee ("MIPS: c-r4k: Add r4k_blast_scache_node for Loongson-3")
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/include/asm/mach-generic/mmzone.h b/arch/mips/include/asm/mach-generic/mmzone.h
 deleted file mode 100644

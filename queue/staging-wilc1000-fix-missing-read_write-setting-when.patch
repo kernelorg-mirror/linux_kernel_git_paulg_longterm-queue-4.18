@@ -1,4 +1,4 @@
-From ab2e79ab93f5e2f12b0b57de1927a56a0b3319bf Mon Sep 17 00:00:00 2001
+From 39d24035b4956fd410010ee49b2add34d800ea1a Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Wed, 19 Dec 2018 16:30:07 +0000
 Subject: [PATCH] staging: wilc1000: fix missing read_write setting when
@@ -17,6 +17,7 @@ Signed-off-by: Colin Ian King <colin.king@canonical.com>
 Cc: stable <stable@vger.kernel.org>
 Acked-by: Ajay Singh <ajay.kathat@microchip.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/wilc1000/wilc_sdio.c b/drivers/staging/wilc1000/wilc_sdio.c
 index 4ab43f97646a..4458c1c231d0 100644

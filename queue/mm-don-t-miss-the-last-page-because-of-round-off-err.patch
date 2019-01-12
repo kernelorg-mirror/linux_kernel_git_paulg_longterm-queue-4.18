@@ -1,4 +1,4 @@
-From 68600f623d69da428c6163275f97ca126e1a8ec5 Mon Sep 17 00:00:00 2001
+From 409e549c2c734ef32696cffc497a5a6fd906842b Mon Sep 17 00:00:00 2001
 From: Roman Gushchin <guro@fb.com>
 Date: Fri, 26 Oct 2018 15:03:27 -0700
 Subject: [PATCH] mm: don't miss the last page because of round-off error
@@ -42,6 +42,7 @@ Cc: Konstantin Khlebnikov <koct9i@gmail.com>
 Cc: Matthew Wilcox <willy@infradead.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/math64.h b/include/linux/math64.h
 index 837f2f2d1d34..bb2c84afb80c 100644
@@ -56,10 +57,10 @@ index 837f2f2d1d34..bb2c84afb80c 100644
 +
  #endif /* _LINUX_MATH64_H */
 diff --git a/mm/vmscan.c b/mm/vmscan.c
-index c5ef7240cbcb..961401c46334 100644
+index 03822f86f288..7b94e33823b5 100644
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -2456,9 +2456,11 @@ out:
+@@ -2287,9 +2287,11 @@ static void get_scan_count(struct lruvec *lruvec, struct mem_cgroup *memcg,
  			/*
  			 * Scan types proportional to swappiness and
  			 * their relative recent reclaim efficiency.

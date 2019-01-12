@@ -1,4 +1,4 @@
-From 107352a24900fb458152b92a4e72fbdc83fd5510 Mon Sep 17 00:00:00 2001
+From e154ebd8e48e16437d80c1c6e0bdbfb8cafd2d5f Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Tue, 18 Dec 2018 14:59:09 +0000
 Subject: [PATCH] arm/arm64: KVM: vgic: Force VM halt when changing the active
@@ -16,12 +16,13 @@ has an active state (i.e. all but LPIs).
 Cc: stable@vger.kernel.org
 Reviewed-by: Christoffer Dall <christoffer.dall@arm.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/kvm/arm/vgic/vgic-mmio.c b/virt/kvm/arm/vgic/vgic-mmio.c
-index 7c2231950c33..ceeda7e04a4d 100644
+index ff9655cfeb2f..2467a485c66b 100644
 --- a/virt/kvm/arm/vgic/vgic-mmio.c
 +++ b/virt/kvm/arm/vgic/vgic-mmio.c
-@@ -362,14 +362,16 @@ static void vgic_mmio_change_active(struct kvm_vcpu *vcpu, struct vgic_irq *irq,
+@@ -323,14 +323,16 @@ static void vgic_mmio_change_active(struct kvm_vcpu *vcpu, struct vgic_irq *irq,
   */
  static void vgic_change_active_prepare(struct kvm_vcpu *vcpu, u32 intid)
  {

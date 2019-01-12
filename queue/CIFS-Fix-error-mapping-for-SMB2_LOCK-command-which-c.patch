@@ -1,4 +1,4 @@
-From 9a596f5b39593414c0ec80f71b94a226286f084e Mon Sep 17 00:00:00 2001
+From f807ff8c83ecc0092dfde6f8bc5089acd5c088a3 Mon Sep 17 00:00:00 2001
 From: Georgy A Bystrenin <gkot@altlinux.org>
 Date: Fri, 21 Dec 2018 00:11:42 -0600
 Subject: [PATCH] CIFS: Fix error mapping for SMB2_LOCK command which caused
@@ -30,9 +30,10 @@ Signed-off-by: Georgy A Bystrenin <gkot@altlinux.org>
 Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
 CC: Stable <stable@vger.kernel.org>
 Signed-off-by: Steve French <stfrench@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2maperror.c b/fs/cifs/smb2maperror.c
-index d47b7f5dfa6c..924269cec135 100644
+index 20a2d304c603..c3ae8c1d6089 100644
 --- a/fs/cifs/smb2maperror.c
 +++ b/fs/cifs/smb2maperror.c
 @@ -379,8 +379,8 @@ static const struct status_to_posix_error smb2_error_map_table[] = {

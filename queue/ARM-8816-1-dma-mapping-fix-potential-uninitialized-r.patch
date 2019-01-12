@@ -1,4 +1,4 @@
-From c2a3831df6dc164af66d8d86cf356a90c021b86f Mon Sep 17 00:00:00 2001
+From 666b6b58ddd2b929413ee48186666197b8b20e5e Mon Sep 17 00:00:00 2001
 From: Nathan Jones <nathanj439@gmail.com>
 Date: Tue, 4 Dec 2018 10:05:32 +0100
 Subject: [PATCH] ARM: 8816/1: dma-mapping: fix potential uninitialized return
@@ -17,12 +17,13 @@ Signed-off-by: Nathan Jones <nathanj439@gmail.com>
 Reviewed-by: Robin Murphy <robin.murphy@arm.com>
 Acked-by: Vladimir Murzin <vladimir.murzin@arm.com>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mm/dma-mapping.c b/arch/arm/mm/dma-mapping.c
-index 661fe48ab78d..78de138aa66d 100644
+index be0fa7e39c26..94d8ca63c9fd 100644
 --- a/arch/arm/mm/dma-mapping.c
 +++ b/arch/arm/mm/dma-mapping.c
-@@ -829,7 +829,7 @@ static int __arm_dma_mmap(struct device *dev, struct vm_area_struct *vma,
+@@ -830,7 +830,7 @@ static int __arm_dma_mmap(struct device *dev, struct vm_area_struct *vma,
  		 void *cpu_addr, dma_addr_t dma_addr, size_t size,
  		 unsigned long attrs)
  {

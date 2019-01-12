@@ -1,4 +1,4 @@
-From 0568e82dbe2510fc1fa664f58e5c997d3f1e649e Mon Sep 17 00:00:00 2001
+From 18d23031d5cd289464666f8e8721057e6e0b7eda Mon Sep 17 00:00:00 2001
 From: Josef Bacik <jbacik@fb.com>
 Date: Fri, 30 Nov 2018 11:52:14 -0500
 Subject: [PATCH] btrfs: run delayed items before dropping the snapshot
@@ -63,12 +63,13 @@ CC: stable@vger.kernel.org # 4.4+
 Reviewed-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/extent-tree.c b/fs/btrfs/extent-tree.c
-index de21e0c93eb6..8a9ce33dfdbc 100644
+index e67de6a9805b..5f4d1e6b05b0 100644
 --- a/fs/btrfs/extent-tree.c
 +++ b/fs/btrfs/extent-tree.c
-@@ -9272,6 +9272,10 @@ int btrfs_drop_snapshot(struct btrfs_root *root,
+@@ -9086,6 +9086,10 @@ int btrfs_drop_snapshot(struct btrfs_root *root,
  		goto out_free;
  	}
  

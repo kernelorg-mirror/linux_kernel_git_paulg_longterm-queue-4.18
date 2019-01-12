@@ -1,4 +1,4 @@
-From 60c3ab30d8c2ff3a52606df03f05af2aae07dc6b Mon Sep 17 00:00:00 2001
+From 894d6b0d9bb217470906b626e5a149ca8b94bbea Mon Sep 17 00:00:00 2001
 From: Christoffer Dall <christoffer.dall@arm.com>
 Date: Tue, 11 Dec 2018 12:51:03 +0100
 Subject: [PATCH] KVM: arm/arm64: vgic-v2: Set active_source to 0 when
@@ -17,12 +17,13 @@ userspace for GICv2 if anyone cares.
 Cc: stable@vger.kernel.org
 Signed-off-by: Christoffer Dall <christoffer.dall@arm.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/kvm/arm/vgic/vgic-mmio.c b/virt/kvm/arm/vgic/vgic-mmio.c
-index f56ff1cf52ec..2b450d49a046 100644
+index 3dbad920e078..11b77f7e244c 100644
 --- a/virt/kvm/arm/vgic/vgic-mmio.c
 +++ b/virt/kvm/arm/vgic/vgic-mmio.c
-@@ -338,11 +338,26 @@ static void vgic_mmio_change_active(struct kvm_vcpu *vcpu, struct vgic_irq *irq,
+@@ -272,11 +272,26 @@ static void vgic_mmio_change_active(struct kvm_vcpu *vcpu, struct vgic_irq *irq,
  		vgic_hw_irq_change_active(vcpu, irq, active, !requester_vcpu);
  	} else {
  		u32 model = vcpu->kvm->arch.vgic.vgic_model;

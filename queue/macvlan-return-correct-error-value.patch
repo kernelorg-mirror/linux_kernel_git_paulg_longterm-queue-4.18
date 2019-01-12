@@ -1,4 +1,4 @@
-From 59f997b088d26a774958cb7b17b0763cd82de7ec Mon Sep 17 00:00:00 2001
+From 735aeb817c448af5d7deba28d60d438b93a533d0 Mon Sep 17 00:00:00 2001
 From: Matteo Croce <mcroce@redhat.com>
 Date: Sat, 1 Dec 2018 00:26:27 +0100
 Subject: [PATCH] macvlan: return correct error value
@@ -26,12 +26,13 @@ earlier, on address change:
 
 Signed-off-by: Matteo Croce <mcroce@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
-index fc8d5f1ee1ad..0da3d36b283b 100644
+index adde8fc45588..81a08ada95bf 100644
 --- a/drivers/net/macvlan.c
 +++ b/drivers/net/macvlan.c
-@@ -608,7 +608,7 @@ static int macvlan_open(struct net_device *dev)
+@@ -614,7 +614,7 @@ static int macvlan_open(struct net_device *dev)
  		goto hash_add;
  	}
  
@@ -40,7 +41,7 @@ index fc8d5f1ee1ad..0da3d36b283b 100644
  	if (macvlan_addr_busy(vlan->port, dev->dev_addr))
  		goto out;
  
-@@ -706,7 +706,7 @@ static int macvlan_sync_address(struct net_device *dev, unsigned char *addr)
+@@ -712,7 +712,7 @@ static int macvlan_sync_address(struct net_device *dev, unsigned char *addr)
  	} else {
  		/* Rehash and update the device filters */
  		if (macvlan_addr_busy(vlan->port, addr))
@@ -49,7 +50,7 @@ index fc8d5f1ee1ad..0da3d36b283b 100644
  
  		if (!macvlan_passthru(port)) {
  			err = dev_uc_add(lowerdev, addr);
-@@ -747,6 +747,9 @@ static int macvlan_set_mac_address(struct net_device *dev, void *p)
+@@ -753,6 +753,9 @@ static int macvlan_set_mac_address(struct net_device *dev, void *p)
  		return dev_set_mac_address(vlan->lowerdev, addr);
  	}
  

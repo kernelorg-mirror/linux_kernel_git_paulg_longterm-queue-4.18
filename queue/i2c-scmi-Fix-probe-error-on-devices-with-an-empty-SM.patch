@@ -1,4 +1,4 @@
-From 0544ee4b1ad574aec3b6379af5f5cdee42840971 Mon Sep 17 00:00:00 2001
+From d253a644ebdab24ddc35a7b259d2d9b6f5d0fddd Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Wed, 21 Nov 2018 10:19:55 +0100
 Subject: [PATCH] i2c: scmi: Fix probe error on devices with an empty SMB0001
@@ -19,6 +19,7 @@ this commit now propagates the error from that call instead of -EIO.
 
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-scmi.c b/drivers/i2c/busses/i2c-scmi.c
 index 7e9a2bbf5ddc..ff3f4553648f 100644

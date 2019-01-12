@@ -1,4 +1,4 @@
-From 27a7ff554e8d349627a90bda275c527b7348adae Mon Sep 17 00:00:00 2001
+From ad7609937a89a3f06571797203290d3a47916491 Mon Sep 17 00:00:00 2001
 From: Lu Fengqi <lufq.fnst@cn.fujitsu.com>
 Date: Thu, 29 Nov 2018 17:31:32 +0800
 Subject: [PATCH] btrfs: skip file_extent generation check for free_space_inode
@@ -50,12 +50,13 @@ CC: stable@vger.kernel.org # 4.18+
 Reviewed-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: Lu Fengqi <lufq.fnst@cn.fujitsu.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index b4129d9072ec..e7b97c699acf 100644
+index 3e6c1baddda3..f12dfe330f30 100644
 --- a/fs/btrfs/inode.c
 +++ b/fs/btrfs/inode.c
-@@ -1369,7 +1369,8 @@ next_slot:
+@@ -1377,7 +1377,8 @@ static noinline int run_delalloc_nocow(struct inode *inode,
  			 * Do the same check as in btrfs_cross_ref_exist but
  			 * without the unnecessary search.
  			 */

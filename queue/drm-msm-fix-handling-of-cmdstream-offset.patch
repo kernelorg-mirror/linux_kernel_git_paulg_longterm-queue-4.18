@@ -1,4 +1,4 @@
-From 47e7f506ee6590ceb2efa1f08aca7f9f2ee5c1d3 Mon Sep 17 00:00:00 2001
+From 7da23256669c0f30278831da9721ed3452b4659e Mon Sep 17 00:00:00 2001
 From: Rob Clark <robdclark@gmail.com>
 Date: Mon, 15 Oct 2018 11:22:57 -0400
 Subject: [PATCH] drm/msm: fix handling of cmdstream offset
@@ -15,9 +15,10 @@ Fixes: 78b8e5b847b4 drm/msm: dump a rd GPUADDR header for all buffers in the com
 Reviewed-by: Kristian H. Kristensen <hoegsberg@google.com>
 Signed-off-by: Rob Clark <robdclark@gmail.com>
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/msm/msm_rd.c b/drivers/gpu/drm/msm/msm_rd.c
-index cca933458439..0c2c8d2c631f 100644
+index 3aa8a8576abe..f7a0edea4705 100644
 --- a/drivers/gpu/drm/msm/msm_rd.c
 +++ b/drivers/gpu/drm/msm/msm_rd.c
 @@ -316,10 +316,11 @@ static void snapshot_buf(struct msm_rd_state *rd,

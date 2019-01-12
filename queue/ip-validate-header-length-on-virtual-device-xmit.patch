@@ -1,4 +1,4 @@
-From cb9f1b783850b14cbd7f87d061d784a666dfba1f Mon Sep 17 00:00:00 2001
+From bf5e32429f59370755f1e7ea7a7d19e830733035 Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Sun, 30 Dec 2018 17:24:36 -0500
 Subject: [PATCH] ip: validate header length on virtual device xmit
@@ -27,12 +27,13 @@ Minor changes:
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
-index cbcf35ce1b14..34f019650941 100644
+index 90ff430f5e9d..68cbd96bdccd 100644
 --- a/include/net/ip_tunnels.h
 +++ b/include/net/ip_tunnels.h
-@@ -308,6 +308,26 @@ int ip_tunnel_encap_del_ops(const struct ip_tunnel_encap_ops *op,
+@@ -326,6 +326,26 @@ int ip_tunnel_encap_del_ops(const struct ip_tunnel_encap_ops *op,
  int ip_tunnel_encap_setup(struct ip_tunnel *t,
  			  struct ip_tunnel_encap *ipencap);
  
@@ -60,10 +61,10 @@ index cbcf35ce1b14..34f019650941 100644
  {
  	const struct ip_tunnel_encap_ops *ops;
 diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
-index c7a7bd58a23c..d1d09f3e5f9e 100644
+index 41883c34a385..e04af311580b 100644
 --- a/net/ipv4/ip_gre.c
 +++ b/net/ipv4/ip_gre.c
-@@ -676,6 +676,9 @@ static netdev_tx_t ipgre_xmit(struct sk_buff *skb,
+@@ -675,6 +675,9 @@ static netdev_tx_t ipgre_xmit(struct sk_buff *skb,
  	struct ip_tunnel *tunnel = netdev_priv(dev);
  	const struct iphdr *tnl_params;
  
@@ -73,7 +74,7 @@ index c7a7bd58a23c..d1d09f3e5f9e 100644
  	if (tunnel->collect_md) {
  		gre_fb_xmit(skb, dev, skb->protocol);
  		return NETDEV_TX_OK;
-@@ -719,6 +722,9 @@ static netdev_tx_t erspan_xmit(struct sk_buff *skb,
+@@ -718,6 +721,9 @@ static netdev_tx_t erspan_xmit(struct sk_buff *skb,
  	struct ip_tunnel *tunnel = netdev_priv(dev);
  	bool truncate = false;
  
@@ -83,7 +84,7 @@ index c7a7bd58a23c..d1d09f3e5f9e 100644
  	if (tunnel->collect_md) {
  		erspan_fb_xmit(skb, dev, skb->protocol);
  		return NETDEV_TX_OK;
-@@ -762,6 +768,9 @@ static netdev_tx_t gre_tap_xmit(struct sk_buff *skb,
+@@ -761,6 +767,9 @@ static netdev_tx_t gre_tap_xmit(struct sk_buff *skb,
  {
  	struct ip_tunnel *tunnel = netdev_priv(dev);
  
@@ -121,7 +122,7 @@ index 284a22154b4e..c4f5602308ed 100644
  	connected = (tunnel->parms.iph.daddr != 0);
  
 diff --git a/net/ipv4/ip_vti.c b/net/ipv4/ip_vti.c
-index de31b302d69c..d7b43e700023 100644
+index f38cb21d773d..7f56944b020f 100644
 --- a/net/ipv4/ip_vti.c
 +++ b/net/ipv4/ip_vti.c
 @@ -241,6 +241,9 @@ static netdev_tx_t vti_tunnel_xmit(struct sk_buff *skb, struct net_device *dev)
@@ -157,10 +158,10 @@ index de31b302d69c..d7b43e700023 100644
  
  static int vti4_err(struct sk_buff *skb, u32 info)
 diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index 229e55c99021..09d0826742f8 100644
+index 7ec997fcbc43..7430545395a1 100644
 --- a/net/ipv6/ip6_gre.c
 +++ b/net/ipv6/ip6_gre.c
-@@ -881,6 +881,9 @@ static netdev_tx_t ip6gre_tunnel_xmit(struct sk_buff *skb,
+@@ -897,6 +897,9 @@ static netdev_tx_t ip6gre_tunnel_xmit(struct sk_buff *skb,
  	struct net_device_stats *stats = &t->dev->stats;
  	int ret;
  
@@ -170,7 +171,7 @@ index 229e55c99021..09d0826742f8 100644
  	if (!ip6_tnl_xmit_ctl(t, &t->parms.laddr, &t->parms.raddr))
  		goto tx_err;
  
-@@ -923,6 +926,9 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+@@ -939,6 +942,9 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
  	int nhoff;
  	int thoff;
  
@@ -180,7 +181,7 @@ index 229e55c99021..09d0826742f8 100644
  	if (!ip6_tnl_xmit_ctl(t, &t->parms.laddr, &t->parms.raddr))
  		goto tx_err;
  
-@@ -995,8 +1001,6 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+@@ -1009,8 +1015,6 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
  			goto tx_err;
  		}
  	} else {
@@ -189,7 +190,7 @@ index 229e55c99021..09d0826742f8 100644
  		switch (skb->protocol) {
  		case htons(ETH_P_IP):
  			memset(&(IPCB(skb)->opt), 0, sizeof(IPCB(skb)->opt));
-@@ -1004,7 +1008,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+@@ -1018,7 +1022,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
  						 &dsfield, &encap_limit);
  			break;
  		case htons(ETH_P_IPV6):
@@ -199,10 +200,10 @@ index 229e55c99021..09d0826742f8 100644
  			if (prepare_ip6gre_xmit_ipv6(skb, dev, &fl6,
  						     &dsfield, &encap_limit))
 diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
-index 99179b9c8384..0c6403cf8b52 100644
+index e9a7d2cba86e..88a326481b44 100644
 --- a/net/ipv6/ip6_tunnel.c
 +++ b/net/ipv6/ip6_tunnel.c
-@@ -1243,10 +1243,6 @@ ip4ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev)
+@@ -1236,10 +1236,6 @@ ip4ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev)
  	u8 tproto;
  	int err;
  
@@ -213,7 +214,7 @@ index 99179b9c8384..0c6403cf8b52 100644
  	iph = ip_hdr(skb);
  	memset(&(IPCB(skb)->opt), 0, sizeof(IPCB(skb)->opt));
  
-@@ -1321,9 +1317,6 @@ ip6ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev)
+@@ -1313,9 +1309,6 @@ ip6ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev)
  	u8 tproto;
  	int err;
  
@@ -223,7 +224,7 @@ index 99179b9c8384..0c6403cf8b52 100644
  	ipv6h = ipv6_hdr(skb);
  	tproto = READ_ONCE(t->parms.proto);
  	if ((tproto != IPPROTO_IPV6 && tproto != 0) ||
-@@ -1405,6 +1398,9 @@ ip6_tnl_start_xmit(struct sk_buff *skb, struct net_device *dev)
+@@ -1396,6 +1389,9 @@ ip6_tnl_start_xmit(struct sk_buff *skb, struct net_device *dev)
  	struct net_device_stats *stats = &t->dev->stats;
  	int ret;
  
@@ -234,10 +235,10 @@ index 99179b9c8384..0c6403cf8b52 100644
  	case htons(ETH_P_IP):
  		ret = ip4ip6_tnl_xmit(skb, dev);
 diff --git a/net/ipv6/ip6_vti.c b/net/ipv6/ip6_vti.c
-index 706fe42e4928..8b6eefff2f7e 100644
+index 666fd0c3d758..7e019dd2ee57 100644
 --- a/net/ipv6/ip6_vti.c
 +++ b/net/ipv6/ip6_vti.c
-@@ -522,18 +522,18 @@ vti6_tnl_xmit(struct sk_buff *skb, struct net_device *dev)
+@@ -530,18 +530,18 @@ vti6_tnl_xmit(struct sk_buff *skb, struct net_device *dev)
  {
  	struct ip6_tnl *t = netdev_priv(dev);
  	struct net_device_stats *stats = &t->dev->stats;
@@ -261,10 +262,10 @@ index 706fe42e4928..8b6eefff2f7e 100644
  
  		xfrm_decode_session(skb, &fl, AF_INET6);
 diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
-index 8276f1224f16..30337b38274b 100644
+index 7d4bb2a6fa9c..f89a93a90642 100644
 --- a/net/ipv6/ip6mr.c
 +++ b/net/ipv6/ip6mr.c
-@@ -51,6 +51,7 @@
+@@ -50,6 +50,7 @@
  #include <linux/export.h>
  #include <net/ip6_checksum.h>
  #include <linux/netconf.h>
@@ -272,7 +273,7 @@ index 8276f1224f16..30337b38274b 100644
  
  #include <linux/nospec.h>
  
-@@ -599,13 +600,12 @@ static netdev_tx_t reg_vif_xmit(struct sk_buff *skb,
+@@ -592,13 +593,12 @@ static netdev_tx_t reg_vif_xmit(struct sk_buff *skb,
  		.flowi6_iif	= skb->skb_iif ? : LOOPBACK_IFINDEX,
  		.flowi6_mark	= skb->mark,
  	};
@@ -291,7 +292,7 @@ index 8276f1224f16..30337b38274b 100644
  
  	read_lock(&mrt_lock);
  	dev->stats.tx_bytes += skb->len;
-@@ -614,6 +614,11 @@ static netdev_tx_t reg_vif_xmit(struct sk_buff *skb,
+@@ -607,6 +607,11 @@ static netdev_tx_t reg_vif_xmit(struct sk_buff *skb,
  	read_unlock(&mrt_lock);
  	kfree_skb(skb);
  	return NETDEV_TX_OK;
@@ -304,10 +305,10 @@ index 8276f1224f16..30337b38274b 100644
  
  static int reg_vif_get_iflink(const struct net_device *dev)
 diff --git a/net/ipv6/sit.c b/net/ipv6/sit.c
-index 51c9f75f34b9..1e03305c0549 100644
+index e9400ffa7875..eb162bd0e041 100644
 --- a/net/ipv6/sit.c
 +++ b/net/ipv6/sit.c
-@@ -1021,6 +1021,9 @@ tx_error:
+@@ -1021,6 +1021,9 @@ static netdev_tx_t sit_tunnel_xmit__(struct sk_buff *skb,
  static netdev_tx_t sit_tunnel_xmit(struct sk_buff *skb,
  				   struct net_device *dev)
  {

@@ -1,4 +1,4 @@
-From 7bab5e4060f83c2a4dc72e3f40757a9c00ce0d9d Mon Sep 17 00:00:00 2001
+From d35050c214e07d76c60298a9e14dbbdebf008786 Mon Sep 17 00:00:00 2001
 From: Deepa Dinamani <deepa.kernel@gmail.com>
 Date: Thu, 27 Dec 2018 18:55:09 -0800
 Subject: [PATCH] sock: Make sock->sk_stamp thread-safe
@@ -35,6 +35,7 @@ are either through the ioctl or the syscall recvmsg.
 
 Signed-off-by: Deepa Dinamani <deepa.kernel@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/sock.h b/include/net/sock.h
 index 09257f894871..22048563b084 100644

@@ -1,4 +1,4 @@
-From 15ef70e286176165d28b0b8a969b422561a68dfc Mon Sep 17 00:00:00 2001
+From 9354c2586a3691195319fdbea86c55c0f25c4996 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Mon, 10 Dec 2018 11:49:55 -0800
 Subject: [PATCH] tipc: use lock_sock() in tipc_sk_reinit()
@@ -18,12 +18,13 @@ Cc: Ying Xue <ying.xue@windriver.com>
 Cc: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/socket.c b/net/tipc/socket.c
-index b57b1be7252b..e1396fb87779 100644
+index 5ae4c7eb3b94..3d7a69de8caa 100644
 --- a/net/tipc/socket.c
 +++ b/net/tipc/socket.c
-@@ -2724,11 +2724,15 @@ void tipc_sk_reinit(struct net *net)
+@@ -2679,11 +2679,15 @@ void tipc_sk_reinit(struct net *net)
  		rhashtable_walk_start(&iter);
  
  		while ((tsk = rhashtable_walk_next(&iter)) && !IS_ERR(tsk)) {

@@ -1,4 +1,4 @@
-From b391f2d5d36cdb2a4351d742eba2453d3121335e Mon Sep 17 00:00:00 2001
+From 9fc014a589dcb8e80f52a1eb33f10f3889c82809 Mon Sep 17 00:00:00 2001
 From: Mikhail Zaslonko <zaslonko@linux.ibm.com>
 Date: Fri, 21 Dec 2018 14:30:46 -0800
 Subject: [PATCH] mm, memory_hotplug: initialize struct pages for the full
@@ -83,6 +83,7 @@ Cc: Heiko Carstens <heiko.carstens@de.ibm.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
 index 2a600aa53397..bfed2066d79c 100644

@@ -1,4 +1,4 @@
-From d33756dc33ff8263225121b563b0fe3c635a731e Mon Sep 17 00:00:00 2001
+From 62e9f89ca9362a3e0e92f91b31eac1fa32456796 Mon Sep 17 00:00:00 2001
 From: "Allan W. Nielsen" <allan.nielsen@microchip.com>
 Date: Thu, 20 Dec 2018 09:37:17 +0100
 Subject: [PATCH] mscc: Configured MAC entries should be locked.
@@ -15,6 +15,7 @@ Reviewed-by: Steen Hegelund <steen.hegelund@microchip.com>
 Signed-off-by: Steen Hegelund <steen.hegelund@microchip.com>
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mscc/ocelot.c b/drivers/net/ethernet/mscc/ocelot.c
 index 776a8a9be8e3..a6c13a42c197 100644

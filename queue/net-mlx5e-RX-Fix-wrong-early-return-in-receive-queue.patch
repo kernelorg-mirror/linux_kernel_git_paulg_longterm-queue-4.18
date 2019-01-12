@@ -1,4 +1,4 @@
-From 68ad6103b27c608a0546298d04b5f1775e3e23e4 Mon Sep 17 00:00:00 2001
+From 8ae6f97d2d81cf93615da50db9f89f74684089bd Mon Sep 17 00:00:00 2001
 From: Tariq Toukan <tariqt@mellanox.com>
 Date: Sun, 2 Dec 2018 15:45:53 +0200
 Subject: [PATCH] net/mlx5e: RX, Fix wrong early return in receive queue poll
@@ -19,6 +19,7 @@ Fixes: 4b7dfc992514 ("net/mlx5e: Early-return on empty completion queues")
 Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Reviewed-by: Eran Ben Elisha <eranbe@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
 index fb6c72cf70a0..7b97f2bb4484 100644

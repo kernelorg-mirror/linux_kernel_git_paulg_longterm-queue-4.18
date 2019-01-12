@@ -1,4 +1,4 @@
-From 756af9c642329d54f048bac2a62f829b391f6944 Mon Sep 17 00:00:00 2001
+From 37af58291bb8cae576649f46ead7a00ce7e095e6 Mon Sep 17 00:00:00 2001
 From: Tyrel Datwyler <tyreld@linux.vnet.ibm.com>
 Date: Mon, 31 Dec 2018 15:43:01 -0600
 Subject: [PATCH] ibmveth: fix DMA unmap error in ibmveth_xmit_start error path
@@ -32,12 +32,13 @@ This fixes the API misuse by unampping descs[0] with dma_unmap_single.
 Fixes: 6e8ab30ec677 ("ibmveth: Add scatter-gather support")
 Signed-off-by: Tyrel Datwyler <tyreld@linux.vnet.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/ibm/ibmveth.c b/drivers/net/ethernet/ibm/ibmveth.c
-index a4681780a55d..098d8764c0ea 100644
+index 525d8b89187b..91f48c078073 100644
 --- a/drivers/net/ethernet/ibm/ibmveth.c
 +++ b/drivers/net/ethernet/ibm/ibmveth.c
-@@ -1171,11 +1171,15 @@ out:
+@@ -1172,11 +1172,15 @@ static netdev_tx_t ibmveth_start_xmit(struct sk_buff *skb,
  
  map_failed_frags:
  	last = i+1;

@@ -1,4 +1,4 @@
-From ff4dd232ec45a0e45ea69f28f069f2ab22b4908a Mon Sep 17 00:00:00 2001
+From c43bef9ce56b17564d646b8a3ba041e1a3a171ac Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@mips.com>
 Date: Tue, 4 Dec 2018 23:44:12 +0000
 Subject: [PATCH] MIPS: Expand MIPS32 ASIDs to 64 bits
@@ -68,6 +68,7 @@ Cc: Jiwei Sun <jiwei.sun@windriver.com>
 Cc: Yu Huabing <yhb@ruijie.com.cn>
 Cc: stable@vger.kernel.org # 2.6.12+
 Cc: linux-mips@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/include/asm/cpu-info.h b/arch/mips/include/asm/cpu-info.h
 index a41059d47d31..ed7ffe4e63a3 100644
@@ -96,10 +97,10 @@ index 0740be7d5d4a..24d6b42345fb 100644
  	atomic_t fp_mode_switching;
  
 diff --git a/arch/mips/include/asm/mmu_context.h b/arch/mips/include/asm/mmu_context.h
-index 94414561de0e..a589585be21b 100644
+index da2004cef2d5..47cc01d948df 100644
 --- a/arch/mips/include/asm/mmu_context.h
 +++ b/arch/mips/include/asm/mmu_context.h
-@@ -76,14 +76,14 @@ extern unsigned long pgd_current[];
+@@ -75,14 +75,14 @@ extern unsigned long pgd_current[];
   *  All unused by hardware upper bits will be considered
   *  as a software asid extension.
   */
@@ -117,7 +118,7 @@ index 94414561de0e..a589585be21b 100644
  {
  	return ~asid_version_mask(cpu) + 1;
  }
-@@ -102,14 +102,12 @@ static inline void enter_lazy_tlb(struct mm_struct *mm, struct task_struct *tsk)
+@@ -101,14 +101,12 @@ static inline void enter_lazy_tlb(struct mm_struct *mm, struct task_struct *tsk)
  static inline void
  get_new_mmu_context(struct mm_struct *mm, unsigned long cpu)
  {

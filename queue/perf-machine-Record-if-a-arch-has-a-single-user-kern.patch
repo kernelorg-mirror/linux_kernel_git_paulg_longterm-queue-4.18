@@ -1,4 +1,4 @@
-From ec1891afae740be581ecf5abc8bda74c4549203f Mon Sep 17 00:00:00 2001
+From ea4fd0d2cff3063f8f6e7c1187565523f8e9f37c Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Tue, 6 Nov 2018 23:07:10 +0200
 Subject: [PATCH] perf machine: Record if a arch has a single user/kernel
@@ -24,6 +24,7 @@ Cc: stable@vger.kernel.org # 4.19
 Link: http://lkml.kernel.org/r/20181106210712.12098-2-adrian.hunter@intel.com
 [ split from a larger patch ]
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/arch/common.c b/tools/perf/arch/common.c
 index 82657c01a3b8..5f69fd0b745a 100644
@@ -55,7 +56,7 @@ index 2167001b18c5..c298a446d1f6 100644
  
  #endif /* ARCH_PERF_COMMON_H */
 diff --git a/tools/perf/util/machine.h b/tools/perf/util/machine.h
-index d856b85862e2..ca897a73014c 100644
+index 1de7660d93e9..3bef74d76803 100644
 --- a/tools/perf/util/machine.h
 +++ b/tools/perf/util/machine.h
 @@ -42,6 +42,7 @@ struct machine {
@@ -67,7 +68,7 @@ index d856b85862e2..ca897a73014c 100644
  	char		  *mmap_name;
  	struct threads    threads[THREADS__TABLE_SIZE];
 diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
-index 7d2c8ce6cfad..f8eab197f35c 100644
+index 8b9369303561..11086097fc9f 100644
 --- a/tools/perf/util/session.c
 +++ b/tools/perf/util/session.c
 @@ -24,6 +24,7 @@

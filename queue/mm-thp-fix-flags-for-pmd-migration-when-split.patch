@@ -1,4 +1,4 @@
-From 2e83ee1d8694a61d0d95a5b694f2e61e8dde8627 Mon Sep 17 00:00:00 2001
+From c2d82d3a1ac6a934bd65742132b61113fe736c1c Mon Sep 17 00:00:00 2001
 From: Peter Xu <peterx@redhat.com>
 Date: Fri, 21 Dec 2018 14:30:50 -0800
 Subject: [PATCH] mm: thp: fix flags for pmd migration when split
@@ -34,12 +34,13 @@ Cc: Zi Yan <zi.yan@cs.rutgers.edu>
 Cc: <stable@vger.kernel.org>	[4.14+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 5da55b38b1b7..e84a10b0d310 100644
+index eda71c78706b..9a72188fddda 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -2144,23 +2144,25 @@ static void __split_huge_pmd_locked(struct vm_area_struct *vma, pmd_t *pmd,
+@@ -2125,23 +2125,25 @@ static void __split_huge_pmd_locked(struct vm_area_struct *vma, pmd_t *pmd,
  	 */
  	old_pmd = pmdp_invalidate(vma, haddr, pmd);
  

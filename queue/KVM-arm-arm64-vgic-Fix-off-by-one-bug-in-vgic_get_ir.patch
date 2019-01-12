@@ -1,4 +1,4 @@
-From c23b2e6fc4ca346018618266bcabd335c0a8a49e Mon Sep 17 00:00:00 2001
+From 547510b50589b197eec6a546980ced2a35250661 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Wed, 12 Dec 2018 14:11:23 -0600
 Subject: [PATCH] KVM: arm/arm64: vgic: Fix off-by-one bug in vgic_get_irq()
@@ -37,12 +37,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 [dropped the SPI part which was fixed separately]
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/kvm/arm/vgic/vgic.c b/virt/kvm/arm/vgic/vgic.c
-index 8ab0491bcc94..f884a54b2601 100644
+index d1da3166f740..91065d5b9f9b 100644
 --- a/virt/kvm/arm/vgic/vgic.c
 +++ b/virt/kvm/arm/vgic/vgic.c
-@@ -103,7 +103,7 @@ struct vgic_irq *vgic_get_irq(struct kvm *kvm, struct kvm_vcpu *vcpu,
+@@ -109,7 +109,7 @@ struct vgic_irq *vgic_get_irq(struct kvm *kvm, struct kvm_vcpu *vcpu,
  {
  	/* SGIs and PPIs */
  	if (intid <= VGIC_MAX_PRIVATE) {

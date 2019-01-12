@@ -1,4 +1,4 @@
-From 6bd520ab7cf69486ea81fd3cdfd2d5a390ad1100 Mon Sep 17 00:00:00 2001
+From 6e1df7c35fef3798bdd9dd52380e45dd8a3476e7 Mon Sep 17 00:00:00 2001
 From: Yangtao Li <tiny.windzz@gmail.com>
 Date: Tue, 20 Nov 2018 08:38:26 -0500
 Subject: [PATCH] drivers/sbus/char: add of_node_put()
@@ -9,6 +9,7 @@ use of_node_put() to release the refcount.
 
 Signed-off-by: Yangtao Li <tiny.windzz@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/sbus/char/envctrl.c b/drivers/sbus/char/envctrl.c
 index 56e962a01493..b8481927bfe4 100644

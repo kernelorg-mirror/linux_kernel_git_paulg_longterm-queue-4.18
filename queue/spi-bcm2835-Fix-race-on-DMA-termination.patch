@@ -1,4 +1,4 @@
-From e82b0b3828451c1cd331d9f304c6078fcd43b62e Mon Sep 17 00:00:00 2001
+From 43656730aaedc697f260e385139b1a9e9c01a365 Mon Sep 17 00:00:00 2001
 From: Lukas Wunner <lukas@wunner.de>
 Date: Thu, 8 Nov 2018 08:06:10 +0100
 Subject: [PATCH] spi: bcm2835: Fix race on DMA termination
@@ -24,12 +24,13 @@ Cc: Frank Pavlic <f.pavlic@kunbus.de>
 Cc: Martin Sperl <kernel@martin.sperl.org>
 Cc: Noralf Trønnes <noralf@tronnes.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/spi/spi-bcm2835.c b/drivers/spi/spi-bcm2835.c
-index 594e9712ecbc..774161bbcb2e 100644
+index f35cc10772f6..feb921005382 100644
 --- a/drivers/spi/spi-bcm2835.c
 +++ b/drivers/spi/spi-bcm2835.c
-@@ -232,10 +232,9 @@ static void bcm2835_spi_dma_done(void *data)
+@@ -233,10 +233,9 @@ static void bcm2835_spi_dma_done(void *data)
  	 * is called the tx-dma must have finished - can't get to this
  	 * situation otherwise...
  	 */

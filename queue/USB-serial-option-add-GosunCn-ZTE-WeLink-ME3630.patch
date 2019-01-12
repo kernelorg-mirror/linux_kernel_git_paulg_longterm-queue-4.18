@@ -1,4 +1,4 @@
-From 70a7444c550a75584ffcfae95267058817eff6a7 Mon Sep 17 00:00:00 2001
+From 0a7ad8b26f18008f99768e276201a42a904328a2 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?J=C3=B6rgen=20Storvist?= <jorgen.storvist@gmail.com>
 Date: Tue, 11 Dec 2018 18:28:28 +0100
 Subject: [PATCH] USB: serial: option: add GosunCn ZTE WeLink ME3630
@@ -42,9 +42,10 @@ I:  If#= 4 Alt= 1 #EPs= 2 Cls=0a(data ) Sub=00 Prot=00 Driver=cdc_ether
 Signed-off-by: Jörgen Storvist <jorgen.storvist@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/option.c b/drivers/usb/serial/option.c
-index 642624fc75ad..f7b96f15d938 100644
+index e72ad9f81c73..9c2b6e571a14 100644
 --- a/drivers/usb/serial/option.c
 +++ b/drivers/usb/serial/option.c
 @@ -1328,6 +1328,7 @@ static const struct usb_device_id option_ids[] = {

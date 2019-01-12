@@ -1,4 +1,4 @@
-From 10f91c73cc41ceead210a905dbd196398e99c7d2 Mon Sep 17 00:00:00 2001
+From c7fabdd40774ff0d7497f3657b6cafa2c7ca8e56 Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Thu, 15 Nov 2018 11:05:10 -0800
 Subject: [PATCH] Input: hyper-v - fix wakeup from suspend-to-idle
@@ -19,6 +19,7 @@ Acked-by: K. Y. Srinivasan <kys@microsoft.com>
 Acked-by: Jiri Kosina <jkosina@suse.cz>
 Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-hyperv.c b/drivers/hid/hid-hyperv.c
 index 3aa2bb9f0f81..fc1db8c4ff0f 100644

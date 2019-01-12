@@ -1,4 +1,4 @@
-From e9d81a1bc2c48ea9782e3e8b53875f419766ef47 Mon Sep 17 00:00:00 2001
+From 5564e51beafec107dfa9c403e2a7410bd043a05e Mon Sep 17 00:00:00 2001
 From: Tejun Heo <tj@kernel.org>
 Date: Thu, 8 Nov 2018 12:15:15 -0800
 Subject: [PATCH] cgroup: fix CSS_TASK_ITER_PROCS
@@ -60,12 +60,13 @@ Signed-off-by: Tejun Heo <tj@kernel.org>
 Reported-by: "Michael Kerrisk (man-pages)" <mtk.manpages@gmail.com>
 Fixes: 8cfd8147df67 ("cgroup: implement cgroup v2 thread support")
 Cc: stable@vger.kernel.org # v4.14+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index 6aaf5dd5383b..1f84977fab47 100644
+index 6e052c899cab..b980570cee1c 100644
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -4202,20 +4202,25 @@ static void css_task_iter_advance(struct css_task_iter *it)
+@@ -4181,20 +4181,25 @@ static void css_task_iter_advance(struct css_task_iter *it)
  
  	lockdep_assert_held(&css_set_lock);
  repeat:
@@ -102,7 +103,7 @@ index 6aaf5dd5383b..1f84977fab47 100644
  
  	/* if PROCS, skip over tasks which aren't group leaders */
  	if ((it->flags & CSS_TASK_ITER_PROCS) && it->task_pos &&
-@@ -4255,7 +4260,7 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+@@ -4234,7 +4239,7 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
  
  	it->cset_head = it->cset_pos;
  

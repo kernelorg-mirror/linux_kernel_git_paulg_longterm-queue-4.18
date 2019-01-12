@@ -1,4 +1,4 @@
-From 2f20fa8d12e859a03f68bdd81d75830141bc9ac9 Mon Sep 17 00:00:00 2001
+From cf3ad975db52eeca4d964eb01b5540b85656856f Mon Sep 17 00:00:00 2001
 From: Eric Anholt <eric@anholt.net>
 Date: Fri, 28 Sep 2018 16:21:26 -0700
 Subject: [PATCH] drm/v3d: Skip debugfs dumping GCA on platforms without GCA.
@@ -12,9 +12,10 @@ Link: https://patchwork.freedesktop.org/patch/msgid/20180928232126.4332-4-eric@a
 Fixes: 57692c94dcbe ("drm/v3d: Introduce a new DRM driver for Broadcom V3D V3.x+")
 Cc: <stable@vger.kernel.org>
 Reviewed-by: Boris Brezillon <boris.brezillon@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/v3d/v3d_debugfs.c b/drivers/gpu/drm/v3d/v3d_debugfs.c
-index d48008adb085..eb2b2d2f8553 100644
+index 4db62c545748..26470c77eb6e 100644
 --- a/drivers/gpu/drm/v3d/v3d_debugfs.c
 +++ b/drivers/gpu/drm/v3d/v3d_debugfs.c
 @@ -71,10 +71,13 @@ static int v3d_v3d_debugfs_regs(struct seq_file *m, void *unused)

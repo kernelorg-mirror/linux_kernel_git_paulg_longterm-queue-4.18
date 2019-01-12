@@ -1,4 +1,4 @@
-From 0e334db6bb4b1fd1e2d72c1f3d8f004313cd9f94 Mon Sep 17 00:00:00 2001
+From 3f2b2d5fc521f1b6a4eeaed674e68cf3a75cff66 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 17 Dec 2018 13:31:05 +0100
 Subject: [PATCH] posix-timers: Fix division by zero bug
@@ -26,12 +26,13 @@ Cc: stable@vger.kernel.org
 Cc: syzkaller-bugs@googlegroups.com
 Link: http://lkml.kernel.org/r/alpine.DEB.2.21.1812171328050.1880@nanos.tec.linutronix.de
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/time/posix-timers.c b/kernel/time/posix-timers.c
-index bd62b5eeb5a0..31f49ae80f43 100644
+index e475012bff7e..0e17fda5cb8a 100644
 --- a/kernel/time/posix-timers.c
 +++ b/kernel/time/posix-timers.c
-@@ -289,9 +289,6 @@ static void common_hrtimer_rearm(struct k_itimer *timr)
+@@ -298,9 +298,6 @@ static void common_hrtimer_rearm(struct k_itimer *timr)
  {
  	struct hrtimer *timer = &timr->it.real.timer;
  
@@ -41,7 +42,7 @@ index bd62b5eeb5a0..31f49ae80f43 100644
  	timr->it_overrun += hrtimer_forward(timer, timer->base->get_time(),
  					    timr->it_interval);
  	hrtimer_restart(timer);
-@@ -317,7 +314,7 @@ void posixtimer_rearm(struct kernel_siginfo *info)
+@@ -326,7 +323,7 @@ void posixtimer_rearm(struct siginfo *info)
  	if (!timr)
  		return;
  

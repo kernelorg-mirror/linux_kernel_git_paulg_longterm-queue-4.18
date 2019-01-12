@@ -1,4 +1,4 @@
-From cbb49697d5512ce9e61b45ce75d3ee43d7ea5524 Mon Sep 17 00:00:00 2001
+From e1d615b6c0860cf9c183e35c3c84eba3966432e3 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 21 Dec 2018 07:47:51 -0800
 Subject: [PATCH] ipv6: tunnels: fix two use-after-free
@@ -181,9 +181,10 @@ Fixes: ed1efb2aefbb ("ipv6: Add support for IPsec virtual tunnel interfaces")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Cc: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
-index a9d06d4dd057..99179b9c8384 100644
+index 009b508127e6..e9a7d2cba86e 100644
 --- a/net/ipv6/ip6_tunnel.c
 +++ b/net/ipv6/ip6_tunnel.c
 @@ -901,6 +901,7 @@ static int ipxip6_rcv(struct sk_buff *skb, u8 ipproto,
@@ -195,7 +196,7 @@ index a9d06d4dd057..99179b9c8384 100644
  			goto drop;
  		if (iptunnel_pull_header(skb, 0, tpi->proto, false))
 diff --git a/net/ipv6/ip6_vti.c b/net/ipv6/ip6_vti.c
-index eeaf7455d51e..706fe42e4928 100644
+index c31a7c4a9249..666fd0c3d758 100644
 --- a/net/ipv6/ip6_vti.c
 +++ b/net/ipv6/ip6_vti.c
 @@ -318,6 +318,7 @@ static int vti6_rcv(struct sk_buff *skb)

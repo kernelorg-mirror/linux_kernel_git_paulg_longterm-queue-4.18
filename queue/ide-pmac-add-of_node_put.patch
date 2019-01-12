@@ -1,4 +1,4 @@
-From a51921c0db3fd26c4ed83dc0ec5d32988fa02aa5 Mon Sep 17 00:00:00 2001
+From 2d32d1361b3221745370bcdb976b8177eee050db Mon Sep 17 00:00:00 2001
 From: Yangtao Li <tiny.windzz@gmail.com>
 Date: Tue, 20 Nov 2018 08:02:49 -0500
 Subject: [PATCH] ide: pmac: add of_node_put()
@@ -9,6 +9,7 @@ use of_node_put() to release the refcount.
 
 Signed-off-by: Yangtao Li <tiny.windzz@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/ide/pmac.c b/drivers/ide/pmac.c
 index c5b902b86b44..203ed4adc04a 100644

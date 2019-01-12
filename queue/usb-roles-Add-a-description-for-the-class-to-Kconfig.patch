@@ -1,4 +1,4 @@
-From c3788cd9963eb2e77de3c24142fb7c67b61f1a26 Mon Sep 17 00:00:00 2001
+From abcade0313e3b313602698d807d9667d83e465c8 Mon Sep 17 00:00:00 2001
 From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Date: Wed, 12 Dec 2018 20:13:55 +0300
 Subject: [PATCH] usb: roles: Add a description for the class to Kconfig
@@ -26,6 +26,7 @@ Fixes: f6fb9ec02be1 ("usb: roles: Add Intel xHCI USB role switch driver")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/Kconfig b/drivers/usb/Kconfig
 index 987fc5ba6321..70e6c956c23c 100644

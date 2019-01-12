@@ -1,4 +1,4 @@
-From 11a64a05dc649815670b1be9fe63d205cb076401 Mon Sep 17 00:00:00 2001
+From 5bdd58c17913cc2e97064fea48a658419e14b589 Mon Sep 17 00:00:00 2001
 From: Ben Hutchings <ben@decadent.org.uk>
 Date: Sun, 11 Nov 2018 18:45:24 +0000
 Subject: [PATCH] perf pmu: Suppress potential format-truncation warning
@@ -28,9 +28,10 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: stable@vger.kernel.org
 Link: http://lkml.kernel.org/r/20181111184524.fux4taownc6ndbx6@decadent.org.uk
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
-index 7e49baad304d..7348eea0248f 100644
+index 0b88ec9381e7..1366c1af4105 100644
 --- a/tools/perf/util/pmu.c
 +++ b/tools/perf/util/pmu.c
 @@ -145,7 +145,7 @@ static int perf_pmu__parse_scale(struct perf_pmu_alias *alias, char *dir, char *

@@ -1,4 +1,4 @@
-From a0741ba40a009f97c019ae7541dc61c1fdf41efb Mon Sep 17 00:00:00 2001
+From d1ef06d8916c567f797f95b0730f81507d69ff0d Mon Sep 17 00:00:00 2001
 From: Ulf Hansson <ulf.hansson@linaro.org>
 Date: Mon, 10 Dec 2018 17:52:36 +0100
 Subject: [PATCH] mmc: core: Reset HPI enabled state during re-init and in case
@@ -14,12 +14,13 @@ even if's not enabled. Let's fix this!
 Fixes: eb0d8f135b67 ("mmc: core: support HPI send command")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/core/mmc.c b/drivers/mmc/core/mmc.c
-index bc1bd2c25613..f0e8e39a7938 100644
+index 4466f5de54d4..8f9f168053e9 100644
 --- a/drivers/mmc/core/mmc.c
 +++ b/drivers/mmc/core/mmc.c
-@@ -1782,9 +1782,11 @@ static int mmc_init_card(struct mmc_host *host, u32 ocr,
+@@ -1768,9 +1768,11 @@ static int mmc_init_card(struct mmc_host *host, u32 ocr,
  		if (err) {
  			pr_warn("%s: Enabling HPI failed\n",
  				mmc_hostname(card->host));

@@ -1,4 +1,4 @@
-From 202700e30740c6568b5a6943662f3829566dd533 Mon Sep 17 00:00:00 2001
+From db1b8e3a4c96d54d4c031bd49aca5cf5385292fe Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 2 Jan 2019 04:24:20 -0800
 Subject: [PATCH] net/hamradio/6pack: use mod_timer() to rearm timers
@@ -46,12 +46,13 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Cc: Andreas Koensgen <ajk@comnets.uni-bremen.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/hamradio/6pack.c b/drivers/net/hamradio/6pack.c
-index 28c749980359..a19868cba48c 100644
+index 32f49c4ce457..5efadbac8bea 100644
 --- a/drivers/net/hamradio/6pack.c
 +++ b/drivers/net/hamradio/6pack.c
-@@ -523,10 +523,7 @@ static void resync_tnc(struct timer_list *t)
+@@ -524,10 +524,7 @@ static void resync_tnc(struct timer_list *t)
  
  
  	/* Start resync timer again -- the TNC might be still absent */
@@ -63,7 +64,7 @@ index 28c749980359..a19868cba48c 100644
  }
  
  static inline int tnc_init(struct sixpack *sp)
-@@ -537,9 +534,7 @@ static inline int tnc_init(struct sixpack *sp)
+@@ -538,9 +535,7 @@ static inline int tnc_init(struct sixpack *sp)
  
  	sp->tty->ops->write(sp->tty, &inbyte, 1);
  
@@ -74,7 +75,7 @@ index 28c749980359..a19868cba48c 100644
  
  	return 0;
  }
-@@ -897,11 +892,8 @@ static void decode_prio_command(struct sixpack *sp, unsigned char cmd)
+@@ -920,11 +915,8 @@ static void decode_prio_command(struct sixpack *sp, unsigned char cmd)
          /* if the state byte has been received, the TNC is present,
             so the resync timer can be reset. */
  

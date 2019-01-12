@@ -1,4 +1,4 @@
-From 1b603f9e4313348608f256b564ed6e3d9e67f377 Mon Sep 17 00:00:00 2001
+From ab658bc2bde8addd6f0fdfe66b197a055441b02c Mon Sep 17 00:00:00 2001
 From: Saeed Mahameed <saeedm@mellanox.com>
 Date: Sun, 2 Dec 2018 14:34:37 +0200
 Subject: [PATCH] net/mlx4_en: Fix build break when CONFIG_INET is off
@@ -24,6 +24,7 @@ _u8 ipproto = iph->protocol;
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/Kconfig b/drivers/net/ethernet/mellanox/mlx4/Kconfig
 index 36054e6fb9d3..f200b8c420d5 100644

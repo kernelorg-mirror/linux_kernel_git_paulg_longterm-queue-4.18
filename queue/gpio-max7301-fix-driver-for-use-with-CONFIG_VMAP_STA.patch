@@ -1,4 +1,4 @@
-From abf221d2f51b8ce7b9959a8953f880a8b0a1400d Mon Sep 17 00:00:00 2001
+From c7a59dae6f95144dead3cfc6c6b40f84efb89124 Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Fri, 7 Dec 2018 13:07:55 +0000
 Subject: [PATCH] gpio: max7301: fix driver for use with CONFIG_VMAP_STACK
@@ -16,6 +16,7 @@ Fixes: 0c36ec314735 ("gpio: gpio driver for max7301 SPI GPIO expander")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-max7301.c b/drivers/gpio/gpio-max7301.c
 index 05813fbf3daf..647dfbbc4e1c 100644

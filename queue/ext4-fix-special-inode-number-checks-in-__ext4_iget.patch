@@ -1,4 +1,4 @@
-From 191ce17876c9367819c4b0a25b503c0f6d9054d8 Mon Sep 17 00:00:00 2001
+From 6b83db4a0105741e7ec39d406dba1413ba77d8cd Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Mon, 31 Dec 2018 22:34:31 -0500
 Subject: [PATCH] ext4: fix special inode number checks in __ext4_iget()
@@ -16,12 +16,13 @@ Fixes: 8a363970d1dc ("ext4: avoid declaring fs inconsistent...")
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Reported-by: Dan Carpenter <dan.carpenter@oracle.com>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 165ff331d998..34d7e0703cc6 100644
+index da944fba8c47..5b4be7f827cc 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -4834,7 +4834,7 @@ struct inode *__ext4_iget(struct super_block *sb, unsigned long ino,
+@@ -4766,7 +4766,7 @@ struct inode *__ext4_iget(struct super_block *sb, unsigned long ino,
  	gid_t i_gid;
  	projid_t i_projid;
  

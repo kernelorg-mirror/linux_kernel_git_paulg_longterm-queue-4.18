@@ -1,4 +1,4 @@
-From 8531f0587f5c9e1a74cd9543a97617349f5e0706 Mon Sep 17 00:00:00 2001
+From 2595eb07cb8b7f33419d7716ae7502efc199c5c6 Mon Sep 17 00:00:00 2001
 From: Abhinav Kumar <abhinavk@codeaurora.org>
 Date: Thu, 14 Jun 2018 21:01:10 -0700
 Subject: [PATCH] drm/msm/dsi: configure VCO rate for 10nm PLL driver
@@ -14,9 +14,10 @@ the 10nm PLL driver.
 Signed-off-by: Abhinav Kumar <abhinavk@codeaurora.org>
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
 Signed-off-by: Rob Clark <robdclark@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/msm/dsi/pll/dsi_pll_10nm.c b/drivers/gpu/drm/msm/dsi/pll/dsi_pll_10nm.c
-index 4c03f0b7343e..41bec570c518 100644
+index c4c37a7df637..fb485cbfefe0 100644
 --- a/drivers/gpu/drm/msm/dsi/pll/dsi_pll_10nm.c
 +++ b/drivers/gpu/drm/msm/dsi/pll/dsi_pll_10nm.c
 @@ -39,6 +39,8 @@

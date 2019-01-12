@@ -1,4 +1,4 @@
-From d9f5b7f5dd0fa74a89de5a7ac1e26366f211ccee Mon Sep 17 00:00:00 2001
+From bcb1bdc7b3073d6200f1ec52754e07be6c831ad2 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Mon, 3 Dec 2018 17:50:55 +0300
 Subject: [PATCH] clk: mvebu: Off by one bugs in cp110_of_clk_get()
@@ -19,12 +19,13 @@ CP110_MAX_CORE_CLOCKS + CP110_MAX_GATABLE_CLOCKS.
 Fixes: d3da3eaef7f4 ("clk: mvebu: new driver for Armada CP110 system controller")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/mvebu/cp110-system-controller.c b/drivers/clk/mvebu/cp110-system-controller.c
-index 9781b1bf5998..9235a331b588 100644
+index 75bf7b8f282f..0153c76d4a20 100644
 --- a/drivers/clk/mvebu/cp110-system-controller.c
 +++ b/drivers/clk/mvebu/cp110-system-controller.c
-@@ -200,11 +200,11 @@ static struct clk_hw *cp110_of_clk_get(struct of_phandle_args *clkspec,
+@@ -202,11 +202,11 @@ static struct clk_hw *cp110_of_clk_get(struct of_phandle_args *clkspec,
  	unsigned int idx = clkspec->args[1];
  
  	if (type == CP110_CLK_TYPE_CORE) {

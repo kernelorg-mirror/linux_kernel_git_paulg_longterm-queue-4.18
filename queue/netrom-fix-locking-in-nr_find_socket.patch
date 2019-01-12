@@ -1,4 +1,4 @@
-From 7314f5480f3e37e570104dc5e0f28823ef849e72 Mon Sep 17 00:00:00 2001
+From 5958a7500724aedb4f61d2c1751e9dd82ba980c5 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Sat, 29 Dec 2018 13:56:38 -0800
 Subject: [PATCH] netrom: fix locking in nr_find_socket()
@@ -16,6 +16,7 @@ list, and lock it later only when needed.
 Reported-and-tested-by: syzbot+f621cda8b7e598908efa@syzkaller.appspotmail.com
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netrom/af_netrom.c b/net/netrom/af_netrom.c
 index 03f37c4e64fe..1d3144d19903 100644

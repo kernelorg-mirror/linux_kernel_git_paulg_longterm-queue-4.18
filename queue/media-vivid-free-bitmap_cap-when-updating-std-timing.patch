@@ -1,4 +1,4 @@
-From 560ccb75c2caa6b1039dec1a53cd2ef526f5bf03 Mon Sep 17 00:00:00 2001
+From be1e3716ac96aa68d516996eda967f5ecee61bce Mon Sep 17 00:00:00 2001
 From: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Date: Fri, 9 Nov 2018 08:37:44 -0500
 Subject: [PATCH] media: vivid: free bitmap_cap when updating std/timings/etc.
@@ -12,12 +12,13 @@ Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Reported-by: syzbot+0cc8e3cc63ca373722c6@syzkaller.appspotmail.com
 Cc: <stable@vger.kernel.org>      # for v3.18 and up
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/vivid/vivid-vid-cap.c b/drivers/media/platform/vivid/vivid-vid-cap.c
-index 8213297ee9dc..a1ed5fdabc75 100644
+index 1599159f2574..baa7c83ee6e0 100644
 --- a/drivers/media/platform/vivid/vivid-vid-cap.c
 +++ b/drivers/media/platform/vivid/vivid-vid-cap.c
-@@ -451,6 +451,8 @@ void vivid_update_format_cap(struct vivid_dev *dev, bool keep_controls)
+@@ -438,6 +438,8 @@ void vivid_update_format_cap(struct vivid_dev *dev, bool keep_controls)
  		tpg_s_rgb_range(&dev->tpg, v4l2_ctrl_g_ctrl(dev->rgb_range_cap));
  		break;
  	}

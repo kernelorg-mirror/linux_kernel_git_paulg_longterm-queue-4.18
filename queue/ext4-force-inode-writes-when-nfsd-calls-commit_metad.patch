@@ -1,4 +1,4 @@
-From fde872682e175743e0c3ef939c89e3c6008a1529 Mon Sep 17 00:00:00 2001
+From a59182d4a6a287b36c72bf27181757f356a4265f Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Wed, 19 Dec 2018 14:07:58 -0500
 Subject: [PATCH] ext4: force inode writes when nfsd calls commit_metadata()
@@ -19,12 +19,13 @@ calls ext4_write_inode() directly.
 Google-Bug-Id: 121195940
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index fc9071081600..d6c142d73d99 100644
+index 443fe8342a8f..56104639fc51 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
-@@ -1202,6 +1202,16 @@ static struct dentry *ext4_fh_to_parent(struct super_block *sb, struct fid *fid,
+@@ -1183,6 +1183,16 @@ static struct dentry *ext4_fh_to_parent(struct super_block *sb, struct fid *fid,
  				    ext4_nfs_get_inode);
  }
  
@@ -41,7 +42,7 @@ index fc9071081600..d6c142d73d99 100644
  /*
   * Try to release metadata pages (indirect blocks, directories) which are
   * mapped via the block device.  Since these pages could have journal heads
-@@ -1406,6 +1416,7 @@ static const struct export_operations ext4_export_ops = {
+@@ -1387,6 +1397,7 @@ static const struct export_operations ext4_export_ops = {
  	.fh_to_dentry = ext4_fh_to_dentry,
  	.fh_to_parent = ext4_fh_to_parent,
  	.get_parent = ext4_get_parent,
@@ -50,10 +51,10 @@ index fc9071081600..d6c142d73d99 100644
  
  enum {
 diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
-index 698e0d8a5ca4..d68e9e536814 100644
+index 0e31eb136c57..0dfb174f707e 100644
 --- a/include/trace/events/ext4.h
 +++ b/include/trace/events/ext4.h
-@@ -226,6 +226,26 @@ TRACE_EVENT(ext4_drop_inode,
+@@ -225,6 +225,26 @@ TRACE_EVENT(ext4_drop_inode,
  		  (unsigned long) __entry->ino, __entry->drop)
  );
  

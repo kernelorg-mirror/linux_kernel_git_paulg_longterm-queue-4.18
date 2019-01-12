@@ -1,4 +1,4 @@
-From fd9470588a8a33ede6b48ca0f9459cc41fbd1d83 Mon Sep 17 00:00:00 2001
+From f606a3349447801dfb32233f73599db57a2eeafc Mon Sep 17 00:00:00 2001
 From: James Zhu <James.Zhu@amd.com>
 Date: Mon, 3 Dec 2018 22:04:28 -0500
 Subject: [PATCH] drm/amdgpu/vcn: Update vcn.cur_state during suspend
@@ -11,6 +11,7 @@ to keep adev->vcn.cur_state update. It will fix VCN S3 hung issue.
 Signed-off-by: James Zhu <James.Zhu@amd.com>
 Reviewed-by: Leo Liu <leo.liu@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c
 index 700119168067..033b8cc48d3b 100644

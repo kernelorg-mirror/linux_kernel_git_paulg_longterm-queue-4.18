@@ -1,4 +1,4 @@
-From be6821f82c3cc36e026f5afd10249988852b35ea Mon Sep 17 00:00:00 2001
+From 81e679d9f12722bb08346ba23544ad613da2051b Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Tue, 11 Dec 2018 10:19:45 +0000
 Subject: [PATCH] Btrfs: send, fix race with transaction commits that create
@@ -89,12 +89,13 @@ CC: stable@vger.kernel.org # 4.4.x: f9ddfd0592a: Btrfs: remove unused check of s
 CC: stable@vger.kernel.org # 4.4.x
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/ctree.c b/fs/btrfs/ctree.c
-index 72745235896f..4252e89df6ae 100644
+index 4a7ae216977d..03b49d147410 100644
 --- a/fs/btrfs/ctree.c
 +++ b/fs/btrfs/ctree.c
-@@ -2587,14 +2587,27 @@ static struct extent_buffer *btrfs_search_slot_get_root(struct btrfs_root *root,
+@@ -2628,14 +2628,27 @@ static struct extent_buffer *btrfs_search_slot_get_root(struct btrfs_root *root,
  	root_lock = BTRFS_READ_LOCK;
  
  	if (p->search_commit_root) {
@@ -128,7 +129,7 @@ index 72745235896f..4252e89df6ae 100644
  		/*
  		 * Ensure that all callers have set skip_locking when
  		 * p->search_commit_root = 1.
-@@ -2720,6 +2733,10 @@ int btrfs_search_slot(struct btrfs_trans_handle *trans, struct btrfs_root *root,
+@@ -2761,6 +2774,10 @@ int btrfs_search_slot(struct btrfs_trans_handle *trans, struct btrfs_root *root,
  again:
  	prev_cmp = -1;
  	b = btrfs_search_slot_get_root(root, p, write_lock_level);

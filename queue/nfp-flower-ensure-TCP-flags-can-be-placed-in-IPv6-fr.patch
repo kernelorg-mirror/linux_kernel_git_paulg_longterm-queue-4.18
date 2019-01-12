@@ -1,4 +1,4 @@
-From 290974d434783624c13a9530a23c45f9c5ffe018 Mon Sep 17 00:00:00 2001
+From ff0dc8ae8407c1a1ec9da0aeb6353207522f45b7 Mon Sep 17 00:00:00 2001
 From: Pieter Jansen van Vuuren <pieter.jansenvanvuuren@netronome.com>
 Date: Mon, 10 Dec 2018 15:03:43 -0800
 Subject: [PATCH] nfp: flower: ensure TCP flags can be placed in IPv6 frame
@@ -14,12 +14,13 @@ Fixes: 07e1671cfca5 ("nfp: flower: refactor shared ip header in match offload")
 Signed-off-by: Pieter Jansen van Vuuren <pieter.jansenvanvuuren@netronome.com>
 Reviewed-by: Jakub Kicinski <jakub.kicinski@netronome.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/netronome/nfp/flower/offload.c b/drivers/net/ethernet/netronome/nfp/flower/offload.c
-index 2f49eb75f3cc..67e576fe7fc0 100644
+index 525057bee0ed..e3e82b11af08 100644
 --- a/drivers/net/ethernet/netronome/nfp/flower/offload.c
 +++ b/drivers/net/ethernet/netronome/nfp/flower/offload.c
-@@ -345,13 +345,29 @@ nfp_flower_calculate_key_layers(struct nfp_app *app,
+@@ -324,13 +324,29 @@ nfp_flower_calculate_key_layers(struct nfp_app *app,
  		    !(tcp_flags & (TCPHDR_FIN | TCPHDR_SYN | TCPHDR_RST)))
  			return -EOPNOTSUPP;
  

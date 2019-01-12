@@ -1,4 +1,4 @@
-From e1e71e201703500f708bdeaf64660a2a178cb6a0 Mon Sep 17 00:00:00 2001
+From 75f7379e82240cd5e8d60c1da2ab1e7a1d252b2e Mon Sep 17 00:00:00 2001
 From: Greg Kurz <groug@kaod.org>
 Date: Sun, 16 Dec 2018 22:28:50 +0100
 Subject: [PATCH] ocxl: Fix endiannes bug in ocxl_link_update_pe()
@@ -18,12 +18,13 @@ Cc: stable@vger.kernel.org      # v4.18
 Signed-off-by: Greg Kurz <groug@kaod.org>
 Acked-by: Andrew Donnellan <andrew.donnellan@au1.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/ocxl/link.c b/drivers/misc/ocxl/link.c
-index 31695a078485..646d16450066 100644
+index a963b0a4a3c5..3317226dd5c3 100644
 --- a/drivers/misc/ocxl/link.c
 +++ b/drivers/misc/ocxl/link.c
-@@ -566,7 +566,7 @@ int ocxl_link_update_pe(void *link_handle, int pasid, __u16 tid)
+@@ -565,7 +565,7 @@ int ocxl_link_update_pe(void *link_handle, int pasid, __u16 tid)
  
  	mutex_lock(&spa->spa_lock);
  

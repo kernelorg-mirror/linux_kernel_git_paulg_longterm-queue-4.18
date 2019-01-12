@@ -1,4 +1,4 @@
-From 8d503f206c336677954160ac62f0c7d9c219cd89 Mon Sep 17 00:00:00 2001
+From 912626be1279e2a37c1a3c85d61a18d7d11ef81e Mon Sep 17 00:00:00 2001
 From: Scott Chen <scott@labau.com.tw>
 Date: Thu, 13 Dec 2018 06:01:47 -0500
 Subject: [PATCH] USB: serial: pl2303: add ids for Hewlett-Packard HP POS pole
@@ -16,9 +16,10 @@ LM940:   03f0:5039
 Signed-off-by: Scott Chen <scott@labau.com.tw>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/pl2303.c b/drivers/usb/serial/pl2303.c
-index a4e0d13fc121..98e7a5df0f6d 100644
+index e41f725ac7aa..d5b38f096698 100644
 --- a/drivers/usb/serial/pl2303.c
 +++ b/drivers/usb/serial/pl2303.c
 @@ -91,9 +91,14 @@ static const struct usb_device_id id_table[] = {
