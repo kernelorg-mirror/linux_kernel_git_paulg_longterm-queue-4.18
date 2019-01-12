@@ -164,12 +164,7 @@ platform-msi-Free-descriptors-in-platform_msi_domain.patch
 drm-v3d-Skip-debugfs-dumping-GCA-on-platforms-withou.patch
 DRM-UDL-get-rid-of-useless-vblank-initialization.patch
 clocksource-drivers-arc_timer-Utilize-generic-sched_.patch
-perf-machine-Record-if-a-arch-has-a-single-user-kern.patch
-perf-thread-Add-fallback-functions-for-cases-where-c.patch
-perf-tools-Use-fallback-for-sample_addr_correlates_s.patch
-perf-script-Use-fallbacks-for-branch-stacks.patch
 perf-pmu-Suppress-potential-format-truncation-warnin.patch
-perf-env-Also-consider-env-arch-NULL-as-local-operat.patch
 ocxl-Fix-endiannes-bug-in-ocxl_link_update_pe.patch
 ocxl-Fix-endiannes-bug-in-read_afu_name.patch
 ext4-add-ext4_sb_bread-to-disambiguate-ENOMEM-cases.patch
