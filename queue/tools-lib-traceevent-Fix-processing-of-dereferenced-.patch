@@ -1,4 +1,4 @@
-From f024cf085c423bac7512479f45c34ee9a24af7ce Mon Sep 17 00:00:00 2001
+From 52f746208db740a4bbed1b52d53cb2d02b8c731a Mon Sep 17 00:00:00 2001
 From: "Steven Rostedt (VMware)" <rostedt@goodmis.org>
 Date: Mon, 10 Dec 2018 13:45:22 -0500
 Subject: [PATCH] tools lib traceevent: Fix processing of dereferenced args in
@@ -21,12 +21,12 @@ Link: http://lkml.kernel.org/r/20181210134522.3f71e2ca@gandalf.local.home
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 
 diff --git a/tools/lib/traceevent/event-parse.c b/tools/lib/traceevent/event-parse.c
-index a5ed291b8a9f..69a96e39f0ab 100644
+index e5f2acbb70cc..57dd6a9adc32 100644
 --- a/tools/lib/traceevent/event-parse.c
 +++ b/tools/lib/traceevent/event-parse.c
-@@ -4973,6 +4973,7 @@ static void pretty_print(struct trace_seq *s, void *data, int size, struct tep_e
+@@ -4982,6 +4982,7 @@ static void pretty_print(struct trace_seq *s, void *data, int size, struct event
  
- 				if (arg->type == TEP_PRINT_BSTRING) {
+ 				if (arg->type == PRINT_BSTRING) {
  					trace_seq_puts(s, arg->string.string);
 +					arg = arg->next;
  					break;
