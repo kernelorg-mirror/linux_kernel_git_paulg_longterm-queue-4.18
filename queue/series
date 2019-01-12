@@ -199,4 +199,3 @@ btrfs-run-delayed-items-before-dropping-the-snapshot.patch
 Btrfs-send-fix-race-with-transaction-commits-that-cr.patch
 brcmfmac-fix-roamoff-1-modparam.patch
 brcmfmac-Fix-out-of-bounds-memory-access-during-fw-l.patch
-powerpc-tm-Unset-MSR-TS-if-not-recheckpointing.patch
