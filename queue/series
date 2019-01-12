@@ -1,5 +1,6 @@
 locking-qspinlock-Re-order-code.patch
 locking-qspinlock-x86-Provide-liveness-guarantee.patch
+x86-qspinlock-Fix-compile-error.patch
 IB-hfi1-Remove-race-conditions-in-user_sdma-send-pat.patch
 mac80211_hwsim-fix-module-init-error-paths-for-netli.patch
 Input-hyper-v-fix-wakeup-from-suspend-to-idle.patch
@@ -180,6 +181,7 @@ ext4-include-terminating-u32-in-size-of-xattr-entrie.patch
 ext4-avoid-declaring-fs-inconsistent-due-to-invalid-.patch
 ext4-force-inode-writes-when-nfsd-calls-commit_metad.patch
 ext4-check-for-shutdown-and-r-o-file-system-in-ext4_.patch
+ext4-fix-special-inode-number-checks-in-__ext4_iget.patch
 spi-bcm2835-Fix-race-on-DMA-termination.patch
 spi-bcm2835-Fix-book-keeping-of-DMA-termination.patch
 spi-bcm2835-Avoid-finishing-transfer-prematurely-in-.patch
