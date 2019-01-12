@@ -217,9 +217,7 @@ MIPS-Ensure-pmd_present-returns-false-after-pmd_mkno.patch
 MIPS-Align-kernel-load-address-to-64KB.patch
 MIPS-Expand-MIPS32-ASIDs-to-64-bits.patch
 MIPS-OCTEON-mark-RGMII-interface-disabled-on-OCTEON-.patch
-MIPS-Fix-a-R10000_LLSC_WAR-logic-in-atomic.h.patch
 CIFS-Fix-error-mapping-for-SMB2_LOCK-command-which-c.patch
-smb3-fix-large-reads-on-encrypted-connections.patch
 arm64-KVM-Avoid-setting-the-upper-32-bits-of-VTCR_EL.patch
 arm-arm64-KVM-vgic-Force-VM-halt-when-changing-the-a.patch
 ARM-dts-exynos-Specify-I2S-assigned-clocks-in-proper.patch
@@ -230,7 +228,6 @@ KVM-arm-arm64-vgic-v2-Set-active_source-to-0-when-re.patch
 KVM-arm-arm64-vgic-Fix-off-by-one-bug-in-vgic_get_ir.patch
 iommu-arm-smmu-v3-Fix-big-endian-CMD_SYNC-writes.patch
 arm64-compat-Avoid-sending-SIGILL-for-unallocated-sy.patch
-tpm-tpm_try_transmit-refactor-error-flow.patch
 tpm-tpm_i2c_nuvoton-use-correct-command-duration-for.patch
 spi-bcm2835-Unbreak-the-build-of-esoteric-configs.patch
 MIPS-Only-include-mmzone.h-when-CONFIG_NEED_MULTIPLE.patch
