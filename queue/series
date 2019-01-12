@@ -201,7 +201,6 @@ btrfs-run-delayed-items-before-dropping-the-snapshot.patch
 Btrfs-send-fix-race-with-transaction-commits-that-cr.patch
 brcmfmac-fix-roamoff-1-modparam.patch
 brcmfmac-Fix-out-of-bounds-memory-access-during-fw-l.patch
-f2fs-read-page-index-before-freeing.patch
 f2fs-fix-validation-of-the-block-count-in-sanity_che.patch
 f2fs-sanity-check-of-xattr-entry-size.patch
 serial-uartps-Fix-interrupt-mask-issue-to-handle-the.patch
