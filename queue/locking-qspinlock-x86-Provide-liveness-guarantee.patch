@@ -1,7 +1,7 @@
-From ebda9c0f20ee3152eb7e24e4ea8d30f042e499d6 Mon Sep 17 00:00:00 2001
+From 1c36ac887e60b212264cddc8465f427686009f67 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Tue, 18 Dec 2018 18:48:28 +0100
-Subject: locking/qspinlock, x86: Provide liveness guarantee
+Subject: [PATCH] locking/qspinlock, x86: Provide liveness guarantee
 
 commit 7aa54be2976550f17c11a1c3e3630002dea39303 upstream.
 
@@ -73,10 +73,8 @@ Signed-off-by: Ingo Molnar <mingo@kernel.org>
 [bigeasy: GEN_BINARY_RMWcc macro redo]
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- arch/x86/include/asm/qspinlock.h | 21 +++++++++++++++++++++
- kernel/locking/qspinlock.c       | 17 ++++++++++++++++-
- 2 files changed, 37 insertions(+), 1 deletion(-)
+[PG: borrow 4.19.x backport, not needing 288e4521f0f6 or b987ffc18fb3.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/qspinlock.h b/arch/x86/include/asm/qspinlock.h
 index 3e70bed8a978..055c60a05756 100644
@@ -117,11 +115,10 @@ diff --git a/kernel/locking/qspinlock.c b/kernel/locking/qspinlock.c
 index ec343276f975..edd75e0c7d96 100644
 --- a/kernel/locking/qspinlock.c
 +++ b/kernel/locking/qspinlock.c
-@@ -231,6 +231,20 @@ static __always_inline u32 xchg_tail(struct qspinlock *lock, u32 tail)
- }
+@@ -232,6 +232,20 @@ static __always_inline u32 xchg_tail(struct qspinlock *lock, u32 tail)
  #endif /* _Q_PENDING_BITS == 8 */
  
-+/**
+ /**
 + * queued_fetch_set_pending_acquire - fetch the whole lock value and set pending
 + * @lock : Pointer to queued spinlock structure
 + * Return: The previous lock value
@@ -135,9 +132,10 @@ index ec343276f975..edd75e0c7d96 100644
 +}
 +#endif
 +
- /**
++/**
   * set_locked - Set the lock bit and own the lock
   * @lock: Pointer to queued spinlock structure
+  *
 @@ -329,7 +343,8 @@ void queued_spin_lock_slowpath(struct qspinlock *lock, u32 val)
  	 * 0,0,0 -> 0,0,1 ; trylock
  	 * 0,0,1 -> 0,1,1 ; pending
@@ -149,5 +147,5 @@ index ec343276f975..edd75e0c7d96 100644
  	 * If we observe any contention; undo and queue.
  	 */
 -- 
-2.19.1
+2.7.4
 

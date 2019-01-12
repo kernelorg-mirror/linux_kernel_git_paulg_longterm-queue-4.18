@@ -1,6 +1,5 @@
 locking-qspinlock-Re-order-code.patch
 locking-qspinlock-x86-Provide-liveness-guarantee.patch
-x86-qspinlock-Fix-compile-error.patch
 IB-hfi1-Remove-race-conditions-in-user_sdma-send-pat.patch
 mac80211_hwsim-fix-module-init-error-paths-for-netli.patch
 Input-hyper-v-fix-wakeup-from-suspend-to-idle.patch
