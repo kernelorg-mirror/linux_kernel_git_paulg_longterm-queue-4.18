@@ -1,7 +1,7 @@
-From aca94a9a7880c5bfb2bfc76acd0846a77596b1ac Mon Sep 17 00:00:00 2001
+From ebda9c0f20ee3152eb7e24e4ea8d30f042e499d6 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
-Date: Wed, 26 Sep 2018 13:01:20 +0200
-Subject: [PATCH] locking/qspinlock, x86: Provide liveness guarantee
+Date: Tue, 18 Dec 2018 18:48:28 +0100
+Subject: locking/qspinlock, x86: Provide liveness guarantee
 
 commit 7aa54be2976550f17c11a1c3e3630002dea39303 upstream.
 
@@ -70,13 +70,19 @@ Cc: longman@redhat.com
 Fixes: 59fb586b4a07 ("locking/qspinlock: Remove unbounded cmpxchg() loop from locking slowpath")
 Link: https://lkml.kernel.org/r/20181003130957.183726335@infradead.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+[bigeasy: GEN_BINARY_RMWcc macro redo]
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ arch/x86/include/asm/qspinlock.h | 21 +++++++++++++++++++++
+ kernel/locking/qspinlock.c       | 17 ++++++++++++++++-
+ 2 files changed, 37 insertions(+), 1 deletion(-)
 
 diff --git a/arch/x86/include/asm/qspinlock.h b/arch/x86/include/asm/qspinlock.h
-index 3e70bed8a978..87623c6b13db 100644
+index 3e70bed8a978..055c60a05756 100644
 --- a/arch/x86/include/asm/qspinlock.h
 +++ b/arch/x86/include/asm/qspinlock.h
-@@ -6,9 +6,24 @@
+@@ -6,9 +6,30 @@
  #include <asm/cpufeature.h>
  #include <asm-generic/qspinlock_types.h>
  #include <asm/paravirt.h>
@@ -85,12 +91,18 @@ index 3e70bed8a978..87623c6b13db 100644
  #define _Q_PENDING_LOOPS	(1 << 9)
  
 +#define queued_fetch_set_pending_acquire queued_fetch_set_pending_acquire
++
++static __always_inline bool __queued_RMW_btsl(struct qspinlock *lock)
++{
++	GEN_BINARY_RMWcc(LOCK_PREFIX "btsl", lock->val.counter,
++			 "I", _Q_PENDING_OFFSET, "%0", c);
++}
++
 +static __always_inline u32 queued_fetch_set_pending_acquire(struct qspinlock *lock)
 +{
 +	u32 val = 0;
 +
-+	if (GEN_BINARY_RMWcc(LOCK_PREFIX "btsl", lock->val.counter, c,
-+			     "I", _Q_PENDING_OFFSET))
++	if (__queued_RMW_btsl(lock))
 +		val |= _Q_PENDING_VAL;
 +
 +	val |= atomic_read(&lock->val) & ~_Q_PENDING_MASK;
@@ -102,13 +114,14 @@ index 3e70bed8a978..87623c6b13db 100644
  extern void native_queued_spin_lock_slowpath(struct qspinlock *lock, u32 val);
  extern void __pv_init_lock_hash(void);
 diff --git a/kernel/locking/qspinlock.c b/kernel/locking/qspinlock.c
-index ec343276f975..be0f20a0e906 100644
+index ec343276f975..edd75e0c7d96 100644
 --- a/kernel/locking/qspinlock.c
 +++ b/kernel/locking/qspinlock.c
-@@ -232,6 +232,20 @@ static __always_inline u32 xchg_tail(struct qspinlock *lock, u32 tail)
+@@ -231,6 +231,20 @@ static __always_inline u32 xchg_tail(struct qspinlock *lock, u32 tail)
+ }
  #endif /* _Q_PENDING_BITS == 8 */
  
- /**
++/**
 + * queued_fetch_set_pending_acquire - fetch the whole lock value and set pending
 + * @lock : Pointer to queued spinlock structure
 + * Return: The previous lock value
@@ -122,19 +135,19 @@ index ec343276f975..be0f20a0e906 100644
 +}
 +#endif
 +
-+/**
+ /**
   * set_locked - Set the lock bit and own the lock
   * @lock: Pointer to queued spinlock structure
-  *
-@@ -329,7 +343,7 @@ void queued_spin_lock_slowpath(struct qspinlock *lock, u32 val)
+@@ -329,7 +343,8 @@ void queued_spin_lock_slowpath(struct qspinlock *lock, u32 val)
  	 * 0,0,0 -> 0,0,1 ; trylock
  	 * 0,0,1 -> 0,1,1 ; pending
  	 */
 -	val = atomic_fetch_or_acquire(_Q_PENDING_VAL, &lock->val);
 +	val = queued_fetch_set_pending_acquire(lock);
++
  	/*
  	 * If we observe any contention; undo and queue.
  	 */
 -- 
-2.7.4
+2.19.1
 
