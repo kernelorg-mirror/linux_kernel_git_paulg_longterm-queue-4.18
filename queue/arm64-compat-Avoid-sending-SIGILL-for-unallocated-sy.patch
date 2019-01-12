@@ -1,4 +1,4 @@
-From 169113ece0f29ebe884a6cfcf57c1ace04d8a36a Mon Sep 17 00:00:00 2001
+From be2448d077bad671c9c07573206c6043ee25aea7 Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Thu, 3 Jan 2019 17:45:07 +0000
 Subject: [PATCH] arm64: compat: Avoid sending SIGILL for unallocated syscall
@@ -27,7 +27,7 @@ Reported-by: Pi-Hsun Shih <pihsun@chromium.org>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
 
 diff --git a/arch/arm64/include/asm/unistd.h b/arch/arm64/include/asm/unistd.h
-index b13ca091f833..85d5c1026204 100644
+index a0baa9af5487..f734b33df71e 100644
 --- a/arch/arm64/include/asm/unistd.h
 +++ b/arch/arm64/include/asm/unistd.h
 @@ -40,8 +40,9 @@
@@ -40,10 +40,10 @@ index b13ca091f833..85d5c1026204 100644
 +#define __ARM_NR_compat_set_tls		(__ARM_NR_COMPAT_BASE + 5)
 +#define __ARM_NR_COMPAT_END		(__ARM_NR_COMPAT_BASE + 0x800)
  
- #define __NR_compat_syscalls		399
+ #define __NR_compat_syscalls		398
  #endif
 diff --git a/arch/arm64/kernel/sys_compat.c b/arch/arm64/kernel/sys_compat.c
-index 32653d156747..a79db4e485a6 100644
+index a6109825eeb9..7be666062c7c 100644
 --- a/arch/arm64/kernel/sys_compat.c
 +++ b/arch/arm64/kernel/sys_compat.c
 @@ -102,12 +102,12 @@ long compat_arm_syscall(struct pt_regs *regs)
