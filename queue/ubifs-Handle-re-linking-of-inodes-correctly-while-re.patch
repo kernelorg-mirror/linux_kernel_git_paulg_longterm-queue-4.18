@@ -34,6 +34,7 @@ Reported-by: Russell Senior <russell@personaltelco.net>
 Reported-by: Rafał Miłecki <zajec5@gmail.com>
 Tested-by: Rafał Miłecki <rafal@milecki.pl>
 Signed-off-by: Richard Weinberger <richard@nod.at>
+[PG: fixup ubifs_assert() calls to just use one arg for 4.18.]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ubifs/replay.c b/fs/ubifs/replay.c
@@ -57,21 +58,21 @@ index 85c2a43082b7..e4237def19b0 100644
 +{
 +	struct replay_entry *r;
 +
-+	ubifs_assert(c, rino->deletion);
-+	ubifs_assert(c, key_type(c, &rino->key) == UBIFS_INO_KEY);
++	ubifs_assert(rino->deletion);
++	ubifs_assert(key_type(c, &rino->key) == UBIFS_INO_KEY);
 +
 +	/*
 +	 * Find the most recent entry for the inode behind @rino and check
 +	 * whether it is a deletion.
 +	 */
 +	list_for_each_entry_reverse(r, &c->replay_list, list) {
-+		ubifs_assert(c, r->sqnum >= rino->sqnum);
++		ubifs_assert(r->sqnum >= rino->sqnum);
 +		if (key_inum(c, &r->key) == key_inum(c, &rino->key))
 +			return r->deletion == 0;
 +
 +	}
 +
-+	ubifs_assert(c, 0);
++	ubifs_assert(0);
 +	return false;
 +}
 +
