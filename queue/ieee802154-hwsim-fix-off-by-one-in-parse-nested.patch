@@ -1,0 +1,41 @@
+From a73d4e1490913b76b292f91553b7ba08a65caa3f Mon Sep 17 00:00:00 2001
+From: Alexander Aring <aring@mojatatu.com>
+Date: Thu, 29 Nov 2018 17:41:54 -0500
+Subject: [PATCH] ieee802154: hwsim: fix off-by-one in parse nested
+
+commit a73d4e1490913b76b292f91553b7ba08a65caa3f upstream.
+
+This patch fixes a off-by-one mistake in nla_parse_nested() functions of
+mac802154_hwsim driver. I had to enabled stack protector so I was able
+to reproduce it.
+
+Reference: https://github.com/linux-wpan/wpan-tools/issues/17
+
+Signed-off-by: Alexander Aring <aring@mojatatu.com>
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+
+diff --git a/drivers/net/ieee802154/mac802154_hwsim.c b/drivers/net/ieee802154/mac802154_hwsim.c
+index 51b5198d5943..b6743f03dce0 100644
+--- a/drivers/net/ieee802154/mac802154_hwsim.c
++++ b/drivers/net/ieee802154/mac802154_hwsim.c
+@@ -492,7 +492,7 @@ static int hwsim_del_edge_nl(struct sk_buff *msg, struct genl_info *info)
+ 	    !info->attrs[MAC802154_HWSIM_ATTR_RADIO_EDGE])
+ 		return -EINVAL;
+ 
+-	if (nla_parse_nested(edge_attrs, MAC802154_HWSIM_EDGE_ATTR_MAX + 1,
++	if (nla_parse_nested(edge_attrs, MAC802154_HWSIM_EDGE_ATTR_MAX,
+ 			     info->attrs[MAC802154_HWSIM_ATTR_RADIO_EDGE],
+ 			     hwsim_edge_policy, NULL))
+ 		return -EINVAL;
+@@ -542,7 +542,7 @@ static int hwsim_set_edge_lqi(struct sk_buff *msg, struct genl_info *info)
+ 	    !info->attrs[MAC802154_HWSIM_ATTR_RADIO_EDGE])
+ 		return -EINVAL;
+ 
+-	if (nla_parse_nested(edge_attrs, MAC802154_HWSIM_EDGE_ATTR_MAX + 1,
++	if (nla_parse_nested(edge_attrs, MAC802154_HWSIM_EDGE_ATTR_MAX,
+ 			     info->attrs[MAC802154_HWSIM_ATTR_RADIO_EDGE],
+ 			     hwsim_edge_policy, NULL))
+ 		return -EINVAL;
+-- 
+2.7.4
+
