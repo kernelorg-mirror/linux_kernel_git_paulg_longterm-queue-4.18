@@ -78,10 +78,6 @@ powerpc-remove-old-GCC-version-checks.patch
 powerpc-consolidate-mno-sched-epilog-into-FTRACE-fla.patch
 powerpc-avoid-mno-sched-epilog-on-GCC-4.9-and-newer.patch
 powerpc-Disable-Wbuiltin-requires-header-when-setjmp.patch
-kbuild-add-no-integrated-as-Clang-option-uncondition.patch
-kbuild-consolidate-Clang-compiler-flags.patch
-Makefile-Export-clang-toolchain-variables.patch
-powerpc-boot-Set-target-when-cross-compiling-for-cla.patch
 raid6-ppc-Fix-build-for-clang.patch
 mt76x0-init-hw-capabilities.patch
 media-cx23885-only-reset-DMA-on-problematic-CPUs.patch
