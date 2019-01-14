@@ -1,23 +1,16 @@
 ARM-dts-sun8i-a83t-bananapi-m3-increase-vcc-pd-volta.patch
-pinctrl-meson-fix-pull-enable-register-calculation.patch
-arm64-dts-mt7622-fix-no-more-console-output-on-rfb1.patch
 powerpc-Fix-COFF-zImage-booting-on-old-powermacs.patch
 powerpc-mm-Fix-linux-page-tables-build-with-some-con.patch
 HID-ite-Add-USB-id-match-for-another-ITE-based-keybo.patch
 ARM-dts-imx7d-pico-Describe-the-Wifi-clock.patch
 ARM-imx-update-the-cpu-power-up-timing-setting-on-i..patch
 ARM-dts-imx7d-nitrogen7-Fix-the-description-of-the-W.patch
-IB-mlx5-Block-DEVX-umem-from-the-non-applicable-case.patch
 Input-restore-EV_ABS-ABS_RESERVED.patch
 powerpc-mm-Fallback-to-RAM-if-the-altmap-is-unusable.patch
 drm-amdgpu-Fix-DEBUG_LOCKS_WARN_ON-depth-0-in-amdgpu.patch
-IB-core-Fix-oops-in-netdev_next_upper_dev_rcu.patch
 checkstack.pl-fix-for-aarch64.patch
-xfrm-Fix-error-return-code-in-xfrm_output_one.patch
 xfrm-Fix-bucket-count-reported-to-userspace.patch
-xfrm-Fix-NULL-pointer-dereference-in-xfrm_input-when.patch
 ieee802154-hwsim-fix-off-by-one-in-parse-nested.patch
-netfilter-nf_tables-fix-suspicious-RCU-usage-in-nft_.patch
 netfilter-seqadj-re-load-tcp-header-pointer-after-po.patch
 Revert-scsi-qla2xxx-Fix-NVMe-Target-discovery.patch
 scsi-bnx2fc-Fix-NULL-dereference-in-error-handling.patch
@@ -26,15 +19,10 @@ Input-synaptics-enable-RMI-on-ThinkPad-T560.patch
 ibmvnic-Convert-reset-work-item-mutex-to-spin-lock.patch
 ibmvnic-Fix-non-atomic-memory-allocation-in-IRQ-cont.patch
 ieee802154-ca8210-fix-possible-u8-overflow-in-ca8210.patch
-x86-mm-Fix-guard-hole-handling.patch
-x86-dump_pagetables-Fix-LDT-remap-address-marker.patch
 i40e-fix-mac-filter-delete-when-setting-mac-address.patch
-ixgbe-Fix-race-when-the-VF-driver-does-a-reset.patch
 netfilter-ipset-do-not-call-ipset_nest_end-after-nla.patch
 netfilter-nat-can-t-use-dst_hold-on-noref-dst.patch
-netfilter-nf_conncount-use-rb_link_node_rcu-instead-.patch
 bnx2x-Clear-fip-MAC-when-fcoe-offload-support-is-dis.patch
-bnx2x-Remove-configured-vlans-as-part-of-unload-sequ.patch
 bnx2x-Send-update-svid-ramrod-with-retry-poll-flags-.patch
 scsi-target-iscsi-cxgbit-fix-csk-leak.patch
 scsi-target-iscsi-cxgbit-add-missing-spin_lock_init.patch
@@ -53,7 +41,6 @@ net-hns-Avoid-net-reset-caused-by-pause-frames-storm.patch
 net-hns-Fix-ntuple-filters-status-error.patch
 net-hns-Add-mac-pcs-config-when-enable-disable-mac.patch
 net-hns-Fix-ping-failed-when-use-net-bridge-and-send.patch
-mac80211-fix-a-kernel-panic-when-TXing-after-TXQ-tea.patch
 SUNRPC-Fix-a-race-with-XPRT_CONNECTING.patch
 qed-Fix-an-error-code-qed_ll2_start_xmit.patch
 net-macb-fix-random-memory-corruption-on-RX-with-64-.patch
@@ -65,7 +52,6 @@ vxge-ensure-data0-is-initialized-in-when-fetching-fi.patch
 nl80211-fix-memory-leak-if-validate_pae_over_nl80211.patch
 mac80211-free-skb-fraglist-before-freeing-the-skb.patch
 kbuild-fix-false-positive-warning-error-about-missin.patch
-m68k-Fix-memblock-related-crashes.patch
 virtio-fix-test-build-after-uio.h-change.patch
 lan743x-Remove-MAC-Reset-from-initialization.patch
 gpio-mvebu-only-fail-on-missing-clk-if-pwm-is-actual.patch
@@ -86,7 +72,6 @@ mm-devm_memremap_pages-add-MEMORY_DEVICE_PRIVATE-sup.patch
 mm-hmm-use-devm-semantics-for-hmm_devmem_-add-remove.patch
 mm-hmm-mark-hmm_devmem_-add-add_resource-EXPORT_SYMB.patch
 mm-swap-fix-swapoff-with-KSM-pages.patch
-memcg-oom-notify-on-oom-killer-invocation-from-the-c.patch
 sunrpc-fix-cache_head-leak-due-to-queued-request.patch
 sunrpc-use-SVC_NET-in-svcauth_gss_-functions.patch
 powerpc-remove-old-GCC-version-checks.patch
@@ -98,7 +83,6 @@ kbuild-consolidate-Clang-compiler-flags.patch
 Makefile-Export-clang-toolchain-variables.patch
 powerpc-boot-Set-target-when-cross-compiling-for-cla.patch
 raid6-ppc-Fix-build-for-clang.patch
-dma-direct-do-not-include-SME-mask-in-the-DMA-suppor.patch
 mt76x0-init-hw-capabilities.patch
 media-cx23885-only-reset-DMA-on-problematic-CPUs.patch
 ALSA-cs46xx-Potential-NULL-dereference-in-probe.patch
@@ -121,7 +105,6 @@ b43-Fix-error-in-cordic-routine.patch
 selinux-policydb-fix-byte-order-and-alignment-issues.patch
 PCI-PM-Allow-runtime-PM-without-callback-functions.patch
 lockd-Show-pid-of-lockd-for-remote-locks.patch
-nfsd4-zero-length-WRITE-should-succeed.patch
 arm64-drop-linker-script-hack-to-hide-__efistub_-sym.patch
 arm64-relocatable-fix-inconsistencies-in-linker-scri.patch
 leds-pwm-silently-error-out-on-EPROBE_DEFER.patch
@@ -134,7 +117,6 @@ RDMA-srpt-Fix-a-use-after-free-in-the-channel-releas.patch
 iommu-vt-d-Handle-domain-agaw-being-less-than-iommu-.patch
 sched-fair-Fix-infinite-loop-in-update_blocked_avera.patch
 ceph-don-t-update-importing-cap-s-mseq-when-handing-.patch
-video-fbdev-pxafb-Fix-WARNING-invalid-free-of-devm_-.patch
 drivers-perf-hisi-Fixup-one-DDRC-PMU-register-offset.patch
 genwqe-Fix-size-check.patch
 intel_th-msu-Fix-an-off-by-one-in-attribute-store.patch
@@ -146,4 +128,3 @@ drm-nouveau-drm-nouveau-Check-rc-from-drm_dp_mst_top.patch
 drm-vc4-Set-is_yuv-to-false-when-num_planes-1.patch
 drm-rockchip-psr-do-not-dereference-encoder-before-i.patch
 drm-amd-display-Fix-unintialized-max_bpc-state-value.patch
-bnx2x-Fix-NULL-pointer-dereference-in-bnx2x_del_all_.patch
