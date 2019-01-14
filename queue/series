@@ -10,7 +10,6 @@ powerpc-mm-Fallback-to-RAM-if-the-altmap-is-unusable.patch
 drm-amdgpu-Fix-DEBUG_LOCKS_WARN_ON-depth-0-in-amdgpu.patch
 checkstack.pl-fix-for-aarch64.patch
 xfrm-Fix-bucket-count-reported-to-userspace.patch
-ieee802154-hwsim-fix-off-by-one-in-parse-nested.patch
 netfilter-seqadj-re-load-tcp-header-pointer-after-po.patch
 Revert-scsi-qla2xxx-Fix-NVMe-Target-discovery.patch
 scsi-bnx2fc-Fix-NULL-dereference-in-error-handling.patch
