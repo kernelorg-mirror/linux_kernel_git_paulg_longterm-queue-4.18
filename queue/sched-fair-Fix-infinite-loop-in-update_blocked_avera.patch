@@ -1,4 +1,4 @@
-From c40f7d74c741a907cfaeb73a7697081881c497d0 Mon Sep 17 00:00:00 2001
+From 62c49f686eb6eb54a45feae625236b8f470f4c95 Mon Sep 17 00:00:00 2001
 From: Linus Torvalds <torvalds@linux-foundation.org>
 Date: Thu, 27 Dec 2018 13:46:17 -0800
 Subject: [PATCH] sched/fair: Fix infinite loop in update_blocked_averages() by
@@ -86,10 +86,10 @@ Link: http://lkml.kernel.org/r/1545879866-27809-1-git-send-email-xiexiuqi@huawei
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index d1907506318a..6483834f1278 100644
+index 61c6424cbdec..cb0ff91f03bd 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -352,10 +352,9 @@ static inline void list_del_leaf_cfs_rq(struct cfs_rq *cfs_rq)
+@@ -355,10 +355,9 @@ static inline void list_del_leaf_cfs_rq(struct cfs_rq *cfs_rq)
  	}
  }
  
@@ -103,7 +103,7 @@ index d1907506318a..6483834f1278 100644
  
  /* Do the two (enqueued) entities belong to the same group ? */
  static inline struct cfs_rq *
-@@ -447,8 +446,8 @@ static inline void list_del_leaf_cfs_rq(struct cfs_rq *cfs_rq)
+@@ -451,8 +450,8 @@ static inline void list_del_leaf_cfs_rq(struct cfs_rq *cfs_rq)
  {
  }
  
@@ -114,7 +114,7 @@ index d1907506318a..6483834f1278 100644
  
  static inline struct sched_entity *parent_entity(struct sched_entity *se)
  {
-@@ -7647,27 +7646,10 @@ static inline bool others_have_blocked(struct rq *rq)
+@@ -7675,27 +7674,10 @@ static inline bool cfs_rq_has_blocked(struct cfs_rq *cfs_rq)
  
  #ifdef CONFIG_FAIR_GROUP_SCHED
  
@@ -140,10 +140,10 @@ index d1907506318a..6483834f1278 100644
  	struct rq *rq = cpu_rq(cpu);
 -	struct cfs_rq *cfs_rq, *pos;
 +	struct cfs_rq *cfs_rq;
- 	const struct sched_class *curr_class;
  	struct rq_flags rf;
  	bool done = true;
-@@ -7679,7 +7661,7 @@ static void update_blocked_averages(int cpu)
+ 
+@@ -7706,7 +7688,7 @@ static void update_blocked_averages(int cpu)
  	 * Iterates the task_group tree in a bottom up fashion, see
  	 * list_add_leaf_cfs_rq() for details.
  	 */
@@ -152,7 +152,7 @@ index d1907506318a..6483834f1278 100644
  		struct sched_entity *se;
  
  		/* throttled entities do not contribute to load */
-@@ -7694,13 +7676,6 @@ static void update_blocked_averages(int cpu)
+@@ -7721,13 +7703,6 @@ static void update_blocked_averages(int cpu)
  		if (se && !skip_blocked_update(se))
  			update_load_avg(cfs_rq_of(se), se, 0);
  
@@ -166,7 +166,7 @@ index d1907506318a..6483834f1278 100644
  		/* Don't need periodic decay once load/util_avg are null */
  		if (cfs_rq_has_blocked(cfs_rq))
  			done = false;
-@@ -10570,10 +10545,10 @@ const struct sched_class fair_sched_class = {
+@@ -10492,10 +10467,10 @@ const struct sched_class fair_sched_class = {
  #ifdef CONFIG_SCHED_DEBUG
  void print_cfs_stats(struct seq_file *m, int cpu)
  {
