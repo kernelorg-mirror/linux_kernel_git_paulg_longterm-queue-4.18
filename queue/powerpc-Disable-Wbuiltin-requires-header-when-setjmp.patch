@@ -1,4 +1,4 @@
-From aea447141c7e7824b81b49acd1bc785506fba46e Mon Sep 17 00:00:00 2001
+From 01ec01a1079132f9b81af86b2b5e4dd63b1107d1 Mon Sep 17 00:00:00 2001
 From: Joel Stanley <joel@jms.id.au>
 Date: Mon, 17 Sep 2018 17:16:21 +0930
 Subject: [PATCH] powerpc: Disable -Wbuiltin-requires-header when setjmp is
@@ -31,7 +31,7 @@ Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
 
 diff --git a/arch/powerpc/kernel/Makefile b/arch/powerpc/kernel/Makefile
-index 85ffa488dfb5..fb70e9b6fa67 100644
+index 16d51f5d9fa7..e4ba9c944b44 100644
 --- a/arch/powerpc/kernel/Makefile
 +++ b/arch/powerpc/kernel/Makefile
 @@ -5,6 +5,9 @@
@@ -43,7 +43,7 @@ index 85ffa488dfb5..fb70e9b6fa67 100644
 +
  subdir-ccflags-$(CONFIG_PPC_WERROR) := -Werror
  
- ifdef CONFIG_PPC64
+ ifeq ($(CONFIG_PPC64),y)
 diff --git a/arch/powerpc/xmon/Makefile b/arch/powerpc/xmon/Makefile
 index 93cc1f1b8b61..9d7d8e6d705c 100644
 --- a/arch/powerpc/xmon/Makefile
