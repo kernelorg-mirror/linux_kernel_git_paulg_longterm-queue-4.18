@@ -1,4 +1,4 @@
-From e121a833745b4708b660e3fe6776129c2956b041 Mon Sep 17 00:00:00 2001
+From 4572c5dc297c3b5657a7bacc43399364ec68fa0d Mon Sep 17 00:00:00 2001
 From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 Date: Thu, 13 Dec 2018 19:27:47 +0100
 Subject: [PATCH] driver core: Add missing dev->bus->need_parent_lock checks
@@ -17,11 +17,11 @@ Reviewed-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/base/dd.c b/drivers/base/dd.c
-index 88713f182086..8ac10af17c00 100644
+index 6ebcd65d64b6..476838e3e9b3 100644
 --- a/drivers/base/dd.c
 +++ b/drivers/base/dd.c
-@@ -933,11 +933,11 @@ static void __device_release_driver(struct device *dev, struct device *parent)
- 	if (drv) {
+@@ -849,11 +849,11 @@ static void __device_release_driver(struct device *dev, struct device *parent)
+ 
  		while (device_links_busy(dev)) {
  			device_unlock(dev);
 -			if (parent)
