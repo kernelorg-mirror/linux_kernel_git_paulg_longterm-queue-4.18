@@ -1,4 +1,4 @@
-From 2a056f58fd33ccc6a0261b552b0f17e7fa4a12f3 Mon Sep 17 00:00:00 2001
+From 174c733900f0311c958c978cc9bbeb021e02e170 Mon Sep 17 00:00:00 2001
 From: Nicholas Piggin <npiggin@gmail.com>
 Date: Fri, 14 Sep 2018 15:08:53 +1000
 Subject: [PATCH] powerpc: consolidate -mno-sched-epilog into FTRACE flags
@@ -10,7 +10,7 @@ Reviewed-by: Joel Stanley <joel@jms.id.au>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
 
 diff --git a/arch/powerpc/Makefile b/arch/powerpc/Makefile
-index 2ecd0976914a..be47cf8a0798 100644
+index 85b5f8412cd2..465deef76749 100644
 --- a/arch/powerpc/Makefile
 +++ b/arch/powerpc/Makefile
 @@ -160,8 +160,13 @@ else
@@ -27,13 +27,13 @@ index 2ecd0976914a..be47cf8a0798 100644
 +CC_FLAGS_FTRACE	+= -mno-sched-epilog
  endif
  
- CFLAGS-$(CONFIG_TARGET_CPU_BOOL) += $(call cc-option,-mcpu=$(CONFIG_TARGET_CPU))
-@@ -229,11 +234,6 @@ ifdef CONFIG_6xx
+ CFLAGS-$(CONFIG_CELL_CPU) += $(call cc-option,-mcpu=cell)
+@@ -235,11 +240,6 @@ ifeq ($(CONFIG_6xx),y)
  KBUILD_CFLAGS		+= -mcpu=powerpc
  endif
  
 -# Work around a gcc code-gen bug with -fno-omit-frame-pointer.
--ifdef CONFIG_FUNCTION_TRACER
+-ifeq ($(CONFIG_FUNCTION_TRACER),y)
 -KBUILD_CFLAGS		+= -mno-sched-epilog
 -endif
 -
@@ -41,7 +41,7 @@ index 2ecd0976914a..be47cf8a0798 100644
  cpu-as-$(CONFIG_ALTIVEC)	+= $(call as-option,-Wa$(comma)-maltivec)
  cpu-as-$(CONFIG_E200)		+= -Wa,-me200
 diff --git a/arch/powerpc/kernel/Makefile b/arch/powerpc/kernel/Makefile
-index 3b66f2c19c84..1e64cfe22a83 100644
+index 2b4c40b255e4..16d51f5d9fa7 100644
 --- a/arch/powerpc/kernel/Makefile
 +++ b/arch/powerpc/kernel/Makefile
 @@ -22,10 +22,10 @@ CFLAGS_prom.o += $(DISABLE_LATENT_ENTROPY_PLUGIN)
