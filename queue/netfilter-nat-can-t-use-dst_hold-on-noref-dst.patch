@@ -1,4 +1,4 @@
-From 542fbda0f08f1cbbc250f9e59f7537649651d0c8 Mon Sep 17 00:00:00 2001
+From 4e09dfebd6df49598cbcf010bc03f55d7aaab384 Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Tue, 11 Dec 2018 07:45:29 +0100
 Subject: [PATCH] netfilter: nat: can't use dst_hold on noref dst
@@ -27,7 +27,7 @@ Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 
 diff --git a/net/netfilter/nf_nat_core.c b/net/netfilter/nf_nat_core.c
-index e2b196054dfc..2268b10a9dcf 100644
+index 46f9df99d276..6eb87a817717 100644
 --- a/net/netfilter/nf_nat_core.c
 +++ b/net/netfilter/nf_nat_core.c
 @@ -117,7 +117,8 @@ int nf_xfrm_me_harder(struct net *net, struct sk_buff *skb, unsigned int family)
@@ -38,8 +38,8 @@ index e2b196054dfc..2268b10a9dcf 100644
 +	if (!dst_hold_safe(dst))
 +		return -EHOSTUNREACH;
  
- 	if (sk && !net_eq(net, sock_net(sk)))
- 		sk = NULL;
+ 	dst = xfrm_lookup(net, dst, &fl, skb->sk, 0);
+ 	if (IS_ERR(dst))
 -- 
 2.7.4
 
