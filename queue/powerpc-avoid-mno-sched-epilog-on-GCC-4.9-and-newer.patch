@@ -1,4 +1,4 @@
-From 6977f95e63b9b3fb4a5973481a800dd9f48a1338 Mon Sep 17 00:00:00 2001
+From 793d27e51bbe86933e3f6a14fd5548799d6a4c38 Mon Sep 17 00:00:00 2001
 From: Nicholas Piggin <npiggin@gmail.com>
 Date: Fri, 14 Sep 2018 15:08:54 +1000
 Subject: [PATCH] powerpc: avoid -mno-sched-epilog on GCC 4.9 and newer
@@ -10,7 +10,7 @@ Reviewed-by: Joel Stanley <joel@jms.id.au>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
 
 diff --git a/arch/powerpc/Makefile b/arch/powerpc/Makefile
-index be47cf8a0798..07d9dce7eda6 100644
+index 465deef76749..5411d1ccb636 100644
 --- a/arch/powerpc/Makefile
 +++ b/arch/powerpc/Makefile
 @@ -165,8 +165,12 @@ CC_FLAGS_FTRACE := -pg
@@ -27,7 +27,7 @@ index be47cf8a0798..07d9dce7eda6 100644
 +endif
  endif
  
- CFLAGS-$(CONFIG_TARGET_CPU_BOOL) += $(call cc-option,-mcpu=$(CONFIG_TARGET_CPU))
+ CFLAGS-$(CONFIG_CELL_CPU) += $(call cc-option,-mcpu=cell)
 -- 
 2.7.4
 
