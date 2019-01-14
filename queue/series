@@ -67,6 +67,7 @@ hwpoison-memory_hotplug-allow-hwpoisoned-pages-to-be.patch
 mm-devm_memremap_pages-mark-devm_memremap_pages-EXPO.patch
 mm-devm_memremap_pages-kill-mapping-System-RAM-suppo.patch
 mm-devm_memremap_pages-fix-shutdown-handling.patch
+kernel-memremap-kasan-make-ZONE_DEVICE-with-work-wit.patch
 mm-devm_memremap_pages-add-MEMORY_DEVICE_PRIVATE-sup.patch
 mm-hmm-use-devm-semantics-for-hmm_devmem_-add-remove.patch
 mm-hmm-mark-hmm_devmem_-add-add_resource-EXPORT_SYMB.patch
