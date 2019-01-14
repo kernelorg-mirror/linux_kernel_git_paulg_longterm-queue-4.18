@@ -1,4 +1,4 @@
-From 7211aef86f79583e59b88a0aba0bc830566f7e8e Mon Sep 17 00:00:00 2001
+From 66515ab24c089d71df3806578e31f0ddf7d516d5 Mon Sep 17 00:00:00 2001
 From: Damien Le Moal <damien.lemoal@wdc.com>
 Date: Mon, 17 Dec 2018 15:14:05 +0900
 Subject: [PATCH] block: mq-deadline: Fix write completion handling
@@ -33,10 +33,10 @@ Add missing export of blk_mq_sched_restart()
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 
 diff --git a/block/blk-mq-sched.c b/block/blk-mq-sched.c
-index 5b4d52d9cba2..056fa9baf44e 100644
+index f5745acc2d98..7cf35440cc94 100644
 --- a/block/blk-mq-sched.c
 +++ b/block/blk-mq-sched.c
-@@ -61,13 +61,14 @@ void blk_mq_sched_assign_ioc(struct request *rq)
+@@ -54,7 +54,7 @@ void blk_mq_sched_assign_ioc(struct request *rq, struct bio *bio)
   * Mark a hardware queue as needing a restart. For shared queues, maintain
   * a count of how many hardware queues are marked for restart.
   */
@@ -45,15 +45,16 @@ index 5b4d52d9cba2..056fa9baf44e 100644
  {
  	if (test_bit(BLK_MQ_S_SCHED_RESTART, &hctx->state))
  		return;
- 
- 	set_bit(BLK_MQ_S_SCHED_RESTART, &hctx->state);
+@@ -67,6 +67,7 @@ static void blk_mq_sched_mark_restart_hctx(struct blk_mq_hw_ctx *hctx)
+ 	} else
+ 		set_bit(BLK_MQ_S_SCHED_RESTART, &hctx->state);
  }
 +EXPORT_SYMBOL_GPL(blk_mq_sched_mark_restart_hctx);
  
- void blk_mq_sched_restart(struct blk_mq_hw_ctx *hctx)
+ static bool blk_mq_sched_restart_hctx(struct blk_mq_hw_ctx *hctx)
  {
 diff --git a/block/blk-mq-sched.h b/block/blk-mq-sched.h
-index 0f719c8532ae..c7bdb52367ac 100644
+index 0cb8f938dff9..9ba631b07e33 100644
 --- a/block/blk-mq-sched.h
 +++ b/block/blk-mq-sched.h
 @@ -15,6 +15,7 @@ bool blk_mq_sched_try_merge(struct request_queue *q, struct bio *bio,
@@ -65,7 +66,7 @@ index 0f719c8532ae..c7bdb52367ac 100644
  
  void blk_mq_sched_insert_request(struct request *rq, bool at_head,
 diff --git a/block/mq-deadline.c b/block/mq-deadline.c
-index 1bd06cefce57..14288f864e94 100644
+index 099a9e05854c..d5e21ce44d2c 100644
 --- a/block/mq-deadline.c
 +++ b/block/mq-deadline.c
 @@ -373,9 +373,16 @@ static struct request *__dd_dispatch_request(struct deadline_data *dd)
