@@ -1,4 +1,4 @@
-From 66515ab24c089d71df3806578e31f0ddf7d516d5 Mon Sep 17 00:00:00 2001
+From c45cc3521032212521d677fec432cbd068d098f4 Mon Sep 17 00:00:00 2001
 From: Damien Le Moal <damien.lemoal@wdc.com>
 Date: Mon, 17 Dec 2018 15:14:05 +0900
 Subject: [PATCH] block: mq-deadline: Fix write completion handling
@@ -31,6 +31,7 @@ Signed-off-by: Damien Le Moal <damien.lemoal@wdc.com>
 Add missing export of blk_mq_sched_restart()
 
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/blk-mq-sched.c b/block/blk-mq-sched.c
 index f5745acc2d98..7cf35440cc94 100644

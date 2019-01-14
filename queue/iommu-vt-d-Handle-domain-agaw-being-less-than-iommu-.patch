@@ -1,4 +1,4 @@
-From 3569dd07aaad71920c5ea4da2d5cc9a167c1ffd4 Mon Sep 17 00:00:00 2001
+From f73f80f3cff65e62bc89fbf2813d590be85432f2 Mon Sep 17 00:00:00 2001
 From: Sohil Mehta <sohil.mehta@intel.com>
 Date: Wed, 21 Nov 2018 15:29:33 -0800
 Subject: [PATCH] iommu/vt-d: Handle domain agaw being less than iommu agaw
@@ -29,12 +29,13 @@ Reported-by: Ramos Falcon, Ernesto R <ernesto.r.ramos.falcon@intel.com>
 Tested-by: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
 Signed-off-by: Sohil Mehta <sohil.mehta@intel.com>
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/intel-iommu.c b/drivers/iommu/intel-iommu.c
-index f3ccf025108b..fdf79baf1d79 100644
+index e78f15aa1113..2501a16d5011 100644
 --- a/drivers/iommu/intel-iommu.c
 +++ b/drivers/iommu/intel-iommu.c
-@@ -2044,7 +2044,7 @@ static int domain_context_mapping_one(struct dmar_domain *domain,
+@@ -2102,7 +2102,7 @@ static int domain_context_mapping_one(struct dmar_domain *domain,
  	 * than default.  Unnecessary for PT mode.
  	 */
  	if (translation != CONTEXT_TT_PASS_THROUGH) {
@@ -43,7 +44,7 @@ index f3ccf025108b..fdf79baf1d79 100644
  			ret = -ENOMEM;
  			pgd = phys_to_virt(dma_pte_addr(pgd));
  			if (!dma_pte_present(pgd))
-@@ -2058,7 +2058,7 @@ static int domain_context_mapping_one(struct dmar_domain *domain,
+@@ -2116,7 +2116,7 @@ static int domain_context_mapping_one(struct dmar_domain *domain,
  			translation = CONTEXT_TT_MULTI_LEVEL;
  
  		context_set_address_root(context, virt_to_phys(pgd));

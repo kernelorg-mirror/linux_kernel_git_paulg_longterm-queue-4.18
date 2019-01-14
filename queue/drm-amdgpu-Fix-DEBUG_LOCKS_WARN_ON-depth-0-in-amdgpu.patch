@@ -1,4 +1,4 @@
-From c554206077428af56cc2e0314b86b41cd030458c Mon Sep 17 00:00:00 2001
+From ca5e170a8f47e5e88795a580dec1aaad2049e5f9 Mon Sep 17 00:00:00 2001
 From: Andrey Grodzovsky <andrey.grodzovsky@amd.com>
 Date: Thu, 6 Dec 2018 15:51:37 -0500
 Subject: [PATCH] drm/amdgpu: Fix DEBUG_LOCKS_WARN_ON(depth <= 0) in
@@ -16,12 +16,13 @@ trying to release the lock just becase parser->ctx != NULL.
 Signed-off-by: Andrey Grodzovsky <andrey.grodzovsky@amd.com>
 Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-index 663043c8f0f5..0acc8dee2cb8 100644
+index d9d8964a6e97..a7cc0ab22b85 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-@@ -124,14 +124,14 @@ static int amdgpu_cs_parser_init(struct amdgpu_cs_parser *p, union drm_amdgpu_cs
+@@ -97,14 +97,14 @@ static int amdgpu_cs_parser_init(struct amdgpu_cs_parser *p, void *data)
  		goto free_chunk;
  	}
  

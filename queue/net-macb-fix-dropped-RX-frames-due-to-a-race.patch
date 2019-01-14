@@ -1,4 +1,4 @@
-From 8159ecab0db9095902d4c73605fb8787f5c7d653 Mon Sep 17 00:00:00 2001
+From 8bbf0bc96ad707b4de6d58c06847b8b28e730967 Mon Sep 17 00:00:00 2001
 From: Anssi Hannula <anssi.hannula@bitwise.fi>
 Date: Mon, 17 Dec 2018 15:05:40 +0200
 Subject: [PATCH] net: macb: fix dropped RX frames due to a race
@@ -28,9 +28,10 @@ Signed-off-by: Anssi Hannula <anssi.hannula@bitwise.fi>
 Tested-by: Claudiu Beznea <claudiu.beznea@microchip.com>
 Cc: Nicolas Ferre <nicolas.ferre@microchip.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-index c2f03c60f84b..f531c1eae4ff 100644
+index 15e2ae1ecce9..065654b468b5 100644
 --- a/drivers/net/ethernet/cadence/macb_main.c
 +++ b/drivers/net/ethernet/cadence/macb_main.c
 @@ -934,14 +934,19 @@ static void gem_rx_refill(struct macb_queue *queue)

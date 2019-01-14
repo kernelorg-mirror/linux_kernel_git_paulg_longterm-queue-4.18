@@ -1,4 +1,4 @@
-From e48d8ed9c6193502d849b35767fd18e20bbd7ba2 Mon Sep 17 00:00:00 2001
+From 49cb944dbb547bd037e54955ef20b70f051c1e70 Mon Sep 17 00:00:00 2001
 From: Sagi Grimberg <sagi@grimberg.me>
 Date: Thu, 25 Oct 2018 12:40:57 -0700
 Subject: [PATCH] rxe: fix error completion wr_id and qp_num
@@ -15,12 +15,13 @@ Signed-off-by: Sagi Grimberg <sagi@grimberg.me>
 Reviewed-by: Zhu Yanjun <yanjun.zhu@oracle.com>
 Tested-by: Zhu Yanjun <yanjun.zhu@oracle.com>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/sw/rxe/rxe_resp.c b/drivers/infiniband/sw/rxe/rxe_resp.c
-index 54bb5801c409..4ed54c919a2e 100644
+index b8104d50b1a0..245738f50c25 100644
 --- a/drivers/infiniband/sw/rxe/rxe_resp.c
 +++ b/drivers/infiniband/sw/rxe/rxe_resp.c
-@@ -841,11 +841,16 @@ static enum resp_states do_complete(struct rxe_qp *qp,
+@@ -844,11 +844,16 @@ static enum resp_states do_complete(struct rxe_qp *qp,
  
  	memset(&cqe, 0, sizeof(cqe));
  

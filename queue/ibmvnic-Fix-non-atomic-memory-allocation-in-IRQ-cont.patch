@@ -1,4 +1,4 @@
-From 1d1bbc37f89b0559c9e913682f2489d89cfde6b8 Mon Sep 17 00:00:00 2001
+From f53ba1853ffdb5b1fb4209f4d5b4f4e317417829 Mon Sep 17 00:00:00 2001
 From: Thomas Falcon <tlfalcon@linux.ibm.com>
 Date: Mon, 10 Dec 2018 15:22:23 -0600
 Subject: [PATCH] ibmvnic: Fix non-atomic memory allocation in IRQ context
@@ -45,12 +45,13 @@ Call Trace:
 
 Signed-off-by: Thomas Falcon <tlfalcon@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/ibm/ibmvnic.c b/drivers/net/ethernet/ibm/ibmvnic.c
-index ffc0cab05b0f..67cc6d9c8fd7 100644
+index 95a07a997261..eb4996d7a544 100644
 --- a/drivers/net/ethernet/ibm/ibmvnic.c
 +++ b/drivers/net/ethernet/ibm/ibmvnic.c
-@@ -2055,7 +2055,7 @@ static int ibmvnic_reset(struct ibmvnic_adapter *adapter,
+@@ -2073,7 +2073,7 @@ static int ibmvnic_reset(struct ibmvnic_adapter *adapter,
  		}
  	}
  

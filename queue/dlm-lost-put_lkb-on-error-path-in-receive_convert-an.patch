@@ -1,4 +1,4 @@
-From c0174726c3976e67da8649ac62cae43220ae173a Mon Sep 17 00:00:00 2001
+From 20e150ecbb175fff473b817456f632557b87eed0 Mon Sep 17 00:00:00 2001
 From: Vasily Averin <vvs@virtuozzo.com>
 Date: Thu, 15 Nov 2018 13:18:24 +0300
 Subject: [PATCH] dlm: lost put_lkb on error path in receive_convert() and
@@ -11,6 +11,7 @@ Cc: stable@kernel.org # 3.5
 
 Signed-off-by: Vasily Averin <vvs@virtuozzo.com>
 Signed-off-by: David Teigland <teigland@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
 index 2cb125cc21c9..03d767b94f7b 100644

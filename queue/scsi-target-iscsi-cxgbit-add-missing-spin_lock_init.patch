@@ -1,4 +1,4 @@
-From 9e6371d3c6913ff1707fb2c0274c9925f7aaef80 Mon Sep 17 00:00:00 2001
+From e28b6d2c57b5974a4553461ebf4d45b64d9e1b09 Mon Sep 17 00:00:00 2001
 From: Varun Prakash <varun@chelsio.com>
 Date: Fri, 9 Nov 2018 20:59:46 +0530
 Subject: [PATCH] scsi: target: iscsi: cxgbit: add missing spin_lock_init()
@@ -9,6 +9,7 @@ Add missing spin_lock_init() for cdev->np_lock.
 
 Signed-off-by: Varun Prakash <varun@chelsio.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/iscsi/cxgbit/cxgbit_main.c b/drivers/target/iscsi/cxgbit/cxgbit_main.c
 index f3f8856bfb68..c011c826fc26 100644

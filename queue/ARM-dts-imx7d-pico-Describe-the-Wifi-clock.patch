@@ -1,4 +1,4 @@
-From c3b9ab5db11d8098ca7674175f12ab21cdce1bbb Mon Sep 17 00:00:00 2001
+From b930167e8ec515c55a7b2c9fcb9d92e5762bd50b Mon Sep 17 00:00:00 2001
 From: Fabio Estevam <festevam@gmail.com>
 Date: Fri, 30 Nov 2018 08:31:29 -0200
 Subject: [PATCH] ARM: dts: imx7d-pico: Describe the Wifi clock
@@ -18,6 +18,7 @@ Suggested-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 Tested-by: Otavio Salvador <otavio@ossystems.com.br>
 Signed-off-by: Fabio Estevam <festevam@gmail.com>
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/imx7d-pico.dtsi b/arch/arm/boot/dts/imx7d-pico.dtsi
 index 21973eb55671..f27b3849d3ff 100644

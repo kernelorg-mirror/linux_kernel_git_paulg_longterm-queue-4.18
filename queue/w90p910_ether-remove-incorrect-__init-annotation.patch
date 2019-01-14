@@ -1,4 +1,4 @@
-From 51367e423c6501a26e67d91a655d2bc892303462 Mon Sep 17 00:00:00 2001
+From 90bd8d1a20b2782a0c6d252fdba3aa02c63eff2f Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 10 Dec 2018 21:45:07 +0100
 Subject: [PATCH] w90p910_ether: remove incorrect __init annotation
@@ -17,6 +17,7 @@ Remove the __init to make it always do the right thing.
 
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/nuvoton/w90p910_ether.c b/drivers/net/ethernet/nuvoton/w90p910_ether.c
 index 052b3d2c07a1..c662c6f5bee3 100644

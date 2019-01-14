@@ -1,4 +1,4 @@
-From ef7cfd00b2caf6edeb7f169682b64be2d0a798cf Mon Sep 17 00:00:00 2001
+From 09d4f9477813cdb774294c256bbbafa28c0bcc3a Mon Sep 17 00:00:00 2001
 From: Masahiro Yamada <yamada.masahiro@socionext.com>
 Date: Tue, 18 Dec 2018 14:25:41 +0900
 Subject: [PATCH] kbuild: fix false positive warning/error about missing libelf
@@ -19,12 +19,13 @@ Reported-by: Qian Cai <cai@lca.pw>
 Cc: Josh Poimboeuf <jpoimboe@redhat.com>
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
 Tested-by: Qian Cai <cai@lca.pw>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Makefile b/Makefile
-index 2f36db897895..7336f7098129 100644
+index 1470c6d0b42c..7c1bada2d8be 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -962,11 +962,6 @@ ifdef CONFIG_STACK_VALIDATION
+@@ -937,11 +937,6 @@ ifdef CONFIG_STACK_VALIDATION
    ifeq ($(has_libelf),1)
      objtool_target := tools/objtool FORCE
    else
@@ -36,7 +37,7 @@ index 2f36db897895..7336f7098129 100644
      SKIP_STACK_VALIDATION := 1
      export SKIP_STACK_VALIDATION
    endif
-@@ -1125,6 +1120,14 @@ uapi-asm-generic:
+@@ -1099,6 +1094,14 @@ uapi-asm-generic:
  
  PHONY += prepare-objtool
  prepare-objtool: $(objtool_target)

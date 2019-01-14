@@ -1,4 +1,4 @@
-From 6e0af298066f3b6d99f58989bb0dca6f764b4c6d Mon Sep 17 00:00:00 2001
+From a200d52163e4c066713293cce95468ac9ecb96bc Mon Sep 17 00:00:00 2001
 From: Anssi Hannula <anssi.hannula@bitwise.fi>
 Date: Mon, 17 Dec 2018 15:05:41 +0200
 Subject: [PATCH] net: macb: add missing barriers when reading descriptors
@@ -34,9 +34,10 @@ Fixes: 89e5785fc8a6 ("[PATCH] Atmel MACB ethernet driver")
 Signed-off-by: Anssi Hannula <anssi.hannula@bitwise.fi>
 Cc: Nicolas Ferre <nicolas.ferre@microchip.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-index f531c1eae4ff..4c816e5a841f 100644
+index 065654b468b5..03a3bf503616 100644
 --- a/drivers/net/ethernet/cadence/macb_main.c
 +++ b/drivers/net/ethernet/cadence/macb_main.c
 @@ -1000,11 +1000,15 @@ static int gem_rx(struct macb_queue *queue, int budget)
@@ -74,7 +75,7 @@ index f531c1eae4ff..4c816e5a841f 100644
  			if (first_frag != -1)
  				discard_partial_frame(queue, first_frag, tail);
 diff --git a/drivers/net/ethernet/cadence/macb_ptp.c b/drivers/net/ethernet/cadence/macb_ptp.c
-index cd5296b84229..a6dc47edc4cf 100644
+index 678835136bf8..dea762e22282 100644
 --- a/drivers/net/ethernet/cadence/macb_ptp.c
 +++ b/drivers/net/ethernet/cadence/macb_ptp.c
 @@ -319,6 +319,8 @@ int gem_ptp_txstamp(struct macb_queue *queue, struct sk_buff *skb,

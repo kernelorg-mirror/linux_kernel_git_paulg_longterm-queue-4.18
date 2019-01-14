@@ -1,4 +1,4 @@
-From c201e3808e0e4be9b98d192802085a9f491bd80c Mon Sep 17 00:00:00 2001
+From 50a6a1e7140b4162e08e2d7cac721cc229f6e74b Mon Sep 17 00:00:00 2001
 From: Peter Hutterer <peter.hutterer@who-t.net>
 Date: Thu, 6 Dec 2018 09:03:36 +1000
 Subject: [PATCH] Input: restore EV_ABS ABS_RESERVED
@@ -13,12 +13,13 @@ Reviewed-by: Martin Kepplinger <martin.kepplinger@ginzinger.com>
 Acked-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Acked-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/uapi/linux/input-event-codes.h b/include/uapi/linux/input-event-codes.h
-index 3eb5a4c3d60a..ae366b87426a 100644
+index 53fbae27b280..61a5799b440b 100644
 --- a/include/uapi/linux/input-event-codes.h
 +++ b/include/uapi/linux/input-event-codes.h
-@@ -752,6 +752,15 @@
+@@ -744,6 +744,15 @@
  
  #define ABS_MISC		0x28
  

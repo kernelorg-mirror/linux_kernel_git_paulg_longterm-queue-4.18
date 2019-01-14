@@ -1,4 +1,4 @@
-From 649e029d18f7a9548bd92a689f292bc926c06551 Mon Sep 17 00:00:00 2001
+From df07b8f0fb0af5ff7cd7d307f6cd2c3916aa10fb Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Fri, 28 Dec 2018 00:34:50 -0800
 Subject: [PATCH] mm, devm_memremap_pages: mark devm_memremap_pages()
@@ -38,6 +38,7 @@ Cc: Logan Gunthorpe <logang@deltatee.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/memremap.c b/kernel/memremap.c
 index cfb750105e1e..e3af03815ab1 100644

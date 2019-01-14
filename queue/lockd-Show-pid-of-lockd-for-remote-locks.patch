@@ -1,4 +1,4 @@
-From b8eee0e90f9797b747113638bc75e739b192ad38 Mon Sep 17 00:00:00 2001
+From 231c17d7fe6d0246e40e9b8dca685d43729059e6 Mon Sep 17 00:00:00 2001
 From: Benjamin Coddington <bcodding@redhat.com>
 Date: Thu, 1 Nov 2018 13:39:49 -0400
 Subject: [PATCH] lockd: Show pid of lockd for remote locks
@@ -20,6 +20,7 @@ Cc: stable@vger.kernel.org
 
 Signed-off-by: Benjamin Coddington <bcodding@redhat.com>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/lockd/clntproc.c b/fs/lockd/clntproc.c
 index d20b92f271c2..0a67dd4250e9 100644

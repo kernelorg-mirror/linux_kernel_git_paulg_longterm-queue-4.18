@@ -1,4 +1,4 @@
-From 2b02a05bdc3a62d36e0d0b015351897109e25991 Mon Sep 17 00:00:00 2001
+From 90d4d21063af0697ee294ab107c3cd682315faac Mon Sep 17 00:00:00 2001
 From: Boris Brezillon <boris.brezillon@bootlin.com>
 Date: Tue, 9 Oct 2018 15:24:46 +0200
 Subject: [PATCH] drm/vc4: Set ->is_yuv to false when num_planes == 1
@@ -17,12 +17,13 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Boris Brezillon <boris.brezillon@bootlin.com>
 Reviewed-by: Eric Anholt <eric@anholt.net>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181009132446.21960-1-boris.brezillon@bootlin.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vc4/vc4_plane.c b/drivers/gpu/drm/vc4/vc4_plane.c
-index d93045fee7b3..98fae4daa08c 100644
+index 203ddf5723e8..1f63137af2ae 100644
 --- a/drivers/gpu/drm/vc4/vc4_plane.c
 +++ b/drivers/gpu/drm/vc4/vc4_plane.c
-@@ -348,6 +348,7 @@ static int vc4_plane_setup_clipping_and_scaling(struct drm_plane_state *state)
+@@ -322,6 +322,7 @@ static int vc4_plane_setup_clipping_and_scaling(struct drm_plane_state *state)
  		if (vc4_state->is_unity)
  			vc4_state->x_scaling[0] = VC4_SCALING_PPF;
  	} else {

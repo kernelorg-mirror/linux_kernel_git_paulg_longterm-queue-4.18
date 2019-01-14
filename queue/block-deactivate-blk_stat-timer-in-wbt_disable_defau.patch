@@ -1,4 +1,4 @@
-From 9364bc783e25eeabb73fb5903558650bf3a55062 Mon Sep 17 00:00:00 2001
+From 9d3b674536385784972d2942bc686621ba392a14 Mon Sep 17 00:00:00 2001
 From: Ming Lei <ming.lei@redhat.com>
 Date: Wed, 12 Dec 2018 19:44:34 +0800
 Subject: [PATCH] block: deactivate blk_stat timer in wbt_disable_default()
@@ -57,6 +57,7 @@ Cc: stable@vger.kernel.org
 Cc: Paolo Valente <paolo.valente@linaro.org>
 Signed-off-by: Ming Lei <ming.lei@redhat.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/blk-stat.h b/block/blk-stat.h
 index 78399cdde9c9..f6d948528354 100644

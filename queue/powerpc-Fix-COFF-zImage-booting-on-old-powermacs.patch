@@ -1,4 +1,4 @@
-From 5564597d51c8ff5b88d95c76255e18b13b760879 Mon Sep 17 00:00:00 2001
+From 251058825091e98ebf7ad89d31c8b17222e1ab97 Mon Sep 17 00:00:00 2001
 From: Paul Mackerras <paulus@ozlabs.org>
 Date: Tue, 27 Nov 2018 09:01:54 +1100
 Subject: [PATCH] powerpc: Fix COFF zImage booting on old powermacs
@@ -24,6 +24,7 @@ instruction in the program.
 Fixes: 6975a783d7b4 ("powerpc/boot: Allow building the zImage wrapper as a relocatable ET_DYN")
 Signed-off-by: Paul Mackerras <paulus@ozlabs.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/boot/crt0.S b/arch/powerpc/boot/crt0.S
 index 32dfe6d083f3..9b9d17437373 100644

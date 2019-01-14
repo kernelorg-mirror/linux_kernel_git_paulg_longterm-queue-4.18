@@ -1,4 +1,4 @@
-From 5547932dc67a48713eece4fa4703bfdf0cfcb818 Mon Sep 17 00:00:00 2001
+From 959653a9bf733dd6ad53f413634999c2f79b975b Mon Sep 17 00:00:00 2001
 From: Minchan Kim <minchan@kernel.org>
 Date: Fri, 28 Dec 2018 00:36:37 -0800
 Subject: [PATCH] zram: fix double free backing device
@@ -30,12 +30,13 @@ Reviewed-by: Joey Pabalinas <joeypabalinas@gmail.com>
 Cc: <stable@vger.kernel.org>	[4.14+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index 21a7046958a3..d1459cc1159f 100644
+index 363b9102ebb0..12b4c941ff3f 100644
 --- a/drivers/block/zram/zram_drv.c
 +++ b/drivers/block/zram/zram_drv.c
-@@ -387,8 +387,10 @@ static ssize_t backing_dev_store(struct device *dev,
+@@ -382,8 +382,10 @@ static ssize_t backing_dev_store(struct device *dev,
  
  	bdev = bdgrab(I_BDEV(inode));
  	err = blkdev_get(bdev, FMODE_READ | FMODE_WRITE | FMODE_EXCL, zram);

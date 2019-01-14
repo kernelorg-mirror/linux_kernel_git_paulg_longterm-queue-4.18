@@ -1,4 +1,4 @@
-From 4e87eb2f46ea547d12a276b2e696ab934d16cfb6 Mon Sep 17 00:00:00 2001
+From b901d884c9e80b92754b112ee88f9468736c1f15 Mon Sep 17 00:00:00 2001
 From: "Ewan D. Milne" <emilne@redhat.com>
 Date: Thu, 13 Dec 2018 15:25:16 -0500
 Subject: [PATCH] scsi: lpfc: do not set queue->page_count to 0 if
@@ -16,12 +16,13 @@ Signed-off-by: Ewan D. Milne <emilne@redhat.com>
 Reviewed-by: Laurence Oberman <loberman@redhat.com>
 Tested-by:   Laurence Oberman <loberman@redhat.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/lpfc/lpfc_sli.c b/drivers/scsi/lpfc/lpfc_sli.c
-index 3826a32eec20..a810a15c9070 100644
+index 4f8d459d2378..a4a8625d81b2 100644
 --- a/drivers/scsi/lpfc/lpfc_sli.c
 +++ b/drivers/scsi/lpfc/lpfc_sli.c
-@@ -14575,7 +14575,8 @@ lpfc_sli4_queue_alloc(struct lpfc_hba *phba, uint32_t page_size,
+@@ -14198,7 +14198,8 @@ lpfc_sli4_queue_alloc(struct lpfc_hba *phba, uint32_t page_size,
  			hw_page_size))/hw_page_size;
  
  	/* If needed, Adjust page count to match the max the adapter supports */

@@ -1,4 +1,4 @@
-From cf76785d30712d90185455e752337acdb53d2a5d Mon Sep 17 00:00:00 2001
+From 88f38f2f554e7bf99ff9e5e2bf1d3189164b45dc Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trond.myklebust@hammerspace.com>
 Date: Mon, 17 Dec 2018 17:38:51 -0500
 Subject: [PATCH] SUNRPC: Fix a race with XPRT_CONNECTING
@@ -11,12 +11,13 @@ tasks in xprt_connect().
 
 Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
 Tested-by: Chuck Lever <chuck.lever@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sunrpc/xprtsock.c b/net/sunrpc/xprtsock.c
-index 4c471b4235ba..f0b3700cec95 100644
+index 9e1c5024aba9..64610502be18 100644
 --- a/net/sunrpc/xprtsock.c
 +++ b/net/sunrpc/xprtsock.c
-@@ -2090,8 +2090,8 @@ static void xs_udp_setup_socket(struct work_struct *work)
+@@ -2244,8 +2244,8 @@ static void xs_udp_setup_socket(struct work_struct *work)
  	trace_rpc_socket_connect(xprt, sock, 0);
  	status = 0;
  out:
@@ -26,7 +27,7 @@ index 4c471b4235ba..f0b3700cec95 100644
  	xprt_wake_pending_tasks(xprt, status);
  }
  
-@@ -2327,8 +2327,8 @@ static void xs_tcp_setup_socket(struct work_struct *work)
+@@ -2480,8 +2480,8 @@ static void xs_tcp_setup_socket(struct work_struct *work)
  	}
  	status = -EAGAIN;
  out:

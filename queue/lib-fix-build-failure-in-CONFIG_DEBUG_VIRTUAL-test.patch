@@ -1,4 +1,4 @@
-From 10fdf838e5f540beca466e9d1325999c072e5d3f Mon Sep 17 00:00:00 2001
+From 8a79f6e48dc72e7b4fb2545de0d2266c0f231afe Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Mon, 10 Dec 2018 08:08:28 +0000
 Subject: [PATCH] lib: fix build failure in CONFIG_DEBUG_VIRTUAL test
@@ -20,9 +20,10 @@ CC: stable@vger.kernel.org
 Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Reviewed-by: Kees Cook <keescook@chromium.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/test_debug_virtual.c b/lib/test_debug_virtual.c
-index d5a06addeb27..bf864c73e462 100644
+index b9cdeecc19dc..777b491df25d 100644
 --- a/lib/test_debug_virtual.c
 +++ b/lib/test_debug_virtual.c
 @@ -5,6 +5,7 @@

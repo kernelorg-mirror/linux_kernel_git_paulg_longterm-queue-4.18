@@ -1,4 +1,4 @@
-From 530aad77010b81526586dfc09130ec875cd084e4 Mon Sep 17 00:00:00 2001
+From cea74ed319708a6876656053de7d8e09d701d27c Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Wed, 5 Dec 2018 14:12:19 +0100
 Subject: [PATCH] netfilter: seqadj: re-load tcp header pointer after possible
@@ -20,6 +20,7 @@ Reported-by: Shane Huntley <shuntley@google.com>
 Reported-by: Heather Adkins <argv@google.com>
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_conntrack_seqadj.c b/net/netfilter/nf_conntrack_seqadj.c
 index a975efd6b8c3..9da303461069 100644

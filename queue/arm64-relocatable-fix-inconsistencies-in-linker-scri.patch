@@ -1,4 +1,4 @@
-From 3bbd3db86470c701091fb1d67f1fab6621debf50 Mon Sep 17 00:00:00 2001
+From d92af6def7bea70399e491e69d8df09a2bae7e7c Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Mon, 3 Dec 2018 20:58:05 +0100
 Subject: [PATCH] arm64: relocatable: fix inconsistencies in linker script and
@@ -47,9 +47,10 @@ Cc: Peter Smith <peter.smith@linaro.org>
 Tested-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
-index 6cb9fc7e9382..8978f60779c4 100644
+index e7101b19d590..bdf51a292eec 100644
 --- a/arch/arm64/Makefile
 +++ b/arch/arm64/Makefile
 @@ -18,7 +18,7 @@ ifeq ($(CONFIG_RELOCATABLE), y)
@@ -62,7 +63,7 @@ index 6cb9fc7e9382..8978f60779c4 100644
  endif
  
 diff --git a/arch/arm64/kernel/vmlinux.lds.S b/arch/arm64/kernel/vmlinux.lds.S
-index 03b00007553d..7fa008374907 100644
+index 605d1b60469c..74e469f8a850 100644
 --- a/arch/arm64/kernel/vmlinux.lds.S
 +++ b/arch/arm64/kernel/vmlinux.lds.S
 @@ -99,7 +99,8 @@ SECTIONS
@@ -75,7 +76,7 @@ index 03b00007553d..7fa008374907 100644
  	}
  
  	. = KIMAGE_VADDR + TEXT_OFFSET;
-@@ -192,12 +193,12 @@ SECTIONS
+@@ -176,12 +177,12 @@ SECTIONS
  
  	PERCPU_SECTION(L1_CACHE_BYTES)
  

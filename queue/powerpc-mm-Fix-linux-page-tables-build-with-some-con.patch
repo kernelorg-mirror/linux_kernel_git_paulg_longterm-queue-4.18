@@ -1,4 +1,4 @@
-From 462951cd32e1496dc64b00051dfb777efc8ae5d8 Mon Sep 17 00:00:00 2001
+From e5a9a47bd51a57af8d245cbb239db3f66b0082d9 Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Mon, 26 Nov 2018 12:59:16 +1100
 Subject: [PATCH] powerpc/mm: Fix linux page tables build with some configs
@@ -14,9 +14,10 @@ For some configs the build fails with:
 These come from highmem.h, including that fixes the build.
 
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/mm/dump_linuxpagetables.c b/arch/powerpc/mm/dump_linuxpagetables.c
-index 2b74f8adf4d0..6aa41669ac1a 100644
+index bdf33b989f98..8464c2c01c0c 100644
 --- a/arch/powerpc/mm/dump_linuxpagetables.c
 +++ b/arch/powerpc/mm/dump_linuxpagetables.c
 @@ -19,6 +19,7 @@

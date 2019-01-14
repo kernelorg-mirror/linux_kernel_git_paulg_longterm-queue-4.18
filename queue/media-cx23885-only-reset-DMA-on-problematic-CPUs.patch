@@ -1,4 +1,4 @@
-From 4bd46aa0353e022c2401a258e93b107880a66533 Mon Sep 17 00:00:00 2001
+From a489f553dc12c24e5f016dd383fc483b62630f11 Mon Sep 17 00:00:00 2001
 From: Brad Love <brad@nextdimension.cc>
 Date: Wed, 19 Dec 2018 12:07:01 -0500
 Subject: [PATCH] media: cx23885: only reset DMA on problematic CPUs
@@ -17,9 +17,10 @@ Fixes: 95f408bbc4e4 ("media: cx23885: Ryzen DMA related RiSC engine stall fixes"
 
 Signed-off-by: Brad Love <brad@nextdimension.cc>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/pci/cx23885/cx23885-core.c b/drivers/media/pci/cx23885/cx23885-core.c
-index 39804d830305..fd5c52b21436 100644
+index 94b996ff12a9..2055e173b899 100644
 --- a/drivers/media/pci/cx23885/cx23885-core.c
 +++ b/drivers/media/pci/cx23885/cx23885-core.c
 @@ -23,6 +23,7 @@

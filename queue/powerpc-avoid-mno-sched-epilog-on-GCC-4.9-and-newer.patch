@@ -1,4 +1,4 @@
-From 793d27e51bbe86933e3f6a14fd5548799d6a4c38 Mon Sep 17 00:00:00 2001
+From 71a4448d5e50d668d13a1e9f0c281e0837fead3e Mon Sep 17 00:00:00 2001
 From: Nicholas Piggin <npiggin@gmail.com>
 Date: Fri, 14 Sep 2018 15:08:54 +1000
 Subject: [PATCH] powerpc: avoid -mno-sched-epilog on GCC 4.9 and newer
@@ -8,6 +8,7 @@ commit 6977f95e63b9b3fb4a5973481a800dd9f48a1338 upstream.
 Signed-off-by: Nicholas Piggin <npiggin@gmail.com>
 Reviewed-by: Joel Stanley <joel@jms.id.au>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/Makefile b/arch/powerpc/Makefile
 index 465deef76749..5411d1ccb636 100644

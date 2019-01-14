@@ -1,4 +1,4 @@
-From 5df275cd4cf51c86d49009f1397132f284ba515e Mon Sep 17 00:00:00 2001
+From 109e48764a2d3d1869b9b5cb9cdf9d46fdb5e97c Mon Sep 17 00:00:00 2001
 From: Ondrej Mosnacek <omosnace@redhat.com>
 Date: Tue, 23 Oct 2018 09:02:17 +0200
 Subject: [PATCH] selinux: policydb - fix byte order and alignment issues
@@ -35,12 +35,13 @@ Fixes: a806f7a1616f ("selinux: Create policydb version for Infiniband support")
 Signed-off-by: Ondrej Mosnacek <omosnace@redhat.com>
 Acked-by: Stephen Smalley <sds@tycho.nsa.gov>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
-index f4eadd3f7350..b63ef865ce1e 100644
+index 6688ac5b991e..ffeb644bfecd 100644
 --- a/security/selinux/ss/policydb.c
 +++ b/security/selinux/ss/policydb.c
-@@ -2108,6 +2108,7 @@ static int ocontext_read(struct policydb *p, struct policydb_compat_info *info,
+@@ -2107,6 +2107,7 @@ static int ocontext_read(struct policydb *p, struct policydb_compat_info *info,
  {
  	int i, j, rc;
  	u32 nel, len;
@@ -48,7 +49,7 @@ index f4eadd3f7350..b63ef865ce1e 100644
  	__le32 buf[3];
  	struct ocontext *l, *c;
  	u32 nodebuf[8];
-@@ -2217,21 +2218,30 @@ static int ocontext_read(struct policydb *p, struct policydb_compat_info *info,
+@@ -2216,21 +2217,30 @@ static int ocontext_read(struct policydb *p, struct policydb_compat_info *info,
  					goto out;
  				break;
  			}
@@ -86,7 +87,7 @@ index f4eadd3f7350..b63ef865ce1e 100644
  
  				rc = context_read_and_validate(&c->context[0],
  							       p,
-@@ -2239,7 +2249,10 @@ static int ocontext_read(struct policydb *p, struct policydb_compat_info *info,
+@@ -2238,7 +2248,10 @@ static int ocontext_read(struct policydb *p, struct policydb_compat_info *info,
  				if (rc)
  					goto out;
  				break;
@@ -98,7 +99,7 @@ index f4eadd3f7350..b63ef865ce1e 100644
  				rc = next_entry(buf, fp, sizeof(u32) * 2);
  				if (rc)
  					goto out;
-@@ -2249,12 +2262,13 @@ static int ocontext_read(struct policydb *p, struct policydb_compat_info *info,
+@@ -2248,12 +2261,13 @@ static int ocontext_read(struct policydb *p, struct policydb_compat_info *info,
  				if (rc)
  					goto out;
  
@@ -114,7 +115,7 @@ index f4eadd3f7350..b63ef865ce1e 100644
  
  				rc = context_read_and_validate(&c->context[0],
  							       p,
-@@ -2262,7 +2276,8 @@ static int ocontext_read(struct policydb *p, struct policydb_compat_info *info,
+@@ -2261,7 +2275,8 @@ static int ocontext_read(struct policydb *p, struct policydb_compat_info *info,
  				if (rc)
  					goto out;
  				break;
@@ -124,7 +125,7 @@ index f4eadd3f7350..b63ef865ce1e 100644
  		}
  	}
  	rc = 0;
-@@ -3105,6 +3120,7 @@ static int ocontext_write(struct policydb *p, struct policydb_compat_info *info,
+@@ -3104,6 +3119,7 @@ static int ocontext_write(struct policydb *p, struct policydb_compat_info *info,
  {
  	unsigned int i, j, rc;
  	size_t nel, len;
@@ -132,7 +133,7 @@ index f4eadd3f7350..b63ef865ce1e 100644
  	__le32 buf[3];
  	u32 nodebuf[8];
  	struct ocontext *c;
-@@ -3192,12 +3208,17 @@ static int ocontext_write(struct policydb *p, struct policydb_compat_info *info,
+@@ -3191,12 +3207,17 @@ static int ocontext_write(struct policydb *p, struct policydb_compat_info *info,
  					return rc;
  				break;
  			case OCON_IBPKEY:

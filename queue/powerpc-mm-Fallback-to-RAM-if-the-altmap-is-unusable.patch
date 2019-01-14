@@ -1,4 +1,4 @@
-From 9ef34630a4614ee1cd478f9859ebea55d55f10ec Mon Sep 17 00:00:00 2001
+From fe69ecd10177338cadfa6ff0dacd76709e7a578b Mon Sep 17 00:00:00 2001
 From: Oliver O'Halloran <oohall@gmail.com>
 Date: Fri, 7 Dec 2018 02:17:14 +1100
 Subject: [PATCH] powerpc/mm: Fallback to RAM if the altmap is unusable
@@ -27,9 +27,10 @@ should not cause excess memory consumption.
 Fixes: 7b73d978a5d0 ("mm: pass the vmem_altmap to vmemmap_populate")
 Signed-off-by: Oliver O'Halloran <oohall@gmail.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/mm/init_64.c b/arch/powerpc/mm/init_64.c
-index 7a9886f98b0c..a5091c034747 100644
+index 51ce091914f9..11cbc8b19458 100644
 --- a/arch/powerpc/mm/init_64.c
 +++ b/arch/powerpc/mm/init_64.c
 @@ -188,15 +188,20 @@ int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,

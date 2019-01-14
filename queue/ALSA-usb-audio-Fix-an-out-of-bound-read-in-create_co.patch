@@ -1,4 +1,4 @@
-From cbb2ebf70daf7f7d97d3811a2ff8e39655b8c184 Mon Sep 17 00:00:00 2001
+From eaf28235170ffe444d0dec57b6eaa1fd17ad7aa9 Mon Sep 17 00:00:00 2001
 From: Hui Peng <benquike@163.com>
 Date: Tue, 25 Dec 2018 18:11:52 -0500
 Subject: [PATCH] ALSA: usb-audio: Fix an out-of-bound read in
@@ -24,9 +24,10 @@ Fixes: 240a8af929c7 ("ALSA: usb-audio: Add a quirck for B&W PX headphones")
 Signed-off-by: Hui Peng <benquike@163.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/usb/quirks-table.h b/sound/usb/quirks-table.h
-index 37fc0447c071..b345beb447bd 100644
+index 1c73b9ed44a6..57c6209a4ccb 100644
 --- a/sound/usb/quirks-table.h
 +++ b/sound/usb/quirks-table.h
 @@ -3326,6 +3326,9 @@ AU0828_DEVICE(0x2040, 0x7270, "Hauppauge", "HVR-950Q"),
@@ -39,7 +40,7 @@ index 37fc0447c071..b345beb447bd 100644
  		}
  	}
  },
-@@ -3369,6 +3372,9 @@ AU0828_DEVICE(0x2040, 0x7270, "Hauppauge", "HVR-950Q"),
+@@ -3374,6 +3377,9 @@ AU0828_DEVICE(0x2040, 0x7270, "Hauppauge", "HVR-950Q"),
  					}
  				}
  			},

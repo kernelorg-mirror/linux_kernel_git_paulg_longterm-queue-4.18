@@ -1,4 +1,4 @@
-From ca5047286c9c93a01e1f471d00a6019536992954 Mon Sep 17 00:00:00 2001
+From 0a597b1ccd732eace27ad3edc06ba148a83f30fa Mon Sep 17 00:00:00 2001
 From: Yussuf Khalil <dev@pp3345.net>
 Date: Sat, 8 Dec 2018 20:13:35 -0800
 Subject: [PATCH] Input: synaptics - enable RMI on ThinkPad T560
@@ -13,6 +13,7 @@ this issue is fixed, RMI can be enabled safely and works fine.
 Reviewed-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Signed-off-by: Yussuf Khalil <dev@pp3345.net>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/synaptics.c b/drivers/input/mouse/synaptics.c
 index 2bd5bb11c8ba..7bdf8fc2c3b5 100644

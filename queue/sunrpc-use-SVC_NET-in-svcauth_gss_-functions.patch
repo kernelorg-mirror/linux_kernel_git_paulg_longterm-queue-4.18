@@ -1,4 +1,4 @@
-From b8be5674fa9a6f3677865ea93f7803c4212f3e10 Mon Sep 17 00:00:00 2001
+From 9fcbfe720a661c4cc3af7da1edce7ab178ae042e Mon Sep 17 00:00:00 2001
 From: Vasily Averin <vvs@virtuozzo.com>
 Date: Mon, 24 Dec 2018 14:44:42 +0300
 Subject: [PATCH] sunrpc: use SVC_NET() in svcauth_gss_* functions
@@ -8,12 +8,13 @@ commit b8be5674fa9a6f3677865ea93f7803c4212f3e10 upstream.
 Signed-off-by: Vasily Averin <vvs@virtuozzo.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sunrpc/auth_gss/svcauth_gss.c b/net/sunrpc/auth_gss/svcauth_gss.c
-index 1ece4bc3eb8d..152790ed309c 100644
+index 5089dbb96d58..c69f2053c5be 100644
 --- a/net/sunrpc/auth_gss/svcauth_gss.c
 +++ b/net/sunrpc/auth_gss/svcauth_gss.c
-@@ -1142,7 +1142,7 @@ static int svcauth_gss_legacy_init(struct svc_rqst *rqstp,
+@@ -1122,7 +1122,7 @@ static int svcauth_gss_legacy_init(struct svc_rqst *rqstp,
  	struct kvec *resv = &rqstp->rq_res.head[0];
  	struct rsi *rsip, rsikey;
  	int ret;
@@ -22,7 +23,7 @@ index 1ece4bc3eb8d..152790ed309c 100644
  
  	memset(&rsikey, 0, sizeof(rsikey));
  	ret = gss_read_verf(gc, argv, authp,
-@@ -1253,7 +1253,7 @@ static int svcauth_gss_proxy_init(struct svc_rqst *rqstp,
+@@ -1233,7 +1233,7 @@ static int svcauth_gss_proxy_init(struct svc_rqst *rqstp,
  	uint64_t handle;
  	int status;
  	int ret;
@@ -31,7 +32,7 @@ index 1ece4bc3eb8d..152790ed309c 100644
  	struct sunrpc_net *sn = net_generic(net, sunrpc_net_id);
  
  	memset(&ud, 0, sizeof(ud));
-@@ -1444,7 +1444,7 @@ svcauth_gss_accept(struct svc_rqst *rqstp, __be32 *authp)
+@@ -1424,7 +1424,7 @@ svcauth_gss_accept(struct svc_rqst *rqstp, __be32 *authp)
  	__be32		*rpcstart;
  	__be32		*reject_stat = resv->iov_base + resv->iov_len;
  	int		ret;
@@ -40,7 +41,7 @@ index 1ece4bc3eb8d..152790ed309c 100644
  
  	dprintk("RPC:       svcauth_gss: argv->iov_len = %zd\n",
  			argv->iov_len);
-@@ -1734,7 +1734,7 @@ svcauth_gss_release(struct svc_rqst *rqstp)
+@@ -1714,7 +1714,7 @@ svcauth_gss_release(struct svc_rqst *rqstp)
  	struct rpc_gss_wire_cred *gc = &gsd->clcred;
  	struct xdr_buf *resbuf = &rqstp->rq_res;
  	int stat = -EINVAL;

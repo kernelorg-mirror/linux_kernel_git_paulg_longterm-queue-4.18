@@ -1,4 +1,4 @@
-From ca92e173ab34a4f7fc4128bd372bd96f1af6f507 Mon Sep 17 00:00:00 2001
+From b139c854a00a37eab9c2994c34d772c4f82e2595 Mon Sep 17 00:00:00 2001
 From: Benjamin Poirier <bpoirier@suse.com>
 Date: Mon, 5 Nov 2018 17:00:53 +0900
 Subject: [PATCH] xfrm: Fix bucket count reported to userspace
@@ -11,12 +11,13 @@ hash mask.
 Fixes: 28d8909bc790 ("[XFRM]: Export SAD info.")
 Signed-off-by: Benjamin Poirier <bpoirier@suse.com>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index b669262682c9..12cdb350c456 100644
+index 55620ab15d1a..154ec9cc5030 100644
 --- a/net/xfrm/xfrm_state.c
 +++ b/net/xfrm/xfrm_state.c
-@@ -788,7 +788,7 @@ void xfrm_sad_getinfo(struct net *net, struct xfrmk_sadinfo *si)
+@@ -795,7 +795,7 @@ void xfrm_sad_getinfo(struct net *net, struct xfrmk_sadinfo *si)
  {
  	spin_lock_bh(&net->xfrm.xfrm_state_lock);
  	si->sadcnt = net->xfrm.state_num;

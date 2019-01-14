@@ -1,4 +1,4 @@
-From f1733a1d3cd32a9492f4cf866be37bb46e10163d Mon Sep 17 00:00:00 2001
+From d3353f400809f4e034d4e8913dda596f3c5759ec Mon Sep 17 00:00:00 2001
 From: Qian Cai <cai@lca.pw>
 Date: Fri, 14 Dec 2018 14:17:20 -0800
 Subject: [PATCH] checkstack.pl: fix for aarch64
@@ -21,12 +21,13 @@ Link: http://lkml.kernel.org/r/20181207195843.38528-1-cai@lca.pw
 Signed-off-by: Qian Cai <cai@lca.pw>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/checkstack.pl b/scripts/checkstack.pl
-index 8081b6cf67d2..34414c6efad6 100755
+index cbdf0dfd4c22..f16f5d6ea9cd 100755
 --- a/scripts/checkstack.pl
 +++ b/scripts/checkstack.pl
-@@ -47,8 +47,8 @@ my (@stack, $re, $dre, $x, $xs, $funcre);
+@@ -46,8 +46,8 @@ my (@stack, $re, $dre, $x, $xs, $funcre);
  	$xs	= "[0-9a-f ]";	# hex character or space
  	$funcre = qr/^$x* <(.*)>:$/;
  	if ($arch eq 'aarch64') {

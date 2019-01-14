@@ -1,4 +1,4 @@
-From 7c250f4612ae97aa04500c0d0cff69bb87046e3a Mon Sep 17 00:00:00 2001
+From 81dae7a1df1c242b5642659ce4f91e85f9d72364 Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Fri, 16 Nov 2018 17:19:21 +0100
 Subject: [PATCH] mt76: fix potential NULL pointer dereference in
@@ -21,12 +21,13 @@ initialized by mac80211. This issue has been spotted analyzing the code
 
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/mediatek/mt76/tx.c b/drivers/net/wireless/mediatek/mt76/tx.c
-index 7cbce03aa65b..aa426b838ffa 100644
+index e96956710fb2..a9e6c8a8f5e3 100644
 --- a/drivers/net/wireless/mediatek/mt76/tx.c
 +++ b/drivers/net/wireless/mediatek/mt76/tx.c
-@@ -400,7 +400,12 @@ void mt76_stop_tx_queues(struct mt76_dev *dev, struct ieee80211_sta *sta,
+@@ -458,7 +458,12 @@ void mt76_stop_tx_queues(struct mt76_dev *dev, struct ieee80211_sta *sta,
  
  	for (i = 0; i < ARRAY_SIZE(sta->txq); i++) {
  		struct ieee80211_txq *txq = sta->txq[i];

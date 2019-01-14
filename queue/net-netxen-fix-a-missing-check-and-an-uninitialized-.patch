@@ -1,4 +1,4 @@
-From d134e486e831defd26130770181f01dfc6195f7d Mon Sep 17 00:00:00 2001
+From 0438f1ea114baca2b1a69f6321eeab007e16ed20 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Fri, 21 Dec 2018 00:22:32 -0600
 Subject: [PATCH] net: netxen: fix a missing check and an uninitialized use
@@ -12,6 +12,7 @@ The fix ensures that if netxen_rom_fast_read() fails, we return "-EIO".
 
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
 index 0ea141ece19e..6547a9dd5935 100644

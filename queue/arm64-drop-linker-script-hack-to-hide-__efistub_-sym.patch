@@ -1,4 +1,4 @@
-From dd6846d774693bfa27d7db4dae5ea67dfe373fa1 Mon Sep 17 00:00:00 2001
+From 5c7ffec8c4a148eb71dc821105f53fd687eb38c3 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Fri, 30 Nov 2018 12:35:58 +0100
 Subject: [PATCH] arm64: drop linker script hack to hide __efistub_ symbols
@@ -13,6 +13,7 @@ hack in our linker script to emit them as absolute symbols.
 Cc: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/image.h b/arch/arm64/kernel/image.h
 index a820ed07fb80..8da289dc843a 100644

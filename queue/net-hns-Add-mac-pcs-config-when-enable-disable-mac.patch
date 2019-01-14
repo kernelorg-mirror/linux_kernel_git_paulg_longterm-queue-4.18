@@ -1,4 +1,4 @@
-From 726ae5c9e5f0c18eca8ea5296b526242c3e89822 Mon Sep 17 00:00:00 2001
+From 028ea5c9d17a50a0ff87a2e11b1c76647eca7b7a Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Sat, 15 Dec 2018 11:53:28 +0800
 Subject: [PATCH] net: hns: Add mac pcs config when enable|disable mac
@@ -15,9 +15,10 @@ when driver enable the mac.
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: Peng Li <lipeng321@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_gmac.c b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_gmac.c
-index aaf72c055711..1790cdafd9b8 100644
+index 8c7bc5cf193c..5e8930d02f50 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_gmac.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_gmac.c
 @@ -67,11 +67,14 @@ static void hns_gmac_enable(void *mac_drv, enum mac_commom_mode mode)

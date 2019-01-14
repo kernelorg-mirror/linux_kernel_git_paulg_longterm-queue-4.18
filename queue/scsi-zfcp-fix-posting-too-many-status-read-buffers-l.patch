@@ -1,4 +1,4 @@
-From 60a161b7e5b2a252ff0d4c622266a7d8da1120ce Mon Sep 17 00:00:00 2001
+From 82485bca00f251b517aa50bdbeb7c6e6a6d30f62 Mon Sep 17 00:00:00 2001
 From: Steffen Maier <maier@linux.ibm.com>
 Date: Thu, 6 Dec 2018 17:31:20 +0100
 Subject: [PATCH] scsi: zfcp: fix posting too many status read buffers leading
@@ -61,12 +61,13 @@ Fixes: d26ab06ede83 ("[SCSI] zfcp: receiving an unsolicted status can lead to I/
 Cc: <stable@vger.kernel.org> #2.6.27+
 Reviewed-by: Jens Remus <jremus@linux.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/scsi/zfcp_aux.c b/drivers/s390/scsi/zfcp_aux.c
-index df10f4e07a4a..882789fff574 100644
+index a3a8c8d9d717..bff4a2ad7dee 100644
 --- a/drivers/s390/scsi/zfcp_aux.c
 +++ b/drivers/s390/scsi/zfcp_aux.c
-@@ -271,16 +271,16 @@ static void zfcp_free_low_mem_buffers(struct zfcp_adapter *adapter)
+@@ -275,16 +275,16 @@ static void zfcp_free_low_mem_buffers(struct zfcp_adapter *adapter)
   */
  int zfcp_status_read_refill(struct zfcp_adapter *adapter)
  {

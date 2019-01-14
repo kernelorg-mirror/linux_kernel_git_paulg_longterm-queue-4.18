@@ -1,4 +1,4 @@
-From 4ad26f117b6ea0f5d5f1592127bafb5ec65904d3 Mon Sep 17 00:00:00 2001
+From dd3287b18cf8090462c9aaaac591bcf8c2bb6c68 Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Sat, 15 Dec 2018 11:53:22 +0800
 Subject: [PATCH] net: hns: Some registers use wrong address according to the
@@ -26,12 +26,13 @@ to misfunction.
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: Peng Li <lipeng321@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
-index dc9215a565c9..97d62decba19 100644
+index 6049d530379a..cfc3a983b022 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
-@@ -2285,237 +2285,237 @@ void hns_dsaf_get_regs(struct dsaf_device *ddev, u32 port, void *data)
+@@ -2291,237 +2291,237 @@ void hns_dsaf_get_regs(struct dsaf_device *ddev, u32 port, void *data)
  				DSAF_INODE_BD_ORDER_STATUS_0_REG + j * 4);
  		p[223 + i] = dsaf_read_dev(ddev,
  				DSAF_INODE_SW_VLAN_TAG_DISC_0_REG + j * 4);

@@ -1,4 +1,4 @@
-From 23851e978f31eda8b2d01bd410d3026659ca06c7 Mon Sep 17 00:00:00 2001
+From eb1cbd2d152c74be7866741e7463611e0ac8fda5 Mon Sep 17 00:00:00 2001
 From: Vasily Averin <vvs@virtuozzo.com>
 Date: Thu, 15 Nov 2018 13:18:18 +0300
 Subject: [PATCH] dlm: possible memory leak on error path in create_lkb()
@@ -10,6 +10,7 @@ Cc: stable@kernel.org # 3.1
 
 Signed-off-by: Vasily Averin <vvs@virtuozzo.com>
 Signed-off-by: David Teigland <teigland@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
 index cc91963683de..2cb125cc21c9 100644

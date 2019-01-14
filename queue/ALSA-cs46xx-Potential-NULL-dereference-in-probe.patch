@@ -1,4 +1,4 @@
-From 1524f4e47f90b27a3ac84efbdd94c63172246a6f Mon Sep 17 00:00:00 2001
+From 7fac2a4ca7d3fb1887ded7acaefbb1fd6c931166 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Tue, 8 Jan 2019 10:43:30 +0300
 Subject: [PATCH] ALSA: cs46xx: Potential NULL dereference in probe
@@ -12,6 +12,7 @@ Reported-by: "Yavuz, Tuba" <tuba@ece.ufl.edu>
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/cs46xx/dsp_spos.c b/sound/pci/cs46xx/dsp_spos.c
 index 598d140bb7cb..5fc497c6d738 100644

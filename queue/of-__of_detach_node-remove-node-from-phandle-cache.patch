@@ -1,4 +1,4 @@
-From 5801169a2ed20003f771acecf3ac00574cf10a38 Mon Sep 17 00:00:00 2001
+From c85e10aa1ea62f4a9187aa453c4bed2abf79a500 Mon Sep 17 00:00:00 2001
 From: Frank Rowand <frank.rowand@sony.com>
 Date: Tue, 18 Dec 2018 11:40:03 -0800
 Subject: [PATCH] of: __of_detach_node() - remove node from phandle cache
@@ -19,12 +19,13 @@ Reported-by: Michael Bringmann <mwb@linux.vnet.ibm.com>
 Cc: stable@vger.kernel.org # v4.17+
 Signed-off-by: Frank Rowand <frank.rowand@sony.com>
 Signed-off-by: Rob Herring <robh@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/of/base.c b/drivers/of/base.c
-index 4da1c688995b..5226e898476e 100644
+index d814e368bf7d..682c15e08035 100644
 --- a/drivers/of/base.c
 +++ b/drivers/of/base.c
-@@ -169,6 +169,28 @@ int of_free_phandle_cache(void)
+@@ -137,6 +137,28 @@ int of_free_phandle_cache(void)
  late_initcall_sync(of_free_phandle_cache);
  #endif
  
@@ -53,7 +54,7 @@ index 4da1c688995b..5226e898476e 100644
  void of_populate_phandle_cache(void)
  {
  	unsigned long flags;
-@@ -1214,11 +1236,18 @@ struct device_node *of_find_node_by_phandle(phandle handle)
+@@ -1145,11 +1167,18 @@ struct device_node *of_find_node_by_phandle(phandle handle)
  		if (phandle_cache[masked_handle] &&
  		    handle == phandle_cache[masked_handle]->phandle)
  			np = phandle_cache[masked_handle];
@@ -74,10 +75,10 @@ index 4da1c688995b..5226e898476e 100644
  					/* will put when removed from cache */
  					of_node_get(np);
 diff --git a/drivers/of/dynamic.c b/drivers/of/dynamic.c
-index b4e5b90cb314..a09c1c3cf831 100644
+index f4f8ed9b5454..ecea92f68c87 100644
 --- a/drivers/of/dynamic.c
 +++ b/drivers/of/dynamic.c
-@@ -277,6 +277,9 @@ void __of_detach_node(struct device_node *np)
+@@ -268,6 +268,9 @@ void __of_detach_node(struct device_node *np)
  	}
  
  	of_node_set_flag(np, OF_DETACHED);
@@ -88,10 +89,10 @@ index b4e5b90cb314..a09c1c3cf831 100644
  
  /**
 diff --git a/drivers/of/of_private.h b/drivers/of/of_private.h
-index 5d1567025358..24786818e32e 100644
+index 216175d11d3d..f5da842841e5 100644
 --- a/drivers/of/of_private.h
 +++ b/drivers/of/of_private.h
-@@ -84,6 +84,10 @@ static inline void __of_detach_node_sysfs(struct device_node *np) {}
+@@ -76,6 +76,10 @@ static inline void __of_detach_node_sysfs(struct device_node *np) {}
  int of_resolve_phandles(struct device_node *tree);
  #endif
  

@@ -1,4 +1,4 @@
-From f2910f0e6835339e6ce82cef22fa15718b7e3bfa Mon Sep 17 00:00:00 2001
+From 0f5ac11d097d645f0a83e371de1675cfd7141b25 Mon Sep 17 00:00:00 2001
 From: Nicholas Piggin <npiggin@gmail.com>
 Date: Fri, 14 Sep 2018 15:08:52 +1000
 Subject: [PATCH] powerpc: remove old GCC version checks
@@ -10,12 +10,13 @@ GCC 4.6 is the minimum supported now.
 Signed-off-by: Nicholas Piggin <npiggin@gmail.com>
 Reviewed-by: Joel Stanley <joel@jms.id.au>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/Makefile b/arch/powerpc/Makefile
-index 11a1acba164a..2ecd0976914a 100644
+index 2510ff9381d0..85b5f8412cd2 100644
 --- a/arch/powerpc/Makefile
 +++ b/arch/powerpc/Makefile
-@@ -404,36 +404,9 @@ archprepare: checkbin
+@@ -399,36 +399,9 @@ archprepare: checkbin
  # to stdout and these checks are run even on install targets.
  TOUT	:= .tmp_gas_check
  

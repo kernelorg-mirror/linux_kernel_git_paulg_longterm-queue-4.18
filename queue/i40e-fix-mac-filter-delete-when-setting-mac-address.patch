@@ -1,4 +1,4 @@
-From 158daed16efb1170694e420ae06ba8ba954d82e5 Mon Sep 17 00:00:00 2001
+From 48f3cb1f4e864fe8a4320cc0e64fe0d5eef9ead0 Mon Sep 17 00:00:00 2001
 From: Stefan Assmann <sassmann@kpanic.de>
 Date: Tue, 4 Dec 2018 15:18:52 +0100
 Subject: [PATCH] i40e: fix mac filter delete when setting mac address
@@ -19,12 +19,13 @@ Signed-off-by: Stefan Assmann <sassmann@kpanic.de>
 Tested-by: Andrew Bowers <andrewx.bowers@intel.com>
 Acked-by: Jacob Keller <jacob.e.keller@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
-index a3f45335437c..0e5dc74b4ef2 100644
+index 277d80887b4b..d8f583da38df 100644
 --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
 +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-@@ -1543,17 +1543,17 @@ static int i40e_set_mac(struct net_device *netdev, void *p)
+@@ -1539,17 +1539,17 @@ static int i40e_set_mac(struct net_device *netdev, void *p)
  		netdev_info(netdev, "set new mac address %pM\n", addr->sa_data);
  
  	/* Copy the address first, so that we avoid a possible race with

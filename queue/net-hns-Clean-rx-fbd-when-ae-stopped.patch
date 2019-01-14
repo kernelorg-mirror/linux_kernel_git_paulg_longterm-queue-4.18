@@ -1,4 +1,4 @@
-From 31f6b61d810654fb3ef43f4d8afda0f44b142fad Mon Sep 17 00:00:00 2001
+From 3153ec7cf9972a16f130798915eab98c390b6220 Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Sat, 15 Dec 2018 11:53:24 +0800
 Subject: [PATCH] net: hns: Clean rx fbd when ae stopped.
@@ -13,12 +13,13 @@ This patch adds the code to wait rx fbd clean up when ae stopped.
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: Peng Li <lipeng321@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_ae_adapt.c b/drivers/net/ethernet/hisilicon/hns/hns_ae_adapt.c
-index b52029e26d15..ad1779fc410e 100644
+index bf930ab3c2bd..a185a8be7999 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_ae_adapt.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_ae_adapt.c
-@@ -379,6 +379,9 @@ static void hns_ae_stop(struct hnae_handle *handle)
+@@ -379,6 +379,9 @@ void hns_ae_stop(struct hnae_handle *handle)
  
  	hns_ae_ring_enable_all(handle, 0);
  

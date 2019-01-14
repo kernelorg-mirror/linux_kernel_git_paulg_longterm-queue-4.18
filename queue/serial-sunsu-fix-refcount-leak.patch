@@ -1,4 +1,4 @@
-From d430aff8cd0c57502d873909c184e3b5753f8b88 Mon Sep 17 00:00:00 2001
+From 49c70d21c3586144186f2d74ab60b68c0d8893e9 Mon Sep 17 00:00:00 2001
 From: Yangtao Li <tiny.windzz@gmail.com>
 Date: Wed, 12 Dec 2018 11:01:45 -0500
 Subject: [PATCH] serial/sunsu: fix refcount leak
@@ -17,6 +17,7 @@ of_find_node_by_path().
 
 Signed-off-by: Yangtao Li <tiny.windzz@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/sunsu.c b/drivers/tty/serial/sunsu.c
 index 6cf3e9b0728f..3e77475668c0 100644

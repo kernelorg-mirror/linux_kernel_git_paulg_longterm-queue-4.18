@@ -1,4 +1,4 @@
-From f15096f12a4e9340168df5fdd9201aa8ed60d59e Mon Sep 17 00:00:00 2001
+From 495cd33a97d674981d9d7a7194336a8c52542084 Mon Sep 17 00:00:00 2001
 From: Fabio Estevam <festevam@gmail.com>
 Date: Wed, 5 Dec 2018 09:05:30 -0200
 Subject: [PATCH] ARM: dts: imx7d-nitrogen7: Fix the description of the Wifi
@@ -16,12 +16,13 @@ Fixes: 56354959cfec ("ARM: dts: imx: add Boundary Devices Nitrogen7 board")
 Signed-off-by: Fabio Estevam <festevam@gmail.com>
 Acked-by: Troy Kisky <troy.kisky@boundarydevices.com>
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/imx7d-nitrogen7.dts b/arch/arm/boot/dts/imx7d-nitrogen7.dts
-index d8aac4a2d02a..177d21fdeb28 100644
+index 70c53e50b2fc..beb6cca9a60c 100644
 --- a/arch/arm/boot/dts/imx7d-nitrogen7.dts
 +++ b/arch/arm/boot/dts/imx7d-nitrogen7.dts
-@@ -86,13 +86,17 @@
+@@ -117,13 +117,17 @@
  		compatible = "regulator-fixed";
  		regulator-min-microvolt = <3300000>;
  		regulator-max-microvolt = <3300000>;
@@ -41,7 +42,7 @@ index d8aac4a2d02a..177d21fdeb28 100644
  };
  
  &adc1 {
-@@ -375,6 +379,7 @@
+@@ -430,6 +434,7 @@
  	bus-width = <4>;
  	non-removable;
  	vmmc-supply = <&reg_wlan>;

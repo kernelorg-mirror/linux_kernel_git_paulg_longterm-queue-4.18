@@ -1,4 +1,4 @@
-From 4050207485e47e00353e87f2fe2166083e282688 Mon Sep 17 00:00:00 2001
+From 4ef7a4b98ce350e521782c9e3e6d9ff4bc2ca149 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Mon, 26 Nov 2018 11:52:18 +0100
 Subject: [PATCH] HID: ite: Add USB id match for another ITE based keyboard
@@ -22,9 +22,10 @@ the rfkill key not working on this keyboard.
 
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index ed35c9a9a110..94df9cdf6ec6 100644
+index a268b308d3e4..18075baa92f7 100644
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
 @@ -17,6 +17,9 @@

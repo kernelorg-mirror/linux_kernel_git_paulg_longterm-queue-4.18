@@ -1,4 +1,4 @@
-From bbf666c1af916ed74795493c564df6fad462cc80 Mon Sep 17 00:00:00 2001
+From 3acfa22466297d57025f71d41ad1942ee0fee39c Mon Sep 17 00:00:00 2001
 From: Sudarsana Reddy Kalluru <sudarsana.kalluru@cavium.com>
 Date: Wed, 12 Dec 2018 08:57:00 -0800
 Subject: [PATCH] bnx2x: Clear fip MAC when fcoe offload support is disabled
@@ -13,12 +13,13 @@ connections are supported.
 Signed-off-by: Sudarsana Reddy Kalluru <Sudarsana.Kalluru@cavium.com>
 Signed-off-by: Ariel Elior <ariel.elior@cavium.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/broadcom/bnx2x/bnx2x_main.c b/drivers/net/ethernet/broadcom/bnx2x/bnx2x_main.c
-index 95309b27c7d1..9052d57895d5 100644
+index 57348f2b49a3..07c567e7eeb9 100644
 --- a/drivers/net/ethernet/broadcom/bnx2x/bnx2x_main.c
 +++ b/drivers/net/ethernet/broadcom/bnx2x/bnx2x_main.c
-@@ -11750,8 +11750,10 @@ static void bnx2x_get_fcoe_info(struct bnx2x *bp)
+@@ -11740,8 +11740,10 @@ static void bnx2x_get_fcoe_info(struct bnx2x *bp)
  	 * If maximum allowed number of connections is zero -
  	 * disable the feature.
  	 */

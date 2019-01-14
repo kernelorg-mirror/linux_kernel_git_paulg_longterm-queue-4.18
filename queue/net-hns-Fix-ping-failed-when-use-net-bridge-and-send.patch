@@ -1,4 +1,4 @@
-From 6adafc356e20189193b38ee6b9af7743078bf6b4 Mon Sep 17 00:00:00 2001
+From 78f44c6b4abca158e8df976e1e705a053f42c835 Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Sat, 15 Dec 2018 11:53:29 +0800
 Subject: [PATCH] net: hns: Fix ping failed when use net bridge and send
@@ -23,9 +23,10 @@ two: mc & uc, to avoid package match the wrong tcam entry.
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: Peng Li <lipeng321@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
-index 97d62decba19..3b9e74be5fbd 100644
+index cfc3a983b022..4bd4e457bf32 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
 @@ -935,6 +935,62 @@ static void hns_dsaf_tcam_mc_cfg(
@@ -91,7 +92,7 @@ index 97d62decba19..3b9e74be5fbd 100644
   * hns_dsaf_tcam_mc_invld - INT
   * @dsaf_id: dsa fabric id
   * @address
-@@ -1493,6 +1549,27 @@ static u16 hns_dsaf_find_empty_mac_entry(struct dsaf_device *dsaf_dev)
+@@ -1492,6 +1548,27 @@ static u16 hns_dsaf_find_empty_mac_entry(struct dsaf_device *dsaf_dev)
  }
  
  /**
@@ -119,7 +120,7 @@ index 97d62decba19..3b9e74be5fbd 100644
   * hns_dsaf_set_mac_key - set mac key
   * @dsaf_dev: dsa fabric device struct pointer
   * @mac_key: tcam key pointer
-@@ -2673,58 +2750,156 @@ int hns_dsaf_get_regs_count(void)
+@@ -2679,58 +2756,156 @@ int hns_dsaf_get_regs_count(void)
  	return DSAF_DUMP_REGS_NUM;
  }
  

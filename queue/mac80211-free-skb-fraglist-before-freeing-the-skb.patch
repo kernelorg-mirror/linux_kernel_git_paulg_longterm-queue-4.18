@@ -1,4 +1,4 @@
-From 34b1e0e9efe101822e83cc62d22443ed3867ae7a Mon Sep 17 00:00:00 2001
+From 02b8b59bea29ccef4c3fdbcb5081892c87dab304 Mon Sep 17 00:00:00 2001
 From: Sara Sharon <sara.sharon@intel.com>
 Date: Sat, 15 Dec 2018 11:03:06 +0200
 Subject: [PATCH] mac80211: free skb fraglist before freeing the skb
@@ -18,9 +18,10 @@ free and nullify it before releasing the SKB.
 Signed-off-by: Sara Sharon <sara.sharon@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/status.c b/net/mac80211/status.c
-index a794ca729000..3f0b96e1e02f 100644
+index 7fa10d06cc51..534a604b75c2 100644
 --- a/net/mac80211/status.c
 +++ b/net/mac80211/status.c
 @@ -556,6 +556,11 @@ static void ieee80211_report_used_skb(struct ieee80211_local *local,

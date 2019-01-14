@@ -1,4 +1,4 @@
-From 15515aaaa69659c502003926a2067ee76176148a Mon Sep 17 00:00:00 2001
+From 6eee1a4d51f3287d236ab9a774c4181556df95de Mon Sep 17 00:00:00 2001
 From: Jason Martinsen <jasonmartinsen@msn.com>
 Date: Tue, 18 Dec 2018 05:38:22 +0000
 Subject: [PATCH] lan78xx: Resolve issue with changing MAC address
@@ -28,12 +28,13 @@ Signed-off-by: Jason Martinsen <jasonmartinsen@msn.com>
 -----
 
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
-index be1917be28f2..77d3c85febf1 100644
+index 2bb3a081ff10..a8b0bdbf7dda 100644
 --- a/drivers/net/usb/lan78xx.c
 +++ b/drivers/net/usb/lan78xx.c
-@@ -2320,6 +2320,10 @@ static int lan78xx_set_mac_addr(struct net_device *netdev, void *p)
+@@ -2335,6 +2335,10 @@ static int lan78xx_set_mac_addr(struct net_device *netdev, void *p)
  	ret = lan78xx_write_reg(dev, RX_ADDRL, addr_lo);
  	ret = lan78xx_write_reg(dev, RX_ADDRH, addr_hi);
  

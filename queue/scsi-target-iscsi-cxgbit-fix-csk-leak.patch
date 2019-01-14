@@ -1,4 +1,4 @@
-From 801df68d617e3cb831f531c99fa6003620e6b343 Mon Sep 17 00:00:00 2001
+From 68d361ffeabd67004fe6a486e9ab510a4b82e91b Mon Sep 17 00:00:00 2001
 From: Varun Prakash <varun@chelsio.com>
 Date: Wed, 19 Sep 2018 19:44:57 +0530
 Subject: [PATCH] scsi: target: iscsi: cxgbit: fix csk leak
@@ -11,6 +11,7 @@ cxgbit_free_np().
 
 Signed-off-by: Varun Prakash <varun@chelsio.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/iscsi/cxgbit/cxgbit_cm.c b/drivers/target/iscsi/cxgbit/cxgbit_cm.c
 index 8de16016b6de..71888b979ab5 100644

@@ -1,4 +1,4 @@
-From f7db2beb4c2c6cc8111f5ab90fc7363ca91107b6 Mon Sep 17 00:00:00 2001
+From 65fbf8702ff9eccaf511461d4d90b08bb3042a08 Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Tue, 18 Dec 2018 15:19:47 +0000
 Subject: [PATCH] vxge: ensure data0 is initialized in when fetching firmware
@@ -18,9 +18,10 @@ Detected by CoverityScan, CID#140696 ("Uninitialized scalar variable")
 Fixes: 8424e00dfd52 ("vxge: serialize access to steering control register")
 Signed-off-by: Colin Ian King <colin.king@canonical.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/neterion/vxge/vxge-config.c b/drivers/net/ethernet/neterion/vxge/vxge-config.c
-index 4c1fb7e57888..7cde387e5ec6 100644
+index 358ed6118881..e2b54dd326cc 100644
 --- a/drivers/net/ethernet/neterion/vxge/vxge-config.c
 +++ b/drivers/net/ethernet/neterion/vxge/vxge-config.c
 @@ -808,7 +808,7 @@ __vxge_hw_vpath_fw_ver_get(struct __vxge_hw_virtualpath *vpath,

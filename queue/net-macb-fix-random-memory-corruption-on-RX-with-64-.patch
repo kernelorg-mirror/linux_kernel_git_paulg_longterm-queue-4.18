@@ -1,4 +1,4 @@
-From e100a897bf9b19089e57f236f2398c9e0538900e Mon Sep 17 00:00:00 2001
+From acbf1fb508aab1cd874bfd0fc235a42364222510 Mon Sep 17 00:00:00 2001
 From: Anssi Hannula <anssi.hannula@bitwise.fi>
 Date: Mon, 17 Dec 2018 15:05:39 +0200
 Subject: [PATCH] net: macb: fix random memory corruption on RX with 64-bit DMA
@@ -26,9 +26,10 @@ Tested-by: Claudiu Beznea <claudiu.beznea@microchip.com>
 Cc: Nicolas Ferre <nicolas.ferre@microchip.com>
 Cc: Michal Simek <michal.simek@xilinx.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-index dfaefe91b96a..c2f03c60f84b 100644
+index cd6ce051a537..15e2ae1ecce9 100644
 --- a/drivers/net/ethernet/cadence/macb_main.c
 +++ b/drivers/net/ethernet/cadence/macb_main.c
 @@ -681,6 +681,11 @@ static void macb_set_addr(struct macb *bp, struct macb_dma_desc *desc, dma_addr_

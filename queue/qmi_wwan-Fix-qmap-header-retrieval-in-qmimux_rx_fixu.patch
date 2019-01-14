@@ -1,4 +1,4 @@
-From d667044f49513d55fcfefe4fa8f8d96091782901 Mon Sep 17 00:00:00 2001
+From 0ec65d840ea33c9448309a68d3867c05452b3bf4 Mon Sep 17 00:00:00 2001
 From: Daniele Palmas <dnlplm@gmail.com>
 Date: Fri, 21 Dec 2018 13:07:23 +0100
 Subject: [PATCH] qmi_wwan: Fix qmap header retrieval in qmimux_rx_fixup
@@ -10,9 +10,10 @@ dl data aggregation.
 
 Signed-off-by: Daniele Palmas <dnlplm@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
-index f5bac5075386..774e1ff01c9a 100644
+index 88c67e911f1b..39776d5b2611 100644
 --- a/drivers/net/usb/qmi_wwan.c
 +++ b/drivers/net/usb/qmi_wwan.c
 @@ -151,17 +151,18 @@ static bool qmimux_has_slaves(struct usbnet *dev)

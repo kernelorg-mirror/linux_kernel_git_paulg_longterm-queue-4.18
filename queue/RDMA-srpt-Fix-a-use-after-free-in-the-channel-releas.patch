@@ -1,4 +1,4 @@
-From ed041919f0d23c109d52cde8da6ddc211c52d67e Mon Sep 17 00:00:00 2001
+From 87310c3e7901f79bba01022f164fc613b60d901f Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bvanassche@acm.org>
 Date: Mon, 17 Dec 2018 13:20:40 -0800
 Subject: [PATCH] RDMA/srpt: Fix a use-after-free in the channel release code
@@ -72,12 +72,13 @@ Cc: Laurence Oberman <loberman@redhat.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 Signed-off-by: Doug Ledford <dledford@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/srpt/ib_srpt.c b/drivers/infiniband/ulp/srpt/ib_srpt.c
-index adc0e91d2bb5..02d9b758e58f 100644
+index 8a9633e97bec..75cf69558735 100644
 --- a/drivers/infiniband/ulp/srpt/ib_srpt.c
 +++ b/drivers/infiniband/ulp/srpt/ib_srpt.c
-@@ -2010,6 +2010,14 @@ static void srpt_free_ch(struct kref *kref)
+@@ -2009,6 +2009,14 @@ static void srpt_free_ch(struct kref *kref)
  	kfree_rcu(ch, rcu);
  }
  

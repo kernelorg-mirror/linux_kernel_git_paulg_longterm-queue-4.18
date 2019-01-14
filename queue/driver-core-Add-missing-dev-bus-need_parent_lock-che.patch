@@ -1,4 +1,4 @@
-From 4572c5dc297c3b5657a7bacc43399364ec68fa0d Mon Sep 17 00:00:00 2001
+From 1da2e8ee069f5901ae80352b8c5953e75c1cdf85 Mon Sep 17 00:00:00 2001
 From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 Date: Thu, 13 Dec 2018 19:27:47 +0100
 Subject: [PATCH] driver core: Add missing dev->bus->need_parent_lock checks
@@ -15,6 +15,7 @@ Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Cc: stable <stable@vger.kernel.org>
 Reviewed-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/base/dd.c b/drivers/base/dd.c
 index 6ebcd65d64b6..476838e3e9b3 100644

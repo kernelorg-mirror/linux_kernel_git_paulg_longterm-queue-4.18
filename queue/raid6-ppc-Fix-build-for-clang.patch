@@ -1,4 +1,4 @@
-From e213574a449f7a57d4202c1869bbc7680b6b5521 Mon Sep 17 00:00:00 2001
+From 4c7d8d7c13081b7e9c694ddb71a4150a45266cc7 Mon Sep 17 00:00:00 2001
 From: Joel Stanley <joel@jms.id.au>
 Date: Fri, 2 Nov 2018 11:14:55 +1030
 Subject: [PATCH] raid6/ppc: Fix build for clang
@@ -25,6 +25,7 @@ Link: https://github.com/ClangBuiltLinux/linux/issues/239
 Signed-off-by: Joel Stanley <joel@jms.id.au>
 Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/raid6/Makefile b/lib/raid6/Makefile
 index 2f8b61dfd9b0..7ed43eaa02ef 100644

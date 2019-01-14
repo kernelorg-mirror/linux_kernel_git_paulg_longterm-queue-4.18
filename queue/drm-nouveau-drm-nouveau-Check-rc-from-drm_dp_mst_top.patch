@@ -1,4 +1,4 @@
-From b89fdf7ae8500feae1100d8b283176a44d31d698 Mon Sep 17 00:00:00 2001
+From 5758821188c70a8b8283a4d349448959741179d9 Mon Sep 17 00:00:00 2001
 From: Lyude Paul <lyude@redhat.com>
 Date: Wed, 14 Nov 2018 20:39:51 -0500
 Subject: [PATCH] drm/nouveau/drm/nouveau: Check rc from
@@ -15,12 +15,13 @@ Signed-off-by: Lyude Paul <lyude@redhat.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index 6cbbae3f438b..6aa3521b6326 100644
+index 0d0bfb0be247..aaba09854398 100644
 --- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
 +++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -1255,8 +1255,16 @@ nv50_mstm_fini(struct nv50_mstm *mstm)
+@@ -1192,8 +1192,16 @@ nv50_mstm_fini(struct nv50_mstm *mstm)
  static void
  nv50_mstm_init(struct nv50_mstm *mstm)
  {

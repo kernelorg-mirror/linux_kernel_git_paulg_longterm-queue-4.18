@@ -1,4 +1,4 @@
-From 1a80dade010c7a7f4885a4c4c2a7ac22cc7b34df Mon Sep 17 00:00:00 2001
+From 53a5e3001ad1e00ed019b34fefcc3332309d3ff7 Mon Sep 17 00:00:00 2001
 From: Matthew Wilcox <willy@infradead.org>
 Date: Fri, 28 Dec 2018 07:22:26 -0800
 Subject: [PATCH] Fix failure path in alloc_pid()
@@ -15,9 +15,10 @@ Signed-off-by: Matthew Wilcox <willy@infradead.org>
 Acked-by: "Eric W. Biederman" <ebiederm@xmission.com>
 Reviewed-by: Oleg Nesterov <oleg@redhat.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/pid.c b/kernel/pid.c
-index b2f6c506035d..20881598bdfa 100644
+index 2ff2d8bfa4e0..8ae549e929bc 100644
 --- a/kernel/pid.c
 +++ b/kernel/pid.c
 @@ -233,8 +233,10 @@ struct pid *alloc_pid(struct pid_namespace *ns)

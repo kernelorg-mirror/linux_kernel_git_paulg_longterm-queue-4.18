@@ -1,4 +1,4 @@
-From fdd669684655c07dacbdb0d753fd13833de69a33 Mon Sep 17 00:00:00 2001
+From 233fc3ff6d19f2e2f9e9c74baa676e1b7865cbcf Mon Sep 17 00:00:00 2001
 From: Christian Borntraeger <borntraeger@de.ibm.com>
 Date: Wed, 12 Dec 2018 14:45:18 +0100
 Subject: [PATCH] genwqe: Fix size check
@@ -45,12 +45,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Christian Borntraeger <borntraeger@de.ibm.com>
 Signed-off-by: Frank Haverkamp <haver@linux.vnet.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/genwqe/card_utils.c b/drivers/misc/genwqe/card_utils.c
-index 3fcb9a2fe1c9..efe2fb72d54b 100644
+index 8679e0bd8ec2..f4f8ab602442 100644
 --- a/drivers/misc/genwqe/card_utils.c
 +++ b/drivers/misc/genwqe/card_utils.c
-@@ -215,7 +215,7 @@ u32 genwqe_crc32(u8 *buff, size_t len, u32 init)
+@@ -217,7 +217,7 @@ u32 genwqe_crc32(u8 *buff, size_t len, u32 init)
  void *__genwqe_alloc_consistent(struct genwqe_dev *cd, size_t size,
  			       dma_addr_t *dma_handle)
  {

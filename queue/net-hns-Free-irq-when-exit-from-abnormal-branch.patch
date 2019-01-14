@@ -1,4 +1,4 @@
-From c82bd077e1ba3dd586569c733dc6d3dd4b0e43cd Mon Sep 17 00:00:00 2001
+From 1a4c0bc47d5eb871c9dacb8729507510432bc186 Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Sat, 15 Dec 2018 11:53:25 +0800
 Subject: [PATCH] net: hns: Free irq when exit from abnormal branch
@@ -16,12 +16,13 @@ commit c82bd077e1ba3dd586569c733dc6d3dd4b0e43cd upstream.
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: Peng Li <lipeng321@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_enet.c b/drivers/net/ethernet/hisilicon/hns/hns_enet.c
-index c9454c4784cb..03d959c7a39f 100644
+index 37cb02697322..3d1367bdddd3 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_enet.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_enet.c
-@@ -1284,6 +1284,22 @@ static int hns_nic_init_affinity_mask(int q_num, int ring_idx,
+@@ -1384,6 +1384,22 @@ static int hns_nic_init_affinity_mask(int q_num, int ring_idx,
  	return cpu;
  }
  
@@ -44,7 +45,7 @@ index c9454c4784cb..03d959c7a39f 100644
  static int hns_nic_init_irq(struct hns_nic_priv *priv)
  {
  	struct hnae_handle *h = priv->ae_handle;
-@@ -1309,7 +1325,7 @@ static int hns_nic_init_irq(struct hns_nic_priv *priv)
+@@ -1409,7 +1425,7 @@ static int hns_nic_init_irq(struct hns_nic_priv *priv)
  		if (ret) {
  			netdev_err(priv->netdev, "request irq(%d) fail\n",
  				   rd->ring->irq);
@@ -53,7 +54,7 @@ index c9454c4784cb..03d959c7a39f 100644
  		}
  		disable_irq(rd->ring->irq);
  
-@@ -1324,6 +1340,10 @@ static int hns_nic_init_irq(struct hns_nic_priv *priv)
+@@ -1424,6 +1440,10 @@ static int hns_nic_init_irq(struct hns_nic_priv *priv)
  	}
  
  	return 0;
@@ -64,7 +65,7 @@ index c9454c4784cb..03d959c7a39f 100644
  }
  
  static int hns_nic_net_up(struct net_device *ndev)
-@@ -1371,6 +1391,7 @@ static int hns_nic_net_up(struct net_device *ndev)
+@@ -1471,6 +1491,7 @@ static int hns_nic_net_up(struct net_device *ndev)
  	for (j = i - 1; j >= 0; j--)
  		hns_nic_ring_close(ndev, j);
  

@@ -1,4 +1,4 @@
-From 01ec01a1079132f9b81af86b2b5e4dd63b1107d1 Mon Sep 17 00:00:00 2001
+From dabfa898825868e20850c8ed3d8f3a5f66225656 Mon Sep 17 00:00:00 2001
 From: Joel Stanley <joel@jms.id.au>
 Date: Mon, 17 Sep 2018 17:16:21 +0930
 Subject: [PATCH] powerpc: Disable -Wbuiltin-requires-header when setjmp is
@@ -29,6 +29,7 @@ Signed-off-by: Joel Stanley <joel@jms.id.au>
 Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 [mpe: Move subdir-ccflags in xmon/Makefile to not clobber -Werror]
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/Makefile b/arch/powerpc/kernel/Makefile
 index 16d51f5d9fa7..e4ba9c944b44 100644

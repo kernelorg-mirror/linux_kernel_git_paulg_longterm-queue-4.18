@@ -1,4 +1,4 @@
-From a9e459940064c5190770ee29f793ddac7ddf5032 Mon Sep 17 00:00:00 2001
+From 8289463a7e9d3fd82d1f671b56a7ad5c088f4c76 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Fri, 28 Dec 2018 00:35:15 -0800
 Subject: [PATCH] mm, hmm: mark hmm_devmem_{add, add_resource}

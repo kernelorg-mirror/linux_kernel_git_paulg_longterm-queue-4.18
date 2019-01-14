@@ -1,4 +1,4 @@
-From 7f16f4afd57d1bc2eccdf380498d18ead42317f1 Mon Sep 17 00:00:00 2001
+From ebd7e55e0733cd1b9f2a934d768293390e3efb76 Mon Sep 17 00:00:00 2001
 From: Michal Hocko <mhocko@suse.com>
 Date: Fri, 28 Dec 2018 00:38:01 -0800
 Subject: [PATCH] hwpoison, memory_hotplug: allow hwpoisoned pages to be
@@ -128,6 +128,7 @@ Acked-by: Naoya Horiguchi <n-horiguchi@ah.jp.nec.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
 index 03fd2d08c361..f9156cadd979 100644

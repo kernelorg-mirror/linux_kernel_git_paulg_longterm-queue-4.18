@@ -1,4 +1,4 @@
-From eb4f5213251833567570df1a09803f895653274d Mon Sep 17 00:00:00 2001
+From 3722e178318e2817482dc39e45d2ff6b22af6ee5 Mon Sep 17 00:00:00 2001
 From: Shaokun Zhang <zhangshaokun@hisilicon.com>
 Date: Fri, 4 Jan 2019 14:21:34 +0800
 Subject: [PATCH] drivers/perf: hisi: Fixup one DDRC PMU register offset
@@ -21,6 +21,7 @@ Cc: Mark Rutland <mark.rutland@arm.com>
 Reported-by: Weijian Huang <huangweijian4@hisilicon.com>
 Signed-off-by: Shaokun Zhang <zhangshaokun@hisilicon.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/perf/hisilicon/hisi_uncore_ddrc_pmu.c b/drivers/perf/hisilicon/hisi_uncore_ddrc_pmu.c
 index 1b10ea05a914..69372e2bc93c 100644

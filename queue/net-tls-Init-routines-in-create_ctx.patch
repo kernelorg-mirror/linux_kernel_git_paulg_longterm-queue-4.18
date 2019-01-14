@@ -1,4 +1,4 @@
-From 6c0563e442528733219afe15c749eb2cc365da3f Mon Sep 17 00:00:00 2001
+From c392d1a125203f25b23f7253b4a1b92e290eadb3 Mon Sep 17 00:00:00 2001
 From: Atul Gupta <atul.gupta@chelsio.com>
 Date: Tue, 11 Dec 2018 02:19:40 -0800
 Subject: [PATCH] net/tls: Init routines in create_ctx
@@ -10,12 +10,13 @@ hence initialize function pointers in common routine.
 
 Signed-off-by: Atul Gupta <atul.gupta@chelsio.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tls/tls_main.c b/net/tls/tls_main.c
-index 311cec8e533d..492080306edc 100644
+index 8015e50e8d0a..fe84717a8106 100644
 --- a/net/tls/tls_main.c
 +++ b/net/tls/tls_main.c
-@@ -543,6 +543,9 @@ static struct tls_context *create_ctx(struct sock *sk)
+@@ -553,6 +553,9 @@ static struct tls_context *create_ctx(struct sock *sk)
  		return NULL;
  
  	icsk->icsk_ulp_data = ctx;
@@ -25,7 +26,7 @@ index 311cec8e533d..492080306edc 100644
  	return ctx;
  }
  
-@@ -675,9 +678,6 @@ static int tls_init(struct sock *sk)
+@@ -677,9 +680,6 @@ static int tls_init(struct sock *sk)
  		rc = -ENOMEM;
  		goto out;
  	}

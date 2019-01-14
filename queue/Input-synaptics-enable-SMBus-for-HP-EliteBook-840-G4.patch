@@ -1,4 +1,4 @@
-From 7a71712293ba303aad928f580b89addb0be2892e Mon Sep 17 00:00:00 2001
+From 1567f283e00e6711cacdd5016cfe39322aa1ce7e Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Mantas=20Mikul=C4=97nas?= <grawity@gmail.com>
 Date: Fri, 21 Dec 2018 01:04:26 -0800
 Subject: [PATCH] Input: synaptics - enable SMBus for HP EliteBook 840 G4
@@ -30,6 +30,7 @@ Information from dmesg in both modes:
 Signed-off-by: Mantas Mikulėnas <grawity@gmail.com>
 Reviewed-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/synaptics.c b/drivers/input/mouse/synaptics.c
 index 7bdf8fc2c3b5..b6da0c1267e3 100644

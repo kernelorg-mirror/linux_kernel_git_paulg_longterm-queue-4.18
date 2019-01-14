@@ -1,4 +1,4 @@
-From 5778b13b64eca5549d242686f2f91a2c80c8fa40 Mon Sep 17 00:00:00 2001
+From 716fc005da4051dc8f2547ef4ad7f8828131fd25 Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Sat, 15 Dec 2018 11:53:23 +0800
 Subject: [PATCH] net: hns: Fixed bug that netdev was opened twice
@@ -50,12 +50,13 @@ This patchset fix this bug according to the flag NIC_STATE_DOWN.
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: Peng Li <lipeng321@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_enet.c b/drivers/net/ethernet/hisilicon/hns/hns_enet.c
-index c205a0e4b64b..c9454c4784cb 100644
+index 4d0f3a7ffd00..37cb02697322 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_enet.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_enet.c
-@@ -1333,6 +1333,9 @@ static int hns_nic_net_up(struct net_device *ndev)
+@@ -1433,6 +1433,9 @@ static int hns_nic_net_up(struct net_device *ndev)
  	int i, j;
  	int ret;
  

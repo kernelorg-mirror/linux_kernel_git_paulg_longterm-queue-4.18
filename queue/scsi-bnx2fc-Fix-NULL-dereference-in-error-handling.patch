@@ -1,4 +1,4 @@
-From 9ae4f8420ed7be4b13c96600e3568c144d101a23 Mon Sep 17 00:00:00 2001
+From a284212b45ed3b8958ee9ed3d299d8119ab867af Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Thu, 1 Nov 2018 08:25:30 +0300
 Subject: [PATCH] scsi: bnx2fc: Fix NULL dereference in error handling
@@ -11,12 +11,13 @@ lead to an Oops.
 Fixes: aea71a024914 ("[SCSI] bnx2fc: Introduce interface structure for each vlan interface")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/bnx2fc/bnx2fc_fcoe.c b/drivers/scsi/bnx2fc/bnx2fc_fcoe.c
-index cd160f2ec75d..bcd30e2374f1 100644
+index f00045813378..3f97ec4aac4b 100644
 --- a/drivers/scsi/bnx2fc/bnx2fc_fcoe.c
 +++ b/drivers/scsi/bnx2fc/bnx2fc_fcoe.c
-@@ -2364,7 +2364,7 @@ static int _bnx2fc_create(struct net_device *netdev,
+@@ -2371,7 +2371,7 @@ static int _bnx2fc_create(struct net_device *netdev,
  	if (!interface) {
  		printk(KERN_ERR PFX "bnx2fc_interface_create failed\n");
  		rc = -ENOMEM;

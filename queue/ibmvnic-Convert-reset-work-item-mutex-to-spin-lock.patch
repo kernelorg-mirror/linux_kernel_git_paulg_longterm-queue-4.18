@@ -1,4 +1,4 @@
-From 6c5c7489089608d89b7ce310bca44812e2b0a4a5 Mon Sep 17 00:00:00 2001
+From 34bd82d476ad26178825e07af96bdbf530d2c8fe Mon Sep 17 00:00:00 2001
 From: Thomas Falcon <tlfalcon@linux.ibm.com>
 Date: Mon, 10 Dec 2018 15:22:22 -0600
 Subject: [PATCH] ibmvnic: Convert reset work item mutex to spin lock
@@ -50,12 +50,13 @@ Call Trace:
 
 Signed-off-by: Thomas Falcon <tlfalcon@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/ibm/ibmvnic.c b/drivers/net/ethernet/ibm/ibmvnic.c
-index ed50b8dee44f..ffc0cab05b0f 100644
+index c37e91d32da4..95a07a997261 100644
 --- a/drivers/net/ethernet/ibm/ibmvnic.c
 +++ b/drivers/net/ethernet/ibm/ibmvnic.c
-@@ -1939,8 +1939,9 @@ static int do_hard_reset(struct ibmvnic_adapter *adapter,
+@@ -1957,8 +1957,9 @@ static int do_hard_reset(struct ibmvnic_adapter *adapter,
  static struct ibmvnic_rwi *get_next_rwi(struct ibmvnic_adapter *adapter)
  {
  	struct ibmvnic_rwi *rwi;
@@ -66,7 +67,7 @@ index ed50b8dee44f..ffc0cab05b0f 100644
  
  	if (!list_empty(&adapter->rwi_list)) {
  		rwi = list_first_entry(&adapter->rwi_list, struct ibmvnic_rwi,
-@@ -1950,7 +1951,7 @@ static struct ibmvnic_rwi *get_next_rwi(struct ibmvnic_adapter *adapter)
+@@ -1968,7 +1969,7 @@ static struct ibmvnic_rwi *get_next_rwi(struct ibmvnic_adapter *adapter)
  		rwi = NULL;
  	}
  
@@ -75,7 +76,7 @@ index ed50b8dee44f..ffc0cab05b0f 100644
  	return rwi;
  }
  
-@@ -2025,6 +2026,7 @@ static int ibmvnic_reset(struct ibmvnic_adapter *adapter,
+@@ -2043,6 +2044,7 @@ static int ibmvnic_reset(struct ibmvnic_adapter *adapter,
  	struct list_head *entry, *tmp_entry;
  	struct ibmvnic_rwi *rwi, *tmp;
  	struct net_device *netdev = adapter->netdev;
@@ -83,7 +84,7 @@ index ed50b8dee44f..ffc0cab05b0f 100644
  	int ret;
  
  	if (adapter->state == VNIC_REMOVING ||
-@@ -2041,13 +2043,13 @@ static int ibmvnic_reset(struct ibmvnic_adapter *adapter,
+@@ -2059,13 +2061,13 @@ static int ibmvnic_reset(struct ibmvnic_adapter *adapter,
  		goto err;
  	}
  
@@ -99,7 +100,7 @@ index ed50b8dee44f..ffc0cab05b0f 100644
  			ret = EBUSY;
  			goto err;
  		}
-@@ -2055,7 +2057,7 @@ static int ibmvnic_reset(struct ibmvnic_adapter *adapter,
+@@ -2073,7 +2075,7 @@ static int ibmvnic_reset(struct ibmvnic_adapter *adapter,
  
  	rwi = kzalloc(sizeof(*rwi), GFP_KERNEL);
  	if (!rwi) {
@@ -108,7 +109,7 @@ index ed50b8dee44f..ffc0cab05b0f 100644
  		ibmvnic_close(netdev);
  		ret = ENOMEM;
  		goto err;
-@@ -2069,7 +2071,7 @@ static int ibmvnic_reset(struct ibmvnic_adapter *adapter,
+@@ -2087,7 +2089,7 @@ static int ibmvnic_reset(struct ibmvnic_adapter *adapter,
  	}
  	rwi->reset_reason = reason;
  	list_add_tail(&rwi->list, &adapter->rwi_list);
@@ -117,7 +118,7 @@ index ed50b8dee44f..ffc0cab05b0f 100644
  	adapter->resetting = true;
  	netdev_dbg(adapter->netdev, "Scheduling reset (reason %d)\n", reason);
  	schedule_work(&adapter->ibmvnic_reset);
-@@ -4759,7 +4761,7 @@ static int ibmvnic_probe(struct vio_dev *dev, const struct vio_device_id *id)
+@@ -4832,7 +4834,7 @@ static int ibmvnic_probe(struct vio_dev *dev, const struct vio_device_id *id)
  
  	INIT_WORK(&adapter->ibmvnic_reset, __ibmvnic_reset);
  	INIT_LIST_HEAD(&adapter->rwi_list);
@@ -127,10 +128,10 @@ index ed50b8dee44f..ffc0cab05b0f 100644
  
  	adapter->mac_change_pending = false;
 diff --git a/drivers/net/ethernet/ibm/ibmvnic.h b/drivers/net/ethernet/ibm/ibmvnic.h
-index 99c4f8d331ce..f2018dbebfa5 100644
+index a408e7800356..aa69ac744bda 100644
 --- a/drivers/net/ethernet/ibm/ibmvnic.h
 +++ b/drivers/net/ethernet/ibm/ibmvnic.h
-@@ -1075,7 +1075,7 @@ struct ibmvnic_adapter {
+@@ -1101,7 +1101,7 @@ struct ibmvnic_adapter {
  	struct tasklet_struct tasklet;
  	enum vnic_state state;
  	enum ibmvnic_reset_reason reset_reason;

@@ -1,4 +1,4 @@
-From 90e5f7e8b173fe129245442e2cb97f4b86614357 Mon Sep 17 00:00:00 2001
+From 58bc5ba9a00df2c5c36334d72e6367a9bb20d2e7 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Fri, 28 Dec 2018 00:34:57 -0800
 Subject: [PATCH] mm, devm_memremap_pages: fix shutdown handling

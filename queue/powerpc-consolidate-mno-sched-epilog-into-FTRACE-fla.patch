@@ -1,4 +1,4 @@
-From 174c733900f0311c958c978cc9bbeb021e02e170 Mon Sep 17 00:00:00 2001
+From 77355e0e98c6f5d0341a3389eb4a815549565f79 Mon Sep 17 00:00:00 2001
 From: Nicholas Piggin <npiggin@gmail.com>
 Date: Fri, 14 Sep 2018 15:08:53 +1000
 Subject: [PATCH] powerpc: consolidate -mno-sched-epilog into FTRACE flags
@@ -8,6 +8,7 @@ commit 2a056f58fd33ccc6a0261b552b0f17e7fa4a12f3 upstream.
 Signed-off-by: Nicholas Piggin <npiggin@gmail.com>
 Reviewed-by: Joel Stanley <joel@jms.id.au>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/Makefile b/arch/powerpc/Makefile
 index 85b5f8412cd2..465deef76749 100644

@@ -1,4 +1,4 @@
-From 5f8208f557065163f9a8089ea2ea7888f9d96922 Mon Sep 17 00:00:00 2001
+From d113f206d2750701bc52fe3df6f1a5fa25cdfba0 Mon Sep 17 00:00:00 2001
 From: Corentin Labbe <clabbe@baylibre.com>
 Date: Mon, 9 Jul 2018 19:51:54 +0000
 Subject: [PATCH] ARM: dts: sun8i: a83t: bananapi-m3: increase vcc-pd voltage
@@ -22,12 +22,13 @@ Fixes: d7c5f6863550 ("ARM: dts: sun8i: a83t: bananapi-m3: Add AXP813
 Signed-off-by: Corentin Labbe <clabbe@baylibre.com>
 [wens@csie.org: Reworked commit message]
 Signed-off-by: Chen-Yu Tsai <wens@csie.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/sun8i-a83t-bananapi-m3.dts b/arch/arm/boot/dts/sun8i-a83t-bananapi-m3.dts
-index 742d2946b08b..583a5a01642f 100644
+index 3b579d7567c8..679a9aa8bf58 100644
 --- a/arch/arm/boot/dts/sun8i-a83t-bananapi-m3.dts
 +++ b/arch/arm/boot/dts/sun8i-a83t-bananapi-m3.dts
-@@ -314,8 +314,8 @@
+@@ -301,8 +301,8 @@
  
  &reg_dldo3 {
  	regulator-always-on;

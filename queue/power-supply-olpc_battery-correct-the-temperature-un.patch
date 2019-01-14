@@ -1,4 +1,4 @@
-From ed54ffbe554f0902689fd6d1712bbacbacd11376 Mon Sep 17 00:00:00 2001
+From 9739deeff0bf99d5eee5e1823a557495da49d0d9 Mon Sep 17 00:00:00 2001
 From: Lubomir Rintel <lkundrak@v3.sk>
 Date: Fri, 16 Nov 2018 17:23:47 +0100
 Subject: [PATCH] power: supply: olpc_battery: correct the temperature units
@@ -22,12 +22,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Lubomir Rintel <lkundrak@v3.sk>
 Acked-by: Pavel Machek <pavel@ucw.cz>
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/power/supply/olpc_battery.c b/drivers/power/supply/olpc_battery.c
-index 6da79ae14860..5a97e42a3547 100644
+index 3bc2eea7b3b7..62926804949d 100644
 --- a/drivers/power/supply/olpc_battery.c
 +++ b/drivers/power/supply/olpc_battery.c
-@@ -428,14 +428,14 @@ static int olpc_bat_get_property(struct power_supply *psy,
+@@ -427,14 +427,14 @@ static int olpc_bat_get_property(struct power_supply *psy,
  		if (ret)
  			return ret;
  

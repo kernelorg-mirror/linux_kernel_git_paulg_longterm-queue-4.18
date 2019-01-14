@@ -1,4 +1,4 @@
-From 06489cfbd915ff36c8e36df27f1c2dc60f97ca56 Mon Sep 17 00:00:00 2001
+From 948d528a2a6f4eab67e3dfe4bebba618bc6d55a3 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Fri, 28 Dec 2018 00:34:54 -0800
 Subject: [PATCH] mm, devm_memremap_pages: kill mapping "System RAM" support
@@ -29,12 +29,13 @@ Cc: Michal Hocko <mhocko@suse.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/memremap.c b/kernel/memremap.c
-index 61dbcaa95530..99d14940acfa 100644
+index e3af03815ab1..c6546fadd917 100644
 --- a/kernel/memremap.c
 +++ b/kernel/memremap.c
-@@ -167,15 +167,12 @@ void *devm_memremap_pages(struct device *dev, struct dev_pagemap *pgmap)
+@@ -200,15 +200,12 @@ void *devm_memremap_pages(struct device *dev, struct dev_pagemap *pgmap)
  	is_ram = region_intersects(align_start, align_size,
  		IORESOURCE_SYSTEM_RAM, IORES_DESC_NONE);
  

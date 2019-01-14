@@ -1,4 +1,4 @@
-From 9aec30371fb095a0c9415f3f0146ae269c3713d8 Mon Sep 17 00:00:00 2001
+From 6c968fff7e66738792919f6639bca0fb9c601631 Mon Sep 17 00:00:00 2001
 From: Jerome Brunet <jbrunet@baylibre.com>
 Date: Thu, 6 Sep 2018 15:59:04 +0200
 Subject: [PATCH] leds: pwm: silently error out on EPROBE_DEFER
@@ -10,6 +10,7 @@ print an error message. Just be silent in this case.
 
 Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
 Signed-off-by: Jacek Anaszewski <jacek.anaszewski@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/leds/leds-pwm.c b/drivers/leds/leds-pwm.c
 index df80c89ebe7f..5d3faae51d59 100644

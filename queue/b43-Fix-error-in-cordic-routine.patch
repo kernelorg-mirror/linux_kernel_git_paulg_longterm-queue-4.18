@@ -1,4 +1,4 @@
-From 8ea3819c0bbef57a51d8abe579e211033e861677 Mon Sep 17 00:00:00 2001
+From a608335e8a1c3c9ea64e7e0ffde888e341dfb340 Mon Sep 17 00:00:00 2001
 From: Larry Finger <Larry.Finger@lwfinger.net>
 Date: Mon, 19 Nov 2018 20:01:24 +0200
 Subject: [PATCH] b43: Fix error in cordic routine
@@ -22,6 +22,7 @@ Cc: Stable <stable@vger.kernel.org> # 2.6.34
 Signed-off-by: Larry Finger <Larry.Finger@lwfinger.net>
 Signed-off-by: Priit Laes <plaes@plaes.org>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/broadcom/b43/phy_common.c b/drivers/net/wireless/broadcom/b43/phy_common.c
 index 85f2ca989565..ef3ffa5ad466 100644

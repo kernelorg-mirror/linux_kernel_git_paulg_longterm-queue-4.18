@@ -1,4 +1,4 @@
-From e1c3743e1a20647c53b719dbf28b48f45d23f2cd Mon Sep 17 00:00:00 2001
+From 6930d7e4b110a37d6cb52a061a4f42c9b55fce9f Mon Sep 17 00:00:00 2001
 From: Breno Leitao <leitao@debian.org>
 Date: Wed, 21 Nov 2018 17:21:09 -0200
 Subject: [PATCH] powerpc/tm: Set MSR[TS] just prior to recheckpoint
@@ -75,9 +75,10 @@ Fixes: 87b4e5393af7 ("powerpc/tm: Fix return of active 64bit signals")
 Cc: stable@vger.kernel.org (v3.9+)
 Signed-off-by: Breno Leitao <leitao@debian.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/signal_32.c b/arch/powerpc/kernel/signal_32.c
-index 9d39e0eb03ff..7484f43493d3 100644
+index 6327fd79b0fb..1355fab5f676 100644
 --- a/arch/powerpc/kernel/signal_32.c
 +++ b/arch/powerpc/kernel/signal_32.c
 @@ -848,7 +848,23 @@ static long restore_tm_user_regs(struct pt_regs *regs,
@@ -115,7 +116,7 @@ index 9d39e0eb03ff..7484f43493d3 100644
  }
  #endif
 diff --git a/arch/powerpc/kernel/signal_64.c b/arch/powerpc/kernel/signal_64.c
-index e53ad11be385..ba093ec5a21f 100644
+index daa28cb72272..6f70d1b4bf36 100644
 --- a/arch/powerpc/kernel/signal_64.c
 +++ b/arch/powerpc/kernel/signal_64.c
 @@ -467,20 +467,6 @@ static long restore_tm_sigcontexts(struct task_struct *tsk,

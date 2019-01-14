@@ -1,4 +1,4 @@
-From a57275d35576fdd89d8c771eedf1e7cf97e0dfa6 Mon Sep 17 00:00:00 2001
+From 02c9ec12dd214973b5bfe8a1b462fb936d534b24 Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Sat, 15 Dec 2018 11:53:26 +0800
 Subject: [PATCH] net: hns: Avoid net reset caused by pause frames storm
@@ -21,12 +21,13 @@ before update net state which also read the count registers.
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: Peng Li <lipeng321@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_enet.c b/drivers/net/ethernet/hisilicon/hns/hns_enet.c
-index 03d959c7a39f..8a53c82c72b4 100644
+index 3d1367bdddd3..d96d73c8f90d 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_enet.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_enet.c
-@@ -1509,11 +1509,19 @@ static int hns_nic_net_stop(struct net_device *ndev)
+@@ -1609,11 +1609,19 @@ static int hns_nic_net_stop(struct net_device *ndev)
  }
  
  static void hns_tx_timeout_reset(struct hns_nic_priv *priv);
@@ -47,7 +48,7 @@ index 03d959c7a39f..8a53c82c72b4 100644
  }
  
  static int hns_nic_do_ioctl(struct net_device *netdev, struct ifreq *ifr,
-@@ -2076,11 +2084,11 @@ static void hns_nic_service_task(struct work_struct *work)
+@@ -2193,11 +2201,11 @@ static void hns_nic_service_task(struct work_struct *work)
  		= container_of(work, struct hns_nic_priv, service_task);
  	struct hnae_handle *h = priv->ae_handle;
  

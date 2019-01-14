@@ -1,4 +1,4 @@
-From 62c49f686eb6eb54a45feae625236b8f470f4c95 Mon Sep 17 00:00:00 2001
+From 96c39638d19fd4194dd30863971f24d578eec3e8 Mon Sep 17 00:00:00 2001
 From: Linus Torvalds <torvalds@linux-foundation.org>
 Date: Thu, 27 Dec 2018 13:46:17 -0800
 Subject: [PATCH] sched/fair: Fix infinite loop in update_blocked_averages() by
@@ -84,6 +84,7 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Fixes: a9e7f6544b9c ("sched/fair: Fix O(nr_cgroups) in load balance path")
 Link: http://lkml.kernel.org/r/1545879866-27809-1-git-send-email-xiexiuqi@huawei.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 index 61c6424cbdec..cb0ff91f03bd 100644
