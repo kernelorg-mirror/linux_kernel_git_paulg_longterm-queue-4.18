@@ -1,4 +1,4 @@
-From 544fbd16a461a318cd80537d1331c0df5c6cf930 Mon Sep 17 00:00:00 2001
+From 9364bc783e25eeabb73fb5903558650bf3a55062 Mon Sep 17 00:00:00 2001
 From: Ming Lei <ming.lei@redhat.com>
 Date: Wed, 12 Dec 2018 19:44:34 +0800
 Subject: [PATCH] block: deactivate blk_stat timer in wbt_disable_default()
@@ -59,7 +59,7 @@ Signed-off-by: Ming Lei <ming.lei@redhat.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 
 diff --git a/block/blk-stat.h b/block/blk-stat.h
-index f4a1568e81a4..17b47a86eefb 100644
+index 78399cdde9c9..f6d948528354 100644
 --- a/block/blk-stat.h
 +++ b/block/blk-stat.h
 @@ -145,6 +145,11 @@ static inline void blk_stat_activate_nsecs(struct blk_stat_callback *cb,
@@ -75,17 +75,17 @@ index f4a1568e81a4..17b47a86eefb 100644
   * blk_stat_activate_msecs() - Gather block statistics during a time window in
   * milliseconds.
 diff --git a/block/blk-wbt.c b/block/blk-wbt.c
-index 40207edd1d89..463e4eb80287 100644
+index 4f89b28fa652..e1b735d63c2f 100644
 --- a/block/blk-wbt.c
 +++ b/block/blk-wbt.c
-@@ -708,8 +708,10 @@ void wbt_disable_default(struct request_queue *q)
- 	if (!rqos)
- 		return;
- 	rwb = RQWB(rqos);
--	if (rwb->enable_state == WBT_STATE_ON_DEFAULT)
-+	if (rwb->enable_state == WBT_STATE_ON_DEFAULT) {
+@@ -692,8 +692,10 @@ void wbt_disable_default(struct request_queue *q)
+ {
+ 	struct rq_wb *rwb = q->rq_wb;
+ 
+-	if (rwb && rwb->enable_state == WBT_STATE_ON_DEFAULT)
++	if (rwb && rwb->enable_state == WBT_STATE_ON_DEFAULT) {
 +		blk_stat_deactivate(rwb->cb);
- 		rwb->wb_normal = 0;
+ 		wbt_exit(q);
 +	}
  }
  EXPORT_SYMBOL_GPL(wbt_disable_default);
