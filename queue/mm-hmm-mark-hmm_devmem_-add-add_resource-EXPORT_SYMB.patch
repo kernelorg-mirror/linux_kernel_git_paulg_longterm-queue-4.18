@@ -1,4 +1,4 @@
-From 02917e9f8676207a4c577d4d94eae12bf348e9d7 Mon Sep 17 00:00:00 2001
+From a9e459940064c5190770ee29f793ddac7ddf5032 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Fri, 28 Dec 2018 00:35:15 -0800
 Subject: [PATCH] mm, hmm: mark hmm_devmem_{add, add_resource}
@@ -104,49 +104,15 @@ Cc: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+[PG: drop drivers/pci/p2pdma.c chunk - driver not in 4.18.x]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
-diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
-index ae3c5b25dcc7..a2eb25271c96 100644
---- a/drivers/pci/p2pdma.c
-+++ b/drivers/pci/p2pdma.c
-@@ -82,10 +82,8 @@ static void pci_p2pdma_percpu_release(struct percpu_ref *ref)
- 	complete_all(&p2p->devmap_ref_done);
- }
- 
--static void pci_p2pdma_percpu_kill(void *data)
-+static void pci_p2pdma_percpu_kill(struct percpu_ref *ref)
- {
--	struct percpu_ref *ref = data;
--
- 	/*
- 	 * pci_p2pdma_add_resource() may be called multiple times
- 	 * by a driver and may register the percpu_kill devm action multiple
-@@ -198,6 +196,7 @@ int pci_p2pdma_add_resource(struct pci_dev *pdev, int bar, size_t size,
- 	pgmap->type = MEMORY_DEVICE_PCI_P2PDMA;
- 	pgmap->pci_p2pdma_bus_offset = pci_bus_address(pdev, bar) -
- 		pci_resource_start(pdev, bar);
-+	pgmap->kill = pci_p2pdma_percpu_kill;
- 
- 	addr = devm_memremap_pages(&pdev->dev, pgmap);
- 	if (IS_ERR(addr)) {
-@@ -211,11 +210,6 @@ int pci_p2pdma_add_resource(struct pci_dev *pdev, int bar, size_t size,
- 	if (error)
- 		goto pgmap_free;
- 
--	error = devm_add_action_or_reset(&pdev->dev, pci_p2pdma_percpu_kill,
--					  &pdev->p2pdma->devmap_ref);
--	if (error)
--		goto pgmap_free;
--
- 	pci_info(pdev, "added peer-to-peer DMA memory %pR\n",
- 		 &pgmap->res);
- 
 diff --git a/mm/hmm.c b/mm/hmm.c
-index bf2495d9de81..50fbaf80f95e 100644
+index 799d7d390d94..e064f7ce42a6 100644
 --- a/mm/hmm.c
 +++ b/mm/hmm.c
-@@ -1110,7 +1110,7 @@ struct hmm_devmem *hmm_devmem_add(const struct hmm_devmem_ops *ops,
- 		return result;
+@@ -1208,7 +1208,7 @@ struct hmm_devmem *hmm_devmem_add(const struct hmm_devmem_ops *ops,
+ 
  	return devmem;
  }
 -EXPORT_SYMBOL(hmm_devmem_add);
@@ -154,8 +120,8 @@ index bf2495d9de81..50fbaf80f95e 100644
  
  struct hmm_devmem *hmm_devmem_add_resource(const struct hmm_devmem_ops *ops,
  					   struct device *device,
-@@ -1164,7 +1164,7 @@ struct hmm_devmem *hmm_devmem_add_resource(const struct hmm_devmem_ops *ops,
- 		return result;
+@@ -1262,7 +1262,7 @@ struct hmm_devmem *hmm_devmem_add_resource(const struct hmm_devmem_ops *ops,
+ 
  	return devmem;
  }
 -EXPORT_SYMBOL(hmm_devmem_add_resource);
