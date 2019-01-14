@@ -45,7 +45,6 @@ qed-Fix-an-error-code-qed_ll2_start_xmit.patch
 net-macb-fix-random-memory-corruption-on-RX-with-64-.patch
 net-macb-fix-dropped-RX-frames-due-to-a-race.patch
 net-macb-add-missing-barriers-when-reading-descripto.patch
-lan743x-Expand-phy-search-for-LAN7431.patch
 lan78xx-Resolve-issue-with-changing-MAC-address.patch
 vxge-ensure-data0-is-initialized-in-when-fetching-fi.patch
 nl80211-fix-memory-leak-if-validate_pae_over_nl80211.patch
