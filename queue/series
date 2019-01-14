@@ -122,3 +122,5 @@ lib-fix-build-failure-in-CONFIG_DEBUG_VIRTUAL-test.patch
 drm-nouveau-drm-nouveau-Check-rc-from-drm_dp_mst_top.patch
 drm-vc4-Set-is_yuv-to-false-when-num_planes-1.patch
 drm-rockchip-psr-do-not-dereference-encoder-before-i.patch
+
+Linux-4.18.25.patch
