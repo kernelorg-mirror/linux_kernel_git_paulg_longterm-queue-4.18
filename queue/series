@@ -36,8 +36,6 @@ arm64-dts-renesas-r8a77965-Fix-clock-reset-for-usb2_.patch
 ARM-qcom_defconfig-Enable-MAILBOX.patch
 soc-qcom-geni-Don-t-ignore-clk_round_rate-errors-in-.patch
 soc-qcom-geni-geni_se_clk_freq_match-should-always-a.patch
-NFSv4-Fix-a-tracepoint-Oops-in-initiate_file_drainin.patch
-NFSv4-Fix-a-tracepoint-Oops-in-initiate_file_drainin.patch
 netfilter-nf_nat_ipv4-remove-obsolete-EXPORT_SYMBOL.patch
 Documentation-soundwire-fix-stream.rst-markup-warnin.patch
 PCI-qcom-Fix-error-handling-in-runtime-PM-support.patch
@@ -95,11 +93,7 @@ PCI-Expand-the-PF-acronym-in-Kconfig-help-text.patch
 net-bpfilter-fix-iptables-failure-if-bpfilter_umh-is.patch
 ath10k-snoc-fix-unbalanced-clock-error-handling.patch
 scsi-qla2xxx-Timeouts-occur-on-surprise-removal-of-Q.patch
-drm-i915-icl-Drop-spurious-register-read-from-icl_db.patch
-drm-i915-icl-Drop-spurious-register-read-from-icl_db.patch
 bus-ti-sysc-Fix-getting-optional-clocks-in-clock_rol.patch
-drm-amd-display-Support-amdgpu-max-bpc-connector-pro.patch
-drm-amd-display-Support-amdgpu-max-bpc-connector-pro.patch
 net-mlx5e-Apply-the-correct-check-for-supporting-TC-.patch
 RDMA-core-Sync-unregistration-with-netlink-commands.patch
 media-video-i2c-avoid-accessing-released-memory-area.patch
@@ -172,6 +166,4 @@ fbdev-omap2-omapfb-fix-ifnullfree.cocci-warnings.patch
 PCI-AER-Remove-duplicate-PCI_EXP_AER_FLAGS-definitio.patch
 net-hns3-fix-return-value-error-while-hclge_cmd_csq_.patch
 scsi-lpfc-fix-block-guard-enablement-on-SLI3-adapter.patch
-drm-i915-Allocate-a-common-scratch-page.patch
-drm-i915-Allocate-a-common-scratch-page.patch
 Btrfs-fix-deadlock-when-using-free-space-tree-due-to.patch
