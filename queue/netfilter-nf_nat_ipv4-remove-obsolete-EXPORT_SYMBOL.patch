@@ -1,0 +1,29 @@
+From 7052ba408019e49301a6ebec9866046838a5b1e2 Mon Sep 17 00:00:00 2001
+From: Florian Westphal <fw@strlen.de>
+Date: Fri, 7 Sep 2018 13:02:24 +0200
+Subject: [PATCH] netfilter: nf_nat_ipv4: remove obsolete EXPORT_SYMBOL
+
+commit 7052ba408019e49301a6ebec9866046838a5b1e2 upstream.
+
+There are no external callers anymore, previous change just
+forgot to also remove the EXPORT_SYMBOL().
+
+Fixes: 9971a514ed269 ("netfilter: nf_nat: add nat type hooks to nat core")
+Signed-off-by: Florian Westphal <fw@strlen.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+
+diff --git a/net/ipv4/netfilter/nf_nat_l3proto_ipv4.c b/net/ipv4/netfilter/nf_nat_l3proto_ipv4.c
+index 6115bf1ff6f0..78a67f961d86 100644
+--- a/net/ipv4/netfilter/nf_nat_l3proto_ipv4.c
++++ b/net/ipv4/netfilter/nf_nat_l3proto_ipv4.c
+@@ -264,7 +264,6 @@ nf_nat_ipv4_fn(void *priv, struct sk_buff *skb,
+ 
+ 	return nf_nat_inet_fn(priv, skb, state);
+ }
+-EXPORT_SYMBOL_GPL(nf_nat_ipv4_fn);
+ 
+ static unsigned int
+ nf_nat_ipv4_in(void *priv, struct sk_buff *skb,
+-- 
+2.7.4
+

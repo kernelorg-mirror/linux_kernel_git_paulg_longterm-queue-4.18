@@ -1,0 +1,30 @@
+From 087e9a465c29543d57874b00b4cec67d13f1bb2b Mon Sep 17 00:00:00 2001
+From: Jerome Brunet <jbrunet@baylibre.com>
+Date: Tue, 2 Oct 2018 10:43:40 +0200
+Subject: [PATCH] arm64: dts: meson-axg: s400: add missing emmc pwrseq
+
+commit 087e9a465c29543d57874b00b4cec67d13f1bb2b upstream.
+
+eMMC pwrseq is defined in the s400 dts but not used in the emmc node.
+This is probably just a copy/paste error
+
+Fixes: 221cf34bac54 ("ARM64: dts: meson-axg: enable the eMMC controller")
+Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+Signed-off-by: Kevin Hilman <khilman@baylibre.com>
+
+diff --git a/arch/arm64/boot/dts/amlogic/meson-axg-s400.dts b/arch/arm64/boot/dts/amlogic/meson-axg-s400.dts
+index d4961dc8356b..95290158704d 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-axg-s400.dts
++++ b/arch/arm64/boot/dts/amlogic/meson-axg-s400.dts
+@@ -475,6 +475,8 @@
+ 	mmc-ddr-1_8v;
+ 	mmc-hs200-1_8v;
+ 
++	mmc-pwrseq = <&emmc_pwrseq>;
++
+ 	vmmc-supply = <&vcc_3v3>;
+ 	vqmmc-supply = <&vddio_boot>;
+ };
+-- 
+2.7.4
+

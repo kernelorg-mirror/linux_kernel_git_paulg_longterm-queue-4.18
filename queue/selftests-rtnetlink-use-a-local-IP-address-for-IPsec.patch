@@ -1,0 +1,39 @@
+From 7000d53b865ab46e0c557e2bf7ccf05d33d0624c Mon Sep 17 00:00:00 2001
+From: Shannon Nelson <shannon.nelson@oracle.com>
+Date: Tue, 19 Jun 2018 22:42:43 -0700
+Subject: [PATCH] selftests: rtnetlink: use a local IP address for IPsec tests
+
+commit 7000d53b865ab46e0c557e2bf7ccf05d33d0624c upstream.
+
+Find an IP address on this machine to use as a source IP, and
+make up a destination IP address based on the source IP.  No
+actual messages will be sent, just a couple of IPsec rules are
+created and deleted.
+
+Fixes: 5e596ee171ba ("selftests: add xfrm state-policy-monitor to rtnetlink.sh")
+Reported-by: Anders Roxell <anders.roxell@linaro.org>
+Signed-off-by: Shannon Nelson <shannon.nelson@oracle.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+
+diff --git a/tools/testing/selftests/net/rtnetlink.sh b/tools/testing/selftests/net/rtnetlink.sh
+index 4cd252f4e077..a90eb31abd59 100755
+--- a/tools/testing/selftests/net/rtnetlink.sh
++++ b/tools/testing/selftests/net/rtnetlink.sh
+@@ -525,8 +525,12 @@ kci_test_macsec()
+ #-------------------------------------------------------------------
+ kci_test_ipsec()
+ {
+-	srcip="14.0.0.52"
+-	dstip="14.0.0.70"
++	# find an ip address on this machine and make up a destination
++	srcip=`ip -o addr | awk '/inet / { print $4; }' | grep -v "^127" | head -1 | cut -f1 -d/`
++	net=`echo $srcip | cut -f1-3 -d.`
++	base=`echo $srcip | cut -f4 -d.`
++	dstip="$net."`expr $base + 1`
++
+ 	algo="aead rfc4106(gcm(aes)) 0x3132333435363738393031323334353664636261 128"
+ 
+ 	# flush to be sure there's nothing configured
+-- 
+2.7.4
+

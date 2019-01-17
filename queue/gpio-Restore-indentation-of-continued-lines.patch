@@ -1,0 +1,121 @@
+From 3c940660cb1ea6c952bb863040cdacafd5077448 Mon Sep 17 00:00:00 2001
+From: Geert Uytterhoeven <geert+renesas@glider.be>
+Date: Thu, 27 Sep 2018 13:38:10 +0200
+Subject: [PATCH] gpio: Restore indentation of continued lines
+
+commit 3c940660cb1ea6c952bb863040cdacafd5077448 upstream.
+
+Fixes: 3027743f83f867d8 ("gpio: Remove VLA from gpiolib")
+Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index 51dd9d601cac..83c6ec7f7634 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -3145,10 +3145,10 @@ static void gpio_chip_set_multiple(struct gpio_chip *chip,
+ }
+ 
+ int gpiod_set_array_value_complex(bool raw, bool can_sleep,
+-				   unsigned int array_size,
+-				   struct gpio_desc **desc_array,
+-				   struct gpio_array *array_info,
+-				   unsigned long *value_bitmap)
++				  unsigned int array_size,
++				  struct gpio_desc **desc_array,
++				  struct gpio_array *array_info,
++				  unsigned long *value_bitmap)
+ {
+ 	int i = 0;
+ 
+@@ -3322,9 +3322,9 @@ EXPORT_SYMBOL_GPL(gpiod_set_value);
+  * complain if the GPIO chip functions potentially sleep.
+  */
+ int gpiod_set_raw_array_value(unsigned int array_size,
+-			 struct gpio_desc **desc_array,
+-			 struct gpio_array *array_info,
+-			 unsigned long *value_bitmap)
++			      struct gpio_desc **desc_array,
++			      struct gpio_array *array_info,
++			      unsigned long *value_bitmap)
+ {
+ 	if (!desc_array)
+ 		return -EINVAL;
+@@ -3723,9 +3723,9 @@ EXPORT_SYMBOL_GPL(gpiod_set_value_cansleep);
+  * This function is to be called from contexts that can sleep.
+  */
+ int gpiod_set_raw_array_value_cansleep(unsigned int array_size,
+-					struct gpio_desc **desc_array,
+-					struct gpio_array *array_info,
+-					unsigned long *value_bitmap)
++				       struct gpio_desc **desc_array,
++				       struct gpio_array *array_info,
++				       unsigned long *value_bitmap)
+ {
+ 	might_sleep_if(extra_checks);
+ 	if (!desc_array)
+diff --git a/drivers/gpio/gpiolib.h b/drivers/gpio/gpiolib.h
+index 7b5dcef1605b..087d865286a0 100644
+--- a/drivers/gpio/gpiolib.h
++++ b/drivers/gpio/gpiolib.h
+@@ -196,10 +196,10 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
+ 				  struct gpio_array *array_info,
+ 				  unsigned long *value_bitmap);
+ int gpiod_set_array_value_complex(bool raw, bool can_sleep,
+-				   unsigned int array_size,
+-				   struct gpio_desc **desc_array,
+-				   struct gpio_array *array_info,
+-				   unsigned long *value_bitmap);
++				  unsigned int array_size,
++				  struct gpio_desc **desc_array,
++				  struct gpio_array *array_info,
++				  unsigned long *value_bitmap);
+ 
+ /* This is just passed between gpiolib and devres */
+ struct gpio_desc *gpiod_get_from_of_node(struct device_node *node,
+diff --git a/include/linux/gpio/consumer.h b/include/linux/gpio/consumer.h
+index 136aeca37740..0f350616d372 100644
+--- a/include/linux/gpio/consumer.h
++++ b/include/linux/gpio/consumer.h
+@@ -128,9 +128,9 @@ int gpiod_get_raw_array_value(unsigned int array_size,
+ 			      unsigned long *value_bitmap);
+ void gpiod_set_raw_value(struct gpio_desc *desc, int value);
+ int gpiod_set_raw_array_value(unsigned int array_size,
+-			       struct gpio_desc **desc_array,
+-			       struct gpio_array *array_info,
+-			       unsigned long *value_bitmap);
++			      struct gpio_desc **desc_array,
++			      struct gpio_array *array_info,
++			      unsigned long *value_bitmap);
+ 
+ /* Value get/set from sleeping context */
+ int gpiod_get_value_cansleep(const struct gpio_desc *desc);
+@@ -150,9 +150,9 @@ int gpiod_get_raw_array_value_cansleep(unsigned int array_size,
+ 				       unsigned long *value_bitmap);
+ void gpiod_set_raw_value_cansleep(struct gpio_desc *desc, int value);
+ int gpiod_set_raw_array_value_cansleep(unsigned int array_size,
+-					struct gpio_desc **desc_array,
+-					struct gpio_array *array_info,
+-					unsigned long *value_bitmap);
++				       struct gpio_desc **desc_array,
++				       struct gpio_array *array_info,
++				       unsigned long *value_bitmap);
+ 
+ int gpiod_set_debounce(struct gpio_desc *desc, unsigned debounce);
+ int gpiod_set_transitory(struct gpio_desc *desc, bool transitory);
+@@ -391,9 +391,9 @@ static inline void gpiod_set_raw_value(struct gpio_desc *desc, int value)
+ 	WARN_ON(1);
+ }
+ static inline int gpiod_set_raw_array_value(unsigned int array_size,
+-					     struct gpio_desc **desc_array,
+-					     struct gpio_array *array_info,
+-					     unsigned long *value_bitmap)
++					    struct gpio_desc **desc_array,
++					    struct gpio_array *array_info,
++					    unsigned long *value_bitmap)
+ {
+ 	/* GPIO can never have been requested */
+ 	WARN_ON(1);
+-- 
+2.7.4
+

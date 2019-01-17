@@ -1,0 +1,31 @@
+From cb95ff7da1182e9d60a810d79e76a333db929d98 Mon Sep 17 00:00:00 2001
+From: Akinobu Mita <akinobu.mita@gmail.com>
+Date: Sat, 18 Aug 2018 02:33:30 +0900
+Subject: [PATCH] docs: fix typo in table describing 4.16 development cycle
+
+commit cb95ff7da1182e9d60a810d79e76a333db929d98 upstream.
+
+Fix s/4.17/4.16/ typo.
+
+Fixes: 8962e40c1993 ("docs: update kernel versions and dates in tables")
+Cc: Tim Bird <tim.bird@sony.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Signed-off-by: Akinobu Mita <akinobu.mita@gmail.com>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+
+diff --git a/Documentation/process/2.Process.rst b/Documentation/process/2.Process.rst
+index 51d0349c7809..ae020d84d7c4 100644
+--- a/Documentation/process/2.Process.rst
++++ b/Documentation/process/2.Process.rst
+@@ -82,7 +82,7 @@ As an example, here is how the 4.16 development cycle went (all dates in
+ 	March 11	4.16-rc5
+ 	March 18	4.16-rc6
+ 	March 25	4.16-rc7
+-	April 1		4.17 stable release
++	April 1		4.16 stable release
+ 	==============  ===============================
+ 
+ How do the developers decide when to close the development cycle and create
+-- 
+2.7.4
+

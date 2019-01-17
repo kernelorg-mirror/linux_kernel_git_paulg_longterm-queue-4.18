@@ -1,0 +1,96 @@
+From 502c00d9c3159e7dd3184b0e7c2cd0c0446d2546 Mon Sep 17 00:00:00 2001
+From: Randy Dunlap <rdunlap@infradead.org>
+Date: Sun, 16 Sep 2018 17:34:49 -0700
+Subject: [PATCH] Documentation: soundwire: fix stream.rst markup warnings
+
+commit 502c00d9c3159e7dd3184b0e7c2cd0c0446d2546 upstream.
+
+Fix kernel-doc markup warnings in soundwire/stream.rst:
+
+rc4/Documentation/driver-api/soundwire/stream.rst:177: WARNING: Explicit markup ends without a blank line; unexpected unindent.
+rc4/Documentation/driver-api/soundwire/stream.rst:203: WARNING: Explicit markup ends without a blank line; unexpected unindent.
+rc4/Documentation/driver-api/soundwire/stream.rst:248: WARNING: Explicit markup ends without a blank line; unexpected unindent.
+rc4/Documentation/driver-api/soundwire/stream.rst:277: WARNING: Explicit markup ends without a blank line; unexpected unindent.
+rc4/Documentation/driver-api/soundwire/stream.rst:304: WARNING: Explicit markup ends without a blank line; unexpected unindent.
+rc4/Documentation/driver-api/soundwire/stream.rst:328: WARNING: Explicit markup ends without a blank line; unexpected unindent.
+rc4/Documentation/driver-api/soundwire/stream.rst:352: WARNING: Explicit markup ends without a blank line; unexpected unindent.
+rc4/Documentation/driver-api/soundwire/stream.rst:364: WARNING: Explicit markup ends without a blank line; unexpected unindent.
+
+Fixes: 89634f99a83e ("Documentation: soundwire: Add more documentation")
+
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Reviewed-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Tested-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+
+diff --git a/Documentation/driver-api/soundwire/stream.rst b/Documentation/driver-api/soundwire/stream.rst
+index 19482eedc3bf..26a6064503fd 100644
+--- a/Documentation/driver-api/soundwire/stream.rst
++++ b/Documentation/driver-api/soundwire/stream.rst
+@@ -202,6 +202,7 @@ per stream. From ASoC DPCM framework, this stream state maybe linked to
+ .startup() operation.
+ 
+   .. code-block:: c
++
+   int sdw_alloc_stream(char * stream_name);
+ 
+ 
+@@ -228,6 +229,7 @@ only be invoked once by respective Master(s) and Slave(s). From ASoC DPCM
+ framework, this stream state is linked to .hw_params() operation.
+ 
+   .. code-block:: c
++
+   int sdw_stream_add_master(struct sdw_bus * bus,
+ 		struct sdw_stream_config * stream_config,
+ 		struct sdw_ports_config * ports_config,
+@@ -273,6 +275,7 @@ stream. From ASoC DPCM framework, this stream state is linked to
+ .prepare() operation.
+ 
+   .. code-block:: c
++
+   int sdw_prepare_stream(struct sdw_stream_runtime * stream);
+ 
+ 
+@@ -302,6 +305,7 @@ stream. From ASoC DPCM framework, this stream state is linked to
+ .trigger() start operation.
+ 
+   .. code-block:: c
++
+   int sdw_enable_stream(struct sdw_stream_runtime * stream);
+ 
+ SDW_STREAM_DISABLED
+@@ -329,6 +333,7 @@ per stream. From ASoC DPCM framework, this stream state is linked to
+ .trigger() stop operation.
+ 
+   .. code-block:: c
++
+   int sdw_disable_stream(struct sdw_stream_runtime * stream);
+ 
+ 
+@@ -353,6 +358,7 @@ per stream. From ASoC DPCM framework, this stream state is linked to
+ .trigger() stop operation.
+ 
+   .. code-block:: c
++
+   int sdw_deprepare_stream(struct sdw_stream_runtime * stream);
+ 
+ 
+@@ -377,6 +383,7 @@ all the Master(s) and Slave(s) associated with stream. From ASoC DPCM
+ framework, this stream state is linked to .hw_free() operation.
+ 
+   .. code-block:: c
++
+   int sdw_stream_remove_master(struct sdw_bus * bus,
+ 		struct sdw_stream_runtime * stream);
+   int sdw_stream_remove_slave(struct sdw_slave * slave,
+@@ -389,6 +396,7 @@ stream assigned as part of ALLOCATED state.
+ In .shutdown() the data structure maintaining stream state are freed up.
+ 
+   .. code-block:: c
++
+   void sdw_release_stream(struct sdw_stream_runtime * stream);
+ 
+ Not Supported
+-- 
+2.7.4
+

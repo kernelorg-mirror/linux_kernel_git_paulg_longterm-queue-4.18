@@ -1,0 +1,37 @@
+From 9fab166a3e8f9e071de3418d27ffd03cdba2e9df Mon Sep 17 00:00:00 2001
+From: Arnd Bergmann <arnd@arndb.de>
+Date: Fri, 25 May 2018 11:25:10 -0400
+Subject: [PATCH] media: cx231xx: fix RC_CORE dependency
+
+commit 9fab166a3e8f9e071de3418d27ffd03cdba2e9df upstream.
+
+With CONFIG_RC_CORE=m and VIDEO_CX231XX=y, we get a link failure:
+
+drivers/media/usb/cx231xx/cx231xx-input.o: In function `cx231xx_ir_init':
+cx231xx-input.c:(.text+0xd4): undefined reference to `rc_allocate_device'
+
+This narrows down the dependency so that only valid configurations
+are allowed.
+
+Fixes: 84545d2a1436 ("media: cx231xx: Remove RC_CORE dependency")
+
+Signed-off-by: Arnd Bergmann <arnd@arndb.de>
+Signed-off-by: Hans Verkuil <hans.verkuil@cisco.com>
+Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+
+diff --git a/drivers/media/usb/cx231xx/Kconfig b/drivers/media/usb/cx231xx/Kconfig
+index 0f13192634c7..9e5b3e7c3ef5 100644
+--- a/drivers/media/usb/cx231xx/Kconfig
++++ b/drivers/media/usb/cx231xx/Kconfig
+@@ -15,7 +15,7 @@ config VIDEO_CX231XX
+ 
+ config VIDEO_CX231XX_RC
+ 	bool "Conexant cx231xx Remote Controller additional support"
+-	depends on RC_CORE
++	depends on RC_CORE=y || RC_CORE=VIDEO_CX231XX
+ 	depends on VIDEO_CX231XX
+ 	default y
+ 	---help---
+-- 
+2.7.4
+

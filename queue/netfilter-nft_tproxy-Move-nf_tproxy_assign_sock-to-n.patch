@@ -1,0 +1,59 @@
+From f286586df68e7733a8e651098401f139dc2e17f4 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=C3=A1t=C3=A9=20Eckl?= <ecklm94@gmail.com>
+Date: Mon, 18 Jun 2018 15:12:52 +0200
+Subject: [PATCH] netfilter: nft_tproxy: Move nf_tproxy_assign_sock() to
+ nf_tproxy.h
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+commit f286586df68e7733a8e651098401f139dc2e17f4 upstream.
+
+This function is also necessary to implement nft tproxy support
+
+Fixes: 45ca4e0cf273 ("netfilter: Libify xt_TPROXY")
+Signed-off-by: Máté Eckl <ecklm94@gmail.com>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+
+diff --git a/include/net/netfilter/nf_tproxy.h b/include/net/netfilter/nf_tproxy.h
+index 9754a50ecde9..d5a80888cbe4 100644
+--- a/include/net/netfilter/nf_tproxy.h
++++ b/include/net/netfilter/nf_tproxy.h
+@@ -17,6 +17,14 @@ static inline bool nf_tproxy_sk_is_transparent(struct sock *sk)
+ 	return false;
+ }
+ 
++/* assign a socket to the skb -- consumes sk */
++static inline void nf_tproxy_assign_sock(struct sk_buff *skb, struct sock *sk)
++{
++	skb_orphan(skb);
++	skb->sk = sk;
++	skb->destructor = sock_edemux;
++}
++
+ __be32 nf_tproxy_laddr4(struct sk_buff *skb, __be32 user_laddr, __be32 daddr);
+ 
+ /**
+diff --git a/net/netfilter/xt_TPROXY.c b/net/netfilter/xt_TPROXY.c
+index 58fce4e749a9..35df0827e2ca 100644
+--- a/net/netfilter/xt_TPROXY.c
++++ b/net/netfilter/xt_TPROXY.c
+@@ -36,15 +36,6 @@
+ #include <net/netfilter/nf_tproxy.h>
+ #include <linux/netfilter/xt_TPROXY.h>
+ 
+-/* assign a socket to the skb -- consumes sk */
+-static void
+-nf_tproxy_assign_sock(struct sk_buff *skb, struct sock *sk)
+-{
+-	skb_orphan(skb);
+-	skb->sk = sk;
+-	skb->destructor = sock_edemux;
+-}
+-
+ static unsigned int
+ tproxy_tg4(struct net *net, struct sk_buff *skb, __be32 laddr, __be16 lport,
+ 	   u_int32_t mark_mask, u_int32_t mark_value)
+-- 
+2.7.4
+
