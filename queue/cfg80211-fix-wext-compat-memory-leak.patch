@@ -1,4 +1,4 @@
-From 848e616e66d4592fe9afc40743d3504deb7632b4 Mon Sep 17 00:00:00 2001
+From 796ccada1ba50acf3b96989c5444f5c4603a39ce Mon Sep 17 00:00:00 2001
 From: Stefan Seyfried <seife+kernel@b1-systems.com>
 Date: Sun, 30 Sep 2018 12:53:00 +0200
 Subject: [PATCH] cfg80211: fix wext-compat memory leak
@@ -14,16 +14,16 @@ Signed-off-by: Stefan Seyfried <seife+kernel@b1-systems.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 
 diff --git a/net/wireless/wext-compat.c b/net/wireless/wext-compat.c
-index 167f7025ac98..06943d9c9835 100644
+index 05186a47878f..92a412211b02 100644
 --- a/net/wireless/wext-compat.c
 +++ b/net/wireless/wext-compat.c
 @@ -1278,12 +1278,16 @@ static int cfg80211_wext_giwrate(struct net_device *dev,
  	if (err)
  		return err;
  
--	if (!(sinfo.filled & BIT_ULL(NL80211_STA_INFO_TX_BITRATE)))
+-	if (!(sinfo.filled & BIT(NL80211_STA_INFO_TX_BITRATE)))
 -		return -EOPNOTSUPP;
-+	if (!(sinfo.filled & BIT_ULL(NL80211_STA_INFO_TX_BITRATE))) {
++	if (!(sinfo.filled & BIT(NL80211_STA_INFO_TX_BITRATE))) {
 +		err = -EOPNOTSUPP;
 +		goto free;
 +	}
@@ -47,7 +47,7 @@ index 167f7025ac98..06943d9c9835 100644
  
  	if (dev->ieee80211_ptr->iftype != NL80211_IFTYPE_STATION)
 @@ -1352,6 +1356,8 @@ static struct iw_statistics *cfg80211_wireless_stats(struct net_device *dev)
- 	if (sinfo.filled & BIT_ULL(NL80211_STA_INFO_TX_FAILED))
+ 	if (sinfo.filled & BIT(NL80211_STA_INFO_TX_FAILED))
  		wstats.discard.retries = sinfo.tx_failed;
  
 +	cfg80211_sinfo_release_content(&sinfo);
