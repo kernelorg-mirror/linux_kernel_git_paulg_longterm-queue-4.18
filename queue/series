@@ -7,7 +7,6 @@ tcp-avoid-resetting-ACK-timer-upon-receiving-packet-.patch
 f2fs-wake-up-gc-thread-immediately-when-gc_urgent-is.patch
 drm-i915-Stop-holding-a-ref-to-the-ppgtt-from-each-v.patch
 netfilter-nf_tables-don-t-prevent-event-handler-from.patch
-drm-i915-Stop-holding-a-ref-to-the-ppgtt-from-each-v.patch
 kconfig-remove-a-spurious-self-assignment.patch
 net-mlx5-Use-u16-for-Work-Queue-buffer-strides-offse.patch
 selftests-forwarding-mirror_gre_vlan_bridge_1q-Unset.patch
