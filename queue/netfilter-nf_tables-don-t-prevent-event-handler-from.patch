@@ -1,4 +1,4 @@
-From 6a48de0144767f2c6880540c0a4ac6741e3c440b Mon Sep 17 00:00:00 2001
+From 75516ff66a1d7dc07e2f78d8ce9d203f7689df91 Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Thu, 2 Aug 2018 21:44:41 +0200
 Subject: [PATCH] netfilter: nf_tables: don't prevent event handler from device
@@ -26,10 +26,10 @@ Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 
 diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index 80636cc59686..1dca5683f59f 100644
+index 8e4016686a3f..1153075e55b0 100644
 --- a/net/netfilter/nf_tables_api.c
 +++ b/net/netfilter/nf_tables_api.c
-@@ -5925,10 +5925,7 @@ static int nf_tables_flowtable_event(struct notifier_block *this,
+@@ -5865,10 +5865,7 @@ static int nf_tables_flowtable_event(struct notifier_block *this,
  	if (event != NETDEV_UNREGISTER)
  		return 0;
  
@@ -38,20 +38,20 @@ index 80636cc59686..1dca5683f59f 100644
 -		return 0;
 -
 +	net = dev_net(dev);
- 	mutex_lock(&net->nft.commit_mutex);
+ 	nfnl_lock(NFNL_SUBSYS_NFTABLES);
  	list_for_each_entry(table, &net->nft.tables, list) {
  		list_for_each_entry(flowtable, &table->flowtables, list) {
-@@ -5936,7 +5933,7 @@ static int nf_tables_flowtable_event(struct notifier_block *this,
+@@ -5876,7 +5873,7 @@ static int nf_tables_flowtable_event(struct notifier_block *this,
  		}
  	}
- 	mutex_unlock(&net->nft.commit_mutex);
+ 	nfnl_unlock(NFNL_SUBSYS_NFTABLES);
 -	put_net(net);
 +
  	return NOTIFY_DONE;
  }
  
 diff --git a/net/netfilter/nft_chain_filter.c b/net/netfilter/nft_chain_filter.c
-index 9d07b277b9ee..3fd540b2c6ba 100644
+index d21834bed805..fa6349916069 100644
 --- a/net/netfilter/nft_chain_filter.c
 +++ b/net/netfilter/nft_chain_filter.c
 @@ -293,6 +293,13 @@ static void nft_netdev_event(unsigned long event, struct net_device *dev,
@@ -76,13 +76,13 @@ index 9d07b277b9ee..3fd540b2c6ba 100644
 -	if (!ctx.net)
 -		return NOTIFY_DONE;
 -
- 	mutex_lock(&ctx.net->nft.commit_mutex);
+ 	nfnl_lock(NFNL_SUBSYS_NFTABLES);
  	list_for_each_entry(table, &ctx.net->nft.tables, list) {
  		if (table->family != NFPROTO_NETDEV)
 @@ -338,7 +341,6 @@ static int nf_tables_netdev_event(struct notifier_block *this,
  		}
  	}
- 	mutex_unlock(&ctx.net->nft.commit_mutex);
+ 	nfnl_unlock(NFNL_SUBSYS_NFTABLES);
 -	put_net(ctx.net);
  
  	return NOTIFY_DONE;
