@@ -14,7 +14,6 @@ perf-Documentation-Fix-out-of-tree-asciidoctor-man-p.patch
 media-v4l-cadence-add-VIDEO_V4L2-dependency.patch
 media-cx231xx-fix-RC_CORE-dependency.patch
 arm64-dts-renesas-r8a77990-Remove-non-existing-STBE-.patch
-qed-Add-missing-device-config-for-RoCE-EDPM-in-UFP-m.patch
 spi-spi-mem-Add-missing-description-for-data.nbytes-.patch
 block-use-nanosecond-resolution-for-iostat.patch
 cfg80211-fix-wext-compat-memory-leak.patch
