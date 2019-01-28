@@ -1,4 +1,4 @@
-From 2cf7ea9f40fabee0f8b40db4eb2d1e85cc6c0a95 Mon Sep 17 00:00:00 2001
+From 340ce66127db8b4fc49ad31747c03f545c52f91a Mon Sep 17 00:00:00 2001
 From: Paolo Bonzini <pbonzini@redhat.com>
 Date: Wed, 3 Oct 2018 10:34:00 +0200
 Subject: [PATCH] KVM: VMX: hide flexpriority from guest when disabled at the
@@ -24,12 +24,14 @@ Fixes: 8d860bbeedef ("kvm: vmx: Basic APIC virtualization controls have three se
 Cc: Jim Mattson <jmattson@google.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+[PG: drop pointless white space chunk.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
-index 764ae031054f..55b62760b694 100644
+index 3465e3fa662a..c213268c6669 100644
 --- a/arch/x86/kvm/vmx.c
 +++ b/arch/x86/kvm/vmx.c
-@@ -3589,12 +3589,12 @@ static void nested_vmx_setup_ctls_msrs(struct nested_vmx_msrs *msrs, bool apicv)
+@@ -3460,7 +3460,6 @@ static void nested_vmx_setup_ctls_msrs(struct nested_vmx_msrs *msrs, bool apicv)
  		msrs->secondary_ctls_high);
  	msrs->secondary_ctls_low = 0;
  	msrs->secondary_ctls_high &=
@@ -37,13 +39,7 @@ index 764ae031054f..55b62760b694 100644
  		SECONDARY_EXEC_DESC |
  		SECONDARY_EXEC_VIRTUALIZE_X2APIC_MODE |
  		SECONDARY_EXEC_APIC_REGISTER_VIRT |
- 		SECONDARY_EXEC_VIRTUAL_INTR_DELIVERY |
- 		SECONDARY_EXEC_WBINVD_EXITING;
-+
- 	/*
- 	 * We can emulate "VMCS shadowing," even if the hardware
- 	 * doesn't support it.
-@@ -3651,6 +3651,10 @@ static void nested_vmx_setup_ctls_msrs(struct nested_vmx_msrs *msrs, bool apicv)
+@@ -3516,6 +3515,10 @@ static void nested_vmx_setup_ctls_msrs(struct nested_vmx_msrs *msrs, bool apicv)
  		msrs->secondary_ctls_high |=
  			SECONDARY_EXEC_UNRESTRICTED_GUEST;
  
