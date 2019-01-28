@@ -1,4 +1,4 @@
-From f013027e266553effa3e9d9d62236ae5ee3b25e7 Mon Sep 17 00:00:00 2001
+From 046ecdbf05e61ef4432fe6a628d54fc3c9e24bc8 Mon Sep 17 00:00:00 2001
 From: Chris Wilson <chris@chris-wilson.co.uk>
 Date: Thu, 16 Aug 2018 08:34:46 +0100
 Subject: [PATCH] drm/i915: Stop holding a ref to the ppgtt from each vma
@@ -26,10 +26,10 @@ Link: https://patchwork.freedesktop.org/patch/msgid/20180816073448.19396-1-chris
 Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 
 diff --git a/drivers/gpu/drm/i915/i915_vma.c b/drivers/gpu/drm/i915/i915_vma.c
-index 11d834f94220..98358b4b36de 100644
+index 0531c01c3604..811bd5109e43 100644
 --- a/drivers/gpu/drm/i915/i915_vma.c
 +++ b/drivers/gpu/drm/i915/i915_vma.c
-@@ -199,7 +199,6 @@ vma_create(struct drm_i915_gem_object *obj,
+@@ -148,7 +148,6 @@ vma_create(struct drm_i915_gem_object *obj,
  		vma->flags |= I915_VMA_GGTT;
  		list_add(&vma->obj_link, &obj->vma_list);
  	} else {
@@ -37,16 +37,16 @@ index 11d834f94220..98358b4b36de 100644
  		list_add_tail(&vma->obj_link, &obj->vma_list);
  	}
  
-@@ -807,9 +806,6 @@ static void __i915_vma_destroy(struct i915_vma *vma)
- 	if (vma->obj)
- 		rb_erase(&vma->obj_node, &vma->obj->vma_tree);
+@@ -728,9 +727,6 @@ static void __i915_vma_destroy(struct i915_vma *vma)
+ 	list_del(&vma->vm_link);
+ 	rb_erase(&vma->obj_node, &vma->obj->vma_tree);
  
 -	if (!i915_vma_is_ggtt(vma))
 -		i915_ppgtt_put(i915_vm_to_ppgtt(vma->vm));
 -
- 	rbtree_postorder_for_each_entry_safe(iter, n, &vma->active, node) {
- 		GEM_BUG_ON(i915_gem_active_isset(&iter->base));
- 		kfree(iter);
+ 	kmem_cache_free(to_i915(vma->obj->base.dev)->vmas, vma);
+ }
+ 
 -- 
 2.7.4
 
