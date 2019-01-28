@@ -1,12 +1,5 @@
-drm-i915-Nul-terminate-legacy-debug-string.patch
 drm-v3d-Checking-for-NULL-vs-IS_ERR.patch
-drm-i915-Look-for-an-active-kernel-context-before-sw.patch
 drm-sun4i-mark-PM-functions-as-__maybe_unused.patch
-drm-i915-Remove-bogus-NV12-PLANE_COLOR_CTL-setup.patch
-drm-i915-icl-fix-icl_unmap-map_plls_to_ports.patch
-drm-i915-perf-fix-ctx_id-read-with-GuC-ICL.patch
-drm-i915-icl-Don-t-update-enabled-dbuf-slices-struct.patch
-drm-i915-execlists-Avoid-putting-the-error-pointer.patch
 i40iw-Reorganize-acquire-release-of-locks-in-i40iw_m.patch
 netfilter-nfnetlink_osf-add-missing-enum-in-nfnetlin.patch
 ACPI-EC-Add-another-entry-for-Thinkpad-X1-Carbon-6th.patch
