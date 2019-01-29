@@ -31,7 +31,6 @@ netfilter-nft_socket-Break-evaluation-if-no-socket-f.patch
 regulator-qcom_spmi-Do-not-initialise-static-to-NULL.patch
 multicast-remove-useless-parameter-for-group-add.patch
 EVM-fix-return-value-check-in-evm_write_xattrs.patch
-RDMA-mlx5-Remove-set-but-not-used-variables.patch
 nvmet-check-fileio-lba-range-access-boundaries.patch
 net-remove-redundant-input-checks-in-SIOCSIFTXQLEN-c.patch
 clk-actions-Add-missing-REGMAP_MMIO-dependency.patch
