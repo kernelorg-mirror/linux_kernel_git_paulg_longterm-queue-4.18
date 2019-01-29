@@ -1,4 +1,4 @@
-From 365b5a36f352e9884e85c47aa33026fd4df18633 Mon Sep 17 00:00:00 2001
+From 8df221ba01f1be0e3c6a5632915c5a0d9369f3a9 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?M=C3=A1t=C3=A9=20Eckl?= <ecklm94@gmail.com>
 Date: Thu, 12 Jul 2018 17:18:46 +0200
 Subject: [PATCH] netfilter: nft_socket: Break evaluation if no socket found
@@ -19,13 +19,13 @@ Signed-off-by: Máté Eckl <ecklm94@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 
 diff --git a/net/netfilter/nft_socket.c b/net/netfilter/nft_socket.c
-index e43c1939d25f..622ac2012a40 100644
+index 74e1b3bd6954..18b2793a8a67 100644
 --- a/net/netfilter/nft_socket.c
 +++ b/net/netfilter/nft_socket.c
-@@ -43,7 +43,7 @@ static void nft_socket_eval(const struct nft_expr *expr,
+@@ -40,7 +40,7 @@ static void nft_socket_eval(const struct nft_expr *expr,
  		}
  
- 	if (!sk) {
+ 	if(!sk) {
 -		nft_reg_store8(dest, 0);
 +		regs->verdict.code = NFT_BREAK;
  		return;
