@@ -1,0 +1,22 @@
+From f61913b5aafd2b1d33fdd7ee702b7e4a93273b59 Mon Sep 17 00:00:00 2001
+From: Paul Gortmaker <paul.gortmaker@windriver.com>
+Date: Mon, 28 Jan 2019 21:45:46 -0500
+Subject: [PATCH] Linux 4.18.26
+
+
+diff --git a/Makefile b/Makefile
+index 6ede5073f585..c919ec57e49b 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0
+ VERSION = 4
+ PATCHLEVEL = 18
+-SUBLEVEL = 25
++SUBLEVEL = 26
+ EXTRAVERSION =
+ NAME = Merciless Moray
+ 
+-- 
+2.7.4
+

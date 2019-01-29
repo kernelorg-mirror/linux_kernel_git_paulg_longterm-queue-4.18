@@ -45,3 +45,5 @@ fbdev-omap2-omapfb-fix-bugon.cocci-warnings.patch
 fbdev-omap2-omapfb-fix-ifnullfree.cocci-warnings.patch
 PCI-AER-Remove-duplicate-PCI_EXP_AER_FLAGS-definitio.patch
 net-hns3-fix-return-value-error-while-hclge_cmd_csq_.patch
+
+Linux-4.18.26.patch
