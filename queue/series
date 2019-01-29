@@ -22,7 +22,6 @@ regulator-Revert-regulator-pfuze100-add-enable-disab.patch
 linux-device.h-fix-kernel-doc-notation-warning.patch
 ip-on-queued-skb-use-skb_header_pointer-instead-of-p.patch
 net-stmmac-Fix-PCI-module-removal-leak.patch
-net-bpfilter-restart-bpfilter_umh-when-error-occurre.patch
 drm-amdgpu-get-VCN-start-to-process-in-the-dpm-disab.patch
 ASoC-qdsp6-q6routing-off-by-one-in-routing_hw_params.patch
 drm-i915-execlists-Drop-clear_gtiir-on-GPU-reset.patch
