@@ -34,7 +34,6 @@ EVM-fix-return-value-check-in-evm_write_xattrs.patch
 nvmet-check-fileio-lba-range-access-boundaries.patch
 net-remove-redundant-input-checks-in-SIOCSIFTXQLEN-c.patch
 clk-actions-Add-missing-REGMAP_MMIO-dependency.patch
-PCI-mobiveil-Integer-overflow-in-IB_WIN_SIZE.patch
 tipc-add-missing-dev_put-on-error-in-tipc_enable_l2_.patch
 arm64-mm-Export-__sync_icache_dcache-for-xen-privcmd.patch
 dm-writecache-report-start_sector-in-status-line.patch
