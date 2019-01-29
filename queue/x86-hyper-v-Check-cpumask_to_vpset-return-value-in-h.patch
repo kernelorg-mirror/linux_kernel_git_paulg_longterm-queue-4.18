@@ -1,4 +1,4 @@
-From 0f0caa52cd4a48a44f6cdc77bf83272bbb450727 Mon Sep 17 00:00:00 2001
+From c2d1e6faa6ae3ee22faf798a81a6d11620a9dc92 Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Mon, 9 Jul 2018 19:40:11 +0200
 Subject: [PATCH] x86/hyper-v: Check cpumask_to_vpset() return value in
@@ -24,18 +24,18 @@ Cc: "H. Peter Anvin" <hpa@zytor.com>
 Link: https://lkml.kernel.org/r/20180709174012.17429-2-vkuznets@redhat.com
 
 diff --git a/arch/x86/hyperv/mmu.c b/arch/x86/hyperv/mmu.c
-index 0d90e515ec98..453d2355cd61 100644
+index 0c662cb6a723..b2f9fc53a3f9 100644
 --- a/arch/x86/hyperv/mmu.c
 +++ b/arch/x86/hyperv/mmu.c
-@@ -186,6 +186,8 @@ static u64 hyperv_flush_tlb_others_ex(const struct cpumask *cpus,
+@@ -184,6 +184,8 @@ static void hyperv_flush_tlb_others_ex(const struct cpumask *cpus,
+ 	if (!cpumask_equal(cpus, cpu_present_mask)) {
+ 		flush->hv_vp_set.format = HV_GENERIC_SET_SPARSE_4K;
+ 		nr_bank = cpumask_to_vpset(&(flush->hv_vp_set), cpus);
++		if (nr_bank < 0)
++			return U64_MAX;
+ 	}
  
- 	flush->hv_vp_set.format = HV_GENERIC_SET_SPARSE_4K;
- 	nr_bank = cpumask_to_vpset(&(flush->hv_vp_set), cpus);
-+	if (nr_bank < 0)
-+		return U64_MAX;
- 
- 	/*
- 	 * We can flush not more than max_gvas with one hypercall. Flush the
+ 	if (!nr_bank) {
 -- 
 2.7.4
 
