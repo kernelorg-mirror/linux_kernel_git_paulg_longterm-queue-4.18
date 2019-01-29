@@ -28,7 +28,6 @@ drm-nouveau-kms-nv50-fix-drm-get-put.cocci-warnings.patch
 x86-hyper-v-Check-cpumask_to_vpset-return-value-in-h.patch
 netfilter-nft_tproxy-Move-nf_tproxy_assign_sock-to-n.patch
 netfilter-nft_socket-Break-evaluation-if-no-socket-f.patch
-usb-dwc3-rockchip-Fix-PHY-documentation-links.patch
 regulator-qcom_spmi-Do-not-initialise-static-to-NULL.patch
 multicast-remove-useless-parameter-for-group-add.patch
 EVM-fix-return-value-check-in-evm_write_xattrs.patch
