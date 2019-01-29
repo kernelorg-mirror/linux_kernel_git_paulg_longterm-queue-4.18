@@ -1,4 +1,4 @@
-From d017c1f16a798397ebc79be57f7a5e5ea788f837 Mon Sep 17 00:00:00 2001
+From 6c53254a06c9e80895fe489ffc24f727ddae957e Mon Sep 17 00:00:00 2001
 From: Saravanan Sekar <sravanhome@gmail.com>
 Date: Thu, 19 Jul 2018 11:06:45 +0200
 Subject: [PATCH] clk: actions: Add missing REGMAP_MMIO dependency
@@ -16,6 +16,7 @@ Signed-off-by: Saravanan Sekar <sravanhome@gmail.com>
 Reviewed-by: Andreas Färber <afaerber@suse.de>
 Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/actions/Kconfig b/drivers/clk/actions/Kconfig
 index 8854adb37847..39491154abbf 100644

@@ -1,4 +1,4 @@
-From 9ff07e7d634cb005e7c5dc5e2c28a06508eb4fbf Mon Sep 17 00:00:00 2001
+From bfb66ebab4c740721c9cf346791723c86806414e Mon Sep 17 00:00:00 2001
 From: Mikulas Patocka <mpatocka@redhat.com>
 Date: Wed, 25 Jul 2018 02:34:06 -0400
 Subject: [PATCH] dm writecache: report start_sector in status line
@@ -8,9 +8,10 @@ commit 9ff07e7d634cb005e7c5dc5e2c28a06508eb4fbf upstream.
 Fixes: d284f8248c7 ("dm writecache: support optional offset for start of device")
 Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-writecache.c b/drivers/md/dm-writecache.c
-index 87107c995cb5..e672e1d17bf1 100644
+index 7669069005e9..3a28a68f184c 100644
 --- a/drivers/md/dm-writecache.c
 +++ b/drivers/md/dm-writecache.c
 @@ -2240,6 +2240,8 @@ static void writecache_status(struct dm_target *ti, status_type_t type,

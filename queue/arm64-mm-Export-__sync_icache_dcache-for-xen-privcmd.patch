@@ -1,4 +1,4 @@
-From c5157101e7793b42a56e07368c7f4cb73fb58008 Mon Sep 17 00:00:00 2001
+From 61a97fe0b2bf8c491a773088b41e877b8a9e66e0 Mon Sep 17 00:00:00 2001
 From: Ben Hutchings <ben@decadent.org.uk>
 Date: Thu, 12 Jul 2018 00:18:22 +0100
 Subject: [PATCH] arm64: mm: Export __sync_icache_dcache() for xen-privcmd
@@ -16,9 +16,10 @@ Fixes: 3ad0876554ca ("xen/privcmd: add IOCTL_PRIVCMD_MMAP_RESOURCE")
 Acked-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Ben Hutchings <ben@decadent.org.uk>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/mm/flush.c b/arch/arm64/mm/flush.c
-index 9786f9d5d3dc..30695a868107 100644
+index 1059884f9a6f..a76f0b983294 100644
 --- a/arch/arm64/mm/flush.c
 +++ b/arch/arm64/mm/flush.c
 @@ -66,6 +66,7 @@ void __sync_icache_dcache(pte_t pte)

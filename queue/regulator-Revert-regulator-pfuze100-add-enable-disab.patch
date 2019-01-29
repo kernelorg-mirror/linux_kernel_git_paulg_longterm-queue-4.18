@@ -1,4 +1,4 @@
-From 464a5686e6c9df364fbfa9a6d0f61276a777d550 Mon Sep 17 00:00:00 2001
+From 1a039deda7c515a1525f024493537a14723d588a Mon Sep 17 00:00:00 2001
 From: Fabio Estevam <fabio.estevam@nxp.com>
 Date: Sun, 1 Jul 2018 22:18:27 -0300
 Subject: [PATCH] regulator: Revert "regulator: pfuze100: add enable/disable
@@ -21,12 +21,13 @@ Revert it to avoid breaking old dtb's.
 Fixes: 5fe156f1cab4 ("regulator: pfuze100: add enable/disable for switch")
 Signed-off-by: Fabio Estevam <fabio.estevam@nxp.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/regulator/pfuze100-regulator.c b/drivers/regulator/pfuze100-regulator.c
-index 32f9af7f87c4..cde6eda1d283 100644
+index 8d9dbcc775ea..ff4f3ef833da 100644
 --- a/drivers/regulator/pfuze100-regulator.c
 +++ b/drivers/regulator/pfuze100-regulator.c
-@@ -163,9 +163,6 @@ static const struct regulator_ops pfuze100_fixed_regulator_ops = {
+@@ -142,9 +142,6 @@ static const struct regulator_ops pfuze100_fixed_regulator_ops = {
  };
  
  static const struct regulator_ops pfuze100_sw_regulator_ops = {
@@ -36,7 +37,7 @@ index 32f9af7f87c4..cde6eda1d283 100644
  	.list_voltage = regulator_list_voltage_linear,
  	.set_voltage_sel = regulator_set_voltage_sel_regmap,
  	.get_voltage_sel = regulator_get_voltage_sel_regmap,
-@@ -212,11 +209,6 @@ static const struct regulator_ops pfuze100_swb_regulator_ops = {
+@@ -191,11 +188,6 @@ static const struct regulator_ops pfuze100_swb_regulator_ops = {
  			.uV_step = (step),	\
  			.vsel_reg = (base) + PFUZE100_VOL_OFFSET,	\
  			.vsel_mask = 0x3f,	\

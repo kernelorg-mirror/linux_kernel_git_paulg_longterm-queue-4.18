@@ -1,4 +1,4 @@
-From 8dd30201ce66f2c81077e06056f4a865e512e854 Mon Sep 17 00:00:00 2001
+From ab7660add90f9dae3be3435148d2f61285724dce Mon Sep 17 00:00:00 2001
 From: Tariq Toukan <tariqt@mellanox.com>
 Date: Tue, 24 Jul 2018 13:53:00 +0300
 Subject: [PATCH] net: remove redundant input checks in SIOCSIFTXQLEN case of
@@ -32,6 +32,7 @@ Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Reviewed-by: Eran Ben Elisha <eranbe@mellanox.com>
 Cc: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/dev_ioctl.c b/net/core/dev_ioctl.c
 index 50537ff961a7..90e8aa36881e 100644

@@ -1,4 +1,4 @@
-From 17e23993f297467bae946a46e44f945d8dae93f8 Mon Sep 17 00:00:00 2001
+From b85d0ea1ad95eca8b08fd9d3e1e058e45ab8a147 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Fri, 18 May 2018 11:10:41 +0300
 Subject: [PATCH] drm/v3d: Checking for NULL vs IS_ERR()
@@ -12,6 +12,7 @@ Fixes: 57692c94dcbe ("drm/v3d: Introduce a new DRM driver for Broadcom V3D V3.x+
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Eric Anholt <eric@anholt.net>
 Link: https://patchwork.freedesktop.org/patch/msgid/20180518081041.GC28335@mwanda
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
 index b07bece9417d..808bc901f567 100644

@@ -1,4 +1,4 @@
-From f286586df68e7733a8e651098401f139dc2e17f4 Mon Sep 17 00:00:00 2001
+From 298d3017bbb3cb45809b1eeb35cb2892c5d3ba2e Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?M=C3=A1t=C3=A9=20Eckl?= <ecklm94@gmail.com>
 Date: Mon, 18 Jun 2018 15:12:52 +0200
 Subject: [PATCH] netfilter: nft_tproxy: Move nf_tproxy_assign_sock() to
@@ -14,9 +14,10 @@ This function is also necessary to implement nft tproxy support
 Fixes: 45ca4e0cf273 ("netfilter: Libify xt_TPROXY")
 Signed-off-by: Máté Eckl <ecklm94@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/netfilter/nf_tproxy.h b/include/net/netfilter/nf_tproxy.h
-index 9754a50ecde9..d5a80888cbe4 100644
+index 4cc64c8446eb..82d0e41b76f2 100644
 --- a/include/net/netfilter/nf_tproxy.h
 +++ b/include/net/netfilter/nf_tproxy.h
 @@ -17,6 +17,14 @@ static inline bool nf_tproxy_sk_is_transparent(struct sock *sk)
@@ -35,7 +36,7 @@ index 9754a50ecde9..d5a80888cbe4 100644
  
  /**
 diff --git a/net/netfilter/xt_TPROXY.c b/net/netfilter/xt_TPROXY.c
-index 58fce4e749a9..35df0827e2ca 100644
+index d76550a8b642..ad7420cdc439 100644
 --- a/net/netfilter/xt_TPROXY.c
 +++ b/net/netfilter/xt_TPROXY.c
 @@ -36,15 +36,6 @@

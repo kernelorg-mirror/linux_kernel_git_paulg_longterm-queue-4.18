@@ -1,4 +1,4 @@
-From aaf5e003b1c454c5722bc4ea9dfd3506c57d36a9 Mon Sep 17 00:00:00 2001
+From fecc7c90c108fa61b1b0580032697f4661772e92 Mon Sep 17 00:00:00 2001
 From: Shiraz Saleem <shiraz.saleem@intel.com>
 Date: Fri, 1 Jun 2018 12:18:36 -0500
 Subject: [PATCH] i40iw: Reorganize acquire/release of locks in
@@ -21,6 +21,7 @@ Fixes: f43c00c04bbf ("i40iw: Extend port reuse support for listeners")
 Suggested-by: Jason Gunthorpe <jgg@mellanox.com>
 Signed-off-by: Shiraz Saleem <shiraz.saleem@intel.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/i40iw/i40iw_hw.c b/drivers/infiniband/hw/i40iw/i40iw_hw.c
 index 2836c5420d60..55a1fbf0e670 100644

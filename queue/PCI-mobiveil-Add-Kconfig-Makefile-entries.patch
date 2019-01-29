@@ -1,4 +1,4 @@
-From 6f2c73c124b14808d210722fd1c0c8938f9db3ba Mon Sep 17 00:00:00 2001
+From 14c8893cef87508e5cc9269631360c32dad8fdc8 Mon Sep 17 00:00:00 2001
 From: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 Date: Mon, 30 Jul 2018 13:09:56 +0100
 Subject: [PATCH] PCI: mobiveil: Add Kconfig/Makefile entries
@@ -17,12 +17,13 @@ driver")
 Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 Cc: Bjorn Helgaas <bhelgaas@google.com>
 Cc: Subrahmanya Lingappa <l.subrahmanya@mobiveil.co.in>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/controller/Kconfig b/drivers/pci/controller/Kconfig
-index 18fa09b3ac8f..fc4dbcd35e8f 100644
+index cc9fa02d32a0..f2b2a78b39ca 100644
 --- a/drivers/pci/controller/Kconfig
 +++ b/drivers/pci/controller/Kconfig
-@@ -242,6 +242,16 @@ config PCIE_MEDIATEK
+@@ -239,6 +239,16 @@ config PCIE_MEDIATEK
  	  Say Y here if you want to enable PCIe controller support on
  	  MediaTek SoCs.
  

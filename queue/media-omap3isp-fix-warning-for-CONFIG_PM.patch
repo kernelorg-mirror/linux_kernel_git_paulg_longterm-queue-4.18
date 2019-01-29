@@ -1,4 +1,4 @@
-From 6f3de8388efcede60a7aee04022c4d02719f44c8 Mon Sep 17 00:00:00 2001
+From e0c9e08130379c0277e50675776558ce4f4e249b Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Fri, 25 May 2018 11:25:08 -0400
 Subject: [PATCH] media: omap3isp: fix warning for !CONFIG_PM
@@ -23,9 +23,10 @@ Fixes: 243131134be4 ("media: omap3isp: Allow it to build with COMPILE_TEST")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/omap3isp/isp.c b/drivers/media/platform/omap3isp/isp.c
-index f22cf351e3ee..a658c12eead1 100644
+index 835404215425..07318795ddd0 100644
 --- a/drivers/media/platform/omap3isp/isp.c
 +++ b/drivers/media/platform/omap3isp/isp.c
 @@ -971,7 +971,7 @@ static void isp_resume_module_pipeline(struct media_entity *me)

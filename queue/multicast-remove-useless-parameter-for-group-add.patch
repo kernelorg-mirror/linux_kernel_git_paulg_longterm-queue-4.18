@@ -1,4 +1,4 @@
-From 0ae0d60a379c11d6f3b11d9b9e8dbdd1fc683a1a Mon Sep 17 00:00:00 2001
+From 0272aa942347c3eba54ba7c3fdbd868fab947b6d Mon Sep 17 00:00:00 2001
 From: Hangbin Liu <liuhangbin@gmail.com>
 Date: Fri, 20 Jul 2018 14:07:42 +0800
 Subject: [PATCH] multicast: remove useless parameter for group add
@@ -12,12 +12,13 @@ Fixes: 6e2059b53f988 (ipv4/igmp: init group mode as INCLUDE when join source gro
 Fixes: c7ea20c9da5b9 (ipv6/mcast: init as INCLUDE when join SSM INCLUDE group)
 Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c
-index b3c899a630a0..598333b123b9 100644
+index 75151be21413..cf75f8944b05 100644
 --- a/net/ipv4/igmp.c
 +++ b/net/ipv4/igmp.c
-@@ -1289,7 +1289,7 @@ static void igmp_group_dropped(struct ip_mc_list *im)
+@@ -1288,7 +1288,7 @@ static void igmp_group_dropped(struct ip_mc_list *im)
  #endif
  }
  
@@ -26,7 +27,7 @@ index b3c899a630a0..598333b123b9 100644
  {
  	struct in_device *in_dev = im->interface;
  #ifdef CONFIG_IP_MULTICAST
-@@ -1321,7 +1321,7 @@ static void igmp_group_added(struct ip_mc_list *im, unsigned int mode)
+@@ -1320,7 +1320,7 @@ static void igmp_group_added(struct ip_mc_list *im, unsigned int mode)
  	 * not send filter-mode change record as the mode should be from
  	 * IN() to IN(A).
  	 */
@@ -35,7 +36,7 @@ index b3c899a630a0..598333b123b9 100644
  		im->crcount = in_dev->mr_qrv ?: net->ipv4.sysctl_igmp_qrv;
  
  	igmp_ifc_event(in_dev);
-@@ -1432,7 +1432,7 @@ void __ip_mc_inc_group(struct in_device *in_dev, __be32 addr, unsigned int mode)
+@@ -1432,7 +1432,7 @@ static void __ip_mc_inc_group(struct in_device *in_dev, __be32 addr,
  #ifdef CONFIG_IP_MULTICAST
  	igmpv3_del_delrec(in_dev, im);
  #endif
@@ -63,7 +64,7 @@ index b3c899a630a0..598333b123b9 100644
  }
  
 diff --git a/net/ipv6/mcast.c b/net/ipv6/mcast.c
-index 2699be7202be..195ed2db2207 100644
+index 131440ea6b51..dbab62e3f0d7 100644
 --- a/net/ipv6/mcast.c
 +++ b/net/ipv6/mcast.c
 @@ -660,7 +660,7 @@ bool inet6_mc_check(struct sock *sk, const struct in6_addr *mc_addr,
@@ -84,7 +85,7 @@ index 2699be7202be..195ed2db2207 100644
  		mc->mca_crcount = mc->idev->mc_qrv;
  
  	mld_ifc_event(mc->idev);
-@@ -932,7 +932,7 @@ static int __ipv6_dev_mc_inc(struct net_device *dev,
+@@ -931,7 +931,7 @@ static int __ipv6_dev_mc_inc(struct net_device *dev,
  	write_unlock_bh(&idev->lock);
  
  	mld_del_delrec(idev, mc);
@@ -93,7 +94,7 @@ index 2699be7202be..195ed2db2207 100644
  	ma_put(mc);
  	return 0;
  }
-@@ -2572,7 +2572,7 @@ void ipv6_mc_up(struct inet6_dev *idev)
+@@ -2571,7 +2571,7 @@ void ipv6_mc_up(struct inet6_dev *idev)
  	ipv6_mc_reset(idev);
  	for (i = idev->mc_list; i; i = i->next) {
  		mld_del_delrec(idev, i);

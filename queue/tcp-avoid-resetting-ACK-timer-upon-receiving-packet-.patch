@@ -1,4 +1,4 @@
-From fd2123a3d7527d4c7092633d55e877c0cc1d84a3 Mon Sep 17 00:00:00 2001
+From 67fd52225b47852fcade75d65c4e25c358750dea Mon Sep 17 00:00:00 2001
 From: Yuchung Cheng <ycheng@google.com>
 Date: Thu, 9 Aug 2018 09:38:12 -0700
 Subject: [PATCH] tcp: avoid resetting ACK timer upon receiving packet with ECN
@@ -59,12 +59,13 @@ Fixes: 9aee40006190 ("tcp: ack immediately when a cwr packet arrives")
 Signed-off-by: Yuchung Cheng <ycheng@google.com>
 Signed-off-by: Neal Cardwell <ncardwell@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 9a09ff3afef2..4c2dd9f863f7 100644
+index 5a95e9c96929..a10f9b8190a4 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
-@@ -245,16 +245,16 @@ static void tcp_ecn_queue_cwr(struct tcp_sock *tp)
+@@ -244,16 +244,16 @@ static void tcp_ecn_queue_cwr(struct tcp_sock *tp)
  		tp->ecn_flags |= TCP_ECN_QUEUE_CWR;
  }
  
@@ -84,7 +85,7 @@ index 9a09ff3afef2..4c2dd9f863f7 100644
  	}
  }
  
-@@ -4703,7 +4703,7 @@ static void tcp_data_queue(struct sock *sk, struct sk_buff *skb)
+@@ -4691,7 +4691,7 @@ static void tcp_data_queue(struct sock *sk, struct sk_buff *skb)
  	skb_dst_drop(skb);
  	__skb_pull(skb, tcp_hdr(skb)->doff * 4);
  

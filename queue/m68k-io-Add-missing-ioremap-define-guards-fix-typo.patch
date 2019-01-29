@@ -1,4 +1,4 @@
-From e295066f66a4fa78c39c29de7d7635e6957dd4f7 Mon Sep 17 00:00:00 2001
+From 7edf593bce08c4675b56a4d6781e95db1fd6b5d3 Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert@linux-m68k.org>
 Date: Tue, 26 Jun 2018 18:41:11 +0200
 Subject: [PATCH] m68k/io: Add missing ioremap define guards, fix typo
@@ -15,6 +15,7 @@ commit e295066f66a4fa78c39c29de7d7635e6957dd4f7 upstream.
 Fixes: 9746882f547d2f00 ("m68k: group io mapping definitions and functions")
 Signed-off-by: Geert Uytterhoeven <geert@linux-m68k.org>
 Acked-by: Greg Ungerer <gerg@linux-m68k.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/m68k/include/asm/io_mm.h b/arch/m68k/include/asm/io_mm.h
 index fe485f4f5fac..7e518303786c 100644

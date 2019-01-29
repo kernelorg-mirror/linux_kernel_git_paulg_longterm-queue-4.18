@@ -1,4 +1,4 @@
-From 7000d53b865ab46e0c557e2bf7ccf05d33d0624c Mon Sep 17 00:00:00 2001
+From 28413345ec6061c38ef0789bc28e471260170681 Mon Sep 17 00:00:00 2001
 From: Shannon Nelson <shannon.nelson@oracle.com>
 Date: Tue, 19 Jun 2018 22:42:43 -0700
 Subject: [PATCH] selftests: rtnetlink: use a local IP address for IPsec tests
@@ -14,9 +14,10 @@ Fixes: 5e596ee171ba ("selftests: add xfrm state-policy-monitor to rtnetlink.sh")
 Reported-by: Anders Roxell <anders.roxell@linaro.org>
 Signed-off-by: Shannon Nelson <shannon.nelson@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/net/rtnetlink.sh b/tools/testing/selftests/net/rtnetlink.sh
-index 4cd252f4e077..a90eb31abd59 100755
+index 0b992c567ba3..bed014b01562 100755
 --- a/tools/testing/selftests/net/rtnetlink.sh
 +++ b/tools/testing/selftests/net/rtnetlink.sh
 @@ -525,8 +525,12 @@ kci_test_macsec()

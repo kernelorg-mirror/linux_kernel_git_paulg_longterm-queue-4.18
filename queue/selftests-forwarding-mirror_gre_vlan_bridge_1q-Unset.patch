@@ -1,4 +1,4 @@
-From 27a2628b3c24ce8ef23bd393f5514f8f45188f08 Mon Sep 17 00:00:00 2001
+From aa53a95b0555aead39583358bb052343f1c66cfb Mon Sep 17 00:00:00 2001
 From: Petr Machata <petrm@mellanox.com>
 Date: Tue, 26 Jun 2018 01:20:32 +0200
 Subject: [PATCH] selftests: forwarding: mirror_gre_vlan_bridge_1q: Unset
@@ -17,9 +17,10 @@ Fixes: 9c7c8a82442c ("selftests: forwarding: mirror_gre_vlan_bridge_1q: Add more
 Signed-off-by: Petr Machata <petrm@mellanox.com>
 Reviewed-by: Ido Schimmel <idosch@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/net/forwarding/mirror_gre_vlan_bridge_1q.sh b/tools/testing/selftests/net/forwarding/mirror_gre_vlan_bridge_1q.sh
-index 5dbc7a08f4bd..1ac5038ae256 100755
+index a12274776116..d3e75bb6a2d8 100755
 --- a/tools/testing/selftests/net/forwarding/mirror_gre_vlan_bridge_1q.sh
 +++ b/tools/testing/selftests/net/forwarding/mirror_gre_vlan_bridge_1q.sh
 @@ -39,6 +39,12 @@ setup_prepare()

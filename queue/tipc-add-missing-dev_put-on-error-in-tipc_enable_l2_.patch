@@ -1,4 +1,4 @@
-From 63135ee0a6e5f5a5ad1345e48099e62d3d617a81 Mon Sep 17 00:00:00 2001
+From 075d6fe4ebe39afb5365dea29cbe11eb026c0996 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Wed, 25 Jul 2018 18:00:49 +0800
 Subject: [PATCH] tipc: add missing dev_put() on error in tipc_enable_l2_media
@@ -11,12 +11,13 @@ be call before return -EINVAL.
 Fixes: 682cd3cf946b ("tipc: confgiure and apply UDP bearer MTU on running links")
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/bearer.c b/net/tipc/bearer.c
-index fd6d8f18955c..418f03d0be90 100644
+index 856c9dcffe53..accaee42f0ac 100644
 --- a/net/tipc/bearer.c
 +++ b/net/tipc/bearer.c
-@@ -395,6 +395,7 @@ int tipc_enable_l2_media(struct net *net, struct tipc_bearer *b,
+@@ -394,6 +394,7 @@ int tipc_enable_l2_media(struct net *net, struct tipc_bearer *b,
  		tipc_net_init(net, node_id, 0);
  	}
  	if (!tipc_own_id(net)) {

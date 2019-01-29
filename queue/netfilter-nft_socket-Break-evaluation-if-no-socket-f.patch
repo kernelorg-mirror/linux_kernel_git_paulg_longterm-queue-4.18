@@ -1,4 +1,4 @@
-From 8df221ba01f1be0e3c6a5632915c5a0d9369f3a9 Mon Sep 17 00:00:00 2001
+From 41b285e6e4eaf2f791af872c492a94663c9e287f Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?M=C3=A1t=C3=A9=20Eckl?= <ecklm94@gmail.com>
 Date: Thu, 12 Jul 2018 17:18:46 +0200
 Subject: [PATCH] netfilter: nft_socket: Break evaluation if no socket found
@@ -17,6 +17,7 @@ This patch fixes this and breaks rule evaluation in this case.
 Fixes: 554ced0a6e29 ("netfilter: nf_tables: add support for native socket matching")
 Signed-off-by: Máté Eckl <ecklm94@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nft_socket.c b/net/netfilter/nft_socket.c
 index 74e1b3bd6954..18b2793a8a67 100644

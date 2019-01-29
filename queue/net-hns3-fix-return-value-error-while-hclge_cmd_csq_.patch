@@ -1,4 +1,4 @@
-From 5680530634e16d39c9b02b02422e5df65a18f985 Mon Sep 17 00:00:00 2001
+From f5900316f72e1372afb21b6c997f6aecd32bee1c Mon Sep 17 00:00:00 2001
 From: Huazhong Tan <tanhuazhong@huawei.com>
 Date: Wed, 1 Aug 2018 18:27:03 +0800
 Subject: [PATCH] net: hns3: fix return value error while hclge_cmd_csq_clean
@@ -17,6 +17,7 @@ Fixes: 3ff504908f95 ("net: hns3: fix a dead loop in hclge_cmd_csq_clean")
 Signed-off-by: Huazhong Tan <tanhuazhong@huawei.com>
 Signed-off-by: Salil Mehta <salil.mehta@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_cmd.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_cmd.c
 index b76e2be5f300..51ed6837b615 100644

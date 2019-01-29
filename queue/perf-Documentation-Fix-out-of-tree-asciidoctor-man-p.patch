@@ -1,4 +1,4 @@
-From 169e366c08084aeb49a3793c892c9abfaa47eeda Mon Sep 17 00:00:00 2001
+From 0738a6323e38d67385f5e2c14508655f4b44e51b Mon Sep 17 00:00:00 2001
 From: Ben Hutchings <ben@decadent.org.uk>
 Date: Sun, 16 Sep 2018 16:17:05 +0100
 Subject: [PATCH] perf Documentation: Fix out-of-tree asciidoctor man page
@@ -19,6 +19,7 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Link: http://lkml.kernel.org/r/20180916151704.GF4765@decadent.org.uk
 Fixes: ffef80ecf89f ("perf Documentation: Support for asciidoctor")
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/Documentation/Makefile b/tools/perf/Documentation/Makefile
 index 42261a9b280e..ac841bc5c35b 100644

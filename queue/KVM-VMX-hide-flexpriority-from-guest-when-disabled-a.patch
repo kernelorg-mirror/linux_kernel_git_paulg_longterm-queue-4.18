@@ -1,4 +1,4 @@
-From 340ce66127db8b4fc49ad31747c03f545c52f91a Mon Sep 17 00:00:00 2001
+From 6a4f15548865f6dbf2da72db9883abab304ddd67 Mon Sep 17 00:00:00 2001
 From: Paolo Bonzini <pbonzini@redhat.com>
 Date: Wed, 3 Oct 2018 10:34:00 +0200
 Subject: [PATCH] KVM: VMX: hide flexpriority from guest when disabled at the

@@ -1,4 +1,4 @@
-From 4a06fa67c4da20148803525151845276cdb995c1 Mon Sep 17 00:00:00 2001
+From f8a6e7e5f7c2af4960efeaed8e8e5f8f782e04f7 Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Mon, 7 Jan 2019 16:47:33 -0500
 Subject: [PATCH] ip: on queued skb use skb_header_pointer instead of
@@ -20,9 +20,10 @@ Reported-by: syzbot <syzkaller@googlegroups.com>
 Suggested-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
-index fffcc130900e..82f341e84fae 100644
+index 26c36cccabdc..b7a26120d552 100644
 --- a/net/ipv4/ip_sockglue.c
 +++ b/net/ipv4/ip_sockglue.c
 @@ -148,19 +148,17 @@ static void ip_cmsg_recv_security(struct msghdr *msg, struct sk_buff *skb)
@@ -51,7 +52,7 @@ index fffcc130900e..82f341e84fae 100644
  	sin.sin_family = AF_INET;
  	sin.sin_addr.s_addr = ip_hdr(skb)->daddr;
 diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
-index bde08aa549f3..c2262a7e2088 100644
+index 1a1f876f8e28..1a892727a952 100644
 --- a/net/ipv6/datagram.c
 +++ b/net/ipv6/datagram.c
 @@ -700,17 +700,15 @@ void ip6_datagram_recv_specific_ctl(struct sock *sk, struct msghdr *msg,

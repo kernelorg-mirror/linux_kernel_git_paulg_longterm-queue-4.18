@@ -1,4 +1,4 @@
-From 6dea7e1881fd86b80da64e476ac398008daed857 Mon Sep 17 00:00:00 2001
+From 522db3909526eb0060c4b5e2ee907fd863fc9ce8 Mon Sep 17 00:00:00 2001
 From: Jose Abreu <jose.abreu@synopsys.com>
 Date: Wed, 9 Jan 2019 10:05:56 +0100
 Subject: [PATCH] net: stmmac: Fix PCI module removal leak
@@ -22,9 +22,10 @@ Cc: Alexandre Torgue <alexandre.torgue@st.com>
 Fixes: b7d0f08e9129 ("net: stmmac: Fix WoL for PCI-based setups")
 Signed-off-by: Jose Abreu <joabreu@synopsys.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_pci.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_pci.c
-index c54a50dbd5ac..d819e8eaba12 100644
+index 6a393b16a1fc..9222f8eec0d5 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_pci.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_pci.c
 @@ -299,7 +299,17 @@ static int stmmac_pci_probe(struct pci_dev *pdev,

@@ -1,4 +1,4 @@
-From 6b1c5eaf5cfd994bc364ce367ab4cd1f572cc476 Mon Sep 17 00:00:00 2001
+From 6a2bee93e71d96ea8780437edd9b435f183be67d Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Fri, 25 May 2018 17:50:08 +0200
 Subject: [PATCH] drm/sun4i: mark PM functions as __maybe_unused
@@ -19,6 +19,7 @@ Fixes: 133add5b5ad4 ("drm/sun4i: Add Allwinner A31 MIPI-DSI controller support")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Maxime Ripard <maxime.ripard@bootlin.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20180525155030.3667352-1-arnd@arndb.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c b/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c
 index bfbf761f0c1d..d4e7d16a2514 100644

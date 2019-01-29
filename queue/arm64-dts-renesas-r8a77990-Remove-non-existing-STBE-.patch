@@ -1,4 +1,4 @@
-From 4b03df5fc8c65659e41c3531b627ff615ed8ede9 Mon Sep 17 00:00:00 2001
+From 3989653b8930d60e5bd36c7559c6ecd764aceac1 Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Wed, 20 Jun 2018 15:53:23 +0200
 Subject: [PATCH] arm64: dts: renesas: r8a77990: Remove non-existing STBE
@@ -13,12 +13,13 @@ Note that the RAVB driver does not use this region.
 Fixes: 913a78b575c313b8 ("arm64: dts: renesas: r8a77990: Add EthernetAVB device nodes")
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Simon Horman <horms+renesas@verge.net.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/boot/dts/renesas/r8a77990.dtsi b/arch/arm64/boot/dts/renesas/r8a77990.dtsi
-index f8004608c595..615a0d2edffc 100644
+index be4f519711a1..ed9a7dd94c73 100644
 --- a/arch/arm64/boot/dts/renesas/r8a77990.dtsi
 +++ b/arch/arm64/boot/dts/renesas/r8a77990.dtsi
-@@ -213,7 +213,7 @@
+@@ -194,7 +194,7 @@
  		avb: ethernet@e6800000 {
  			compatible = "renesas,etheravb-r8a77990",
  				     "renesas,etheravb-rcar-gen3";

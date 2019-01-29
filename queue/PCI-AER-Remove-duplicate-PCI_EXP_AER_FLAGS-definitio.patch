@@ -1,4 +1,4 @@
-From 944d58595be02634cc295e341306ccda2365554d Mon Sep 17 00:00:00 2001
+From 922c82e41821df10a881e47a33506fa4fc37e470 Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Tue, 31 Jul 2018 16:26:09 -0500
 Subject: [PATCH] PCI/AER: Remove duplicate PCI_EXP_AER_FLAGS definition
@@ -17,12 +17,13 @@ Remove the duplicate PCI_EXP_AER_FLAGS definition.
 Fixes: 41cbc9eb1a82 ("PCI/AER: Squash ecrc.c into aerdrv.c")
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Oza Pawandeep <poza@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
-index 2b344c9e2d46..c6cc855bfa22 100644
+index 0fbf612b8ef2..f63aa3f69dbf 100644
 --- a/drivers/pci/pcie/aer.c
 +++ b/drivers/pci/pcie/aer.c
-@@ -329,8 +329,6 @@ int pcie_aer_get_firmware_first(struct pci_dev *dev)
+@@ -310,8 +310,6 @@ int pcie_aer_get_firmware_first(struct pci_dev *dev)
  		aer_set_firmware_first(dev);
  	return dev->__aer_firmware_first;
  }

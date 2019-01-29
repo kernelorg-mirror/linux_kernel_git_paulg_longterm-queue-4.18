@@ -1,4 +1,4 @@
-From 3dd0f18c70d94ca2432c78c5735744429f071b0b Mon Sep 17 00:00:00 2001
+From 01f5424b59ca7fb51df494458d2551a0dc3e11cf Mon Sep 17 00:00:00 2001
 From: Wei Yongjun <weiyongjun1@huawei.com>
 Date: Wed, 11 Jul 2018 13:28:40 +0000
 Subject: [PATCH] EVM: fix return value check in evm_write_xattrs()
@@ -13,6 +13,7 @@ Fixes: fa516b66a1bf ("EVM: Allow runtime modification of the set of verified xat
 Signed-off-by: Wei Yongjun <weiyongjun1@huawei.com>
 Acked-by: Serge Hallyn <serge@hallyn.com>
 Signed-off-by: Mimi Zohar <zohar@linux.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/integrity/evm/evm_secfs.c b/security/integrity/evm/evm_secfs.c
 index 637eb999e340..77de71b7794c 100644

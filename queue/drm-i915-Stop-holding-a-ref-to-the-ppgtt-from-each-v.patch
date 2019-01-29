@@ -1,4 +1,4 @@
-From 046ecdbf05e61ef4432fe6a628d54fc3c9e24bc8 Mon Sep 17 00:00:00 2001
+From 0100ae906af0dac8369f17d6e08eb78716796cf0 Mon Sep 17 00:00:00 2001
 From: Chris Wilson <chris@chris-wilson.co.uk>
 Date: Thu, 16 Aug 2018 08:34:46 +0100
 Subject: [PATCH] drm/i915: Stop holding a ref to the ppgtt from each vma
@@ -24,6 +24,7 @@ Tested-by: Mika Kuoppala <mika.kuoppala@linux.intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20180816073448.19396-1-chris@chris-wilson.co.uk
 (cherry picked from commit a4417b7b419a68540ad7945ac4efbb39d19afa63)
 Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/i915_vma.c b/drivers/gpu/drm/i915/i915_vma.c
 index 0531c01c3604..811bd5109e43 100644

@@ -1,4 +1,4 @@
-From ea614629c69c2c0258ef6414b017c998e3cc61a7 Mon Sep 17 00:00:00 2001
+From 89320792547fcccb9fe03fe4f7bbe32b3b422773 Mon Sep 17 00:00:00 2001
 From: Randy Dunlap <rdunlap@infradead.org>
 Date: Sat, 16 Jun 2018 18:53:57 -0700
 Subject: [PATCH] linux/device.h: fix kernel-doc notation warning
@@ -15,9 +15,10 @@ Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
 Cc: Nipun Gupta <nipun.gupta@nxp.com>
 Cc: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/device.h b/include/linux/device.h
-index 2eaa9ea13c09..575c5a35ece5 100644
+index 055a69dbcd18..96a15a80d956 100644
 --- a/include/linux/device.h
 +++ b/include/linux/device.h
 @@ -90,7 +90,7 @@ extern void bus_remove_file(struct bus_type *, struct bus_attribute *);

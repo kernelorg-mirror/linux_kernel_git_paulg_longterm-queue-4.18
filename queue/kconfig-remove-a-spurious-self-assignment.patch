@@ -1,4 +1,4 @@
-From bc8d2e20a3eb2f8d268ad7bbca878cf3acdcf389 Mon Sep 17 00:00:00 2001
+From 111827814e67d79eea3310cb32e764a0d090a98e Mon Sep 17 00:00:00 2001
 From: Lukas Bulwahn <lukas.bulwahn@gmail.com>
 Date: Thu, 30 Aug 2018 11:18:42 +0200
 Subject: [PATCH] kconfig: remove a spurious self-assignment
@@ -15,9 +15,10 @@ make menuconfig with clang.
 Fixes: 694c49a7c01c ("kconfig: drop localization support")
 Signed-off-by: Lukas Bulwahn <lukas.bulwahn@gmail.com>
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/kconfig/mconf.c b/scripts/kconfig/mconf.c
-index 83b5836615fb..143c05fec161 100644
+index 5294ed159b98..eb5761d1de33 100644
 --- a/scripts/kconfig/mconf.c
 +++ b/scripts/kconfig/mconf.c
 @@ -490,7 +490,6 @@ static void build_conf(struct menu *menu)

@@ -1,4 +1,4 @@
-From 6e7f3997bd546c3b36bc7f9ecee0d54dac22a2b3 Mon Sep 17 00:00:00 2001
+From 23e7a3f2d257003f4dc09f05925b5b6a5bc9e334 Mon Sep 17 00:00:00 2001
 From: kbuild test robot <fengguang.wu@intel.com>
 Date: Tue, 31 Jul 2018 13:06:58 +0200
 Subject: [PATCH] fbdev: omap2: omapfb: fix bugon.cocci warnings
@@ -22,6 +22,7 @@ Fixes: 7378f1149884 ("media: omap2: omapfb: allow building it with COMPILE_TEST"
 Signed-off-by: kbuild test robot <fengguang.wu@intel.com>
 Cc: Mauro Carvalho Chehab <m.chehab@samsung.com>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/omap2/omapfb/dss/dss_features.c b/drivers/video/fbdev/omap2/omapfb/dss/dss_features.c
 index 8fc843b56b26..e8d428bc47e3 100644

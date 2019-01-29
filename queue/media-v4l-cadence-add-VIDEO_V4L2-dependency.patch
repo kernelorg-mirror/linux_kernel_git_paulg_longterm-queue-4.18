@@ -1,4 +1,4 @@
-From f6f630327de95c251741c1f682a94243c48f2b13 Mon Sep 17 00:00:00 2001
+From 93300fb24f31eea1ccaea9c1772c9ab60696da8a Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Wed, 30 May 2018 18:07:10 -0400
 Subject: [PATCH] media: v4l: cadence: add VIDEO_V4L2 dependency
@@ -29,6 +29,7 @@ Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Acked-by: Maxime Ripard <maxime.ripard@bootlin.com>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/cadence/Kconfig b/drivers/media/platform/cadence/Kconfig
 index 3bf0f2454384..cf6124da3c54 100644

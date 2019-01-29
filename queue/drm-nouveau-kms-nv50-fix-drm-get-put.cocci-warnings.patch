@@ -1,4 +1,4 @@
-From 01981aeb4745e31e0842b6f9f98be9b99615db3c Mon Sep 17 00:00:00 2001
+From 72d297971416d103d10e289c698ded20ac44b243 Mon Sep 17 00:00:00 2001
 From: kbuild test robot <fengguang.wu@intel.com>
 Date: Fri, 18 May 2018 18:51:32 +0200
 Subject: [PATCH] drm/nouveau/kms/nv50-: fix drm-get-put.cocci warnings
@@ -14,12 +14,13 @@ Fixes: 30ed49b55b6e ("drm/nouveau/kms/nv50-: move code underneath dispnv50/")
 Signed-off-by: kbuild test robot <fengguang.wu@intel.com>
 Signed-off-by: Julia Lawall <julia.lawall@lip6.fr>
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index b83465ae7c1b..1f8bba8f6528 100644
+index aaba09854398..c503d54000b7 100644
 --- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
 +++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -1007,7 +1007,7 @@ nv50_mstm_destroy_connector(struct drm_dp_mst_topology_mgr *mgr,
+@@ -1014,7 +1014,7 @@ nv50_mstm_destroy_connector(struct drm_dp_mst_topology_mgr *mgr,
  	mstc->port = NULL;
  	drm_modeset_unlock(&drm->dev->mode_config.connection_mutex);
  

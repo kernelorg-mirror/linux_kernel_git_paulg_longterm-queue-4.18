@@ -1,4 +1,4 @@
-From 1599b218d511afad570be6048108d0746f78bfe9 Mon Sep 17 00:00:00 2001
+From 715eca3353f234179172fb4aa74dbd9571d7e50c Mon Sep 17 00:00:00 2001
 From: Shannon Nelson <shannon.nelson@oracle.com>
 Date: Tue, 19 Jun 2018 22:42:42 -0700
 Subject: [PATCH] selftests: rtnetlink: hide complaint from terminated monitor
@@ -12,9 +12,10 @@ Fixes: 5e596ee171ba ("selftests: add xfrm state-policy-monitor to rtnetlink.sh")
 Reported-by: Anders Roxell <anders.roxell@linaro.org>
 Signed-off-by: Shannon Nelson <shannon.nelson@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/net/rtnetlink.sh b/tools/testing/selftests/net/rtnetlink.sh
-index 0d7a44fa30af..4cd252f4e077 100755
+index 8e509cbcb209..0b992c567ba3 100755
 --- a/tools/testing/selftests/net/rtnetlink.sh
 +++ b/tools/testing/selftests/net/rtnetlink.sh
 @@ -535,8 +535,7 @@ kci_test_ipsec()

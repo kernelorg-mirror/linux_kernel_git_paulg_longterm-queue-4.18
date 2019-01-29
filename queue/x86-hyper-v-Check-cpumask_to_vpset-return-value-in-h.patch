@@ -1,4 +1,4 @@
-From c2d1e6faa6ae3ee22faf798a81a6d11620a9dc92 Mon Sep 17 00:00:00 2001
+From 46d9cd116170e20e0a23583b8133aea629b170bb Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Mon, 9 Jul 2018 19:40:11 +0200
 Subject: [PATCH] x86/hyper-v: Check cpumask_to_vpset() return value in
@@ -22,6 +22,7 @@ Cc: "Michael Kelley (EOSG)" <Michael.H.Kelley@microsoft.com>
 Cc: devel@linuxdriverproject.org
 Cc: "H. Peter Anvin" <hpa@zytor.com>
 Link: https://lkml.kernel.org/r/20180709174012.17429-2-vkuznets@redhat.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/hyperv/mmu.c b/arch/x86/hyperv/mmu.c
 index 0c662cb6a723..b2f9fc53a3f9 100644

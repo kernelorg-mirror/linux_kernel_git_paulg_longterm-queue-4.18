@@ -1,4 +1,4 @@
-From c1ee15b39fedbeb856cb5867762dd3f3fb779611 Mon Sep 17 00:00:00 2001
+From ab9fe4fb1098ff360943a22e8bf13fc6f09b3cef Mon Sep 17 00:00:00 2001
 From: Leo Liu <leo.liu@amd.com>
 Date: Wed, 4 Jul 2018 13:35:56 -0400
 Subject: [PATCH] drm/amdgpu: get VCN start to process in the dpm disabled case
@@ -14,12 +14,13 @@ Signed-off-by: Leo Liu <leo.liu@amd.com>
 Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
 Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c
-index 4a3457236e85..769c6723c9ca 100644
+index 2dc3d1e28f3c..c99ad08ad247 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c
-@@ -229,7 +229,7 @@ void amdgpu_vcn_ring_begin_use(struct amdgpu_ring *ring)
+@@ -228,7 +228,7 @@ void amdgpu_vcn_ring_begin_use(struct amdgpu_ring *ring)
  	struct amdgpu_device *adev = ring->adev;
  	bool set_clocks = !cancel_delayed_work_sync(&adev->vcn.idle_work);
  

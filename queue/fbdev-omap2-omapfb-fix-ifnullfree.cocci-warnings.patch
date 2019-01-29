@@ -1,4 +1,4 @@
-From 044e7ca20496b3c728c7ec87b778bf8cca8f012b Mon Sep 17 00:00:00 2001
+From 0a1b6a20f2c276cdefd9d154431441ce7f618681 Mon Sep 17 00:00:00 2001
 From: kbuild test robot <fengguang.wu@intel.com>
 Date: Tue, 31 Jul 2018 13:06:58 +0200
 Subject: [PATCH] fbdev: omap2: omapfb: fix ifnullfree.cocci warnings
@@ -21,6 +21,7 @@ Cc: Mauro Carvalho Chehab <m.chehab@samsung.com>
 Cc: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Cc: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/omap2/omapfb/dss/core.c b/drivers/video/fbdev/omap2/omapfb/dss/core.c
 index 09e5bb013d28..a5e58a829ea0 100644
