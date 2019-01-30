@@ -12,6 +12,7 @@ Fixes: cac6f691 ("qed: Add support for Unified Fabric Port")
 Signed-off-by: Sudarsana Reddy Kalluru <Sudarsana.Kalluru@cavium.com>
 Signed-off-by: Tomer Tayar <Tomer.Tayar@cavium.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_dcbx.c b/drivers/net/ethernet/qlogic/qed/qed_dcbx.c
 index 09ed0ba4225a..1109c3fcd7b5 100644
