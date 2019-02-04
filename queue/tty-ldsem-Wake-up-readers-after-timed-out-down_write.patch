@@ -1,4 +1,4 @@
-From 231f8fd0cca078bd4396dd7e380db813ac5736e2 Mon Sep 17 00:00:00 2001
+From ace888c46844a75768da939082d82bc562ff9238 Mon Sep 17 00:00:00 2001
 From: Dmitry Safonov <dima@arista.com>
 Date: Thu, 1 Nov 2018 00:24:46 +0000
 Subject: [PATCH] tty/ldsem: Wake up readers after timed out down_write()
@@ -32,12 +32,12 @@ Signed-off-by: Dmitry Safonov <dima@arista.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/tty/tty_ldsem.c b/drivers/tty/tty_ldsem.c
-index 0c98d88f795a..b989ca26fc78 100644
+index 37a91b3df980..67b9b51c537a 100644
 --- a/drivers/tty/tty_ldsem.c
 +++ b/drivers/tty/tty_ldsem.c
-@@ -293,6 +293,16 @@ down_write_failed(struct ld_semaphore *sem, long count, long timeout)
+@@ -305,6 +305,16 @@ down_write_failed(struct ld_semaphore *sem, long count, long timeout)
  	if (!locked)
- 		atomic_long_add_return(-LDSEM_WAIT_BIAS, &sem->count);
+ 		ldsem_atomic_update(-LDSEM_WAIT_BIAS, sem);
  	list_del(&waiter.list);
 +
 +	/*
