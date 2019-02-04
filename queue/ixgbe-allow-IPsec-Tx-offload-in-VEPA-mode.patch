@@ -1,4 +1,4 @@
-From 7fa57ca443cffe81ce8416b57966bfb0370678a1 Mon Sep 17 00:00:00 2001
+From d6dc261da22fd79f9f76ebdce73182e829c5b711 Mon Sep 17 00:00:00 2001
 From: Shannon Nelson <shannon.nelson@oracle.com>
 Date: Thu, 4 Oct 2018 16:28:52 -0700
 Subject: [PATCH] ixgbe: allow IPsec Tx offload in VEPA mode
@@ -25,7 +25,7 @@ Tested-by: Andrew Bowers <andrewx.bowers@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
 
 diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c
-index fd1b0546fd67..4d77f42e035c 100644
+index add124e0381d..b27f7a968820 100644
 --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c
 +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_ipsec.c
 @@ -4,6 +4,7 @@
@@ -34,9 +34,9 @@ index fd1b0546fd67..4d77f42e035c 100644
  #include <crypto/aead.h>
 +#include <linux/if_bridge.h>
  
- #define IXGBE_IPSEC_KEY_BITS  160
- static const char aes_gcm_name[] = "rfc4106(gcm(aes))";
-@@ -693,7 +694,8 @@ static int ixgbe_ipsec_add_sa(struct xfrm_state *xs)
+ /**
+  * ixgbe_ipsec_set_tx_sa - set the Tx SA registers
+@@ -676,7 +677,8 @@ static int ixgbe_ipsec_add_sa(struct xfrm_state *xs)
  	} else {
  		struct tx_sa tsa;
  
