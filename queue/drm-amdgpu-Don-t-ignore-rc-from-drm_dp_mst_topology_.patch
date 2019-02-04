@@ -1,4 +1,4 @@
-From fe7553bef8d676d1d8b40666868b33ec39b9df5d Mon Sep 17 00:00:00 2001
+From 7c0d0c91985afa84e82869982e83f13795261d8b Mon Sep 17 00:00:00 2001
 From: Lyude Paul <lyude@redhat.com>
 Date: Tue, 8 Jan 2019 16:11:27 -0500
 Subject: [PATCH] drm/amdgpu: Don't ignore rc from
@@ -28,10 +28,10 @@ Cc: <stable@vger.kernel.org> # v4.15+
 Link: https://patchwork.freedesktop.org/patch/msgid/20190108211133.32564-2-lyude@redhat.com
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index a9a28dbc3e24..127b1e8f58e6 100644
+index 1d25f5cd7e44..834d215a9d88 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -699,22 +699,36 @@ static void s3_handle_mst(struct drm_device *dev, bool suspend)
+@@ -566,22 +566,36 @@ static void s3_handle_mst(struct drm_device *dev, bool suspend)
  {
  	struct amdgpu_dm_connector *aconnector;
  	struct drm_connector *connector;
@@ -76,7 +76,7 @@ index a9a28dbc3e24..127b1e8f58e6 100644
 +		drm_kms_helper_hotplug_event(dev);
  }
  
- /**
+ static int dm_hw_init(void *handle)
 -- 
 2.7.4
 
