@@ -51,7 +51,6 @@ lan743x-Remove-phy_read-from-link-status-change-func.patch
 smc-move-unhash-as-early-as-possible-in-smc_release.patch
 r8169-don-t-try-to-read-counters-if-chip-is-in-a-PCI.patch
 bonding-update-nest-level-on-unlink.patch
-ip-on-queued-skb-use-skb_header_pointer-instead-of-p.patch
 crypto-sm3-fix-undefined-shift-by-width-of-value.patch
 crypto-caam-fix-zero-length-buffer-DMA-mapping.patch
 crypto-authencesn-Avoid-twice-completion-call-in-dec.patch
