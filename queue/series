@@ -21,7 +21,6 @@ PCI-dwc-Use-interrupt-masking-instead-of-disabling.patch
 PCI-dwc-Take-lock-when-ACKing-an-interrupt.patch
 PCI-dwc-Move-interrupt-acking-into-the-proper-callba.patch
 drm-amd-display-Fix-MST-dp_blank-REG_WAIT-timeout.patch
-drm-fb_helper-Allow-leaking-fbdev-smem_start.patch
 drm-i915-Unwind-failure-on-pinning-the-gen7-ppgtt.patch
 drm-amdgpu-Don-t-ignore-rc-from-drm_dp_mst_topology_.patch
 drm-amdgpu-Don-t-fail-resume-process-if-resuming-ato.patch
