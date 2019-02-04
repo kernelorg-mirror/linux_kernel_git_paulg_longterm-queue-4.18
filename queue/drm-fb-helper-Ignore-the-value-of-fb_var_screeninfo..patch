@@ -1,4 +1,4 @@
-From 66a8d5bfb518f9f12d47e1d2dce1732279f9451e Mon Sep 17 00:00:00 2001
+From 40993dafa6f03e113f16dd99e374c7584a91d91a Mon Sep 17 00:00:00 2001
 From: Ivan Mironov <mironov.ivan@gmail.com>
 Date: Tue, 8 Jan 2019 12:23:53 +0500
 Subject: [PATCH] drm/fb-helper: Ignore the value of fb_var_screeninfo.pixclock
@@ -54,10 +54,10 @@ Signed-off-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190108072353.28078-3-mironov.ivan@gmail.com
 
 diff --git a/drivers/gpu/drm/drm_fb_helper.c b/drivers/gpu/drm/drm_fb_helper.c
-index 2d7ce9d3143f..d73703a695e8 100644
+index 1ebac724fe7b..45c13259d50a 100644
 --- a/drivers/gpu/drm/drm_fb_helper.c
 +++ b/drivers/gpu/drm/drm_fb_helper.c
-@@ -1690,9 +1690,14 @@ int drm_fb_helper_check_var(struct fb_var_screeninfo *var,
+@@ -1591,9 +1591,14 @@ int drm_fb_helper_check_var(struct fb_var_screeninfo *var,
  	struct drm_fb_helper *fb_helper = info->par;
  	struct drm_framebuffer *fb = fb_helper->fb;
  
@@ -70,9 +70,9 @@ index 2d7ce9d3143f..d73703a695e8 100644
 +		var->pixclock = 0;
 +	}
 +
- 	if ((drm_format_info_block_width(fb->format, 0) > 1) ||
- 	    (drm_format_info_block_height(fb->format, 0) > 1))
- 		return -EINVAL;
+ 	/*
+ 	 * Changes struct fb_var_screeninfo are currently not pushed back
+ 	 * to KMS, hence fail if different settings are requested.
 -- 
 2.7.4
 
