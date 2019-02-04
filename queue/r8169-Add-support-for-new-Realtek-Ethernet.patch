@@ -1,0 +1,30 @@
+From 36352991835ce99e46b4441dd0eb6980f9a83e8f Mon Sep 17 00:00:00 2001
+From: Kai-Heng Feng <kai.heng.feng@canonical.com>
+Date: Wed, 2 Jan 2019 14:45:07 +0800
+Subject: [PATCH] r8169: Add support for new Realtek Ethernet
+
+commit 36352991835ce99e46b4441dd0eb6980f9a83e8f upstream.
+
+There are two new Realtek Ethernet devices which are re-branded r8168h.
+Add the IDs to to support them.
+
+Signed-off-by: Kai-Heng Feng <kai.heng.feng@canonical.com>
+Reviewed-by: Heiner Kallweit <hkallweit1@gmail.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+
+diff --git a/drivers/net/ethernet/realtek/r8169.c b/drivers/net/ethernet/realtek/r8169.c
+index 298930d39b79..7fe9180261b8 100644
+--- a/drivers/net/ethernet/realtek/r8169.c
++++ b/drivers/net/ethernet/realtek/r8169.c
+@@ -205,6 +205,8 @@ enum cfg_version {
+ };
+ 
+ static const struct pci_device_id rtl8169_pci_tbl[] = {
++	{ PCI_VDEVICE(REALTEK,	0x2502), RTL_CFG_1 },
++	{ PCI_VDEVICE(REALTEK,	0x2600), RTL_CFG_1 },
+ 	{ PCI_VDEVICE(REALTEK,	0x8129), RTL_CFG_0 },
+ 	{ PCI_VDEVICE(REALTEK,	0x8136), RTL_CFG_2 },
+ 	{ PCI_VDEVICE(REALTEK,	0x8161), RTL_CFG_1 },
+-- 
+2.7.4
+
