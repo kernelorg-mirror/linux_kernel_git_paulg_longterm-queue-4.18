@@ -1,4 +1,4 @@
-From 85b0a54a82e4fbceeb1aebb7cb6909edd1a24668 Mon Sep 17 00:00:00 2001
+From a1e65038dae5556715ab7bc309b53cceaa14bdf1 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:13 +0100
 Subject: [PATCH] loop: Move loop_reread_partitions() out of loop_ctl_mutex
@@ -23,18 +23,18 @@ Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index f1d7a4fe30fc..cce5d4e8e863 100644
+index bcbd3825f61a..cfeaaf62b7ad 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -679,6 +679,7 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
- {
+@@ -681,6 +681,7 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
  	struct file	*file, *old_file;
+ 	struct inode	*inode;
  	int		error;
 +	bool		partscan;
  
  	error = mutex_lock_killable_nested(&loop_ctl_mutex, 1);
  	if (error)
-@@ -720,9 +721,10 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
+@@ -723,9 +724,10 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
  	blk_mq_unfreeze_queue(lo->lo_queue);
  
  	fput(old_file);
@@ -47,7 +47,7 @@ index f1d7a4fe30fc..cce5d4e8e863 100644
  	return 0;
  
  out_putf:
-@@ -903,6 +905,7 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
+@@ -906,6 +908,7 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
  	int		lo_flags = 0;
  	int		error;
  	loff_t		size;
@@ -55,7 +55,7 @@ index f1d7a4fe30fc..cce5d4e8e863 100644
  
  	/* This is safe, since we have a reference from open(). */
  	__module_get(THIS_MODULE);
-@@ -969,14 +972,15 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
+@@ -972,14 +975,15 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
  	lo->lo_state = Lo_bound;
  	if (part_shift)
  		lo->lo_flags |= LO_FLAGS_PARTSCAN;
@@ -73,7 +73,7 @@ index f1d7a4fe30fc..cce5d4e8e863 100644
  	return 0;
  
  out_unlock:
-@@ -1157,6 +1161,8 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
+@@ -1160,6 +1164,8 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
  	int err;
  	struct loop_func_table *xfer;
  	kuid_t uid = current_uid();
@@ -82,7 +82,7 @@ index f1d7a4fe30fc..cce5d4e8e863 100644
  
  	err = mutex_lock_killable_nested(&loop_ctl_mutex, 1);
  	if (err)
-@@ -1245,10 +1251,13 @@ out_unfreeze:
+@@ -1248,10 +1254,13 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
  	     !(lo->lo_flags & LO_FLAGS_PARTSCAN)) {
  		lo->lo_flags |= LO_FLAGS_PARTSCAN;
  		lo->lo_disk->flags &= ~GENHD_FL_NO_PART_SCAN;
