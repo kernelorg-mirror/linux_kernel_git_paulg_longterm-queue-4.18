@@ -41,7 +41,6 @@ tty-Don-t-hold-ldisc-lock-in-tty_reopen-if-ldisc-pre.patch
 can-gw-ensure-DLC-boundaries-after-CAN-frame-modific.patch
 netfilter-nf_conncount-don-t-skip-eviction-when-age-.patch
 scsi-target-iscsi-cxgbit-fix-csk-leak.patch
-scsi-target-iscsi-cxgbit-fix-csk-leak.patch
 arm64-kvm-consistently-handle-host-HCR_EL2-flags.patch
 arm64-Don-t-trap-host-pointer-auth-use-to-EL2.patch
 ipv6-fix-kernel-infoleak-in-ipv6_local_error.patch
