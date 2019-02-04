@@ -1,4 +1,4 @@
-From fb544d1ca65a89f7a3895f7531221ceeed74ada7 Mon Sep 17 00:00:00 2001
+From cb36d58e847c8c094f10ccef40b57bbc0eba7956 Mon Sep 17 00:00:00 2001
 From: Christoffer Dall <christoffer.dall@arm.com>
 Date: Tue, 11 Dec 2018 13:23:57 +0100
 Subject: [PATCH] KVM: arm/arm64: Fix VMID alloc race by reverting to lock-less
@@ -42,10 +42,10 @@ Signed-off-by: Christoffer Dall <christoffer.dall@arm.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
 
 diff --git a/virt/kvm/arm/arm.c b/virt/kvm/arm/arm.c
-index 4adcee5fc126..d9273f972828 100644
+index f8c2b9e7c19c..47cef461c8da 100644
 --- a/virt/kvm/arm/arm.c
 +++ b/virt/kvm/arm/arm.c
-@@ -66,7 +66,7 @@ static DEFINE_PER_CPU(struct kvm_vcpu *, kvm_arm_running_vcpu);
+@@ -65,7 +65,7 @@ static DEFINE_PER_CPU(struct kvm_vcpu *, kvm_arm_running_vcpu);
  static atomic64_t kvm_vmid_gen = ATOMIC64_INIT(1);
  static u32 kvm_next_vmid;
  static unsigned int kvm_vmid_bits __read_mostly;
@@ -54,7 +54,7 @@ index 4adcee5fc126..d9273f972828 100644
  
  static bool vgic_present;
  
-@@ -484,7 +484,9 @@ void force_vm_exit(const cpumask_t *mask)
+@@ -476,7 +476,9 @@ void force_vm_exit(const cpumask_t *mask)
   */
  static bool need_new_vmid_gen(struct kvm *kvm)
  {
@@ -65,10 +65,10 @@ index 4adcee5fc126..d9273f972828 100644
  }
  
  /**
-@@ -499,16 +501,11 @@ static void update_vttbr(struct kvm *kvm)
+@@ -491,16 +493,11 @@ static void update_vttbr(struct kvm *kvm)
  {
  	phys_addr_t pgd_phys;
- 	u64 vmid, cnp = kvm_cpu_has_cnp() ? VTTBR_CNP_BIT : 0;
+ 	u64 vmid;
 -	bool new_gen;
  
 -	read_lock(&kvm_vmid_lock);
@@ -84,7 +84,7 @@ index 4adcee5fc126..d9273f972828 100644
  
  	/*
  	 * We need to re-check the vmid_gen here to ensure that if another vcpu
-@@ -516,7 +513,7 @@ static void update_vttbr(struct kvm *kvm)
+@@ -508,7 +505,7 @@ static void update_vttbr(struct kvm *kvm)
  	 * use the same vmid.
  	 */
  	if (!need_new_vmid_gen(kvm)) {
@@ -93,7 +93,7 @@ index 4adcee5fc126..d9273f972828 100644
  		return;
  	}
  
-@@ -539,7 +536,6 @@ static void update_vttbr(struct kvm *kvm)
+@@ -531,7 +528,6 @@ static void update_vttbr(struct kvm *kvm)
  		kvm_call_hyp(__kvm_flush_vm_context);
  	}
  
@@ -101,9 +101,9 @@ index 4adcee5fc126..d9273f972828 100644
  	kvm->arch.vmid = kvm_next_vmid;
  	kvm_next_vmid++;
  	kvm_next_vmid &= (1 << kvm_vmid_bits) - 1;
-@@ -550,7 +546,10 @@ static void update_vttbr(struct kvm *kvm)
+@@ -542,7 +538,10 @@ static void update_vttbr(struct kvm *kvm)
  	vmid = ((u64)(kvm->arch.vmid) << VTTBR_VMID_SHIFT) & VTTBR_VMID_MASK(kvm_vmid_bits);
- 	kvm->arch.vttbr = kvm_phys_to_vttbr(pgd_phys) | vmid | cnp;
+ 	kvm->arch.vttbr = kvm_phys_to_vttbr(pgd_phys) | vmid;
  
 -	write_unlock(&kvm_vmid_lock);
 +	smp_wmb();
