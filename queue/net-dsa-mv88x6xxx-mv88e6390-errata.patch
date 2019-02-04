@@ -1,4 +1,4 @@
-From ea89098ef9a574bceca00d3b5df14aaf0b3f9ccf Mon Sep 17 00:00:00 2001
+From ece731d0ab3148427776afbf830128bf7128fcff Mon Sep 17 00:00:00 2001
 From: Andrew Lunn <andrew@lunn.ch>
 Date: Wed, 9 Jan 2019 00:24:03 +0100
 Subject: [PATCH] net: dsa: mv88x6xxx: mv88e6390 errata
@@ -13,10 +13,10 @@ Signed-off-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index 8a517d8fb9d1..8dca2c949e73 100644
+index bb28c701381a..1e24e978d6d4 100644
 --- a/drivers/net/dsa/mv88e6xxx/chip.c
 +++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -2403,6 +2403,107 @@ static int mv88e6xxx_stats_setup(struct mv88e6xxx_chip *chip)
+@@ -2283,6 +2283,107 @@ static int mv88e6xxx_stats_setup(struct mv88e6xxx_chip *chip)
  	return mv88e6xxx_g1_stats_clear(chip);
  }
  
@@ -124,7 +124,7 @@ index 8a517d8fb9d1..8dca2c949e73 100644
  static int mv88e6xxx_setup(struct dsa_switch *ds)
  {
  	struct mv88e6xxx_chip *chip = ds->priv;
-@@ -2415,6 +2516,12 @@ static int mv88e6xxx_setup(struct dsa_switch *ds)
+@@ -2294,6 +2395,12 @@ static int mv88e6xxx_setup(struct dsa_switch *ds)
  
  	mutex_lock(&chip->reg_lock);
  
@@ -134,10 +134,10 @@ index 8a517d8fb9d1..8dca2c949e73 100644
 +			goto unlock;
 +	}
 +
- 	/* Cache the cmode of each port. */
+ 	/* Setup Switch Port Registers */
  	for (i = 0; i < mv88e6xxx_num_ports(chip); i++) {
- 		if (chip->info->ops->port_get_cmode) {
-@@ -3226,6 +3333,7 @@ static const struct mv88e6xxx_ops mv88e6185_ops = {
+ 		if (dsa_is_unused_port(ds, i))
+@@ -3036,6 +3143,7 @@ static const struct mv88e6xxx_ops mv88e6185_ops = {
  
  static const struct mv88e6xxx_ops mv88e6190_ops = {
  	/* MV88E6XXX_FAMILY_6390 */
@@ -145,7 +145,7 @@ index 8a517d8fb9d1..8dca2c949e73 100644
  	.irl_init_all = mv88e6390_g2_irl_init_all,
  	.get_eeprom = mv88e6xxx_g2_get_eeprom8,
  	.set_eeprom = mv88e6xxx_g2_set_eeprom8,
-@@ -3269,6 +3377,7 @@ static const struct mv88e6xxx_ops mv88e6190_ops = {
+@@ -3073,6 +3181,7 @@ static const struct mv88e6xxx_ops mv88e6190_ops = {
  
  static const struct mv88e6xxx_ops mv88e6190x_ops = {
  	/* MV88E6XXX_FAMILY_6390 */
@@ -153,7 +153,7 @@ index 8a517d8fb9d1..8dca2c949e73 100644
  	.irl_init_all = mv88e6390_g2_irl_init_all,
  	.get_eeprom = mv88e6xxx_g2_get_eeprom8,
  	.set_eeprom = mv88e6xxx_g2_set_eeprom8,
-@@ -3312,6 +3421,7 @@ static const struct mv88e6xxx_ops mv88e6190x_ops = {
+@@ -3110,6 +3219,7 @@ static const struct mv88e6xxx_ops mv88e6190x_ops = {
  
  static const struct mv88e6xxx_ops mv88e6191_ops = {
  	/* MV88E6XXX_FAMILY_6390 */
@@ -161,7 +161,7 @@ index 8a517d8fb9d1..8dca2c949e73 100644
  	.irl_init_all = mv88e6390_g2_irl_init_all,
  	.get_eeprom = mv88e6xxx_g2_get_eeprom8,
  	.set_eeprom = mv88e6xxx_g2_set_eeprom8,
-@@ -3404,6 +3514,7 @@ static const struct mv88e6xxx_ops mv88e6240_ops = {
+@@ -3188,6 +3298,7 @@ static const struct mv88e6xxx_ops mv88e6240_ops = {
  
  static const struct mv88e6xxx_ops mv88e6290_ops = {
  	/* MV88E6XXX_FAMILY_6390 */
@@ -169,7 +169,7 @@ index 8a517d8fb9d1..8dca2c949e73 100644
  	.irl_init_all = mv88e6390_g2_irl_init_all,
  	.get_eeprom = mv88e6xxx_g2_get_eeprom8,
  	.set_eeprom = mv88e6xxx_g2_set_eeprom8,
-@@ -3709,6 +3820,7 @@ static const struct mv88e6xxx_ops mv88e6352_ops = {
+@@ -3460,6 +3571,7 @@ static const struct mv88e6xxx_ops mv88e6352_ops = {
  
  static const struct mv88e6xxx_ops mv88e6390_ops = {
  	/* MV88E6XXX_FAMILY_6390 */
@@ -177,7 +177,7 @@ index 8a517d8fb9d1..8dca2c949e73 100644
  	.irl_init_all = mv88e6390_g2_irl_init_all,
  	.get_eeprom = mv88e6xxx_g2_get_eeprom8,
  	.set_eeprom = mv88e6xxx_g2_set_eeprom8,
-@@ -3756,6 +3868,7 @@ static const struct mv88e6xxx_ops mv88e6390_ops = {
+@@ -3501,6 +3613,7 @@ static const struct mv88e6xxx_ops mv88e6390_ops = {
  
  static const struct mv88e6xxx_ops mv88e6390x_ops = {
  	/* MV88E6XXX_FAMILY_6390 */
@@ -186,10 +186,10 @@ index 8a517d8fb9d1..8dca2c949e73 100644
  	.get_eeprom = mv88e6xxx_g2_get_eeprom8,
  	.set_eeprom = mv88e6xxx_g2_set_eeprom8,
 diff --git a/drivers/net/dsa/mv88e6xxx/chip.h b/drivers/net/dsa/mv88e6xxx/chip.h
-index f9ecb7872d32..546651d8c3e1 100644
+index 8ac3fbb15352..6074a6d29c5a 100644
 --- a/drivers/net/dsa/mv88e6xxx/chip.h
 +++ b/drivers/net/dsa/mv88e6xxx/chip.h
-@@ -300,6 +300,11 @@ struct mv88e6xxx_mdio_bus {
+@@ -294,6 +294,11 @@ struct mv88e6xxx_mdio_bus {
  };
  
  struct mv88e6xxx_ops {
@@ -202,10 +202,10 @@ index f9ecb7872d32..546651d8c3e1 100644
  	int (*ip_pri_map)(struct mv88e6xxx_chip *chip);
  
 diff --git a/drivers/net/dsa/mv88e6xxx/port.h b/drivers/net/dsa/mv88e6xxx/port.h
-index 0d81866d0e4a..e583641de758 100644
+index 5e1db1b221ca..7dbfa44814a7 100644
 --- a/drivers/net/dsa/mv88e6xxx/port.h
 +++ b/drivers/net/dsa/mv88e6xxx/port.h
-@@ -251,6 +251,16 @@
+@@ -237,6 +237,16 @@
  /* Offset 0x19: Port IEEE Priority Remapping Registers (4-7) */
  #define MV88E6095_PORT_IEEE_PRIO_REMAP_4567	0x19
  
