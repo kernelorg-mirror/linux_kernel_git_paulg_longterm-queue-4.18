@@ -1,4 +1,4 @@
-From 1dded9acf6dc9a34cd27fcf8815507e4e65b3c4f Mon Sep 17 00:00:00 2001
+From 395222fbc3b14c1b5ca9f2f85736ce42b6e8ecdf Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:15 +0100
 Subject: [PATCH] loop: Avoid circular locking dependency between
@@ -17,19 +17,19 @@ Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index b3f981ac8ef1..112afc9bc604 100644
+index 553c4ee4bedc..2c51ae8302fc 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -677,7 +677,7 @@ static int loop_validate_file(struct file *file, struct block_device *bdev)
+@@ -678,7 +678,7 @@ static int loop_validate_file(struct file *file, struct block_device *bdev)
  static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
  			  unsigned int arg)
  {
 -	struct file	*file, *old_file;
 +	struct file	*file = NULL, *old_file;
+ 	struct inode	*inode;
  	int		error;
  	bool		partscan;
- 
-@@ -686,21 +686,21 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
+@@ -688,21 +688,21 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
  		return error;
  	error = -ENXIO;
  	if (lo->lo_state != Lo_bound)
@@ -53,9 +53,9 @@ index b3f981ac8ef1..112afc9bc604 100644
 -		goto out_putf;
 +		goto out_err;
  
+ 	inode = file->f_mapping->host;
  	old_file = lo->lo_backing_file;
- 
-@@ -708,7 +708,7 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
+@@ -711,7 +711,7 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
  
  	/* size of the new backing store needs to be the same */
  	if (get_loop_size(lo, file) != get_loop_size(lo, old_file))
@@ -64,7 +64,7 @@ index b3f981ac8ef1..112afc9bc604 100644
  
  	/* and ... switch */
  	blk_mq_freeze_queue(lo->lo_queue);
-@@ -719,18 +719,22 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
+@@ -722,18 +722,22 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
  			     lo->old_gfp_mask & ~(__GFP_IO|__GFP_FS));
  	loop_update_dio(lo);
  	blk_mq_unfreeze_queue(lo->lo_queue);
