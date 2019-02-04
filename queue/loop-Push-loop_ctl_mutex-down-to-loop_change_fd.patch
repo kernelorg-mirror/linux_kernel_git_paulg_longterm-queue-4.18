@@ -1,4 +1,4 @@
-From c371077000f4138ee3c15fbed50101ff24bdc91d Mon Sep 17 00:00:00 2001
+From 484e4a5c82d003a48cddac86b18b14edf412bed8 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:11 +0100
 Subject: [PATCH] loop: Push loop_ctl_mutex down to loop_change_fd()
@@ -12,11 +12,11 @@ Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index 161e2a08f2e8..ea5e313908b1 100644
+index 61c4c42302e7..b3fb95f879fb 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -691,19 +691,22 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
- 	struct file	*file, *old_file;
+@@ -693,19 +693,22 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
+ 	struct inode	*inode;
  	int		error;
  
 +	error = mutex_lock_killable_nested(&loop_ctl_mutex, 1);
@@ -41,7 +41,7 @@ index 161e2a08f2e8..ea5e313908b1 100644
  
  	error = loop_validate_file(file, bdev);
  	if (error)
-@@ -730,11 +733,13 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
+@@ -733,11 +736,13 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
  	fput(old_file);
  	if (lo->lo_flags & LO_FLAGS_PARTSCAN)
  		loop_reread_partitions(lo, bdev);
@@ -57,7 +57,7 @@ index 161e2a08f2e8..ea5e313908b1 100644
  	return error;
  }
  
-@@ -1469,12 +1474,7 @@ static int lo_ioctl(struct block_device *bdev, fmode_t mode,
+@@ -1472,12 +1477,7 @@ static int lo_ioctl(struct block_device *bdev, fmode_t mode,
  	case LOOP_SET_FD:
  		return loop_set_fd(lo, mode, bdev, arg);
  	case LOOP_CHANGE_FD:
