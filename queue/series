@@ -3,9 +3,7 @@ ALSA-hda-realtek-Support-Dell-headset-mode-for-New-A.patch
 ALSA-hda-realtek-Add-unplug-function-into-unplug-sta.patch
 ALSA-hda-realtek-Disable-headset-Mic-VREF-for-headse.patch
 CIFS-Fix-adjustment-of-credits-for-MTU-requests.patch
-CIFS-Do-not-set-credits-to-1-if-the-server-didn-t-gr.patch
 CIFS-Do-not-hide-EINTR-after-sending-network-packets.patch
-CIFS-Fix-credit-computation-for-compounded-requests.patch
 cifs-Fix-potential-OOB-access-of-lock-element-array.patch
 usb-cdc-acm-send-ZLP-for-Telit-3G-Intel-based-modems.patch
 USB-storage-don-t-insert-sane-sense-for-SPC3-when-ba.patch
