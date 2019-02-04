@@ -40,7 +40,6 @@ tty-Simplify-tty-count-math-in-tty_reopen.patch
 tty-Don-t-hold-ldisc-lock-in-tty_reopen-if-ldisc-pre.patch
 can-gw-ensure-DLC-boundaries-after-CAN-frame-modific.patch
 netfilter-nf_conncount-don-t-skip-eviction-when-age-.patch
-mmc-sdhci-msm-Disable-CDR-function-on-TX.patch
 scsi-target-iscsi-cxgbit-fix-csk-leak.patch
 scsi-target-iscsi-cxgbit-fix-csk-leak.patch
 arm64-kvm-consistently-handle-host-HCR_EL2-flags.patch
