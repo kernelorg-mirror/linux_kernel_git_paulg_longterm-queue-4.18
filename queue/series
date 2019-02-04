@@ -1,8 +1,6 @@
-Btrfs-fix-deadlock-when-using-free-space-tree-due-to.patch
 staging-rtl8188eu-Fix-module-loading-from-tasklet-fo.patch
 staging-rtl8188eu-Fix-module-loading-from-tasklet-fo.patch
 cpufreq-scmi-Fix-frequency-invariance-in-slow-path.patch
-x86-modpost-Replace-last-remnants-of-RETPOLINE-with-.patch
 ALSA-hda-realtek-Support-Dell-headset-mode-for-New-A.patch
 ALSA-hda-realtek-Add-unplug-function-into-unplug-sta.patch
 ALSA-hda-realtek-Disable-headset-Mic-VREF-for-headse.patch
@@ -20,9 +18,7 @@ mm-usercopy.c-no-check-page-span-for-stack-objects.patch
 mm-memcg-fix-reclaim-deadlock-with-writeback.patch
 ACPI-power-Skip-duplicate-power-resource-references-.patch
 ACPI-PMIC-xpower-Fix-TS-pin-current-source-handling.patch
-ACPI-IORT-Fix-rc_dma_get_range.patch
 i2c-dev-prevent-adapter-retries-and-timeout-being-se.patch
-mtd-rawnand-qcom-fix-memory-corruption-that-causes-p.patch
 vfio-type1-Fix-unmap-overflow-off-by-one.patch
 drm-amdgpu-Add-new-VegaM-pci-id.patch
 PCI-dwc-Use-interrupt-masking-instead-of-disabling.patch
@@ -30,7 +26,6 @@ PCI-dwc-Take-lock-when-ACKing-an-interrupt.patch
 PCI-dwc-Move-interrupt-acking-into-the-proper-callba.patch
 drm-amd-display-Fix-MST-dp_blank-REG_WAIT-timeout.patch
 drm-fb_helper-Allow-leaking-fbdev-smem_start.patch
-drm-fb-helper-Partially-bring-back-workaround-for-bu.patch
 drm-i915-Unwind-failure-on-pinning-the-gen7-ppgtt.patch
 drm-amdgpu-Don-t-ignore-rc-from-drm_dp_mst_topology_.patch
 drm-amdgpu-Don-t-fail-resume-process-if-resuming-ato.patch
@@ -40,7 +35,6 @@ ext4-fix-a-potential-fiemap-page-fault-deadlock-w-in.patch
 ext4-avoid-kernel-warning-when-writing-the-superbloc.patch
 ext4-use-ext4_write_inode-when-fsyncing-w-o-a-journa.patch
 ext4-track-writeback-errors-using-the-generic-tracki.patch
-ext4-fix-special-inode-number-checks-in-__ext4_iget.patch
 mm-page_mapped-don-t-assume-compound-page-is-huge-or.patch
 sunrpc-use-after-free-in-svc_process_common.patch
 KVM-arm-arm64-Fix-VMID-alloc-race-by-reverting-to-lo.patch
@@ -53,14 +47,8 @@ tty-Hold-tty_ldisc_lock-during-tty_reopen.patch
 tty-Simplify-tty-count-math-in-tty_reopen.patch
 tty-Don-t-hold-ldisc-lock-in-tty_reopen-if-ldisc-pre.patch
 can-gw-ensure-DLC-boundaries-after-CAN-frame-modific.patch
-netfilter-nf_conncount-replace-CONNCOUNT_LOCK_SLOTS-.patch
 netfilter-nf_conncount-don-t-skip-eviction-when-age-.patch
-netfilter-nf_conncount-split-gc-in-two-phases.patch
-netfilter-nf_conncount-restart-search-when-nodes-hav.patch
 netfilter-nf_conncount-merge-lookup-and-add-function.patch
-netfilter-nf_conncount-move-all-list-iterations-unde.patch
-netfilter-nf_conncount-speculative-garbage-collectio.patch
-netfilter-nf_conncount-fix-argument-order-to-find_ne.patch
 mmc-sdhci-msm-Disable-CDR-function-on-TX.patch
 scsi-target-iscsi-cxgbit-fix-csk-leak.patch
 scsi-target-iscsi-cxgbit-fix-csk-leak.patch
@@ -68,7 +56,6 @@ arm64-kvm-consistently-handle-host-HCR_EL2-flags.patch
 arm64-Don-t-trap-host-pointer-auth-use-to-EL2.patch
 ipv6-fix-kernel-infoleak-in-ipv6_local_error.patch
 net-bridge-fix-a-bug-on-using-a-neighbour-cache-entr.patch
-packet-Do-not-leak-dev-refcounts-on-error-exit.patch
 tcp-change-txhash-on-SYN-data-timeout.patch
 tun-publish-tfile-after-it-s-fully-initialized.patch
 lan743x-Remove-phy_read-from-link-status-change-func.patch
@@ -76,7 +63,6 @@ smc-move-unhash-as-early-as-possible-in-smc_release.patch
 r8169-don-t-try-to-read-counters-if-chip-is-in-a-PCI.patch
 bonding-update-nest-level-on-unlink.patch
 ip-on-queued-skb-use-skb_header_pointer-instead-of-p.patch
-r8169-load-Realtek-PHY-driver-module-before-r8169.patch
 crypto-sm3-fix-undefined-shift-by-width-of-value.patch
 crypto-caam-fix-zero-length-buffer-DMA-mapping.patch
 crypto-authencesn-Avoid-twice-completion-call-in-dec.patch
@@ -92,16 +78,12 @@ Yama-Check-for-pid-death-before-checking-ancestry.patch
 scsi-core-Synchronize-request-queue-PM-status-only-o.patch
 scsi-sd-Fix-cache_type_store.patch
 mips-fix-n32-compat_ipc_parse_version.patch
-MIPS-BCM47XX-Setup-struct-device-for-the-SoC.patch
 MIPS-lantiq-Fix-IPI-interrupt-handling.patch
 drm-i915-gvt-Fix-mmap-range-check.patch
 OF-properties-add-missing-of_node_put.patch
 mfd-tps6586x-Handle-interrupts-on-suspend.patch
 media-v4l-ioctl-Validate-num_planes-for-debug-messag.patch
 RDMA-nldev-Don-t-expose-unsafe-global-rkey-to-regula.patch
-RDMA-vmw_pvrdma-Return-the-correct-opcode-when-creat.patch
-kbuild-Disable-LD_DEAD_CODE_DATA_ELIMINATION-with-ft.patch
-net-dsa-realtek-smi-fix-OF-child-node-lookup.patch
 pstore-ram-Avoid-allocation-and-leak-of-platform-dat.patch
 arm64-kaslr-ensure-randomized-quantities-are-clean-t.patch
 arm64-dts-marvell-armada-ap806-reserve-PSCI-area.patch
@@ -145,7 +127,6 @@ loop-Get-rid-of-nested-acquisition-of-loop_ctl_mutex.patch
 loop-Fix-double-mutex_unlock-loop_ctl_mutex-in-loop_.patch
 loop-drop-caches-if-offset-or-block_size-are-changed.patch
 drm-fb-helper-Ignore-the-value-of-fb_var_screeninfo..patch
-selftests-Fix-test-errors-related-to-lib.mk-khdr-tar.patch
 media-vb2-be-sure-to-unlock-mutex-on-errors.patch
 nbd-Use-set_blocksize-to-set-device-blocksize.patch
 ipv6-Consider-sk_bound_dev_if-when-binding-a-socket-.patch
@@ -156,7 +137,6 @@ net-skbuff-do-not-prefer-skb-allocation-fails-early.patch
 qmi_wwan-add-MTU-default-to-qmap-network-interface.patch
 r8169-Add-support-for-new-Realtek-Ethernet.patch
 ipv6-Take-rcu_read_lock-in-__inet6_bind-for-mapped-a.patch
-net-clear-skb-tstamp-in-bridge-forwarding-path.patch
 netfilter-ipset-Allow-matching-on-destination-MAC-ad.patch
 gpio-pl061-Move-irq_chip-definition-inside-struct-pl.patch
 drm-amd-display-Guard-against-null-stream_state-in-s.patch
