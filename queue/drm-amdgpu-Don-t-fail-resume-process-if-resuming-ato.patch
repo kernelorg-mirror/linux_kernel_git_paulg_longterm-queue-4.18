@@ -1,4 +1,4 @@
-From 2d1af6a11cb9d88e0e3dd10258904c437fe1b315 Mon Sep 17 00:00:00 2001
+From cbe24cc8185b25277edec5306884f3350fe441e4 Mon Sep 17 00:00:00 2001
 From: Lyude Paul <lyude@redhat.com>
 Date: Tue, 8 Jan 2019 16:11:28 -0500
 Subject: [PATCH] drm/amdgpu: Don't fail resume process if resuming atomic
@@ -38,18 +38,18 @@ Cc: <stable@vger.kernel.org> # v4.15+
 Link: https://patchwork.freedesktop.org/patch/msgid/20190108211133.32564-3-lyude@redhat.com
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 127b1e8f58e6..34f35e9a3c46 100644
+index 834d215a9d88..ed5ff548b334 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -912,7 +912,6 @@ static int dm_resume(void *handle)
+@@ -669,7 +669,6 @@ static int dm_resume(void *handle)
+ 	struct drm_plane *plane;
  	struct drm_plane_state *new_plane_state;
  	struct dm_plane_state *dm_new_plane_state;
- 	enum dc_connection_type new_connection_type = dc_connection_none;
 -	int ret;
  	int i;
  
  	/* power on hardware */
-@@ -985,13 +984,13 @@ static int dm_resume(void *handle)
+@@ -736,13 +735,13 @@ static int dm_resume(void *handle)
  		}
  	}
  
@@ -64,7 +64,7 @@ index 127b1e8f58e6..34f35e9a3c46 100644
 +	return 0;
  }
  
- /**
+ static const struct amd_ip_funcs amdgpu_dm_funcs = {
 -- 
 2.7.4
 
