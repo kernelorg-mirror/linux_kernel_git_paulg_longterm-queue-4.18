@@ -128,7 +128,6 @@ ipv6-Take-rcu_read_lock-in-__inet6_bind-for-mapped-a.patch
 netfilter-ipset-Allow-matching-on-destination-MAC-ad.patch
 gpio-pl061-Move-irq_chip-definition-inside-struct-pl.patch
 drm-amd-display-Guard-against-null-stream_state-in-s.patch
-drm-amdkfd-fix-interrupt-spin-lock.patch
 ixgbe-allow-IPsec-Tx-offload-in-VEPA-mode.patch
 platform-x86-asus-wmi-Tell-the-EC-the-OS-will-handle.patch
 e1000e-allow-non-monotonic-SYSTIM-readings.patch
