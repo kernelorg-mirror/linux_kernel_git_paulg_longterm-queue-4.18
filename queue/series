@@ -162,7 +162,6 @@ ASoC-use-dma_ops-of-parent-device-for-acp_audio_dma.patch
 media-venus-core-Set-dma-maximum-segment-size.patch
 net-call-sk_dst_reset-when-set-SO_DONTROUTE.patch
 scsi-target-use-consistent-left-aligned-ASCII-INQUIR.patch
-scsi-target-core-Make-sure-that-target_wait_for_sess.patch
 selftests-do-not-macro-expand-failed-assertion-expre.patch
 arm64-kasan-Increase-stack-size-for-KASAN_EXTRA.patch
 clk-imx6q-reset-exclusive-gates-on-init.patch
