@@ -45,6 +45,10 @@ Signed-off-by: Vasily Averin <vvs@virtuozzo.com>
 Cc: stable@vger.kernel.org
 Fixes: 23c20ecd4475 ("NFS: callback up - users counting cleanup")
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+v2: added lost extern svc_tcp_prep_reply_hdr()
+Signed-off-by: Vasily Averin <vvs@virtuozzo.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[PG: use 4.19.x version with extra compile fix for older kernels.]
 
 diff --git a/include/linux/sunrpc/svc.h b/include/linux/sunrpc/svc.h
 index 73e130a840ce..fdb6b317d974 100644
@@ -92,7 +96,16 @@ diff --git a/net/sunrpc/svc.c b/net/sunrpc/svc.c
 index d13e05f1a990..fb647bc01fc5 100644
 --- a/net/sunrpc/svc.c
 +++ b/net/sunrpc/svc.c
-@@ -1172,7 +1172,8 @@ svc_process_common(struct svc_rqst *rqstp, struct kvec *argv, struct kvec *resv)
+@@ -1144,6 +1144,8 @@ void svc_printk(struct svc_rqst *rqstp,
+ static __printf(2,3) void svc_printk(struct svc_rqst *rqstp, const char *fmt, ...) {}
+ #endif
+ 
++extern void svc_tcp_prep_reply_hdr(struct svc_rqst *);
++
+ /*
+  * Common routine for processing the RPC request.
+  */
+@@ -1172,7 +1174,8 @@ svc_process_common(struct svc_rqst *rqst
  	clear_bit(RQ_DROPME, &rqstp->rq_flags);
  
  	/* Setup reply header */
