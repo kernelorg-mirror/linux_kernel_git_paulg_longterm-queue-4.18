@@ -1,4 +1,4 @@
-From 9e5ef7a57ca75a1b9411c46caeeb6881124284a3 Mon Sep 17 00:00:00 2001
+From 7f8f7ce5db00746384a217e95ff0ff07ce6bdc27 Mon Sep 17 00:00:00 2001
 From: "A.s. Dong" <aisheng.dong@nxp.com>
 Date: Wed, 14 Nov 2018 13:02:00 +0000
 Subject: [PATCH] clk: imx: make mux parent strings const
@@ -54,19 +54,18 @@ index c9b327e0a8dd..44817c1b0b88 100644
  {
  	struct clk_fixup_mux *fixup_mux;
 diff --git a/drivers/clk/imx/clk.h b/drivers/clk/imx/clk.h
-index ece7097d2cbc..26b7720e64cb 100644
+index 8076ec040f37..e65c1115d978 100644
 --- a/drivers/clk/imx/clk.h
 +++ b/drivers/clk/imx/clk.h
-@@ -69,7 +69,7 @@ struct clk *imx_clk_busy_divider(const char *name, const char *parent_name,
+@@ -63,14 +63,14 @@ struct clk *imx_clk_busy_divider(const char *name, const char *parent_name,
  
  struct clk *imx_clk_busy_mux(const char *name, void __iomem *reg, u8 shift,
  			     u8 width, void __iomem *busy_reg, u8 busy_shift,
 -			     const char **parent_names, int num_parents);
 +			     const char * const *parent_names, int num_parents);
  
- struct clk_hw *imx7ulp_clk_composite(const char *name,
- 				     const char * const *parent_names,
-@@ -82,7 +82,7 @@ struct clk *imx_clk_fixup_divider(const char *name, const char *parent,
+ struct clk *imx_clk_fixup_divider(const char *name, const char *parent,
+ 				  void __iomem *reg, u8 shift, u8 width,
  				  void (*fixup)(u32 *val));
  
  struct clk *imx_clk_fixup_mux(const char *name, void __iomem *reg,
@@ -75,7 +74,7 @@ index ece7097d2cbc..26b7720e64cb 100644
  			      int num_parents, void (*fixup)(u32 *val));
  
  static inline struct clk *imx_clk_fixed(const char *name, int rate)
-@@ -91,7 +91,8 @@ static inline struct clk *imx_clk_fixed(const char *name, int rate)
+@@ -79,7 +79,8 @@ static inline struct clk *imx_clk_fixed(const char *name, int rate)
  }
  
  static inline struct clk *imx_clk_mux_ldb(const char *name, void __iomem *reg,
@@ -85,7 +84,7 @@ index ece7097d2cbc..26b7720e64cb 100644
  {
  	return clk_register_mux(NULL, name, parents, num_parents,
  			CLK_SET_RATE_NO_REPARENT | CLK_SET_RATE_PARENT, reg,
-@@ -211,7 +212,8 @@ static inline struct clk *imx_clk_gate4(const char *name, const char *parent,
+@@ -192,7 +193,8 @@ static inline struct clk *imx_clk_gate4(const char *name, const char *parent,
  }
  
  static inline struct clk *imx_clk_mux(const char *name, void __iomem *reg,
@@ -95,7 +94,7 @@ index ece7097d2cbc..26b7720e64cb 100644
  {
  	return clk_register_mux(NULL, name, parents, num_parents,
  			CLK_SET_RATE_NO_REPARENT, reg, shift,
-@@ -219,7 +221,8 @@ static inline struct clk *imx_clk_mux(const char *name, void __iomem *reg,
+@@ -200,7 +202,8 @@ static inline struct clk *imx_clk_mux(const char *name, void __iomem *reg,
  }
  
  static inline struct clk *imx_clk_mux2(const char *name, void __iomem *reg,
@@ -105,7 +104,7 @@ index ece7097d2cbc..26b7720e64cb 100644
  {
  	return clk_register_mux(NULL, name, parents, num_parents,
  			CLK_SET_RATE_NO_REPARENT | CLK_OPS_PARENT_ENABLE,
-@@ -227,8 +230,9 @@ static inline struct clk *imx_clk_mux2(const char *name, void __iomem *reg,
+@@ -208,8 +211,9 @@ static inline struct clk *imx_clk_mux2(const char *name, void __iomem *reg,
  }
  
  static inline struct clk *imx_clk_mux_flags(const char *name,
