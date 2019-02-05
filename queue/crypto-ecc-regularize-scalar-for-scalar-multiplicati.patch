@@ -1,4 +1,4 @@
-From 3da2c1dfdb802b184eea0653d1e589515b52d74b Mon Sep 17 00:00:00 2001
+From 9c389043fce050ad8e4404de40e8b6e275745a9a Mon Sep 17 00:00:00 2001
 From: Vitaly Chikunov <vt@altlinux.org>
 Date: Sun, 11 Nov 2018 20:40:02 +0300
 Subject: [PATCH] crypto: ecc - regularize scalar for scalar multiplication
@@ -28,7 +28,7 @@ Cc: kernel-hardening@lists.openwall.com
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 
 diff --git a/crypto/ecc.c b/crypto/ecc.c
-index 9d24e6522730..ed1237115066 100644
+index 815541309a95..73c41d4430c8 100644
 --- a/crypto/ecc.c
 +++ b/crypto/ecc.c
 @@ -842,15 +842,23 @@ static void xycz_add_c(u64 *x1, u64 *y1, u64 *x2, u64 *y2, u64 *curve_prime,
@@ -57,7 +57,7 @@ index 9d24e6522730..ed1237115066 100644
  
  	vli_set(rx[1], point->x, ndigits);
  	vli_set(ry[1], point->y, ndigits);
-@@ -1014,7 +1022,7 @@ int ecc_make_pub_key(unsigned int curve_id, unsigned int ndigits,
+@@ -1004,7 +1012,7 @@ int ecc_make_pub_key(unsigned int curve_id, unsigned int ndigits,
  		goto out;
  	}
  
@@ -66,9 +66,9 @@ index 9d24e6522730..ed1237115066 100644
  	if (ecc_point_is_zero(pk)) {
  		ret = -EAGAIN;
  		goto err_free_point;
-@@ -1100,7 +1108,7 @@ int crypto_ecdh_shared_secret(unsigned int curve_id, unsigned int ndigits,
- 		goto err_alloc_product;
- 	}
+@@ -1056,7 +1064,7 @@ int crypto_ecdh_shared_secret(unsigned int curve_id, unsigned int ndigits,
+ 	ecc_swap_digits(&public_key[ndigits], pk->y, ndigits);
+ 	ecc_swap_digits(private_key, priv, ndigits);
  
 -	ecc_point_mult(product, pk, priv, rand_z, curve->p, ndigits);
 +	ecc_point_mult(product, pk, priv, rand_z, curve, ndigits);
