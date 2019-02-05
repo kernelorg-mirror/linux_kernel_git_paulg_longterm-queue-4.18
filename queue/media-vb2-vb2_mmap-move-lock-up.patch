@@ -1,4 +1,4 @@
-From 49635d37ccfe35aa5f3df4d6d23ab24995c3fae2 Mon Sep 17 00:00:00 2001
+From 2e38277f6eebfbfd117e2feb56c2e2f716d96845 Mon Sep 17 00:00:00 2001
 From: Hans Verkuil <hverkuil@xs4all.nl>
 Date: Tue, 13 Nov 2018 09:06:46 -0500
 Subject: [PATCH] media: vb2: vb2_mmap: move lock up
@@ -21,7 +21,7 @@ Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
-index 1faa64abc74f..a2ec09f31b22 100644
+index 1faa64abc74f..07629e7c15be 100644
 --- a/drivers/media/common/videobuf2/videobuf2-core.c
 +++ b/drivers/media/common/videobuf2/videobuf2-core.c
 @@ -1933,9 +1933,13 @@ int vb2_mmap(struct vb2_queue *q, struct vm_area_struct *vma)
@@ -39,6 +39,15 @@ index 1faa64abc74f..a2ec09f31b22 100644
  	}
  
  	/*
+@@ -1943,7 +1947,7 @@ int vb2_mmap(struct vb2_queue *q, struct vm_area_struct *vma)
+ 	 */
+ 	ret = __find_plane_by_offset(q, off, &buffer, &plane);
+ 	if (ret)
+-		return ret;
++		goto unlock;
+ 
+ 	vb = q->bufs[buffer];
+ 
 @@ -1959,8 +1963,9 @@ int vb2_mmap(struct vb2_queue *q, struct vm_area_struct *vma)
  		return -EINVAL;
  	}
@@ -50,15 +59,6 @@ index 1faa64abc74f..a2ec09f31b22 100644
  	mutex_unlock(&q->mmap_lock);
  	if (ret)
  		return ret;
-@@ -1993,7 +1998,7 @@ unsigned long vb2_get_unmapped_area(struct vb2_queue *q,
- 	 */
- 	ret = __find_plane_by_offset(q, off, &buffer, &plane);
- 	if (ret)
--		return ret;
-+		goto unlock;
- 
- 	vb = q->bufs[buffer];
- 
 -- 
 2.7.4
 

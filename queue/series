@@ -85,6 +85,7 @@ bpf-in-__bpf_redirect_no_mac-pull-mac-only-if-presen.patch
 ipv6-make-icmp6_send-robust-against-null-skb-dev.patch
 LSM-Check-for-NULL-cred-security-on-free.patch
 media-vb2-vb2_mmap-move-lock-up.patch
+media-vb2-be-sure-to-unlock-mutex-on-errors.patch
 sunrpc-handle-ENOMEM-in-rpcb_getport_async.patch
 netfilter-ebtables-account-ebt_table_info-to-kmemcg.patch
 block-use-rcu_work-instead-of-call_rcu-to-avoid-slee.patch
@@ -116,7 +117,6 @@ loop-Get-rid-of-nested-acquisition-of-loop_ctl_mutex.patch
 loop-Fix-double-mutex_unlock-loop_ctl_mutex-in-loop_.patch
 loop-drop-caches-if-offset-or-block_size-are-changed.patch
 drm-fb-helper-Ignore-the-value-of-fb_var_screeninfo..patch
-media-vb2-be-sure-to-unlock-mutex-on-errors.patch
 nbd-Use-set_blocksize-to-set-device-blocksize.patch
 ipv6-Consider-sk_bound_dev_if-when-binding-a-socket-.patch
 mlxsw-spectrum-Disable-lag-port-TX-before-removing-i.patch
