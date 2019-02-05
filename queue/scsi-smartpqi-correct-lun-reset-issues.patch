@@ -1,4 +1,4 @@
-From 2ba55c9851d74eb015a554ef69ddf2ef061d5780 Mon Sep 17 00:00:00 2001
+From 1f09cbaafdd75db3086daae5eacd5760473cebaa Mon Sep 17 00:00:00 2001
 From: Kevin Barnett <kevin.barnett@microsemi.com>
 Date: Fri, 7 Dec 2018 16:29:51 -0600
 Subject: [PATCH] scsi: smartpqi: correct lun reset issues
@@ -57,10 +57,10 @@ Signed-off-by: Don Brace <don.brace@microsemi.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
 
 diff --git a/drivers/scsi/smartpqi/smartpqi_init.c b/drivers/scsi/smartpqi/smartpqi_init.c
-index a2730265799e..509a081a6f17 100644
+index b78d20b74ed8..0f5599b5916a 100644
 --- a/drivers/scsi/smartpqi/smartpqi_init.c
 +++ b/drivers/scsi/smartpqi/smartpqi_init.c
-@@ -2841,6 +2841,9 @@ static unsigned int pqi_process_io_intr(struct pqi_ctrl_info *ctrl_info,
+@@ -2710,6 +2710,9 @@ static unsigned int pqi_process_io_intr(struct pqi_ctrl_info *ctrl_info,
  		switch (response->header.iu_type) {
  		case PQI_RESPONSE_IU_RAID_PATH_IO_SUCCESS:
  		case PQI_RESPONSE_IU_AIO_PATH_IO_SUCCESS:
@@ -69,7 +69,7 @@ index a2730265799e..509a081a6f17 100644
 +			/* fall through */
  		case PQI_RESPONSE_IU_GENERAL_MANAGEMENT:
  			break;
- 		case PQI_RESPONSE_IU_VENDOR_GENERAL:
+ 		case PQI_RESPONSE_IU_TASK_MANAGEMENT:
 -- 
 2.7.4
 
