@@ -187,7 +187,6 @@ dm-kcopyd-Fix-bug-causing-workqueue-stalls.patch
 perf-stat-Avoid-segfaults-caused-by-negated-options.patch
 tools-lib-subcmd-Don-t-add-the-kernel-sources-to-the.patch
 dm-snapshot-Fix-excessive-memory-usage-and-workqueue.patch
-perf-cs-etm-Correct-packets-swapping-in-cs_etm__flus.patch
 perf-tools-Add-missing-sigqueue-prototype-for-system.patch
 perf-tools-Add-missing-open_memstream-prototype-for-.patch
 quota-Lock-s_umount-in-exclusive-mode-for-Q_XQUOTA-O.patch
