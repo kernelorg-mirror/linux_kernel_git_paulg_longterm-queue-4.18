@@ -192,7 +192,6 @@ perf-tools-Add-missing-open_memstream-prototype-for-.patch
 quota-Lock-s_umount-in-exclusive-mode-for-Q_XQUOTA-O.patch
 clocksource-drivers-integrator-ap-Add-missing-of_nod.patch
 dm-Check-for-device-sector-overflow-if-CONFIG_LBDAF-.patch
-Bluetooth-btusb-Add-support-for-Intel-bluetooth-devi.patch
 ALSA-bebob-fix-model-id-of-unit-for-Apogee-Ensemble.patch
 sysfs-Disable-lockdep-for-driver-bind-unbind-files.patch
 IB-usnic-Fix-potential-deadlock.patch
