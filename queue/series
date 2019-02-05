@@ -160,7 +160,6 @@ powerpc-pseries-cpuidle-Fix-preempt-warning.patch
 media-firewire-Fix-app_info-parameter-type-in-avc_ca.patch
 ASoC-use-dma_ops-of-parent-device-for-acp_audio_dma.patch
 media-venus-core-Set-dma-maximum-segment-size.patch
-staging-erofs-fix-use-after-free-of-on-stack-z_erofs.patch
 net-call-sk_dst_reset-when-set-SO_DONTROUTE.patch
 scsi-target-use-consistent-left-aligned-ASCII-INQUIR.patch
 scsi-target-core-Make-sure-that-target_wait_for_sess.patch
