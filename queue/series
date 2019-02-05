@@ -211,4 +211,3 @@ ipmi-fix-use-after-free-of-user-release_barrier.rda.patch
 ipmi-msghandler-Fix-potential-Spectre-v1-vulnerabili.patch
 ipmi-Prevent-use-after-free-in-deliver_response.patch
 ipmi-ssif-Fix-handling-of-multi-part-return-messages.patch
-ipmi-Don-t-initialize-anything-in-the-core-until-som.patch
