@@ -1,4 +1,4 @@
-From 30522a951f9d02f261d0697c35cb42205b1fae17 Mon Sep 17 00:00:00 2001
+From cb6d0592541ccfbf48794cc195a3ec75cebcdf52 Mon Sep 17 00:00:00 2001
 From: Anatolij Gustschin <agust@denx.de>
 Date: Mon, 26 Nov 2018 11:35:27 -0600
 Subject: [PATCH] fpga: altera-cvp: fix probing for multiple FPGAs on the bus
@@ -43,12 +43,12 @@ Acked-by: Alan Tull <atull@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/fpga/altera-cvp.c b/drivers/fpga/altera-cvp.c
-index 73950851e404..35c3aa5792e2 100644
+index 7fa793672a7a..68e4b2b98c8f 100644
 --- a/drivers/fpga/altera-cvp.c
 +++ b/drivers/fpga/altera-cvp.c
-@@ -475,14 +475,6 @@ static int altera_cvp_probe(struct pci_dev *pdev,
- 	if (ret)
+@@ -468,14 +468,6 @@ static int altera_cvp_probe(struct pci_dev *pdev,
  		goto err_unmap;
+ 	}
  
 -	ret = driver_create_file(&altera_cvp_driver.driver,
 -				 &driver_attr_chkcfg);
@@ -61,15 +61,15 @@ index 73950851e404..35c3aa5792e2 100644
  	return 0;
  
  err_unmap:
-@@ -501,7 +493,6 @@ static void altera_cvp_remove(struct pci_dev *pdev)
+@@ -493,7 +485,6 @@ static void altera_cvp_remove(struct pci_dev *pdev)
  	struct altera_cvp_conf *conf = mgr->priv;
  	u16 cmd;
  
 -	driver_remove_file(&altera_cvp_driver.driver, &driver_attr_chkcfg);
  	fpga_mgr_unregister(mgr);
- 	if (conf->map)
- 		pci_iounmap(pdev, conf->map);
-@@ -511,7 +502,30 @@ static void altera_cvp_remove(struct pci_dev *pdev)
+ 	pci_iounmap(pdev, conf->map);
+ 	pci_release_region(pdev, CVP_BAR);
+@@ -502,7 +493,30 @@ static void altera_cvp_remove(struct pci_dev *pdev)
  	pci_write_config_word(pdev, PCI_COMMAND, cmd);
  }
  
