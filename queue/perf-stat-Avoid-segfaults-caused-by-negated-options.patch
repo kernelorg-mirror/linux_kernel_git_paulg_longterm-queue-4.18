@@ -1,4 +1,4 @@
-From 51433ead1460fb3f46e1c34f68bb22fd2dd0f5d0 Mon Sep 17 00:00:00 2001
+From 191ef0703c1120f959669b36f0b0077bb3ae04a3 Mon Sep 17 00:00:00 2001
 From: Michael Petlan <mpetlan@redhat.com>
 Date: Mon, 10 Dec 2018 11:00:04 -0500
 Subject: [PATCH] perf stat: Avoid segfaults caused by negated options
@@ -27,11 +27,11 @@ LPU-Reference: 1485912065.62416880.1544457604340.JavaMail.zimbra@redhat.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 
 diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
-index a635abfa77b6..1410d66192f7 100644
+index 05be023c3f0e..b66e627dfbdd 100644
 --- a/tools/perf/builtin-stat.c
 +++ b/tools/perf/builtin-stat.c
-@@ -709,7 +709,7 @@ static int parse_metric_groups(const struct option *opt,
- 	return metricgroup__parse_groups(opt, str, &stat_config.metric_events);
+@@ -2005,7 +2005,7 @@ static int parse_metric_groups(const struct option *opt,
+ 	return metricgroup__parse_groups(opt, str, &metric_events);
  }
  
 -static const struct option stat_options[] = {
@@ -39,7 +39,7 @@ index a635abfa77b6..1410d66192f7 100644
  	OPT_BOOLEAN('T', "transaction", &transaction_run,
  		    "hardware transaction statistics"),
  	OPT_CALLBACK('e', "event", &evsel_list, "event",
-@@ -1599,6 +1599,12 @@ int cmd_stat(int argc, const char **argv)
+@@ -2879,6 +2879,12 @@ int cmd_stat(int argc, const char **argv)
  		return -ENOMEM;
  
  	parse_events__shrink_config_terms();
