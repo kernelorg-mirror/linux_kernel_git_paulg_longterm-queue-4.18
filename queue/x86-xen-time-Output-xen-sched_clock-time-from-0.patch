@@ -1,4 +1,4 @@
-From 38669ba205d178d2d38bfd194a196d65a44d5af2 Mon Sep 17 00:00:00 2001
+From a4b5a3128d4fd7ee88e3d0221d8bb66710a426a7 Mon Sep 17 00:00:00 2001
 From: Pavel Tatashin <pasha.tatashin@oracle.com>
 Date: Thu, 19 Jul 2018 16:55:32 -0400
 Subject: [PATCH] x86/xen/time: Output xen sched_clock time from 0
@@ -34,7 +34,7 @@ Cc: pbonzini@redhat.com
 Link: https://lkml.kernel.org/r/20180719205545.16512-14-pasha.tatashin@oracle.com
 
 diff --git a/arch/x86/xen/time.c b/arch/x86/xen/time.c
-index 53bb7a8d10b5..c84f1e039d84 100644
+index e0f1bcf01d63..090805a0fd51 100644
 --- a/arch/x86/xen/time.c
 +++ b/arch/x86/xen/time.c
 @@ -31,6 +31,8 @@
@@ -69,13 +69,13 @@ index 53bb7a8d10b5..c84f1e039d84 100644
  
 @@ -505,6 +512,7 @@ static void __init xen_time_init(void)
  
- void __init xen_init_time_ops(void)
+ void __ref xen_init_time_ops(void)
  {
 +	xen_sched_clock_offset = xen_clocksource_read();
  	pv_time_ops = xen_time_ops;
  
  	x86_init.timers.timer_init = xen_time_init;
-@@ -546,6 +554,7 @@ void __init xen_hvm_init_time_ops(void)
+@@ -547,6 +555,7 @@ void __init xen_hvm_init_time_ops(void)
  		return;
  	}
  
