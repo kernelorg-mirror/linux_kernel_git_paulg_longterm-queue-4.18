@@ -59,6 +59,7 @@ crypto-bcm-convert-to-use-crypto_authenc_extractkeys.patch
 crypto-authenc-fix-parsing-key-with-misaligned-rta_l.patch
 crypto-talitos-reorder-code-in-talitos_edesc_alloc.patch
 crypto-talitos-fix-ablkcipher-for-CONFIG_VMAP_STACK.patch
+x86-xen-time-Output-xen-sched_clock-time-from-0.patch
 xen-Fix-x86-sched_clock-interface-for-xen.patch
 Revert-btrfs-balance-dirty-metadata-pages-in-btrfs_f.patch
 btrfs-wait-on-ordered-extents-on-abort-cleanup.patch
