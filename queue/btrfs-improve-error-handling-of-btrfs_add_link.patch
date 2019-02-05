@@ -1,4 +1,4 @@
-From 1690dd41e0cb1dade80850ed8a3eb0121b96d22f Mon Sep 17 00:00:00 2001
+From d511c61d1a751d721ce06b6bf31889150a431090 Mon Sep 17 00:00:00 2001
 From: Johannes Thumshirn <jthumshirn@suse.de>
 Date: Wed, 12 Dec 2018 15:14:17 +0100
 Subject: [PATCH] btrfs: improve error handling of btrfs_add_link
@@ -23,11 +23,11 @@ Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 
 diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index c5c27d5457cc..3d29505971fe 100644
+index 756729de389f..c1747ce952a3 100644
 --- a/fs/btrfs/inode.c
 +++ b/fs/btrfs/inode.c
-@@ -6359,14 +6359,19 @@ fail_dir_item:
- 		err = btrfs_del_root_ref(trans, key.objectid,
+@@ -6454,14 +6454,19 @@ int btrfs_add_link(struct btrfs_trans_handle *trans,
+ 		err = btrfs_del_root_ref(trans, fs_info, key.objectid,
  					 root->root_key.objectid, parent_ino,
  					 &local_index, name, name_len);
 -
