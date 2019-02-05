@@ -1,4 +1,4 @@
-From 7d6380cd40f7993f75c4bde5b36f6019237e8719 Mon Sep 17 00:00:00 2001
+From 1e4be6d31143ba9fcb35b86c64f5082724cc1adc Mon Sep 17 00:00:00 2001
 From: Corey Minyard <cminyard@mvista.com>
 Date: Fri, 16 Nov 2018 09:59:21 -0600
 Subject: [PATCH] ipmi:ssif: Fix handling of multi-part return messages
@@ -17,10 +17,10 @@ Signed-off-by: Corey Minyard <cminyard@mvista.com>
 Cc: stable@vger.kernel.org # 4.4
 
 diff --git a/drivers/char/ipmi/ipmi_ssif.c b/drivers/char/ipmi/ipmi_ssif.c
-index ca9528c4f183..b7a1ae2afaea 100644
+index e33fefd6ceae..0e83f2c8f6a4 100644
 --- a/drivers/char/ipmi/ipmi_ssif.c
 +++ b/drivers/char/ipmi/ipmi_ssif.c
-@@ -632,8 +632,9 @@ static void msg_done_handler(struct ssif_info *ssif_info, int result,
+@@ -630,8 +630,9 @@ static void msg_done_handler(struct ssif_info *ssif_info, int result,
  
  		/* Remove the multi-part read marker. */
  		len -= 2;
@@ -31,7 +31,7 @@ index ca9528c4f183..b7a1ae2afaea 100644
  		ssif_info->multi_len = len;
  		ssif_info->multi_pos = 1;
  
-@@ -661,8 +662,19 @@ static void msg_done_handler(struct ssif_info *ssif_info, int result,
+@@ -659,8 +660,19 @@ static void msg_done_handler(struct ssif_info *ssif_info, int result,
  		}
  
  		blocknum = data[0];
@@ -52,7 +52,7 @@ index ca9528c4f183..b7a1ae2afaea 100644
  			/* Received message too big, abort the operation. */
  			result = -E2BIG;
  			if (ssif_info->ssif_debug & SSIF_DEBUG_MSG)
-@@ -671,16 +683,14 @@ static void msg_done_handler(struct ssif_info *ssif_info, int result,
+@@ -669,16 +681,14 @@ static void msg_done_handler(struct ssif_info *ssif_info, int result,
  			goto continue_op;
  		}
  
@@ -71,7 +71,7 @@ index ca9528c4f183..b7a1ae2afaea 100644
  			/*
  			 * Out of sequence block, just abort.  Block
  			 * numbers start at zero for the second block,
-@@ -707,6 +717,7 @@ static void msg_done_handler(struct ssif_info *ssif_info, int result,
+@@ -706,6 +716,7 @@ static void msg_done_handler(struct ssif_info *ssif_info, int result,
  		}
  	}
  
@@ -79,14 +79,14 @@ index ca9528c4f183..b7a1ae2afaea 100644
  	if (result < 0) {
  		ssif_inc_stat(ssif_info, receive_errors);
  	} else {
-@@ -714,8 +725,6 @@ static void msg_done_handler(struct ssif_info *ssif_info, int result,
+@@ -713,8 +724,6 @@ static void msg_done_handler(struct ssif_info *ssif_info, int result,
  		ssif_inc_stat(ssif_info, received_message_parts);
  	}
  
 -
 - continue_op:
  	if (ssif_info->ssif_debug & SSIF_DEBUG_STATE)
- 		pr_info("DONE 1: state = %d, result=%d\n",
+ 		pr_info(PFX "DONE 1: state = %d, result=%d.\n",
  			ssif_info->ssif_state, result);
 -- 
 2.7.4
