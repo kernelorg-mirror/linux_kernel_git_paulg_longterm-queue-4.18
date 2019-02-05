@@ -170,9 +170,7 @@ bpf-relax-verifier-restriction-on-BPF_MOV-BPF_ALU.patch
 kconfig-fix-file-name-and-line-number-of-warn_ignore.patch
 kconfig-fix-memory-leak-when-EOF-is-encountered-in-q.patch
 mmc-atmel-mci-do-not-assume-idle-after-atmci_request.patch
-btrfs-volumes-Make-sure-there-is-no-overlap-of-dev-e.patch
 btrfs-alloc_chunk-fix-more-DUP-stripe-size-handling.patch
-btrfs-fix-use-after-free-due-to-race-between-replace.patch
 btrfs-improve-error-handling-of-btrfs_add_link.patch
 tty-serial-do-not-free-trasnmit-buffer-page-under-po.patch
 perf-intel-pt-Fix-error-with-config-term-pt-0.patch
