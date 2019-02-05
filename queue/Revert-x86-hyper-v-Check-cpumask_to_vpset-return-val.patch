@@ -1,0 +1,33 @@
+From c26d2d28f70b660e9e9c4f56f3b342252c6bb68c Mon Sep 17 00:00:00 2001
+From: Paul Gortmaker <paul.gortmaker@windriver.com>
+Date: Mon, 4 Feb 2019 22:46:08 -0500
+Subject: [PATCH] Revert "x86/hyper-v: Check cpumask_to_vpset() return value in
+ hyperv_flush_tlb_others_ex()"
+
+This reverts commit 6ee2615cbc6c7a31a6221c6724a97be762367059.
+
+It was marked with a Fixes: tag for 1268ed0c474a (v4.18-rc4~3^2~1)
+
+However it actually depends on 0e4c88f37693d (v4.19-rc1~199^2~8).
+
+Without the added return code from the latter, the former does
+nothing but introduce a compile warning.  Revert it.
+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+
+diff --git a/arch/x86/hyperv/mmu.c b/arch/x86/hyperv/mmu.c
+index b2f9fc53a3f9..0c662cb6a723 100644
+--- a/arch/x86/hyperv/mmu.c
++++ b/arch/x86/hyperv/mmu.c
+@@ -184,8 +184,6 @@ static void hyperv_flush_tlb_others_ex(const struct cpumask *cpus,
+ 	if (!cpumask_equal(cpus, cpu_present_mask)) {
+ 		flush->hv_vp_set.format = HV_GENERIC_SET_SPARSE_4K;
+ 		nr_bank = cpumask_to_vpset(&(flush->hv_vp_set), cpus);
+-		if (nr_bank < 0)
+-			return U64_MAX;
+ 	}
+ 
+ 	if (!nr_bank) {
+-- 
+2.7.4
+

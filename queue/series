@@ -1,3 +1,4 @@
+Revert-x86-hyper-v-Check-cpumask_to_vpset-return-val.patch
 cpufreq-scmi-Fix-frequency-invariance-in-slow-path.patch
 ALSA-hda-realtek-Support-Dell-headset-mode-for-New-A.patch
 ALSA-hda-realtek-Add-unplug-function-into-unplug-sta.patch
