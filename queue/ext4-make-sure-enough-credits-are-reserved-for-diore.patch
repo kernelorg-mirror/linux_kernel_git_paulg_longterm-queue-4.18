@@ -1,4 +1,4 @@
-From 812c0cab2c0dfad977605dbadf9148490ca5d93f Mon Sep 17 00:00:00 2001
+From b0ef33669cc1ea716f6163f905f153c80a32ca47 Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Mon, 24 Dec 2018 20:27:08 -0500
 Subject: [PATCH] ext4: make sure enough credits are reserved for
@@ -23,12 +23,13 @@ This problem can be seen using xfstests ext4/034:
 
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 9affabd07682..165ff331d998 100644
+index 5b4be7f827cc..e4cb79725387 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -2778,7 +2778,8 @@ static int ext4_writepages(struct address_space *mapping,
+@@ -2748,7 +2748,8 @@ static int ext4_writepages(struct address_space *mapping,
  		 * We may need to convert up to one extent per block in
  		 * the page and we may dirty the inode.
  		 */

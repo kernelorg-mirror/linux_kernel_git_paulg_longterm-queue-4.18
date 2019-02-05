@@ -1,4 +1,4 @@
-From 3baf7528d6f832b28622d1ddadd2e47f6c2b5e08 Mon Sep 17 00:00:00 2001
+From b3a519c6c229e482a565820893b1f5f008a27c51 Mon Sep 17 00:00:00 2001
 From: Avraham Stern <avraham.stern@intel.com>
 Date: Thu, 3 May 2018 15:02:16 +0300
 Subject: [PATCH] iwlwifi: mvm: Send LQ command as async when necessary
@@ -17,12 +17,13 @@ sync only when it is allowed.
 Fixes: d94c5a820d10 ("iwlwifi: mvm: open BA session only when sta is authorized")
 Signed-off-by: Avraham Stern <avraham.stern@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
-index d1bbafea595a..a0382f9efeb1 100644
+index 3b5cf91d7847..85a2355ca3b5 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
 +++ b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
-@@ -2953,7 +2953,8 @@ static int iwl_mvm_mac_sta_state(struct ieee80211_hw *hw,
+@@ -2744,7 +2744,8 @@ static int iwl_mvm_mac_sta_state(struct ieee80211_hw *hw,
  			iwl_mvm_mac_ctxt_changed(mvm, vif, false, NULL);
  		}
  
@@ -32,7 +33,7 @@ index d1bbafea595a..a0382f9efeb1 100644
  		ret = iwl_mvm_update_sta(mvm, vif, sta);
  	} else if (old_state == IEEE80211_STA_ASSOC &&
  		   new_state == IEEE80211_STA_AUTHORIZED) {
-@@ -2969,7 +2970,8 @@ static int iwl_mvm_mac_sta_state(struct ieee80211_hw *hw,
+@@ -2760,7 +2761,8 @@ static int iwl_mvm_mac_sta_state(struct ieee80211_hw *hw,
  		/* enable beacon filtering */
  		WARN_ON(iwl_mvm_enable_beacon_filter(mvm, vif, 0));
  
@@ -43,10 +44,10 @@ index d1bbafea595a..a0382f9efeb1 100644
  		ret = 0;
  	} else if (old_state == IEEE80211_STA_AUTHORIZED &&
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/mvm.h b/drivers/net/wireless/intel/iwlwifi/mvm/mvm.h
-index 780b920ee619..c6c09d377b1d 100644
+index 6a4ba160c59e..28ddfd2c11df 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mvm/mvm.h
 +++ b/drivers/net/wireless/intel/iwlwifi/mvm/mvm.h
-@@ -1708,7 +1708,7 @@ iwl_mvm_vif_dbgfs_clean(struct iwl_mvm *mvm, struct ieee80211_vif *vif)
+@@ -1685,7 +1685,7 @@ iwl_mvm_vif_dbgfs_clean(struct iwl_mvm *mvm, struct ieee80211_vif *vif)
  #endif /* CONFIG_IWLWIFI_DEBUGFS */
  
  /* rate scaling */
@@ -56,10 +57,10 @@ index 780b920ee619..c6c09d377b1d 100644
  int rs_pretty_print_rate(char *buf, int bufsz, const u32 rate);
  void rs_update_last_rssi(struct iwl_mvm *mvm,
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/rs.c b/drivers/net/wireless/intel/iwlwifi/mvm/rs.c
-index 30cfd7d50bc9..d3e389a99a8a 100644
+index fccb3a4f9d57..50df7372b7d4 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mvm/rs.c
 +++ b/drivers/net/wireless/intel/iwlwifi/mvm/rs.c
-@@ -1276,7 +1276,7 @@ void iwl_mvm_rs_tx_status(struct iwl_mvm *mvm, struct ieee80211_sta *sta,
+@@ -1259,7 +1259,7 @@ void iwl_mvm_rs_tx_status(struct iwl_mvm *mvm, struct ieee80211_sta *sta,
  		       (unsigned long)(lq_sta->last_tx +
  				       (IWL_MVM_RS_IDLE_TIMEOUT * HZ)))) {
  		IWL_DEBUG_RATE(mvm, "Tx idle for too long. reinit rs\n");
@@ -68,7 +69,7 @@ index 30cfd7d50bc9..d3e389a99a8a 100644
  		return;
  	}
  	lq_sta->last_tx = jiffies;
-@@ -2859,9 +2859,8 @@ void rs_update_last_rssi(struct iwl_mvm *mvm,
+@@ -2849,9 +2849,8 @@ void rs_update_last_rssi(struct iwl_mvm *mvm,
  static void rs_initialize_lq(struct iwl_mvm *mvm,
  			     struct ieee80211_sta *sta,
  			     struct iwl_lq_sta *lq_sta,
@@ -79,7 +80,7 @@ index 30cfd7d50bc9..d3e389a99a8a 100644
  	struct iwl_scale_tbl_info *tbl;
  	struct rs_rate *rate;
  	u8 active_tbl = 0;
-@@ -2890,8 +2889,7 @@ static void rs_initialize_lq(struct iwl_mvm *mvm,
+@@ -2880,8 +2879,7 @@ static void rs_initialize_lq(struct iwl_mvm *mvm,
  	rs_set_expected_tpt_table(lq_sta, tbl);
  	rs_fill_lq_cmd(mvm, sta, lq_sta, rate);
  	/* TODO restore station should remember the lq cmd */
@@ -89,7 +90,7 @@ index 30cfd7d50bc9..d3e389a99a8a 100644
  }
  
  static void rs_drv_get_rate(void *mvm_r, struct ieee80211_sta *sta,
-@@ -3144,7 +3142,7 @@ void iwl_mvm_update_frame_stats(struct iwl_mvm *mvm, u32 rate, bool agg)
+@@ -3134,7 +3132,7 @@ void iwl_mvm_update_frame_stats(struct iwl_mvm *mvm, u32 rate, bool agg)
   * Called after adding a new station to initialize rate scaling
   */
  static void rs_drv_rate_init(struct iwl_mvm *mvm, struct ieee80211_sta *sta,
@@ -98,7 +99,7 @@ index 30cfd7d50bc9..d3e389a99a8a 100644
  {
  	int i, j;
  	struct ieee80211_hw *hw = mvm->hw;
-@@ -3224,7 +3222,7 @@ static void rs_drv_rate_init(struct iwl_mvm *mvm, struct ieee80211_sta *sta,
+@@ -3214,7 +3212,7 @@ static void rs_drv_rate_init(struct iwl_mvm *mvm, struct ieee80211_sta *sta,
  #ifdef CONFIG_IWLWIFI_DEBUGFS
  	iwl_mvm_reset_frame_stats(mvm);
  #endif
@@ -107,7 +108,7 @@ index 30cfd7d50bc9..d3e389a99a8a 100644
  }
  
  static void rs_drv_rate_update(void *mvm_r,
-@@ -3244,7 +3242,7 @@ static void rs_drv_rate_update(void *mvm_r,
+@@ -3234,7 +3232,7 @@ static void rs_drv_rate_update(void *mvm_r,
  	for (tid = 0; tid < IWL_MAX_TID_COUNT; tid++)
  		ieee80211_stop_tx_ba_session(sta, tid);
  
@@ -116,7 +117,7 @@ index 30cfd7d50bc9..d3e389a99a8a 100644
  }
  
  #ifdef CONFIG_MAC80211_DEBUGFS
-@@ -4098,12 +4096,12 @@ static const struct rate_control_ops rs_mvm_ops_drv = {
+@@ -4083,12 +4081,12 @@ static const struct rate_control_ops rs_mvm_ops_drv = {
  };
  
  void iwl_mvm_rs_rate_init(struct iwl_mvm *mvm, struct ieee80211_sta *sta,
@@ -132,10 +133,10 @@ index 30cfd7d50bc9..d3e389a99a8a 100644
  
  int iwl_mvm_rate_control_register(void)
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/rs.h b/drivers/net/wireless/intel/iwlwifi/mvm/rs.h
-index d2cf484e2b73..8e7f993e2911 100644
+index cffb8c852934..6d5280a6b8c6 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mvm/rs.h
 +++ b/drivers/net/wireless/intel/iwlwifi/mvm/rs.h
-@@ -420,7 +420,7 @@ struct iwl_lq_sta {
+@@ -407,7 +407,7 @@ struct iwl_lq_sta {
  
  /* Initialize station's rate scaling information after adding station */
  void iwl_mvm_rs_rate_init(struct iwl_mvm *mvm, struct ieee80211_sta *sta,

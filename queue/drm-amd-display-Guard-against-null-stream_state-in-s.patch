@@ -1,4 +1,4 @@
-From f41a895026b8cb6f765190de7d2e7bc3ccbbd183 Mon Sep 17 00:00:00 2001
+From 8ae9c07f7a67bf23d47948379ef8fecce0a37794 Mon Sep 17 00:00:00 2001
 From: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Date: Thu, 18 Oct 2018 15:49:41 -0400
 Subject: [PATCH] drm/amd/display: Guard against null stream_state in
@@ -22,12 +22,13 @@ Signed-off-by: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Reviewed-by: David Francis <David.Francis@amd.com>
 Acked-by: Leo Li <sunpeng.li@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crc.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crc.c
-index 01fc5717b657..f088ac585978 100644
+index 9bfb040352e9..6a6d977ddd7a 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crc.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crc.c
-@@ -75,6 +75,11 @@ int amdgpu_dm_crtc_set_crc_source(struct drm_crtc *crtc, const char *src_name)
+@@ -60,6 +60,11 @@ int amdgpu_dm_crtc_set_crc_source(struct drm_crtc *crtc, const char *src_name,
  		return -EINVAL;
  	}
  

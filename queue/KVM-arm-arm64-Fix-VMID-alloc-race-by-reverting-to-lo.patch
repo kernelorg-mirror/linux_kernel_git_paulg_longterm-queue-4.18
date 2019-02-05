@@ -1,4 +1,4 @@
-From cb36d58e847c8c094f10ccef40b57bbc0eba7956 Mon Sep 17 00:00:00 2001
+From ccaab80bf2e917b0a6a7400c8de4b41bcf8d225b Mon Sep 17 00:00:00 2001
 From: Christoffer Dall <christoffer.dall@arm.com>
 Date: Tue, 11 Dec 2018 13:23:57 +0100
 Subject: [PATCH] KVM: arm/arm64: Fix VMID alloc race by reverting to lock-less
@@ -40,6 +40,7 @@ Fixes: f0cf47d939d0 "KVM: arm/arm64: Close VMID generation race"
 Reviewed-by: Julien Thierry <julien.thierry@arm.com>
 Signed-off-by: Christoffer Dall <christoffer.dall@arm.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/kvm/arm/arm.c b/virt/kvm/arm/arm.c
 index f8c2b9e7c19c..47cef461c8da 100644

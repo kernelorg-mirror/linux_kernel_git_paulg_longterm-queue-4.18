@@ -1,4 +1,4 @@
-From 484e4a5c82d003a48cddac86b18b14edf412bed8 Mon Sep 17 00:00:00 2001
+From 49535c63a286e9d1af74f1d4a9149704948afb78 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:11 +0100
 Subject: [PATCH] loop: Push loop_ctl_mutex down to loop_change_fd()
@@ -10,6 +10,7 @@ able to call loop_reread_partitions() without loop_ctl_mutex.
 
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
 index 61c4c42302e7..b3fb95f879fb 100644

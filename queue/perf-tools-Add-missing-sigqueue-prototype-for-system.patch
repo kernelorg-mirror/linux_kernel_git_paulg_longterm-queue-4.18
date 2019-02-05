@@ -1,4 +1,4 @@
-From 748fe0889c1ff12d378946bd5326e8ee8eacf5cf Mon Sep 17 00:00:00 2001
+From 1246939689c9e2ec7f1a2d63f04d32d73da91de5 Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Tue, 11 Dec 2018 15:48:47 -0300
 Subject: [PATCH] perf tools: Add missing sigqueue() prototype for systems
@@ -30,12 +30,13 @@ Cc: Jiri Olsa <jolsa@kernel.org>
 Cc: Namhyung Kim <namhyung@kernel.org>
 Link: https://lkml.kernel.org/n/tip-lmhpev1uni9kdrv7j29glyov@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
-index b66f97a04b12..265a9225e5fc 100644
+index 986151732d68..39e1bc5dcc36 100644
 --- a/tools/perf/Makefile.config
 +++ b/tools/perf/Makefile.config
-@@ -294,6 +294,7 @@ ifndef NO_BIONIC
+@@ -292,6 +292,7 @@ ifndef NO_BIONIC
    $(call feature_check,bionic)
    ifeq ($(feature-bionic), 1)
      BIONIC := 1
@@ -44,7 +45,7 @@ index b66f97a04b12..265a9225e5fc 100644
      EXTLIBS := $(filter-out -lpthread,$(EXTLIBS))
    endif
 diff --git a/tools/perf/util/evlist.c b/tools/perf/util/evlist.c
-index e90575192209..8c902276d4b4 100644
+index e7a4b31a84fb..1ab8a2e0f2a9 100644
 --- a/tools/perf/util/evlist.c
 +++ b/tools/perf/util/evlist.c
 @@ -34,6 +34,10 @@

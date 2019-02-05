@@ -1,4 +1,4 @@
-From a788c5272769ddbcdbab297cf386413eeac04463 Mon Sep 17 00:00:00 2001
+From c72c0e3d705c170a381500295e00a6b0ba9bee94 Mon Sep 17 00:00:00 2001
 From: Daniel Santos <daniel.santos@pobox.com>
 Date: Fri, 19 Oct 2018 03:30:20 -0500
 Subject: [PATCH] jffs2: Fix use of uninitialized delayed_work, lockdep
@@ -46,6 +46,7 @@ The resulting call to cancel_delayed_work_sync passing a uninitialized
 Signed-off-by: Daniel Santos <daniel.santos@pobox.com>
 Reviewed-by: Hou Tao <houtao1@huawei.com>
 Signed-off-by: Boris Brezillon <boris.brezillon@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/jffs2/super.c b/fs/jffs2/super.c
 index 902a7dd10e5c..bb6ae387469f 100644

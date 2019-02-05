@@ -1,4 +1,4 @@
-From 0aaa81377c5a01f686bcdb8c7a6929a7bf330c68 Mon Sep 17 00:00:00 2001
+From cdc261778f3fb462492b1b08fd880b0150909422 Mon Sep 17 00:00:00 2001
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 Date: Fri, 4 Jan 2019 15:55:26 +0100
 Subject: [PATCH] can: gw: ensure DLC boundaries after CAN frame modification
@@ -31,6 +31,7 @@ Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 Cc: linux-stable <stable@vger.kernel.org> # >= v3.2
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/can/gw.c b/net/can/gw.c
 index faa3da88a127..53859346dc9a 100644

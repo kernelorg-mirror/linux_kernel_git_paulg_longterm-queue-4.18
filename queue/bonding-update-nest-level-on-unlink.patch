@@ -1,4 +1,4 @@
-From 001e465f09a18857443489a57e74314a3368c805 Mon Sep 17 00:00:00 2001
+From 008312c04060cf232018e5cc2e489144f3cef14d Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Tue, 8 Jan 2019 12:32:42 -0500
 Subject: [PATCH] bonding: update nest level on unlink
@@ -71,12 +71,13 @@ Fixes: 7e2556e40026 ("bonding: avoid lockdep confusion in bond_get_stats()")
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index a9d597f28023..485462d3087f 100644
+index 29661d45c6d0..4c0b8bae27b1 100644
 --- a/drivers/net/bonding/bond_main.c
 +++ b/drivers/net/bonding/bond_main.c
-@@ -1963,6 +1963,9 @@ static int __bond_release_one(struct net_device *bond_dev,
+@@ -1954,6 +1954,9 @@ static int __bond_release_one(struct net_device *bond_dev,
  	if (!bond_has_slaves(bond)) {
  		bond_set_carrier(bond);
  		eth_hw_addr_random(bond_dev);

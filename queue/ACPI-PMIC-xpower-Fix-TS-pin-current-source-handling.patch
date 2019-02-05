@@ -1,4 +1,4 @@
-From 2b531d71595d2b5b12782a49b23c335869e2621e Mon Sep 17 00:00:00 2001
+From 5beca85b28ffdf4a5619d41b9527916974be3244 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Fri, 4 Jan 2019 23:10:54 +0100
 Subject: [PATCH] ACPI / PMIC: xpower: Fix TS-pin current-source handling
@@ -45,12 +45,13 @@ Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Acked-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Cc: 4.14+ <stable@vger.kernel.org> # 4.14+
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/pmic/intel_pmic_xpower.c b/drivers/acpi/pmic/intel_pmic_xpower.c
-index 2579675b7082..e7c0006e6602 100644
+index 316e55174aa9..bb5391f59b8b 100644
 --- a/drivers/acpi/pmic/intel_pmic_xpower.c
 +++ b/drivers/acpi/pmic/intel_pmic_xpower.c
-@@ -20,8 +20,11 @@
+@@ -27,8 +27,11 @@
  #define GPI1_LDO_ON		(3 << 0)
  #define GPI1_LDO_OFF		(4 << 0)
  
@@ -64,7 +65,7 @@ index 2579675b7082..e7c0006e6602 100644
  
  static struct pmic_table power_table[] = {
  	{
-@@ -212,22 +215,44 @@ out:
+@@ -211,22 +214,44 @@ static int intel_xpower_pmic_update_power(struct regmap *regmap, int reg,
   */
  static int intel_xpower_pmic_get_raw_temp(struct regmap *regmap, int reg)
  {

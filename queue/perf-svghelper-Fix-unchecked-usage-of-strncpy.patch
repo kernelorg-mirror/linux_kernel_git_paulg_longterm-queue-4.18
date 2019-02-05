@@ -1,4 +1,4 @@
-From 2f5302533f306d5ee87bd375aef9ca35b91762cb Mon Sep 17 00:00:00 2001
+From 60d45ad027b6378f54e04b21e686d35c68627ef5 Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Thu, 6 Dec 2018 11:29:48 -0300
 Subject: [PATCH] perf svghelper: Fix unchecked usage of strncpy()
@@ -32,6 +32,7 @@ Cc: Arjan van de Ven <arjan@linux.intel.com>
 Fixes: f48d55ce7871 ("perf: Add a SVG helper library file")
 Link: https://lkml.kernel.org/n/tip-xzkoo0gyr56gej39ltivuh9g@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/svghelper.c b/tools/perf/util/svghelper.c
 index 1cbada2dc6be..f735ee038713 100644

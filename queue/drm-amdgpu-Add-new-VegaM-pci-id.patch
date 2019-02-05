@@ -1,4 +1,4 @@
-From f6653a0e0877572c87f6dab5351e7bd6b6b7100c Mon Sep 17 00:00:00 2001
+From be1a0c18dc2bf90a20a985c0b6bfd943344f997b Mon Sep 17 00:00:00 2001
 From: Alex Deucher <alexander.deucher@amd.com>
 Date: Thu, 20 Dec 2018 10:08:46 -0500
 Subject: [PATCH] drm/amdgpu: Add new VegaM pci id
@@ -10,12 +10,13 @@ Add a new pci id.
 Reviewed-by: Leo Liu <leo.liu@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index 90f474f98b6e..e32bb68cc4e7 100644
+index dc3b790069a8..344f8ac816b4 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -865,6 +865,7 @@ static const struct pci_device_id pciidlist[] = {
+@@ -545,6 +545,7 @@ static const struct pci_device_id pciidlist[] = {
  	/* VEGAM */
  	{0x1002, 0x694C, PCI_ANY_ID, PCI_ANY_ID, 0, 0, CHIP_VEGAM},
  	{0x1002, 0x694E, PCI_ANY_ID, PCI_ANY_ID, 0, 0, CHIP_VEGAM},

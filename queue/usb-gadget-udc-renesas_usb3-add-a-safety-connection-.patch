@@ -1,4 +1,4 @@
-From 6ebb5b92089b45ba02892e02146db5639433b7ed Mon Sep 17 00:00:00 2001
+From e7957fbc058b2e85ccfa2eafb33b76749ea41c47 Mon Sep 17 00:00:00 2001
 From: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
 Date: Fri, 9 Nov 2018 20:44:36 +0900
 Subject: [PATCH] usb: gadget: udc: renesas_usb3: add a safety connection way
@@ -27,6 +27,7 @@ is probed, it causes some troubles:
 Reported-by: Kazuya Mizuguchi <kazuya.mizuguchi.ks@renesas.com>
 Signed-off-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/renesas_usb3.c b/drivers/usb/gadget/udc/renesas_usb3.c
 index 104b80c28636..492df470da63 100644

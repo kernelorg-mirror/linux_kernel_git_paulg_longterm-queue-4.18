@@ -1,4 +1,4 @@
-From 2d3b55853b123c177037cf534c5aaa2650310094 Mon Sep 17 00:00:00 2001
+From 3655fcf5d4f7cd8f0931dbe335b121215190ef23 Mon Sep 17 00:00:00 2001
 From: Zhi Chen <zhichen@codeaurora.org>
 Date: Thu, 20 Dec 2018 14:24:43 +0200
 Subject: [PATCH] ath10k: fix peer stats null pointer dereference
@@ -39,9 +39,10 @@ be checked before access.
 Tested: QCA9984 with firmware ver 10.4-3.9.0.1-00005
 Signed-off-by: Zhi Chen <zhichen@codeaurora.org>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ath/ath10k/debugfs_sta.c b/drivers/net/wireless/ath/ath10k/debugfs_sta.c
-index 0f3fd65a459e..4778a455d81a 100644
+index a63c97e2c50c..6f10331e986b 100644
 --- a/drivers/net/wireless/ath/ath10k/debugfs_sta.c
 +++ b/drivers/net/wireless/ath/ath10k/debugfs_sta.c
 @@ -71,7 +71,7 @@ void ath10k_sta_update_rx_tid_stats_ampdu(struct ath10k *ar, u16 peer_id, u8 tid
@@ -54,10 +55,10 @@ index 0f3fd65a459e..4778a455d81a 100644
  
  	arsta = (struct ath10k_sta *)peer->sta->drv_priv;
 diff --git a/drivers/net/wireless/ath/ath10k/htt_rx.c b/drivers/net/wireless/ath/ath10k/htt_rx.c
-index 7bc1c9545e47..f42bac204ef8 100644
+index 4d1cd90d6d27..03d4cc6f35bc 100644
 --- a/drivers/net/wireless/ath/ath10k/htt_rx.c
 +++ b/drivers/net/wireless/ath/ath10k/htt_rx.c
-@@ -3121,7 +3121,7 @@ static void ath10k_htt_fetch_peer_stats(struct ath10k *ar,
+@@ -2589,7 +2589,7 @@ static void ath10k_htt_fetch_peer_stats(struct ath10k *ar,
  	rcu_read_lock();
  	spin_lock_bh(&ar->data_lock);
  	peer = ath10k_peer_find_by_id(ar, peer_id);
@@ -66,7 +67,7 @@ index 7bc1c9545e47..f42bac204ef8 100644
  		ath10k_warn(ar, "Invalid peer id %d peer stats buffer\n",
  			    peer_id);
  		goto out;
-@@ -3174,7 +3174,7 @@ static void ath10k_fetch_10_2_tx_stats(struct ath10k *ar, u8 *data)
+@@ -2642,7 +2642,7 @@ static void ath10k_fetch_10_2_tx_stats(struct ath10k *ar, u8 *data)
  	rcu_read_lock();
  	spin_lock_bh(&ar->data_lock);
  	peer = ath10k_peer_find_by_id(ar, peer_id);

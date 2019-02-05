@@ -1,4 +1,4 @@
-From 8b66fee7f8ee18f9c51260e7a43ab37db5177a05 Mon Sep 17 00:00:00 2001
+From 01edbe168351ede88049f734fd6dd50c437e0035 Mon Sep 17 00:00:00 2001
 From: Ying Xue <ying.xue@windriver.com>
 Date: Mon, 14 Jan 2019 17:22:25 +0800
 Subject: [PATCH] tipc: fix uninit-value in tipc_nl_compat_link_reset_stats
@@ -78,9 +78,10 @@ This is because name string is not validated before it's used.
 Reported-by: syzbot+e01d94b5a4c266be6e4c@syzkaller.appspotmail.com
 Signed-off-by: Ying Xue <ying.xue@windriver.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/netlink_compat.c b/net/tipc/netlink_compat.c
-index 77e4b2418f30..b2b115b22871 100644
+index 82f665728382..0989c9a76ff6 100644
 --- a/net/tipc/netlink_compat.c
 +++ b/net/tipc/netlink_compat.c
 @@ -87,6 +87,11 @@ static int tipc_skb_tailroom(struct sk_buff *skb)
@@ -107,7 +108,7 @@ index 77e4b2418f30..b2b115b22871 100644
  static int __tipc_nl_compat_dumpit(struct tipc_nl_compat_cmd_dump *cmd,
  				   struct tipc_nl_compat_msg *msg,
  				   struct sk_buff *arg)
-@@ -750,6 +760,7 @@ static int tipc_nl_compat_link_reset_stats(struct tipc_nl_compat_cmd_doit *cmd,
+@@ -747,6 +757,7 @@ static int tipc_nl_compat_link_reset_stats(struct tipc_nl_compat_cmd_doit *cmd,
  {
  	char *name;
  	struct nlattr *link;
@@ -115,7 +116,7 @@ index 77e4b2418f30..b2b115b22871 100644
  
  	name = (char *)TLV_DATA(msg->req);
  
-@@ -757,6 +768,10 @@ static int tipc_nl_compat_link_reset_stats(struct tipc_nl_compat_cmd_doit *cmd,
+@@ -754,6 +765,10 @@ static int tipc_nl_compat_link_reset_stats(struct tipc_nl_compat_cmd_doit *cmd,
  	if (!link)
  		return -EMSGSIZE;
  

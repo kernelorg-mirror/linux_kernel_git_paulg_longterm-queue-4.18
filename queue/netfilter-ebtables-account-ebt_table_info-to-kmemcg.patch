@@ -1,4 +1,4 @@
-From e2c8d550a973bb34fc28bc8d0ec996f84562fb8a Mon Sep 17 00:00:00 2001
+From ba1b2ab7208c34ef7f0c69b831ed3c22b5c713ee Mon Sep 17 00:00:00 2001
 From: Shakeel Butt <shakeelb@google.com>
 Date: Wed, 2 Jan 2019 19:14:31 -0800
 Subject: [PATCH] netfilter: ebtables: account ebt_table_info to kmemcg
@@ -25,6 +25,7 @@ Reported-by: syzbot+7713f3aa67be76b1552c@syzkaller.appspotmail.com
 Signed-off-by: Shakeel Butt <shakeelb@google.com>
 Reviewed-by: Kirill Tkhai <ktkhai@virtuozzo.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/bridge/netfilter/ebtables.c b/net/bridge/netfilter/ebtables.c
 index 491828713e0b..5e55cef0cec3 100644

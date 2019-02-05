@@ -1,4 +1,4 @@
-From 0b7959b6257322f7693b08a459c505d4938646f2 Mon Sep 17 00:00:00 2001
+From a478c984d6cfd1fb8ee89defb9ad974d5f07efb1 Mon Sep 17 00:00:00 2001
 From: Stanislav Fomichev <sdf@google.com>
 Date: Mon, 7 Jan 2019 13:38:38 -0800
 Subject: [PATCH] tun: publish tfile after it's fully initialized
@@ -51,12 +51,13 @@ Fixes: 90e33d459407 ("tun: enable napi_gro_frags() for TUN/TAP driver")
 
 Signed-off-by: Stanislav Fomichev <sdf@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index a4fdad475594..18656c4094b3 100644
+index e06a4dec6b08..b63bca3ddd5a 100644
 --- a/drivers/net/tun.c
 +++ b/drivers/net/tun.c
-@@ -856,10 +856,6 @@ static int tun_attach(struct tun_struct *tun, struct file *file,
+@@ -857,10 +857,6 @@ static int tun_attach(struct tun_struct *tun, struct file *file,
  		err = 0;
  	}
  
@@ -67,7 +68,7 @@ index a4fdad475594..18656c4094b3 100644
  	if (tfile->detached) {
  		tun_enable_queue(tfile);
  	} else {
-@@ -876,6 +872,13 @@ static int tun_attach(struct tun_struct *tun, struct file *file,
+@@ -874,6 +870,13 @@ static int tun_attach(struct tun_struct *tun, struct file *file,
  	 * refcnt.
  	 */
  

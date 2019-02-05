@@ -1,4 +1,4 @@
-From 2cbdcb882f97a45f7475c67ac6257bbc16277dfe Mon Sep 17 00:00:00 2001
+From 98eb3824780ab055ef45cdfb9c8338c56f435fbd Mon Sep 17 00:00:00 2001
 From: Ondrej Mosnacek <omosnace@redhat.com>
 Date: Fri, 16 Nov 2018 14:12:02 +0100
 Subject: [PATCH] selinux: always allow mounting submounts
@@ -45,12 +45,13 @@ NFS+httpd and selinux-tesuite.
 Fixes: 93faccbbfa95 ("fs: Better permission checking for submounts")
 Signed-off-by: Ondrej Mosnacek <omosnace@redhat.com>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 7ce683259357..7ce012d9ec51 100644
+index 46ec7be75d4b..ba56af01f4b8 100644
 --- a/security/selinux/hooks.c
 +++ b/security/selinux/hooks.c
-@@ -2934,7 +2934,7 @@ static int selinux_sb_kern_mount(struct super_block *sb, int flags, void *data)
+@@ -2936,7 +2936,7 @@ static int selinux_sb_kern_mount(struct super_block *sb, int flags, void *data)
  		return rc;
  
  	/* Allow all mounts performed by the kernel */

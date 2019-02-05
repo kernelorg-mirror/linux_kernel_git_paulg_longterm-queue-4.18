@@ -1,4 +1,4 @@
-From a1e65038dae5556715ab7bc309b53cceaa14bdf1 Mon Sep 17 00:00:00 2001
+From d5fda666168d13dc1799dc1e94af811bce7cb295 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:13 +0100
 Subject: [PATCH] loop: Move loop_reread_partitions() out of loop_ctl_mutex
@@ -21,6 +21,7 @@ avoid lockdep warning and fix deadlock possibility.
 Reported-by: syzbot <syzbot+4684a000d5abdade83fac55b1e7d1f935ef1936e@syzkaller.appspotmail.com>
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
 index bcbd3825f61a..cfeaaf62b7ad 100644

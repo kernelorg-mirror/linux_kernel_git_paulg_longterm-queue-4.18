@@ -1,4 +1,4 @@
-From 68b5e4326e4b8ac9080835005d8254fed0fb3c56 Mon Sep 17 00:00:00 2001
+From 523746840d5216e730c5fa0e9a9c09eafe89b1e7 Mon Sep 17 00:00:00 2001
 From: Borislav Petkov <bp@suse.de>
 Date: Fri, 9 Nov 2018 23:13:13 +0100
 Subject: [PATCH] x86/mce: Fix -Wmissing-prototypes warnings
@@ -26,6 +26,7 @@ Cc: Yi Wang <wang.yi59@zte.com.cn>
 Cc: Michael Matz <matz@suse.de>
 Cc: x86@kernel.org
 Link: https://lkml.kernel.org/r/alpine.DEB.2.21.1811081633160.1549@nanos.tec.linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/traps.h b/arch/x86/include/asm/traps.h
 index 3de69330e6c5..afbc87206886 100644
@@ -45,7 +46,7 @@ index 3de69330e6c5..afbc87206886 100644
  
  extern void ist_enter(struct pt_regs *regs);
 diff --git a/arch/x86/kernel/cpu/mcheck/mce_amd.c b/arch/x86/kernel/cpu/mcheck/mce_amd.c
-index dd33c357548f..9c8e2daa48cd 100644
+index e12454e21b8a..9f915a8791cc 100644
 --- a/arch/x86/kernel/cpu/mcheck/mce_amd.c
 +++ b/arch/x86/kernel/cpu/mcheck/mce_amd.c
 @@ -23,6 +23,7 @@
@@ -65,7 +66,7 @@ index dd33c357548f..9c8e2daa48cd 100644
  {
  	if (t >= N_SMCA_BANK_TYPES)
  		return NULL;
-@@ -825,7 +826,7 @@ static void __log_error(unsigned int bank, u64 status, u64 addr, u64 misc)
+@@ -824,7 +825,7 @@ static void __log_error(unsigned int bank, u64 status, u64 addr, u64 misc)
  	mce_log(&m);
  }
  

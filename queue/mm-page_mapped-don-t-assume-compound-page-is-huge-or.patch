@@ -1,4 +1,4 @@
-From 8ab88c7169b7fba98812ead6524b9d05bc76cf00 Mon Sep 17 00:00:00 2001
+From 946117412cd896434ef838cdbdb78f3a282fcdd4 Mon Sep 17 00:00:00 2001
 From: Jan Stancek <jstancek@redhat.com>
 Date: Tue, 8 Jan 2019 15:23:28 -0800
 Subject: [PATCH] mm: page_mapped: don't assume compound page is huge or THP
@@ -55,12 +55,13 @@ Reviewed-by: Andrea Arcangeli <aarcange@redhat.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/util.c b/mm/util.c
-index 4df23d64aac7..1ea055138043 100644
+index 3351659200e6..df724b68b9d2 100644
 --- a/mm/util.c
 +++ b/mm/util.c
-@@ -478,7 +478,7 @@ bool page_mapped(struct page *page)
+@@ -475,7 +475,7 @@ bool page_mapped(struct page *page)
  		return true;
  	if (PageHuge(page))
  		return false;

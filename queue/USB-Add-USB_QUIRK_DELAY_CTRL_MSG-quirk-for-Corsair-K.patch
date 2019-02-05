@@ -1,4 +1,4 @@
-From 3483254b89438e60f719937376c5e0ce2bc46761 Mon Sep 17 00:00:00 2001
+From 42c386fb3363914789b4356a5a2b295dc32effc4 Mon Sep 17 00:00:00 2001
 From: Jack Stocker <jackstocker.93@gmail.com>
 Date: Thu, 3 Jan 2019 21:56:53 +0000
 Subject: [PATCH] USB: Add USB_QUIRK_DELAY_CTRL_MSG quirk for Corsair K70 RGB
@@ -19,6 +19,7 @@ Previous K70 RGB patch to add delay-init quirk:
 Signed-off-by: Jack Stocker <jackstocker.93@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
 index 514c5214ddb2..8bc35d53408b 100644

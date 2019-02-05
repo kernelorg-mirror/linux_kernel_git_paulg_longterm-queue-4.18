@@ -1,4 +1,4 @@
-From ad9b2b8e53af61375322e3c7d624acf3a3ef53b0 Mon Sep 17 00:00:00 2001
+From d6b2df42d8608fb48aabb192030bb05b7731e397 Mon Sep 17 00:00:00 2001
 From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Date: Thu, 27 Sep 2018 10:59:20 +0200
 Subject: [PATCH] clk: meson: meson8b: fix incorrect divider mapping in
@@ -72,12 +72,13 @@ Fixes: 251b6fd38bcb9c ("clk: meson: rework meson8b cpu clock")
 Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Signed-off-by: Neil Armstrong <narmstrong@baylibre.com>
 Link: https://lkml.kernel.org/r/20180927085921.24627-2-martin.blumenstingl@googlemail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/meson/meson8b.c b/drivers/clk/meson/meson8b.c
-index 7c737da22a84..badf7a2ae70d 100644
+index 74697e145dde..50060e895e7a 100644
 --- a/drivers/clk/meson/meson8b.c
 +++ b/drivers/clk/meson/meson8b.c
-@@ -580,13 +580,14 @@ static struct clk_fixed_factor meson8b_cpu_div3 = {
+@@ -568,13 +568,14 @@ static struct clk_fixed_factor meson8b_cpu_div3 = {
  };
  
  static const struct clk_div_table cpu_scale_table[] = {

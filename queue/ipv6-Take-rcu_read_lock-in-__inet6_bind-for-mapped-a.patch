@@ -1,4 +1,4 @@
-From 1d65757b48b56d14c0c74893bbfc97a7a54a4887 Mon Sep 17 00:00:00 2001
+From 743781a76509b6326f4be68244d91be07f95cee6 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsahern@gmail.com>
 Date: Sat, 5 Jan 2019 07:35:04 -0800
 Subject: [PATCH] ipv6: Take rcu_read_lock in __inet6_bind for mapped addresses
@@ -11,6 +11,7 @@ holding the rcu lock. Add the calls to rcu_read_lock and rcu_read_unlock.
 Fixes: ec90ad334986 ("ipv6: Consider sk_bound_dev_if when binding a socket to a v4 mapped address")
 Signed-off-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/af_inet6.c b/net/ipv6/af_inet6.c
 index 3ba187591d69..f065eb5683af 100644

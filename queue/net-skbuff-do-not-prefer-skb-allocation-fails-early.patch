@@ -1,4 +1,4 @@
-From f8c468e8537925e0c4607263f498a1b7c0c8982e Mon Sep 17 00:00:00 2001
+From 774370f1e6d912e7bfbf6474bc085746450aa3cb Mon Sep 17 00:00:00 2001
 From: David Rientjes <rientjes@google.com>
 Date: Wed, 2 Jan 2019 13:01:43 -0800
 Subject: [PATCH] net, skbuff: do not prefer skb allocation fails early
@@ -36,12 +36,13 @@ Fixes: dcda9b04713c ("mm, tree wide: replace __GFP_REPEAT by __GFP_RETRY_MAYFAIL
 Signed-off-by: David Rientjes <rientjes@google.com>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 37317ffec146..26d848484912 100644
+index 764a175dff71..ffe1dc026e0c 100644
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
-@@ -5270,7 +5270,6 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
+@@ -5252,7 +5252,6 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
  	unsigned long chunk;
  	struct sk_buff *skb;
  	struct page *page;
@@ -49,7 +50,7 @@ index 37317ffec146..26d848484912 100644
  	int i;
  
  	*errcode = -EMSGSIZE;
-@@ -5280,12 +5279,8 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
+@@ -5262,12 +5261,8 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
  	if (npages > MAX_SKB_FRAGS)
  		return NULL;
  

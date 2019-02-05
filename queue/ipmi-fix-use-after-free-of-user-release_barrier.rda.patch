@@ -1,4 +1,4 @@
-From 77f8269606bf95fcb232ee86f6da80886f1dfae8 Mon Sep 17 00:00:00 2001
+From 3fee169a7162d21bed2f4da7762a4a03dcc198e1 Mon Sep 17 00:00:00 2001
 From: Yang Yingliang <yangyingliang@huawei.com>
 Date: Wed, 16 Jan 2019 13:33:22 +0800
 Subject: [PATCH] ipmi: fix use-after-free of user->release_barrier.rda
@@ -86,12 +86,13 @@ Cc: stable@vger.kernel.org # 4.18
 Signed-off-by: Yang Yingliang <yangyingliang@huawei.com>
 
 Signed-off-by: Corey Minyard <cminyard@mvista.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/ipmi/ipmi_msghandler.c b/drivers/char/ipmi/ipmi_msghandler.c
-index cc5665c47a0e..e43c27ff59b4 100644
+index 7fc9612070a1..a32e573b2d1d 100644
 --- a/drivers/char/ipmi/ipmi_msghandler.c
 +++ b/drivers/char/ipmi/ipmi_msghandler.c
-@@ -1184,6 +1184,7 @@ EXPORT_SYMBOL(ipmi_get_smi_info);
+@@ -1182,6 +1182,7 @@ EXPORT_SYMBOL(ipmi_get_smi_info);
  static void free_user(struct kref *ref)
  {
  	struct ipmi_user *user = container_of(ref, struct ipmi_user, refcount);
@@ -99,7 +100,7 @@ index cc5665c47a0e..e43c27ff59b4 100644
  	kfree(user);
  }
  
-@@ -1260,7 +1261,6 @@ int ipmi_destroy_user(struct ipmi_user *user)
+@@ -1258,7 +1259,6 @@ int ipmi_destroy_user(struct ipmi_user *user)
  {
  	_ipmi_destroy_user(user);
  

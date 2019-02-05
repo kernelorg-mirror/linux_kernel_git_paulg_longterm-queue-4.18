@@ -1,4 +1,4 @@
-From 1bea445b0a022ee126ca328b3705cd4df18ebc14 Mon Sep 17 00:00:00 2001
+From a6e53d6bfc2fda87d796d6804323caa9bb764a07 Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Tue, 8 Jan 2019 06:56:48 +0000
 Subject: [PATCH] crypto: talitos - fix ablkcipher for CONFIG_VMAP_STACK
@@ -50,9 +50,10 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Reviewed-by: Horia Geantă <horia.geanta@nxp.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/talitos.c b/drivers/crypto/talitos.c
-index 54d80e7edb86..f8e2c5c3f4eb 100644
+index 6fc6c0cb2eb6..10618e27c13c 100644
 --- a/drivers/crypto/talitos.c
 +++ b/drivers/crypto/talitos.c
 @@ -1416,12 +1416,15 @@ static struct talitos_edesc *talitos_edesc_alloc(struct device *dev,

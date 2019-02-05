@@ -1,4 +1,4 @@
-From 9c262e530283743c61209f1c0d8092038dceb27e Mon Sep 17 00:00:00 2001
+From 594402bab1d1f3631c2e0758829648c217cd0e90 Mon Sep 17 00:00:00 2001
 From: "Joel Fernandes (Google)" <joel@joelfernandes.org>
 Date: Sat, 3 Nov 2018 16:38:18 -0700
 Subject: [PATCH] pstore/ram: Do not treat empty buffers as valid
@@ -25,6 +25,7 @@ acceptable state.
 Signed-off-by: Joel Fernandes (Google) <joel@joelfernandes.org>
 Co-developed-by: Kees Cook <keescook@chromium.org>
 Signed-off-by: Kees Cook <keescook@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/pstore/ram_core.c b/fs/pstore/ram_core.c
 index 0792595ebcfb..3c777ec80d47 100644

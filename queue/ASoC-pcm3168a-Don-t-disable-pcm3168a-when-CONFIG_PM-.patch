@@ -1,4 +1,4 @@
-From 489db5d941500249583ec6b49fa70e006bd8f632 Mon Sep 17 00:00:00 2001
+From 18d97dd290b83503cbe5f182c14b8ea06215c75b Mon Sep 17 00:00:00 2001
 From: Jiada Wang <jiada_wang@mentor.com>
 Date: Wed, 28 Nov 2018 21:26:12 +0900
 Subject: [PATCH] ASoC: pcm3168a: Don't disable pcm3168a when CONFIG_PM defined
@@ -371,12 +371,13 @@ when CONFIG_PM isn't defined
 
 Signed-off-by: Jiada Wang <jiada_wang@mentor.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/pcm3168a.c b/sound/soc/codecs/pcm3168a.c
-index 52cc950c9fd1..445d025e1409 100644
+index 3356c91f55b0..e3de1ff3b6c2 100644
 --- a/sound/soc/codecs/pcm3168a.c
 +++ b/sound/soc/codecs/pcm3168a.c
-@@ -770,15 +770,22 @@ err_clk:
+@@ -688,15 +688,22 @@ int pcm3168a_probe(struct device *dev, struct regmap *regmap)
  }
  EXPORT_SYMBOL_GPL(pcm3168a_probe);
  
@@ -402,7 +403,7 @@ index 52cc950c9fd1..445d025e1409 100644
  EXPORT_SYMBOL_GPL(pcm3168a_remove);
  
  #ifdef CONFIG_PM
-@@ -833,10 +840,7 @@ static int pcm3168a_rt_suspend(struct device *dev)
+@@ -751,10 +758,7 @@ static int pcm3168a_rt_suspend(struct device *dev)
  
  	regcache_cache_only(pcm3168a->regmap, true);
  

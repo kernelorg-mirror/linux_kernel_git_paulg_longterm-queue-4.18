@@ -1,4 +1,4 @@
-From a214720cbf50cd8c3f76bbb9c3f5c283910e9d33 Mon Sep 17 00:00:00 2001
+From 619ddab79183915ec219d492efff013f2113abf5 Mon Sep 17 00:00:00 2001
 From: YunQiang Su <ysu@wavecomp.com>
 Date: Tue, 8 Jan 2019 13:45:10 +0800
 Subject: [PATCH] Disable MSI also when pcie-octeon.pcie_disable on
@@ -17,6 +17,7 @@ Cc: pburton@wavecomp.com
 Cc: linux-mips@vger.kernel.org
 Cc: aaro.koskinen@iki.fi
 Cc: stable@vger.kernel.org # v3.3+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/pci/msi-octeon.c b/arch/mips/pci/msi-octeon.c
 index 2a5bb849b10e..288b58b00dc8 100644

@@ -1,4 +1,4 @@
-From 91b2b97025097ce7ca7536bc87eba2bf14760fb4 Mon Sep 17 00:00:00 2001
+From 34968573d54d1debb173316d844d56cbdf4921fc Mon Sep 17 00:00:00 2001
 From: Andi Kleen <ak@linux.intel.com>
 Date: Mon, 19 Nov 2018 21:06:35 -0800
 Subject: [PATCH] perf vendor events intel: Fix Load_Miss_Real_Latency on
@@ -39,6 +39,7 @@ Acked-by: Jiri Olsa <jolsa@kernel.org>
 Tested-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 Link: http://lkml.kernel.org/r/20181120050635.4215-1-andi@firstfloor.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/pmu-events/arch/x86/skylake/skl-metrics.json b/tools/perf/pmu-events/arch/x86/skylake/skl-metrics.json
 index 36c903faed0b..71e9737f4614 100644

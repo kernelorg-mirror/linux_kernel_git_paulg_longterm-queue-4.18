@@ -1,4 +1,4 @@
-From 7ccd0791d98531df7cd59e92d55e4f063d48a070 Mon Sep 17 00:00:00 2001
+From 787338a88581a618af9dcc89fcef9c67f49eb044 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:07 +0100
 Subject: [PATCH] loop: Push loop_ctl_mutex down into loop_clr_fd()
@@ -12,12 +12,13 @@ loop_clr_fd().
 
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index eb01a685da4e..d8a7b5da881b 100644
+index 7647dfca3fd5..bcb3a4146c40 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -1027,15 +1027,22 @@ loop_init_xfer(struct loop_device *lo, struct loop_func_table *xfer,
+@@ -1030,15 +1030,22 @@ loop_init_xfer(struct loop_device *lo, struct loop_func_table *xfer,
  
  static int __loop_clr_fd(struct loop_device *lo)
  {
@@ -45,7 +46,7 @@ index eb01a685da4e..d8a7b5da881b 100644
  
  	/* freeze request queue during the transition */
  	blk_mq_freeze_queue(lo->lo_queue);
-@@ -1082,6 +1089,7 @@ static int __loop_clr_fd(struct loop_device *lo)
+@@ -1085,6 +1092,7 @@ static int __loop_clr_fd(struct loop_device *lo)
  	if (!part_shift)
  		lo->lo_disk->flags |= GENHD_FL_NO_PART_SCAN;
  	loop_unprepare_queue(lo);
@@ -53,7 +54,7 @@ index eb01a685da4e..d8a7b5da881b 100644
  	mutex_unlock(&loop_ctl_mutex);
  	/*
  	 * Need not hold loop_ctl_mutex to fput backing file.
-@@ -1089,14 +1097,22 @@ static int __loop_clr_fd(struct loop_device *lo)
+@@ -1092,14 +1100,22 @@ static int __loop_clr_fd(struct loop_device *lo)
  	 * lock dependency possibility warning as fput can take
  	 * bd_mutex which is usually taken before loop_ctl_mutex.
  	 */
@@ -79,7 +80,7 @@ index eb01a685da4e..d8a7b5da881b 100644
  	/*
  	 * If we've explicitly asked to tear down the loop device,
  	 * and it has an elevated reference count, set it for auto-teardown when
-@@ -1113,6 +1129,7 @@ static int loop_clr_fd(struct loop_device *lo)
+@@ -1116,6 +1132,7 @@ static int loop_clr_fd(struct loop_device *lo)
  		return 0;
  	}
  	lo->lo_state = Lo_rundown;
@@ -87,7 +88,7 @@ index eb01a685da4e..d8a7b5da881b 100644
  
  	return __loop_clr_fd(lo);
  }
-@@ -1447,14 +1464,7 @@ static int lo_ioctl(struct block_device *bdev, fmode_t mode,
+@@ -1450,14 +1467,7 @@ static int lo_ioctl(struct block_device *bdev, fmode_t mode,
  		mutex_unlock(&loop_ctl_mutex);
  		break;
  	case LOOP_CLR_FD:
@@ -103,7 +104,7 @@ index eb01a685da4e..d8a7b5da881b 100644
  	case LOOP_SET_STATUS:
  		err = -EPERM;
  		if ((mode & FMODE_WRITE) || capable(CAP_SYS_ADMIN)) {
-@@ -1690,7 +1700,6 @@ out:
+@@ -1692,7 +1702,6 @@ static int lo_open(struct block_device *bdev, fmode_t mode)
  static void lo_release(struct gendisk *disk, fmode_t mode)
  {
  	struct loop_device *lo;
@@ -111,7 +112,7 @@ index eb01a685da4e..d8a7b5da881b 100644
  
  	mutex_lock(&loop_ctl_mutex);
  	lo = disk->private_data;
-@@ -1701,13 +1710,13 @@ static void lo_release(struct gendisk *disk, fmode_t mode)
+@@ -1703,13 +1712,13 @@ static void lo_release(struct gendisk *disk, fmode_t mode)
  		if (lo->lo_state != Lo_bound)
  			goto out_unlock;
  		lo->lo_state = Lo_rundown;

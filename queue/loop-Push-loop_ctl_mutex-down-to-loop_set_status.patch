@@ -1,4 +1,4 @@
-From 550df5fdacff94229cde0ed9b8085155654c1696 Mon Sep 17 00:00:00 2001
+From 467a7bd34a62e97bca5f5d0cca72eceb724340a6 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:09 +0100
 Subject: [PATCH] loop: Push loop_ctl_mutex down to loop_set_status()
@@ -10,12 +10,13 @@ able to call loop_reread_partitions() without loop_ctl_mutex.
 
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index 2e814f8af4df..af79a59732b7 100644
+index 07c13bb86ba4..a600c6c0db6a 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -1141,46 +1141,55 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
+@@ -1144,46 +1144,55 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
  	struct loop_func_table *xfer;
  	kuid_t uid = current_uid();
  
@@ -82,7 +83,7 @@ index 2e814f8af4df..af79a59732b7 100644
  		}
  	}
  
-@@ -1212,7 +1221,7 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
+@@ -1215,7 +1224,7 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
  	/* update dio if lo_offset or transfer is changed */
  	__loop_update_dio(lo, lo->use_dio);
  
@@ -91,7 +92,7 @@ index 2e814f8af4df..af79a59732b7 100644
  	blk_mq_unfreeze_queue(lo->lo_queue);
  
  	if (!err && (info->lo_flags & LO_FLAGS_PARTSCAN) &&
-@@ -1221,6 +1230,8 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
+@@ -1224,6 +1233,8 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
  		lo->lo_disk->flags &= ~GENHD_FL_NO_PART_SCAN;
  		loop_reread_partitions(lo, lo->lo_device);
  	}
@@ -100,7 +101,7 @@ index 2e814f8af4df..af79a59732b7 100644
  
  	return err;
  }
-@@ -1467,12 +1478,8 @@ static int lo_ioctl(struct block_device *bdev, fmode_t mode,
+@@ -1470,12 +1481,8 @@ static int lo_ioctl(struct block_device *bdev, fmode_t mode,
  	case LOOP_SET_STATUS:
  		err = -EPERM;
  		if ((mode & FMODE_WRITE) || capable(CAP_SYS_ADMIN)) {
@@ -113,7 +114,7 @@ index 2e814f8af4df..af79a59732b7 100644
  		}
  		break;
  	case LOOP_GET_STATUS:
-@@ -1480,12 +1487,8 @@ static int lo_ioctl(struct block_device *bdev, fmode_t mode,
+@@ -1483,12 +1490,8 @@ static int lo_ioctl(struct block_device *bdev, fmode_t mode,
  	case LOOP_SET_STATUS64:
  		err = -EPERM;
  		if ((mode & FMODE_WRITE) || capable(CAP_SYS_ADMIN)) {
@@ -126,7 +127,7 @@ index 2e814f8af4df..af79a59732b7 100644
  		}
  		break;
  	case LOOP_GET_STATUS64:
-@@ -1630,12 +1633,8 @@ static int lo_compat_ioctl(struct block_device *bdev, fmode_t mode,
+@@ -1633,12 +1636,8 @@ static int lo_compat_ioctl(struct block_device *bdev, fmode_t mode,
  
  	switch(cmd) {
  	case LOOP_SET_STATUS:

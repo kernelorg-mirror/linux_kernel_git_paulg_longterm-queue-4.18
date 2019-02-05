@@ -1,4 +1,4 @@
-From 6ebec961d59bccf65d08b13fc1ad4e6272a89338 Mon Sep 17 00:00:00 2001
+From 69978a22ea3ac833440a0898660b5a05fbb0fa30 Mon Sep 17 00:00:00 2001
 From: Yi Zeng <yizeng@asrmicro.com>
 Date: Wed, 9 Jan 2019 15:33:07 +0800
 Subject: [PATCH] i2c: dev: prevent adapter retries and timeout being set as
@@ -23,6 +23,7 @@ Signed-off-by: Yi Zeng <yizeng@asrmicro.com>
 [wsa: minor grammar updates to commit message]
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/i2c-dev.c b/drivers/i2c/i2c-dev.c
 index 1aca742fde4a..ccd76c71af09 100644

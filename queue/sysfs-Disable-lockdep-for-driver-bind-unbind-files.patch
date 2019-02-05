@@ -1,4 +1,4 @@
-From 4f4b374332ec0ae9c738ff8ec9bed5cd97ff9adc Mon Sep 17 00:00:00 2001
+From f7d99f5ddd8158a016f5f1840dcc70725a34f85a Mon Sep 17 00:00:00 2001
 From: Daniel Vetter <daniel.vetter@ffwll.ch>
 Date: Wed, 19 Dec 2018 13:39:09 +0100
 Subject: [PATCH] sysfs: Disable lockdep for driver bind/unbind files
@@ -132,9 +132,10 @@ Cc: Vivek Gautam <vivek.gautam@codeaurora.org>
 Cc: Joe Perches <joe@perches.com>
 Signed-off-by: Daniel Vetter <daniel.vetter@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/base/bus.c b/drivers/base/bus.c
-index b886b15cb53b..e06a57936cc9 100644
+index 8bfd27ec73d6..585e2e1c9c8f 100644
 --- a/drivers/base/bus.c
 +++ b/drivers/base/bus.c
 @@ -31,6 +31,9 @@ static struct kset *system_kset;

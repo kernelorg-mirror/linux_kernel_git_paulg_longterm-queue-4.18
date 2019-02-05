@@ -1,4 +1,4 @@
-From c5715b8fabfca0ef85903f8bad2189940ed41cc8 Mon Sep 17 00:00:00 2001
+From b08e5de98ab278821876cc03330692ae5fc2e9d8 Mon Sep 17 00:00:00 2001
 From: Yuchung Cheng <ycheng@google.com>
 Date: Tue, 8 Jan 2019 18:14:28 -0800
 Subject: [PATCH] tcp: change txhash on SYN-data timeout
@@ -19,12 +19,13 @@ after two consecutive SYN timeouts on Fast Open.
 Signed-off-by: Yuchung Cheng <ycheng@google.com>
 Reviewed-by: Neal Cardwell <ncardwell@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp_timer.c b/net/ipv4/tcp_timer.c
-index f87dbc78b6bc..71a29e9c0620 100644
+index 3e078f39a1ca..dedc4b52f10d 100644
 --- a/net/ipv4/tcp_timer.c
 +++ b/net/ipv4/tcp_timer.c
-@@ -226,7 +226,7 @@ static int tcp_write_timeout(struct sock *sk)
+@@ -199,7 +199,7 @@ static int tcp_write_timeout(struct sock *sk)
  	if ((1 << sk->sk_state) & (TCPF_SYN_SENT | TCPF_SYN_RECV)) {
  		if (icsk->icsk_retransmits) {
  			dst_negative_advice(sk);

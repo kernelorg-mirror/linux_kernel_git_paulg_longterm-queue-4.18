@@ -1,4 +1,4 @@
-From ac4ca4b9f4623ba5e1ea7a582f286567c611e027 Mon Sep 17 00:00:00 2001
+From e232a181ec4e2c9af0d312117a815186fa70ae32 Mon Sep 17 00:00:00 2001
 From: Jonathan Hunter <jonathanh@nvidia.com>
 Date: Tue, 13 Nov 2018 08:56:31 +0000
 Subject: [PATCH] mfd: tps6586x: Handle interrupts on suspend
@@ -44,6 +44,7 @@ Reviewed-by: Dmitry Osipenko <digetx@gmail.com>
 Tested-by: Dmitry Osipenko <digetx@gmail.com>
 Acked-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mfd/tps6586x.c b/drivers/mfd/tps6586x.c
 index b89379782741..9c7925ca13cf 100644

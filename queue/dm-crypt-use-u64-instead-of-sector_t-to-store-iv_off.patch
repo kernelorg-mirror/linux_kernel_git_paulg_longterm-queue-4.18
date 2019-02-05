@@ -1,4 +1,4 @@
-From 8d683dcd65c037efc9fb38c696ec9b65b306e573 Mon Sep 17 00:00:00 2001
+From e60ac374b5b7d1de9ae4bd36218e1788302c08c9 Mon Sep 17 00:00:00 2001
 From: AliOS system security <alios_sys_security@linux.alibaba.com>
 Date: Mon, 5 Nov 2018 15:31:42 +0800
 Subject: [PATCH] dm crypt: use u64 instead of sector_t to store iv_offset
@@ -40,9 +40,10 @@ On 64bit system (and on 32bit system with the patch), table and checksum is now 
 Signed-off-by: AliOS system security <alios_sys_security@linux.alibaba.com>
 Tested-and-Reviewed-by: Milan Broz <gmazyland@gmail.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index b8eec515a003..9a4dec0a0f71 100644
+index 3fdec1147221..f22d09ed0d17 100644
 --- a/drivers/md/dm-crypt.c
 +++ b/drivers/md/dm-crypt.c
 @@ -49,7 +49,7 @@ struct convert_context {

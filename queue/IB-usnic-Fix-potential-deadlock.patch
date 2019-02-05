@@ -1,4 +1,4 @@
-From 8036e90f92aae2784b855a0007ae2d8154d28b3c Mon Sep 17 00:00:00 2001
+From d1a8225985970af1ac667edc2d530e3505b6551d Mon Sep 17 00:00:00 2001
 From: Parvi Kaustubhi <pkaustub@cisco.com>
 Date: Tue, 11 Dec 2018 14:15:42 -0800
 Subject: [PATCH] IB/usnic: Fix potential deadlock
@@ -28,12 +28,13 @@ accessed in ib_get_eth_speed(). Hence, the correct order of holding locks
 
 Signed-off-by: Parvi Kaustubhi <pkaustub@cisco.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/usnic/usnic_ib_verbs.c b/drivers/infiniband/hw/usnic/usnic_ib_verbs.c
-index 1b9f69d65111..1d4abef17e38 100644
+index a688a5669168..6420150fa327 100644
 --- a/drivers/infiniband/hw/usnic/usnic_ib_verbs.c
 +++ b/drivers/infiniband/hw/usnic/usnic_ib_verbs.c
-@@ -336,13 +336,16 @@ int usnic_ib_query_port(struct ib_device *ibdev, u8 port,
+@@ -334,13 +334,16 @@ int usnic_ib_query_port(struct ib_device *ibdev, u8 port,
  
  	usnic_dbg("\n");
  

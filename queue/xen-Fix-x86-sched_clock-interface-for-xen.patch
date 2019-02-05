@@ -1,4 +1,4 @@
-From 867cefb4cb1012f42cada1c7d1f35ac8dd276071 Mon Sep 17 00:00:00 2001
+From c99b6dc42fbe68bd1c9dd991d4ac4f35a22a4279 Mon Sep 17 00:00:00 2001
 From: Juergen Gross <jgross@suse.com>
 Date: Mon, 14 Jan 2019 13:44:13 +0100
 Subject: [PATCH] xen: Fix x86 sched_clock() interface for xen
@@ -31,9 +31,10 @@ Reported-by: Hans van Kranenburg <hans.van.kranenburg@mendix.com>
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Tested-by: Hans van Kranenburg <hans.van.kranenburg@mendix.com>
 Signed-off-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/xen/time.c b/arch/x86/xen/time.c
-index 72bf446c3fee..6e29794573b7 100644
+index 090805a0fd51..c6d519d40948 100644
 --- a/arch/x86/xen/time.c
 +++ b/arch/x86/xen/time.c
 @@ -361,8 +361,6 @@ void xen_timer_resume(void)
@@ -83,7 +84,7 @@ index 72bf446c3fee..6e29794573b7 100644
  
  static void xen_setup_vsyscall_time_info(void)
 diff --git a/drivers/xen/events/events_base.c b/drivers/xen/events/events_base.c
-index 93194f3e7540..117e76b2f939 100644
+index e6c1934734b7..fe1f16351f94 100644
 --- a/drivers/xen/events/events_base.c
 +++ b/drivers/xen/events/events_base.c
 @@ -1650,7 +1650,7 @@ void xen_callback_vector(void)

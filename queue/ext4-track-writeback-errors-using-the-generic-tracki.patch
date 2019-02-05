@@ -1,4 +1,4 @@
-From 95cb67138746451cc84cf8e516e14989746e93b0 Mon Sep 17 00:00:00 2001
+From 5a2f77941a0c7e99acca1f3565171370681d5ce1 Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Mon, 31 Dec 2018 00:11:07 -0500
 Subject: [PATCH] ext4: track writeback errors using the generic tracking
@@ -12,6 +12,7 @@ fsync() requests in ext4_sync_file().
 
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/fsync.c b/fs/ext4/fsync.c
 index 87a7ff00ef62..712f00995390 100644

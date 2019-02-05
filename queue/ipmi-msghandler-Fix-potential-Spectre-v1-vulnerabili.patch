@@ -1,4 +1,4 @@
-From 7c712b05531d56adb08f0b6467b75de3b91d2ec1 Mon Sep 17 00:00:00 2001
+From 85a1cfa0f87da945625ce9589761e6fa427be8e3 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Wed, 9 Jan 2019 17:39:06 -0600
 Subject: [PATCH] ipmi: msghandler: Fix potential Spectre v1 vulnerabilities
@@ -29,6 +29,7 @@ completed with a dependent load/store [1].
 Cc: stable@vger.kernel.org
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Signed-off-by: Corey Minyard <cminyard@mvista.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/ipmi/ipmi_msghandler.c b/drivers/char/ipmi/ipmi_msghandler.c
 index a32e573b2d1d..de67f220b7a9 100644

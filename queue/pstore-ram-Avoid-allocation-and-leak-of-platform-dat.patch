@@ -1,4 +1,4 @@
-From 5631e8576a3caf606cdc375f97425a67983b420c Mon Sep 17 00:00:00 2001
+From 73c346d90cafde280eb96961d2c5e0dce6695526 Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Sun, 20 Jan 2019 14:33:34 -0800
 Subject: [PATCH] pstore/ram: Avoid allocation and leak of platform data
@@ -13,12 +13,13 @@ Reported-by: Yue Hu <huyue2@yulong.com>
 Fixes: 35da60941e44 ("pstore/ram: add Device Tree bindings")
 Cc: stable@vger.kernel.org
 Signed-off-by: Kees Cook <keescook@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/pstore/ram.c b/fs/pstore/ram.c
-index 076e26fdc0c0..898c8321b343 100644
+index 03cd59375abe..eb67bb7f04de 100644
 --- a/fs/pstore/ram.c
 +++ b/fs/pstore/ram.c
-@@ -710,18 +710,15 @@ static int ramoops_probe(struct platform_device *pdev)
+@@ -713,18 +713,15 @@ static int ramoops_probe(struct platform_device *pdev)
  {
  	struct device *dev = &pdev->dev;
  	struct ramoops_platform_data *pdata = dev->platform_data;

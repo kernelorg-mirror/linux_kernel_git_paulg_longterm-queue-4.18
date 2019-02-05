@@ -1,4 +1,4 @@
-From 2b08b1f12cd664dc7d5c84ead9ff25ae97ad5491 Mon Sep 17 00:00:00 2001
+From 78863ad77be37a584a697793563223656ad09d69 Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Tue, 25 Dec 2018 00:56:33 -0500
 Subject: [PATCH] ext4: fix a potential fiemap/page fault deadlock w/
@@ -19,6 +19,7 @@ configuration which has the inline_data feature enabled.
 
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
 index 27373d88b5f0..56f6e1782d5f 100644

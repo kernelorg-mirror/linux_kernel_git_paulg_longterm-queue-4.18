@@ -1,4 +1,4 @@
-From 1e4be6d31143ba9fcb35b86c64f5082724cc1adc Mon Sep 17 00:00:00 2001
+From 993b6429f7fbea42f262afe49a3a8b3fca573088 Mon Sep 17 00:00:00 2001
 From: Corey Minyard <cminyard@mvista.com>
 Date: Fri, 16 Nov 2018 09:59:21 -0600
 Subject: [PATCH] ipmi:ssif: Fix handling of multi-part return messages
@@ -15,6 +15,7 @@ data.
 
 Signed-off-by: Corey Minyard <cminyard@mvista.com>
 Cc: stable@vger.kernel.org # 4.4
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/ipmi/ipmi_ssif.c b/drivers/char/ipmi/ipmi_ssif.c
 index e33fefd6ceae..0e83f2c8f6a4 100644

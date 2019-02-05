@@ -1,4 +1,4 @@
-From 7d033c9f6a7fd3821af75620a0257db87c2b552a Mon Sep 17 00:00:00 2001
+From d18f73e500774499fe1c3705856c26b68415f3cf Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Tue, 8 Jan 2019 04:06:14 -0800
 Subject: [PATCH] ipv6: fix kernel-infoleak in ipv6_local_error()
@@ -86,9 +86,10 @@ Data copied to user address 0000000020000000
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
-index c2262a7e2088..ee4a4e54d016 100644
+index 1a892727a952..567cf8c3d4f5 100644
 --- a/net/ipv6/datagram.c
 +++ b/net/ipv6/datagram.c
 @@ -341,6 +341,7 @@ void ipv6_local_error(struct sock *sk, int err, struct flowi6 *fl6, u32 info)

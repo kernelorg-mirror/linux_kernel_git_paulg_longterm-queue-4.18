@@ -1,4 +1,4 @@
-From f7542d817733f461258fd3a47d77da35b2d9fc81 Mon Sep 17 00:00:00 2001
+From 713da227affef26ab83a57883dac7fdebe2368cf Mon Sep 17 00:00:00 2001
 From: Lucas Stach <l.stach@pengutronix.de>
 Date: Thu, 15 Nov 2018 15:30:26 +0100
 Subject: [PATCH] clk: imx6q: reset exclusive gates on init
@@ -16,12 +16,13 @@ state and allow the kernel to provide the proper setup.
 Signed-off-by: Lucas Stach <l.stach@pengutronix.de>
 Reviewed-by: Dong Aisheng <Aisheng.dong@nxp.com>
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/imx/clk-imx6q.c b/drivers/clk/imx/clk-imx6q.c
-index bbe0c60f4d09..59f6a3e087db 100644
+index b9ea7037e193..9059a369ae95 100644
 --- a/drivers/clk/imx/clk-imx6q.c
 +++ b/drivers/clk/imx/clk-imx6q.c
-@@ -508,8 +508,12 @@ static void __init imx6q_clocks_init(struct device_node *ccm_node)
+@@ -515,8 +515,12 @@ static void __init imx6q_clocks_init(struct device_node *ccm_node)
  	 * lvds1_gate and lvds2_gate are pseudo-gates.  Both can be
  	 * independently configured as clock inputs or outputs.  We treat
  	 * the "output_enable" bit as a gate, even though it's really just

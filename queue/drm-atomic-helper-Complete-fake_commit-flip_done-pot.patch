@@ -1,4 +1,4 @@
-From 2de42f79bb21a412f40ade8831eb6fc445cb78a4 Mon Sep 17 00:00:00 2001
+From 87a9e912ae64bff6ef3959d09a4d5c274ca6cc92 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
 Date: Thu, 22 Nov 2018 16:34:11 +0200
 Subject: [PATCH] drm/atomic-helper: Complete fake_commit->flip_done
@@ -43,12 +43,13 @@ Testcase: igt/kms_cursor_legacy/*nonblocking-modeset-vs-cursor-atomic
 Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181122143412.11655-1-ville.syrjala@linux.intel.com
 Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
-index 474b503a73a1..269f1a74de38 100644
+index abca95b970ea..0a80052d98d4 100644
 --- a/drivers/gpu/drm/drm_atomic_helper.c
 +++ b/drivers/gpu/drm/drm_atomic_helper.c
-@@ -1456,6 +1456,9 @@ void drm_atomic_helper_wait_for_flip_done(struct drm_device *dev,
+@@ -1401,6 +1401,9 @@ void drm_atomic_helper_wait_for_flip_done(struct drm_device *dev,
  			DRM_ERROR("[CRTC:%d:%s] flip_done timed out\n",
  				  crtc->base.id, crtc->name);
  	}

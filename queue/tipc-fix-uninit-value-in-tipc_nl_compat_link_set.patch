@@ -1,4 +1,4 @@
-From edf5ff04a45750ac8ce2435974f001dc9cfbf055 Mon Sep 17 00:00:00 2001
+From 1a927cdd4edae61004e5c3834cea4955f3dca1b6 Mon Sep 17 00:00:00 2001
 From: Ying Xue <ying.xue@windriver.com>
 Date: Mon, 14 Jan 2019 17:22:27 +0800
 Subject: [PATCH] tipc: fix uninit-value in tipc_nl_compat_link_set
@@ -49,12 +49,13 @@ This is because lc->name string is not validated before it's used.
 Reported-by: syzbot+d78b8a29241a195aefb8@syzkaller.appspotmail.com
 Signed-off-by: Ying Xue <ying.xue@windriver.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/netlink_compat.c b/net/tipc/netlink_compat.c
-index 68a0b7308936..89e6ae3b3c33 100644
+index 0bd5ecd5eff6..8273d48badb9 100644
 --- a/net/tipc/netlink_compat.c
 +++ b/net/tipc/netlink_compat.c
-@@ -762,9 +762,14 @@ static int tipc_nl_compat_link_set(struct tipc_nl_compat_cmd_doit *cmd,
+@@ -759,9 +759,14 @@ static int tipc_nl_compat_link_set(struct tipc_nl_compat_cmd_doit *cmd,
  	struct tipc_link_config *lc;
  	struct tipc_bearer *bearer;
  	struct tipc_media *media;

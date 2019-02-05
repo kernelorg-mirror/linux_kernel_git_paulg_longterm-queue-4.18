@@ -1,4 +1,4 @@
-From 23aa128bb28d9da69bb1bdb2b70e50128857884a Mon Sep 17 00:00:00 2001
+From 819989cbe04f9f6c7ac6278d50c1d7128afad304 Mon Sep 17 00:00:00 2001
 From: Yu Zhao <yuzhao@google.com>
 Date: Tue, 4 Dec 2018 15:42:53 -0700
 Subject: [PATCH] ASoC: use dma_ops of parent device for acp_audio_dma
@@ -25,12 +25,13 @@ the default dma_ops if struct device doesn't have it set.
 
 Signed-off-by: Yu Zhao <yuzhao@google.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/amd/acp-pcm-dma.c b/sound/soc/amd/acp-pcm-dma.c
-index fd3db4c37882..f4011bebc7ec 100644
+index 90df61d263b8..b232149c0770 100644
 --- a/sound/soc/amd/acp-pcm-dma.c
 +++ b/sound/soc/amd/acp-pcm-dma.c
-@@ -1146,18 +1146,21 @@ static int acp_dma_new(struct snd_soc_pcm_runtime *rtd)
+@@ -1047,18 +1047,21 @@ static int acp_dma_new(struct snd_soc_pcm_runtime *rtd)
  	struct snd_soc_component *component = snd_soc_rtdcom_lookup(rtd,
  								    DRV_NAME);
  	struct audio_drv_data *adata = dev_get_drvdata(component->dev);

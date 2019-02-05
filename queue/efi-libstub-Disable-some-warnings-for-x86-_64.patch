@@ -1,4 +1,4 @@
-From 04681dea510b5c31ec52bee7f1c2ac02d48cb75a Mon Sep 17 00:00:00 2001
+From e06a3aac0ac24ea09a9450da9de26daebdccc9eb Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Thu, 29 Nov 2018 18:12:26 +0100
 Subject: [PATCH] efi/libstub: Disable some warnings for x86{,_64}
@@ -50,6 +50,7 @@ Cc: linux-efi@vger.kernel.org
 Link: http://lkml.kernel.org/r/20181129171230.18699-8-ard.biesheuvel@linaro.org
 Link: https://github.com/ClangBuiltLinux/linux/issues/112
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/firmware/efi/libstub/Makefile b/drivers/firmware/efi/libstub/Makefile
 index 91339d13f2a1..435ec56b7b9d 100644

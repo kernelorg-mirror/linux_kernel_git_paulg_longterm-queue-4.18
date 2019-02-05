@@ -1,4 +1,4 @@
-From 26d92e951fe0a44ee4aec157cabb65a818cc8151 Mon Sep 17 00:00:00 2001
+From c39563a1f2616cd17789c22f944f9c339629b3e6 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Sat, 5 Jan 2019 23:45:26 -0800
 Subject: [PATCH] smc: move unhash as early as possible in smc_release()
@@ -17,12 +17,13 @@ Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Reported-by: syzbot+0bf2e01269f1274b4b03@syzkaller.appspotmail.com
 Reported-by: syzbot+e3132895630f957306bc@syzkaller.appspotmail.com
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-index c4da4a78d369..c4e56602e0c6 100644
+index fa55eee51600..38979999f94b 100644
 --- a/net/smc/af_smc.c
 +++ b/net/smc/af_smc.c
-@@ -146,6 +146,9 @@ static int smc_release(struct socket *sock)
+@@ -142,6 +142,9 @@ static int smc_release(struct socket *sock)
  		sock_set_flag(sk, SOCK_DEAD);
  		sk->sk_shutdown |= SHUTDOWN_MASK;
  	}
@@ -32,7 +33,7 @@ index c4da4a78d369..c4e56602e0c6 100644
  	if (smc->clcsock) {
  		if (smc->use_fallback && sk->sk_state == SMC_LISTEN) {
  			/* wake up clcsock accept */
-@@ -170,7 +173,6 @@ static int smc_release(struct socket *sock)
+@@ -166,7 +169,6 @@ static int smc_release(struct socket *sock)
  		smc_conn_free(&smc->conn);
  	release_sock(sk);
  

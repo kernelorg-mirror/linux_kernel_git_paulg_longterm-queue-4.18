@@ -1,4 +1,4 @@
-From 8d4a862276a9c30a269d368d324fb56529e6d5fd Mon Sep 17 00:00:00 2001
+From 855c1e260373a35520eba862d149bedfc59e265f Mon Sep 17 00:00:00 2001
 From: Breno Leitao <leitao@debian.org>
 Date: Thu, 8 Nov 2018 15:12:42 -0200
 Subject: [PATCH] powerpc/xmon: Fix invocation inside lock region
@@ -24,12 +24,13 @@ being held or not.
 Signed-off-by: Breno Leitao <leitao@debian.org>
 Reviewed-by: Thiago Jung Bauermann <bauerman@linux.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/xmon/xmon.c b/arch/powerpc/xmon/xmon.c
-index 1e718431ac1c..1f943e884e85 100644
+index 196978733e64..a6b9b59f66dd 100644
 --- a/arch/powerpc/xmon/xmon.c
 +++ b/arch/powerpc/xmon/xmon.c
-@@ -75,6 +75,9 @@ static int xmon_gate;
+@@ -74,6 +74,9 @@ static int xmon_gate;
  #define xmon_owner 0
  #endif /* CONFIG_SMP */
  
@@ -39,7 +40,7 @@ index 1e718431ac1c..1f943e884e85 100644
  static unsigned long in_xmon __read_mostly = 0;
  static int xmon_on = IS_ENABLED(CONFIG_XMON_DEFAULT);
  
-@@ -358,7 +361,6 @@ static inline void disable_surveillance(void)
+@@ -356,7 +359,6 @@ static inline void disable_surveillance(void)
  #ifdef CONFIG_PPC_PSERIES
  	/* Since this can't be a module, args should end up below 4GB. */
  	static struct rtas_args args;
@@ -47,7 +48,7 @@ index 1e718431ac1c..1f943e884e85 100644
  
  	/*
  	 * At this point we have got all the cpus we can into
-@@ -367,11 +369,11 @@ static inline void disable_surveillance(void)
+@@ -365,11 +367,11 @@ static inline void disable_surveillance(void)
  	 * If we did try to take rtas.lock there would be a
  	 * real possibility of deadlock.
  	 */
@@ -62,7 +63,7 @@ index 1e718431ac1c..1f943e884e85 100644
  
  #endif /* CONFIG_PPC_PSERIES */
  }
-@@ -3688,6 +3690,14 @@ static void xmon_init(int enable)
+@@ -3642,6 +3644,14 @@ static void xmon_init(int enable)
  		__debugger_iabr_match = xmon_iabr_match;
  		__debugger_break_match = xmon_break_match;
  		__debugger_fault_handler = xmon_fault_handler;

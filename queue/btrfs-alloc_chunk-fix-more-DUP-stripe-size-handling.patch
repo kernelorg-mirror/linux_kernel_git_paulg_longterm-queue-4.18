@@ -1,4 +1,4 @@
-From baf92114c7e6dd6124aa3d506e4bc4b694da3bc3 Mon Sep 17 00:00:00 2001
+From 5a990e0c87268c1ca82d4ed23515af03e9eab8d4 Mon Sep 17 00:00:00 2001
 From: Hans van Kranenburg <hans.van.kranenburg@mendix.com>
 Date: Thu, 4 Oct 2018 23:24:40 +0200
 Subject: [PATCH] btrfs: alloc_chunk: fix more DUP stripe size handling
@@ -54,12 +54,13 @@ destroyed, so the duplicated calculation is not needed any more.
 
 Signed-off-by: Hans van Kranenburg <hans.van.kranenburg@mendix.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 8c5ae9943d69..252cc2ef98ee 100644
+index b3ffeac96931..a737e6048840 100644
 --- a/fs/btrfs/volumes.c
 +++ b/fs/btrfs/volumes.c
-@@ -4794,19 +4794,17 @@ static int __btrfs_alloc_chunk(struct btrfs_trans_handle *trans,
+@@ -4861,19 +4861,17 @@ static int __btrfs_alloc_chunk(struct btrfs_trans_handle *trans,
  	/*
  	 * Use the number of data stripes to figure out how big this chunk
  	 * is really going to be in terms of logical address space,

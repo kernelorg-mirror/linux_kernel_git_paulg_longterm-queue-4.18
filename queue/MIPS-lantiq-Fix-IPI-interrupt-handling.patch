@@ -1,4 +1,4 @@
-From 2b4dba55b04b212a7fd1f0395b41d79ee3a9801b Mon Sep 17 00:00:00 2001
+From 814d424e590b066927e580a02f891101cea53674 Mon Sep 17 00:00:00 2001
 From: Hauke Mehrtens <hauke@hauke-m.de>
 Date: Sun, 6 Jan 2019 19:44:11 +0100
 Subject: [PATCH] MIPS: lantiq: Fix IPI interrupt handling
@@ -32,6 +32,7 @@ Cc: ralf@linux-mips.org
 Cc: john@phrozen.org
 Cc: linux-mips@linux-mips.org
 Cc: linux-mips@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/lantiq/irq.c b/arch/mips/lantiq/irq.c
 index f0bc3312ed11..c4ef1c31e0c4 100644

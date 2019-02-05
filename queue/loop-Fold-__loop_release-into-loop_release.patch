@@ -1,4 +1,4 @@
-From 967d1dc144b50ad005e5eecdfadfbcfb399ffff6 Mon Sep 17 00:00:00 2001
+From bc5c9beec291b569f73da69d0113eea7ad496515 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:03 +0100
 Subject: [PATCH] loop: Fold __loop_release into loop_release
@@ -11,12 +11,13 @@ loop_index_mutex more obvious.
 
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index 63008e879771..3de2cd94225a 100644
+index 783ff1e88d2d..b82935936883 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -1641,12 +1641,15 @@ out:
+@@ -1643,12 +1643,15 @@ static int lo_open(struct block_device *bdev, fmode_t mode)
  	return err;
  }
  
@@ -34,7 +35,7 @@ index 63008e879771..3de2cd94225a 100644
  
  	mutex_lock(&loop_ctl_mutex);
  	if (lo->lo_flags & LO_FLAGS_AUTOCLEAR) {
-@@ -1656,7 +1659,7 @@ static void __lo_release(struct loop_device *lo)
+@@ -1658,7 +1661,7 @@ static void __lo_release(struct loop_device *lo)
  		 */
  		err = loop_clr_fd(lo);
  		if (!err)
@@ -43,7 +44,7 @@ index 63008e879771..3de2cd94225a 100644
  	} else if (lo->lo_state == Lo_bound) {
  		/*
  		 * Otherwise keep thread (if running) and config,
-@@ -1667,12 +1670,7 @@ static void __lo_release(struct loop_device *lo)
+@@ -1669,12 +1672,7 @@ static void __lo_release(struct loop_device *lo)
  	}
  
  	mutex_unlock(&loop_ctl_mutex);

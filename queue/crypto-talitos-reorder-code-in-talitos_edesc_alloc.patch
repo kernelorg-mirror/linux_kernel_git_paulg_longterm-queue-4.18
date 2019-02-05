@@ -1,4 +1,4 @@
-From c56c2e173773097a248fd3bace91ac8f6fc5386d Mon Sep 17 00:00:00 2001
+From e5110523f0931b30f32fb7029aaa286229ec6109 Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Tue, 8 Jan 2019 06:56:46 +0000
 Subject: [PATCH] crypto: talitos - reorder code in talitos_edesc_alloc()
@@ -15,9 +15,10 @@ Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Reviewed-by: Horia Geantă <horia.geanta@nxp.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/talitos.c b/drivers/crypto/talitos.c
-index 45e20707cef8..54d80e7edb86 100644
+index cf14f099ce4a..6fc6c0cb2eb6 100644
 --- a/drivers/crypto/talitos.c
 +++ b/drivers/crypto/talitos.c
 @@ -1361,23 +1361,18 @@ static struct talitos_edesc *talitos_edesc_alloc(struct device *dev,

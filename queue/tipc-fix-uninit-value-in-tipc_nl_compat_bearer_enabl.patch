@@ -1,4 +1,4 @@
-From 0762216c0ad2a2fccd63890648eca491f2c83d9a Mon Sep 17 00:00:00 2001
+From e3f4de40921355822b002bfdcbcb744515eebb28 Mon Sep 17 00:00:00 2001
 From: Ying Xue <ying.xue@windriver.com>
 Date: Mon, 14 Jan 2019 17:22:26 +0800
 Subject: [PATCH] tipc: fix uninit-value in tipc_nl_compat_bearer_enable
@@ -81,12 +81,13 @@ tipc_nl_compat_bearer_set()
 Reported-by: syzbot+b33d5cae0efd35dbfe77@syzkaller.appspotmail.com
 Signed-off-by: Ying Xue <ying.xue@windriver.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/netlink_compat.c b/net/tipc/netlink_compat.c
-index b2b115b22871..68a0b7308936 100644
+index 0989c9a76ff6..0bd5ecd5eff6 100644
 --- a/net/tipc/netlink_compat.c
 +++ b/net/tipc/netlink_compat.c
-@@ -389,6 +389,7 @@ static int tipc_nl_compat_bearer_enable(struct tipc_nl_compat_cmd_doit *cmd,
+@@ -386,6 +386,7 @@ static int tipc_nl_compat_bearer_enable(struct tipc_nl_compat_cmd_doit *cmd,
  	struct nlattr *prop;
  	struct nlattr *bearer;
  	struct tipc_bearer_config *b;
@@ -94,7 +95,7 @@ index b2b115b22871..68a0b7308936 100644
  
  	b = (struct tipc_bearer_config *)TLV_DATA(msg->req);
  
-@@ -396,6 +397,10 @@ static int tipc_nl_compat_bearer_enable(struct tipc_nl_compat_cmd_doit *cmd,
+@@ -393,6 +394,10 @@ static int tipc_nl_compat_bearer_enable(struct tipc_nl_compat_cmd_doit *cmd,
  	if (!bearer)
  		return -EMSGSIZE;
  
@@ -105,7 +106,7 @@ index b2b115b22871..68a0b7308936 100644
  	if (nla_put_string(skb, TIPC_NLA_BEARER_NAME, b->name))
  		return -EMSGSIZE;
  
-@@ -421,6 +426,7 @@ static int tipc_nl_compat_bearer_disable(struct tipc_nl_compat_cmd_doit *cmd,
+@@ -418,6 +423,7 @@ static int tipc_nl_compat_bearer_disable(struct tipc_nl_compat_cmd_doit *cmd,
  {
  	char *name;
  	struct nlattr *bearer;
@@ -113,7 +114,7 @@ index b2b115b22871..68a0b7308936 100644
  
  	name = (char *)TLV_DATA(msg->req);
  
-@@ -428,6 +434,10 @@ static int tipc_nl_compat_bearer_disable(struct tipc_nl_compat_cmd_doit *cmd,
+@@ -425,6 +431,10 @@ static int tipc_nl_compat_bearer_disable(struct tipc_nl_compat_cmd_doit *cmd,
  	if (!bearer)
  		return -EMSGSIZE;
  
@@ -124,7 +125,7 @@ index b2b115b22871..68a0b7308936 100644
  	if (nla_put_string(skb, TIPC_NLA_BEARER_NAME, name))
  		return -EMSGSIZE;
  
-@@ -488,6 +498,7 @@ static int tipc_nl_compat_link_stat_dump(struct tipc_nl_compat_msg *msg,
+@@ -485,6 +495,7 @@ static int tipc_nl_compat_link_stat_dump(struct tipc_nl_compat_msg *msg,
  	struct nlattr *prop[TIPC_NLA_PROP_MAX + 1];
  	struct nlattr *stats[TIPC_NLA_STATS_MAX + 1];
  	int err;
@@ -132,7 +133,7 @@ index b2b115b22871..68a0b7308936 100644
  
  	if (!attrs[TIPC_NLA_LINK])
  		return -EINVAL;
-@@ -514,6 +525,11 @@ static int tipc_nl_compat_link_stat_dump(struct tipc_nl_compat_msg *msg,
+@@ -511,6 +522,11 @@ static int tipc_nl_compat_link_stat_dump(struct tipc_nl_compat_msg *msg,
  		return err;
  
  	name = (char *)TLV_DATA(msg->req);
@@ -144,7 +145,7 @@ index b2b115b22871..68a0b7308936 100644
  	if (strcmp(name, nla_data(link[TIPC_NLA_LINK_NAME])) != 0)
  		return 0;
  
-@@ -654,6 +670,7 @@ static int tipc_nl_compat_media_set(struct sk_buff *skb,
+@@ -651,6 +667,7 @@ static int tipc_nl_compat_media_set(struct sk_buff *skb,
  	struct nlattr *prop;
  	struct nlattr *media;
  	struct tipc_link_config *lc;
@@ -152,7 +153,7 @@ index b2b115b22871..68a0b7308936 100644
  
  	lc = (struct tipc_link_config *)TLV_DATA(msg->req);
  
-@@ -661,6 +678,10 @@ static int tipc_nl_compat_media_set(struct sk_buff *skb,
+@@ -658,6 +675,10 @@ static int tipc_nl_compat_media_set(struct sk_buff *skb,
  	if (!media)
  		return -EMSGSIZE;
  
@@ -163,7 +164,7 @@ index b2b115b22871..68a0b7308936 100644
  	if (nla_put_string(skb, TIPC_NLA_MEDIA_NAME, lc->name))
  		return -EMSGSIZE;
  
-@@ -681,6 +702,7 @@ static int tipc_nl_compat_bearer_set(struct sk_buff *skb,
+@@ -678,6 +699,7 @@ static int tipc_nl_compat_bearer_set(struct sk_buff *skb,
  	struct nlattr *prop;
  	struct nlattr *bearer;
  	struct tipc_link_config *lc;
@@ -171,7 +172,7 @@ index b2b115b22871..68a0b7308936 100644
  
  	lc = (struct tipc_link_config *)TLV_DATA(msg->req);
  
-@@ -688,6 +710,10 @@ static int tipc_nl_compat_bearer_set(struct sk_buff *skb,
+@@ -685,6 +707,10 @@ static int tipc_nl_compat_bearer_set(struct sk_buff *skb,
  	if (!bearer)
  		return -EMSGSIZE;
  

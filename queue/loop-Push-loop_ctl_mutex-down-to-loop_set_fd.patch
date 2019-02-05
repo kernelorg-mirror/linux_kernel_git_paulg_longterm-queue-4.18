@@ -1,4 +1,4 @@
-From 757ecf40b7e029529768eb5f9562d5eeb3002106 Mon Sep 17 00:00:00 2001
+From 419b7d70a1ecdc28142515ab723e54ef8f95ee85 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:10 +0100
 Subject: [PATCH] loop: Push loop_ctl_mutex down to loop_set_fd()
@@ -10,12 +10,13 @@ call loop_reread_partitions() without lo_ctl_mutex.
 
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index af79a59732b7..161e2a08f2e8 100644
+index a600c6c0db6a..61c4c42302e7 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -918,13 +918,17 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
+@@ -921,13 +921,17 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
  	if (!file)
  		goto out;
  
@@ -35,7 +36,7 @@ index af79a59732b7..161e2a08f2e8 100644
  
  	mapping = file->f_mapping;
  	inode = mapping->host;
-@@ -936,10 +940,10 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
+@@ -939,10 +943,10 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
  	error = -EFBIG;
  	size = get_loop_size(lo, file);
  	if ((loff_t)(sector_t)size != size)
@@ -48,7 +49,7 @@ index af79a59732b7..161e2a08f2e8 100644
  
  	error = 0;
  
-@@ -978,11 +982,14 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
+@@ -981,11 +985,14 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
  	 * put /dev/loopXX inode. Later in __loop_clr_fd() we bdput(bdev).
  	 */
  	bdgrab(bdev);
@@ -65,7 +66,7 @@ index af79a59732b7..161e2a08f2e8 100644
  	/* This is safe: open() is still holding a reference. */
  	module_put(THIS_MODULE);
  	return error;
-@@ -1460,12 +1467,7 @@ static int lo_ioctl(struct block_device *bdev, fmode_t mode,
+@@ -1463,12 +1470,7 @@ static int lo_ioctl(struct block_device *bdev, fmode_t mode,
  
  	switch (cmd) {
  	case LOOP_SET_FD:

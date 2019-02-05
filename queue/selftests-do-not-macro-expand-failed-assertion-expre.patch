@@ -1,4 +1,4 @@
-From b708a3cc9600390ccaa2b68a88087dd265154b2b Mon Sep 17 00:00:00 2001
+From b3b32f35f9f8d2b487e1c7ee94a55f7b7133d21a Mon Sep 17 00:00:00 2001
 From: "Dmitry V. Levin" <ldv@altlinux.org>
 Date: Mon, 10 Dec 2018 02:00:47 +0300
 Subject: [PATCH] selftests: do not macro-expand failed assertion expressions
@@ -47,6 +47,7 @@ Cc: linux-kselftest@vger.kernel.org
 Signed-off-by: Dmitry V. Levin <ldv@altlinux.org>
 Acked-by: Kees Cook <keescook@chromium.org>
 Signed-off-by: Shuah Khan <shuah@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/kselftest_harness.h b/tools/testing/selftests/kselftest_harness.h
 index 6ae3730c4ee3..76d654ef3234 100644

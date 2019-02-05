@@ -1,4 +1,4 @@
-From 0a42e99b58a208839626465af194cfe640ef9493 Mon Sep 17 00:00:00 2001
+From 5914fa9c5d6bb40a91f3ce932ce8c5be3267d55c Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:04 +0100
 Subject: [PATCH] loop: Get rid of loop_index_mutex
@@ -11,9 +11,10 @@ complicates the locking.
 
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index 3de2cd94225a..dcdc96f4d2d4 100644
+index b82935936883..cc6f2b32e85d 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
 @@ -83,7 +83,6 @@
@@ -24,7 +25,7 @@ index 3de2cd94225a..dcdc96f4d2d4 100644
  static DEFINE_MUTEX(loop_ctl_mutex);
  
  static int max_part;
-@@ -1626,9 +1625,11 @@ static int lo_compat_ioctl(struct block_device *bdev, fmode_t mode,
+@@ -1628,9 +1627,11 @@ static int lo_compat_ioctl(struct block_device *bdev, fmode_t mode,
  static int lo_open(struct block_device *bdev, fmode_t mode)
  {
  	struct loop_device *lo;
@@ -38,7 +39,7 @@ index 3de2cd94225a..dcdc96f4d2d4 100644
  	lo = bdev->bd_disk->private_data;
  	if (!lo) {
  		err = -ENXIO;
-@@ -1637,7 +1638,7 @@ static int lo_open(struct block_device *bdev, fmode_t mode)
+@@ -1639,7 +1640,7 @@ static int lo_open(struct block_device *bdev, fmode_t mode)
  
  	atomic_inc(&lo->lo_refcnt);
  out:
@@ -47,7 +48,7 @@ index 3de2cd94225a..dcdc96f4d2d4 100644
  	return err;
  }
  
-@@ -1646,12 +1647,11 @@ static void lo_release(struct gendisk *disk, fmode_t mode)
+@@ -1648,12 +1649,11 @@ static void lo_release(struct gendisk *disk, fmode_t mode)
  	struct loop_device *lo;
  	int err;
  
@@ -62,7 +63,7 @@ index 3de2cd94225a..dcdc96f4d2d4 100644
  	if (lo->lo_flags & LO_FLAGS_AUTOCLEAR) {
  		/*
  		 * In autoclear mode, stop the loop thread
-@@ -1659,7 +1659,7 @@ static void lo_release(struct gendisk *disk, fmode_t mode)
+@@ -1661,7 +1661,7 @@ static void lo_release(struct gendisk *disk, fmode_t mode)
  		 */
  		err = loop_clr_fd(lo);
  		if (!err)
@@ -71,7 +72,7 @@ index 3de2cd94225a..dcdc96f4d2d4 100644
  	} else if (lo->lo_state == Lo_bound) {
  		/*
  		 * Otherwise keep thread (if running) and config,
-@@ -1669,9 +1669,8 @@ static void lo_release(struct gendisk *disk, fmode_t mode)
+@@ -1671,9 +1671,8 @@ static void lo_release(struct gendisk *disk, fmode_t mode)
  		blk_mq_unfreeze_queue(lo->lo_queue);
  	}
  
@@ -82,7 +83,7 @@ index 3de2cd94225a..dcdc96f4d2d4 100644
  }
  
  static const struct block_device_operations lo_fops = {
-@@ -1972,7 +1971,7 @@ static struct kobject *loop_probe(dev_t dev, int *part, void *data)
+@@ -1974,7 +1973,7 @@ static struct kobject *loop_probe(dev_t dev, int *part, void *data)
  	struct kobject *kobj;
  	int err;
  
@@ -91,7 +92,7 @@ index 3de2cd94225a..dcdc96f4d2d4 100644
  	err = loop_lookup(&lo, MINOR(dev) >> part_shift);
  	if (err < 0)
  		err = loop_add(&lo, MINOR(dev) >> part_shift);
-@@ -1980,7 +1979,7 @@ static struct kobject *loop_probe(dev_t dev, int *part, void *data)
+@@ -1982,7 +1981,7 @@ static struct kobject *loop_probe(dev_t dev, int *part, void *data)
  		kobj = NULL;
  	else
  		kobj = get_disk_and_module(lo->lo_disk);
@@ -100,7 +101,7 @@ index 3de2cd94225a..dcdc96f4d2d4 100644
  
  	*part = 0;
  	return kobj;
-@@ -1990,9 +1989,13 @@ static long loop_control_ioctl(struct file *file, unsigned int cmd,
+@@ -1992,9 +1991,13 @@ static long loop_control_ioctl(struct file *file, unsigned int cmd,
  			       unsigned long parm)
  {
  	struct loop_device *lo;
@@ -116,7 +117,7 @@ index 3de2cd94225a..dcdc96f4d2d4 100644
  	switch (cmd) {
  	case LOOP_CTL_ADD:
  		ret = loop_lookup(&lo, parm);
-@@ -2006,9 +2009,6 @@ static long loop_control_ioctl(struct file *file, unsigned int cmd,
+@@ -2008,9 +2011,6 @@ static long loop_control_ioctl(struct file *file, unsigned int cmd,
  		ret = loop_lookup(&lo, parm);
  		if (ret < 0)
  			break;
@@ -126,7 +127,7 @@ index 3de2cd94225a..dcdc96f4d2d4 100644
  		if (lo->lo_state != Lo_unbound) {
  			ret = -EBUSY;
  			mutex_unlock(&loop_ctl_mutex);
-@@ -2020,7 +2020,6 @@ static long loop_control_ioctl(struct file *file, unsigned int cmd,
+@@ -2022,7 +2022,6 @@ static long loop_control_ioctl(struct file *file, unsigned int cmd,
  			break;
  		}
  		lo->lo_disk->private_data = NULL;
@@ -134,7 +135,7 @@ index 3de2cd94225a..dcdc96f4d2d4 100644
  		idr_remove(&loop_index_idr, lo->lo_number);
  		loop_remove(lo);
  		break;
-@@ -2030,7 +2029,7 @@ static long loop_control_ioctl(struct file *file, unsigned int cmd,
+@@ -2032,7 +2031,7 @@ static long loop_control_ioctl(struct file *file, unsigned int cmd,
  			break;
  		ret = loop_add(&lo, -1);
  	}
@@ -143,7 +144,7 @@ index 3de2cd94225a..dcdc96f4d2d4 100644
  
  	return ret;
  }
-@@ -2114,10 +2113,10 @@ static int __init loop_init(void)
+@@ -2116,10 +2115,10 @@ static int __init loop_init(void)
  				  THIS_MODULE, loop_probe, NULL, NULL);
  
  	/* pre-create number of devices given by config or max_loop */

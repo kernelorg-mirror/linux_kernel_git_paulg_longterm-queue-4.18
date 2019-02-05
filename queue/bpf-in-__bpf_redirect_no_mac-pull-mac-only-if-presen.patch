@@ -1,4 +1,4 @@
-From e7c87bd6cc4ec7b0ac1ed0a88a58f8206c577488 Mon Sep 17 00:00:00 2001
+From 619d92100a89f492e87ceff17e9bb66f9b10264f Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Tue, 15 Jan 2019 20:19:22 -0500
 Subject: [PATCH] bpf: in __bpf_redirect_no_mac pull mac only if present
@@ -62,12 +62,13 @@ Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Acked-by: Martin KaFai Lau <kafai@fb.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/filter.c b/net/core/filter.c
-index dab10d21cae8..7559d6835ecb 100644
+index 0b2bd7d3220f..d7ca58e22e0d 100644
 --- a/net/core/filter.c
 +++ b/net/core/filter.c
-@@ -2020,18 +2020,19 @@ static inline int __bpf_tx_skb(struct net_device *dev, struct sk_buff *skb)
+@@ -2001,18 +2001,19 @@ static inline int __bpf_tx_skb(struct net_device *dev, struct sk_buff *skb)
  static int __bpf_redirect_no_mac(struct sk_buff *skb, struct net_device *dev,
  				 u32 flags)
  {
@@ -98,10 +99,10 @@ index dab10d21cae8..7559d6835ecb 100644
  	skb_reset_mac_len(skb);
  	return flags & BPF_F_INGRESS ?
 diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
-index 3e85437f7106..a648568c5e8f 100644
+index e45098593dc0..680782c53225 100644
 --- a/net/core/lwt_bpf.c
 +++ b/net/core/lwt_bpf.c
-@@ -63,6 +63,7 @@ static int run_lwt_bpf(struct sk_buff *skb, struct bpf_lwt_prog *lwt,
+@@ -65,6 +65,7 @@ static int run_lwt_bpf(struct sk_buff *skb, struct bpf_lwt_prog *lwt,
  				     lwt->name ? : "<unknown>");
  			ret = BPF_OK;
  		} else {

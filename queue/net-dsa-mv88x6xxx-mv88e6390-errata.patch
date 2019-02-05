@@ -1,4 +1,4 @@
-From ece731d0ab3148427776afbf830128bf7128fcff Mon Sep 17 00:00:00 2001
+From 1a567a0895271d7cce017367868eff909d906c23 Mon Sep 17 00:00:00 2001
 From: Andrew Lunn <andrew@lunn.ch>
 Date: Wed, 9 Jan 2019 00:24:03 +0100
 Subject: [PATCH] net: dsa: mv88x6xxx: mv88e6390 errata
@@ -11,6 +11,7 @@ reset.
 
 Signed-off-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
 index bb28c701381a..1e24e978d6d4 100644

@@ -1,4 +1,4 @@
-From 1c6f709b9f96366cc47af23c05ecec9b8c0c392d Mon Sep 17 00:00:00 2001
+From 83f1d969b5c450818be51cf948fd78d385d5a1fe Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Mon, 26 Nov 2018 14:12:52 +0200
 Subject: [PATCH] perf intel-pt: Fix error with config term "pt=0"
@@ -34,6 +34,7 @@ Tested-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 Cc: Jiri Olsa <jolsa@redhat.com>
 Link: http://lkml.kernel.org/r/b7c5b4e5-9497-10e5-fd43-5f3e4a0fe51d@intel.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/arch/x86/util/intel-pt.c b/tools/perf/arch/x86/util/intel-pt.c
 index db0ba8caf5a2..ba8ecaf52200 100644

@@ -1,4 +1,4 @@
-From dc95b5350a8f07d73d6bde3a79ef87289698451d Mon Sep 17 00:00:00 2001
+From eacd78808ab9956ae4b257e5f96ab9370dbdfa2b Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sun, 16 Dec 2018 23:23:24 -0800
 Subject: [PATCH] crypto: ccree - convert to use crypto_authenc_extractkeys()
@@ -12,12 +12,13 @@ Fixes: ff27e85a85bb ("crypto: ccree - add AEAD support")
 Cc: <stable@vger.kernel.org> # v4.17+
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ccree/cc_aead.c b/drivers/crypto/ccree/cc_aead.c
-index f2643cda45db..a3527c00b29a 100644
+index 03f4b9fce556..e6cbc9bee3f0 100644
 --- a/drivers/crypto/ccree/cc_aead.c
 +++ b/drivers/crypto/ccree/cc_aead.c
-@@ -549,13 +549,12 @@ static int cc_aead_setkey(struct crypto_aead *tfm, const u8 *key,
+@@ -540,13 +540,12 @@ static int cc_aead_setkey(struct crypto_aead *tfm, const u8 *key,
  			  unsigned int keylen)
  {
  	struct cc_aead_ctx *ctx = crypto_aead_ctx(tfm);
@@ -33,7 +34,7 @@ index f2643cda45db..a3527c00b29a 100644
  
  	dev_dbg(dev, "Setting key in context @%p for %s. key=%p keylen=%u\n",
  		ctx, crypto_tfm_alg_name(crypto_aead_tfm(tfm)), key, keylen);
-@@ -563,35 +562,33 @@ static int cc_aead_setkey(struct crypto_aead *tfm, const u8 *key,
+@@ -554,35 +553,33 @@ static int cc_aead_setkey(struct crypto_aead *tfm, const u8 *key,
  	/* STAT_PHASE_0: Init and sanity checks */
  
  	if (ctx->auth_mode != DRV_HASH_NULL) { /* authenc() alg. */
@@ -82,7 +83,7 @@ index f2643cda45db..a3527c00b29a 100644
  		ctx->enc_keylen = keylen;
  		ctx->auth_keylen = 0;
  	}
-@@ -603,13 +600,14 @@ static int cc_aead_setkey(struct crypto_aead *tfm, const u8 *key,
+@@ -594,13 +591,14 @@ static int cc_aead_setkey(struct crypto_aead *tfm, const u8 *key,
  	/* STAT_PHASE_1: Copy key to ctx */
  
  	/* Get key material */

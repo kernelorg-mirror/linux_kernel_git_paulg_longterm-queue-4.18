@@ -1,4 +1,4 @@
-From bd8d57fb7e25e9fcf67a9eef5fa13aabe2016e07 Mon Sep 17 00:00:00 2001
+From 0d9206562641fd5c7cd277d193f1743c13732f25 Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Thu, 6 Dec 2018 13:52:13 -0300
 Subject: [PATCH] perf parse-events: Fix unchecked usage of strncpy()
@@ -33,12 +33,13 @@ Cc: Namhyung Kim <namhyung@kernel.org>
 Fixes: 947b4ad1d198 ("perf list: Fix max event string size")
 Link: https://lkml.kernel.org/n/tip-b663e33bm6x8hrkie4uxh7u2@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.c
-index 59be3466d64d..920e1e6551dd 100644
+index 15eec49e71a1..ad7311e84bab 100644
 --- a/tools/perf/util/parse-events.c
 +++ b/tools/perf/util/parse-events.c
-@@ -2462,7 +2462,7 @@ restart:
+@@ -2454,7 +2454,7 @@ void print_symbol_events(const char *event_glob, unsigned type,
  		if (!name_only && strlen(syms->alias))
  			snprintf(name, MAX_NAME_LEN, "%s OR %s", syms->symbol, syms->alias);
  		else

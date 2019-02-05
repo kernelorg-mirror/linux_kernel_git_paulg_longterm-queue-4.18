@@ -1,4 +1,4 @@
-From 8c9d90eebd23b6d40ddf4ce5df5ca2b932336a06 Mon Sep 17 00:00:00 2001
+From 57e554321856d51dbe9d063810f882c0b64f7163 Mon Sep 17 00:00:00 2001
 From: "Jerry (Fangzhi) Zuo" <Jerry.Zuo@amd.com>
 Date: Mon, 17 Dec 2018 10:32:22 -0500
 Subject: [PATCH] drm/amd/display: Fix MST dp_blank REG_WAIT timeout
@@ -46,12 +46,13 @@ Acked-by: Alex Deucher <alexander.deucher@amd.com>
 Tested-by: Lyude Paul <lyude@redhat.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_link.c b/drivers/gpu/drm/amd/display/dc/core/dc_link.c
-index 912036c9e5c2..52deacf39841 100644
+index 6ccd59b87403..b6cbc787efaf 100644
 --- a/drivers/gpu/drm/amd/display/dc/core/dc_link.c
 +++ b/drivers/gpu/drm/amd/display/dc/core/dc_link.c
-@@ -2650,11 +2650,11 @@ void core_link_disable_stream(struct pipe_ctx *pipe_ctx, int option)
+@@ -2448,11 +2448,11 @@ void core_link_disable_stream(struct pipe_ctx *pipe_ctx, int option)
  {
  	struct dc  *core_dc = pipe_ctx->stream->ctx->dc;
  

@@ -1,4 +1,4 @@
-From 41c4f85cdac280d356df1f483000ecec4a8868be Mon Sep 17 00:00:00 2001
+From 83bc6c7473f11e11e902be3684589eebfdc6273f Mon Sep 17 00:00:00 2001
 From: Javier Barrio <javier.barrio.mart@gmail.com>
 Date: Thu, 13 Dec 2018 01:06:29 +0100
 Subject: [PATCH] quota: Lock s_umount in exclusive mode for Q_XQUOTA{ON,OFF}
@@ -63,12 +63,13 @@ beeing called with s_umount exclusive via quota_quotaon/off which is basically t
 
 Signed-off-by: Javier Barrio <javier.barrio.mart@gmail.com>
 Signed-off-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/quota/quota.c b/fs/quota/quota.c
-index f0cbf58ad4da..fd5dd806f1b9 100644
+index dac1735312df..de069812ca26 100644
 --- a/fs/quota/quota.c
 +++ b/fs/quota/quota.c
-@@ -791,7 +791,8 @@ static int quotactl_cmd_write(int cmd)
+@@ -793,7 +793,8 @@ static int quotactl_cmd_write(int cmd)
  /* Return true if quotactl command is manipulating quota on/off state */
  static bool quotactl_cmd_onoff(int cmd)
  {

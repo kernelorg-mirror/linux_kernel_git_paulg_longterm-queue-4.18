@@ -1,4 +1,4 @@
-From 7550c6079846a24f30d15ac75a941c8515dbedfb Mon Sep 17 00:00:00 2001
+From 5e7ade66a0b5ae5d9d89d1a384d03fdf61aef752 Mon Sep 17 00:00:00 2001
 From: Michal Hocko <mhocko@suse.com>
 Date: Fri, 28 Dec 2018 00:38:17 -0800
 Subject: [PATCH] mm, proc: be more verbose about unstable VMA flags in
@@ -82,9 +82,10 @@ Cc: Paul Oppenheimer <bepvte@gmail.com>
 Cc: William Kucharski <william.kucharski@oracle.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/filesystems/proc.txt b/Documentation/filesystems/proc.txt
-index 12a5e6e693b6..2a4e63f5122c 100644
+index 520f6a84cf50..08b40a542455 100644
 --- a/Documentation/filesystems/proc.txt
 +++ b/Documentation/filesystems/proc.txt
 @@ -496,7 +496,9 @@ manner. The codes are the following:

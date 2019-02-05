@@ -1,4 +1,4 @@
-From ee13919c2e8d1f904e035ad4b4239029a8994131 Mon Sep 17 00:00:00 2001
+From 0a533d02c7d93c22b811e7d00b15a40570258304 Mon Sep 17 00:00:00 2001
 From: Pavel Shilovsky <pshilov@microsoft.com>
 Date: Thu, 10 Jan 2019 11:27:28 -0800
 Subject: [PATCH] CIFS: Do not hide EINTR after sending network packets
@@ -14,12 +14,13 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Pavel Shilovsky <pshilov@microsoft.com>
 Reviewed-by: Jeff Layton <jlayton@kernel.org>
 Signed-off-by: Steve French <stfrench@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/transport.c b/fs/cifs/transport.c
-index e047f06c9b4f..aaff9c5aab3d 100644
+index a341ec839c83..c26e0b6b84c2 100644
 --- a/fs/cifs/transport.c
 +++ b/fs/cifs/transport.c
-@@ -387,7 +387,7 @@ smbd_done:
+@@ -366,7 +366,7 @@ __smb_send_rqst(struct TCP_Server_Info *server, int num_rqst,
  	if (rc < 0 && rc != -EINTR)
  		cifs_dbg(VFS, "Error %d sending data on socket to server\n",
  			 rc);

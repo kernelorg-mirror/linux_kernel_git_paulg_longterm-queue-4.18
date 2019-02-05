@@ -1,4 +1,4 @@
-From 0fbe82e628c817e292ff588cd5847fc935e025f2 Mon Sep 17 00:00:00 2001
+From 0a6253b4051531292d400d9cdf819be7f88c7514 Mon Sep 17 00:00:00 2001
 From: yupeng <yupeng0921@gmail.com>
 Date: Wed, 5 Dec 2018 18:56:28 -0800
 Subject: [PATCH] net: call sk_dst_reset when set SO_DONTROUTE
@@ -43,12 +43,13 @@ while True:
 
 Signed-off-by: yupeng <yupeng0921@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/sock.c b/net/core/sock.c
-index f5bb89785e47..f00902c532cc 100644
+index fd98ca578a05..3b70e5b82289 100644
 --- a/net/core/sock.c
 +++ b/net/core/sock.c
-@@ -700,6 +700,7 @@ int sock_setsockopt(struct socket *sock, int level, int optname,
+@@ -741,6 +741,7 @@ int sock_setsockopt(struct socket *sock, int level, int optname,
  		break;
  	case SO_DONTROUTE:
  		sock_valbool_flag(sk, SOCK_LOCALROUTE, valbool);

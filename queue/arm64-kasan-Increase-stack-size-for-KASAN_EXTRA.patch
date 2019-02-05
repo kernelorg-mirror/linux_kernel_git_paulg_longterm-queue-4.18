@@ -1,4 +1,4 @@
-From 6e8830674ea77f57d57a33cca09083b117a71f41 Mon Sep 17 00:00:00 2001
+From 2c081f25e59216bc4d4d7bd21e702931587fd2c3 Mon Sep 17 00:00:00 2001
 From: Qian Cai <cai@lca.pw>
 Date: Fri, 7 Dec 2018 17:34:49 -0500
 Subject: [PATCH] arm64: kasan: Increase stack size for KASAN_EXTRA
@@ -45,9 +45,10 @@ change Makefiles for each object to compile without
 
 Signed-off-by: Qian Cai <cai@lca.pw>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/include/asm/memory.h b/arch/arm64/include/asm/memory.h
-index b96442960aea..56562ff01076 100644
+index 49d99214f43c..a58542c21d1e 100644
 --- a/arch/arm64/include/asm/memory.h
 +++ b/arch/arm64/include/asm/memory.h
 @@ -76,12 +76,17 @@

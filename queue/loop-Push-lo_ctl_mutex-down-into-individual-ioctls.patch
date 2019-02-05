@@ -1,4 +1,4 @@
-From a13165441d58b216adbd50252a9cc829d78a6bce Mon Sep 17 00:00:00 2001
+From 7832ad980bcb52d5b53427417030fd077c1120e8 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:05 +0100
 Subject: [PATCH] loop: Push lo_ctl_mutex down into individual ioctls
@@ -13,12 +13,13 @@ not need any special handling to reduce unnecessary code duplication.
 
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index dcdc96f4d2d4..4c37578989c4 100644
+index cc6f2b32e85d..74465404314d 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -1393,70 +1393,108 @@ static int loop_set_block_size(struct loop_device *lo, unsigned long arg)
+@@ -1396,70 +1396,108 @@ static int loop_set_block_size(struct loop_device *lo, unsigned long arg)
  	return 0;
  }
  

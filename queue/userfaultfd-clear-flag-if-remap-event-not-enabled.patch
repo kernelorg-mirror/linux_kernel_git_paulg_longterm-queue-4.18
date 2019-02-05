@@ -1,4 +1,4 @@
-From 3cfd22be0ad663248fadfc8f6ffa3e255c394552 Mon Sep 17 00:00:00 2001
+From e5c5360551b2eca840de188860e653456d41153a Mon Sep 17 00:00:00 2001
 From: Peter Xu <peterx@redhat.com>
 Date: Fri, 28 Dec 2018 00:38:47 -0800
 Subject: [PATCH] userfaultfd: clear flag if remap event not enabled
@@ -25,12 +25,13 @@ Cc: Pavel Emelyanov <xemul@virtuozzo.com>
 Cc: Pravin Shedge <pravin.shedge4linux@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
-index e211b99d33c4..89800fc7dc9d 100644
+index 49b638bca32d..b02aa12170f6 100644
 --- a/fs/userfaultfd.c
 +++ b/fs/userfaultfd.c
-@@ -735,10 +735,18 @@ void mremap_userfaultfd_prep(struct vm_area_struct *vma,
+@@ -738,10 +738,18 @@ void mremap_userfaultfd_prep(struct vm_area_struct *vma,
  	struct userfaultfd_ctx *ctx;
  
  	ctx = vma->vm_userfaultfd_ctx.ctx;

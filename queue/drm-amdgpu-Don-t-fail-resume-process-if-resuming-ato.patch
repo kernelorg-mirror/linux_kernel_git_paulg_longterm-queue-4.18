@@ -1,4 +1,4 @@
-From cbe24cc8185b25277edec5306884f3350fe441e4 Mon Sep 17 00:00:00 2001
+From f8dff8ee4829cc6ca9669277c6fc2e264c8081be Mon Sep 17 00:00:00 2001
 From: Lyude Paul <lyude@redhat.com>
 Date: Tue, 8 Jan 2019 16:11:28 -0500
 Subject: [PATCH] drm/amdgpu: Don't fail resume process if resuming atomic
@@ -36,6 +36,7 @@ Reviewed-by: Harry Wentland <harry.wentland@amd.com>
 Cc: Jerry Zuo <Jerry.Zuo@amd.com>
 Cc: <stable@vger.kernel.org> # v4.15+
 Link: https://patchwork.freedesktop.org/patch/msgid/20190108211133.32564-3-lyude@redhat.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 index 834d215a9d88..ed5ff548b334 100644

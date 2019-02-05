@@ -1,4 +1,4 @@
-From 7d7b467cb95bf29597b417d4990160d4ea6d69b9 Mon Sep 17 00:00:00 2001
+From 8ea255a30838705ab2a38648978b8da461a1c970 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Sun, 30 Dec 2018 18:25:00 +0100
 Subject: [PATCH] ACPI: power: Skip duplicate power resource references in _PRx
@@ -39,6 +39,7 @@ Cc: All applicable <stable@vger.kernel.org>
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 [ rjw: Subject & changelog, comments ]
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
 index 1b475bc1ae16..665e93ca0b40 100644

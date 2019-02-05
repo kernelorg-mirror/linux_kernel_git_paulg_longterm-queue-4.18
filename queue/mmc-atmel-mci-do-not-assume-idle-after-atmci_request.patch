@@ -1,4 +1,4 @@
-From ae460c115b7aa50c9a36cf78fced07b27962c9d0 Mon Sep 17 00:00:00 2001
+From a89a81f96d5259c3bdd6b35b44d39d8a676cc744 Mon Sep 17 00:00:00 2001
 From: Jonas Danielsson <jonas@orbital-systems.com>
 Date: Fri, 19 Oct 2018 16:40:05 +0200
 Subject: [PATCH] mmc: atmel-mci: do not assume idle after atmci_request_end
@@ -38,6 +38,7 @@ STATE_END_REQUEST.
 
 Signed-off-by: Jonas Danielsson <jonas@orbital-systems.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/atmel-mci.c b/drivers/mmc/host/atmel-mci.c
 index be53044086c7..fbc56ee99682 100644

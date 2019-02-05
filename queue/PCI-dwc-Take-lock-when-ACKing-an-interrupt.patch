@@ -1,4 +1,4 @@
-From fce5423e4f431c71933d6c1f850b540a314aa6ee Mon Sep 17 00:00:00 2001
+From 7528053dd4437d3c4032ba99887e3c167bf4f3c1 Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Tue, 13 Nov 2018 22:57:33 +0000
 Subject: [PATCH] PCI: dwc: Take lock when ACKing an interrupt
@@ -23,6 +23,7 @@ Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
 [lorenzo.pieralisi@arm.com: updated commit log]
 Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
 index 0f81b7169147..610a5e018d27 100644

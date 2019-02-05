@@ -1,4 +1,4 @@
-From d7e6b8dfc7bcb3f4f3a18313581f67486a725b52 Mon Sep 17 00:00:00 2001
+From 6f6b7c0550875b9faa6cbd54ad13991ac2d2f421 Mon Sep 17 00:00:00 2001
 From: Nikos Tsironis <ntsironis@arrikto.com>
 Date: Wed, 31 Oct 2018 17:53:09 -0400
 Subject: [PATCH] dm kcopyd: Fix bug causing workqueue stalls
@@ -71,9 +71,10 @@ Re-running the aforementioned test:
 Signed-off-by: Nikos Tsironis <ntsironis@arrikto.com>
 Signed-off-by: Ilias Tsitsimpis <iliastsi@arrikto.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-kcopyd.c b/drivers/md/dm-kcopyd.c
-index 2fc4213e02b5..671c24332802 100644
+index d7b9cdafd1c3..75c24774ff6f 100644
 --- a/drivers/md/dm-kcopyd.c
 +++ b/drivers/md/dm-kcopyd.c
 @@ -56,15 +56,17 @@ struct dm_kcopyd_client {
@@ -125,7 +126,7 @@ index 2fc4213e02b5..671c24332802 100644
  	else if (job->pages == &zero_page_list)
  		push(&kc->io_jobs, job);
  	else
-@@ -858,7 +865,7 @@ void dm_kcopyd_do_callback(void *j, int read_err, unsigned long write_err)
+@@ -860,7 +867,7 @@ void dm_kcopyd_do_callback(void *j, int read_err, unsigned long write_err)
  	job->read_err = read_err;
  	job->write_err = write_err;
  
@@ -134,7 +135,7 @@ index 2fc4213e02b5..671c24332802 100644
  	wake(kc);
  }
  EXPORT_SYMBOL(dm_kcopyd_do_callback);
-@@ -888,6 +895,7 @@ struct dm_kcopyd_client *dm_kcopyd_client_create(struct dm_kcopyd_throttle *thro
+@@ -890,6 +897,7 @@ struct dm_kcopyd_client *dm_kcopyd_client_create(struct dm_kcopyd_throttle *thro
  		return ERR_PTR(-ENOMEM);
  
  	spin_lock_init(&kc->job_lock);
@@ -142,7 +143,7 @@ index 2fc4213e02b5..671c24332802 100644
  	INIT_LIST_HEAD(&kc->complete_jobs);
  	INIT_LIST_HEAD(&kc->io_jobs);
  	INIT_LIST_HEAD(&kc->pages_jobs);
-@@ -939,6 +947,7 @@ void dm_kcopyd_client_destroy(struct dm_kcopyd_client *kc)
+@@ -941,6 +949,7 @@ void dm_kcopyd_client_destroy(struct dm_kcopyd_client *kc)
  	/* Wait for completion of all jobs submitted by this client. */
  	wait_event(kc->destroyq, !atomic_read(&kc->nr_jobs));
  

@@ -1,4 +1,4 @@
-From 4cd273bb91b3001f623f516ec726c49754571b1a Mon Sep 17 00:00:00 2001
+From f253d6460ad3e69ad6f68627d662855b218d4e74 Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Fri, 28 Dec 2018 01:24:43 +0100
 Subject: [PATCH] netfilter: nf_conncount: don't skip eviction when age is
@@ -15,12 +15,13 @@ Fixes: b36e4523d4d56 ("netfilter: nf_conncount: fix garbage collection confirm r
 Reviewed-by: Shawn Bohrer <sbohrer@cloudflare.com>
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_conncount.c b/net/netfilter/nf_conncount.c
-index 3271a4e00500..8bb4ed85c262 100644
+index 510039862aa9..79d1e17a39d8 100644
 --- a/net/netfilter/nf_conncount.c
 +++ b/net/netfilter/nf_conncount.c
-@@ -155,7 +155,7 @@ find_or_evict(struct net *net, struct nf_conncount_list *list,
+@@ -106,7 +106,7 @@ find_or_evict(struct net *net, struct nf_conncount_tuple *conn)
  	const struct nf_conntrack_tuple_hash *found;
  	unsigned long a, b;
  	int cpu = raw_smp_processor_id();

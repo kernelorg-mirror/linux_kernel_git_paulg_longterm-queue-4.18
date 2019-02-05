@@ -1,4 +1,4 @@
-From d3736d82e8169768218ee0ef68718875918091a0 Mon Sep 17 00:00:00 2001
+From 4eceafe61325968d795c9bc67aa88032f4582004 Mon Sep 17 00:00:00 2001
 From: Dmitry Safonov <dima@arista.com>
 Date: Wed, 9 Jan 2019 01:17:40 +0000
 Subject: [PATCH] tty: Don't hold ldisc lock in tty_reopen() if ldisc present
@@ -22,12 +22,13 @@ Tested-by: Lukas F. Hartmann <lukas@mntmn.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Dmitry Safonov <dima@arista.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index bfe9ad85b362..23c6fd238422 100644
+index 16e44102746f..1ff2954a6baa 100644
 --- a/drivers/tty/tty_io.c
 +++ b/drivers/tty/tty_io.c
-@@ -1256,7 +1256,8 @@ static void tty_driver_remove_tty(struct tty_driver *driver, struct tty_struct *
+@@ -1264,7 +1264,8 @@ static void tty_driver_remove_tty(struct tty_driver *driver, struct tty_struct *
  static int tty_reopen(struct tty_struct *tty)
  {
  	struct tty_driver *driver = tty->driver;
@@ -37,7 +38,7 @@ index bfe9ad85b362..23c6fd238422 100644
  
  	if (driver->type == TTY_DRIVER_TYPE_PTY &&
  	    driver->subtype == PTY_TYPE_MASTER)
-@@ -1268,13 +1269,18 @@ static int tty_reopen(struct tty_struct *tty)
+@@ -1276,13 +1277,18 @@ static int tty_reopen(struct tty_struct *tty)
  	if (test_bit(TTY_EXCLUSIVE, &tty->flags) && !capable(CAP_SYS_ADMIN))
  		return -EBUSY;
  

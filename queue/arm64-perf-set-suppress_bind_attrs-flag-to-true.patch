@@ -1,4 +1,4 @@
-From 81e9fa8bab381f8b6eb04df7cdf0f71994099bd4 Mon Sep 17 00:00:00 2001
+From 0ecdec7e9595ea74fd8b83152f14edada2ca4f4c Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Wed, 17 Oct 2018 17:26:22 +0200
 Subject: [PATCH] arm64: perf: set suppress_bind_attrs flag to true
@@ -49,12 +49,13 @@ Cc: Arnd Bergmann <arnd@arndb.de>
 Co-developed-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/perf_event.c b/arch/arm64/kernel/perf_event.c
-index 96158bf30cfb..1620a371b1f5 100644
+index b7c8a718544c..d06acb4184f6 100644
 --- a/arch/arm64/kernel/perf_event.c
 +++ b/arch/arm64/kernel/perf_event.c
-@@ -1162,6 +1162,7 @@ static struct platform_driver armv8_pmu_driver = {
+@@ -1128,6 +1128,7 @@ static struct platform_driver armv8_pmu_driver = {
  	.driver		= {
  		.name	= ARMV8_PMU_PDEV_NAME,
  		.of_match_table = armv8_pmu_of_device_ids,

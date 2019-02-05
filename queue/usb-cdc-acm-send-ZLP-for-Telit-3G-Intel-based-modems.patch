@@ -1,4 +1,4 @@
-From 34aabf918717dd14e05051896aaecd3b16b53d95 Mon Sep 17 00:00:00 2001
+From 7566c1c1a3d04a706d55e44f94b0cd14e4a3f39c Mon Sep 17 00:00:00 2001
 From: Daniele Palmas <dnlplm@gmail.com>
 Date: Fri, 28 Dec 2018 16:15:41 +0100
 Subject: [PATCH] usb: cdc-acm: send ZLP for Telit 3G Intel based modems
@@ -11,12 +11,13 @@ out data size is equal to the endpoint max packet size.
 Signed-off-by: Daniele Palmas <dnlplm@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
-index ed8c62b2d9d1..739f8960811a 100644
+index 561d161f0ad9..8723f5e0ffde 100644
 --- a/drivers/usb/class/cdc-acm.c
 +++ b/drivers/usb/class/cdc-acm.c
-@@ -1865,6 +1865,13 @@ static const struct usb_device_id acm_ids[] = {
+@@ -1880,6 +1880,13 @@ static const struct usb_device_id acm_ids[] = {
  	.driver_info = IGNORE_DEVICE,
  	},
  

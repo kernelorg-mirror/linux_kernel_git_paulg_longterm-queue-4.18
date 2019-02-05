@@ -1,4 +1,4 @@
-From 4ba87c54499887bdc068451b238a6ca17289e871 Mon Sep 17 00:00:00 2001
+From 144acd15ed71b2b9fc7f004a35209a6941f99869 Mon Sep 17 00:00:00 2001
 From: Andrey Ignatov <rdna@fb.com>
 Date: Sat, 10 Nov 2018 22:15:13 -0800
 Subject: [PATCH] bpf: Allow narrow loads with offset > 0
@@ -54,6 +54,7 @@ loads are supported now:
 Reported-by: Yonghong Song <yhs@fb.com>
 Signed-off-by: Andrey Ignatov <rdna@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/filter.h b/include/linux/filter.h
 index c73dd7396886..affb7409d035 100644

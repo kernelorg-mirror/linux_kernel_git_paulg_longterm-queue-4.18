@@ -1,4 +1,4 @@
-From 33309ecda0070506c49182530abe7728850ebe78 Mon Sep 17 00:00:00 2001
+From a233a0c8362147c5cd0679ff524d1aa811009afa Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Mon, 10 Dec 2018 13:39:48 +0000
 Subject: [PATCH] arm64: Fix minor issues with the dcache_by_line_op macro
@@ -39,12 +39,13 @@ to __clean_dcache_area_poc if DCPOP is not supported by the CPU.
 Reported-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Suggested-by: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/include/asm/assembler.h b/arch/arm64/include/asm/assembler.h
-index d8b9d3a427d1..d103c3ee7335 100644
+index 0bcc98dbba56..f90f5d83b228 100644
 --- a/arch/arm64/include/asm/assembler.h
 +++ b/arch/arm64/include/asm/assembler.h
-@@ -392,27 +392,33 @@ alternative_endif
+@@ -378,27 +378,33 @@ alternative_endif
   * 	size:		size of the region
   * 	Corrupts:	kaddr, size, tmp1, tmp2
   */
@@ -91,7 +92,7 @@ index d8b9d3a427d1..d103c3ee7335 100644
  	cmp	\kaddr, \size
  	b.lo	9998b
 diff --git a/arch/arm64/mm/cache.S b/arch/arm64/mm/cache.S
-index 0c22ede52f90..a194fd0e837f 100644
+index 30334d81b021..570801bc2c34 100644
 --- a/arch/arm64/mm/cache.S
 +++ b/arch/arm64/mm/cache.S
 @@ -212,6 +212,9 @@ ENDPROC(__dma_clean_area)

@@ -1,4 +1,4 @@
-From b1ab5fa309e6c49e4e06270ec67dd7b3e9971d04 Mon Sep 17 00:00:00 2001
+From fbc8266db0bccab6695b277d231b06e8cb5a3ea4 Mon Sep 17 00:00:00 2001
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Date: Thu, 8 Nov 2018 14:01:01 +0100
 Subject: [PATCH] block/loop: Don't grab "struct file" for vfs_getattr()
@@ -13,12 +13,13 @@ Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index cb0cc8685076..a29ef169f360 100644
+index 4cb1d1be3cfb..b75ae987426d 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -1204,7 +1204,7 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
+@@ -1207,7 +1207,7 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
  static int
  loop_get_status(struct loop_device *lo, struct loop_info64 *info)
  {
@@ -27,7 +28,7 @@ index cb0cc8685076..a29ef169f360 100644
  	struct kstat stat;
  	int ret;
  
-@@ -1229,16 +1229,16 @@ loop_get_status(struct loop_device *lo, struct loop_info64 *info)
+@@ -1232,16 +1232,16 @@ loop_get_status(struct loop_device *lo, struct loop_info64 *info)
  	}
  
  	/* Drop lo_ctl_mutex while we call into the filesystem. */

@@ -1,4 +1,4 @@
-From e57b2945aa654e48f85a41e8917793c64ecb9de8 Mon Sep 17 00:00:00 2001
+From 81a6d674cc3875df99c6298b7d95ebd3f1ef5dea Mon Sep 17 00:00:00 2001
 From: Yanjiang Jin <yanjiang.jin@hxt-semitech.com>
 Date: Thu, 20 Dec 2018 16:32:35 +0800
 Subject: [PATCH] scsi: smartpqi: call pqi_free_interrupts() in pqi_shutdown()
@@ -43,12 +43,13 @@ This happens only in the following combinations:
 Signed-off-by: Yanjiang Jin <yanjiang.jin@hxt-semitech.com>
 Acked-by: Don Brace <don.brace@microsemi.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/smartpqi/smartpqi_init.c b/drivers/scsi/smartpqi/smartpqi_init.c
-index 39f8cf8449d5..34693f535a46 100644
+index 0f5599b5916a..5667998469b0 100644
 --- a/drivers/scsi/smartpqi/smartpqi_init.c
 +++ b/drivers/scsi/smartpqi/smartpqi_init.c
-@@ -7812,6 +7812,7 @@ static void pqi_shutdown(struct pci_dev *pci_dev)
+@@ -6671,6 +6671,7 @@ static void pqi_shutdown(struct pci_dev *pci_dev)
  	 * storage.
  	 */
  	rc = pqi_flush_cache(ctrl_info, SHUTDOWN);

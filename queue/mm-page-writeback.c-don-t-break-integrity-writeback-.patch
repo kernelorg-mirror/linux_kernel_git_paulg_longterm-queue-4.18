@@ -1,4 +1,4 @@
-From 3fa750dcf29e8606e3969d13d8e188cc1c0f511d Mon Sep 17 00:00:00 2001
+From 5f2688f550b9aa91aa51386099e608f4dceff640 Mon Sep 17 00:00:00 2001
 From: Brian Foster <bfoster@redhat.com>
 Date: Fri, 28 Dec 2018 00:37:20 -0800
 Subject: [PATCH] mm/page-writeback.c: don't break integrity writeback on
@@ -41,12 +41,13 @@ Signed-off-by: Brian Foster <bfoster@redhat.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page-writeback.c b/mm/page-writeback.c
-index 3f690bae6b78..7d1010453fb9 100644
+index 337c6afb3345..953215e9cc2d 100644
 --- a/mm/page-writeback.c
 +++ b/mm/page-writeback.c
-@@ -2154,6 +2154,7 @@ int write_cache_pages(struct address_space *mapping,
+@@ -2157,6 +2157,7 @@ int write_cache_pages(struct address_space *mapping,
  {
  	int ret = 0;
  	int done = 0;
@@ -54,7 +55,7 @@ index 3f690bae6b78..7d1010453fb9 100644
  	struct pagevec pvec;
  	int nr_pages;
  	pgoff_t uninitialized_var(writeback_index);
-@@ -2227,25 +2228,31 @@ continue_unlock:
+@@ -2237,25 +2238,31 @@ int write_cache_pages(struct address_space *mapping,
  				goto continue_unlock;
  
  			trace_wbc_writepage(wbc, inode_to_bdi(mapping->host));

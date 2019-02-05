@@ -1,4 +1,4 @@
-From 532e1e54c8140188e192348c790317921cb2dc1c Mon Sep 17 00:00:00 2001
+From 9c2a4c1d09fb0b92073dbf6082847014eda3d438 Mon Sep 17 00:00:00 2001
 From: Junxiao Bi <junxiao.bi@oracle.com>
 Date: Fri, 28 Dec 2018 00:32:50 -0800
 Subject: [PATCH] ocfs2: fix panic due to unrecovered local alloc
@@ -70,9 +70,10 @@ Cc: Joel Becker <jlbec@evilplan.org>
 Cc: Changwei Ge <ge.changwei@h3c.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ocfs2/localalloc.c b/fs/ocfs2/localalloc.c
-index 308f05be107c..58973e4d2471 100644
+index fe0d1f9571bb..5d53d0d63d19 100644
 --- a/fs/ocfs2/localalloc.c
 +++ b/fs/ocfs2/localalloc.c
 @@ -345,13 +345,18 @@ int ocfs2_load_local_alloc(struct ocfs2_super *osb)

@@ -1,4 +1,4 @@
-From 0de263577de5d5e052be5f4f93334e63cc8a7f0b Mon Sep 17 00:00:00 2001
+From 6ded7a3905c360a4306c20d17cb46c268ccb1a9d Mon Sep 17 00:00:00 2001
 From: David Disseldorp <ddiss@suse.de>
 Date: Wed, 5 Dec 2018 13:18:34 +0100
 Subject: [PATCH] scsi: target: use consistent left-aligned ASCII INQUIRY data
@@ -30,9 +30,10 @@ Reviewed-by: Lee Duncan <lduncan@suse.com>
 Reviewed-by: Hannes Reinecke <hare@suse.com>
 Reviewed-by: Roman Bolshakov <r.bolshakov@yadro.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/target_core_spc.c b/drivers/target/target_core_spc.c
-index 5c49eb6f4929..e01ba2945a97 100644
+index cb0461a10808..93424db5f002 100644
 --- a/drivers/target/target_core_spc.c
 +++ b/drivers/target/target_core_spc.c
 @@ -108,12 +108,17 @@ spc_emulate_inquiry_std(struct se_cmd *cmd, unsigned char *buf)
@@ -57,7 +58,7 @@ index 5c49eb6f4929..e01ba2945a97 100644
  	buf[4] = 31; /* Set additional length to 31 */
  
  	return 0;
-@@ -251,7 +256,9 @@ check_t10_vend_desc:
+@@ -251,7 +256,9 @@ spc_emulate_evpd_83(struct se_cmd *cmd, unsigned char *buf)
  	buf[off] = 0x2; /* ASCII */
  	buf[off+1] = 0x1; /* T10 Vendor ID */
  	buf[off+2] = 0x0;

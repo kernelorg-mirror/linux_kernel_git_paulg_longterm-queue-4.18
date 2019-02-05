@@ -1,4 +1,4 @@
-From b983f7e92348d7e7d091db1b78b7915e9dd3d63a Mon Sep 17 00:00:00 2001
+From 16688c19423d81451985333137370538d9b9f60d Mon Sep 17 00:00:00 2001
 From: Pavel Shilovsky <pshilov@microsoft.com>
 Date: Wed, 19 Dec 2018 22:49:09 +0000
 Subject: [PATCH] CIFS: Fix adjustment of credits for MTU requests
@@ -18,12 +18,13 @@ increase parallelism and match the behavior of other operations.
 Signed-off-by: Pavel Shilovsky <pshilov@microsoft.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 CC: Stable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2pdu.c b/fs/cifs/smb2pdu.c
-index e57f6aa1d638..b9d7891edaa1 100644
+index 29cce842ed04..a121170cd795 100644
 --- a/fs/cifs/smb2pdu.c
 +++ b/fs/cifs/smb2pdu.c
-@@ -3278,12 +3278,14 @@ smb2_async_readv(struct cifs_readdata *rdata)
+@@ -3100,12 +3100,14 @@ smb2_async_readv(struct cifs_readdata *rdata)
  	if (rdata->credits) {
  		shdr->CreditCharge = cpu_to_le16(DIV_ROUND_UP(rdata->bytes,
  						SMB2_MAX_BUFFER_SIZE));
@@ -39,7 +40,7 @@ index e57f6aa1d638..b9d7891edaa1 100644
  		flags |= CIFS_HAS_CREDITS;
  	}
  
-@@ -3555,12 +3557,14 @@ smb2_async_writev(struct cifs_writedata *wdata,
+@@ -3377,12 +3379,14 @@ smb2_async_writev(struct cifs_writedata *wdata,
  	if (wdata->credits) {
  		shdr->CreditCharge = cpu_to_le16(DIV_ROUND_UP(wdata->bytes,
  						    SMB2_MAX_BUFFER_SIZE));

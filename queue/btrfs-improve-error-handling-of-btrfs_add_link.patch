@@ -1,4 +1,4 @@
-From d511c61d1a751d721ce06b6bf31889150a431090 Mon Sep 17 00:00:00 2001
+From 8b9bc9551eeeeb098a253b672e9b3c83f506bd15 Mon Sep 17 00:00:00 2001
 From: Johannes Thumshirn <jthumshirn@suse.de>
 Date: Wed, 12 Dec 2018 15:14:17 +0100
 Subject: [PATCH] btrfs: improve error handling of btrfs_add_link
@@ -21,6 +21,7 @@ stored in 'ret' as this will be reported to the user.
 Signed-off-by: Johannes Thumshirn <jthumshirn@suse.de>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
 index 756729de389f..c1747ce952a3 100644

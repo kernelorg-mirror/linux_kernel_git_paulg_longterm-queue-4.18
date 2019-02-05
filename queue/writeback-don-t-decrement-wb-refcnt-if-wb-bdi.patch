@@ -1,4 +1,4 @@
-From 347a28b586802d09604a149c1a1f6de5dccbe6fa Mon Sep 17 00:00:00 2001
+From 5707985b5dfbc8b5e4f6f5d8d65a6524140bd3e6 Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Tue, 30 Oct 2018 12:35:45 +0100
 Subject: [PATCH] writeback: don't decrement wb->refcnt if !wb->bdi
@@ -20,12 +20,13 @@ Co-developed-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/backing-dev-defs.h b/include/linux/backing-dev-defs.h
-index 9a6bc0951cfa..c31157135598 100644
+index 24251762c20c..67ed8ec1e690 100644
 --- a/include/linux/backing-dev-defs.h
 +++ b/include/linux/backing-dev-defs.h
-@@ -258,6 +258,14 @@ static inline void wb_get(struct bdi_writeback *wb)
+@@ -257,6 +257,14 @@ static inline void wb_get(struct bdi_writeback *wb)
   */
  static inline void wb_put(struct bdi_writeback *wb)
  {

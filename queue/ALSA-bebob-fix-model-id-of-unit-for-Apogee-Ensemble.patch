@@ -1,4 +1,4 @@
-From 644b2e97405b0b74845e1d3c2b4fe4c34858062b Mon Sep 17 00:00:00 2001
+From ba7cd35e4c72d1a454295263444202f61e4c936d Mon Sep 17 00:00:00 2001
 From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Date: Wed, 19 Dec 2018 20:00:42 +0900
 Subject: [PATCH] ALSA: bebob: fix model-id of unit for Apogee Ensemble
@@ -70,12 +70,13 @@ $ ./hinawa-config-rom-printer /dev/fw1
 
 Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/firewire/bebob/bebob.c b/sound/firewire/bebob/bebob.c
-index 672d13488454..d91874275d2c 100644
+index 93676354f87f..de4af8a41ff0 100644
 --- a/sound/firewire/bebob/bebob.c
 +++ b/sound/firewire/bebob/bebob.c
-@@ -408,7 +408,7 @@ static const struct ieee1394_device_id bebob_id_table[] = {
+@@ -434,7 +434,7 @@ static const struct ieee1394_device_id bebob_id_table[] = {
  	/* Apogee Electronics, DA/AD/DD-16X (X-FireWire card) */
  	SND_BEBOB_DEV_ENTRY(VEN_APOGEE, 0x00010048, &spec_normal),
  	/* Apogee Electronics, Ensemble */

@@ -1,4 +1,4 @@
-From 28b170e88bc0c7509e6724717c15cb4b5686026e Mon Sep 17 00:00:00 2001
+From 61c4e672203dd69bcb25cd20a3f58876669866ba Mon Sep 17 00:00:00 2001
 From: Julia Lawall <Julia.Lawall@lip6.fr>
 Date: Sun, 13 Jan 2019 10:44:50 +0100
 Subject: [PATCH] OF: properties: add missing of_node_put
@@ -31,9 +31,10 @@ return e;
 Signed-off-by: Julia Lawall <Julia.Lawall@lip6.fr>
 Cc: stable@vger.kernel.org
 Signed-off-by: Rob Herring <robh@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/of/property.c b/drivers/of/property.c
-index 08430031bd28..8631efa1daa1 100644
+index f46828e3b082..43720c2de138 100644
 --- a/drivers/of/property.c
 +++ b/drivers/of/property.c
 @@ -806,6 +806,7 @@ struct device_node *of_graph_get_remote_node(const struct device_node *node,

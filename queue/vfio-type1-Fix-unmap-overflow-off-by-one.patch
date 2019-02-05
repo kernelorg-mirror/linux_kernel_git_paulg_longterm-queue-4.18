@@ -1,4 +1,4 @@
-From 58fec830fc19208354895d9832785505046d6c01 Mon Sep 17 00:00:00 2001
+From a5860b9150da176b9f450fe7d8fcf6432685bbbc Mon Sep 17 00:00:00 2001
 From: Alex Williamson <alex.williamson@redhat.com>
 Date: Mon, 7 Jan 2019 22:13:22 -0700
 Subject: [PATCH] vfio/type1: Fix unmap overflow off-by-one
@@ -20,9 +20,10 @@ Reviewed-by: Peter Xu <peterx@redhat.com>
 Tested-by: Peter Xu <peterx@redhat.com>
 Reviewed-by: Cornelia Huck <cohuck@redhat.com>
 Signed-off-by: Alex Williamson <alex.williamson@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_type1.c
-index 7651cfb14836..73652e21efec 100644
+index 3e5b17710a4f..6039181e53fe 100644
 --- a/drivers/vfio/vfio_iommu_type1.c
 +++ b/drivers/vfio/vfio_iommu_type1.c
 @@ -878,7 +878,7 @@ static int vfio_dma_do_unmap(struct vfio_iommu *iommu,

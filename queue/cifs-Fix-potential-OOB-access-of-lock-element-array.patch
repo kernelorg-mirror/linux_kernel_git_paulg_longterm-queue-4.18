@@ -1,4 +1,4 @@
-From 2cd3508df33b93d5d6eb0fdae1e9c34293dea871 Mon Sep 17 00:00:00 2001
+From 07ff160b4b402d43a699748d03c8db2fa2a20b7e Mon Sep 17 00:00:00 2001
 From: Ross Lagerwall <ross.lagerwall@citrix.com>
 Date: Tue, 8 Jan 2019 18:30:57 +0000
 Subject: [PATCH] cifs: Fix potential OOB access of lock element array
@@ -11,6 +11,7 @@ element array which we would then try and access OOB.
 Signed-off-by: Ross Lagerwall <ross.lagerwall@citrix.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 CC: Stable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/file.c b/fs/cifs/file.c
 index 8d41ca7bfcf1..7b637fc27990 100644

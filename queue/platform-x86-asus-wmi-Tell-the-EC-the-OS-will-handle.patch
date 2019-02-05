@@ -1,4 +1,4 @@
-From 78f3ac76d9e5219589718b9e4733bee21627b3f5 Mon Sep 17 00:00:00 2001
+From 04b925659e4bf0dd053a64da9324b5be9e95036c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Jo=C3=A3o=20Paulo=20Rechi=20Vita?= <jprvita@gmail.com>
 Date: Wed, 31 Oct 2018 17:21:26 -0700
 Subject: [PATCH] platform/x86: asus-wmi: Tell the EC the OS will handle the
@@ -111,12 +111,13 @@ event, in which case it will simply notify the OS of a key press with
 
 Signed-off-by: João Paulo Rechi Vita <jprvita@endlessm.com>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/asus-wmi.c b/drivers/platform/x86/asus-wmi.c
-index c285a16675ee..37b5de541270 100644
+index 3d523ca64694..7a8c5e436692 100644
 --- a/drivers/platform/x86/asus-wmi.c
 +++ b/drivers/platform/x86/asus-wmi.c
-@@ -2131,7 +2131,8 @@ static int asus_wmi_add(struct platform_device *pdev)
+@@ -2209,7 +2209,8 @@ static int asus_wmi_add(struct platform_device *pdev)
  		err = asus_wmi_backlight_init(asus);
  		if (err && err != -ENODEV)
  			goto fail_backlight;

@@ -1,4 +1,4 @@
-From 8d933670452107e41165bea70a30dffbd281bef1 Mon Sep 17 00:00:00 2001
+From bfd13959e54084347e84007631afe3a6fb05fbd0 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 4 Jan 2019 11:00:00 -0800
 Subject: [PATCH] ipv6: make icmp6_send() robust against null skb->dev
@@ -39,12 +39,13 @@ Cc: Casey Schaufler <casey@schaufler-ca.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Acked-by: Casey Schaufler <casey@schaufler-ca.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/icmp.c b/net/ipv6/icmp.c
-index 5d7aa2c2770c..bbcdfd299692 100644
+index ef2505aefc15..01ea1e33167e 100644
 --- a/net/ipv6/icmp.c
 +++ b/net/ipv6/icmp.c
-@@ -423,10 +423,10 @@ static int icmp6_iif(const struct sk_buff *skb)
+@@ -421,10 +421,10 @@ static int icmp6_iif(const struct sk_buff *skb)
  static void icmp6_send(struct sk_buff *skb, u8 type, u8 code, __u32 info,
  		       const struct in6_addr *force_saddr)
  {
@@ -56,7 +57,7 @@ index 5d7aa2c2770c..bbcdfd299692 100644
  	struct ipv6_pinfo *np;
  	const struct in6_addr *saddr = NULL;
  	struct dst_entry *dst;
-@@ -437,12 +437,16 @@ static void icmp6_send(struct sk_buff *skb, u8 type, u8 code, __u32 info,
+@@ -436,12 +436,16 @@ static void icmp6_send(struct sk_buff *skb, u8 type, u8 code, __u32 info,
  	int iif = 0;
  	int addr_type = 0;
  	int len;

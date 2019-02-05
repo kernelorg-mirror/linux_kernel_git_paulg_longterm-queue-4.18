@@ -1,4 +1,4 @@
-From a4b5a3128d4fd7ee88e3d0221d8bb66710a426a7 Mon Sep 17 00:00:00 2001
+From e75b941c8809fa76fb91fd1ee3c611a09a6dd39e Mon Sep 17 00:00:00 2001
 From: Pavel Tatashin <pasha.tatashin@oracle.com>
 Date: Thu, 19 Jul 2018 16:55:32 -0400
 Subject: [PATCH] x86/xen/time: Output xen sched_clock time from 0
@@ -32,6 +32,7 @@ Cc: boris.ostrovsky@oracle.com
 Cc: jgross@suse.com
 Cc: pbonzini@redhat.com
 Link: https://lkml.kernel.org/r/20180719205545.16512-14-pasha.tatashin@oracle.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/xen/time.c b/arch/x86/xen/time.c
 index e0f1bcf01d63..090805a0fd51 100644

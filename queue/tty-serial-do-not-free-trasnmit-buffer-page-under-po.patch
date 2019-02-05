@@ -1,4 +1,4 @@
-From d72402145ace0697a6a9e8e75a3de5bf3375f78d Mon Sep 17 00:00:00 2001
+From 618bca6e55b474e25d2a7f0d552508ea25b0f463 Mon Sep 17 00:00:00 2001
 From: Sergey Senozhatsky <sergey.senozhatsky.work@gmail.com>
 Date: Thu, 13 Dec 2018 13:58:39 +0900
 Subject: [PATCH] tty/serial: do not free trasnmit buffer page under port lock
@@ -51,9 +51,10 @@ Cc: Waiman Long <longman@redhat.com>
 Cc: Dmitry Safonov <dima@arista.com>
 Cc: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index c439a5a1e6c0..d4cca5bdaf1c 100644
+index 80bb56facfb6..ad126f51d549 100644
 --- a/drivers/tty/serial/serial_core.c
 +++ b/drivers/tty/serial/serial_core.c
 @@ -205,10 +205,15 @@ static int uart_port_startup(struct tty_struct *tty, struct uart_state *state,

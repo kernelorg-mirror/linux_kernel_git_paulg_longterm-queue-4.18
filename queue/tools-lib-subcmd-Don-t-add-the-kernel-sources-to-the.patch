@@ -1,4 +1,4 @@
-From ece9804985b57e1ccd83b1fb6288520955a29d51 Mon Sep 17 00:00:00 2001
+From 204a9569a42279524770849961b0f831527c21bf Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Tue, 11 Dec 2018 15:00:52 -0300
 Subject: [PATCH] tools lib subcmd: Don't add the kernel sources to the include
@@ -49,6 +49,7 @@ Cc: Namhyung Kim <namhyung@kernel.org>
 Fixes: 4b6ab94eabe4 ("perf subcmd: Create subcmd library")
 Link: https://lkml.kernel.org/n/tip-5lhaoecrj12t0bqwvpiu14sm@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/lib/subcmd/Makefile b/tools/lib/subcmd/Makefile
 index 95563b8e1ad7..ed61fb3a46c0 100644

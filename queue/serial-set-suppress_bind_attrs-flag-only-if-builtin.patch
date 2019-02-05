@@ -1,4 +1,4 @@
-From 646097940ad35aa2c1f2012af932d55976a9f255 Mon Sep 17 00:00:00 2001
+From 6b636e2ffc8786226df69920d46777b93f07f01b Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Tue, 30 Oct 2018 12:35:44 +0100
 Subject: [PATCH] serial: set suppress_bind_attrs flag only if builtin
@@ -70,6 +70,7 @@ Co-developed-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
 index ebd33c0232e6..89ade213a1a9 100644
@@ -104,10 +105,10 @@ index fd80d999308d..0bdf1687983f 100644
  };
  
 diff --git a/drivers/tty/serial/xilinx_uartps.c b/drivers/tty/serial/xilinx_uartps.c
-index 57c66d2c3471..379242b96790 100644
+index b5eef11b3251..c5dca2a39767 100644
 --- a/drivers/tty/serial/xilinx_uartps.c
 +++ b/drivers/tty/serial/xilinx_uartps.c
-@@ -1719,6 +1719,7 @@ static struct platform_driver cdns_uart_platform_driver = {
+@@ -1615,6 +1615,7 @@ static struct platform_driver cdns_uart_platform_driver = {
  		.name = CDNS_UART_NAME,
  		.of_match_table = cdns_uart_of_match,
  		.pm = &cdns_uart_dev_pm_ops,

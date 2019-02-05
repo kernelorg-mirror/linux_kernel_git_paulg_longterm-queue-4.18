@@ -1,4 +1,4 @@
-From cb6d0592541ccfbf48794cc195a3ec75cebcdf52 Mon Sep 17 00:00:00 2001
+From 4ab4e765a5d614809052d477eb8f6c2c42bc1954 Mon Sep 17 00:00:00 2001
 From: Anatolij Gustschin <agust@denx.de>
 Date: Mon, 26 Nov 2018 11:35:27 -0600
 Subject: [PATCH] fpga: altera-cvp: fix probing for multiple FPGAs on the bus
@@ -41,6 +41,7 @@ Move chkcfg creation to module init as suggested by Alan.
 Signed-off-by: Anatolij Gustschin <agust@denx.de>
 Acked-by: Alan Tull <atull@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/fpga/altera-cvp.c b/drivers/fpga/altera-cvp.c
 index 7fa793672a7a..68e4b2b98c8f 100644

@@ -1,4 +1,4 @@
-From 7c0d0c91985afa84e82869982e83f13795261d8b Mon Sep 17 00:00:00 2001
+From 0b0bb42b98d0c17cdeb0c2825fa226f874a44afd Mon Sep 17 00:00:00 2001
 From: Lyude Paul <lyude@redhat.com>
 Date: Tue, 8 Jan 2019 16:11:27 -0500
 Subject: [PATCH] drm/amdgpu: Don't ignore rc from
@@ -26,6 +26,7 @@ Reviewed-by: Harry Wentland <harry.wentland@amd.com>
 Cc: Jerry Zuo <Jerry.Zuo@amd.com>
 Cc: <stable@vger.kernel.org> # v4.15+
 Link: https://patchwork.freedesktop.org/patch/msgid/20190108211133.32564-2-lyude@redhat.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 index 1d25f5cd7e44..834d215a9d88 100644

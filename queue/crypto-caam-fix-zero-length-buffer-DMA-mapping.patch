@@ -1,4 +1,4 @@
-From 04e6d25c5bb244c1a37eb9fe0b604cc11a04e8c5 Mon Sep 17 00:00:00 2001
+From 74fc154ceea2a33062ff95c8bd452da6e105d277 Mon Sep 17 00:00:00 2001
 From: Aymen Sghaier <aymen.sghaier@nxp.com>
 Date: Wed, 19 Dec 2018 16:36:44 +0200
 Subject: [PATCH] crypto: caam - fix zero-length buffer DMA mapping
@@ -61,12 +61,13 @@ Signed-off-by: Aymen Sghaier <aymen.sghaier@nxp.com>
 Signed-off-by: Horia Geantă <horia.geanta@nxp.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/caam/caamhash.c b/drivers/crypto/caam/caamhash.c
-index 81712aa5d0f2..bb1a2cdf1951 100644
+index 0beb28196e20..089d40557a4b 100644
 --- a/drivers/crypto/caam/caamhash.c
 +++ b/drivers/crypto/caam/caamhash.c
-@@ -1072,13 +1072,16 @@ static int ahash_final_no_ctx(struct ahash_request *req)
+@@ -1131,13 +1131,16 @@ static int ahash_final_no_ctx(struct ahash_request *req)
  
  	desc = edesc->hw_desc;
  

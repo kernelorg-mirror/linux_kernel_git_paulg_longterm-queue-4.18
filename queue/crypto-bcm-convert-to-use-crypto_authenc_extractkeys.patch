@@ -1,4 +1,4 @@
-From ab57b33525c3221afaebd391458fa0cbcd56903d Mon Sep 17 00:00:00 2001
+From 806e791ccaf1fafe231a20e3216ad6fa0a2ab1ec Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sun, 16 Dec 2018 23:23:23 -0800
 Subject: [PATCH] crypto: bcm - convert to use crypto_authenc_extractkeys()
@@ -15,12 +15,13 @@ Fixes: 9d12ba86f818 ("crypto: brcm - Add Broadcom SPU driver")
 Cc: <stable@vger.kernel.org> # v4.11+
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/Kconfig b/drivers/crypto/Kconfig
-index 5a90075f719d..0be55fcc19ba 100644
+index 43cccf6aff61..76e6533ffaa2 100644
 --- a/drivers/crypto/Kconfig
 +++ b/drivers/crypto/Kconfig
-@@ -692,6 +692,7 @@ config CRYPTO_DEV_BCM_SPU
+@@ -670,6 +670,7 @@ config CRYPTO_DEV_BCM_SPU
  	depends on ARCH_BCM_IPROC
  	depends on MAILBOX
  	default m
@@ -29,7 +30,7 @@ index 5a90075f719d..0be55fcc19ba 100644
  	select CRYPTO_MD5
  	select CRYPTO_SHA1
 diff --git a/drivers/crypto/bcm/cipher.c b/drivers/crypto/bcm/cipher.c
-index c9393ffb70ed..5567cbda2798 100644
+index 309c67c7012f..ed657018fa55 100644
 --- a/drivers/crypto/bcm/cipher.c
 +++ b/drivers/crypto/bcm/cipher.c
 @@ -2845,44 +2845,28 @@ static int aead_authenc_setkey(struct crypto_aead *cipher,

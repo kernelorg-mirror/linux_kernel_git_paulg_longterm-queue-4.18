@@ -1,4 +1,4 @@
-From 8da6c31125b1315e21cc5082462ea93bfa2570d9 Mon Sep 17 00:00:00 2001
+From dcf6a72c38e7d4bd8bbb7f7b74d5a23ae4bd5b7f Mon Sep 17 00:00:00 2001
 From: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Date: Wed, 2 Jan 2019 14:45:07 +0800
 Subject: [PATCH] r8169: Add support for new Realtek Ethernet
@@ -11,6 +11,7 @@ Add the IDs to to support them.
 Signed-off-by: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Reviewed-by: Heiner Kallweit <hkallweit1@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/realtek/r8169.c b/drivers/net/ethernet/realtek/r8169.c
 index f0544493b479..3d605358681a 100644

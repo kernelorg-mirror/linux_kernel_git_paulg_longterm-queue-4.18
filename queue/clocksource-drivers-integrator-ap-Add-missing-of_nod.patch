@@ -1,4 +1,4 @@
-From 5eb73c831171115d3b4347e1e7124a5a35d8086c Mon Sep 17 00:00:00 2001
+From ad601cae5fef5b6e2e4eab8d5d7a133d457575b2 Mon Sep 17 00:00:00 2001
 From: Yangtao Li <tiny.windzz@gmail.com>
 Date: Sun, 25 Nov 2018 00:00:49 -0500
 Subject: [PATCH] clocksource/drivers/integrator-ap: Add missing of_node_put()
@@ -21,9 +21,10 @@ of_find_node_by_path().
 
 Signed-off-by: Yangtao Li <tiny.windzz@gmail.com>
 Signed-off-by: Daniel Lezcano <daniel.lezcano@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clocksource/timer-integrator-ap.c b/drivers/clocksource/timer-integrator-ap.c
-index 76e526f58620..19fb7de4b928 100644
+index 62d24690ba02..9701107806a7 100644
 --- a/drivers/clocksource/timer-integrator-ap.c
 +++ b/drivers/clocksource/timer-integrator-ap.c
 @@ -181,8 +181,7 @@ static int __init integrator_ap_timer_init_of(struct device_node *node)

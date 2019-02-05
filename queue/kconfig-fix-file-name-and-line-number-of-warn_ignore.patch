@@ -1,4 +1,4 @@
-From 77c1c0fa8b1477c5799bdad65026ea5ff676da44 Mon Sep 17 00:00:00 2001
+From bd40022c09748c6744042d59c6115652c9852422 Mon Sep 17 00:00:00 2001
 From: Masahiro Yamada <yamada.masahiro@socionext.com>
 Date: Tue, 11 Dec 2018 20:00:44 +0900
 Subject: [PATCH] kconfig: fix file name and line number of
@@ -36,6 +36,7 @@ This commit fixes the warning message from warn_ignored_character().
   Kconfig:1:warning: ignoring unsupported character '/'
 
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/kconfig/zconf.l b/scripts/kconfig/zconf.l
 index 25bd2b89fe3f..eeac64ccc730 100644

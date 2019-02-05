@@ -1,4 +1,4 @@
-From 06aa151ad1fc74a49b45336672515774a678d78d Mon Sep 17 00:00:00 2001
+From 527608f44cbc133eed22a68a1e72b0340ac7bb3e Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Mon, 5 Nov 2018 18:23:25 +0900
 Subject: [PATCH] netfilter: ipt_CLUSTERIP: check MAC address when duplicate
@@ -23,12 +23,13 @@ After this patch, above commands are disallowed.
 
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/netfilter/ipt_CLUSTERIP.c b/net/ipv4/netfilter/ipt_CLUSTERIP.c
-index d4d549a46c04..b61977db9b7f 100644
+index 2c8d313ae216..e40e6795bd20 100644
 --- a/net/ipv4/netfilter/ipt_CLUSTERIP.c
 +++ b/net/ipv4/netfilter/ipt_CLUSTERIP.c
-@@ -509,7 +509,8 @@ static int clusterip_tg_check(const struct xt_tgchk_param *par)
+@@ -496,7 +496,8 @@ static int clusterip_tg_check(const struct xt_tgchk_param *par)
  			if (IS_ERR(config))
  				return PTR_ERR(config);
  		}

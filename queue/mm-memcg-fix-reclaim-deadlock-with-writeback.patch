@@ -1,4 +1,4 @@
-From a2fdbd42052473dc7cb8cd4ae0f6840e669adf59 Mon Sep 17 00:00:00 2001
+From 6e5b6c758a9cfcd435942195affaf386d5e4b678 Mon Sep 17 00:00:00 2001
 From: Michal Hocko <mhocko@suse.com>
 Date: Tue, 8 Jan 2019 15:23:07 -0800
 Subject: [PATCH] mm, memcg: fix reclaim deadlock with writeback
@@ -106,9 +106,10 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 [PG: pte_alloc_one(... , addr) in older 4.18.x codebase.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/memory.c b/mm/memory.c
-index 2ac32dc22dd4..85eb75f6b5aa 100644
+index 2ac32dc22dd4..adcc6b9f64b8 100644
 --- a/mm/memory.c
 +++ b/mm/memory.c
 @@ -3252,6 +3252,29 @@ static int __do_fault(struct vm_fault *vmf)

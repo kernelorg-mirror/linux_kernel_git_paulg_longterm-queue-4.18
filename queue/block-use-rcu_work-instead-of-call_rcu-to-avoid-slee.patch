@@ -1,4 +1,4 @@
-From 94a2c3a32b62e868dc1e3d854326745a7f1b8c7a Mon Sep 17 00:00:00 2001
+From f83d25eb2fcea04b774850320d861e4955f2be19 Mon Sep 17 00:00:00 2001
 From: Yufen Yu <yuyufen@huawei.com>
 Date: Wed, 28 Nov 2018 16:42:01 +0800
 Subject: [PATCH] block: use rcu_work instead of call_rcu to avoid sleep in
@@ -69,12 +69,13 @@ Fix it by using RCU workqueue, which allows sleep.
 Reviewed-by: Paul E. McKenney <paulmck@linux.ibm.com>
 Signed-off-by: Yufen Yu <yuyufen@huawei.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/partition-generic.c b/block/partition-generic.c
-index d3d14e81fb12..5f8db5c5140f 100644
+index 3dcfd4ec0e11..e10b0249082d 100644
 --- a/block/partition-generic.c
 +++ b/block/partition-generic.c
-@@ -249,9 +249,10 @@ struct device_type part_type = {
+@@ -244,9 +244,10 @@ struct device_type part_type = {
  	.uevent		= part_uevent,
  };
  
@@ -87,7 +88,7 @@ index d3d14e81fb12..5f8db5c5140f 100644
  
  	part->start_sect = 0;
  	part->nr_sects = 0;
-@@ -262,7 +263,8 @@ static void delete_partition_rcu_cb(struct rcu_head *head)
+@@ -257,7 +258,8 @@ static void delete_partition_rcu_cb(struct rcu_head *head)
  void __delete_partition(struct percpu_ref *ref)
  {
  	struct hd_struct *part = container_of(ref, struct hd_struct, ref);
@@ -98,10 +99,10 @@ index d3d14e81fb12..5f8db5c5140f 100644
  
  /*
 diff --git a/include/linux/genhd.h b/include/linux/genhd.h
-index 70fc838e6773..0c5ee17b4d88 100644
+index 6cb8a5789668..b8df891709ac 100644
 --- a/include/linux/genhd.h
 +++ b/include/linux/genhd.h
-@@ -129,7 +129,7 @@ struct hd_struct {
+@@ -128,7 +128,7 @@ struct hd_struct {
  	struct disk_stats dkstats;
  #endif
  	struct percpu_ref ref;

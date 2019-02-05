@@ -1,4 +1,4 @@
-From d4b09acf924b84bae77cad090a9d108e70b43643 Mon Sep 17 00:00:00 2001
+From f16560d705b636870a9b39ff318000359e1250be Mon Sep 17 00:00:00 2001
 From: Vasily Averin <vvs@virtuozzo.com>
 Date: Mon, 24 Dec 2018 14:44:52 +0300
 Subject: [PATCH] sunrpc: use-after-free in svc_process_common()
@@ -49,9 +49,10 @@ v2: added lost extern svc_tcp_prep_reply_hdr()
 Signed-off-by: Vasily Averin <vvs@virtuozzo.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 [PG: use 4.19.x version with extra compile fix for older kernels.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/sunrpc/svc.h b/include/linux/sunrpc/svc.h
-index 73e130a840ce..fdb6b317d974 100644
+index 574368e8a16f..dd459d3d822f 100644
 --- a/include/linux/sunrpc/svc.h
 +++ b/include/linux/sunrpc/svc.h
 @@ -295,9 +295,12 @@ struct svc_rqst {
@@ -69,10 +70,10 @@ index 73e130a840ce..fdb6b317d974 100644
  /*
   * Rigorous type checking on sockaddr type conversions
 diff --git a/include/trace/events/sunrpc.h b/include/trace/events/sunrpc.h
-index 28e384186c35..8617f4fd6b70 100644
+index bbb08a3ef5cc..a2644c494a9c 100644
 --- a/include/trace/events/sunrpc.h
 +++ b/include/trace/events/sunrpc.h
-@@ -569,7 +569,8 @@ TRACE_EVENT(svc_process,
+@@ -582,7 +582,8 @@ TRACE_EVENT(svc_process,
  		__field(u32, vers)
  		__field(u32, proc)
  		__string(service, name)
@@ -82,7 +83,7 @@ index 28e384186c35..8617f4fd6b70 100644
  	),
  
  	TP_fast_assign(
-@@ -577,7 +578,8 @@ TRACE_EVENT(svc_process,
+@@ -590,7 +591,8 @@ TRACE_EVENT(svc_process,
  		__entry->vers = rqst->rq_vers;
  		__entry->proc = rqst->rq_proc;
  		__assign_str(service, name);
@@ -93,10 +94,10 @@ index 28e384186c35..8617f4fd6b70 100644
  
  	TP_printk("addr=%s xid=0x%08x service=%s vers=%u proc=%u",
 diff --git a/net/sunrpc/svc.c b/net/sunrpc/svc.c
-index d13e05f1a990..fb647bc01fc5 100644
+index 30a4226baf03..0e96b774db60 100644
 --- a/net/sunrpc/svc.c
 +++ b/net/sunrpc/svc.c
-@@ -1144,6 +1144,8 @@ void svc_printk(struct svc_rqst *rqstp,
+@@ -1144,6 +1144,8 @@ void svc_printk(struct svc_rqst *rqstp, const char *fmt, ...)
  static __printf(2,3) void svc_printk(struct svc_rqst *rqstp, const char *fmt, ...) {}
  #endif
  
@@ -105,7 +106,7 @@ index d13e05f1a990..fb647bc01fc5 100644
  /*
   * Common routine for processing the RPC request.
   */
-@@ -1172,7 +1174,8 @@ svc_process_common(struct svc_rqst *rqst
+@@ -1172,7 +1174,8 @@ svc_process_common(struct svc_rqst *rqstp, struct kvec *argv, struct kvec *resv)
  	clear_bit(RQ_DROPME, &rqstp->rq_flags);
  
  	/* Setup reply header */
@@ -115,7 +116,7 @@ index d13e05f1a990..fb647bc01fc5 100644
  
  	svc_putu32(resv, rqstp->rq_xid);
  
-@@ -1244,7 +1245,7 @@ svc_process_common(struct svc_rqst *rqstp, struct kvec *argv, struct kvec *resv)
+@@ -1244,7 +1247,7 @@ svc_process_common(struct svc_rqst *rqstp, struct kvec *argv, struct kvec *resv)
  	 * for lower versions. RPC_PROG_MISMATCH seems to be the closest
  	 * fit.
  	 */
@@ -124,7 +125,7 @@ index d13e05f1a990..fb647bc01fc5 100644
  	    !test_bit(XPT_CONG_CTRL, &rqstp->rq_xprt->xpt_flags))
  		goto err_bad_vers;
  
-@@ -1336,7 +1337,7 @@ svc_process_common(struct svc_rqst *rqstp, struct kvec *argv, struct kvec *resv)
+@@ -1336,7 +1339,7 @@ svc_process_common(struct svc_rqst *rqstp, struct kvec *argv, struct kvec *resv)
  	return 0;
  
   close:
@@ -133,7 +134,7 @@ index d13e05f1a990..fb647bc01fc5 100644
  		svc_close_xprt(rqstp->rq_xprt);
  	dprintk("svc: svc_process close\n");
  	return 0;
-@@ -1459,10 +1460,10 @@ bc_svc_process(struct svc_serv *serv, struct rpc_rqst *req,
+@@ -1459,10 +1462,10 @@ bc_svc_process(struct svc_serv *serv, struct rpc_rqst *req,
  	dprintk("svc: %s(%p)\n", __func__, req);
  
  	/* Build the svc_rqst used by the common processing routine */
@@ -146,10 +147,10 @@ index d13e05f1a990..fb647bc01fc5 100644
  	rqstp->rq_addrlen = sizeof(req->rq_xprt->addr);
  	memcpy(&rqstp->rq_addr, &req->rq_xprt->addr, rqstp->rq_addrlen);
 diff --git a/net/sunrpc/svc_xprt.c b/net/sunrpc/svc_xprt.c
-index 51d36230b6e3..bd42da287c26 100644
+index 83ccd0221c98..6cf0fd37cbf0 100644
 --- a/net/sunrpc/svc_xprt.c
 +++ b/net/sunrpc/svc_xprt.c
-@@ -468,10 +468,11 @@ out:
+@@ -469,10 +469,11 @@ static struct svc_xprt *svc_xprt_dequeue(struct svc_pool *pool)
   */
  void svc_reserve(struct svc_rqst *rqstp, int space)
  {
@@ -164,10 +165,10 @@ index 51d36230b6e3..bd42da287c26 100644
  		rqstp->rq_reserved = space;
  
 diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
-index 986f3ed7d1a2..793149ba1bda 100644
+index fc1c0d9ef57d..97a8282955a8 100644
 --- a/net/sunrpc/svcsock.c
 +++ b/net/sunrpc/svcsock.c
-@@ -1173,7 +1173,7 @@ static int svc_tcp_sendto(struct svc_rqst *rqstp)
+@@ -1198,7 +1198,7 @@ static int svc_tcp_sendto(struct svc_rqst *rqstp)
  /*
   * Setup response header. TCP has a 4B record length field.
   */

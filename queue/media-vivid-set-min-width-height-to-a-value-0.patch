@@ -1,4 +1,4 @@
-From 9729d6d282a6d7ce88e64c9119cecdf79edf4e88 Mon Sep 17 00:00:00 2001
+From 2d72e47a03347c6a637b81586ff21cf19902c35a Mon Sep 17 00:00:00 2001
 From: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Date: Mon, 29 Oct 2018 13:32:38 -0400
 Subject: [PATCH] media: vivid: set min width/height to a value > 0
@@ -14,9 +14,10 @@ Ensure that the width and height must be >= 16 to avoid this.
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Reported-by: syzbot+57c3d83d71187054d56f@syzkaller.appspotmail.com
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/vivid/vivid-vid-common.c b/drivers/media/platform/vivid/vivid-vid-common.c
-index 9645a91b8782..661f4015fba1 100644
+index be531caa2cdf..2079861d2270 100644
 --- a/drivers/media/platform/vivid/vivid-vid-common.c
 +++ b/drivers/media/platform/vivid/vivid-vid-common.c
 @@ -21,7 +21,7 @@ const struct v4l2_dv_timings_cap vivid_dv_timings_cap = {

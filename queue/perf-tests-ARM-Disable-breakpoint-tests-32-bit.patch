@@ -1,4 +1,4 @@
-From 24f967337f6d6bce931425769c0f5ff5cf2d212e Mon Sep 17 00:00:00 2001
+From 8b165e7419b6b1bc2e5e661828c6c8e30c1a04df Mon Sep 17 00:00:00 2001
 From: Florian Fainelli <f.fainelli@gmail.com>
 Date: Mon, 3 Dec 2018 11:11:36 -0800
 Subject: [PATCH] perf tests ARM: Disable breakpoint tests 32-bit
@@ -29,6 +29,7 @@ Cc: Namhyung Kim <namhyung@kernel.org>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Link: http://lkml.kernel.org/r/20181203191138.2419-1-f.fainelli@gmail.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/tests/bp_signal.c b/tools/perf/tests/bp_signal.c
 index a467615c5a0e..910e25e64188 100644

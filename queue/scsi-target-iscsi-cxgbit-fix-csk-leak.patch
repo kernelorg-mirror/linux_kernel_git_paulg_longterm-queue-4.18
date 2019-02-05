@@ -1,4 +1,4 @@
-From ed076c55b359cc9982ca8b065bcc01675f7365f6 Mon Sep 17 00:00:00 2001
+From 6a8115d4f8ce48cd31eeaf0e9223252c7fcbef4a Mon Sep 17 00:00:00 2001
 From: Varun Prakash <varun@chelsio.com>
 Date: Fri, 9 Nov 2018 20:59:01 +0530
 Subject: [PATCH] scsi: target: iscsi: cxgbit: fix csk leak
@@ -9,6 +9,7 @@ In case of arp failure call cxgbit_put_csk() to free csk.
 
 Signed-off-by: Varun Prakash <varun@chelsio.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/iscsi/cxgbit/cxgbit_cm.c b/drivers/target/iscsi/cxgbit/cxgbit_cm.c
 index 71888b979ab5..b19c960d5490 100644

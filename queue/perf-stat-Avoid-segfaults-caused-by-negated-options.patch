@@ -1,4 +1,4 @@
-From 191ef0703c1120f959669b36f0b0077bb3ae04a3 Mon Sep 17 00:00:00 2001
+From 28f2277c3f1bd6d59f5b70bd5ce42778ad95b579 Mon Sep 17 00:00:00 2001
 From: Michael Petlan <mpetlan@redhat.com>
 Date: Mon, 10 Dec 2018 11:00:04 -0500
 Subject: [PATCH] perf stat: Avoid segfaults caused by negated options
@@ -25,6 +25,7 @@ Signed-off-by: Michael Petlan <mpetlan@redhat.com>
 Tested-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 LPU-Reference: 1485912065.62416880.1544457604340.JavaMail.zimbra@redhat.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
 index 05be023c3f0e..b66e627dfbdd 100644

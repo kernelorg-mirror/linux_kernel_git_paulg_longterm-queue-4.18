@@ -1,4 +1,4 @@
-From d57f3374ba4817f7c8d26fae8a13d20ac8d31b92 Mon Sep 17 00:00:00 2001
+From 4c725d2bfc290871edf4bc7f1a7d91e73a1d2a99 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:12 +0100
 Subject: [PATCH] loop: Move special partition reread handling in loop_clr_fd()
@@ -18,12 +18,13 @@ elevated lo->lo_refcnt.
 
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index ea5e313908b1..f1d7a4fe30fc 100644
+index b3fb95f879fb..bcbd3825f61a 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -630,18 +630,7 @@ static void loop_reread_partitions(struct loop_device *lo,
+@@ -631,18 +631,7 @@ static void loop_reread_partitions(struct loop_device *lo,
  {
  	int rc;
  
@@ -43,7 +44,7 @@ index ea5e313908b1..f1d7a4fe30fc 100644
  	if (rc)
  		pr_warn("%s: partition scan of loop%d (%s) failed (rc=%d)\n",
  			__func__, lo->lo_number, lo->lo_file_name, rc);
-@@ -1095,8 +1084,24 @@ static int __loop_clr_fd(struct loop_device *lo)
+@@ -1098,8 +1087,24 @@ static int __loop_clr_fd(struct loop_device *lo)
  	module_put(THIS_MODULE);
  	blk_mq_unfreeze_queue(lo->lo_queue);
  

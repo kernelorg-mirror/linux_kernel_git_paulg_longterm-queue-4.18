@@ -1,4 +1,4 @@
-From 44759979a49bfd2d20d789add7fa81a21eb1a4ab Mon Sep 17 00:00:00 2001
+From 2c30119e9bd2ecb5f7e3233eed04801628a0fc40 Mon Sep 17 00:00:00 2001
 From: Ivan Mironov <mironov.ivan@gmail.com>
 Date: Sun, 23 Dec 2018 12:41:58 +0500
 Subject: [PATCH] scsi: sd: Fix cache_type_store()
@@ -37,9 +37,10 @@ and shall be set to zero.
 Cc: stable@vger.kernel.org
 Signed-off-by: Ivan Mironov <mironov.ivan@gmail.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index a1a44f52e0e8..b2da8a00ec33 100644
+index 3d4393c911f1..ce58127519cf 100644
 --- a/drivers/scsi/sd.c
 +++ b/drivers/scsi/sd.c
 @@ -206,6 +206,12 @@ cache_type_store(struct device *dev, struct device_attribute *attr,

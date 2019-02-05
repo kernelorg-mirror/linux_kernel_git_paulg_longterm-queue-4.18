@@ -1,4 +1,4 @@
-From a2a74a38c0bcd4b64c7883c03744b1c070d26e57 Mon Sep 17 00:00:00 2001
+From 65a47db0cb93926ea20242c567f2626e071ba213 Mon Sep 17 00:00:00 2001
 From: Nikos Tsironis <ntsironis@arrikto.com>
 Date: Wed, 31 Oct 2018 17:53:08 -0400
 Subject: [PATCH] dm snapshot: Fix excessive memory usage and workqueue stalls
@@ -140,6 +140,7 @@ Re-running the aforementioned test:
 Signed-off-by: Nikos Tsironis <ntsironis@arrikto.com>
 Signed-off-by: Ilias Tsitsimpis <iliastsi@arrikto.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-snap.c b/drivers/md/dm-snap.c
 index 97de7a7334d4..bf458a0c624f 100644

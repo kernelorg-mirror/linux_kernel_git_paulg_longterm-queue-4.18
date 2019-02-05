@@ -1,4 +1,4 @@
-From ad211f3e94b314a910d4af03178a0b52a7d1ee0a Mon Sep 17 00:00:00 2001
+From 0f16c3bffa73f96522a9cfbe4536d563ef00394d Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Mon, 31 Dec 2018 00:10:48 -0500
 Subject: [PATCH] ext4: use ext4_write_inode() when fsyncing w/o a journal
@@ -13,6 +13,7 @@ directly.
 
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/fsync.c b/fs/ext4/fsync.c
 index 26a7fe5c4fd3..87a7ff00ef62 100644

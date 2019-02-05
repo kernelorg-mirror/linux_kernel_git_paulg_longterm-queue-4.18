@@ -1,4 +1,4 @@
-From 66f71da9dd38af17dc17209cdde7987d4679a699 Mon Sep 17 00:00:00 2001
+From a834c8e21939279bc272b3e847ee98fd45e8551a Mon Sep 17 00:00:00 2001
 From: Aaron Lu <aaron.lu@intel.com>
 Date: Fri, 28 Dec 2018 00:34:39 -0800
 Subject: [PATCH] mm/swap: use nr_node_ids for avail_lists in swap_info_struct
@@ -40,12 +40,13 @@ Cc: Vasily Averin <vvs@virtuozzo.com>
 Cc: Huang Ying <ying.huang@intel.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/swap.h b/include/linux/swap.h
-index f9e576a2c188..622025ac1461 100644
+index c063443d8638..15ee72886c45 100644
 --- a/include/linux/swap.h
 +++ b/include/linux/swap.h
-@@ -235,7 +235,6 @@ struct swap_info_struct {
+@@ -232,7 +232,6 @@ struct swap_info_struct {
  	unsigned long	flags;		/* SWP_USED etc: see above */
  	signed short	prio;		/* swap priority of this type */
  	struct plist_node list;		/* entry in swap_active_head */
@@ -53,7 +54,7 @@ index f9e576a2c188..622025ac1461 100644
  	signed char	type;		/* strange name for an index */
  	unsigned int	max;		/* extent of the swap_map */
  	unsigned char *swap_map;	/* vmalloc'ed array of usage counts */
-@@ -276,6 +275,16 @@ struct swap_info_struct {
+@@ -273,6 +272,16 @@ struct swap_info_struct {
  					 */
  	struct work_struct discard_work; /* discard worker */
  	struct swap_cluster_list discard_clusters; /* discard clusters list */
@@ -71,10 +72,10 @@ index f9e576a2c188..622025ac1461 100644
  
  #ifdef CONFIG_64BIT
 diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 8688ae65ef58..6e06821623f6 100644
+index b42c1c35bf69..426de60b7a3e 100644
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -2812,8 +2812,9 @@ static struct swap_info_struct *alloc_swap_info(void)
+@@ -2837,8 +2837,9 @@ static struct swap_info_struct *alloc_swap_info(void)
  	struct swap_info_struct *p;
  	unsigned int type;
  	int i;

@@ -1,4 +1,4 @@
-From 2b038cbc5fcf12a7ee1cc9bfd5da1e46dacdee87 Mon Sep 17 00:00:00 2001
+From 2c84206d8484b4e6b9d915bc0b8b5488e5637066 Mon Sep 17 00:00:00 2001
 From: Breno Leitao <leitao@debian.org>
 Date: Fri, 23 Nov 2018 14:30:11 -0200
 Subject: [PATCH] powerpc/pseries/cpuidle: Fix preempt warning
@@ -39,6 +39,7 @@ preempt_disable() before get_paca().
 
 Signed-off-by: Breno Leitao <leitao@debian.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/cpuidle/cpuidle-pseries.c b/drivers/cpuidle/cpuidle-pseries.c
 index 9e56bc411061..74c247972bb3 100644

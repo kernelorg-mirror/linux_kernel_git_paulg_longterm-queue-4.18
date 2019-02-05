@@ -1,4 +1,4 @@
-From 7bff3c06997374fb9b9991536a547b840549a813 Mon Sep 17 00:00:00 2001
+From fc131969e09ee69e4ebde9878a518fdbcf3abbd1 Mon Sep 17 00:00:00 2001
 From: Qian Cai <cai@lca.pw>
 Date: Tue, 8 Jan 2019 15:23:04 -0800
 Subject: [PATCH] mm/usercopy.c: no check page span for stack objects
@@ -42,12 +42,13 @@ Acked-by: Kees Cook <keescook@chromium.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/usercopy.c b/mm/usercopy.c
-index 852eb4e53f06..14faadcedd06 100644
+index e9e9325f7638..726e570c9b9e 100644
 --- a/mm/usercopy.c
 +++ b/mm/usercopy.c
-@@ -247,7 +247,8 @@ static DEFINE_STATIC_KEY_FALSE_RO(bypass_usercopy_checks);
+@@ -243,7 +243,8 @@ static inline void check_heap_object(const void *ptr, unsigned long n,
  /*
   * Validates that the given object is:
   * - not bogus address
@@ -57,7 +58,7 @@ index 852eb4e53f06..14faadcedd06 100644
   * - not in kernel text
   */
  void __check_object_size(const void *ptr, unsigned long n, bool to_user)
-@@ -262,9 +263,6 @@ void __check_object_size(const void *ptr, unsigned long n, bool to_user)
+@@ -255,9 +256,6 @@ void __check_object_size(const void *ptr, unsigned long n, bool to_user)
  	/* Check for invalid addresses. */
  	check_bogus_address((const unsigned long)ptr, n, to_user);
  
@@ -67,7 +68,7 @@ index 852eb4e53f06..14faadcedd06 100644
  	/* Check for bad stack object. */
  	switch (check_stack_object(ptr, n)) {
  	case NOT_STACK:
-@@ -282,6 +280,9 @@ void __check_object_size(const void *ptr, unsigned long n, bool to_user)
+@@ -275,6 +273,9 @@ void __check_object_size(const void *ptr, unsigned long n, bool to_user)
  		usercopy_abort("process stack", NULL, to_user, 0, n);
  	}
  

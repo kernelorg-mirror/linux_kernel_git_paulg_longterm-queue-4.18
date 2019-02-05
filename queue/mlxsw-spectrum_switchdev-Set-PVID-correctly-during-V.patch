@@ -1,4 +1,4 @@
-From 674bed5df4cab8f96d04f7b99608883a48f9226b Mon Sep 17 00:00:00 2001
+From 967489edacf7db06ae506b27a8fdad0bc002cdf5 Mon Sep 17 00:00:00 2001
 From: Ido Schimmel <idosch@mellanox.com>
 Date: Tue, 8 Jan 2019 16:48:13 +0000
 Subject: [PATCH] mlxsw: spectrum_switchdev: Set PVID correctly during VLAN
@@ -13,12 +13,13 @@ Fixes: fe9ccc785de5 ("mlxsw: spectrum_switchdev: Don't batch VLAN operations")
 Signed-off-by: Ido Schimmel <idosch@mellanox.com>
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlxsw/spectrum_switchdev.c b/drivers/net/ethernet/mellanox/mlxsw/spectrum_switchdev.c
-index e8ce2307352b..0abbaa0fbf14 100644
+index d93aa1184459..003da6082822 100644
 --- a/drivers/net/ethernet/mellanox/mlxsw/spectrum_switchdev.c
 +++ b/drivers/net/ethernet/mellanox/mlxsw/spectrum_switchdev.c
-@@ -1807,7 +1807,7 @@ static void
+@@ -1751,7 +1751,7 @@ static void
  mlxsw_sp_bridge_port_vlan_del(struct mlxsw_sp_port *mlxsw_sp_port,
  			      struct mlxsw_sp_bridge_port *bridge_port, u16 vid)
  {

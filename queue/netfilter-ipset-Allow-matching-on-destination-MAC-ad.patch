@@ -1,4 +1,4 @@
-From 8cc4ccf58379935f3ad456cc34e61c4e4c921d0e Mon Sep 17 00:00:00 2001
+From 18319ded86fa8cfc720edf79a5f940eaad27790c Mon Sep 17 00:00:00 2001
 From: Stefano Brivio <sbrivio@redhat.com>
 Date: Fri, 17 Aug 2018 21:09:47 +0200
 Subject: [PATCH] netfilter: ipset: Allow matching on destination MAC address
@@ -32,6 +32,7 @@ ipset will match packets based on destination MAC address:
 Reported-by: Yi Chen <yiche@redhat.com>
 Signed-off-by: Stefano Brivio <sbrivio@redhat.com>
 Signed-off-by: Jozsef Kadlecsik <kadlec@blackhole.kfki.hu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/ipset/ip_set_bitmap_ipmac.c b/net/netfilter/ipset/ip_set_bitmap_ipmac.c
 index c00b6a2e8e3c..13ade5782847 100644

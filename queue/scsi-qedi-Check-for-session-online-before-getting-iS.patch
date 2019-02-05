@@ -1,4 +1,4 @@
-From d5632b11f0a17efa6356311e535ae135d178438d Mon Sep 17 00:00:00 2001
+From 15fe596fde488840c90441ae0cb18fdd1d3af846 Mon Sep 17 00:00:00 2001
 From: Manish Rangankar <manish.rangankar@cavium.com>
 Date: Wed, 21 Nov 2018 01:25:19 -0800
 Subject: [PATCH] scsi: qedi: Check for session online before getting iSCSI TLV
@@ -43,9 +43,10 @@ getting iSCSI TLV data.
 Signed-off-by: Manish Rangankar <manish.rangankar@cavium.com>
 Reviewed-by: Lee Duncan <lduncan@suse.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qedi/qedi_main.c b/drivers/scsi/qedi/qedi_main.c
-index 5308e6b3a574..713db9cfae7f 100644
+index 054e66d93ed6..2345b4e0ca64 100644
 --- a/drivers/scsi/qedi/qedi_main.c
 +++ b/drivers/scsi/qedi/qedi_main.c
 @@ -952,6 +952,9 @@ static int qedi_find_boot_info(struct qedi_ctx *qedi,

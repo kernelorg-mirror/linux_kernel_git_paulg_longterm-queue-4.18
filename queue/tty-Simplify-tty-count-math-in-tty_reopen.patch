@@ -1,4 +1,4 @@
-From cf62a1a13749db0d32b5cdd800ea91a4087319de Mon Sep 17 00:00:00 2001
+From cf6b3109105967b4e4abcfa3f3b8426e405a5b39 Mon Sep 17 00:00:00 2001
 From: Dmitry Safonov <dima@arista.com>
 Date: Thu, 1 Nov 2018 00:24:49 +0000
 Subject: [PATCH] tty: Simplify tty->count math in tty_reopen()
@@ -15,12 +15,13 @@ Reviewed-by: Jiri Slaby <jslaby@suse.cz>
 Tested-by: Mark Rutland <mark.rutland@arm.com>
 Signed-off-by: Dmitry Safonov <dima@arista.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index f73d8fa7f02b..57d06eda5b2f 100644
+index 784f888bf83c..16e44102746f 100644
 --- a/drivers/tty/tty_io.c
 +++ b/drivers/tty/tty_io.c
-@@ -1272,16 +1272,13 @@ static int tty_reopen(struct tty_struct *tty)
+@@ -1280,16 +1280,13 @@ static int tty_reopen(struct tty_struct *tty)
  	if (retval)
  		return retval;
  

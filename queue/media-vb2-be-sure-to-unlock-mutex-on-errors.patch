@@ -1,4 +1,4 @@
-From c06ef2e9acef4cda1feee2ce055b8086e33d251a Mon Sep 17 00:00:00 2001
+From f35ab8fbd15279a1f93723b0029eeb1b1c3bc4c1 Mon Sep 17 00:00:00 2001
 From: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
 Date: Fri, 23 Nov 2018 07:05:58 -0500
 Subject: [PATCH] media: vb2: be sure to unlock mutex on errors
@@ -20,12 +20,13 @@ There is one error condition that doesn't unlock a mutex.
 Fixes: cd26d1c4d1bc ("media: vb2: vb2_mmap: move lock up")
 Reviewed-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
-index 04d1250747cf..0ca81d495bda 100644
+index a2ec09f31b22..9366326fb520 100644
 --- a/drivers/media/common/videobuf2/videobuf2-core.c
 +++ b/drivers/media/common/videobuf2/videobuf2-core.c
-@@ -2145,7 +2145,8 @@ int vb2_mmap(struct vb2_queue *q, struct vm_area_struct *vma)
+@@ -1960,7 +1960,8 @@ int vb2_mmap(struct vb2_queue *q, struct vm_area_struct *vma)
  	if (length < (vma->vm_end - vma->vm_start)) {
  		dprintk(1,
  			"MMAP invalid, as it would overflow buffer length\n");

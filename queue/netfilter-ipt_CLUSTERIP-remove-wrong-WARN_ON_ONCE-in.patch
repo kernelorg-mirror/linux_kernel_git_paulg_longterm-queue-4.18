@@ -1,4 +1,4 @@
-From b12f7bad5ad3724d19754390a3e80928525c0769 Mon Sep 17 00:00:00 2001
+From d55c2a6e8cd14809d28769b3691a9d0baf0dc466 Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Mon, 5 Nov 2018 18:22:55 +0900
 Subject: [PATCH] netfilter: ipt_CLUSTERIP: remove wrong WARN_ON_ONCE in netns
@@ -50,12 +50,13 @@ splat looks like:
 Fixes: 613d0776d3fe ("netfilter: exit_net cleanup check added")
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/netfilter/ipt_CLUSTERIP.c b/net/ipv4/netfilter/ipt_CLUSTERIP.c
-index 091d163d215b..ddf9a878932a 100644
+index e40e6795bd20..33491cb6b9d1 100644
 --- a/net/ipv4/netfilter/ipt_CLUSTERIP.c
 +++ b/net/ipv4/netfilter/ipt_CLUSTERIP.c
-@@ -845,7 +845,6 @@ static void clusterip_net_exit(struct net *net)
+@@ -838,7 +838,6 @@ static void clusterip_net_exit(struct net *net)
  	cn->procdir = NULL;
  #endif
  	nf_unregister_net_hook(net, &cip_arp_ops);

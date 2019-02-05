@@ -1,4 +1,4 @@
-From 5a9372f751b5350e0ce3d2ee91832f1feae2c2e5 Mon Sep 17 00:00:00 2001
+From c6eee6be84cca45e0d6c2cc413cf22be01cbc6da Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Thu, 10 Jan 2019 17:24:31 +0100
 Subject: [PATCH] mips: fix n32 compat_ipc_parse_version
@@ -21,12 +21,13 @@ Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Paul Burton <paul.burton@mips.com>
 Cc: linux-mips@vger.kernel.org
 Cc: stable@vger.kernel.org # 3.19+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index 787290781b8c..0d14f51d0002 100644
+index 08c10c518f83..077f9f035b06 100644
 --- a/arch/mips/Kconfig
 +++ b/arch/mips/Kconfig
-@@ -3155,6 +3155,7 @@ config MIPS32_O32
+@@ -3160,6 +3160,7 @@ config MIPS32_O32
  config MIPS32_N32
  	bool "Kernel support for n32 binaries"
  	depends on 64BIT

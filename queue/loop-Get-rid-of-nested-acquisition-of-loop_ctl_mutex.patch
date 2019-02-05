@@ -1,4 +1,4 @@
-From c28445fa06a3a54e06938559b9514c5a7f01c90f Mon Sep 17 00:00:00 2001
+From e6ffe7be418a9c8ded1f4a1cb55b9441faad118d Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:16 +0100
 Subject: [PATCH] loop: Get rid of 'nested' acquisition of loop_ctl_mutex
@@ -13,12 +13,13 @@ properly fixed, let's stop fooling lockdep.
 
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index 112afc9bc604..bf6bc35aaf88 100644
+index 2c51ae8302fc..e5dd6609f2a8 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -681,7 +681,7 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
+@@ -683,7 +683,7 @@ static int loop_change_fd(struct loop_device *lo, struct block_device *bdev,
  	int		error;
  	bool		partscan;
  
@@ -27,7 +28,7 @@ index 112afc9bc604..bf6bc35aaf88 100644
  	if (error)
  		return error;
  	error = -ENXIO;
-@@ -919,7 +919,7 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
+@@ -922,7 +922,7 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
  	if (!file)
  		goto out;
  
@@ -36,7 +37,7 @@ index 112afc9bc604..bf6bc35aaf88 100644
  	if (error)
  		goto out_putf;
  
-@@ -1135,7 +1135,7 @@ static int loop_clr_fd(struct loop_device *lo)
+@@ -1138,7 +1138,7 @@ static int loop_clr_fd(struct loop_device *lo)
  {
  	int err;
  
@@ -45,7 +46,7 @@ index 112afc9bc604..bf6bc35aaf88 100644
  	if (err)
  		return err;
  	if (lo->lo_state != Lo_bound) {
-@@ -1172,7 +1172,7 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
+@@ -1175,7 +1175,7 @@ loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
  	struct block_device *bdev;
  	bool partscan = false;
  
@@ -54,7 +55,7 @@ index 112afc9bc604..bf6bc35aaf88 100644
  	if (err)
  		return err;
  	if (lo->lo_encrypt_key_size &&
-@@ -1277,7 +1277,7 @@ loop_get_status(struct loop_device *lo, struct loop_info64 *info)
+@@ -1280,7 +1280,7 @@ loop_get_status(struct loop_device *lo, struct loop_info64 *info)
  	struct kstat stat;
  	int ret;
  
@@ -63,7 +64,7 @@ index 112afc9bc604..bf6bc35aaf88 100644
  	if (ret)
  		return ret;
  	if (lo->lo_state != Lo_bound) {
-@@ -1466,7 +1466,7 @@ static int lo_simple_ioctl(struct loop_device *lo, unsigned int cmd,
+@@ -1469,7 +1469,7 @@ static int lo_simple_ioctl(struct loop_device *lo, unsigned int cmd,
  {
  	int err;
  

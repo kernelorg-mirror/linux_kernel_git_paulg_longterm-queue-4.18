@@ -1,4 +1,4 @@
-From fbfaf851902cd9293f392f3a1735e0543016d530 Mon Sep 17 00:00:00 2001
+From 3e0e7f13691973a09a2071cff3790c87e0626947 Mon Sep 17 00:00:00 2001
 From: Florian La Roche <florian.laroche@googlemail.com>
 Date: Sat, 19 Jan 2019 16:14:50 +0100
 Subject: [PATCH] fix int_sqrt64() for very large numbers
@@ -22,6 +22,7 @@ that's what also done in int_sqrt() implicitly [*].
 Signed-off-by: Florian La Roche <Florian.LaRoche@googlemail.com>
 Acked-by: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/int_sqrt.c b/lib/int_sqrt.c
 index 14436f4ca6bd..30e0f9770f88 100644

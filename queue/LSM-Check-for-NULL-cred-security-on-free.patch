@@ -1,4 +1,4 @@
-From a5795fd38ee8194451ba3f281f075301a3696ce2 Mon Sep 17 00:00:00 2001
+From cf5ba8d87fb39650d77c6ced3cbc41f82705092c Mon Sep 17 00:00:00 2001
 From: James Morris <james.morris@microsoft.com>
 Date: Wed, 16 Jan 2019 15:41:11 -0800
 Subject: [PATCH] LSM: Check for NULL cred-security on free
@@ -15,12 +15,13 @@ Signed-off-by: Casey Schaufler <casey@schaufler-ca.com>
 Acked-by: John Johansen <john.johansen@canonical.com>
 Signed-off-by: James Morris <james.morris@microsoft.com>
 Reported-by: syzbot+69ca07954461f189e808@syzkaller.appspotmail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/security.c b/security/security.c
-index f1b8d2587639..55bc49027ba9 100644
+index 4e572b38937d..735f662a2321 100644
 --- a/security/security.c
 +++ b/security/security.c
-@@ -1027,6 +1027,13 @@ int security_cred_alloc_blank(struct cred *cred, gfp_t gfp)
+@@ -1000,6 +1000,13 @@ int security_cred_alloc_blank(struct cred *cred, gfp_t gfp)
  
  void security_cred_free(struct cred *cred)
  {

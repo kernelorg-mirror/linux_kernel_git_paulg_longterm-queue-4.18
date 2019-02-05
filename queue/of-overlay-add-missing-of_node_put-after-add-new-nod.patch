@@ -1,4 +1,4 @@
-From 7c528e457d53c75107d5aa56892316d265c778de Mon Sep 17 00:00:00 2001
+From 0fe78d8012773e70c18148acfcfb8ef4b4930dde Mon Sep 17 00:00:00 2001
 From: Frank Rowand <frank.rowand@sony.com>
 Date: Thu, 4 Oct 2018 20:25:13 -0700
 Subject: [PATCH] of: overlay: add missing of_node_put() after add new node to
@@ -44,12 +44,13 @@ creation:
 
 Tested-by: Alan Tull <atull@kernel.org>
 Signed-off-by: Frank Rowand <frank.rowand@sony.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/of/overlay.c b/drivers/of/overlay.c
-index f5fc8859a7ee..7613f7d680c7 100644
+index eda57ef12fd0..baa9cee6fa2c 100644
 --- a/drivers/of/overlay.c
 +++ b/drivers/of/overlay.c
-@@ -379,7 +379,9 @@ static int add_changeset_node(struct overlay_changeset *ovcs,
+@@ -378,7 +378,9 @@ static int add_changeset_node(struct overlay_changeset *ovcs,
  		if (ret)
  			return ret;
  

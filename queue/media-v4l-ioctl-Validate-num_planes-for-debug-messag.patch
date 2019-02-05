@@ -1,4 +1,4 @@
-From 7fe9f01c04c2673bd6662c35b664f0f91888b96f Mon Sep 17 00:00:00 2001
+From 73e95ade14afcb2da8280198e8f85c1df5904b96 Mon Sep 17 00:00:00 2001
 From: Sakari Ailus <sakari.ailus@linux.intel.com>
 Date: Thu, 10 Jan 2019 09:24:26 -0500
 Subject: [PATCH] media: v4l: ioctl: Validate num_planes for debug messages
@@ -15,12 +15,13 @@ Reviewed-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Cc: <stable@vger.kernel.org>      # for v4.12 and up
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-core/v4l2-ioctl.c
-index 44bc7c4f1c11..90aad465f9ed 100644
+index dd210067151f..5656c5c4453f 100644
 --- a/drivers/media/v4l2-core/v4l2-ioctl.c
 +++ b/drivers/media/v4l2-core/v4l2-ioctl.c
-@@ -287,6 +287,7 @@ static void v4l_print_format(const void *arg, bool write_only)
+@@ -249,6 +249,7 @@ static void v4l_print_format(const void *arg, bool write_only)
  	const struct v4l2_window *win;
  	const struct v4l2_sdr_format *sdr;
  	const struct v4l2_meta_format *meta;
@@ -28,7 +29,7 @@ index 44bc7c4f1c11..90aad465f9ed 100644
  	unsigned i;
  
  	pr_cont("type=%s", prt_names(p->type, v4l2_type_names));
-@@ -317,7 +318,8 @@ static void v4l_print_format(const void *arg, bool write_only)
+@@ -279,7 +280,8 @@ static void v4l_print_format(const void *arg, bool write_only)
  			prt_names(mp->field, v4l2_field_names),
  			mp->colorspace, mp->num_planes, mp->flags,
  			mp->ycbcr_enc, mp->quantization, mp->xfer_func);

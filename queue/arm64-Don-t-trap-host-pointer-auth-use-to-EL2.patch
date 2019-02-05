@@ -1,4 +1,4 @@
-From fd8491ba78bbd254c79693089e896b005b765c0d Mon Sep 17 00:00:00 2001
+From 5d3c6a3c59c5dff2114681a1741a78f68850574b Mon Sep 17 00:00:00 2001
 From: Mark Rutland <mark.rutland@arm.com>
 Date: Fri, 7 Dec 2018 18:39:23 +0000
 Subject: [PATCH] arm64: Don't trap host pointer auth use to EL2
@@ -28,6 +28,7 @@ Cc: Marc Zyngier <marc.zyngier@arm.com>
 Cc: Will Deacon <will.deacon@arm.com>
 Cc: kvmarm@lists.cs.columbia.edu
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/include/asm/kvm_arm.h b/arch/arm64/include/asm/kvm_arm.h
 index e9f4ab39a851..81d573a56de3 100644

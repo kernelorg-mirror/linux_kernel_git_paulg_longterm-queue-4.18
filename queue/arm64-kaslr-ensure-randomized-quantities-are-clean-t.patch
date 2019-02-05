@@ -1,4 +1,4 @@
-From 1598ecda7b239e9232dda032bfddeed9d89fab6c Mon Sep 17 00:00:00 2001
+From 992adfa2109069943d64905540628c8e18711665 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Tue, 15 Jan 2019 20:47:07 +0100
 Subject: [PATCH] arm64: kaslr: ensure randomized quantities are clean to the
@@ -24,6 +24,7 @@ Fixes: f80fb3a3d508 ("arm64: add support for kernel ASLR")
 Cc: <stable@vger.kernel.org> # v4.6+
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/kaslr.c b/arch/arm64/kernel/kaslr.c
 index f0e6ab8abe9c..ba6b41790fcd 100644

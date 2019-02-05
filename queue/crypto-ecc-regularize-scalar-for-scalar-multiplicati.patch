@@ -1,4 +1,4 @@
-From 9c389043fce050ad8e4404de40e8b6e275745a9a Mon Sep 17 00:00:00 2001
+From 8ed2fe69bc59f905735cb61c16a2bfdc1f0acd44 Mon Sep 17 00:00:00 2001
 From: Vitaly Chikunov <vt@altlinux.org>
 Date: Sun, 11 Nov 2018 20:40:02 +0300
 Subject: [PATCH] crypto: ecc - regularize scalar for scalar multiplication
@@ -26,6 +26,7 @@ ePrint Archive; Vol. 2017/293). s.l.: IACR. Chapter 4.6.2.)
 Signed-off-by: Vitaly Chikunov <vt@altlinux.org>
 Cc: kernel-hardening@lists.openwall.com
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/ecc.c b/crypto/ecc.c
 index 815541309a95..73c41d4430c8 100644

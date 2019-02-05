@@ -1,4 +1,4 @@
-From de2563bce7a157f5296bab94f3843d7d64fb14b4 Mon Sep 17 00:00:00 2001
+From 5511cdcf8cc720b7f067e5002b91f13cfdeee3bc Mon Sep 17 00:00:00 2001
 From: Vivek Gautam <vivek.gautam@codeaurora.org>
 Date: Wed, 5 Dec 2018 03:31:51 -0500
 Subject: [PATCH] media: venus: core: Set dma maximum segment size
@@ -65,12 +65,13 @@ Signed-off-by: Vivek Gautam <vivek.gautam@codeaurora.org>
 Acked-by: Stanimir Varbanov <stanimir.varbanov@linaro.org>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/qcom/venus/core.c b/drivers/media/platform/qcom/venus/core.c
-index 3bd3b8ab1f82..cb411eb85ee4 100644
+index 41eef376eb2d..769e9e68562d 100644
 --- a/drivers/media/platform/qcom/venus/core.c
 +++ b/drivers/media/platform/qcom/venus/core.c
-@@ -264,6 +264,14 @@ static int venus_probe(struct platform_device *pdev)
+@@ -187,6 +187,14 @@ static int venus_probe(struct platform_device *pdev)
  	if (ret)
  		return ret;
  

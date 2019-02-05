@@ -1,4 +1,4 @@
-From c26d2d28f70b660e9e9c4f56f3b342252c6bb68c Mon Sep 17 00:00:00 2001
+From 0bfa783babe582f31f42f2f9de6d64c1067d40bb Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Mon, 4 Feb 2019 22:46:08 -0500
 Subject: [PATCH] Revert "x86/hyper-v: Check cpumask_to_vpset() return value in

@@ -1,4 +1,4 @@
-From 7f8f7ce5db00746384a217e95ff0ff07ce6bdc27 Mon Sep 17 00:00:00 2001
+From 6d98f6ce8bcd8eb3d3a3fc07aef9869d584484b8 Mon Sep 17 00:00:00 2001
 From: "A.s. Dong" <aisheng.dong@nxp.com>
 Date: Wed, 14 Nov 2018 13:02:00 +0000
 Subject: [PATCH] clk: imx: make mux parent strings const
@@ -26,6 +26,7 @@ Cc: Michael Turquette <mturquette@baylibre.com>
 Cc: Shawn Guo <shawnguo@kernel.org>
 Signed-off-by: Dong Aisheng <aisheng.dong@nxp.com>
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/imx/clk-busy.c b/drivers/clk/imx/clk-busy.c
 index 99036527eb0d..e695622c5aa5 100644

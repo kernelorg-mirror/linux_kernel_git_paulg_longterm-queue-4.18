@@ -1,4 +1,4 @@
-From aa02ef099cff042c2a9109782ec2bf1bffc955d4 Mon Sep 17 00:00:00 2001
+From ccc68b418f6e70e796453d4ecf09c5bbe6ec0b3e Mon Sep 17 00:00:00 2001
 From: Hui Wang <john.wanghui@huawei.com>
 Date: Wed, 7 Nov 2018 10:36:43 +0800
 Subject: [PATCH] x86/topology: Use total_cpus for max logical packages
@@ -39,12 +39,13 @@ Cc: <wencongyang2@huawei.com>
 Cc: <douliyang1@huawei.com>
 Cc: <qiaonuohan@huawei.com>
 Link: https://lkml.kernel.org/r/20181107023643.22174-1-john.wanghui@huawei.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/smpboot.c b/arch/x86/kernel/smpboot.c
-index a9134d1910b9..ccd1f2a8e557 100644
+index f02ecaf97904..6489067b78a4 100644
 --- a/arch/x86/kernel/smpboot.c
 +++ b/arch/x86/kernel/smpboot.c
-@@ -1347,7 +1347,7 @@ void __init calculate_max_logical_packages(void)
+@@ -1346,7 +1346,7 @@ void __init calculate_max_logical_packages(void)
  	 * extrapolate the boot cpu's data to all packages.
  	 */
  	ncpus = cpu_data(0).booted_cores * topology_max_smt_threads();

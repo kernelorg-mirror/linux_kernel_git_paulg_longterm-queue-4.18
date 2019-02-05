@@ -1,4 +1,4 @@
-From 830920e065e90db318a0da98bf13a02b641eae7f Mon Sep 17 00:00:00 2001
+From 902a06a145b933839859514fe7eacee9fecc5894 Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Tue, 13 Nov 2018 22:57:32 +0000
 Subject: [PATCH] PCI: dwc: Use interrupt masking instead of disabling
@@ -23,6 +23,7 @@ Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
 [lorenzo.pieralisi@arm.com: updated commit log]
 Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
 index 29a05759a294..0f81b7169147 100644

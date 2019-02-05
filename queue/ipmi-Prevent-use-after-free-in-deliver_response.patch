@@ -1,4 +1,4 @@
-From 479d6b39b9e0d2de648ebf146f23a1e40962068f Mon Sep 17 00:00:00 2001
+From 7393c614b358a8bf7bc6ea290107f5b38b155f38 Mon Sep 17 00:00:00 2001
 From: Fred Klassen <fklassen@appneta.com>
 Date: Sat, 19 Jan 2019 14:28:18 -0800
 Subject: [PATCH] ipmi: Prevent use-after-free in deliver_response
@@ -49,12 +49,13 @@ Fixes: e86ee2d44b44 ("ipmi: Rework locking and shutdown for hot remove")
 Cc: stable@vger.kernel.org # 4.18
 Signed-off-by: Fred Klassen <fklassen@appneta.com>
 Signed-off-by: Corey Minyard <cminyard@mvista.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/ipmi/ipmi_msghandler.c b/drivers/char/ipmi/ipmi_msghandler.c
-index 7a9fbe60a840..cc5665c47a0e 100644
+index de67f220b7a9..8eca4b0dcac0 100644
 --- a/drivers/char/ipmi/ipmi_msghandler.c
 +++ b/drivers/char/ipmi/ipmi_msghandler.c
-@@ -885,7 +885,7 @@ static int deliver_response(struct ipmi_smi *intf, struct ipmi_recv_msg *msg)
+@@ -884,7 +884,7 @@ static int deliver_response(struct ipmi_smi *intf, struct ipmi_recv_msg *msg)
  
  		if (user) {
  			user->handler->ipmi_recv_hndl(msg, user->handler_data);

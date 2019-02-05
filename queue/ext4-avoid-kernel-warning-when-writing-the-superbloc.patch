@@ -1,4 +1,4 @@
-From e86807862e6880809f191c4cea7f88a489f0ed34 Mon Sep 17 00:00:00 2001
+From 904d97d87e7d3262f0b5eeef90c7d4cfeb9c7603 Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Sun, 30 Dec 2018 23:20:39 -0500
 Subject: [PATCH] ext4: avoid kernel warning when writing the superblock to a
@@ -22,12 +22,13 @@ superblock.
 
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index d6c142d73d99..fb12d3c17c1b 100644
+index 56104639fc51..bed80e73015a 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
-@@ -4902,7 +4902,7 @@ static int ext4_commit_super(struct super_block *sb, int sync)
+@@ -4882,7 +4882,7 @@ static int ext4_commit_super(struct super_block *sb, int sync)
  	ext4_superblock_csum_set(sb);
  	if (sync)
  		lock_buffer(sbh);

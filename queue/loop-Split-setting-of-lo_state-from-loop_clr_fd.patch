@@ -1,4 +1,4 @@
-From a2505b799a496b7b84d9a4a14ec870ff9e42e11b Mon Sep 17 00:00:00 2001
+From 1aa9a08d66fb05d1c236a4df1307cb5589c97d99 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 8 Nov 2018 14:01:06 +0100
 Subject: [PATCH] loop: Split setting of lo_state from loop_clr_fd
@@ -11,12 +11,13 @@ from other changes by its special state.
 
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index 4c37578989c4..eb01a685da4e 100644
+index 74465404314d..7647dfca3fd5 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -975,7 +975,7 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
+@@ -978,7 +978,7 @@ static int loop_set_fd(struct loop_device *lo, fmode_t mode,
  		loop_reread_partitions(lo, bdev);
  
  	/* Grab the block_device to prevent its destruction after we
@@ -25,7 +26,7 @@ index 4c37578989c4..eb01a685da4e 100644
  	 */
  	bdgrab(bdev);
  	return 0;
-@@ -1025,31 +1025,15 @@ loop_init_xfer(struct loop_device *lo, struct loop_func_table *xfer,
+@@ -1028,31 +1028,15 @@ loop_init_xfer(struct loop_device *lo, struct loop_func_table *xfer,
  	return err;
  }
  
@@ -59,7 +60,7 @@ index 4c37578989c4..eb01a685da4e 100644
  	if (filp == NULL)
  		return -EINVAL;
  
-@@ -1057,7 +1041,6 @@ static int loop_clr_fd(struct loop_device *lo)
+@@ -1060,7 +1044,6 @@ static int loop_clr_fd(struct loop_device *lo)
  	blk_mq_freeze_queue(lo->lo_queue);
  
  	spin_lock_irq(&lo->lo_lock);
@@ -67,7 +68,7 @@ index 4c37578989c4..eb01a685da4e 100644
  	lo->lo_backing_file = NULL;
  	spin_unlock_irq(&lo->lo_lock);
  
-@@ -1110,6 +1093,30 @@ static int loop_clr_fd(struct loop_device *lo)
+@@ -1113,6 +1096,30 @@ static int loop_clr_fd(struct loop_device *lo)
  	return 0;
  }
  
@@ -98,7 +99,7 @@ index 4c37578989c4..eb01a685da4e 100644
  static int
  loop_set_status(struct loop_device *lo, const struct loop_info64 *info)
  {
-@@ -1691,11 +1698,14 @@ static void lo_release(struct gendisk *disk, fmode_t mode)
+@@ -1693,11 +1700,14 @@ static void lo_release(struct gendisk *disk, fmode_t mode)
  		goto out_unlock;
  
  	if (lo->lo_flags & LO_FLAGS_AUTOCLEAR) {

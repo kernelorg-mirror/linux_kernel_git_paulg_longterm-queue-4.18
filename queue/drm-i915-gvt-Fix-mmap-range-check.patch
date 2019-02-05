@@ -1,4 +1,4 @@
-From 51b00d8509dc69c98740da2ad07308b630d3eb7d Mon Sep 17 00:00:00 2001
+From ee5020e7035fdfc4500aa769e726053b499059f0 Mon Sep 17 00:00:00 2001
 From: Zhenyu Wang <zhenyuw@linux.intel.com>
 Date: Fri, 11 Jan 2019 13:58:53 +0800
 Subject: [PATCH] drm/i915/gvt: Fix mmap range check
@@ -18,12 +18,13 @@ Cc: "Orrala Contreras, Alfredo" <alfredo.orrala.contreras@intel.com>
 Cc: stable@vger.kernel.org # v4.10+
 Reviewed-by: Hang Yuan <hang.yuan@intel.com>
 Signed-off-by: Zhenyu Wang <zhenyuw@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/gvt/kvmgt.c b/drivers/gpu/drm/i915/gvt/kvmgt.c
-index a3ee6b7c3cfc..dd3dfd00f4e6 100644
+index 14dce5c201d5..8f23d1f064c6 100644
 --- a/drivers/gpu/drm/i915/gvt/kvmgt.c
 +++ b/drivers/gpu/drm/i915/gvt/kvmgt.c
-@@ -996,7 +996,7 @@ static int intel_vgpu_mmap(struct mdev_device *mdev, struct vm_area_struct *vma)
+@@ -940,7 +940,7 @@ static int intel_vgpu_mmap(struct mdev_device *mdev, struct vm_area_struct *vma)
  {
  	unsigned int index;
  	u64 virtaddr;
@@ -32,7 +33,7 @@ index a3ee6b7c3cfc..dd3dfd00f4e6 100644
  	pgprot_t pg_prot;
  	struct intel_vgpu *vgpu = mdev_get_drvdata(mdev);
  
-@@ -1014,7 +1014,17 @@ static int intel_vgpu_mmap(struct mdev_device *mdev, struct vm_area_struct *vma)
+@@ -958,7 +958,17 @@ static int intel_vgpu_mmap(struct mdev_device *mdev, struct vm_area_struct *vma)
  	pg_prot = vma->vm_page_prot;
  	virtaddr = vma->vm_start;
  	req_size = vma->vm_end - vma->vm_start;

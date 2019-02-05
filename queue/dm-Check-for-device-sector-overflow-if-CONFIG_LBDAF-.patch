@@ -1,4 +1,4 @@
-From 8a7d8c3a64a948a7172c139bbc0fddb9cb384dd4 Mon Sep 17 00:00:00 2001
+From 1bb8fb06d823eba7bb6772ea10d59ebefa8a8e2d Mon Sep 17 00:00:00 2001
 From: Milan Broz <gmazyland@gmail.com>
 Date: Wed, 7 Nov 2018 22:24:55 +0100
 Subject: [PATCH] dm: Check for device sector overflow if CONFIG_LBDAF is not
@@ -23,6 +23,7 @@ This patch adds explicit check for overflow if the offset is sector_t type.
 Signed-off-by: Milan Broz <gmazyland@gmail.com>
 Reviewed-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
 index f22d09ed0d17..8c33734e2583 100644

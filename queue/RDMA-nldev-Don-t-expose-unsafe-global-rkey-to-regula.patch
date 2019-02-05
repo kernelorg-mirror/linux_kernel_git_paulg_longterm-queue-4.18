@@ -1,4 +1,4 @@
-From a9666c1cae8dbcd1a9aacd08a778bf2a28eea300 Mon Sep 17 00:00:00 2001
+From 1d731f477476c79ef1ae8b5cd1381607258928ba Mon Sep 17 00:00:00 2001
 From: Leon Romanovsky <leonro@mellanox.com>
 Date: Mon, 24 Dec 2018 11:05:16 +0200
 Subject: [PATCH] RDMA/nldev: Don't expose unsafe global rkey to regular user
@@ -15,12 +15,13 @@ Cc: <stable@vger.kernel.org> # 4.16
 Fixes: 29cf1351d450 ("RDMA/nldev: provide detailed PD information")
 Signed-off-by: Leon Romanovsky <leonro@mellanox.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/core/nldev.c b/drivers/infiniband/core/nldev.c
-index e600fc23ae62..3c97a8b6bf1e 100644
+index 340c7bea45ab..54d0d8c2cd9b 100644
 --- a/drivers/infiniband/core/nldev.c
 +++ b/drivers/infiniband/core/nldev.c
-@@ -584,10 +584,6 @@ static int fill_res_pd_entry(struct sk_buff *msg, struct netlink_callback *cb,
+@@ -579,10 +579,6 @@ static int fill_res_pd_entry(struct sk_buff *msg, struct netlink_callback *cb,
  	if (nla_put_u64_64bit(msg, RDMA_NLDEV_ATTR_RES_USECNT,
  			      atomic_read(&pd->usecnt), RDMA_NLDEV_ATTR_PAD))
  		goto err;

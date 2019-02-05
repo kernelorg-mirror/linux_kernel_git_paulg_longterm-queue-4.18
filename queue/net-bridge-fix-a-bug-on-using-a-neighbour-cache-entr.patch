@@ -1,4 +1,4 @@
-From 4c84edc11b76590859b1e45dd676074c59602dc4 Mon Sep 17 00:00:00 2001
+From 066192e66e295980a3c84efba5b6a82919048de6 Mon Sep 17 00:00:00 2001
 From: JianJhen Chen <kchen@synology.com>
 Date: Sun, 6 Jan 2019 11:28:13 +0800
 Subject: [PATCH] net: bridge: fix a bug on using a neighbour cache entry
@@ -22,12 +22,13 @@ the entry.
 Signed-off-by: JianJhen Chen <kchen@synology.com>
 Reviewed-by: JinLin Chen <jlchen@synology.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/bridge/br_netfilter_hooks.c b/net/bridge/br_netfilter_hooks.c
-index d21a23698410..c93c35bb73dd 100644
+index 58240cc185e7..15e1c1527293 100644
 --- a/net/bridge/br_netfilter_hooks.c
 +++ b/net/bridge/br_netfilter_hooks.c
-@@ -265,7 +265,7 @@ int br_nf_pre_routing_finish_bridge(struct net *net, struct sock *sk, struct sk_
+@@ -277,7 +277,7 @@ int br_nf_pre_routing_finish_bridge(struct net *net, struct sock *sk, struct sk_
  		struct nf_bridge_info *nf_bridge = nf_bridge_info_get(skb);
  		int ret;
  

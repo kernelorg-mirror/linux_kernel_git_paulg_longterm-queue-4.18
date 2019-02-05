@@ -1,4 +1,4 @@
-From ace888c46844a75768da939082d82bc562ff9238 Mon Sep 17 00:00:00 2001
+From 50c937b26b56a2a210b15a565ca83c5ce1bd69a8 Mon Sep 17 00:00:00 2001
 From: Dmitry Safonov <dima@arista.com>
 Date: Thu, 1 Nov 2018 00:24:46 +0000
 Subject: [PATCH] tty/ldsem: Wake up readers after timed out down_write()
@@ -30,6 +30,7 @@ Cc: stable@vger.kernel.org
 Reported-by: kernel test robot <rong.a.chen@intel.com>
 Signed-off-by: Dmitry Safonov <dima@arista.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/tty_ldsem.c b/drivers/tty/tty_ldsem.c
 index 37a91b3df980..67b9b51c537a 100644

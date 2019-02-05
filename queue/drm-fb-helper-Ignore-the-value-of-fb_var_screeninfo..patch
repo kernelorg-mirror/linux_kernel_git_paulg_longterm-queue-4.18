@@ -1,4 +1,4 @@
-From 40993dafa6f03e113f16dd99e374c7584a91d91a Mon Sep 17 00:00:00 2001
+From 7d84c6fab01a529cf76f9c88b59bf86269ff3ddf Mon Sep 17 00:00:00 2001
 From: Ivan Mironov <mironov.ivan@gmail.com>
 Date: Tue, 8 Jan 2019 12:23:53 +0500
 Subject: [PATCH] drm/fb-helper: Ignore the value of fb_var_screeninfo.pixclock
@@ -52,6 +52,7 @@ Fixes: 771fe6b912fca ("drm/radeon: introduce kernel modesetting for radeon hardw
 Fixes: 785b93ef8c309 ("drm/kms: move driver specific fb common code to helper functions (v2)")
 Signed-off-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190108072353.28078-3-mironov.ivan@gmail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_fb_helper.c b/drivers/gpu/drm/drm_fb_helper.c
 index 1ebac724fe7b..45c13259d50a 100644

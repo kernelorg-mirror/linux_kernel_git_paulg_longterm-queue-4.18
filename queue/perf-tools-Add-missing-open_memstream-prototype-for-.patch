@@ -1,4 +1,4 @@
-From d7a8c4a6a055097a67ccfa3ca7c9ff1b64603a70 Mon Sep 17 00:00:00 2001
+From 965bb827ab041cf2c8f5cb2642da42d70b3c392e Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Tue, 11 Dec 2018 16:31:19 -0300
 Subject: [PATCH] perf tools: Add missing open_memstream() prototype for
@@ -33,12 +33,13 @@ Cc: Jiri Olsa <jolsa@kernel.org>
 Cc: Namhyung Kim <namhyung@kernel.org>
 Link: https://lkml.kernel.org/n/tip-343ashae97e5bq6vizusyfno@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
-index 265a9225e5fc..07c1857c3d7a 100644
+index 39e1bc5dcc36..bc993119c9d4 100644
 --- a/tools/perf/Makefile.config
 +++ b/tools/perf/Makefile.config
-@@ -295,6 +295,7 @@ ifndef NO_BIONIC
+@@ -293,6 +293,7 @@ ifndef NO_BIONIC
    ifeq ($(feature-bionic), 1)
      BIONIC := 1
      CFLAGS += -DLACKS_SIGQUEUE_PROTOTYPE

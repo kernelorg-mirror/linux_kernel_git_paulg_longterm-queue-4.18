@@ -1,4 +1,4 @@
-From a88289f4ddee4165d5f796bd99e09eec3133c16b Mon Sep 17 00:00:00 2001
+From fd384a8acef39063ead26a8dc0958e9310da1fed Mon Sep 17 00:00:00 2001
 From: Ying Xue <ying.xue@windriver.com>
 Date: Mon, 14 Jan 2019 17:22:24 +0800
 Subject: [PATCH] tipc: fix uninit-value in in tipc_conn_rcv_sub
@@ -39,12 +39,13 @@ Reported-by: syzbot+8951a3065ee7fd6d6e23@syzkaller.appspotmail.com
 Reported-by: syzbot+75e6e042c5bbf691fc82@syzkaller.appspotmail.com
 Signed-off-by: Ying Xue <ying.xue@windriver.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/topsrv.c b/net/tipc/topsrv.c
-index efb16f69bd2c..a457c0fbbef1 100644
+index 735149ae75fc..4aea94c6f848 100644
 --- a/net/tipc/topsrv.c
 +++ b/net/tipc/topsrv.c
-@@ -398,7 +398,7 @@ static int tipc_conn_rcv_from_sock(struct tipc_conn *con)
+@@ -404,7 +404,7 @@ static int tipc_conn_rcv_from_sock(struct tipc_conn *con)
  	ret = sock_recvmsg(con->sock, &msg, MSG_DONTWAIT);
  	if (ret == -EWOULDBLOCK)
  		return -EWOULDBLOCK;

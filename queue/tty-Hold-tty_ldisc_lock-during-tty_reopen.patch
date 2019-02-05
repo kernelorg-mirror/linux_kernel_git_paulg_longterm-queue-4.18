@@ -1,4 +1,4 @@
-From 83d817f41070c48bc3eb7ec18e43000a548fca5c Mon Sep 17 00:00:00 2001
+From 557b49b182a032a071b813456582a00d00d8e16a Mon Sep 17 00:00:00 2001
 From: Dmitry Safonov <dima@arista.com>
 Date: Thu, 1 Nov 2018 00:24:47 +0000
 Subject: [PATCH] tty: Hold tty_ldisc_lock() during tty_reopen()
@@ -36,12 +36,13 @@ Tested-by: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
 Signed-off-by: Dmitry Safonov <dima@arista.com>
 Tested-by: Tycho Andersen <tycho@tycho.ws>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index ee80dfbd5442..f73d8fa7f02b 100644
+index e5dcaabe71b8..784f888bf83c 100644
 --- a/drivers/tty/tty_io.c
 +++ b/drivers/tty/tty_io.c
-@@ -1268,15 +1268,20 @@ static int tty_reopen(struct tty_struct *tty)
+@@ -1276,15 +1276,20 @@ static int tty_reopen(struct tty_struct *tty)
  	if (test_bit(TTY_EXCLUSIVE, &tty->flags) && !capable(CAP_SYS_ADMIN))
  		return -EBUSY;
  

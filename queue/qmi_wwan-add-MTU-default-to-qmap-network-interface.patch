@@ -1,4 +1,4 @@
-From f87118d5760f00af7228033fbe783c7f380d2866 Mon Sep 17 00:00:00 2001
+From 24a2635020151e7d6143c36d5246d27a2f8e9d6e Mon Sep 17 00:00:00 2001
 From: Daniele Palmas <dnlplm@gmail.com>
 Date: Fri, 4 Jan 2019 13:26:10 +0100
 Subject: [PATCH] qmi_wwan: add MTU default to qmap network interface
@@ -15,9 +15,10 @@ error when setting an ipv6 address.
 Signed-off-by: Daniele Palmas <dnlplm@gmail.com>
 Acked-by: Bjørn Mork <bjorn@mork.no>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
-index 774e1ff01c9a..735ad838e2ba 100644
+index 39776d5b2611..721c978b2561 100644
 --- a/drivers/net/usb/qmi_wwan.c
 +++ b/drivers/net/usb/qmi_wwan.c
 @@ -123,6 +123,7 @@ static void qmimux_setup(struct net_device *dev)

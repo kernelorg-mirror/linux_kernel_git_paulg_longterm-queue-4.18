@@ -1,4 +1,4 @@
-From 628bd85947091830a8c4872adfd5ed1d515a9cf2 Mon Sep 17 00:00:00 2001
+From a8ebcce2951bc5a415c906a810337483fe708a9e Mon Sep 17 00:00:00 2001
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Date: Mon, 12 Nov 2018 08:42:14 -0700
 Subject: [PATCH] loop: Fix double mutex_unlock(&loop_ctl_mutex) in
@@ -16,12 +16,13 @@ Reviewed-by: Ming Lei <ming.lei@redhat.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index bf6bc35aaf88..176ab1f28eca 100644
+index e5dd6609f2a8..ae0f06c101dd 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -2074,12 +2074,10 @@ static long loop_control_ioctl(struct file *file, unsigned int cmd,
+@@ -2076,12 +2076,10 @@ static long loop_control_ioctl(struct file *file, unsigned int cmd,
  			break;
  		if (lo->lo_state != Lo_unbound) {
  			ret = -EBUSY;

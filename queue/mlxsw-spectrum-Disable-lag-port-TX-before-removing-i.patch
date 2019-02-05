@@ -1,4 +1,4 @@
-From 8adbe212a159d9c78a90fca1d854f6e63452426b Mon Sep 17 00:00:00 2001
+From 1dc091f5328f1245e26b936e0b37b274a3daedd4 Mon Sep 17 00:00:00 2001
 From: Jiri Pirko <jiri@mellanox.com>
 Date: Tue, 8 Jan 2019 16:48:05 +0000
 Subject: [PATCH] mlxsw: spectrum: Disable lag port TX before removing it
@@ -12,12 +12,13 @@ Fixes: 0d65fc13042f ("mlxsw: spectrum: Implement LAG port join/leave")
 Signed-off-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: Ido Schimmel <idosch@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlxsw/spectrum.c b/drivers/net/ethernet/mellanox/mlxsw/spectrum.c
-index eed1045e4d96..32519c93df17 100644
+index e1e6fb1e3535..2ecbe9befb9f 100644
 --- a/drivers/net/ethernet/mellanox/mlxsw/spectrum.c
 +++ b/drivers/net/ethernet/mellanox/mlxsw/spectrum.c
-@@ -5005,12 +5005,15 @@ static int mlxsw_sp_netdevice_port_upper_event(struct net_device *lower_dev,
+@@ -4454,12 +4454,15 @@ static int mlxsw_sp_netdevice_port_upper_event(struct net_device *lower_dev,
  							   lower_dev,
  							   upper_dev);
  		} else if (netif_is_lag_master(upper_dev)) {

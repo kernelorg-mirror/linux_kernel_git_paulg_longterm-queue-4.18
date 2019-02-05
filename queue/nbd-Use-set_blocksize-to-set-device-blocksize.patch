@@ -1,4 +1,4 @@
-From c8a83a6b54d0ca078de036aafb3f6af58c1dc5eb Mon Sep 17 00:00:00 2001
+From 1b42783da8f88e58644aa080b50d054e7c92e16f Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Mon, 14 Jan 2019 09:48:09 +0100
 Subject: [PATCH] nbd: Use set_blocksize() to set device blocksize
@@ -12,9 +12,10 @@ this behavior of bd_set_size() is going away.
 CC: Josef Bacik <jbacik@fb.com>
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
-index 08696f5f00bb..7c9a949e876b 100644
+index 15a5ce5bba3d..64a76b5907b3 100644
 --- a/drivers/block/nbd.c
 +++ b/drivers/block/nbd.c
 @@ -288,9 +288,10 @@ static void nbd_size_update(struct nbd_device *nbd)
