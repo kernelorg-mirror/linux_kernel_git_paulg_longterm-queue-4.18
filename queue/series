@@ -149,7 +149,6 @@ fpga-altera-cvp-fix-probing-for-multiple-FPGAs-on-th.patch
 selinux-always-allow-mounting-submounts.patch
 ASoC-pcm3168a-Don-t-disable-pcm3168a-when-CONFIG_PM-.patch
 scsi-qedi-Check-for-session-online-before-getting-iS.patch
-drm-amdgpu-Reorder-uvd-ring-init-before-uvd-resume.patch
 rxe-IB_WR_REG_MR-does-not-capture-MR-s-iova-field.patch
 efi-libstub-Disable-some-warnings-for-x86-_64.patch
 jffs2-Fix-use-of-uninitialized-delayed_work-lockdep-.patch
