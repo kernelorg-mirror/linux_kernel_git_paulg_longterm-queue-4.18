@@ -47,7 +47,6 @@ ipv6-fix-kernel-infoleak-in-ipv6_local_error.patch
 net-bridge-fix-a-bug-on-using-a-neighbour-cache-entr.patch
 tcp-change-txhash-on-SYN-data-timeout.patch
 tun-publish-tfile-after-it-s-fully-initialized.patch
-lan743x-Remove-phy_read-from-link-status-change-func.patch
 smc-move-unhash-as-early-as-possible-in-smc_release.patch
 r8169-don-t-try-to-read-counters-if-chip-is-in-a-PCI.patch
 bonding-update-nest-level-on-unlink.patch
