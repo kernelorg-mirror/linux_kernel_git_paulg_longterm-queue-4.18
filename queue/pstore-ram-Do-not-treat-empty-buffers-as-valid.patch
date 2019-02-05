@@ -1,4 +1,4 @@
-From 30696378f68a9e3dad6bfe55938b112e72af00c2 Mon Sep 17 00:00:00 2001
+From 9c262e530283743c61209f1c0d8092038dceb27e Mon Sep 17 00:00:00 2001
 From: "Joel Fernandes (Google)" <joel@joelfernandes.org>
 Date: Sat, 3 Nov 2018 16:38:18 -0700
 Subject: [PATCH] pstore/ram: Do not treat empty buffers as valid
@@ -27,10 +27,10 @@ Co-developed-by: Kees Cook <keescook@chromium.org>
 Signed-off-by: Kees Cook <keescook@chromium.org>
 
 diff --git a/fs/pstore/ram_core.c b/fs/pstore/ram_core.c
-index e6375439c5ac..c11711c2cc83 100644
+index 0792595ebcfb..3c777ec80d47 100644
 --- a/fs/pstore/ram_core.c
 +++ b/fs/pstore/ram_core.c
-@@ -511,6 +511,11 @@ static int persistent_ram_post_init(struct persistent_ram_zone *prz, u32 sig,
+@@ -496,6 +496,11 @@ static int persistent_ram_post_init(struct persistent_ram_zone *prz, u32 sig,
  	sig ^= PERSISTENT_RAM_SIG;
  
  	if (prz->buffer->sig == sig) {
@@ -40,7 +40,7 @@ index e6375439c5ac..c11711c2cc83 100644
 +		}
 +
  		if (buffer_size(prz) > prz->buffer_size ||
- 		    buffer_start(prz) > buffer_size(prz)) {
+ 		    buffer_start(prz) > buffer_size(prz))
  			pr_info("found existing invalid buffer, size %zu, start %zu\n",
 -- 
 2.7.4
