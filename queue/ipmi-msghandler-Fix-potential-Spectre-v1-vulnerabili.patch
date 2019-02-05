@@ -1,4 +1,4 @@
-From a7102c7461794a5bb31af24b08e9e0f50038897a Mon Sep 17 00:00:00 2001
+From 7c712b05531d56adb08f0b6467b75de3b91d2ec1 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Wed, 9 Jan 2019 17:39:06 -0600
 Subject: [PATCH] ipmi: msghandler: Fix potential Spectre v1 vulnerabilities
@@ -31,18 +31,18 @@ Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Signed-off-by: Corey Minyard <cminyard@mvista.com>
 
 diff --git a/drivers/char/ipmi/ipmi_msghandler.c b/drivers/char/ipmi/ipmi_msghandler.c
-index a74ce885b541..7a9fbe60a840 100644
+index a32e573b2d1d..de67f220b7a9 100644
 --- a/drivers/char/ipmi/ipmi_msghandler.c
 +++ b/drivers/char/ipmi/ipmi_msghandler.c
-@@ -32,6 +32,7 @@
+@@ -29,6 +29,7 @@
  #include <linux/moduleparam.h>
  #include <linux/workqueue.h>
  #include <linux/uuid.h>
 +#include <linux/nospec.h>
  
- #define IPMI_DRIVER_VERSION "39.2"
+ #define PFX "IPMI message handler: "
  
-@@ -1298,10 +1299,12 @@ int ipmi_set_my_address(struct ipmi_user *user,
+@@ -1297,10 +1298,12 @@ int ipmi_set_my_address(struct ipmi_user *user,
  	if (!user)
  		return -ENODEV;
  
@@ -57,7 +57,7 @@ index a74ce885b541..7a9fbe60a840 100644
  	release_ipmi_user(user, index);
  
  	return rv;
-@@ -1318,10 +1321,12 @@ int ipmi_get_my_address(struct ipmi_user *user,
+@@ -1317,10 +1320,12 @@ int ipmi_get_my_address(struct ipmi_user *user,
  	if (!user)
  		return -ENODEV;
  
@@ -72,7 +72,7 @@ index a74ce885b541..7a9fbe60a840 100644
  	release_ipmi_user(user, index);
  
  	return rv;
-@@ -1338,10 +1343,12 @@ int ipmi_set_my_LUN(struct ipmi_user *user,
+@@ -1337,10 +1342,12 @@ int ipmi_set_my_LUN(struct ipmi_user *user,
  	if (!user)
  		return -ENODEV;
  
@@ -86,8 +86,8 @@ index a74ce885b541..7a9fbe60a840 100644
 +	}
  	release_ipmi_user(user, index);
  
- 	return rv;
-@@ -1358,10 +1365,12 @@ int ipmi_get_my_LUN(struct ipmi_user *user,
+ 	return 0;
+@@ -1357,10 +1364,12 @@ int ipmi_get_my_LUN(struct ipmi_user *user,
  	if (!user)
  		return -ENODEV;
  
