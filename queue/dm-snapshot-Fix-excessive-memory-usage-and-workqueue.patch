@@ -1,4 +1,4 @@
-From 721b1d98fb517ae99ab3b757021cf81db41e67be Mon Sep 17 00:00:00 2001
+From a2a74a38c0bcd4b64c7883c03744b1c070d26e57 Mon Sep 17 00:00:00 2001
 From: Nikos Tsironis <ntsironis@arrikto.com>
 Date: Wed, 31 Oct 2018 17:53:08 -0400
 Subject: [PATCH] dm snapshot: Fix excessive memory usage and workqueue stalls
@@ -142,7 +142,7 @@ Signed-off-by: Ilias Tsitsimpis <iliastsi@arrikto.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
 
 diff --git a/drivers/md/dm-snap.c b/drivers/md/dm-snap.c
-index ae4b33d10924..36805b12661e 100644
+index 97de7a7334d4..bf458a0c624f 100644
 --- a/drivers/md/dm-snap.c
 +++ b/drivers/md/dm-snap.c
 @@ -19,6 +19,7 @@
@@ -192,15 +192,15 @@ index ae4b33d10924..36805b12661e 100644
  	s->kcopyd_client = dm_kcopyd_client_create(&dm_kcopyd_throttle);
  	if (IS_ERR(s->kcopyd_client)) {
  		r = PTR_ERR(s->kcopyd_client);
-@@ -1575,6 +1594,7 @@ static void copy_callback(int read_err, unsigned long write_err, void *context)
- 		rb_link_node(&pe->out_of_order_node, parent, p);
- 		rb_insert_color(&pe->out_of_order_node, &s->out_of_order_tree);
+@@ -1562,6 +1581,7 @@ static void copy_callback(int read_err, unsigned long write_err, void *context)
+ 		}
+ 		list_add(&pe->out_of_order_entry, lh);
  	}
 +	up(&s->cow_count);
  }
  
  /*
-@@ -1598,6 +1618,7 @@ static void start_copy(struct dm_snap_pending_exception *pe)
+@@ -1585,6 +1605,7 @@ static void start_copy(struct dm_snap_pending_exception *pe)
  	dest.count = src.count;
  
  	/* Hand over to kcopyd */
@@ -208,7 +208,7 @@ index ae4b33d10924..36805b12661e 100644
  	dm_kcopyd_copy(s->kcopyd_client, &src, 1, &dest, 0, copy_callback, pe);
  }
  
-@@ -1617,6 +1638,7 @@ static void start_full_bio(struct dm_snap_pending_exception *pe,
+@@ -1604,6 +1625,7 @@ static void start_full_bio(struct dm_snap_pending_exception *pe,
  	pe->full_bio = bio;
  	pe->full_bio_end_io = bio->bi_end_io;
  
