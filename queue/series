@@ -101,6 +101,7 @@ usb-dwc3-gadget-Clear-req-needs_extra_trb-flag-on-cl.patch
 ide-fix-a-typo-in-the-settings-proc-file-name.patch
 Input-input_event-fix-the-CONFIG_SPARC64-mixup.patch
 mlxsw-pci-Ring-CQ-s-doorbell-before-RDQ-s.patch
+fix-net-ipv4-do-not-handle-duplicate-fragments-as-overlapping.patch
 drm-msm-gpu-fix-building-without-debugfs.patch
 ipv6-Consider-sk_bound_dev_if-when-binding-a-socket-.patch
 ipv6-sr-clear-IP6CB-skb-on-SRH-ip4ip6-encapsulation.patch
