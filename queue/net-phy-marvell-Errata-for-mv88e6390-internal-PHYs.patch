@@ -1,4 +1,4 @@
-From 8cbcdc1a51999ca81db2956608b917aacd28d837 Mon Sep 17 00:00:00 2001
+From 95cc526a565828307aa1412f15a1cc98152f23d8 Mon Sep 17 00:00:00 2001
 From: Andrew Lunn <andrew@lunn.ch>
 Date: Thu, 10 Jan 2019 22:48:36 +0100
 Subject: [PATCH] net: phy: marvell: Errata for mv88e6390 internal PHYs
@@ -13,10 +13,10 @@ Signed-off-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/phy/marvell.c b/drivers/net/phy/marvell.c
-index a9c7c7f41b0c..0d6b58d1cdc0 100644
+index 1cd439bdf608..6614676cb091 100644
 --- a/drivers/net/phy/marvell.c
 +++ b/drivers/net/phy/marvell.c
-@@ -1046,6 +1046,39 @@ static int m88e1145_config_init(struct phy_device *phydev)
+@@ -1063,6 +1063,39 @@ static int m88e1145_config_init(struct phy_device *phydev)
  	return 0;
  }
  
@@ -54,10 +54,10 @@ index a9c7c7f41b0c..0d6b58d1cdc0 100644
 +}
 +
  /**
-  * fiber_lpa_mod_linkmode_lpa_t
-  * @advertising: the linkmode advertisement settings
-@@ -2283,7 +2316,7 @@ static struct phy_driver marvell_drivers[] = {
- 		.features = PHY_GBIT_FEATURES,
+  * fiber_lpa_to_ethtool_lpa_t
+  * @lpa: value of the MII_LPA register for fiber link
+@@ -2313,7 +2346,7 @@ static struct phy_driver marvell_drivers[] = {
+ 		.flags = PHY_HAS_INTERRUPT,
  		.probe = m88e6390_probe,
  		.config_init = &marvell_config_init,
 -		.config_aneg = &m88e1510_config_aneg,
