@@ -1,4 +1,4 @@
-From 2cddd20147826aef283115abb00012d4dafe3cdb Mon Sep 17 00:00:00 2001
+From 5d15665486dc88513fafba488f5cf4befa55382f Mon Sep 17 00:00:00 2001
 From: Ivan Vecera <ivecera@redhat.com>
 Date: Wed, 16 Jan 2019 16:53:52 +0100
 Subject: [PATCH] net/sched: cls_flower: allocate mask dynamically in
@@ -25,10 +25,10 @@ Signed-off-by: Ivan Vecera <ivecera@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
-index dad04e710493..f6aa57fbbbaf 100644
+index 9e8b26a80fb3..3aca4b4ce1ff 100644
 --- a/net/sched/cls_flower.c
 +++ b/net/sched/cls_flower.c
-@@ -1290,17 +1290,23 @@ static int fl_change(struct net *net, struct sk_buff *in_skb,
+@@ -932,17 +932,23 @@ static int fl_change(struct net *net, struct sk_buff *in_skb,
  	struct cls_fl_head *head = rtnl_dereference(tp->root);
  	struct cls_fl_filter *fold = *arg;
  	struct cls_fl_filter *fnew;
@@ -55,13 +55,13 @@ index dad04e710493..f6aa57fbbbaf 100644
  	err = nla_parse_nested(tb, TCA_FLOWER_MAX, tca[TCA_OPTIONS],
  			       fl_policy, NULL);
  	if (err < 0)
-@@ -1343,12 +1349,12 @@ static int fl_change(struct net *net, struct sk_buff *in_skb,
+@@ -985,12 +991,12 @@ static int fl_change(struct net *net, struct sk_buff *in_skb,
  		}
  	}
  
 -	err = fl_set_parms(net, tp, fnew, &mask, base, tb, tca[TCA_RATE], ovr,
 +	err = fl_set_parms(net, tp, fnew, mask, base, tb, tca[TCA_RATE], ovr,
- 			   tp->chain->tmplt_priv, extack);
+ 			   extack);
  	if (err)
  		goto errout_idr;
  
@@ -70,7 +70,7 @@ index dad04e710493..f6aa57fbbbaf 100644
  	if (err)
  		goto errout_idr;
  
-@@ -1392,6 +1398,7 @@ static int fl_change(struct net *net, struct sk_buff *in_skb,
+@@ -1037,6 +1043,7 @@ static int fl_change(struct net *net, struct sk_buff *in_skb,
  	}
  
  	kfree(tb);
@@ -78,7 +78,7 @@ index dad04e710493..f6aa57fbbbaf 100644
  	return 0;
  
  errout_mask:
-@@ -1405,6 +1412,8 @@ errout:
+@@ -1050,6 +1057,8 @@ static int fl_change(struct net *net, struct sk_buff *in_skb,
  	kfree(fnew);
  errout_tb:
  	kfree(tb);
