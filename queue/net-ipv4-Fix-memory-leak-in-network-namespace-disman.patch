@@ -1,4 +1,4 @@
-From f97f4dd8b3bb9d0993d2491e0f22024c68109184 Mon Sep 17 00:00:00 2001
+From ff91fe2ce14edb171fc2da2ea3ab70cfffb54858 Mon Sep 17 00:00:00 2001
 From: Ido Schimmel <idosch@mellanox.com>
 Date: Wed, 9 Jan 2019 09:57:39 +0000
 Subject: [PATCH] net: ipv4: Fix memory leak in network namespace dismantle
@@ -77,20 +77,20 @@ Reviewed-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/include/net/ip_fib.h b/include/net/ip_fib.h
-index c5969762a8f4..9c8214d2116d 100644
+index c9b7b136939d..95eed32d8c6b 100644
 --- a/include/net/ip_fib.h
 +++ b/include/net/ip_fib.h
-@@ -241,7 +241,7 @@ int fib_table_delete(struct net *, struct fib_table *, struct fib_config *,
+@@ -230,7 +230,7 @@ int fib_table_delete(struct net *, struct fib_table *, struct fib_config *,
  		     struct netlink_ext_ack *extack);
  int fib_table_dump(struct fib_table *table, struct sk_buff *skb,
- 		   struct netlink_callback *cb, struct fib_dump_filter *filter);
+ 		   struct netlink_callback *cb);
 -int fib_table_flush(struct net *net, struct fib_table *table);
 +int fib_table_flush(struct net *net, struct fib_table *table, bool flush_all);
  struct fib_table *fib_trie_unmerge(struct fib_table *main_tb);
  void fib_table_flush_external(struct fib_table *table);
  void fib_free_table(struct fib_table *tb);
 diff --git a/net/ipv4/fib_frontend.c b/net/ipv4/fib_frontend.c
-index 6df95be96311..fe4f6a624238 100644
+index 0113993e9b2c..958e185a8e8d 100644
 --- a/net/ipv4/fib_frontend.c
 +++ b/net/ipv4/fib_frontend.c
 @@ -203,7 +203,7 @@ static void fib_flush(struct net *net)
@@ -102,7 +102,7 @@ index 6df95be96311..fe4f6a624238 100644
  	}
  
  	if (flushed)
-@@ -1463,7 +1463,7 @@ static void ip_fib_net_exit(struct net *net)
+@@ -1357,7 +1357,7 @@ static void ip_fib_net_exit(struct net *net)
  
  		hlist_for_each_entry_safe(tb, tmp, head, tb_hlist) {
  			hlist_del(&tb->tb_hlist);
@@ -112,7 +112,7 @@ index 6df95be96311..fe4f6a624238 100644
  		}
  	}
 diff --git a/net/ipv4/fib_trie.c b/net/ipv4/fib_trie.c
-index 237c9f72b265..a573e37e0615 100644
+index 5bc0c89e81e4..3955a6d7ea66 100644
 --- a/net/ipv4/fib_trie.c
 +++ b/net/ipv4/fib_trie.c
 @@ -1856,7 +1856,7 @@ void fib_table_flush_external(struct fib_table *tb)
