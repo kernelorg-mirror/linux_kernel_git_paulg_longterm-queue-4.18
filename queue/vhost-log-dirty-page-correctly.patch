@@ -1,4 +1,4 @@
-From cc5e710759470bc7f3c61d11fd54586f15fdbdf4 Mon Sep 17 00:00:00 2001
+From 1be3d3714e6dc2ea6b8e75901db2cc7cbe90da6d Mon Sep 17 00:00:00 2001
 From: Jason Wang <jasowang@redhat.com>
 Date: Wed, 16 Jan 2019 16:54:42 +0800
 Subject: [PATCH] vhost: log dirty page correctly
@@ -29,24 +29,24 @@ Acked-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 36f3d0f49e60..bca86bf7189f 100644
+index 6b86ca8772fb..8ad180303e97 100644
 --- a/drivers/vhost/net.c
 +++ b/drivers/vhost/net.c
-@@ -1236,7 +1236,8 @@ static void handle_rx(struct vhost_net *net)
- 		if (nvq->done_idx > VHOST_NET_BATCH)
- 			vhost_net_signal_used(nvq);
+@@ -897,7 +897,8 @@ static void handle_rx(struct vhost_net *net)
+ 		if (nvq->done_idx > VHOST_RX_BATCH)
+ 			vhost_rx_signal_used(nvq);
  		if (unlikely(vq_log))
 -			vhost_log_write(vq, vq_log, log, vhost_len);
 +			vhost_log_write(vq, vq_log, log, vhost_len,
 +					vq->iov, in);
  		total_len += vhost_len;
- 		if (unlikely(vhost_exceeds_weight(++recv_pkts, total_len))) {
- 			vhost_poll_queue(&vq->poll);
+ 		if (unlikely(total_len >= VHOST_NET_WEIGHT) ||
+ 		    unlikely(++recv_pkts >= VHOST_NET_PKT_WEIGHT)) {
 diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index 9f7942cbcbb2..babbb32b9bf0 100644
+index 1dcbd0672b43..bf65e3f5a617 100644
 --- a/drivers/vhost/vhost.c
 +++ b/drivers/vhost/vhost.c
-@@ -1733,13 +1733,87 @@ static int log_write(void __user *log_base,
+@@ -1698,13 +1698,87 @@ static int log_write(void __user *log_base,
  	return r;
  }
  
@@ -135,7 +135,7 @@ index 9f7942cbcbb2..babbb32b9bf0 100644
  	for (i = 0; i < log_num; ++i) {
  		u64 l = min(log[i].len, len);
  		r = log_write(vq->log_base, log[i].addr, l);
-@@ -1769,9 +1843,8 @@ static int vhost_update_used_flags(struct vhost_virtqueue *vq)
+@@ -1734,9 +1808,8 @@ static int vhost_update_used_flags(struct vhost_virtqueue *vq)
  		smp_wmb();
  		/* Log used flag write. */
  		used = &vq->used->flags;
@@ -147,7 +147,7 @@ index 9f7942cbcbb2..babbb32b9bf0 100644
  		if (vq->log_ctx)
  			eventfd_signal(vq->log_ctx, 1);
  	}
-@@ -1789,9 +1862,8 @@ static int vhost_update_avail_event(struct vhost_virtqueue *vq, u16 avail_event)
+@@ -1754,9 +1827,8 @@ static int vhost_update_avail_event(struct vhost_virtqueue *vq, u16 avail_event)
  		smp_wmb();
  		/* Log avail event write */
  		used = vhost_avail_event(vq);
@@ -159,7 +159,7 @@ index 9f7942cbcbb2..babbb32b9bf0 100644
  		if (vq->log_ctx)
  			eventfd_signal(vq->log_ctx, 1);
  	}
-@@ -2191,10 +2263,8 @@ static int __vhost_add_used_n(struct vhost_virtqueue *vq,
+@@ -2156,10 +2228,8 @@ static int __vhost_add_used_n(struct vhost_virtqueue *vq,
  		/* Make sure data is seen before log. */
  		smp_wmb();
  		/* Log used ring entry write. */
@@ -172,7 +172,7 @@ index 9f7942cbcbb2..babbb32b9bf0 100644
  	}
  	old = vq->last_used_idx;
  	new = (vq->last_used_idx += count);
-@@ -2236,9 +2306,8 @@ int vhost_add_used_n(struct vhost_virtqueue *vq, struct vring_used_elem *heads,
+@@ -2201,9 +2271,8 @@ int vhost_add_used_n(struct vhost_virtqueue *vq, struct vring_used_elem *heads,
  		/* Make sure used idx is seen before log. */
  		smp_wmb();
  		/* Log used index update. */
@@ -185,10 +185,10 @@ index 9f7942cbcbb2..babbb32b9bf0 100644
  			eventfd_signal(vq->log_ctx, 1);
  	}
 diff --git a/drivers/vhost/vhost.h b/drivers/vhost/vhost.h
-index 466ef7542291..1b675dad5e05 100644
+index 6c844b90a168..d02f9bec48ac 100644
 --- a/drivers/vhost/vhost.h
 +++ b/drivers/vhost/vhost.h
-@@ -205,7 +205,8 @@ bool vhost_vq_avail_empty(struct vhost_dev *, struct vhost_virtqueue *);
+@@ -201,7 +201,8 @@ bool vhost_vq_avail_empty(struct vhost_dev *, struct vhost_virtqueue *);
  bool vhost_enable_notify(struct vhost_dev *, struct vhost_virtqueue *);
  
  int vhost_log_write(struct vhost_virtqueue *vq, struct vhost_log *log,
