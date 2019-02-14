@@ -24,7 +24,6 @@ ASoC-atom-fix-a-missing-check-of-snd_pcm_lib_malloc_.patch
 ASoC-rt5514-spi-Fix-potential-NULL-pointer-dereferen.patch
 ASoC-tlv320aic32x4-Kernel-OOPS-while-entering-DAPM-s.patch
 clk-socfpga-stratix10-fix-rate-calculation-for-pll-c.patch
-clk-socfpga-stratix10-fix-naming-convention-for-the-.patch
 ALSA-hda-Add-mute-LED-support-for-HP-ProBook-470-G5.patch
 ARCv2-lib-memeset-fix-doing-prefetchw-outside-of-buf.patch
 ARC-adjust-memblock_reserve-of-kernel-memory.patch
