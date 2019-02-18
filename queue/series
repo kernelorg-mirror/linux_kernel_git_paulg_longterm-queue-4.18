@@ -15,7 +15,6 @@ erspan-build-the-header-with-the-right-proto-accordi.patch
 net-phy-marvell-Fix-deadlock-from-wrong-locking.patch
 ip6_gre-update-version-related-info-when-changing-li.patch
 tcp-allow-MSG_ZEROCOPY-transmission-also-in-CLOSE_WA.patch
-mei-me-mark-LBG-devices-as-having-dma-support.patch
 mei-me-add-denverton-innovation-engine-device-IDs.patch
 USB-serial-simple-add-Motorola-Tetra-TPG2200-device-.patch
 USB-serial-pl2303-add-new-PID-to-support-PL2303TB.patch
