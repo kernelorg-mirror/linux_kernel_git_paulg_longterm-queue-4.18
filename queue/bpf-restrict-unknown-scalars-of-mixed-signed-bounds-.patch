@@ -1,4 +1,4 @@
-From 9d7eceede769f90b66cfa06ad5b357140d5141ed Mon Sep 17 00:00:00 2001
+From 3a525be695b3ae53befa6861afb46e3cb8361c3b Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Thu, 3 Jan 2019 00:58:32 +0100
 Subject: [PATCH] bpf: restrict unknown scalars of mixed signed bounds for
@@ -19,10 +19,10 @@ Acked-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 9ac205d1b8b7..eebbc03e5af2 100644
+index 6e2543df7926..a42a197b6784 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -3081,8 +3081,8 @@ static int adjust_ptr_min_max_vals(struct bpf_verifier_env *env,
+@@ -2681,8 +2681,8 @@ static int adjust_ptr_min_max_vals(struct bpf_verifier_env *env,
  	    smin_ptr = ptr_reg->smin_value, smax_ptr = ptr_reg->smax_value;
  	u64 umin_val = off_reg->umin_value, umax_val = off_reg->umax_value,
  	    umin_ptr = ptr_reg->umin_value, umax_ptr = ptr_reg->umax_value;
@@ -32,9 +32,9 @@ index 9ac205d1b8b7..eebbc03e5af2 100644
  
  	dst_reg = &regs[dst];
  
-@@ -3115,6 +3115,13 @@ static int adjust_ptr_min_max_vals(struct bpf_verifier_env *env,
- 		verbose(env, "R%d pointer arithmetic on %s prohibited\n",
- 			dst, reg_type_str[ptr_reg->type]);
+@@ -2847,6 +2847,13 @@ static int adjust_ptr_min_max_vals(struct bpf_verifier_env *env,
+ 		verbose(env, "R%d bitwise operator %s on pointer prohibited\n",
+ 			dst, bpf_alu_string[opcode >> 4]);
  		return -EACCES;
 +	case PTR_TO_MAP_VALUE:
 +		if (!env->allow_ptr_leaks && !known && (smin_val < 0) != (smax_val < 0)) {
@@ -44,8 +44,8 @@ index 9ac205d1b8b7..eebbc03e5af2 100644
 +		}
 +		/* fall-through */
  	default:
- 		break;
- 	}
+ 		/* other operators (e.g. MUL,LSH) produce non-pointer results */
+ 		verbose(env, "R%d pointer arithmetic with %s operator prohibited\n",
 -- 
 2.7.4
 
