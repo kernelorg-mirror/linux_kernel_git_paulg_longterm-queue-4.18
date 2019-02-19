@@ -103,7 +103,6 @@ virtio_net-Don-t-call-free_old_xmit_skbs-for-xdp_fra.patch
 virtio_net-Fix-not-restoring-real_num_rx_queues.patch
 virtio_net-Don-t-process-redirected-XDP-frames-when-.patch
 virtio_net-Use-xdp_return_frame-to-free-xdp_frames-o.patch
-virtio_net-Differentiate-sk_buff-and-xdp_frame-on-fr.patch
 CIFS-Do-not-count-ENODATA-as-failure-for-query-direc.patch
 CIFS-Fix-trace-command-logging-for-SMB2-reads-and-wr.patch
 CIFS-Do-not-consider-ENODATA-as-stat-failure-for-rea.patch
