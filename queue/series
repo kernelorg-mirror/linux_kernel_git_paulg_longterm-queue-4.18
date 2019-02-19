@@ -88,7 +88,6 @@ net-set-default-network-namespace-in-init_dummy_netd.patch
 ravb-expand-rx-descriptor-data-to-accommodate-hw-che.patch
 sctp-improve-the-events-for-sctp-stream-reset.patch
 ucc_geth-Reset-BQL-queue-when-stopping-device.patch
-vhost-fix-OOB-in-get_rx_bufs.patch
 net-ip6_gre-always-reports-o_key-to-userspace.patch
 sctp-improve-the-events-for-sctp-stream-adding.patch
 net-mlx5e-Allow-MAC-invalidation-while-spoofchk-is-O.patch
