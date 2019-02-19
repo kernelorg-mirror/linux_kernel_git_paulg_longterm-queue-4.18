@@ -1,4 +1,4 @@
-From 1033be58992f818dc564196ded2bcc3f360bc297 Mon Sep 17 00:00:00 2001
+From fe5f115d9443d966da7216406ae93dddceea6077 Mon Sep 17 00:00:00 2001
 From: Bartosz Golaszewski <bgolaszewski@baylibre.com>
 Date: Fri, 4 Jan 2019 11:24:20 +0100
 Subject: [PATCH] gpiolib: fix line event timestamps for nested irqs
@@ -18,12 +18,13 @@ still 0 by the time the second handler is called.
 Fixes: d58f2bf261fd ("gpio: Timestamp events in hardirq handler")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bartosz Golaszewski <bgolaszewski@baylibre.com>
+[PG: whitespace tweak for backport.]
 
 diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 1651d7f0a303..d1adfdf50fb3 100644
+index 6dfbade477e6..5ba0889a687c 100644
 --- a/drivers/gpio/gpiolib.c
 +++ b/drivers/gpio/gpiolib.c
-@@ -828,7 +828,14 @@ static irqreturn_t lineevent_irq_thread(int irq, void *p)
+@@ -811,7 +811,15 @@ static irqreturn_t lineevent_irq_thread(int irq, void *p)
  	/* Do not leak kernel stack to userspace */
  	memset(&ge, 0, sizeof(ge));
  
@@ -36,9 +37,10 @@ index 1651d7f0a303..d1adfdf50fb3 100644
 +		ge.timestamp = ktime_get_real_ns();
 +	else
 +		ge.timestamp = le->timestamp;
++
+ 	level = gpiod_get_value_cansleep(le->desc);
  
  	if (le->eflags & GPIOEVENT_REQUEST_RISING_EDGE
- 	    && le->eflags & GPIOEVENT_REQUEST_FALLING_EDGE) {
 -- 
 2.7.4
 
