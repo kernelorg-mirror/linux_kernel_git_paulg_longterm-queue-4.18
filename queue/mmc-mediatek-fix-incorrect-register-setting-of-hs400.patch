@@ -1,4 +1,4 @@
-From 3751e008da0df4384031bd66a516c0292f915605 Mon Sep 17 00:00:00 2001
+From c2d18e0cf573bbbd3c86766725eb5fe4e407a619 Mon Sep 17 00:00:00 2001
 From: Chaotian Jing <chaotian.jing@mediatek.com>
 Date: Wed, 23 Jan 2019 20:05:25 +0800
 Subject: [PATCH] mmc: mediatek: fix incorrect register setting of
@@ -15,10 +15,10 @@ Cc: stable@vger.kernel.org # v4.12+
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
 
 diff --git a/drivers/mmc/host/mtk-sd.c b/drivers/mmc/host/mtk-sd.c
-index 8afeaf81ae66..833ef0590af8 100644
+index 04841386b65d..f171cce5197d 100644
 --- a/drivers/mmc/host/mtk-sd.c
 +++ b/drivers/mmc/host/mtk-sd.c
-@@ -846,7 +846,7 @@ static void msdc_set_mclk(struct msdc_host *host, unsigned char timing, u32 hz)
+@@ -784,7 +784,7 @@ static void msdc_set_mclk(struct msdc_host *host, unsigned char timing, u32 hz)
  
  	if (timing == MMC_TIMING_MMC_HS400 &&
  	    host->dev_comp->hs400_tune)
@@ -26,7 +26,7 @@ index 8afeaf81ae66..833ef0590af8 100644
 +		sdr_set_field(host->base + tune_reg,
  			      MSDC_PAD_TUNE_CMDRRDLY,
  			      host->hs400_cmd_int_delay);
- 	dev_dbg(host->dev, "sclk: %d, timing: %d\n", host->mmc->actual_clock,
+ 	dev_dbg(host->dev, "sclk: %d, timing: %d\n", host->sclk, timing);
 -- 
 2.7.4
 
