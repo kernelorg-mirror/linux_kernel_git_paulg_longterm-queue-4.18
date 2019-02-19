@@ -1,4 +1,4 @@
-From b0cf029234f9b18e10703ba5147f0389c382bccc Mon Sep 17 00:00:00 2001
+From a87f26cf7a9bdc4be20f61a07ee4abaad9fc550c Mon Sep 17 00:00:00 2001
 From: Bernard Pidoux <f6bvp@free.fr>
 Date: Fri, 25 Jan 2019 11:46:40 +0100
 Subject: [PATCH] net/rose: fix NULL ax25_cb kernel panic
@@ -36,6 +36,7 @@ Cc: linux-hams@vger.kernel.org
 Cc: netdev@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/rose/rose_route.c b/net/rose/rose_route.c
 index 77e9f85a2c92..f2ff21d7df08 100644

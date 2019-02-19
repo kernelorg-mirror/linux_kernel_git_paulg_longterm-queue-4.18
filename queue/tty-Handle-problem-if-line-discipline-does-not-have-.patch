@@ -1,4 +1,4 @@
-From 27cfb3a53be46a54ec5e0bd04e51995b74c90343 Mon Sep 17 00:00:00 2001
+From f1a7f5e4c77c69565a16798cde808cd2dcf88bcb Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Date: Sun, 20 Jan 2019 10:46:58 +0100
 Subject: [PATCH] tty: Handle problem if line discipline does not have
@@ -13,12 +13,13 @@ callback, just eat the character quietly, as we can't fail this call.
 Reported-by: Jann Horn <jannh@google.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 23c6fd238422..21ffcce16927 100644
+index 1ff2954a6baa..e6b25bdf7810 100644
 --- a/drivers/tty/tty_io.c
 +++ b/drivers/tty/tty_io.c
-@@ -2189,7 +2189,8 @@ static int tiocsti(struct tty_struct *tty, char __user *p)
+@@ -2197,7 +2197,8 @@ static int tiocsti(struct tty_struct *tty, char __user *p)
  	ld = tty_ldisc_ref_wait(tty);
  	if (!ld)
  		return -EIO;

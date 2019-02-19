@@ -1,4 +1,4 @@
-From 8fac5cbdfe0f01254d9d265c6aa1a95f94f58595 Mon Sep 17 00:00:00 2001
+From 2dbb2e48e6aff54580f05596b3763efaf7e2fe77 Mon Sep 17 00:00:00 2001
 From: James Morse <james.morse@arm.com>
 Date: Thu, 24 Jan 2019 16:32:56 +0000
 Subject: [PATCH] arm64: hyp-stub: Forbid kprobing of the hyp-stub
@@ -16,6 +16,7 @@ Add it to the __hyp_text.
 Signed-off-by: James Morse <james.morse@arm.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/hyp-stub.S b/arch/arm64/kernel/hyp-stub.S
 index e1261fbaa374..17f325ba831e 100644

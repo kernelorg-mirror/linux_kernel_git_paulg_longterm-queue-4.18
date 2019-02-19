@@ -1,4 +1,4 @@
-From f15f3eb26e8d9d25ea2330ed1273473df2f039df Mon Sep 17 00:00:00 2001
+From 0add0c9fcdb42253d5f344cf10357073e4436bb7 Mon Sep 17 00:00:00 2001
 From: Alex Deucher <alexander.deucher@amd.com>
 Date: Tue, 15 Jan 2019 12:09:09 -0500
 Subject: [PATCH] drm/amdgpu: Add APTX quirk for Lenovo laptop
@@ -11,9 +11,10 @@ Bug: https://bugzilla.kernel.org/show_bug.cgi?id=202263
 Reviewed-by: Jim Qu <Jim.Qu@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c
-index a028661d9e20..92b11de19581 100644
+index ca8bf1c9a98e..e8c74cd128a5 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_atpx_handler.c
 @@ -576,6 +576,7 @@ static const struct amdgpu_px_quirk amdgpu_px_quirk_list[] = {

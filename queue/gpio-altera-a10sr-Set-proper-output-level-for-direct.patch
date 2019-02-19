@@ -1,4 +1,4 @@
-From 2095a45e345e669ea77a9b34bdd7de5ceb422f93 Mon Sep 17 00:00:00 2001
+From edc8b8b1df4c6d55035f82b07b56a813d99e3624 Mon Sep 17 00:00:00 2001
 From: Axel Lin <axel.lin@ingics.com>
 Date: Wed, 23 Jan 2019 08:00:57 +0800
 Subject: [PATCH] gpio: altera-a10sr: Set proper output level for
@@ -15,6 +15,7 @@ Signed-off-by: Axel Lin <axel.lin@ingics.com>
 Tested by: Thor Thayer <thor.thayer@linux.intel.com>
 Reviewed by: Thor Thayer <thor.thayer@linux.intel.com>
 Signed-off-by: Bartosz Golaszewski <bgolaszewski@baylibre.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-altera-a10sr.c b/drivers/gpio/gpio-altera-a10sr.c
 index 6b11f1314248..7f9e0304b510 100644

@@ -1,4 +1,4 @@
-From ab5098fa25b91cb6fe0a0676f17abb64f2bbf024 Mon Sep 17 00:00:00 2001
+From 990ed4b2b195ae897afd507e7412a065fc90301f Mon Sep 17 00:00:00 2001
 From: Olivier Matz <olivier.matz@6wind.com>
 Date: Wed, 9 Jan 2019 10:57:21 +0100
 Subject: [PATCH] ip6_gre: fix tunnel list corruption for x-netns
@@ -18,12 +18,13 @@ Cc: Petr Machata <petrm@mellanox.com>
 Signed-off-by: Olivier Matz <olivier.matz@6wind.com>
 Acked-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index 09d0826742f8..f2543df50035 100644
+index 7430545395a1..ebdd27370fe6 100644
 --- a/net/ipv6/ip6_gre.c
 +++ b/net/ipv6/ip6_gre.c
-@@ -2025,9 +2025,9 @@ static int ip6gre_changelink(struct net_device *dev, struct nlattr *tb[],
+@@ -2045,9 +2045,9 @@ static int ip6gre_changelink(struct net_device *dev, struct nlattr *tb[],
  			     struct nlattr *data[],
  			     struct netlink_ext_ack *extack)
  {

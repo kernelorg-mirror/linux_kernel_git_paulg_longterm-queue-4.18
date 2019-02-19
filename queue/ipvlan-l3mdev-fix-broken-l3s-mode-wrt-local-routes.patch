@@ -1,4 +1,4 @@
-From d5256083f62e2720f75bb3c5a928a0afe47d6bc3 Mon Sep 17 00:00:00 2001
+From d8c5f61658590b8938149df134982ab10d90a859 Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Wed, 30 Jan 2019 12:49:48 +0100
 Subject: [PATCH] ipvlan, l3mdev: fix broken l3s mode wrt local routes
@@ -60,12 +60,13 @@ Cc: Florian Westphal <fw@strlen.de>
 Cc: Martynas Pumputis <m@lambda.lt>
 Acked-by: David Ahern <dsa@cumulusnetworks.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ipvlan/ipvlan_main.c b/drivers/net/ipvlan/ipvlan_main.c
-index 19bdde60680c..7cdac77d0c68 100644
+index 4a949569ec4c..5fb541897863 100644
 --- a/drivers/net/ipvlan/ipvlan_main.c
 +++ b/drivers/net/ipvlan/ipvlan_main.c
-@@ -100,12 +100,12 @@ static int ipvlan_set_port_mode(struct ipvl_port *port, u16 nval,
+@@ -97,12 +97,12 @@ static int ipvlan_set_port_mode(struct ipvl_port *port, u16 nval)
  			err = ipvlan_register_nf_hook(read_pnet(&port->pnet));
  			if (!err) {
  				mdev->l3mdev_ops = &ipvl_l3mdev_ops;
@@ -80,7 +81,7 @@ index 19bdde60680c..7cdac77d0c68 100644
  			ipvlan_unregister_nf_hook(read_pnet(&port->pnet));
  			mdev->l3mdev_ops = NULL;
  		}
-@@ -167,7 +167,7 @@ static void ipvlan_port_destroy(struct net_device *dev)
+@@ -162,7 +162,7 @@ static void ipvlan_port_destroy(struct net_device *dev)
  	struct sk_buff *skb;
  
  	if (port->mode == IPVLAN_MODE_L3S) {
@@ -90,10 +91,10 @@ index 19bdde60680c..7cdac77d0c68 100644
  		dev->l3mdev_ops = NULL;
  	}
 diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 1377d085ef99..86dbb3e29139 100644
+index 3045a5cee0d8..b187153cd3c2 100644
 --- a/include/linux/netdevice.h
 +++ b/include/linux/netdevice.h
-@@ -1483,6 +1483,7 @@ struct net_device_ops {
+@@ -1435,6 +1435,7 @@ struct net_device_ops {
   * @IFF_NO_RX_HANDLER: device doesn't support the rx_handler hook
   * @IFF_FAILOVER: device is a failover master device
   * @IFF_FAILOVER_SLAVE: device is lower dev of a failover master device
@@ -101,7 +102,7 @@ index 1377d085ef99..86dbb3e29139 100644
   */
  enum netdev_priv_flags {
  	IFF_802_1Q_VLAN			= 1<<0,
-@@ -1514,6 +1515,7 @@ enum netdev_priv_flags {
+@@ -1466,6 +1467,7 @@ enum netdev_priv_flags {
  	IFF_NO_RX_HANDLER		= 1<<26,
  	IFF_FAILOVER			= 1<<27,
  	IFF_FAILOVER_SLAVE		= 1<<28,
@@ -109,7 +110,7 @@ index 1377d085ef99..86dbb3e29139 100644
  };
  
  #define IFF_802_1Q_VLAN			IFF_802_1Q_VLAN
-@@ -1544,6 +1546,7 @@ enum netdev_priv_flags {
+@@ -1496,6 +1498,7 @@ enum netdev_priv_flags {
  #define IFF_NO_RX_HANDLER		IFF_NO_RX_HANDLER
  #define IFF_FAILOVER			IFF_FAILOVER
  #define IFF_FAILOVER_SLAVE		IFF_FAILOVER_SLAVE
@@ -117,7 +118,7 @@ index 1377d085ef99..86dbb3e29139 100644
  
  /**
   *	struct net_device - The DEVICE structure.
-@@ -4549,6 +4552,11 @@ static inline bool netif_supports_nofcs(struct net_device *dev)
+@@ -4322,6 +4325,11 @@ static inline bool netif_supports_nofcs(struct net_device *dev)
  	return dev->priv_flags & IFF_SUPP_NOFCS;
  }
  
@@ -130,10 +131,10 @@ index 1377d085ef99..86dbb3e29139 100644
  {
  	return dev->priv_flags & IFF_L3MDEV_MASTER;
 diff --git a/include/net/l3mdev.h b/include/net/l3mdev.h
-index 78fa0ac4613c..5175fd63cd82 100644
+index 3832099289c5..128487658ff7 100644
 --- a/include/net/l3mdev.h
 +++ b/include/net/l3mdev.h
-@@ -153,7 +153,8 @@ struct sk_buff *l3mdev_l3_rcv(struct sk_buff *skb, u16 proto)
+@@ -142,7 +142,8 @@ struct sk_buff *l3mdev_l3_rcv(struct sk_buff *skb, u16 proto)
  
  	if (netif_is_l3_slave(skb->dev))
  		master = netdev_master_upper_dev_get_rcu(skb->dev);

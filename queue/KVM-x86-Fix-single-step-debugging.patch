@@ -1,4 +1,4 @@
-From 5cc244a20b86090c087073c124284381cdf47234 Mon Sep 17 00:00:00 2001
+From f658d013f9a6780e7acf46552d1237a38e77e84d Mon Sep 17 00:00:00 2001
 From: Alexander Popov <alex.popov@linux.com>
 Date: Mon, 21 Jan 2019 15:48:40 +0300
 Subject: [PATCH] KVM: x86: Fix single-step debugging
@@ -21,12 +21,13 @@ Signed-off-by: Alexander Popov <alex.popov@linux.com>
 Cc: stable@vger.kernel.org
 Fixes: c8401dda2f0a00cd25c0 ("KVM: x86: fix singlestepping over syscall")
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 02c8e095a239..f14bb806aeed 100644
+index bbe31269e896..f3f02263fd0a 100644
 --- a/arch/x86/kvm/x86.c
 +++ b/arch/x86/kvm/x86.c
-@@ -6480,8 +6480,7 @@ restart:
+@@ -6204,8 +6204,7 @@ int x86_emulate_instruction(struct kvm_vcpu *vcpu,
  		toggle_interruptibility(vcpu, ctxt->interruptibility);
  		vcpu->arch.emulate_regs_need_sync_to_vcpu = false;
  		kvm_rip_write(vcpu, ctxt->eip);

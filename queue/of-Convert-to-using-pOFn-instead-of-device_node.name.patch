@@ -1,4 +1,4 @@
-From a613b26a50136ae90ab13943afe90bcbd34adb44 Mon Sep 17 00:00:00 2001
+From 8130f3b8045926d488867f5b17bd2241295ae1db Mon Sep 17 00:00:00 2001
 From: Rob Herring <robh@kernel.org>
 Date: Mon, 27 Aug 2018 20:00:19 -0500
 Subject: [PATCH] of: Convert to using %pOFn instead of device_node.name
@@ -13,12 +13,13 @@ Cc: Andrew Lunn <andrew@lunn.ch>
 Cc: Florian Fainelli <f.fainelli@gmail.com>
 Cc: netdev@vger.kernel.org
 Signed-off-by: Rob Herring <robh@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/of/device.c b/drivers/of/device.c
-index 5957cd4fa262..84e810421418 100644
+index 33d85511d790..e4ebebe8b76c 100644
 --- a/drivers/of/device.c
 +++ b/drivers/of/device.c
-@@ -219,7 +219,8 @@ static ssize_t of_device_get_modalias(struct device *dev, char *str, ssize_t len
+@@ -218,7 +218,8 @@ static ssize_t of_device_get_modalias(struct device *dev, char *str, ssize_t len
  		return -ENODEV;
  
  	/* Name & Type */
@@ -28,7 +29,7 @@ index 5957cd4fa262..84e810421418 100644
  			 dev->of_node->type);
  	tsize = csize;
  	len -= csize;
-@@ -298,7 +299,7 @@ void of_device_uevent(struct device *dev, struct kobj_uevent_env *env)
+@@ -297,7 +298,7 @@ void of_device_uevent(struct device *dev, struct kobj_uevent_env *env)
  	if ((!dev) || (!dev->of_node))
  		return;
  
@@ -38,7 +39,7 @@ index 5957cd4fa262..84e810421418 100644
  	if (dev->of_node->type && strcmp("<NULL>", dev->of_node->type) != 0)
  		add_uevent_var(env, "OF_TYPE=%s", dev->of_node->type);
 diff --git a/drivers/of/of_mdio.c b/drivers/of/of_mdio.c
-index e92391d6d1bd..5ad1342f5682 100644
+index d963baf8e53a..29c8a3f4c653 100644
 --- a/drivers/of/of_mdio.c
 +++ b/drivers/of/of_mdio.c
 @@ -97,8 +97,8 @@ static int of_mdiobus_register_phy(struct mii_bus *mdio,
@@ -75,10 +76,10 @@ index e92391d6d1bd..5ad1342f5682 100644
  			if (of_mdiobus_child_is_phy(child)) {
  				rc = of_mdiobus_register_phy(mdio, child, addr);
 diff --git a/drivers/of/of_numa.c b/drivers/of/of_numa.c
-index 27d9b4bba535..67d3386195bf 100644
+index 2411ed3c7303..f5b452218092 100644
 --- a/drivers/of/of_numa.c
 +++ b/drivers/of/of_numa.c
-@@ -163,8 +163,8 @@ int of_node_to_nid(struct device_node *device)
+@@ -168,8 +168,8 @@ int of_node_to_nid(struct device_node *device)
  		np = of_get_next_parent(np);
  	}
  	if (np && r)
@@ -90,10 +91,10 @@ index 27d9b4bba535..67d3386195bf 100644
  
  	/*
 diff --git a/drivers/of/overlay.c b/drivers/of/overlay.c
-index eda57ef12fd0..42b1f73ac5f6 100644
+index baa9cee6fa2c..1e058196f23f 100644
 --- a/drivers/of/overlay.c
 +++ b/drivers/of/overlay.c
-@@ -425,8 +425,8 @@ static int build_changeset_next_level(struct overlay_changeset *ovcs,
+@@ -427,8 +427,8 @@ static int build_changeset_next_level(struct overlay_changeset *ovcs,
  	for_each_child_of_node(overlay_node, child) {
  		ret = add_changeset_node(ovcs, target_node, child);
  		if (ret) {
@@ -105,7 +106,7 @@ index eda57ef12fd0..42b1f73ac5f6 100644
  			return ret;
  		}
 diff --git a/drivers/of/platform.c b/drivers/of/platform.c
-index 7ba90c290a42..868905f2d638 100644
+index 6925d993e1f0..aa98c0ca21e7 100644
 --- a/drivers/of/platform.c
 +++ b/drivers/of/platform.c
 @@ -91,8 +91,8 @@ static void of_device_make_bus_id(struct device *dev)
@@ -131,7 +132,7 @@ index 7ba90c290a42..868905f2d638 100644
  
  	dev->dev.of_node = of_node_get(np);
 diff --git a/drivers/of/unittest.c b/drivers/of/unittest.c
-index 204432bf791c..35b7886e9592 100644
+index 41b49716ac75..7f42314da6ae 100644
 --- a/drivers/of/unittest.c
 +++ b/drivers/of/unittest.c
 @@ -212,8 +212,8 @@ static int __init of_unittest_check_node_linkage(struct device_node *np)
@@ -145,7 +146,7 @@ index 204432bf791c..35b7886e9592 100644
  			rc = -EINVAL;
  			goto put_child;
  		}
-@@ -1040,16 +1040,16 @@ static void __init of_unittest_platform_populate(void)
+@@ -1046,16 +1046,16 @@ static void __init of_unittest_platform_populate(void)
  	for_each_child_of_node(np, child) {
  		for_each_child_of_node(child, grandchild)
  			unittest(of_find_device_by_node(grandchild),

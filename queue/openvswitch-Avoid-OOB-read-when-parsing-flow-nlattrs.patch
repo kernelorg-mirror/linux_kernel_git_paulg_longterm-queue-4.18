@@ -1,4 +1,4 @@
-From 04a4af334b971814eedf4e4a413343ad3287d9a9 Mon Sep 17 00:00:00 2001
+From b782190375a38f05f8a2ea7745f0db41f85f8176 Mon Sep 17 00:00:00 2001
 From: Ross Lagerwall <ross.lagerwall@citrix.com>
 Date: Mon, 14 Jan 2019 09:16:56 +0000
 Subject: [PATCH] openvswitch: Avoid OOB read when parsing flow nlattrs
@@ -14,9 +14,10 @@ than the expected length.
 Signed-off-by: Ross Lagerwall <ross.lagerwall@citrix.com>
 Acked-by: Pravin B Shelar <pshelar@ovn.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/openvswitch/flow_netlink.c b/net/openvswitch/flow_netlink.c
-index 435a4bdf8f89..691da853bef5 100644
+index 8b1ba43b1ece..ce0d9c0d0e82 100644
 --- a/net/openvswitch/flow_netlink.c
 +++ b/net/openvswitch/flow_netlink.c
 @@ -500,7 +500,7 @@ static int __parse_flow_nlattrs(const struct nlattr *attr,

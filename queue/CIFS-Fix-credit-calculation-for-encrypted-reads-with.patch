@@ -1,4 +1,4 @@
-From ec678eae746dd25766a61c4095e2b649d3b20b09 Mon Sep 17 00:00:00 2001
+From a2a11d69f3e8c4aa74e242a7054dec1f897e3046 Mon Sep 17 00:00:00 2001
 From: Pavel Shilovsky <pshilov@microsoft.com>
 Date: Fri, 18 Jan 2019 15:38:11 -0800
 Subject: [PATCH] CIFS: Fix credit calculation for encrypted reads with errors
@@ -12,12 +12,13 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Pavel Shilovsky <pshilov@microsoft.com>
 Reviewed-by: Ronnie Sahlberg <lsahlber@redhat.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2ops.c b/fs/cifs/smb2ops.c
-index fa8d2e1076c8..73f9c6af4065 100644
+index 72e24cc1813f..4a09b2cc2ffa 100644
 --- a/fs/cifs/smb2ops.c
 +++ b/fs/cifs/smb2ops.c
-@@ -3207,11 +3207,23 @@ handle_read_data(struct TCP_Server_Info *server, struct mid_q_entry *mid,
+@@ -2766,11 +2766,23 @@ handle_read_data(struct TCP_Server_Info *server, struct mid_q_entry *mid,
  			server->ops->is_status_pending(buf, server, 0))
  		return -1;
  
@@ -43,7 +44,7 @@ index fa8d2e1076c8..73f9c6af4065 100644
  		return 0;
  	}
  
-@@ -3284,14 +3296,6 @@ handle_read_data(struct TCP_Server_Info *server, struct mid_q_entry *mid,
+@@ -2843,14 +2855,6 @@ handle_read_data(struct TCP_Server_Info *server, struct mid_q_entry *mid,
  		return 0;
  	}
  

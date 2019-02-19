@@ -1,4 +1,4 @@
-From 144cd91c4c2bced6eb8a7e25e590f6618a11e854 Mon Sep 17 00:00:00 2001
+From f240888bda3680c46a3eab5322912b784bed9654 Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Thu, 3 Jan 2019 00:58:28 +0100
 Subject: [PATCH] bpf: move tmp variable into ax register in interpreter
@@ -15,12 +15,13 @@ on allow restricted hidden use of ax in both interpreter and JITs.
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 8c8544b375eb..84a6a98f8328 100644
+index affb7409d035..6cf8dcff0978 100644
 --- a/include/linux/filter.h
 +++ b/include/linux/filter.h
-@@ -60,7 +60,8 @@ struct sock_reuseport;
+@@ -59,7 +59,8 @@ struct xdp_buff;
   * constants. See JIT pre-step in bpf_jit_blind_constants().
   */
  #define BPF_REG_AX		MAX_BPF_REG
@@ -31,10 +32,10 @@ index 8c8544b375eb..84a6a98f8328 100644
  /* unused opcode to mark special call to bpf_tail_call() helper */
  #define BPF_TAIL_CALL	0xf0
 diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 38de580abcc2..a34312a5eea2 100644
+index 1e5625d46414..957326cb4023 100644
 --- a/kernel/bpf/core.c
 +++ b/kernel/bpf/core.c
-@@ -54,6 +54,7 @@
+@@ -52,6 +52,7 @@
  #define DST	regs[insn->dst_reg]
  #define SRC	regs[insn->src_reg]
  #define FP	regs[BPF_REG_FP]
@@ -42,7 +43,7 @@ index 38de580abcc2..a34312a5eea2 100644
  #define ARG1	regs[BPF_REG_ARG1]
  #define CTX	regs[BPF_REG_CTX]
  #define IMM	insn->imm
-@@ -1188,7 +1189,6 @@ bool bpf_opcode_in_insntable(u8 code)
+@@ -971,7 +972,6 @@ bool bpf_opcode_in_insntable(u8 code)
   */
  static u64 ___bpf_prog_run(u64 *regs, const struct bpf_insn *insn, u64 *stack)
  {
@@ -50,7 +51,7 @@ index 38de580abcc2..a34312a5eea2 100644
  #define BPF_INSN_2_LBL(x, y)    [BPF_##x | BPF_##y] = &&x##_##y
  #define BPF_INSN_3_LBL(x, y, z) [BPF_##x | BPF_##y | BPF_##z] = &&x##_##y##_##z
  	static const void *jumptable[256] = {
-@@ -1268,36 +1268,36 @@ select_insn:
+@@ -1045,36 +1045,36 @@ static u64 ___bpf_prog_run(u64 *regs, const struct bpf_insn *insn, u64 *stack)
  		(*(s64 *) &DST) >>= IMM;
  		CONT;
  	ALU64_MOD_X:
@@ -101,7 +102,7 @@ index 38de580abcc2..a34312a5eea2 100644
  		CONT;
  	ALU_END_TO_BE:
  		switch (IMM) {
-@@ -1553,7 +1553,7 @@ STACK_FRAME_NON_STANDARD(___bpf_prog_run); /* jump table */
+@@ -1330,7 +1330,7 @@ STACK_FRAME_NON_STANDARD(___bpf_prog_run); /* jump table */
  static unsigned int PROG_NAME(stack_size)(const void *ctx, const struct bpf_insn *insn) \
  { \
  	u64 stack[stack_size / sizeof(u64)]; \
@@ -110,7 +111,7 @@ index 38de580abcc2..a34312a5eea2 100644
  \
  	FP = (u64) (unsigned long) &stack[ARRAY_SIZE(stack)]; \
  	ARG1 = (u64) (unsigned long) ctx; \
-@@ -1566,7 +1566,7 @@ static u64 PROG_NAME_ARGS(stack_size)(u64 r1, u64 r2, u64 r3, u64 r4, u64 r5, \
+@@ -1343,7 +1343,7 @@ static u64 PROG_NAME_ARGS(stack_size)(u64 r1, u64 r2, u64 r3, u64 r4, u64 r5, \
  				      const struct bpf_insn *insn) \
  { \
  	u64 stack[stack_size / sizeof(u64)]; \

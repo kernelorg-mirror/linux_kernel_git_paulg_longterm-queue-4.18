@@ -1,4 +1,4 @@
-From 28c1382fa28f2e2d9d0d6f25ae879b5af2ecbd03 Mon Sep 17 00:00:00 2001
+From 383870ea7da2129aa1dfe683c1c2c42dcb38a3dc Mon Sep 17 00:00:00 2001
 From: Yunjian Wang <wangyunjian@huawei.com>
 Date: Thu, 17 Jan 2019 09:46:41 +0800
 Subject: [PATCH] net: bridge: Fix ethernet header pointer before check skb
@@ -31,9 +31,10 @@ Cc: Roopa Prabhu <roopa@cumulusnetworks.com>
 Cc: Stephen Hemminger <stephen@networkplumber.org>
 Signed-off-by: Yunjian Wang <wangyunjian@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/bridge/br_forward.c b/net/bridge/br_forward.c
-index 2cb8da465b98..48ddc60b4fbd 100644
+index 9019f326fe81..9dc5ffd9a270 100644
 --- a/net/bridge/br_forward.c
 +++ b/net/bridge/br_forward.c
 @@ -36,10 +36,10 @@ static inline int should_deliver(const struct net_bridge_port *p,
@@ -48,7 +49,7 @@ index 2cb8da465b98..48ddc60b4fbd 100644
  	br_drop_fake_rtable(skb);
  
  	if (skb->ip_summed == CHECKSUM_PARTIAL &&
-@@ -98,12 +98,11 @@ static void __br_forward(const struct net_bridge_port *to,
+@@ -97,12 +97,11 @@ static void __br_forward(const struct net_bridge_port *to,
  		net = dev_net(indev);
  	} else {
  		if (unlikely(netpoll_tx_running(to->br->dev))) {

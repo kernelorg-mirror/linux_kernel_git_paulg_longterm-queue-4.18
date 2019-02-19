@@ -1,4 +1,4 @@
-From 8fc75bed96bb94e23ca51bd9be4daf65c57697bf Mon Sep 17 00:00:00 2001
+From 611de61b55562f498b5536572ccde011da693592 Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trondmy@gmail.com>
 Date: Tue, 29 Jan 2019 15:52:55 -0500
 Subject: [PATCH] NFS: Fix up return value on fatal errors in
@@ -14,9 +14,10 @@ Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
 Cc: stable@vger.kernel.org # v4.12+
 Reviewed-by: Benjamin Coddington <bcodding@redhat.com>
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/write.c b/fs/nfs/write.c
-index 5a0bbf917a32..f12cb31a41e5 100644
+index a057b4f45a46..2042de04df9b 100644
 --- a/fs/nfs/write.c
 +++ b/fs/nfs/write.c
 @@ -621,11 +621,12 @@ static int nfs_page_async_flush(struct nfs_pageio_descriptor *pgio,

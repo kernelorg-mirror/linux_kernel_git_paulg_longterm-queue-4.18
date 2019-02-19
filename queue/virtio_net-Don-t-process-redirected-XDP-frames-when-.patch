@@ -1,4 +1,4 @@
-From 03aa6d34868c07b2b1b8b2db080602d7ec528173 Mon Sep 17 00:00:00 2001
+From dc4edd5bfdcab307e9cb0667a0dff2bbff5b988f Mon Sep 17 00:00:00 2001
 From: Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>
 Date: Tue, 29 Jan 2019 09:45:57 +0900
 Subject: [PATCH] virtio_net: Don't process redirected XDP frames when XDP is
@@ -49,12 +49,13 @@ Signed-off-by: Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>
 Acked-by: Jason Wang <jasowang@redhat.com>
 Acked-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 669b65c232a2..cea52e47dc65 100644
+index 3e18a69719d9..fba124c42e76 100644
 --- a/drivers/net/virtio_net.c
 +++ b/drivers/net/virtio_net.c
-@@ -2410,6 +2410,10 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+@@ -2307,6 +2307,10 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
  		return -ENOMEM;
  	}
  
@@ -65,7 +66,7 @@ index 669b65c232a2..cea52e47dc65 100644
  	if (prog) {
  		prog = bpf_prog_add(prog, vi->max_queue_pairs - 1);
  		if (IS_ERR(prog))
-@@ -2424,21 +2428,30 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+@@ -2321,21 +2325,30 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
  		}
  	}
  
@@ -103,7 +104,7 @@ index 669b65c232a2..cea52e47dc65 100644
  		if (old_prog)
  			bpf_prog_put(old_prog);
  		if (netif_running(dev)) {
-@@ -2451,6 +2464,12 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+@@ -2348,6 +2361,12 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
  	return 0;
  
  err:

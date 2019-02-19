@@ -1,4 +1,4 @@
-From 20704bd1633dd5afb29a321d3a615c9c8e9c9d05 Mon Sep 17 00:00:00 2001
+From e25b5baa34f8806d7d588f008dc124cbb13ca69a Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Mon, 14 Jan 2019 18:10:06 +0800
 Subject: [PATCH] erspan: build the header with the right proto according to
@@ -19,12 +19,13 @@ Fixes: 94d7d8f29287 ("ip6_gre: add erspan v2 support")
 Reported-by: Jianlin Shi <jishi@redhat.com>
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
-index d1d09f3e5f9e..b1a74d80d868 100644
+index e04af311580b..75ec4f9a479c 100644
 --- a/net/ipv4/ip_gre.c
 +++ b/net/ipv4/ip_gre.c
-@@ -569,8 +569,7 @@ err_free_skb:
+@@ -570,8 +570,7 @@ static void gre_fb_xmit(struct sk_buff *skb, struct net_device *dev,
  	dev->stats.tx_dropped++;
  }
  
@@ -34,7 +35,7 @@ index d1d09f3e5f9e..b1a74d80d868 100644
  {
  	struct ip_tunnel *tunnel = netdev_priv(dev);
  	struct ip_tunnel_info *tun_info;
-@@ -578,10 +577,10 @@ static void erspan_fb_xmit(struct sk_buff *skb, struct net_device *dev,
+@@ -579,10 +578,10 @@ static void erspan_fb_xmit(struct sk_buff *skb, struct net_device *dev,
  	struct erspan_metadata *md;
  	struct rtable *rt = NULL;
  	bool truncate = false;
@@ -46,7 +47,7 @@ index d1d09f3e5f9e..b1a74d80d868 100644
  	int nhoff;
  	int thoff;
  
-@@ -626,18 +625,20 @@ static void erspan_fb_xmit(struct sk_buff *skb, struct net_device *dev,
+@@ -625,18 +624,20 @@ static void erspan_fb_xmit(struct sk_buff *skb, struct net_device *dev,
  	if (version == 1) {
  		erspan_build_header(skb, ntohl(tunnel_id_to_key32(key->tun_id)),
  				    ntohl(md->u.index), truncate, true);
@@ -68,7 +69,7 @@ index d1d09f3e5f9e..b1a74d80d868 100644
  
  	df = key->tun_flags & TUNNEL_DONT_FRAGMENT ?  htons(IP_DF) : 0;
  
-@@ -721,12 +722,13 @@ static netdev_tx_t erspan_xmit(struct sk_buff *skb,
+@@ -720,12 +721,13 @@ static netdev_tx_t erspan_xmit(struct sk_buff *skb,
  {
  	struct ip_tunnel *tunnel = netdev_priv(dev);
  	bool truncate = false;
@@ -83,7 +84,7 @@ index d1d09f3e5f9e..b1a74d80d868 100644
  		return NETDEV_TX_OK;
  	}
  
-@@ -742,19 +744,22 @@ static netdev_tx_t erspan_xmit(struct sk_buff *skb,
+@@ -741,19 +743,22 @@ static netdev_tx_t erspan_xmit(struct sk_buff *skb,
  	}
  
  	/* Push ERSPAN header */
@@ -111,10 +112,10 @@ index d1d09f3e5f9e..b1a74d80d868 100644
  
  free_skb:
 diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index 026f08735549..b1be67ca6768 100644
+index ebdd27370fe6..2f96d15106e9 100644
 --- a/net/ipv6/ip6_gre.c
 +++ b/net/ipv6/ip6_gre.c
-@@ -922,6 +922,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+@@ -938,6 +938,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
  	__u8 dsfield = false;
  	struct flowi6 fl6;
  	int err = -EINVAL;
@@ -122,7 +123,7 @@ index 026f08735549..b1be67ca6768 100644
  	__u32 mtu;
  	int nhoff;
  	int thoff;
-@@ -1035,8 +1036,9 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+@@ -1049,8 +1050,9 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
  	}
  
  	/* Push GRE header. */

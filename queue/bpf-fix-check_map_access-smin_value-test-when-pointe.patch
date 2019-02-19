@@ -1,4 +1,4 @@
-From b7137c4eab85c1cf3d46acdde90ce1163b28c873 Mon Sep 17 00:00:00 2001
+From 198e7f07a08db38c589dd091768bb3d46284c2bf Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Thu, 3 Jan 2019 00:58:33 +0100
 Subject: [PATCH] bpf: fix check_map_access smin_value test when pointer
@@ -20,12 +20,13 @@ reg->smin_value + off is less than zero.
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index eebbc03e5af2..8e5da1ce5da4 100644
+index a42a197b6784..5680b82e6ea0 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -1443,13 +1443,17 @@ static int check_map_access(struct bpf_verifier_env *env, u32 regno,
+@@ -1294,13 +1294,17 @@ static int check_map_access(struct bpf_verifier_env *env, u32 regno,
  	 */
  	if (env->log.level)
  		print_verifier_state(env, state);

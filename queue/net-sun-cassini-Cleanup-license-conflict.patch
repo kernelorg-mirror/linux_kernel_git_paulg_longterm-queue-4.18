@@ -1,4 +1,4 @@
-From 56cb4e5034998b5522a657957321ca64ca2ea0a0 Mon Sep 17 00:00:00 2001
+From 33f5eca2719f042640b0929c6b0a3ac28c14fb4d Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 18 Jan 2019 11:49:58 +0100
 Subject: [PATCH] net: sun: cassini: Cleanup license conflict
@@ -38,6 +38,7 @@ Cc: stable@vger.kernel.org
 Acked-by: Shannon Nelson <shannon.lee.nelson@gmail.com>
 Reviewed-by: Zhu Yanjun <yanjun.zhu@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/sun/cassini.c b/drivers/net/ethernet/sun/cassini.c
 index 9020b084b953..7ec4eb74fe21 100644

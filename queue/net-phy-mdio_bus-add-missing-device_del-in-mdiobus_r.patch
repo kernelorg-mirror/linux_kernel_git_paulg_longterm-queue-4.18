@@ -1,4 +1,4 @@
-From e40e2a2e78664fa90ea4b9bdf4a84efce2fea9d9 Mon Sep 17 00:00:00 2001
+From 9b2e233711e372752e315eff6b36579cd0fb260f Mon Sep 17 00:00:00 2001
 From: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Date: Wed, 16 Jan 2019 10:53:58 +0100
 Subject: [PATCH] net: phy: mdio_bus: add missing device_del() in
@@ -74,12 +74,13 @@ Fixes: 69226896ad636 ("mdio_bus: Issue GPIO RESET to PHYs")
 Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/mdio_bus.c b/drivers/net/phy/mdio_bus.c
-index 2e59a8419b17..66b9cfe692fc 100644
+index 98f4b1f706df..15c5586d74ff 100644
 --- a/drivers/net/phy/mdio_bus.c
 +++ b/drivers/net/phy/mdio_bus.c
-@@ -390,6 +390,7 @@ int __mdiobus_register(struct mii_bus *bus, struct module *owner)
+@@ -391,6 +391,7 @@ int __mdiobus_register(struct mii_bus *bus, struct module *owner)
  	if (IS_ERR(gpiod)) {
  		dev_err(&bus->dev, "mii_bus %s couldn't get reset GPIO\n",
  			bus->id);

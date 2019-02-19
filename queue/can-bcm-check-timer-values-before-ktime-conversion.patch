@@ -1,4 +1,4 @@
-From 93171ba6f1deffd82f381d36cb13177872d023f6 Mon Sep 17 00:00:00 2001
+From 36dd2961a55817e689bf96d4ee9e133c53f57fa2 Mon Sep 17 00:00:00 2001
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 Date: Sun, 13 Jan 2019 19:31:43 +0100
 Subject: [PATCH] can: bcm: check timer values before ktime conversion
@@ -22,6 +22,7 @@ Cc: linux-stable <stable@vger.kernel.org> # >= 2.6.26
 Tested-by: Kyungtae Kim <kt0755@gmail.com>
 Acked-by: Andre Naujoks <nautsch2@gmail.com>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/can/bcm.c b/net/can/bcm.c
 index 0af8f0db892a..79bb8afa9c0c 100644

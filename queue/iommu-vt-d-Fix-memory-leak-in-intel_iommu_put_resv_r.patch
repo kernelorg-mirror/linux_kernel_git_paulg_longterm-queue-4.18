@@ -1,4 +1,4 @@
-From 198bc3252ea3a45b0c5d500e6a5b91cfdd08f001 Mon Sep 17 00:00:00 2001
+From 36f0e5dd22dfcbcd7c641818d6dfaaa1c3443249 Mon Sep 17 00:00:00 2001
 From: Gerald Schaefer <gerald.schaefer@de.ibm.com>
 Date: Wed, 16 Jan 2019 20:11:44 +0100
 Subject: [PATCH] iommu/vt-d: Fix memory leak in intel_iommu_put_resv_regions()
@@ -22,12 +22,13 @@ Cc: <stable@vger.kernel.org> # v4.11+
 Signed-off-by: Gerald Schaefer <gerald.schaefer@de.ibm.com>
 Reviewed-by: Eric Auger <eric.auger@redhat.com>
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/intel-iommu.c b/drivers/iommu/intel-iommu.c
-index 2bd9ac285c0d..1457f931218e 100644
+index 2501a16d5011..c05d957a78c7 100644
 --- a/drivers/iommu/intel-iommu.c
 +++ b/drivers/iommu/intel-iommu.c
-@@ -5294,7 +5294,7 @@ static void intel_iommu_put_resv_regions(struct device *dev,
+@@ -5239,7 +5239,7 @@ static void intel_iommu_put_resv_regions(struct device *dev,
  	struct iommu_resv_region *entry, *next;
  
  	list_for_each_entry_safe(entry, next, head, list) {

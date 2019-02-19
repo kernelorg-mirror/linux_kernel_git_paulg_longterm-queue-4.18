@@ -1,4 +1,4 @@
-From 667e9334fa64da2273e36ce131b05ac9e47c5769 Mon Sep 17 00:00:00 2001
+From 8a2e8483cb5d9f95be91a0550ee3c2b108ee69cb Mon Sep 17 00:00:00 2001
 From: b-ak <anur.bhargav@gmail.com>
 Date: Mon, 7 Jan 2019 22:30:22 +0530
 Subject: [PATCH] ASoC: tlv320aic32x4: Kernel OOPS while entering DAPM standby
@@ -20,6 +20,7 @@ problem.
 Signed-off-by: b-ak <anur.bhargav@gmail.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/tlv320aic32x4.c b/sound/soc/codecs/tlv320aic32x4.c
 index e2b5a11b16d1..f03195d2ab2e 100644

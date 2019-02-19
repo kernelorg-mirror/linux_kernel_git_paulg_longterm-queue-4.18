@@ -1,4 +1,4 @@
-From 95cc526a565828307aa1412f15a1cc98152f23d8 Mon Sep 17 00:00:00 2001
+From 4330c8c61a68c4e3978d21d5ee8fe84ddf307c4e Mon Sep 17 00:00:00 2001
 From: Andrew Lunn <andrew@lunn.ch>
 Date: Thu, 10 Jan 2019 22:48:36 +0100
 Subject: [PATCH] net: phy: marvell: Errata for mv88e6390 internal PHYs
@@ -11,6 +11,7 @@ undocumented register in an undocumented page.
 Fixes: e4cf8a38fc0d ("net: phy: Marvell: Add mv88e6390 internal PHY")
 Signed-off-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/marvell.c b/drivers/net/phy/marvell.c
 index 1cd439bdf608..6614676cb091 100644

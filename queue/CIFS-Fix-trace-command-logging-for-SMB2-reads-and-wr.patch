@@ -1,4 +1,4 @@
-From 7d42e72fe8ee5ab70b1af843dd7d8615e6fb0abe Mon Sep 17 00:00:00 2001
+From d1d08998c90899204fa1b55d58de58458238d67d Mon Sep 17 00:00:00 2001
 From: Pavel Shilovsky <pshilov@microsoft.com>
 Date: Fri, 25 Jan 2019 11:38:53 -0800
 Subject: [PATCH] CIFS: Fix trace command logging for SMB2 reads and writes
@@ -13,12 +13,13 @@ list for read logging.
 Cc: <stable@vger.kernel.org> # 4.18
 Signed-off-by: Pavel Shilovsky <pshilov@microsoft.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2pdu.c b/fs/cifs/smb2pdu.c
-index 2ff209ec4fab..4b5ab9c80cc3 100644
+index 752bff9b7902..ad268862f31b 100644
 --- a/fs/cifs/smb2pdu.c
 +++ b/fs/cifs/smb2pdu.c
-@@ -3241,8 +3241,17 @@ smb2_readv_callback(struct mid_q_entry *mid)
+@@ -3042,8 +3042,17 @@ smb2_readv_callback(struct mid_q_entry *mid)
  		rdata->mr = NULL;
  	}
  #endif
@@ -37,7 +38,7 @@ index 2ff209ec4fab..4b5ab9c80cc3 100644
  
  	queue_work(cifsiod_wq, &rdata->work);
  	DeleteMidQEntry(mid);
-@@ -3317,13 +3326,11 @@ smb2_async_readv(struct cifs_readdata *rdata)
+@@ -3118,13 +3127,11 @@ smb2_async_readv(struct cifs_readdata *rdata)
  	if (rc) {
  		kref_put(&rdata->refcount, cifs_readdata_release);
  		cifs_stats_fail_inc(io_parms.tcon, SMB2_READ_HE);
@@ -56,7 +57,7 @@ index 2ff209ec4fab..4b5ab9c80cc3 100644
  
  	cifs_small_buf_release(buf);
  	return rc;
-@@ -3367,10 +3374,11 @@ SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
+@@ -3168,10 +3175,11 @@ SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
  		if (rc != -ENODATA) {
  			cifs_stats_fail_inc(io_parms->tcon, SMB2_READ_HE);
  			cifs_dbg(VFS, "Send error in read = %d\n", rc);
@@ -71,7 +72,7 @@ index 2ff209ec4fab..4b5ab9c80cc3 100644
  		free_rsp_buf(resp_buftype, rsp_iov.iov_base);
  		return rc == -ENODATA ? 0 : rc;
  	} else
-@@ -3459,8 +3467,17 @@ smb2_writev_callback(struct mid_q_entry *mid)
+@@ -3257,8 +3265,17 @@ smb2_writev_callback(struct mid_q_entry *mid)
  		wdata->mr = NULL;
  	}
  #endif
@@ -90,7 +91,7 @@ index 2ff209ec4fab..4b5ab9c80cc3 100644
  
  	queue_work(cifsiod_wq, &wdata->work);
  	DeleteMidQEntry(mid);
-@@ -3602,10 +3619,7 @@ smb2_async_writev(struct cifs_writedata *wdata,
+@@ -3400,10 +3417,7 @@ smb2_async_writev(struct cifs_writedata *wdata,
  				     wdata->bytes, rc);
  		kref_put(&wdata->refcount, release);
  		cifs_stats_fail_inc(tcon, SMB2_WRITE_HE);

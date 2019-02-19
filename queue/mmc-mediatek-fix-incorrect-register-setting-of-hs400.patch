@@ -1,4 +1,4 @@
-From c2d18e0cf573bbbd3c86766725eb5fe4e407a619 Mon Sep 17 00:00:00 2001
+From ea012915ef9b1509f119e68b4fb455ac4d674a1f Mon Sep 17 00:00:00 2001
 From: Chaotian Jing <chaotian.jing@mediatek.com>
 Date: Wed, 23 Jan 2019 20:05:25 +0800
 Subject: [PATCH] mmc: mediatek: fix incorrect register setting of
@@ -13,6 +13,7 @@ Signed-off-by: Chaotian Jing <chaotian.jing@mediatek.com>
 Fixes: 1ede5cb88a29 ("mmc: mediatek: Use data tune for CMD line tune")
 Cc: stable@vger.kernel.org # v4.12+
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/mtk-sd.c b/drivers/mmc/host/mtk-sd.c
 index 04841386b65d..f171cce5197d 100644

@@ -1,4 +1,4 @@
-From 07b344f494ddda9f061b396407c96df8c46c82b5 Mon Sep 17 00:00:00 2001
+From ef05a75257c667f45e95810f24b9739be085a99f Mon Sep 17 00:00:00 2001
 From: Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>
 Date: Tue, 29 Jan 2019 09:45:58 +0900
 Subject: [PATCH] virtio_net: Use xdp_return_frame to free xdp_frames on
@@ -15,12 +15,13 @@ Acked-by: Jason Wang <jasowang@redhat.com>
 Acked-by: Jesper Dangaard Brouer <brouer@redhat.com>
 Acked-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index cea52e47dc65..1d454cee641c 100644
+index fba124c42e76..b23aa4aa24dc 100644
 --- a/drivers/net/virtio_net.c
 +++ b/drivers/net/virtio_net.c
-@@ -2669,7 +2669,7 @@ static void free_unused_bufs(struct virtnet_info *vi)
+@@ -2544,7 +2544,7 @@ static void free_unused_bufs(struct virtnet_info *vi)
  			if (!is_xdp_raw_buffer_queue(vi, i))
  				dev_kfree_skb(buf);
  			else

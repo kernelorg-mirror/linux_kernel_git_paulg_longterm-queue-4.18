@@ -1,4 +1,4 @@
-From eeb0efd071d821a88da3fbd35f2d478f40d3b2ea Mon Sep 17 00:00:00 2001
+From 2700301eec78f53995ad7e139a3c9d76d629b1cd Mon Sep 17 00:00:00 2001
 From: Oscar Salvador <osalvador@suse.de>
 Date: Fri, 1 Feb 2019 14:20:47 -0800
 Subject: [PATCH] mm,memory_hotplug: fix scan_movable_pages() for gigantic
@@ -44,12 +44,13 @@ Reviewed-by: David Hildenbrand <david@redhat.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index ecc5ee04e301..a0130633a6e1 100644
+index f9156cadd979..66d4da072847 100644
 --- a/mm/memory_hotplug.c
 +++ b/mm/memory_hotplug.c
-@@ -1305,23 +1305,27 @@ int test_pages_in_a_zone(unsigned long start_pfn, unsigned long end_pfn,
+@@ -1334,23 +1334,27 @@ int test_pages_in_a_zone(unsigned long start_pfn, unsigned long end_pfn,
  static unsigned long scan_movable_pages(unsigned long start, unsigned long end)
  {
  	unsigned long pfn;

@@ -1,4 +1,4 @@
-From 8c9620b1cc9b69e82fa8d4081d646d0016b602e7 Mon Sep 17 00:00:00 2001
+From 2086d0a15e238071226260d3ddeb5726af64fb09 Mon Sep 17 00:00:00 2001
 From: Lukas Wunner <lukas@wunner.de>
 Date: Sat, 19 Jan 2019 16:31:00 +0100
 Subject: [PATCH] mmc: bcm2835: Fix DMA channel leak on probe error
@@ -16,12 +16,13 @@ Cc: stable@vger.kernel.org # v4.12+
 Cc: Frank Pavlic <f.pavlic@kunbus.de>
 Tested-by: Stefan Wahren <stefan.wahren@i2se.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/bcm2835.c b/drivers/mmc/host/bcm2835.c
-index 50293529d6de..c9e7aa50bb0a 100644
+index 768972af8b85..0d3b7473bc21 100644
 --- a/drivers/mmc/host/bcm2835.c
 +++ b/drivers/mmc/host/bcm2835.c
-@@ -1431,6 +1431,8 @@ static int bcm2835_probe(struct platform_device *pdev)
+@@ -1427,6 +1427,8 @@ static int bcm2835_probe(struct platform_device *pdev)
  
  err:
  	dev_dbg(dev, "%s -> err %d\n", __func__, ret);

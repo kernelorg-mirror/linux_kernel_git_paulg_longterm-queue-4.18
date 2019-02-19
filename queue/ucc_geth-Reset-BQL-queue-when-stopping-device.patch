@@ -1,4 +1,4 @@
-From e15aa3b2b1388c399c1a2ce08550d2cc4f7e3e14 Mon Sep 17 00:00:00 2001
+From 38395eff99b816bfa63ec7f0eb235e830637b8c3 Mon Sep 17 00:00:00 2001
 From: Mathias Thore <mathias.thore@infinera.com>
 Date: Mon, 28 Jan 2019 10:07:47 +0100
 Subject: [PATCH] ucc_geth: Reset BQL queue when stopping device
@@ -13,12 +13,13 @@ even after the storm has ended.
 Co-authored-by: David Gounaris <david.gounaris@infinera.com>
 Signed-off-by: Mathias Thore <mathias.thore@infinera.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/freescale/ucc_geth.c b/drivers/net/ethernet/freescale/ucc_geth.c
-index c3d539e209ed..eb3e65e8868f 100644
+index 42fca3208c0b..1f7c228ba03d 100644
 --- a/drivers/net/ethernet/freescale/ucc_geth.c
 +++ b/drivers/net/ethernet/freescale/ucc_geth.c
-@@ -1879,6 +1879,8 @@ static void ucc_geth_free_tx(struct ucc_geth_private *ugeth)
+@@ -1888,6 +1888,8 @@ static void ucc_geth_free_tx(struct ucc_geth_private *ugeth)
  	u16 i, j;
  	u8 __iomem *bd;
  

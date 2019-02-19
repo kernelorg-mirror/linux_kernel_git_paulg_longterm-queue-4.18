@@ -1,4 +1,4 @@
-From 13d7f46386e060df31b727c9975e38306fa51e7a Mon Sep 17 00:00:00 2001
+From d074451b126dbdedbfd6f5fbcd56887496941d65 Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Thu, 10 Jan 2019 14:40:33 -0500
 Subject: [PATCH] tcp: allow MSG_ZEROCOPY transmission also in CLOSE_WAIT state
@@ -23,12 +23,13 @@ CC: Alexey Kodanev <alexey.kodanev@oracle.com>
 Acked-by: Soheil Hassas Yeganeh <soheil@google.com>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 27e2f6837062..2079145a3b7c 100644
+index 375c2d0124d4..4cd360983993 100644
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c
-@@ -1186,7 +1186,7 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+@@ -1187,7 +1187,7 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
  	flags = msg->msg_flags;
  
  	if (flags & MSG_ZEROCOPY && size && sock_flag(sk, SOCK_ZEROCOPY)) {

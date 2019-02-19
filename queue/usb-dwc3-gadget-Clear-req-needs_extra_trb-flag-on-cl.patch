@@ -1,4 +1,4 @@
-From bd6742249b9ca918565e4e3abaa06665e587f4b5 Mon Sep 17 00:00:00 2001
+From 4a35be40dc17b6ad39a3772dae9484c815efc5cf Mon Sep 17 00:00:00 2001
 From: Jack Pham <jackp@codeaurora.org>
 Date: Thu, 10 Jan 2019 12:39:55 -0800
 Subject: [PATCH] usb: dwc3: gadget: Clear req->needs_extra_trb flag on cleanup
@@ -28,9 +28,10 @@ Fixes: c6267a51639b ("usb: dwc3: gadget: align transfers to wMaxPacketSize")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jack Pham <jackp@codeaurora.org>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 851fd44d56ad..6e2b6d6369aa 100644
+index a51e565905d5..221b08121440 100644
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
 @@ -177,6 +177,7 @@ static void dwc3_gadget_del_and_unmap_request(struct dwc3_ep *dep,

@@ -1,4 +1,4 @@
-From 09d158d52d2bceda736797a61b6c13d7fc83707b Mon Sep 17 00:00:00 2001
+From 24f89ed1702d229da4a5ed5be705f90c3b8df42c Mon Sep 17 00:00:00 2001
 From: Neo Hou <neo.hou@unisoc.com>
 Date: Wed, 16 Jan 2019 13:06:13 +0800
 Subject: [PATCH] gpio: sprd: Fix the incorrect data register
@@ -13,6 +13,7 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Neo Hou <neo.hou@unisoc.com>
 Signed-off-by: Baolin Wang <baolin.wang@linaro.org>
 Signed-off-by: Bartosz Golaszewski <bgolaszewski@baylibre.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-eic-sprd.c b/drivers/gpio/gpio-eic-sprd.c
 index e0d6a0a7bc69..257df59815c9 100644

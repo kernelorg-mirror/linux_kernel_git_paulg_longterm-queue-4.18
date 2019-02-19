@@ -1,4 +1,4 @@
-From e79ab79a96e8c8daab077b343699d881698fa085 Mon Sep 17 00:00:00 2001
+From 08877f29dd64abd88437e9125fc9488852eba446 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Tue, 22 Jan 2019 02:39:34 +0800
 Subject: [PATCH] sctp: improve the events for sctp stream reset
@@ -25,6 +25,7 @@ Fixes: 11ae76e67a17 ("sctp: implement receiver-side procedures for the Reconf Re
 Reported-by: Ying Xu <yinxu@redhat.com>
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sctp/stream.c b/net/sctp/stream.c
 index ff233f6bd465..fd69ed36b73f 100644

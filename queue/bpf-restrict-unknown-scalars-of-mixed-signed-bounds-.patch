@@ -1,4 +1,4 @@
-From 3a525be695b3ae53befa6861afb46e3cb8361c3b Mon Sep 17 00:00:00 2001
+From 2587c4f784239a317b54a746ecb211d61a27908e Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Thu, 3 Jan 2019 00:58:32 +0100
 Subject: [PATCH] bpf: restrict unknown scalars of mixed signed bounds for
@@ -17,6 +17,7 @@ be very small.
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
 index 6e2543df7926..a42a197b6784 100644

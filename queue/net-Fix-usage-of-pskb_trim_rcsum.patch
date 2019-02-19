@@ -1,4 +1,4 @@
-From 6c57f0458022298e4da1729c67bd33ce41c14e7a Mon Sep 17 00:00:00 2001
+From b707e4c36835eb887bb336c0026d3844b6514d29 Mon Sep 17 00:00:00 2001
 From: Ross Lagerwall <ross.lagerwall@citrix.com>
 Date: Thu, 17 Jan 2019 15:34:38 +0000
 Subject: [PATCH] net: Fix usage of pskb_trim_rcsum
@@ -12,6 +12,7 @@ pskb_trim_rcsum(). Found by KASAN.
 
 Signed-off-by: Ross Lagerwall <ross.lagerwall@citrix.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ppp/pppoe.c b/drivers/net/ppp/pppoe.c
 index 62dc564b251d..f22639f0116a 100644
@@ -26,10 +27,10 @@ index 62dc564b251d..f22639f0116a 100644
  
  	/* Note that get_item does a sock_hold(), so sk_pppox(po)
 diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index 93f56fddd92a..95d25b010a25 100644
+index e9317c9e2535..2107db885ce5 100644
 --- a/include/linux/skbuff.h
 +++ b/include/linux/skbuff.h
-@@ -3218,6 +3218,7 @@ int pskb_trim_rcsum_slow(struct sk_buff *skb, unsigned int len);
+@@ -3158,6 +3158,7 @@ int pskb_trim_rcsum_slow(struct sk_buff *skb, unsigned int len);
   *
   *	This is exactly the same as pskb_trim except that it ensures the
   *	checksum of received packets are still valid after the operation.
@@ -38,7 +39,7 @@ index 93f56fddd92a..95d25b010a25 100644
  
  static inline int pskb_trim_rcsum(struct sk_buff *skb, unsigned int len)
 diff --git a/net/bridge/br_netfilter_ipv6.c b/net/bridge/br_netfilter_ipv6.c
-index 94039f588f1d..564710f88f93 100644
+index 96c072e71ea2..5811208863b7 100644
 --- a/net/bridge/br_netfilter_ipv6.c
 +++ b/net/bridge/br_netfilter_ipv6.c
 @@ -131,6 +131,7 @@ int br_validate_ipv6(struct net *net, struct sk_buff *skb)
@@ -50,10 +51,10 @@ index 94039f588f1d..564710f88f93 100644
  	if (hdr->nexthdr == NEXTHDR_HOP && br_nf_check_hbh_len(skb))
  		goto drop;
 diff --git a/net/bridge/netfilter/nft_reject_bridge.c b/net/bridge/netfilter/nft_reject_bridge.c
-index 08cbed7d940e..419e8edf23ba 100644
+index 6de981270566..6a0592bb5c5d 100644
 --- a/net/bridge/netfilter/nft_reject_bridge.c
 +++ b/net/bridge/netfilter/nft_reject_bridge.c
-@@ -229,6 +229,7 @@ static bool reject6_br_csum_ok(struct sk_buff *skb, int hook)
+@@ -230,6 +230,7 @@ static bool reject6_br_csum_ok(struct sk_buff *skb, int hook)
  	    pskb_trim_rcsum(skb, ntohs(ip6h->payload_len) + sizeof(*ip6h)))
  		return false;
  
@@ -62,10 +63,10 @@ index 08cbed7d940e..419e8edf23ba 100644
  	if (thoff < 0 || thoff >= skb->len || (fo & htons(~0x7)) != 0)
  		return false;
 diff --git a/net/ipv4/ip_input.c b/net/ipv4/ip_input.c
-index 26921f6b3b92..51d8efba6de2 100644
+index 7582713dd18f..522955bbf218 100644
 --- a/net/ipv4/ip_input.c
 +++ b/net/ipv4/ip_input.c
-@@ -488,6 +488,7 @@ static struct sk_buff *ip_rcv_core(struct sk_buff *skb, struct net *net)
+@@ -480,6 +480,7 @@ int ip_rcv(struct sk_buff *skb, struct net_device *dev, struct packet_type *pt,
  		goto drop;
  	}
  

@@ -1,4 +1,4 @@
-From 9855c563b6388aa3066177d73e4cf4536ce0d1cd Mon Sep 17 00:00:00 2001
+From 70c4c72091e669e634c7a2f3f8631d11f3cb976b Mon Sep 17 00:00:00 2001
 From: Stefan Wahren <stefan.wahren@i2se.com>
 Date: Sun, 23 Dec 2018 21:59:17 +0100
 Subject: [PATCH] mmc: sdhci-iproc: handle mmc_of_parse() errors during probe
@@ -16,6 +16,7 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Stefan Wahren <stefan.wahren@i2se.com>
 Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-iproc.c b/drivers/mmc/host/sdhci-iproc.c
 index d0e83db42ae5..94eeed2a1b53 100644

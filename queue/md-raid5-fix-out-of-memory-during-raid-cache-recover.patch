@@ -1,4 +1,4 @@
-From 483cbbeddd5fe2c80fd4141ff0748fa06c4ff146 Mon Sep 17 00:00:00 2001
+From 157b0212c3d896919d768346c04b7081cdf8d17c Mon Sep 17 00:00:00 2001
 From: Alexei Naberezhnov <anaberezhnov@fb.com>
 Date: Tue, 27 Mar 2018 16:54:16 -0700
 Subject: [PATCH] md/raid5: fix 'out of memory' during raid cache recovery
@@ -21,12 +21,13 @@ Cc: linux-stable <stable@vger.kernel.org> # 4.10+
 Fixes: b4c625c67362 ("md/r5cache: r5cache recovery: part 1")
 Signed-off-by: Alexei Naberezhnov <anaberezhnov@fb.com>
 Signed-off-by: Song Liu <songliubraving@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/raid5-cache.c b/drivers/md/raid5-cache.c
-index ec3a5ef7fee0..cbbe6b6535be 100644
+index 2b775abf377b..4026c414f3e9 100644
 --- a/drivers/md/raid5-cache.c
 +++ b/drivers/md/raid5-cache.c
-@@ -1935,12 +1935,14 @@ out:
+@@ -1937,12 +1937,14 @@ r5l_recovery_replay_one_stripe(struct r5conf *conf,
  }
  
  static struct stripe_head *
@@ -44,7 +45,7 @@ index ec3a5ef7fee0..cbbe6b6535be 100644
  	if (!sh)
  		return NULL;  /* no more stripe available */
  
-@@ -2150,7 +2152,7 @@ r5c_recovery_analyze_meta_block(struct r5l_log *log,
+@@ -2152,7 +2154,7 @@ r5c_recovery_analyze_meta_block(struct r5l_log *log,
  						stripe_sect);
  
  		if (!sh) {
@@ -53,7 +54,7 @@ index ec3a5ef7fee0..cbbe6b6535be 100644
  			/*
  			 * cannot get stripe from raid5_get_active_stripe
  			 * try replay some stripes
-@@ -2159,20 +2161,29 @@ r5c_recovery_analyze_meta_block(struct r5l_log *log,
+@@ -2161,20 +2163,29 @@ r5c_recovery_analyze_meta_block(struct r5l_log *log,
  				r5c_recovery_replay_stripes(
  					cached_stripe_list, ctx);
  				sh = r5c_recovery_alloc_stripe(
@@ -91,10 +92,10 @@ index ec3a5ef7fee0..cbbe6b6535be 100644
  			}
  			list_add_tail(&sh->lru, cached_stripe_list);
 diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 4990f0319f6c..cecea901ab8c 100644
+index 9050bfc71309..b448244623d8 100644
 --- a/drivers/md/raid5.c
 +++ b/drivers/md/raid5.c
-@@ -6369,6 +6369,7 @@ raid5_show_stripe_cache_size(struct mddev *mddev, char *page)
+@@ -6359,6 +6359,7 @@ raid5_show_stripe_cache_size(struct mddev *mddev, char *page)
  int
  raid5_set_cache_size(struct mddev *mddev, int size)
  {
@@ -102,7 +103,7 @@ index 4990f0319f6c..cecea901ab8c 100644
  	struct r5conf *conf = mddev->private;
  
  	if (size <= 16 || size > 32768)
-@@ -6385,11 +6386,14 @@ raid5_set_cache_size(struct mddev *mddev, int size)
+@@ -6375,11 +6376,14 @@ raid5_set_cache_size(struct mddev *mddev, int size)
  
  	mutex_lock(&conf->cache_size_mutex);
  	while (size > conf->max_nr_stripes)

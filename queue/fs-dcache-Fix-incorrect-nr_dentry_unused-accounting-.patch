@@ -1,4 +1,4 @@
-From 1dbd449c9943e3145148cc893c2461b72ba6fef0 Mon Sep 17 00:00:00 2001
+From 65fd3d1da00f92916da1d58ec30175a0ac2f2446 Mon Sep 17 00:00:00 2001
 From: Waiman Long <longman@redhat.com>
 Date: Wed, 30 Jan 2019 13:52:36 -0500
 Subject: [PATCH] fs/dcache: Fix incorrect nr_dentry_unused accounting in
@@ -22,12 +22,13 @@ Cc: stable@kernel.org
 Signed-off-by: Waiman Long <longman@redhat.com>
 Reviewed-by: Dave Chinner <dchinner@redhat.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/dcache.c b/fs/dcache.c
-index 2593153471cf..44e5652b2664 100644
+index baa89f092a2d..25de2cc37727 100644
 --- a/fs/dcache.c
 +++ b/fs/dcache.c
-@@ -1188,15 +1188,11 @@ static enum lru_status dentry_lru_isolate_shrink(struct list_head *item,
+@@ -1202,15 +1202,11 @@ static enum lru_status dentry_lru_isolate_shrink(struct list_head *item,
   */
  void shrink_dcache_sb(struct super_block *sb)
  {

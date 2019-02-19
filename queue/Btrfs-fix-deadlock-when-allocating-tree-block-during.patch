@@ -1,4 +1,4 @@
-From 98e1b27530c763813f9e46f7b1556eaef046620a Mon Sep 17 00:00:00 2001
+From 0eb0c2f61dcb61cb4db409d7d0600aeb306cab85 Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Fri, 25 Jan 2019 11:48:51 +0000
 Subject: [PATCH] Btrfs: fix deadlock when allocating tree block during
@@ -73,6 +73,7 @@ Reported-by: Eli V <eliventer@gmail.com>
 CC: stable@vger.kernel.org # 4.4+
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/ctree.c b/fs/btrfs/ctree.c
 index 03b49d147410..f769aa8d8e06 100644

@@ -1,4 +1,4 @@
-From 63346650c1a94a92be61a57416ac88c0a47c4327 Mon Sep 17 00:00:00 2001
+From df6f189acb8541e9306de55331903c7ab57d2fdd Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Thu, 24 Jan 2019 14:18:18 -0800
 Subject: [PATCH] netrom: switch to sock timer API
@@ -14,6 +14,7 @@ Cc: Ralf Baechle <ralf@linux-mips.org>
 Cc: linux-hams@vger.kernel.org
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netrom/nr_timer.c b/net/netrom/nr_timer.c
 index cbd51ed5a2d7..908e53ab47a4 100644

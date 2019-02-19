@@ -1,4 +1,4 @@
-From 6609cff65c5b184ab889880ef5d41189611ea05f Mon Sep 17 00:00:00 2001
+From 463d55b200ec8b0dc88ba267fcf318e5bb435b6d Mon Sep 17 00:00:00 2001
 From: Nicolas Pitre <nicolas.pitre@linaro.org>
 Date: Tue, 8 Jan 2019 22:54:59 -0500
 Subject: [PATCH] vt: make vt_console_print() compatible with the unicode
@@ -20,12 +20,13 @@ call.
 Signed-off-by: Nicolas Pitre <nico@linaro.org>
 Cc: stable@vger.kernel.org # v4.19+
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
-index 41ec8e5010f3..b9004bd08772 100644
+index 15eb6c829d39..c269d79559ff 100644
 --- a/drivers/tty/vt/vt.c
 +++ b/drivers/tty/vt/vt.c
-@@ -2884,8 +2884,7 @@ static void vt_console_print(struct console *co, const char *b, unsigned count)
+@@ -2552,8 +2552,7 @@ static void vt_console_print(struct console *co, const char *b, unsigned count)
  	unsigned char c;
  	static DEFINE_SPINLOCK(printing_lock);
  	const ushort *start;
@@ -35,7 +36,7 @@ index 41ec8e5010f3..b9004bd08772 100644
  	int kmsg_console;
  
  	/* console busy or not yet initialized */
-@@ -2898,10 +2897,6 @@ static void vt_console_print(struct console *co, const char *b, unsigned count)
+@@ -2566,10 +2565,6 @@ static void vt_console_print(struct console *co, const char *b, unsigned count)
  	if (kmsg_console && vc_cons_allocated(kmsg_console - 1))
  		vc = vc_cons[kmsg_console - 1].d;
  
@@ -46,7 +47,7 @@ index 41ec8e5010f3..b9004bd08772 100644
  	if (!vc_cons_allocated(fg_console)) {
  		/* impossible */
  		/* printk("vt_console_print: tty %d not allocated ??\n", currcons+1); */
-@@ -2916,53 +2911,41 @@ static void vt_console_print(struct console *co, const char *b, unsigned count)
+@@ -2584,53 +2579,41 @@ static void vt_console_print(struct console *co, const char *b, unsigned count)
  		hide_cursor(vc);
  
  	start = (ushort *)vc->vc_pos;

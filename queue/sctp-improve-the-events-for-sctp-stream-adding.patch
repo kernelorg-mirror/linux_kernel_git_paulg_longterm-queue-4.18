@@ -1,4 +1,4 @@
-From 8220c870cb0f4eaa4e335c9645dbd9a1c461c1dd Mon Sep 17 00:00:00 2001
+From c58a086ae5fba2f94a88f515b045f802a77d37d7 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Tue, 22 Jan 2019 02:40:12 +0800
 Subject: [PATCH] sctp: improve the events for sctp stream adding
@@ -20,12 +20,13 @@ Fixes: c5c4ebb3ab87 ("sctp: implement receiver-side procedures for the Add Incom
 Reported-by: Ying Xu <yinxu@redhat.com>
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sctp/stream.c b/net/sctp/stream.c
-index 6c188b06e5e1..80e0ae5534ec 100644
+index fd69ed36b73f..4d403134db0f 100644
 --- a/net/sctp/stream.c
 +++ b/net/sctp/stream.c
-@@ -866,6 +866,14 @@ struct sctp_chunk *sctp_process_strreset_addstrm_out(
+@@ -822,6 +822,14 @@ struct sctp_chunk *sctp_process_strreset_addstrm_out(
  	if (!(asoc->strreset_enable & SCTP_ENABLE_CHANGE_ASSOC_REQ))
  		goto out;
  
@@ -40,7 +41,7 @@ index 6c188b06e5e1..80e0ae5534ec 100644
  	if (asoc->strreset_chunk) {
  		if (!sctp_chunk_lookup_strreset_param(
  			asoc, 0, SCTP_PARAM_RESET_ADD_IN_STREAMS)) {
-@@ -889,14 +897,6 @@ struct sctp_chunk *sctp_process_strreset_addstrm_out(
+@@ -845,14 +853,6 @@ struct sctp_chunk *sctp_process_strreset_addstrm_out(
  		}
  	}
  
@@ -55,7 +56,7 @@ index 6c188b06e5e1..80e0ae5534ec 100644
  	stream->incnt = incnt;
  
  	result = SCTP_STRRESET_PERFORMED;
-@@ -966,9 +966,6 @@ struct sctp_chunk *sctp_process_strreset_addstrm_in(
+@@ -922,9 +922,6 @@ struct sctp_chunk *sctp_process_strreset_addstrm_in(
  
  	result = SCTP_STRRESET_PERFORMED;
  

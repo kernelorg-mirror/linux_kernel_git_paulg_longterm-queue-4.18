@@ -1,4 +1,4 @@
-From e74c98ca2d6ae4376cc15fa2a22483430909d96b Mon Sep 17 00:00:00 2001
+From c9ac6a8a8a0a5f89d0b565d056541adee386a155 Mon Sep 17 00:00:00 2001
 From: Andreas Gruenbacher <agruenba@redhat.com>
 Date: Wed, 30 Jan 2019 21:30:36 +0100
 Subject: [PATCH] gfs2: Revert "Fix loop in gfs2_rbm_find"
@@ -15,12 +15,13 @@ Cc: stable@vger.kernel.org # v3.13+
 Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
 Signed-off-by: Bob Peterson <rpeterso@redhat.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/gfs2/rgrp.c b/fs/gfs2/rgrp.c
-index 831d7cb5a49c..17a8d3b43990 100644
+index 71486ea61c29..1d62526738c4 100644
 --- a/fs/gfs2/rgrp.c
 +++ b/fs/gfs2/rgrp.c
-@@ -1780,9 +1780,9 @@ static int gfs2_rbm_find(struct gfs2_rbm *rbm, u8 state, u32 *minext,
+@@ -1716,9 +1716,9 @@ static int gfs2_rbm_find(struct gfs2_rbm *rbm, u8 state, u32 *minext,
  			goto next_iter;
  		}
  		if (ret == -E2BIG) {

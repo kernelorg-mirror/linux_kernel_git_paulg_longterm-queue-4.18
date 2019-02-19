@@ -1,4 +1,4 @@
-From 4e046de0f50e04acd48eb373d6a9061ddf014e0c Mon Sep 17 00:00:00 2001
+From 28daf4ae387eac831e1081f647aaf66355da0173 Mon Sep 17 00:00:00 2001
 From: Bodong Wang <bodong@mellanox.com>
 Date: Sun, 13 Jan 2019 22:47:26 -0600
 Subject: [PATCH] Revert "net/mlx5e: E-Switch, Initialize eswitch only if
@@ -26,12 +26,13 @@ Reported-by: Yuval Avnery <yuvalav@mellanox.com>
 Reviewed-by: Daniel Jurgens <danielj@mellanox.com>
 Reviewed-by: Or Gerlitz <ogerlitz@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-index a44ea7b85614..ab7a038c207c 100644
+index d1d04a9203f7..a2950a508703 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-@@ -1728,7 +1728,7 @@ int mlx5_eswitch_init(struct mlx5_core_dev *dev)
+@@ -1689,7 +1689,7 @@ int mlx5_eswitch_init(struct mlx5_core_dev *dev)
  	int vport_num;
  	int err;
  
@@ -40,7 +41,7 @@ index a44ea7b85614..ab7a038c207c 100644
  		return 0;
  
  	esw_info(dev,
-@@ -1797,7 +1797,7 @@ abort:
+@@ -1758,7 +1758,7 @@ int mlx5_eswitch_init(struct mlx5_core_dev *dev)
  
  void mlx5_eswitch_cleanup(struct mlx5_eswitch *esw)
  {

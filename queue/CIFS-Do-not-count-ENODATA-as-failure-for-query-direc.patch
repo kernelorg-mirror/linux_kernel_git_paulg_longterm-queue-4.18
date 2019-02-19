@@ -1,4 +1,4 @@
-From 8e6e72aeceaaed5aeeb1cb43d3085de7ceb14f79 Mon Sep 17 00:00:00 2001
+From 21dba6a5c92ffdb41f1e066a3ae7a301565d0070 Mon Sep 17 00:00:00 2001
 From: Pavel Shilovsky <pshilov@microsoft.com>
 Date: Sat, 26 Jan 2019 12:21:32 -0800
 Subject: [PATCH] CIFS: Do not count -ENODATA as failure for query directory
@@ -8,12 +8,13 @@ commit 8e6e72aeceaaed5aeeb1cb43d3085de7ceb14f79 upstream.
 Signed-off-by: Pavel Shilovsky <pshilov@microsoft.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 CC: Stable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2pdu.c b/fs/cifs/smb2pdu.c
-index 4b5ab9c80cc3..d858dc04fdc3 100644
+index a121170cd795..752bff9b7902 100644
 --- a/fs/cifs/smb2pdu.c
 +++ b/fs/cifs/smb2pdu.c
-@@ -3845,8 +3845,8 @@ SMB2_query_directory(const unsigned int xid, struct cifs_tcon *tcon,
+@@ -3629,8 +3629,8 @@ SMB2_query_directory(const unsigned int xid, struct cifs_tcon *tcon,
  		    rsp->sync_hdr.Status == STATUS_NO_MORE_FILES) {
  			srch_inf->endOfSearch = true;
  			rc = 0;

@@ -1,4 +1,4 @@
-From 7e6fc2f50a3197d0e82d1c0e86282976c9e6c8a4 Mon Sep 17 00:00:00 2001
+From a4c82c21d40b83e0dd8b20a0df5787a6f168a0b6 Mon Sep 17 00:00:00 2001
 From: Daniel Drake <drake@endlessm.com>
 Date: Mon, 7 Jan 2019 11:40:24 +0800
 Subject: [PATCH] x86/kaslr: Fix incorrect i8254 outb() parameters
@@ -16,6 +16,7 @@ Cc: hpa@zytor.com
 Cc: linux@endlessm.com
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20190107034024.15005-1-drake@endlessm.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/lib/kaslr.c b/arch/x86/lib/kaslr.c
 index 79778ab200e4..a53665116458 100644

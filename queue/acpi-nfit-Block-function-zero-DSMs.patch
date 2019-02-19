@@ -1,4 +1,4 @@
-From 5e9e38d0db1d29efed1dd4cf9a70115d33521be7 Mon Sep 17 00:00:00 2001
+From d95a596deb4e64f2a32aa36425dda7ff8b992d58 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Mon, 14 Jan 2019 14:07:19 -0800
 Subject: [PATCH] acpi/nfit: Block function zero DSMs
@@ -14,12 +14,13 @@ Fixes: e02fb7264d8a ("nfit: add Microsoft NVDIMM DSM command set...")
 Reported-by: Jeff Moyer <jmoyer@redhat.com>
 Reviewed-by: Jeff Moyer <jmoyer@redhat.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
-index c1fb06654749..ed05697a2b38 100644
+index 8eb123d47d54..11204901c793 100644
 --- a/drivers/acpi/nfit/core.c
 +++ b/drivers/acpi/nfit/core.c
-@@ -1867,6 +1867,13 @@ static int acpi_nfit_add_dimm(struct acpi_nfit_desc *acpi_desc,
+@@ -1764,6 +1764,13 @@ static int acpi_nfit_add_dimm(struct acpi_nfit_desc *acpi_desc,
  		return 0;
  	}
  

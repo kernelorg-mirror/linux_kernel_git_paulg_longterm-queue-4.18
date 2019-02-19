@@ -1,4 +1,4 @@
-From acc58d0bab55a50e02c25f00bd6a210ee121595f Mon Sep 17 00:00:00 2001
+From 17fc9630612f4140fcd0f0172512d380f566ba61 Mon Sep 17 00:00:00 2001
 From: Pavel Shilovsky <pshilov@microsoft.com>
 Date: Thu, 17 Jan 2019 08:21:24 -0800
 Subject: [PATCH] CIFS: Fix possible hang during async MTU reads and writes
@@ -25,12 +25,13 @@ to bigger code changes and should happen in other patches.
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Pavel Shilovsky <pshilov@microsoft.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2ops.c b/fs/cifs/smb2ops.c
-index cf7eb891804f..1d3ce127b02e 100644
+index bf68e4658dc4..72e24cc1813f 100644
 --- a/fs/cifs/smb2ops.c
 +++ b/fs/cifs/smb2ops.c
-@@ -165,14 +165,14 @@ smb2_wait_mtu_credits(struct TCP_Server_Info *server, unsigned int size,
+@@ -154,14 +154,14 @@ smb2_wait_mtu_credits(struct TCP_Server_Info *server, unsigned int size,
  
  			scredits = server->credits;
  			/* can deadlock with reopen */

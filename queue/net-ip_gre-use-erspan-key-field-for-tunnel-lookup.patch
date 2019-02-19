@@ -1,4 +1,4 @@
-From cb73ee40b1b381eaf3749e6dbeed567bb38e5258 Mon Sep 17 00:00:00 2001
+From 0467d45773543b1489a2b0b08ba5a3cddf4e86fe Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Fri, 18 Jan 2019 12:05:39 +0100
 Subject: [PATCH] net: ip_gre: use erspan key field for tunnel lookup
@@ -14,9 +14,10 @@ erspan_rcv and ip6erspan_rcv
 Fixes: 5a963eb61b7c ("ip6_gre: Add ERSPAN native tunnel support")
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/gre_demux.c b/net/ipv4/gre_demux.c
-index a4bf22ee3aed..7c4a41dc04bb 100644
+index b798862b6be5..f21ea6125fc2 100644
 --- a/net/ipv4/gre_demux.c
 +++ b/net/ipv4/gre_demux.c
 @@ -25,6 +25,7 @@
@@ -27,7 +28,7 @@ index a4bf22ee3aed..7c4a41dc04bb 100644
  
  #include <net/icmp.h>
  #include <net/route.h>
-@@ -119,6 +120,22 @@ int gre_parse_header(struct sk_buff *skb, struct tnl_ptk_info *tpi,
+@@ -118,6 +119,22 @@ int gre_parse_header(struct sk_buff *skb, struct tnl_ptk_info *tpi,
  			hdr_len += 4;
  	}
  	tpi->hdr_len = hdr_len;
@@ -51,10 +52,10 @@ index a4bf22ee3aed..7c4a41dc04bb 100644
  }
  EXPORT_SYMBOL(gre_parse_header);
 diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
-index b1a74d80d868..20a64fe6254b 100644
+index 40d7572f3d58..be7eb14ff129 100644
 --- a/net/ipv4/ip_gre.c
 +++ b/net/ipv4/ip_gre.c
-@@ -268,20 +268,11 @@ static int erspan_rcv(struct sk_buff *skb, struct tnl_ptk_info *tpi,
+@@ -269,20 +269,11 @@ static int erspan_rcv(struct sk_buff *skb, struct tnl_ptk_info *tpi,
  	int len;
  
  	itn = net_generic(net, erspan_net_id);
@@ -76,10 +77,10 @@ index b1a74d80d868..20a64fe6254b 100644
  				  tpi->flags | TUNNEL_KEY,
  				  iph->saddr, iph->daddr, tpi->key);
 diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index b1be67ca6768..4416368dbd49 100644
+index 89391803977e..edcea74a8e68 100644
 --- a/net/ipv6/ip6_gre.c
 +++ b/net/ipv6/ip6_gre.c
-@@ -534,13 +534,9 @@ static int ip6erspan_rcv(struct sk_buff *skb, int gre_hdr_len,
+@@ -550,13 +550,9 @@ static int ip6erspan_rcv(struct sk_buff *skb, int gre_hdr_len,
  	struct ip6_tnl *tunnel;
  	u8 ver;
  

@@ -1,4 +1,4 @@
-From fc01d8c61ce02c034e67378cd3e645734bc18c8c Mon Sep 17 00:00:00 2001
+From 12fc0c8e578b8c498c15f8b6f0d6a12b058c888f Mon Sep 17 00:00:00 2001
 From: Paul Fulghum <paulkf@microgate.com>
 Date: Tue, 1 Jan 2019 12:28:53 -0800
 Subject: [PATCH] tty/n_hdlc: fix __might_sleep warning
@@ -23,9 +23,10 @@ Cc: Alan Cox <alan@lxorguk.ukuu.org.uk>
 Cc: stable <stable@vger.kernel.org>
 Acked-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/n_hdlc.c b/drivers/tty/n_hdlc.c
-index 4164414d4c64..8bdf42bc8fc8 100644
+index dabb391909aa..bb63519db7ae 100644
 --- a/drivers/tty/n_hdlc.c
 +++ b/drivers/tty/n_hdlc.c
 @@ -597,6 +597,7 @@ static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct file *file,

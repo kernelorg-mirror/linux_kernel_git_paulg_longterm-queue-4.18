@@ -1,4 +1,4 @@
-From 2e5700bdde438ed708b36d8acd0398dc73cbf759 Mon Sep 17 00:00:00 2001
+From 070d79f0eaf8588591e0baa44f03405fd8ec9786 Mon Sep 17 00:00:00 2001
 From: Ronnie Sahlberg <lsahlber@redhat.com>
 Date: Wed, 23 Jan 2019 16:20:38 +1000
 Subject: [PATCH] smb3: add credits we receive from oplock/break PDUs
@@ -12,12 +12,13 @@ Signed-off-by: Ronnie Sahlberg <lsahlber@redhat.com>
 CC: Stable <stable@vger.kernel.org>
 Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2misc.c b/fs/cifs/smb2misc.c
-index 6a9c47541c53..7b8b58fb4d3f 100644
+index 239215dcc00b..970e2d76c082 100644
 --- a/fs/cifs/smb2misc.c
 +++ b/fs/cifs/smb2misc.c
-@@ -648,6 +648,13 @@ smb2_is_valid_oplock_break(char *buffer, struct TCP_Server_Info *server)
+@@ -649,6 +649,13 @@ smb2_is_valid_oplock_break(char *buffer, struct TCP_Server_Info *server)
  	if (rsp->sync_hdr.Command != SMB2_OPLOCK_BREAK)
  		return false;
  

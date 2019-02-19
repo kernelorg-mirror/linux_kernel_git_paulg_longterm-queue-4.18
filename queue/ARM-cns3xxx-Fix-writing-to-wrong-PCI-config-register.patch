@@ -1,4 +1,4 @@
-From 65dbb423cf28232fed1732b779249d6164c5999b Mon Sep 17 00:00:00 2001
+From fbf1be2b43df4ea526b47d1b05f4389ae1b670bd Mon Sep 17 00:00:00 2001
 From: Koen Vandeputte <koen.vandeputte@ncentric.com>
 Date: Thu, 31 Jan 2019 15:00:01 -0600
 Subject: [PATCH] ARM: cns3xxx: Fix writing to wrong PCI config registers after
@@ -47,6 +47,7 @@ CC: Olof Johansson <olof@lixom.net>
 CC: Robin Leblon <robin.leblon@ncentric.com>
 CC: Rob Herring <robh@kernel.org>
 CC: Russell King <linux@armlinux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-cns3xxx/pcie.c b/arch/arm/mach-cns3xxx/pcie.c
 index 318394ed5c7a..5e11ad3164e0 100644

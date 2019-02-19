@@ -1,4 +1,4 @@
-From b81c2c33eab79dfd3650293b2227ee5c6036585c Mon Sep 17 00:00:00 2001
+From 51e74622c59fcc00ba178557288f8dc55dcf660e Mon Sep 17 00:00:00 2001
 From: Max Schulze <max.schulze@posteo.de>
 Date: Mon, 7 Jan 2019 08:31:49 +0100
 Subject: [PATCH] USB: serial: simple: add Motorola Tetra TPG2200 device id
@@ -19,6 +19,7 @@ I:  If#= 1 Alt= 0 #EPs= 2 Cls=ff(vend.) Sub=00 Prot=00 Driver=usb_serial_simple
 Signed-off-by: Max Schulze <max.schulze@posteo.de>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/usb-serial-simple.c b/drivers/usb/serial/usb-serial-simple.c
 index 4d0273508043..edbbb13d6de6 100644

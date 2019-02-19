@@ -1,4 +1,4 @@
-From 870f0db7c43af8f5bb904f9c1bacab68f6715c09 Mon Sep 17 00:00:00 2001
+From 8ff47ecabb9622870f1005850a386f02049bf4d9 Mon Sep 17 00:00:00 2001
 From: Nicolas Pitre <nicolas.pitre@linaro.org>
 Date: Tue, 8 Jan 2019 22:55:00 -0500
 Subject: [PATCH] vt: always call notifier with the console lock held
@@ -11,6 +11,7 @@ under the console lock, except for one case. Let's fix that.
 Signed-off-by: Nicolas Pitre <nico@linaro.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
 index c269d79559ff..089008d3d3c2 100644

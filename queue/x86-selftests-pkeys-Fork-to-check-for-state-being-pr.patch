@@ -1,4 +1,4 @@
-From e1812933b17be7814f51b6c310c5d1ced7a9a5f5 Mon Sep 17 00:00:00 2001
+From ae2667d10d3b4634912bbc4ca5b30e1c0ed426df Mon Sep 17 00:00:00 2001
 From: Dave Hansen <dave.hansen@linux.intel.com>
 Date: Wed, 2 Jan 2019 13:56:57 -0800
 Subject: [PATCH] x86/selftests/pkeys: Fork() to check for state being
@@ -36,6 +36,7 @@ Cc: Will Deacon <will.deacon@arm.com>
 Cc: Andy Lutomirski <luto@kernel.org>
 Cc: Joerg Roedel <jroedel@suse.de>
 Link: https://lkml.kernel.org/r/20190102215657.585704B7@viggo.jf.intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/x86/protection_keys.c b/tools/testing/selftests/x86/protection_keys.c
 index 460b4bdf4c1e..5d546dcdbc80 100644

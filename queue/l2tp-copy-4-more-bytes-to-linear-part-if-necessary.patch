@@ -1,4 +1,4 @@
-From 91c524708de6207f59dd3512518d8a1c7b434ee3 Mon Sep 17 00:00:00 2001
+From 42a1a530cb544579bda287974faf4045471336f3 Mon Sep 17 00:00:00 2001
 From: Jacob Wen <jian.w.wen@oracle.com>
 Date: Thu, 31 Jan 2019 15:18:56 +0800
 Subject: [PATCH] l2tp: copy 4 more bytes to linear part if necessary
@@ -21,9 +21,10 @@ Suggested-by: Guillaume Nault <gnault@redhat.com>
 Signed-off-by: Jacob Wen <jian.w.wen@oracle.com>
 Acked-by: Guillaume Nault <gnault@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
-index dd5ba0c11ab3..fed6becc5daf 100644
+index 4bb802f2fccd..cf40a4b8c94b 100644
 --- a/net/l2tp/l2tp_core.c
 +++ b/net/l2tp/l2tp_core.c
 @@ -83,8 +83,7 @@
@@ -36,7 +37,7 @@ index dd5ba0c11ab3..fed6becc5daf 100644
  
  /* Default trace flags */
  #define L2TP_DEFAULT_DEBUG_FLAGS	0
-@@ -808,7 +807,7 @@ static int l2tp_udp_recv_core(struct l2tp_tunnel *tunnel, struct sk_buff *skb)
+@@ -818,7 +817,7 @@ static int l2tp_udp_recv_core(struct l2tp_tunnel *tunnel, struct sk_buff *skb,
  	__skb_pull(skb, sizeof(struct udphdr));
  
  	/* Short packet? */

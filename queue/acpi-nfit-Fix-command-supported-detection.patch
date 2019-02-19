@@ -1,4 +1,4 @@
-From 6c3983083593d13afe7d7c91f68733ad2fdb6335 Mon Sep 17 00:00:00 2001
+From a5a3fd9cac4419d2ed4c58a9901e425fa7f05a43 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Sat, 19 Jan 2019 10:55:04 -0800
 Subject: [PATCH] acpi/nfit: Fix command-supported detection
@@ -24,6 +24,7 @@ Tested-by: Sujith Pandel <sujith_pandel@dell.com>
 Reviewed-by: Vishal Verma <vishal.l.verma@intel.com>
 Reviewed-by: Jeff Moyer <jmoyer@redhat.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
 index 11204901c793..a14d1b48724b 100644

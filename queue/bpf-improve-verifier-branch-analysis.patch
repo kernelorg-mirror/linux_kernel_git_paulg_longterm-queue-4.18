@@ -1,4 +1,4 @@
-From 2cd821109e53efd659109cf70d972e7792e55fca Mon Sep 17 00:00:00 2001
+From 9713c17af8df2a8f716cb7b987cf194ad63a8868 Mon Sep 17 00:00:00 2001
 From: Alexei Starovoitov <ast@kernel.org>
 Date: Mon, 3 Dec 2018 22:46:05 -0800
 Subject: [PATCH] bpf: improve verifier branch analysis
@@ -40,6 +40,7 @@ Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Acked-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Edward Cree <ecree@solarflare.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
 index 953d2d35a3bd..ce01094ac82d 100644

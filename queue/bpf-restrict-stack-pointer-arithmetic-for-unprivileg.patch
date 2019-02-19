@@ -1,4 +1,4 @@
-From e4298d25830a866cc0f427d4bccb858e76715859 Mon Sep 17 00:00:00 2001
+From 7004459e46f91293c84f5a259b90c695b808f25b Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Thu, 3 Jan 2019 00:58:31 +0100
 Subject: [PATCH] bpf: restrict stack pointer arithmetic for unprivileged
@@ -16,12 +16,13 @@ value pointer arithmetic and needed for masking later on.
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 4da8c73e168f..9ac205d1b8b7 100644
+index a7b8fbfe4c14..6e2543df7926 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -1387,6 +1387,31 @@ static int check_stack_read(struct bpf_verifier_env *env,
+@@ -1238,6 +1238,31 @@ static int check_stack_read(struct bpf_verifier_env *env,
  	}
  }
  
@@ -53,7 +54,7 @@ index 4da8c73e168f..9ac205d1b8b7 100644
  /* check read/write into map element returned by bpf_map_lookup_elem() */
  static int __check_map_access(struct bpf_verifier_env *env, u32 regno, int off,
  			      int size, bool zero_size_allowed)
-@@ -1954,24 +1979,10 @@ static int check_mem_access(struct bpf_verifier_env *env, int insn_idx, u32 regn
+@@ -1735,24 +1760,10 @@ static int check_mem_access(struct bpf_verifier_env *env, int insn_idx, u32 regn
  		}
  
  	} else if (reg->type == PTR_TO_STACK) {
@@ -81,7 +82,7 @@ index 4da8c73e168f..9ac205d1b8b7 100644
  
  		state = func(env, reg);
  		err = update_stack_depth(env, state, off);
-@@ -3253,11 +3264,19 @@ static int adjust_ptr_min_max_vals(struct bpf_verifier_env *env,
+@@ -2853,11 +2864,19 @@ static int adjust_ptr_min_max_vals(struct bpf_verifier_env *env,
  	/* For unprivileged we require that resulting offset must be in bounds
  	 * in order to be able to sanitize access later on.
  	 */

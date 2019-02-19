@@ -1,4 +1,4 @@
-From 9bcdeb51bd7d2ae9fe65ea4d60643d2aeef5bfe3 Mon Sep 17 00:00:00 2001
+From 734cb09528c7ae538a541e732ac437cedef6fe00 Mon Sep 17 00:00:00 2001
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Date: Fri, 1 Feb 2019 14:20:31 -0800
 Subject: [PATCH] oom, oom_reaper: do not enqueue same task twice
@@ -70,6 +70,7 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/sched/coredump.h b/include/linux/sched/coredump.h
 index ec912d01126f..ecdc6542070f 100644
@@ -84,10 +85,10 @@ index ec912d01126f..ecdc6542070f 100644
  
  #define MMF_INIT_MASK		(MMF_DUMPABLE_MASK | MMF_DUMP_FILTER_MASK |\
 diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-index f0e8cd9edb1a..059e617a1847 100644
+index 84081e77bc51..bace5be277b5 100644
 --- a/mm/oom_kill.c
 +++ b/mm/oom_kill.c
-@@ -647,8 +647,8 @@ static int oom_reaper(void *unused)
+@@ -639,8 +639,8 @@ static int oom_reaper(void *unused)
  
  static void wake_oom_reaper(struct task_struct *tsk)
  {

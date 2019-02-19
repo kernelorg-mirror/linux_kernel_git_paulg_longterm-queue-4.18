@@ -1,4 +1,4 @@
-From 03aa047ef2db4985e444af6ee1c1dd084ad9fb4c Mon Sep 17 00:00:00 2001
+From 7f2e73aeab119ebc8b31e9c54cd23c3482f8217e Mon Sep 17 00:00:00 2001
 From: Christian Borntraeger <borntraeger@de.ibm.com>
 Date: Fri, 9 Nov 2018 09:21:47 +0100
 Subject: [PATCH] s390/early: improve machine detection
@@ -16,12 +16,13 @@ CC: stable@vger.kernel.org
 Reviewed-by: Heiko Carstens <heiko.carstens@de.ibm.com>
 Signed-off-by: Christian Borntraeger <borntraeger@de.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kernel/early.c b/arch/s390/kernel/early.c
-index af5c2b3f7065..a8c7789b246b 100644
+index 827699eb48fa..f971daf3d417 100644
 --- a/arch/s390/kernel/early.c
 +++ b/arch/s390/kernel/early.c
-@@ -63,10 +63,10 @@ static noinline __init void detect_machine_type(void)
+@@ -64,10 +64,10 @@ static noinline __init void detect_machine_type(void)
  	if (stsi(vmms, 3, 2, 2) || !vmms->count)
  		return;
  
@@ -35,10 +36,10 @@ index af5c2b3f7065..a8c7789b246b 100644
  }
  
 diff --git a/arch/s390/kernel/setup.c b/arch/s390/kernel/setup.c
-index 72dd23ef771b..7ed90a759135 100644
+index d82a9ec64ea9..b2bb6a02a7bd 100644
 --- a/arch/s390/kernel/setup.c
 +++ b/arch/s390/kernel/setup.c
-@@ -1006,6 +1006,8 @@ void __init setup_arch(char **cmdline_p)
+@@ -882,6 +882,8 @@ void __init setup_arch(char **cmdline_p)
  		pr_info("Linux is running under KVM in 64-bit mode\n");
  	else if (MACHINE_IS_LPAR)
  		pr_info("Linux is running natively in 64-bit mode\n");

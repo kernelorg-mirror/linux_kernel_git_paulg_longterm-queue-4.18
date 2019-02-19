@@ -1,4 +1,4 @@
-From fe2bfd0d40c935763812973ce15f5764f1c12833 Mon Sep 17 00:00:00 2001
+From cc283a8f6b26ccfc1193ca86bfff8f956321bd14 Mon Sep 17 00:00:00 2001
 From: Tom Panfil <tom@steelseries.com>
 Date: Fri, 11 Jan 2019 17:49:40 -0800
 Subject: [PATCH] Input: xpad - add support for SteelSeries Stratus Duo
@@ -14,6 +14,7 @@ dongle, and 0x1431 is the controller.
 Signed-off-by: Tom Panfil <tom@steelseries.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
 index cfc8b94527b9..aa4e431cbcd3 100644

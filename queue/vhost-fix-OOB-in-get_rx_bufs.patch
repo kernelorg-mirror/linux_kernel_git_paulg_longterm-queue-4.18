@@ -1,4 +1,4 @@
-From b46a0bf78ad7b150ef5910da83859f7f5a514ffd Mon Sep 17 00:00:00 2001
+From ea8c25a8c72ecc42783894d285417d1deb33f7c5 Mon Sep 17 00:00:00 2001
 From: Jason Wang <jasowang@redhat.com>
 Date: Mon, 28 Jan 2019 15:05:05 +0800
 Subject: [PATCH] vhost: fix OOB in get_rx_bufs()
@@ -53,12 +53,13 @@ This fixes CVE-2018-16880.
 Fixes: e2b3b35eb989 ("vhost_net: batch used ring update in rx")
 Signed-off-by: Jason Wang <jasowang@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index bca86bf7189f..df51a35cf537 100644
+index 8ad180303e97..fa5797b416b8 100644
 --- a/drivers/vhost/net.c
 +++ b/drivers/vhost/net.c
-@@ -1337,7 +1337,8 @@ static int vhost_net_open(struct inode *inode, struct file *f)
+@@ -985,7 +985,8 @@ static int vhost_net_open(struct inode *inode, struct file *f)
  		n->vqs[i].rx_ring = NULL;
  		vhost_net_buf_init(&n->vqs[i].rxq);
  	}
@@ -69,10 +70,10 @@ index bca86bf7189f..df51a35cf537 100644
  	vhost_poll_init(n->poll + VHOST_NET_VQ_TX, handle_tx_net, EPOLLOUT, dev);
  	vhost_poll_init(n->poll + VHOST_NET_VQ_RX, handle_rx_net, EPOLLIN, dev);
 diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
-index 344684f3e2e4..23593cb23dd0 100644
+index fe7914dffd8f..0c3e413fe89f 100644
 --- a/drivers/vhost/scsi.c
 +++ b/drivers/vhost/scsi.c
-@@ -1627,7 +1627,7 @@ static int vhost_scsi_open(struct inode *inode, struct file *f)
+@@ -1398,7 +1398,7 @@ static int vhost_scsi_open(struct inode *inode, struct file *f)
  		vqs[i] = &vs->vqs[i].vq;
  		vs->vqs[i].vq.handle_kick = vhost_scsi_handle_kick;
  	}
@@ -82,10 +83,10 @@ index 344684f3e2e4..23593cb23dd0 100644
  	vhost_scsi_init_inflight(vs, NULL);
  
 diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index 15a216cdd507..24a129fcdd61 100644
+index bf65e3f5a617..b07a26b8e41b 100644
 --- a/drivers/vhost/vhost.c
 +++ b/drivers/vhost/vhost.c
-@@ -390,9 +390,9 @@ static long vhost_dev_alloc_iovecs(struct vhost_dev *dev)
+@@ -389,9 +389,9 @@ static long vhost_dev_alloc_iovecs(struct vhost_dev *dev)
  		vq->indirect = kmalloc_array(UIO_MAXIOV,
  					     sizeof(*vq->indirect),
  					     GFP_KERNEL);
@@ -97,7 +98,7 @@ index 15a216cdd507..24a129fcdd61 100644
  					  GFP_KERNEL);
  		if (!vq->indirect || !vq->log || !vq->heads)
  			goto err_nomem;
-@@ -414,7 +414,7 @@ static void vhost_dev_free_iovecs(struct vhost_dev *dev)
+@@ -413,7 +413,7 @@ static void vhost_dev_free_iovecs(struct vhost_dev *dev)
  }
  
  void vhost_dev_init(struct vhost_dev *dev,
@@ -106,7 +107,7 @@ index 15a216cdd507..24a129fcdd61 100644
  {
  	struct vhost_virtqueue *vq;
  	int i;
-@@ -427,6 +427,7 @@ void vhost_dev_init(struct vhost_dev *dev,
+@@ -426,6 +426,7 @@ void vhost_dev_init(struct vhost_dev *dev,
  	dev->iotlb = NULL;
  	dev->mm = NULL;
  	dev->worker = NULL;
@@ -115,10 +116,10 @@ index 15a216cdd507..24a129fcdd61 100644
  	init_waitqueue_head(&dev->wait);
  	INIT_LIST_HEAD(&dev->read_list);
 diff --git a/drivers/vhost/vhost.h b/drivers/vhost/vhost.h
-index 1b675dad5e05..9490e7ddb340 100644
+index d02f9bec48ac..5d413efd299a 100644
 --- a/drivers/vhost/vhost.h
 +++ b/drivers/vhost/vhost.h
-@@ -170,9 +170,11 @@ struct vhost_dev {
+@@ -166,9 +166,11 @@ struct vhost_dev {
  	struct list_head read_list;
  	struct list_head pending_list;
  	wait_queue_head_t wait;
@@ -132,7 +133,7 @@ index 1b675dad5e05..9490e7ddb340 100644
  bool vhost_dev_has_owner(struct vhost_dev *dev);
  long vhost_dev_check_owner(struct vhost_dev *);
 diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-index 3fbc068eaa9b..bb5fc0e9fbc2 100644
+index 98ed5be132c6..fa93f6711d8d 100644
 --- a/drivers/vhost/vsock.c
 +++ b/drivers/vhost/vsock.c
 @@ -531,7 +531,7 @@ static int vhost_vsock_dev_open(struct inode *inode, struct file *file)

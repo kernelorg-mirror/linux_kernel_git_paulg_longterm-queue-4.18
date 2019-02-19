@@ -1,4 +1,4 @@
-From d445bd9cec1a850c2100fcf53684c13b3fd934f2 Mon Sep 17 00:00:00 2001
+From 8d1bd077327db8babec2b854b38aa2074828852d Mon Sep 17 00:00:00 2001
 From: Joe Thornber <ejt@redhat.com>
 Date: Tue, 15 Jan 2019 13:27:01 -0500
 Subject: [PATCH] dm thin: fix passdown_double_checking_shared_status()
@@ -25,6 +25,7 @@ Cc: stable@vger.kernel.org # 4.9+
 Reported-by: ryan.p.norwood@gmail.com
 Signed-off-by: Joe Thornber <ejt@redhat.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-thin-metadata.c b/drivers/md/dm-thin-metadata.c
 index 20b0776e39ef..ed3caceaed07 100644
@@ -62,7 +63,7 @@ index 35e954ea20a9..f6be0d733c20 100644
  int dm_pool_inc_data_range(struct dm_pool_metadata *pmd, dm_block_t b, dm_block_t e);
  int dm_pool_dec_data_range(struct dm_pool_metadata *pmd, dm_block_t b, dm_block_t e);
 diff --git a/drivers/md/dm-thin.c b/drivers/md/dm-thin.c
-index dadd9696340c..ca8af21bf644 100644
+index a8cff321df35..22e6bd43b380 100644
 --- a/drivers/md/dm-thin.c
 +++ b/drivers/md/dm-thin.c
 @@ -1048,7 +1048,7 @@ static void passdown_double_checking_shared_status(struct dm_thin_new_mapping *m

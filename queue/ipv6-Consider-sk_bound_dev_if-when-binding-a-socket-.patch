@@ -1,4 +1,4 @@
-From c5ee066333ebc322a24a00a743ed941a0c68617e Mon Sep 17 00:00:00 2001
+From ad1a315a9ee0eb9d4d882a24d91723bc00c5f829 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsahern@gmail.com>
 Date: Wed, 2 Jan 2019 18:57:09 -0800
 Subject: [PATCH] ipv6: Consider sk_bound_dev_if when binding a socket to an
@@ -17,12 +17,13 @@ This problem exists from the beginning of git history.
 
 Signed-off-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/af_inet6.c b/net/ipv6/af_inet6.c
-index f0cd291034f0..0bfb6cc0a30a 100644
+index f065eb5683af..7d6ed5f43080 100644
 --- a/net/ipv6/af_inet6.c
 +++ b/net/ipv6/af_inet6.c
-@@ -350,6 +350,9 @@ static int __inet6_bind(struct sock *sk, struct sockaddr *uaddr, int addr_len,
+@@ -362,6 +362,9 @@ static int __inet6_bind(struct sock *sk, struct sockaddr *uaddr, int addr_len,
  					err = -EINVAL;
  					goto out_unlock;
  				}

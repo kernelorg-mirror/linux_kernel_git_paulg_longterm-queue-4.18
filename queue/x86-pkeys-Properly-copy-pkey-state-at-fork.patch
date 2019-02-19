@@ -1,4 +1,4 @@
-From a31e184e4f69965c99c04cc5eb8a4920e0c63737 Mon Sep 17 00:00:00 2001
+From e15ed966218142f3991c674e766a6100d80db706 Mon Sep 17 00:00:00 2001
 From: Dave Hansen <dave.hansen@linux.intel.com>
 Date: Wed, 2 Jan 2019 13:56:55 -0800
 Subject: [PATCH] x86/pkeys: Properly copy pkey state at fork()
@@ -55,12 +55,13 @@ Cc: Will Deacon <will.deacon@arm.com>
 Cc: Andy Lutomirski <luto@kernel.org>
 Cc: Joerg Roedel <jroedel@suse.de>
 Link: https://lkml.kernel.org/r/20190102215655.7A69518C@viggo.jf.intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/mmu_context.h b/arch/x86/include/asm/mmu_context.h
-index 0ca50611e8ce..19d18fae6ec6 100644
+index bbc796eb0a3b..6659ebf49b5b 100644
 --- a/arch/x86/include/asm/mmu_context.h
 +++ b/arch/x86/include/asm/mmu_context.h
-@@ -178,6 +178,10 @@ static inline void switch_ldt(struct mm_struct *prev, struct mm_struct *next)
+@@ -183,6 +183,10 @@ static inline void switch_ldt(struct mm_struct *prev, struct mm_struct *next)
  
  void enter_lazy_tlb(struct mm_struct *mm, struct task_struct *tsk);
  
@@ -71,7 +72,7 @@ index 0ca50611e8ce..19d18fae6ec6 100644
  static inline int init_new_context(struct task_struct *tsk,
  				   struct mm_struct *mm)
  {
-@@ -228,8 +232,22 @@ do {						\
+@@ -233,8 +237,22 @@ do {						\
  } while (0)
  #endif
  

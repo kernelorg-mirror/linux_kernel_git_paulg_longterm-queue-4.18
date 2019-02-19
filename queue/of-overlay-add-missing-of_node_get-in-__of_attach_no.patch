@@ -1,4 +1,4 @@
-From 5b2c2f5a0ea3a43e0dee78059e34c7cb54136dcc Mon Sep 17 00:00:00 2001
+From 4fde9bf28a01e7990c977ff89fd9bf41e50e88d2 Mon Sep 17 00:00:00 2001
 From: Frank Rowand <frank.rowand@sony.com>
 Date: Thu, 4 Oct 2018 20:26:05 -0700
 Subject: [PATCH] of: overlay: add missing of_node_get() in
@@ -24,12 +24,13 @@ The next commit will fix the leak.
 Tested-by: Alan Tull <atull@kernel.org>
 Acked-by: Michael Ellerman <mpe@ellerman.id.au> (powerpc)
 Signed-off-by: Frank Rowand <frank.rowand@sony.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/of/dynamic.c b/drivers/of/dynamic.c
-index 12c3f9a15e94..146681540487 100644
+index 0ea0b8f2e25b..45c0b1f4cb69 100644
 --- a/drivers/of/dynamic.c
 +++ b/drivers/of/dynamic.c
-@@ -272,9 +272,6 @@ void __of_detach_node(struct device_node *np)
+@@ -275,9 +275,6 @@ void __of_detach_node(struct device_node *np)
  
  /**
   * of_detach_node() - "Unplug" a node from the device tree.

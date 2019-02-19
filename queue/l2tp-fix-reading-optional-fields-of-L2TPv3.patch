@@ -1,4 +1,4 @@
-From 5164dd9ff2347c272419086ff11713d25ee57431 Mon Sep 17 00:00:00 2001
+From d6b7c0d4586f8533e45737adb294fe6ac3311d80 Mon Sep 17 00:00:00 2001
 From: Jacob Wen <jian.w.wen@oracle.com>
 Date: Wed, 30 Jan 2019 14:55:14 +0800
 Subject: [PATCH] l2tp: fix reading optional fields of L2TPv3
@@ -34,6 +34,7 @@ Fixes: a32e0eec7042 ("l2tp: introduce L2TPv3 IP encapsulation support for IPv6")
 Signed-off-by: Jacob Wen <jian.w.wen@oracle.com>
 Acked-by: Guillaume Nault <gnault@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
 index cf40a4b8c94b..3848772f0bb8 100644

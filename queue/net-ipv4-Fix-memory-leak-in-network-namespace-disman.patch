@@ -1,4 +1,4 @@
-From ff91fe2ce14edb171fc2da2ea3ab70cfffb54858 Mon Sep 17 00:00:00 2001
+From f212513d706e0043c447b520db921e13d8ce0e78 Mon Sep 17 00:00:00 2001
 From: Ido Schimmel <idosch@mellanox.com>
 Date: Wed, 9 Jan 2019 09:57:39 +0000
 Subject: [PATCH] net: ipv4: Fix memory leak in network namespace dismantle
@@ -75,6 +75,7 @@ Fixes: 8cced9eff1d4 ("[NETNS]: Enable routing configuration in non-initial names
 Signed-off-by: Ido Schimmel <idosch@mellanox.com>
 Reviewed-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/ip_fib.h b/include/net/ip_fib.h
 index c9b7b136939d..95eed32d8c6b 100644

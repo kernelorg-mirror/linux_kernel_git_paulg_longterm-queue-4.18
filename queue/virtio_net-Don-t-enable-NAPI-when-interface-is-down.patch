@@ -1,4 +1,4 @@
-From 8be4d9a492f88b96d4d3a06c6cbedbc40ca14c83 Mon Sep 17 00:00:00 2001
+From 8ee55719469548445eae5de7b43d49990475d89e Mon Sep 17 00:00:00 2001
 From: Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>
 Date: Tue, 29 Jan 2019 09:45:53 +0900
 Subject: [PATCH] virtio_net: Don't enable NAPI when interface is down
@@ -18,12 +18,13 @@ Signed-off-by: Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>
 Acked-by: Jason Wang <jasowang@redhat.com>
 Acked-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 8fadd8eaf601..8e4c5d432206 100644
+index 3ee61e34c937..a0f94939a8b9 100644
 --- a/drivers/net/virtio_net.c
 +++ b/drivers/net/virtio_net.c
-@@ -2430,8 +2430,10 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+@@ -2324,8 +2324,10 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
  	return 0;
  
  err:

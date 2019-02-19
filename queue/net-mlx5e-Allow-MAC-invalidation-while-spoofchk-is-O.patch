@@ -1,4 +1,4 @@
-From 9d2cbdc5d334967c35b5f58c7bf3208e17325647 Mon Sep 17 00:00:00 2001
+From 526c19c1ddae7edd3dcfa5355a8b055dd3a94843 Mon Sep 17 00:00:00 2001
 From: Aya Levin <ayal@mellanox.com>
 Date: Mon, 24 Dec 2018 09:48:42 +0200
 Subject: [PATCH] net/mlx5e: Allow MAC invalidation while spoofchk is ON
@@ -15,12 +15,13 @@ Fixes: 1ab2068a4c66 ("net/mlx5: Implement vports admin state backup/restore")
 Signed-off-by: Aya Levin <ayal@mellanox.com>
 Reviewed-by: Eran Ben Elisha <eranbe@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-index ab7a038c207c..5b492b67f4e1 100644
+index 69f356f5f8f5..d1d04a9203f7 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-@@ -1134,13 +1134,6 @@ static int esw_vport_ingress_config(struct mlx5_eswitch *esw,
+@@ -1133,13 +1133,6 @@ static int esw_vport_ingress_config(struct mlx5_eswitch *esw,
  	int err = 0;
  	u8 *smac_v;
  
@@ -34,7 +35,7 @@ index ab7a038c207c..5b492b67f4e1 100644
  	esw_vport_cleanup_ingress_rules(esw, vport);
  
  	if (!vport->info.vlan && !vport->info.qos && !vport->info.spoofchk) {
-@@ -1827,13 +1820,10 @@ int mlx5_eswitch_set_vport_mac(struct mlx5_eswitch *esw,
+@@ -1812,13 +1805,10 @@ int mlx5_eswitch_set_vport_mac(struct mlx5_eswitch *esw,
  	mutex_lock(&esw->state_lock);
  	evport = &esw->vports[vport];
  
@@ -50,7 +51,7 @@ index ab7a038c207c..5b492b67f4e1 100644
  
  	err = mlx5_modify_nic_vport_mac_address(esw->dev, vport, mac);
  	if (err) {
-@@ -1979,6 +1969,10 @@ int mlx5_eswitch_set_vport_spoofchk(struct mlx5_eswitch *esw,
+@@ -1964,6 +1954,10 @@ int mlx5_eswitch_set_vport_spoofchk(struct mlx5_eswitch *esw,
  	evport = &esw->vports[vport];
  	pschk = evport->info.spoofchk;
  	evport->info.spoofchk = spoofchk;

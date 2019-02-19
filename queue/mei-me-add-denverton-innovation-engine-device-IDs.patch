@@ -1,4 +1,4 @@
-From f7ee8ead151f9d0b8dac6ab6c3ff49bbe809c564 Mon Sep 17 00:00:00 2001
+From ca400e9c19d4e06838655a2ab12b0c51878f5ea4 Mon Sep 17 00:00:00 2001
 From: Tomas Winkler <tomas.winkler@intel.com>
 Date: Sun, 13 Jan 2019 14:24:48 +0200
 Subject: [PATCH] mei: me: add denverton innovation engine device IDs
@@ -13,6 +13,7 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Tomas Winkler <tomas.winkler@intel.com>
 Signed-off-by: Alexander Usyskin <alexander.usyskin@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/mei/hw-me-regs.h b/drivers/misc/mei/hw-me-regs.h
 index e4b10b2d1a08..23739a60517f 100644
@@ -28,7 +29,7 @@ index e4b10b2d1a08..23739a60517f 100644
  
  #define MEI_DEV_ID_KBP        0xA2BA  /* Kaby Point */
 diff --git a/drivers/misc/mei/pci-me.c b/drivers/misc/mei/pci-me.c
-index c2bf3e99955e..e89497f858ae 100644
+index ea4e152270a3..1d8a7d9c43d6 100644
 --- a/drivers/misc/mei/pci-me.c
 +++ b/drivers/misc/mei/pci-me.c
 @@ -93,6 +93,8 @@ static const struct pci_device_id mei_me_pci_tbl[] = {

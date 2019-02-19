@@ -1,4 +1,4 @@
-From 9d5564ddcf2a0f5ba3fa1c3a1f8a1b59ad309553 Mon Sep 17 00:00:00 2001
+From fc2978681d260a23f2b7cc8524d575b275dd9e17 Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Thu, 17 Jan 2019 16:34:45 +0100
 Subject: [PATCH] bpf: fix inner map masking to prevent oob under speculation
@@ -84,9 +84,10 @@ Fixes: b2157399cc98 ("bpf: prevent out-of-bounds speculation")
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Martin KaFai Lau <kafai@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/map_in_map.c b/kernel/bpf/map_in_map.c
-index 99d243e1ad6e..52378d3e34b3 100644
+index 1da574612bea..c0c494b7647b 100644
 --- a/kernel/bpf/map_in_map.c
 +++ b/kernel/bpf/map_in_map.c
 @@ -12,6 +12,7 @@
@@ -97,7 +98,7 @@ index 99d243e1ad6e..52378d3e34b3 100644
  	struct fd f;
  
  	f = fdget(inner_map_ufd);
-@@ -36,7 +37,12 @@ struct bpf_map *bpf_map_meta_alloc(int inner_map_ufd)
+@@ -34,7 +35,12 @@ struct bpf_map *bpf_map_meta_alloc(int inner_map_ufd)
  		return ERR_PTR(-EINVAL);
  	}
  
@@ -111,7 +112,7 @@ index 99d243e1ad6e..52378d3e34b3 100644
  	if (!inner_map_meta) {
  		fdput(f);
  		return ERR_PTR(-ENOMEM);
-@@ -46,9 +52,16 @@ struct bpf_map *bpf_map_meta_alloc(int inner_map_ufd)
+@@ -44,9 +50,16 @@ struct bpf_map *bpf_map_meta_alloc(int inner_map_ufd)
  	inner_map_meta->key_size = inner_map->key_size;
  	inner_map_meta->value_size = inner_map->value_size;
  	inner_map_meta->map_flags = inner_map->map_flags;

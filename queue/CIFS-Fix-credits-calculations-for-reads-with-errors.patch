@@ -1,4 +1,4 @@
-From 8004c78c68e894e4fd5ac3c22cc22eb7dc24cabc Mon Sep 17 00:00:00 2001
+From d6d431146ed436ac05f980dd26a33310fccf7f0d Mon Sep 17 00:00:00 2001
 From: Pavel Shilovsky <pshilov@microsoft.com>
 Date: Thu, 17 Jan 2019 15:29:26 -0800
 Subject: [PATCH] CIFS: Fix credits calculations for reads with errors
@@ -14,12 +14,13 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Pavel Shilovsky <pshilov@microsoft.com>
 Reviewed-by: Ronnie Sahlberg <lsahlber@redhat.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/cifssmb.c b/fs/cifs/cifssmb.c
-index e18915415e13..bb54ccf8481c 100644
+index f5baf777564c..c1a4ea78c9e6 100644
 --- a/fs/cifs/cifssmb.c
 +++ b/fs/cifs/cifssmb.c
-@@ -1549,18 +1549,26 @@ cifs_discard_remaining_data(struct TCP_Server_Info *server)
+@@ -1458,18 +1458,26 @@ cifs_discard_remaining_data(struct TCP_Server_Info *server)
  }
  
  static int
@@ -49,7 +50,7 @@ index e18915415e13..bb54ccf8481c 100644
  int
  cifs_readv_receive(struct TCP_Server_Info *server, struct mid_q_entry *mid)
  {
-@@ -1602,12 +1610,23 @@ cifs_readv_receive(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+@@ -1511,12 +1519,23 @@ cifs_readv_receive(struct TCP_Server_Info *server, struct mid_q_entry *mid)
  		return -1;
  	}
  
@@ -74,7 +75,7 @@ index e18915415e13..bb54ccf8481c 100644
  	}
  
  	/* Is there enough to get to the rest of the READ_RSP header? */
-@@ -1651,14 +1670,6 @@ cifs_readv_receive(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+@@ -1560,14 +1579,6 @@ cifs_readv_receive(struct TCP_Server_Info *server, struct mid_q_entry *mid)
  		server->total_read += length;
  	}
  

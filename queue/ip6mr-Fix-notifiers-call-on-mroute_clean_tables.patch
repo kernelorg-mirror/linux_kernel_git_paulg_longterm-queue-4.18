@@ -1,4 +1,4 @@
-From 146820cc240f4389cf33481c058d9493aef95e25 Mon Sep 17 00:00:00 2001
+From d063629a562bace2f7a693ddca7402d9005b3640 Mon Sep 17 00:00:00 2001
 From: Nir Dotan <nird@mellanox.com>
 Date: Sun, 27 Jan 2019 09:26:22 +0200
 Subject: [PATCH] ip6mr: Fix notifiers call on mroute_clean_tables()
@@ -58,12 +58,13 @@ Fixes: 088aa3eec2ce ("ip6mr: Support fib notifications")
 Signed-off-by: Nir Dotan <nird@mellanox.com>
 Reviewed-by: Ido Schimmel <idosch@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
-index 30337b38274b..cc01aa3f2b5e 100644
+index f89a93a90642..bff7568d40e5 100644
 --- a/net/ipv6/ip6mr.c
 +++ b/net/ipv6/ip6mr.c
-@@ -1516,6 +1516,9 @@ static void mroute_clean_tables(struct mr_table *mrt, bool all)
+@@ -1505,6 +1505,9 @@ static void mroute_clean_tables(struct mr_table *mrt, bool all)
  			continue;
  		rhltable_remove(&mrt->mfc_hash, &c->mnode, ip6mr_rht_params);
  		list_del_rcu(&c->list);
@@ -73,7 +74,7 @@ index 30337b38274b..cc01aa3f2b5e 100644
  		mr6_netlink_event(mrt, (struct mfc6_cache *)c, RTM_DELROUTE);
  		mr_cache_put(c);
  	}
-@@ -1524,10 +1527,6 @@ static void mroute_clean_tables(struct mr_table *mrt, bool all)
+@@ -1513,10 +1516,6 @@ static void mroute_clean_tables(struct mr_table *mrt, bool all)
  		spin_lock_bh(&mfc_unres_lock);
  		list_for_each_entry_safe(c, tmp, &mrt->mfc_unres_queue, list) {
  			list_del(&c->list);

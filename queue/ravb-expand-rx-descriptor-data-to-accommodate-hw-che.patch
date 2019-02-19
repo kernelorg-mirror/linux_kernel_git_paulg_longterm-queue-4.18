@@ -1,4 +1,4 @@
-From 12da64300fbc76b875900445f4146c3dc617d43e Mon Sep 17 00:00:00 2001
+From cb5b05e864ba0846ec89f2b5c5ed2e76e53d5339 Mon Sep 17 00:00:00 2001
 From: Simon Horman <horms+renesas@verge.net.au>
 Date: Wed, 23 Jan 2019 12:14:52 +0100
 Subject: [PATCH] ravb: expand rx descriptor data to accommodate hw checksum
@@ -35,12 +35,13 @@ Fixes: 4d86d3818627 ("ravb: RX checksum offload")
 Signed-off-by: Simon Horman <horms+renesas@verge.net.au>
 Reviewed-by: Sergei Shtylyov <sergei.shtylyov@cogentembedded.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-index ffc1ada4e6da..d28c8f9ca55b 100644
+index db4e306ca996..a158bfcbffcf 100644
 --- a/drivers/net/ethernet/renesas/ravb_main.c
 +++ b/drivers/net/ethernet/renesas/ravb_main.c
-@@ -343,7 +343,7 @@ static int ravb_ring_init(struct net_device *ndev, int q)
+@@ -347,7 +347,7 @@ static int ravb_ring_init(struct net_device *ndev, int q)
  	int i;
  
  	priv->rx_buf_sz = (ndev->mtu <= 1492 ? PKT_BUF_SZ : ndev->mtu) +
@@ -49,7 +50,7 @@ index ffc1ada4e6da..d28c8f9ca55b 100644
  
  	/* Allocate RX and TX skb rings */
  	priv->rx_skb[q] = kcalloc(priv->num_rx_ring[q],
-@@ -524,13 +524,15 @@ static void ravb_rx_csum(struct sk_buff *skb)
+@@ -528,13 +528,15 @@ static void ravb_rx_csum(struct sk_buff *skb)
  {
  	u8 *hw_csum;
  

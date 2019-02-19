@@ -1,4 +1,4 @@
-From d77651a227f8920dd7ec179b84e400cce844eeb3 Mon Sep 17 00:00:00 2001
+From 3fbf44dfd246290a6d57871d60df67adb49e464b Mon Sep 17 00:00:00 2001
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Date: Mon, 14 Jan 2019 13:54:55 -0800
 Subject: [PATCH] Input: uinput - fix undefined behavior in
@@ -14,9 +14,10 @@ Reported-by: Kyungtae Kim <kt0755@gmail.com>
 Reviewed-by: Peter Hutterer <peter.hutterer@who-t.net>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/misc/uinput.c b/drivers/input/misc/uinput.c
-index 8ec483e8688b..26ec603fe220 100644
+index 96a887f33698..8280df78a00d 100644
 --- a/drivers/input/misc/uinput.c
 +++ b/drivers/input/misc/uinput.c
 @@ -39,6 +39,7 @@

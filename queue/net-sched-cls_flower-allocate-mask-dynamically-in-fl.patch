@@ -1,4 +1,4 @@
-From 5d15665486dc88513fafba488f5cf4befa55382f Mon Sep 17 00:00:00 2001
+From 5ac21a52c8f9346dc74010fc1ee28f2dcaa687ab Mon Sep 17 00:00:00 2001
 From: Ivan Vecera <ivecera@redhat.com>
 Date: Wed, 16 Jan 2019 16:53:52 +0100
 Subject: [PATCH] net/sched: cls_flower: allocate mask dynamically in
@@ -23,6 +23,7 @@ Cc: Paul Blakey <paulb@mellanox.com>
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: Ivan Vecera <ivecera@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
 index 9e8b26a80fb3..3aca4b4ce1ff 100644

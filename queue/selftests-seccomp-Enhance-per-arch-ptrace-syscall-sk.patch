@@ -1,4 +1,4 @@
-From ed5f13261cb65b02c611ae9971677f33581d4286 Mon Sep 17 00:00:00 2001
+From 0b8760495910c6e6206324baa2348617c3d66d8c Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Fri, 25 Jan 2019 10:33:59 -0800
 Subject: [PATCH] selftests/seccomp: Enhance per-arch ptrace syscall skip tests
@@ -16,12 +16,13 @@ Fixes: a33b2d0359a0 ("selftests/seccomp: Add tests for basic ptrace actions")
 Cc: stable@vger.kernel.org
 Signed-off-by: Kees Cook <keescook@chromium.org>
 Signed-off-by: Shuah Khan <shuah@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/seccomp/seccomp_bpf.c b/tools/testing/selftests/seccomp/seccomp_bpf.c
-index 496a9a8c773a..7e632b465ab4 100644
+index e1473234968d..83057fa9d391 100644
 --- a/tools/testing/selftests/seccomp/seccomp_bpf.c
 +++ b/tools/testing/selftests/seccomp/seccomp_bpf.c
-@@ -1608,7 +1608,16 @@ TEST_F(TRACE_poke, getpid_runs_normally)
+@@ -1563,7 +1563,16 @@ TEST_F(TRACE_poke, getpid_runs_normally)
  #ifdef SYSCALL_NUM_RET_SHARE_REG
  # define EXPECT_SYSCALL_RETURN(val, action)	EXPECT_EQ(-1, action)
  #else
@@ -39,7 +40,7 @@ index 496a9a8c773a..7e632b465ab4 100644
  #endif
  
  /* Use PTRACE_GETREGS and PTRACE_SETREGS when available. This is useful for
-@@ -1647,7 +1656,7 @@ int get_syscall(struct __test_metadata *_metadata, pid_t tracee)
+@@ -1602,7 +1611,7 @@ int get_syscall(struct __test_metadata *_metadata, pid_t tracee)
  
  /* Architecture-specific syscall changing routine. */
  void change_syscall(struct __test_metadata *_metadata,
@@ -48,7 +49,7 @@ index 496a9a8c773a..7e632b465ab4 100644
  {
  	int ret;
  	ARCH_REGS regs;
-@@ -1706,7 +1715,7 @@ void change_syscall(struct __test_metadata *_metadata,
+@@ -1661,7 +1670,7 @@ void change_syscall(struct __test_metadata *_metadata,
  #ifdef SYSCALL_NUM_RET_SHARE_REG
  		TH_LOG("Can't modify syscall return on this architecture");
  #else
@@ -57,7 +58,7 @@ index 496a9a8c773a..7e632b465ab4 100644
  #endif
  
  #ifdef HAVE_GETREGS
-@@ -1734,14 +1743,19 @@ void tracer_syscall(struct __test_metadata *_metadata, pid_t tracee,
+@@ -1689,14 +1698,19 @@ void tracer_syscall(struct __test_metadata *_metadata, pid_t tracee,
  	case 0x1002:
  		/* change getpid to getppid. */
  		EXPECT_EQ(__NR_getpid, get_syscall(_metadata, tracee));
@@ -80,7 +81,7 @@ index 496a9a8c773a..7e632b465ab4 100644
  		/* do nothing (allow getppid) */
  		EXPECT_EQ(__NR_getppid, get_syscall(_metadata, tracee));
  		break;
-@@ -1774,9 +1788,11 @@ void tracer_ptrace(struct __test_metadata *_metadata, pid_t tracee,
+@@ -1729,9 +1743,11 @@ void tracer_ptrace(struct __test_metadata *_metadata, pid_t tracee,
  	nr = get_syscall(_metadata, tracee);
  
  	if (nr == __NR_getpid)
@@ -94,7 +95,7 @@ index 496a9a8c773a..7e632b465ab4 100644
  }
  
  FIXTURE_DATA(TRACE_syscall) {
-@@ -1793,8 +1809,10 @@ FIXTURE_SETUP(TRACE_syscall)
+@@ -1748,8 +1764,10 @@ FIXTURE_SETUP(TRACE_syscall)
  		BPF_STMT(BPF_RET|BPF_K, SECCOMP_RET_TRACE | 0x1002),
  		BPF_JUMP(BPF_JMP|BPF_JEQ|BPF_K, __NR_gettid, 0, 1),
  		BPF_STMT(BPF_RET|BPF_K, SECCOMP_RET_TRACE | 0x1003),
@@ -106,7 +107,7 @@ index 496a9a8c773a..7e632b465ab4 100644
  		BPF_STMT(BPF_RET|BPF_K, SECCOMP_RET_ALLOW),
  	};
  
-@@ -1842,15 +1860,26 @@ TEST_F(TRACE_syscall, ptrace_syscall_redirected)
+@@ -1797,15 +1815,26 @@ TEST_F(TRACE_syscall, ptrace_syscall_redirected)
  	EXPECT_NE(self->mypid, syscall(__NR_getpid));
  }
  
@@ -136,7 +137,7 @@ index 496a9a8c773a..7e632b465ab4 100644
  }
  
  TEST_F(TRACE_syscall, syscall_allowed)
-@@ -1883,7 +1912,21 @@ TEST_F(TRACE_syscall, syscall_redirected)
+@@ -1838,7 +1867,21 @@ TEST_F(TRACE_syscall, syscall_redirected)
  	EXPECT_NE(self->mypid, syscall(__NR_getpid));
  }
  
@@ -159,7 +160,7 @@ index 496a9a8c773a..7e632b465ab4 100644
  {
  	long ret;
  
-@@ -1894,8 +1937,7 @@ TEST_F(TRACE_syscall, syscall_dropped)
+@@ -1849,8 +1892,7 @@ TEST_F(TRACE_syscall, syscall_dropped)
  	ASSERT_EQ(0, ret);
  
  	/* gettid has been skipped and an altered return value stored. */

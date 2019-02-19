@@ -1,4 +1,4 @@
-From 4dcf9ddc9ad5ab649abafa98c5a4d54b1a33dabb Mon Sep 17 00:00:00 2001
+From 6f578df898bbb18df9c43d2de86b085bb68ae4a3 Mon Sep 17 00:00:00 2001
 From: Charles Yeh <charlesyeh522@gmail.com>
 Date: Tue, 15 Jan 2019 23:13:56 +0800
 Subject: [PATCH] USB: serial: pl2303: add new PID to support PL2303TB
@@ -10,9 +10,10 @@ Add new PID to support PL2303TB (TYPE_HX)
 Signed-off-by: Charles Yeh <charlesyeh522@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/pl2303.c b/drivers/usb/serial/pl2303.c
-index 98e7a5df0f6d..bb3f9aa4a909 100644
+index d5b38f096698..5a6df6e9ad57 100644
 --- a/drivers/usb/serial/pl2303.c
 +++ b/drivers/usb/serial/pl2303.c
 @@ -46,6 +46,7 @@ static const struct usb_device_id id_table[] = {

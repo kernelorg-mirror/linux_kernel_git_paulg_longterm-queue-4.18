@@ -1,4 +1,4 @@
-From ffff441eda0497efb105937397a7d77b6f3234aa Mon Sep 17 00:00:00 2001
+From 03edcced899c7ab2f7e7732055100b5d93b293fa Mon Sep 17 00:00:00 2001
 From: Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>
 Date: Tue, 29 Jan 2019 09:45:54 +0900
 Subject: [PATCH] virtio_net: Don't call free_old_xmit_skbs for xdp_frames
@@ -31,6 +31,7 @@ Signed-off-by: Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>
 Acked-by: Jason Wang <jasowang@redhat.com>
 Acked-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
 index a0f94939a8b9..f26208683405 100644

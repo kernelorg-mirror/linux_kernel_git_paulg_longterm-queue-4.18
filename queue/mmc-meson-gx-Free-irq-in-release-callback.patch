@@ -1,4 +1,4 @@
-From bb364890323cca6e43f13e86d190ebf34a7d8cea Mon Sep 17 00:00:00 2001
+From cc65a9b7f74f2419e888fc74d267f9f89581879b Mon Sep 17 00:00:00 2001
 From: Remi Pommarel <repk@triplefau.lt>
 Date: Fri, 11 Jan 2019 00:01:35 +0100
 Subject: [PATCH] mmc: meson-gx: Free irq in release() callback
@@ -29,12 +29,13 @@ Reported-by: Elie Roudninski <xademax@gmail.com>
 Signed-off-by: Remi Pommarel <repk@triplefau.lt>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/meson-gx-mmc.c b/drivers/mmc/host/meson-gx-mmc.c
-index c2690c1a50ff..f115d7c63ffe 100644
+index c201c378537e..ef9deaa361c7 100644
 --- a/drivers/mmc/host/meson-gx-mmc.c
 +++ b/drivers/mmc/host/meson-gx-mmc.c
-@@ -179,6 +179,8 @@ struct meson_host {
+@@ -174,6 +174,8 @@ struct meson_host {
  	struct sd_emmc_desc *descs;
  	dma_addr_t descs_dma_addr;
  
@@ -43,7 +44,7 @@ index c2690c1a50ff..f115d7c63ffe 100644
  	bool vqmmc_enabled;
  };
  
-@@ -1231,7 +1233,7 @@ static int meson_mmc_probe(struct platform_device *pdev)
+@@ -1181,7 +1183,7 @@ static int meson_mmc_probe(struct platform_device *pdev)
  	struct resource *res;
  	struct meson_host *host;
  	struct mmc_host *mmc;
@@ -52,7 +53,7 @@ index c2690c1a50ff..f115d7c63ffe 100644
  
  	mmc = mmc_alloc_host(sizeof(struct meson_host), &pdev->dev);
  	if (!mmc)
-@@ -1276,8 +1278,8 @@ static int meson_mmc_probe(struct platform_device *pdev)
+@@ -1228,8 +1230,8 @@ static int meson_mmc_probe(struct platform_device *pdev)
  		goto free_host;
  	}
  
@@ -63,7 +64,7 @@ index c2690c1a50ff..f115d7c63ffe 100644
  		dev_err(&pdev->dev, "failed to get interrupt resource.\n");
  		ret = -EINVAL;
  		goto free_host;
-@@ -1331,9 +1333,8 @@ static int meson_mmc_probe(struct platform_device *pdev)
+@@ -1283,9 +1285,8 @@ static int meson_mmc_probe(struct platform_device *pdev)
  	writel(IRQ_CRC_ERR | IRQ_TIMEOUTS | IRQ_END_OF_CHAIN,
  	       host->regs + SD_EMMC_IRQ_EN);
  
@@ -75,7 +76,7 @@ index c2690c1a50ff..f115d7c63ffe 100644
  	if (ret)
  		goto err_init_clk;
  
-@@ -1351,7 +1352,7 @@ static int meson_mmc_probe(struct platform_device *pdev)
+@@ -1303,7 +1304,7 @@ static int meson_mmc_probe(struct platform_device *pdev)
  	if (host->bounce_buf == NULL) {
  		dev_err(host->dev, "Unable to map allocate DMA bounce buffer.\n");
  		ret = -ENOMEM;
@@ -84,7 +85,7 @@ index c2690c1a50ff..f115d7c63ffe 100644
  	}
  
  	host->descs = dma_alloc_coherent(host->dev, SD_EMMC_DESC_BUF_LEN,
-@@ -1370,6 +1371,8 @@ static int meson_mmc_probe(struct platform_device *pdev)
+@@ -1322,6 +1323,8 @@ static int meson_mmc_probe(struct platform_device *pdev)
  err_bounce_buf:
  	dma_free_coherent(host->dev, host->bounce_buf_size,
  			  host->bounce_buf, host->bounce_dma_addr);
@@ -93,7 +94,7 @@ index c2690c1a50ff..f115d7c63ffe 100644
  err_init_clk:
  	clk_disable_unprepare(host->mmc_clk);
  err_core_clk:
-@@ -1387,6 +1390,7 @@ static int meson_mmc_remove(struct platform_device *pdev)
+@@ -1339,6 +1342,7 @@ static int meson_mmc_remove(struct platform_device *pdev)
  
  	/* disable interrupts */
  	writel(0, host->regs + SD_EMMC_IRQ_EN);

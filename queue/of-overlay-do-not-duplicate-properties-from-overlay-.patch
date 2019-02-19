@@ -1,4 +1,4 @@
-From 8814dc46bd9e347d4de55ec5bf8f16ea54470499 Mon Sep 17 00:00:00 2001
+From 09cf197c6ed20bbcdc4b829a42613328eb4c2a97 Mon Sep 17 00:00:00 2001
 From: Frank Rowand <frank.rowand@sony.com>
 Date: Thu, 4 Oct 2018 20:29:01 -0700
 Subject: [PATCH] of: overlay: do not duplicate properties from overlay for new
@@ -27,6 +27,7 @@ to
 
 Tested-by: Alan Tull <atull@kernel.org>
 Signed-off-by: Frank Rowand <frank.rowand@sony.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/of/overlay.c b/drivers/of/overlay.c
 index 6fd8e6145e10..9808aae4621a 100644

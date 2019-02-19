@@ -1,4 +1,4 @@
-From 6b4955ba7bc05e40c8c41071cc121bc26ca65277 Mon Sep 17 00:00:00 2001
+From 531fbbb8dd47181d046d4c61929b8df5a97ed624 Mon Sep 17 00:00:00 2001
 From: Frank Rowand <frank.rowand@sony.com>
 Date: Thu, 4 Oct 2018 20:28:08 -0700
 Subject: [PATCH] of: overlay: use prop add changeset entry for property in new
@@ -33,6 +33,7 @@ to
 
 Tested-by: Alan Tull <atull@kernel.org>
 Signed-off-by: Frank Rowand <frank.rowand@sony.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/of/overlay.c b/drivers/of/overlay.c
 index 7613f7d680c7..6fd8e6145e10 100644
@@ -75,7 +76,7 @@ index 7613f7d680c7..6fd8e6145e10 100644
  
  /*
   * of_resolve_phandles() finds the largest phandle in the live tree.
-@@ -257,14 +276,17 @@ err_free_target_path:
+@@ -257,14 +276,17 @@ static struct property *dup_and_fixup_symbol_prop(
  /**
   * add_changeset_property() - add @overlay_prop to overlay changeset
   * @ovcs:		overlay changeset
@@ -96,7 +97,7 @@ index 7613f7d680c7..6fd8e6145e10 100644
   * Some special properties are not updated (no error returned).
   *
   * Update of property in symbols node is not allowed.
-@@ -273,20 +295,22 @@ err_free_target_path:
+@@ -273,20 +295,22 @@ static struct property *dup_and_fixup_symbol_prop(
   * invalid @overlay.
   */
  static int add_changeset_property(struct overlay_changeset *ovcs,

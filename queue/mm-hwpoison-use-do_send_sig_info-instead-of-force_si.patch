@@ -1,4 +1,4 @@
-From 6376360ecbe525a9c17b3d081dfd88ba3e4ed65b Mon Sep 17 00:00:00 2001
+From 17fa393525f3c933bd5bdc2cf2824974814f1588 Mon Sep 17 00:00:00 2001
 From: Naoya Horiguchi <n-horiguchi@ah.jp.nec.com>
 Date: Fri, 1 Feb 2019 14:21:08 -0800
 Subject: [PATCH] mm: hwpoison: use do_send_sig_info() instead of force_sig()
@@ -36,12 +36,13 @@ Cc: Oleg Nesterov <oleg@redhat.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/memory-failure.c b/mm/memory-failure.c
-index 7c72f2a95785..831be5ff5f4d 100644
+index 9d142b9b86dc..03763b2fb1d9 100644
 --- a/mm/memory-failure.c
 +++ b/mm/memory-failure.c
-@@ -372,7 +372,8 @@ static void kill_procs(struct list_head *to_kill, int forcekill, bool fail,
+@@ -333,7 +333,8 @@ static void kill_procs(struct list_head *to_kill, int forcekill,
  			if (fail || tk->addr_valid == 0) {
  				pr_err("Memory failure: %#lx: forcibly killing %s:%d because of failure to unmap corrupted page\n",
  				       pfn, tk->tsk->comm, tk->tsk->pid);

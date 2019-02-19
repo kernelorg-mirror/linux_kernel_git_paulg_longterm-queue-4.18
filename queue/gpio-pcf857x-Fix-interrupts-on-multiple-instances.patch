@@ -1,4 +1,4 @@
-From 2486e67374aa8b7854c2de32869642c2873b3d53 Mon Sep 17 00:00:00 2001
+From a0ab6e75605b3f3d0c70565ce0a741bc47b1304f Mon Sep 17 00:00:00 2001
 From: Roger Quadros <rogerq@ti.com>
 Date: Wed, 9 Jan 2019 11:11:24 +0200
 Subject: [PATCH] gpio: pcf857x: Fix interrupts on multiple instances
@@ -20,6 +20,7 @@ Fix this by allocating the irq_chip data structure per instance.
 Cc: Stable <stable@vger.kernel.org>
 Signed-off-by: Roger Quadros <rogerq@ti.com>
 Signed-off-by: Bartosz Golaszewski <bgolaszewski@baylibre.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-pcf857x.c b/drivers/gpio/gpio-pcf857x.c
 index adf72dda25a2..68a35b65925a 100644

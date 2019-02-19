@@ -1,4 +1,4 @@
-From 9b73bfdd08e73231d6a90ae6db4b46b3fbf56c30 Mon Sep 17 00:00:00 2001
+From 51fe129f8b4e0f8f84c55a0b7469d801f03a69f6 Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Thu, 3 Jan 2019 00:58:29 +0100
 Subject: [PATCH] bpf: enable access to ax register also from verifier rewrite
@@ -17,12 +17,13 @@ ax register already has mappings in every eBPF JIT.
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 84a6a98f8328..ad106d845b22 100644
+index 6cf8dcff0978..417031207890 100644
 --- a/include/linux/filter.h
 +++ b/include/linux/filter.h
-@@ -53,12 +53,7 @@ struct sock_reuseport;
+@@ -52,12 +52,7 @@ struct xdp_buff;
  #define BPF_REG_D	BPF_REG_8	/* data, callee-saved */
  #define BPF_REG_H	BPF_REG_9	/* hlen, callee-saved */
  
@@ -37,10 +38,10 @@ index 84a6a98f8328..ad106d845b22 100644
  #define MAX_BPF_EXT_REG		(MAX_BPF_REG + 1)
  #define MAX_BPF_JIT_REG		MAX_BPF_EXT_REG
 diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index a34312a5eea2..f908b9356025 100644
+index 957326cb4023..ae7cfee1e2d2 100644
 --- a/kernel/bpf/core.c
 +++ b/kernel/bpf/core.c
-@@ -858,6 +858,26 @@ static int bpf_jit_blind_insn(const struct bpf_insn *from,
+@@ -643,6 +643,26 @@ static int bpf_jit_blind_insn(const struct bpf_insn *from,
  	BUILD_BUG_ON(BPF_REG_AX  + 1 != MAX_BPF_JIT_REG);
  	BUILD_BUG_ON(MAX_BPF_REG + 1 != MAX_BPF_JIT_REG);
  

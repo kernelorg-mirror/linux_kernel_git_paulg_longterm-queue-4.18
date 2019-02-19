@@ -1,4 +1,4 @@
-From d95e674c01cfb5461e8b9fdeebf6d878c9b80b2f Mon Sep 17 00:00:00 2001
+From 5a98b5bfbafa2138ab2f3bfc08f0e8bf7089253c Mon Sep 17 00:00:00 2001
 From: "Yan, Zheng" <zyan@redhat.com>
 Date: Thu, 10 Jan 2019 15:41:09 +0800
 Subject: [PATCH] ceph: clear inode pointer when snap realm gets dropped by its
@@ -14,12 +14,13 @@ Cc: stable@vger.kernel.org # 4.17+
 Signed-off-by: "Yan, Zheng" <zyan@redhat.com>
 Reviewed-by: Luis Henriques <lhenriques@suse.com>
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index 94c026bba2c2..bba28a5034ba 100644
+index 52db0056cca0..29cae9b17406 100644
 --- a/fs/ceph/caps.c
 +++ b/fs/ceph/caps.c
-@@ -1035,6 +1035,8 @@ static void drop_inode_snap_realm(struct ceph_inode_info *ci)
+@@ -1044,6 +1044,8 @@ static void drop_inode_snap_realm(struct ceph_inode_info *ci)
  	list_del_init(&ci->i_snap_realm_item);
  	ci->i_snap_realm_counter++;
  	ci->i_snap_realm = NULL;

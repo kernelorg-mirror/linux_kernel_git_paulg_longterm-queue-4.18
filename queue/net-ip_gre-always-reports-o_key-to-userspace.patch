@@ -1,4 +1,4 @@
-From feaf5c796b3f0240f10d0d6d0b686715fd58a05b Mon Sep 17 00:00:00 2001
+From 6649b50640956e7fb8baced7764aaa98eee41674 Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Mon, 28 Jan 2019 22:23:48 +0100
 Subject: [PATCH] net: ip_gre: always reports o_key to userspace
@@ -26,12 +26,13 @@ ipgre_fill_info
 Fixes: 84e54fe0a5ea ("gre: introduce native tunnel support for ERSPAN")
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
-index 20a64fe6254b..3978f807fa8b 100644
+index 75ec4f9a479c..40d7572f3d58 100644
 --- a/net/ipv4/ip_gre.c
 +++ b/net/ipv4/ip_gre.c
-@@ -1455,12 +1455,17 @@ static int ipgre_fill_info(struct sk_buff *skb, const struct net_device *dev)
+@@ -1474,12 +1474,17 @@ static int ipgre_fill_info(struct sk_buff *skb, const struct net_device *dev)
  {
  	struct ip_tunnel *t = netdev_priv(dev);
  	struct ip_tunnel_parm *p = &t->parms;

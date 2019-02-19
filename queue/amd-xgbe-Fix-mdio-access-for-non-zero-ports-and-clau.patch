@@ -1,4 +1,4 @@
-From 5ab3121beeb76aa6090195b67d237115860dd9ec Mon Sep 17 00:00:00 2001
+From 60d3aa0ddc5c2bac7dd6aff9bce009769b5b2940 Mon Sep 17 00:00:00 2001
 From: "Lendacky, Thomas" <Thomas.Lendacky@amd.com>
 Date: Thu, 17 Jan 2019 14:20:14 +0000
 Subject: [PATCH] amd-xgbe: Fix mdio access for non-zero ports and clause 45
@@ -25,6 +25,7 @@ Fixes: 732f2ab7afb9 ("amd-xgbe: Add support for MDIO attached PHYs")
 Signed-off-by: Tom Lendacky <thomas.lendacky@amd.com>
 Tested-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-common.h b/drivers/net/ethernet/amd/xgbe/xgbe-common.h
 index d272dc6984ac..b40d4377cc71 100644
@@ -40,7 +41,7 @@ index d272dc6984ac..b40d4377cc71 100644
  #define MAC_MDIOSCCDR_BUSY_WIDTH	1
  #define MAC_MDIOSCCDR_CMD_INDEX		16
 diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-dev.c b/drivers/net/ethernet/amd/xgbe/xgbe-dev.c
-index 1e929a1e4ca7..4666084eda16 100644
+index e107e180e2c8..1e4bb33925e6 100644
 --- a/drivers/net/ethernet/amd/xgbe/xgbe-dev.c
 +++ b/drivers/net/ethernet/amd/xgbe/xgbe-dev.c
 @@ -1284,6 +1284,20 @@ static void xgbe_write_mmd_regs(struct xgbe_prv_data *pdata, int prtad,

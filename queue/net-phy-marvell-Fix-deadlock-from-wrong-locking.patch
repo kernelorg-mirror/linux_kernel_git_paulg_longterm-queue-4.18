@@ -1,4 +1,4 @@
-From e0a7328fad9979104f73e19bedca821ef3262ae1 Mon Sep 17 00:00:00 2001
+From 9ac97355ea6b093cc5ec7c673c99b6f94d1f47ab Mon Sep 17 00:00:00 2001
 From: Andrew Lunn <andrew@lunn.ch>
 Date: Fri, 11 Jan 2019 00:15:21 +0100
 Subject: [PATCH] net: phy: marvell: Fix deadlock from wrong locking
@@ -15,12 +15,13 @@ Fixes: 424ca4c55121 ("net: phy: marvell: fix paged access races")
 Reported-by: Åke Rehnman <ake.rehnman@gmail.com>
 Signed-off-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/marvell.c b/drivers/net/phy/marvell.c
-index 0d6b58d1cdc0..2e12f982534f 100644
+index 6614676cb091..0aa9164b26b8 100644
 --- a/drivers/net/phy/marvell.c
 +++ b/drivers/net/phy/marvell.c
-@@ -1435,7 +1435,7 @@ static int m88e1318_set_wol(struct phy_device *phydev,
+@@ -1451,7 +1451,7 @@ static int m88e1318_set_wol(struct phy_device *phydev,
  		 * before enabling it if !phy_interrupt_is_valid()
  		 */
  		if (!phy_interrupt_is_valid(phydev))

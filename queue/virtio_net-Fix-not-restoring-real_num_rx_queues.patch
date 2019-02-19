@@ -1,4 +1,4 @@
-From 188313c137c4f76afd0862f50dbc185b198b9e2a Mon Sep 17 00:00:00 2001
+From 4938a83323ebec732555e1f22ca8ea0f2e97661a Mon Sep 17 00:00:00 2001
 From: Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>
 Date: Tue, 29 Jan 2019 09:45:55 +0900
 Subject: [PATCH] virtio_net: Fix not restoring real_num_rx_queues
@@ -15,12 +15,13 @@ Signed-off-by: Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>
 Acked-by: Jason Wang <jasowang@redhat.com>
 Acked-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 046f955495a8..0e1a36908419 100644
+index f26208683405..3e18a69719d9 100644
 --- a/drivers/net/virtio_net.c
 +++ b/drivers/net/virtio_net.c
-@@ -2427,10 +2427,10 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+@@ -2321,10 +2321,10 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
  		}
  	}
  

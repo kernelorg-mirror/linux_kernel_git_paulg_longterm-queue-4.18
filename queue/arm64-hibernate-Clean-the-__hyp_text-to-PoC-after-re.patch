@@ -1,4 +1,4 @@
-From f7daa9c8fd191724b9ab9580a7be55cd1a67d799 Mon Sep 17 00:00:00 2001
+From bfaae6f92681bf11a8023051480c959b8912349c Mon Sep 17 00:00:00 2001
 From: James Morse <james.morse@arm.com>
 Date: Thu, 24 Jan 2019 16:32:57 +0000
 Subject: [PATCH] arm64: hibernate: Clean the __hyp_text to PoC after resume
@@ -20,9 +20,10 @@ hyp-stub see the correct instructions.
 Signed-off-by: James Morse <james.morse@arm.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/hibernate.c b/arch/arm64/kernel/hibernate.c
-index 29cdc99688f3..9859e1178e6b 100644
+index 6b2686d54411..e1cdb6699f4a 100644
 --- a/arch/arm64/kernel/hibernate.c
 +++ b/arch/arm64/kernel/hibernate.c
 @@ -299,8 +299,10 @@ int swsusp_arch_suspend(void)

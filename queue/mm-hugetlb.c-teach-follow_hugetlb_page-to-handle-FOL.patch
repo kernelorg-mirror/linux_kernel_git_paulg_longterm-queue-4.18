@@ -1,4 +1,4 @@
-From 1ac25013fb9e4ed595cd608a406191e93520881e Mon Sep 17 00:00:00 2001
+From 22a416c3556715e8dea24ced7970b682d34b9147 Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Fri, 1 Feb 2019 14:20:16 -0800
 Subject: [PATCH] mm/hugetlb.c: teach follow_hugetlb_page() to handle
@@ -23,12 +23,13 @@ Cc: Mike Rapoport <rppt@linux.vnet.ibm.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index df2e7dd5ff17..afef61656c1e 100644
+index 43442ca13f63..c4df7e0bfe9d 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -4268,7 +4268,8 @@ long follow_hugetlb_page(struct mm_struct *mm, struct vm_area_struct *vma,
+@@ -4260,7 +4260,8 @@ long follow_hugetlb_page(struct mm_struct *mm, struct vm_area_struct *vma,
  				break;
  			}
  			if (ret & VM_FAULT_RETRY) {

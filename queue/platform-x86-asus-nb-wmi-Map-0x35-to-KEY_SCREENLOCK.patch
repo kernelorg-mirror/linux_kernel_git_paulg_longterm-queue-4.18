@@ -1,4 +1,4 @@
-From b3f2f3799a972d3863d0fdc2ab6287aef6ca631f Mon Sep 17 00:00:00 2001
+From f4f8b8da0798261455a8b01ca844cfde5c21e668 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Jo=C3=A3o=20Paulo=20Rechi=20Vita?= <jprvita@gmail.com>
 Date: Wed, 31 Oct 2018 17:21:27 -0700
 Subject: [PATCH] platform/x86: asus-nb-wmi: Map 0x35 to KEY_SCREENLOCK
@@ -22,6 +22,7 @@ The key that matches this behavior the closest is KEY_SCREENLOCK.
 
 Signed-off-by: João Paulo Rechi Vita <jprvita@endlessm.com>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/asus-nb-wmi.c b/drivers/platform/x86/asus-nb-wmi.c
 index db2af09067db..5a00a7665f9b 100644

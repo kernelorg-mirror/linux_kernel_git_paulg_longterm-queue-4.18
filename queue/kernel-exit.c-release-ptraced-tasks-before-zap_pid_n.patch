@@ -1,4 +1,4 @@
-From 8fb335e078378c8426fabeed1ebee1fbf915690c Mon Sep 17 00:00:00 2001
+From 81378a3f9b4d66a40d728034b45f2e3865879627 Mon Sep 17 00:00:00 2001
 From: Andrei Vagin <avagin@gmail.com>
 Date: Fri, 1 Feb 2019 14:20:24 -0800
 Subject: [PATCH] kernel/exit.c: release ptraced tasks before
@@ -24,12 +24,13 @@ Cc: "Eric W. Biederman" <ebiederm@xmission.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/exit.c b/kernel/exit.c
-index 3fb7be001964..2639a30a8aa5 100644
+index c3c7ac560114..bb7bebcbbc51 100644
 --- a/kernel/exit.c
 +++ b/kernel/exit.c
-@@ -558,12 +558,14 @@ static struct task_struct *find_alive_thread(struct task_struct *p)
+@@ -557,12 +557,14 @@ static struct task_struct *find_alive_thread(struct task_struct *p)
  	return NULL;
  }
  
@@ -45,7 +46,7 @@ index 3fb7be001964..2639a30a8aa5 100644
  
  	if (likely(reaper != father))
  		return reaper;
-@@ -579,6 +581,12 @@ static struct task_struct *find_child_reaper(struct task_struct *father)
+@@ -578,6 +580,12 @@ static struct task_struct *find_child_reaper(struct task_struct *father)
  		panic("Attempted to kill init! exitcode=0x%08x\n",
  			father->signal->group_exit_code ?: father->exit_code);
  	}
@@ -58,7 +59,7 @@ index 3fb7be001964..2639a30a8aa5 100644
  	zap_pid_ns_processes(pid_ns);
  	write_lock_irq(&tasklist_lock);
  
-@@ -668,7 +676,7 @@ static void forget_original_parent(struct task_struct *father,
+@@ -667,7 +675,7 @@ static void forget_original_parent(struct task_struct *father,
  		exit_ptrace(father, dead);
  
  	/* Can drop and reacquire tasklist_lock */

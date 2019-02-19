@@ -1,4 +1,4 @@
-From bfd8d8fe98b8792f362cd210a7873969f8d2fc04 Mon Sep 17 00:00:00 2001
+From 17f6474ac14803f56cecc5d28980cd916bba922f Mon Sep 17 00:00:00 2001
 From: Nicolas Pitre <nicolas.pitre@linaro.org>
 Date: Thu, 10 Jan 2019 16:33:55 -0500
 Subject: [PATCH] vgacon: unconfuse vc_origin when using soft scrollback
@@ -25,12 +25,13 @@ An unnecessary call to vga_set_mem_top() is also removed.
 Signed-off-by: Nicolas Pitre <nico@linaro.org>
 Cc: stable@vger.kernel.org # v4.19+
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/console/vgacon.c b/drivers/video/console/vgacon.c
-index 09731b2f6815..c6b3bdbbdbc9 100644
+index f09e17b60e45..4e4b5917d59b 100644
 --- a/drivers/video/console/vgacon.c
 +++ b/drivers/video/console/vgacon.c
-@@ -271,6 +271,7 @@ static void vgacon_scrollback_update(struct vc_data *c, int t, int count)
+@@ -266,6 +266,7 @@ static void vgacon_scrollback_update(struct vc_data *c, int t, int count)
  
  static void vgacon_restore_screen(struct vc_data *c)
  {
@@ -38,7 +39,7 @@ index 09731b2f6815..c6b3bdbbdbc9 100644
  	vgacon_scrollback_cur->save = 0;
  
  	if (!vga_is_gfx && !vgacon_scrollback_cur->restore) {
-@@ -287,8 +288,7 @@ static void vgacon_scrolldelta(struct vc_data *c, int lines)
+@@ -282,8 +283,7 @@ static void vgacon_scrolldelta(struct vc_data *c, int lines)
  	int start, end, count, soff;
  
  	if (!lines) {
@@ -48,7 +49,7 @@ index 09731b2f6815..c6b3bdbbdbc9 100644
  		return;
  	}
  
-@@ -298,6 +298,7 @@ static void vgacon_scrolldelta(struct vc_data *c, int lines)
+@@ -293,6 +293,7 @@ static void vgacon_scrolldelta(struct vc_data *c, int lines)
  	if (!vgacon_scrollback_cur->save) {
  		vgacon_cursor(c, CM_ERASE);
  		vgacon_save_screen(c);
@@ -56,7 +57,7 @@ index 09731b2f6815..c6b3bdbbdbc9 100644
  		vgacon_scrollback_cur->save = 1;
  	}
  
-@@ -335,7 +336,7 @@ static void vgacon_scrolldelta(struct vc_data *c, int lines)
+@@ -330,7 +331,7 @@ static void vgacon_scrolldelta(struct vc_data *c, int lines)
  		int copysize;
  
  		int diff = c->vc_rows - count;

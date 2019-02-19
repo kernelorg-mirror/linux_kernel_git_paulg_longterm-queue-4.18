@@ -1,4 +1,4 @@
-From ef489749aae508e6f17886775c075f12ff919fb1 Mon Sep 17 00:00:00 2001
+From 1290982a8a7acede1a58d03b4c618b7d25d4a030 Mon Sep 17 00:00:00 2001
 From: Yohei Kanemaru <yohei.kanemaru@gmail.com>
 Date: Tue, 29 Jan 2019 15:52:34 +0900
 Subject: [PATCH] ipv6: sr: clear IP6CB(skb) on SRH ip4ip6 encapsulation
@@ -17,6 +17,7 @@ on the SRH ip4ip6 encapsulation.
 Fixes: 32d99d0b6702 ("ipv6: sr: add support for ip4ip6 encapsulation")
 Signed-off-by: Yohei Kanemaru <yohei.kanemaru@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/seg6_iptunnel.c b/net/ipv6/seg6_iptunnel.c
 index 8181ee7e1e27..ee5403cbe655 100644

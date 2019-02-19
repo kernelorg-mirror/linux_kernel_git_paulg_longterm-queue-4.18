@@ -1,4 +1,4 @@
-From c0a636e4cc2eb39244d23c0417c117be4c96a7fe Mon Sep 17 00:00:00 2001
+From 38e977da67b4daa73e513d6705b65fb0bfc37ddc Mon Sep 17 00:00:00 2001
 From: Dinh Nguyen <dinguyen@kernel.org>
 Date: Mon, 17 Dec 2018 18:06:14 -0600
 Subject: [PATCH] clk: socfpga: stratix10: fix rate calculation for pll clocks
@@ -13,6 +13,7 @@ Stratix10 platform")
 Cc: linux-stable@vger.kernel.org
 Signed-off-by: Dinh Nguyen <dinguyen@kernel.org>
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/socfpga/clk-pll-s10.c b/drivers/clk/socfpga/clk-pll-s10.c
 index 2d5d8b43727e..c4d0b6f6abf2 100644

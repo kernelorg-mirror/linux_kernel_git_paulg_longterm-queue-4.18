@@ -1,4 +1,4 @@
-From b7cb707c373094ce4008d4a6ac9b6b366ec52da5 Mon Sep 17 00:00:00 2001
+From 2a3996e422bef5ac60a721c61d22a1b95636b45c Mon Sep 17 00:00:00 2001
 From: Gerald Schaefer <gerald.schaefer@de.ibm.com>
 Date: Wed, 9 Jan 2019 13:00:03 +0100
 Subject: [PATCH] s390/smp: fix CPU hotplug deadlock with CPU rescan
@@ -47,12 +47,13 @@ Fix this by taking the device_hotplug_lock in the CPU rescan path.
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Gerald Schaefer <gerald.schaefer@de.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kernel/smp.c b/arch/s390/kernel/smp.c
-index f82b3d3c36e2..307a1c86ea21 100644
+index 2f8f7d7dd9a8..e5735ab30488 100644
 --- a/arch/s390/kernel/smp.c
 +++ b/arch/s390/kernel/smp.c
-@@ -1166,7 +1166,11 @@ static ssize_t __ref rescan_store(struct device *dev,
+@@ -1152,7 +1152,11 @@ static ssize_t __ref rescan_store(struct device *dev,
  {
  	int rc;
  

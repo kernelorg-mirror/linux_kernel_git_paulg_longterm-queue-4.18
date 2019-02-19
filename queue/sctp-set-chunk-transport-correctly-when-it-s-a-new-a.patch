@@ -1,4 +1,4 @@
-From 4ff40b86262b73553ee47cc3784ce8ba0f220bd8 Mon Sep 17 00:00:00 2001
+From 5d915ae9ba76303d1e34ab38a5275f7ac03be9fc Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Tue, 22 Jan 2019 02:42:09 +0800
 Subject: [PATCH] sctp: set chunk transport correctly when it's a new asoc
@@ -29,6 +29,7 @@ Fixes: b9fd683982c9 ("sctp: add sctp_packet_singleton")
 Reported-by: Ying Xu <yinxu@redhat.com>
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sctp/sm_make_chunk.c b/net/sctp/sm_make_chunk.c
 index f4ac6c592e13..d05c57664e36 100644

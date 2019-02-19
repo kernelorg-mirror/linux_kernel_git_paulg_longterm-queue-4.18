@@ -1,4 +1,4 @@
-From 1be3d3714e6dc2ea6b8e75901db2cc7cbe90da6d Mon Sep 17 00:00:00 2001
+From edab710079802de65f69f96df5862bdb5f8c5969 Mon Sep 17 00:00:00 2001
 From: Jason Wang <jasowang@redhat.com>
 Date: Wed, 16 Jan 2019 16:54:42 +0800
 Subject: [PATCH] vhost: log dirty page correctly
@@ -27,6 +27,7 @@ Cc: Jintack Lim <jintack@cs.columbia.edu>
 Signed-off-by: Jason Wang <jasowang@redhat.com>
 Acked-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
 index 6b86ca8772fb..8ad180303e97 100644
