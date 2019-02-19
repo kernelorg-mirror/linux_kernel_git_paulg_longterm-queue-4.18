@@ -1,4 +1,4 @@
-From 534da5e856334fb54cb0272a9fb3afec28ea3aed Mon Sep 17 00:00:00 2001
+From ffff441eda0497efb105937397a7d77b6f3234aa Mon Sep 17 00:00:00 2001
 From: Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>
 Date: Tue, 29 Jan 2019 09:45:54 +0900
 Subject: [PATCH] virtio_net: Don't call free_old_xmit_skbs for xdp_frames
@@ -33,10 +33,10 @@ Acked-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 8e4c5d432206..046f955495a8 100644
+index a0f94939a8b9..f26208683405 100644
 --- a/drivers/net/virtio_net.c
 +++ b/drivers/net/virtio_net.c
-@@ -1358,6 +1358,16 @@ static void free_old_xmit_skbs(struct send_queue *sq, bool in_napi)
+@@ -1311,6 +1311,16 @@ static void free_old_xmit_skbs(struct send_queue *sq)
  	u64_stats_update_end(&sq->stats.syncp);
  }
  
@@ -53,7 +53,7 @@ index 8e4c5d432206..046f955495a8 100644
  static void virtnet_poll_cleantx(struct receive_queue *rq)
  {
  	struct virtnet_info *vi = rq->vq->vdev->priv;
-@@ -1365,7 +1375,7 @@ static void virtnet_poll_cleantx(struct receive_queue *rq)
+@@ -1318,7 +1328,7 @@ static void virtnet_poll_cleantx(struct receive_queue *rq)
  	struct send_queue *sq = &vi->sq[index];
  	struct netdev_queue *txq = netdev_get_tx_queue(vi->dev, index);
  
@@ -62,7 +62,7 @@ index 8e4c5d432206..046f955495a8 100644
  		return;
  
  	if (__netif_tx_trylock(txq)) {
-@@ -1442,8 +1452,16 @@ static int virtnet_poll_tx(struct napi_struct *napi, int budget)
+@@ -1393,8 +1403,16 @@ static int virtnet_poll_tx(struct napi_struct *napi, int budget)
  {
  	struct send_queue *sq = container_of(napi, struct send_queue, napi);
  	struct virtnet_info *vi = sq->vq->vdev->priv;
@@ -78,9 +78,9 @@ index 8e4c5d432206..046f955495a8 100644
 +
 +	txq = netdev_get_tx_queue(vi->dev, index);
  	__netif_tx_lock(txq, raw_smp_processor_id());
- 	free_old_xmit_skbs(sq, true);
+ 	free_old_xmit_skbs(sq);
  	__netif_tx_unlock(txq);
-@@ -2402,9 +2420,12 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+@@ -2296,9 +2314,12 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
  	}
  
  	/* Make sure NAPI is not using any XDP TX queues for RX. */
@@ -95,7 +95,7 @@ index 8e4c5d432206..046f955495a8 100644
  
  	netif_set_real_num_rx_queues(dev, curr_qp + xdp_qp);
  	err = _virtnet_set_queues(vi, curr_qp + xdp_qp);
-@@ -2423,16 +2444,22 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
+@@ -2317,16 +2338,22 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
  		}
  		if (old_prog)
  			bpf_prog_put(old_prog);
@@ -120,7 +120,7 @@ index 8e4c5d432206..046f955495a8 100644
  	}
  	if (prog)
  		bpf_prog_sub(prog, vi->max_queue_pairs - 1);
-@@ -2615,16 +2642,6 @@ static void free_receive_page_frags(struct virtnet_info *vi)
+@@ -2487,16 +2514,6 @@ static void free_receive_page_frags(struct virtnet_info *vi)
  			put_page(vi->rq[i].alloc_frag.page);
  }
  
