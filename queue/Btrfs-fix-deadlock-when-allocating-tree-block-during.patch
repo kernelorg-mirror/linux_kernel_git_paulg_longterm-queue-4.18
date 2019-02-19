@@ -1,4 +1,4 @@
-From a6279470762c19ba97e454f90798373dccdf6148 Mon Sep 17 00:00:00 2001
+From 98e1b27530c763813f9e46f7b1556eaef046620a Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Fri, 25 Jan 2019 11:48:51 +0000
 Subject: [PATCH] Btrfs: fix deadlock when allocating tree block during
@@ -75,10 +75,10 @@ Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 
 diff --git a/fs/btrfs/ctree.c b/fs/btrfs/ctree.c
-index f64aad613727..5a6c39b44c84 100644
+index 03b49d147410..f769aa8d8e06 100644
 --- a/fs/btrfs/ctree.c
 +++ b/fs/btrfs/ctree.c
-@@ -968,6 +968,48 @@ static noinline int update_ref_for_cow(struct btrfs_trans_handle *trans,
+@@ -1007,6 +1007,47 @@ static noinline int update_ref_for_cow(struct btrfs_trans_handle *trans,
  	return 0;
  }
  
@@ -112,8 +112,7 @@ index f64aad613727..5a6c39b44c84 100644
 +	 */
 +	if (root == fs_info->extent_root ||
 +	    root == fs_info->chunk_root ||
-+	    root == fs_info->dev_root ||
-+	    root == fs_info->free_space_root)
++	    root == fs_info->dev_root)
 +		trans->can_flush_pending_bgs = false;
 +
 +	ret = btrfs_alloc_tree_block(trans, root, parent_start,
@@ -127,26 +126,24 @@ index f64aad613727..5a6c39b44c84 100644
  /*
   * does the dirty work in cow of a single block.  The parent block (if
   * supplied) is updated to point to the new cow copy.  The new buffer is marked
-@@ -1015,28 +1057,8 @@ static noinline int __btrfs_cow_block(struct btrfs_trans_handle *trans,
+@@ -1054,26 +1095,8 @@ static noinline int __btrfs_cow_block(struct btrfs_trans_handle *trans,
  	if ((root->root_key.objectid == BTRFS_TREE_RELOC_OBJECTID) && parent)
  		parent_start = parent->start;
  
 -	/*
--	 * If we are COWing a node/leaf from the extent, chunk, device or free
--	 * space trees, make sure that we do not finish block group creation of
--	 * pending block groups. We do this to avoid a deadlock.
+-	 * If we are COWing a node/leaf from the extent, chunk or device trees,
+-	 * make sure that we do not finish block group creation of pending block
+-	 * groups. We do this to avoid a deadlock.
 -	 * COWing can result in allocation of a new chunk, and flushing pending
 -	 * block groups (btrfs_create_pending_block_groups()) can be triggered
 -	 * when finishing allocation of a new chunk. Creation of a pending block
--	 * group modifies the extent, chunk, device and free space trees,
--	 * therefore we could deadlock with ourselves since we are holding a
--	 * lock on an extent buffer that btrfs_create_pending_block_groups() may
--	 * try to COW later.
+-	 * group modifies the extent, chunk and device trees, therefore we could
+-	 * deadlock with ourselves since we are holding a lock on an extent
+-	 * buffer that btrfs_create_pending_block_groups() may try to COW later.
 -	 */
 -	if (root == fs_info->extent_root ||
 -	    root == fs_info->chunk_root ||
--	    root == fs_info->dev_root ||
--	    root == fs_info->free_space_root)
+-	    root == fs_info->dev_root)
 -		trans->can_flush_pending_bgs = false;
 -
 -	cow = btrfs_alloc_tree_block(trans, root, parent_start,
@@ -158,7 +155,7 @@ index f64aad613727..5a6c39b44c84 100644
  	if (IS_ERR(cow))
  		return PTR_ERR(cow);
  
-@@ -3345,8 +3367,8 @@ static noinline int insert_new_root(struct btrfs_trans_handle *trans,
+@@ -3386,8 +3409,8 @@ static noinline int insert_new_root(struct btrfs_trans_handle *trans,
  	else
  		btrfs_node_key(lower, &lower_key, 0);
  
@@ -169,7 +166,7 @@ index f64aad613727..5a6c39b44c84 100644
  	if (IS_ERR(c))
  		return PTR_ERR(c);
  
-@@ -3475,8 +3497,8 @@ static noinline int split_node(struct btrfs_trans_handle *trans,
+@@ -3526,8 +3549,8 @@ static noinline int split_node(struct btrfs_trans_handle *trans,
  	mid = (c_nritems + 1) / 2;
  	btrfs_node_key(c, &disk_key, mid);
  
@@ -180,7 +177,7 @@ index f64aad613727..5a6c39b44c84 100644
  	if (IS_ERR(split))
  		return PTR_ERR(split);
  
-@@ -4260,8 +4282,8 @@ again:
+@@ -4319,8 +4342,8 @@ static noinline int split_leaf(struct btrfs_trans_handle *trans,
  	else
  		btrfs_item_key(l, &disk_key, mid);
  
