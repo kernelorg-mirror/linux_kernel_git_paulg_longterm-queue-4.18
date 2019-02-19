@@ -1,4 +1,4 @@
-From 2e6dc4d95110becfe0ff4c3d4749c33ea166e9e7 Mon Sep 17 00:00:00 2001
+From e79ab79a96e8c8daab077b343699d881698fa085 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Tue, 22 Jan 2019 02:39:34 +0800
 Subject: [PATCH] sctp: improve the events for sctp stream reset
@@ -27,10 +27,10 @@ Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/sctp/stream.c b/net/sctp/stream.c
-index 3892e7630f3a..6c188b06e5e1 100644
+index ff233f6bd465..fd69ed36b73f 100644
 --- a/net/sctp/stream.c
 +++ b/net/sctp/stream.c
-@@ -585,9 +585,9 @@ struct sctp_chunk *sctp_process_strreset_outreq(
+@@ -541,9 +541,9 @@ struct sctp_chunk *sctp_process_strreset_outreq(
  	struct sctp_strreset_outreq *outreq = param.v;
  	struct sctp_stream *stream = &asoc->stream;
  	__u32 result = SCTP_STRRESET_DENIED;
@@ -41,7 +41,7 @@ index 3892e7630f3a..6c188b06e5e1 100644
  
  	request_seq = ntohl(outreq->request_seq);
  
-@@ -615,6 +615,15 @@ struct sctp_chunk *sctp_process_strreset_outreq(
+@@ -571,6 +571,15 @@ struct sctp_chunk *sctp_process_strreset_outreq(
  	if (!(asoc->strreset_enable & SCTP_ENABLE_RESET_STREAM_REQ))
  		goto out;
  
@@ -57,7 +57,7 @@ index 3892e7630f3a..6c188b06e5e1 100644
  	if (asoc->strreset_chunk) {
  		if (!sctp_chunk_lookup_strreset_param(
  				asoc, outreq->response_seq,
-@@ -637,32 +646,19 @@ struct sctp_chunk *sctp_process_strreset_outreq(
+@@ -593,32 +602,19 @@ struct sctp_chunk *sctp_process_strreset_outreq(
  			sctp_chunk_put(asoc->strreset_chunk);
  			asoc->strreset_chunk = NULL;
  		}
@@ -77,11 +77,11 @@ index 3892e7630f3a..6c188b06e5e1 100644
 -
 +	if (nums)
  		for (i = 0; i < nums; i++)
- 			SCTP_SI(stream, ntohs(str_p[i]))->mid = 0;
+ 			stream->in[ntohs(str_p[i])].mid = 0;
 -	} else {
 +	else
  		for (i = 0; i < stream->incnt; i++)
- 			SCTP_SI(stream, i)->mid = 0;
+ 			stream->in[i].mid = 0;
 -	}
  
  	result = SCTP_STRRESET_PERFORMED;
@@ -93,7 +93,7 @@ index 3892e7630f3a..6c188b06e5e1 100644
  
  out:
  	sctp_update_strreset_result(asoc, result);
-@@ -738,9 +734,6 @@ struct sctp_chunk *sctp_process_strreset_inreq(
+@@ -694,9 +690,6 @@ struct sctp_chunk *sctp_process_strreset_inreq(
  
  	result = SCTP_STRRESET_PERFORMED;
  
@@ -103,8 +103,8 @@ index 3892e7630f3a..6c188b06e5e1 100644
  out:
  	sctp_update_strreset_result(asoc, result);
  err:
-@@ -1036,10 +1029,10 @@ struct sctp_chunk *sctp_process_strreset_resp(
- 					sout->mid_uo = 0;
+@@ -989,10 +982,10 @@ struct sctp_chunk *sctp_process_strreset_resp(
+ 					stream->out[i].mid_uo = 0;
  				}
  			}
 -
@@ -114,9 +114,9 @@ index 3892e7630f3a..6c188b06e5e1 100644
 +		flags |= SCTP_STREAM_RESET_OUTGOING_SSN;
 +
  		for (i = 0; i < stream->outcnt; i++)
- 			SCTP_SO(stream, i)->state = SCTP_STREAM_OPEN;
+ 			stream->out[i].state = SCTP_STREAM_OPEN;
  
-@@ -1058,6 +1051,8 @@ struct sctp_chunk *sctp_process_strreset_resp(
+@@ -1011,6 +1004,8 @@ struct sctp_chunk *sctp_process_strreset_resp(
  		nums = (ntohs(inreq->param_hdr.length) - sizeof(*inreq)) /
  		       sizeof(__u16);
  
