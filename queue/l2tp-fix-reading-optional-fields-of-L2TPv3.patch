@@ -1,4 +1,4 @@
-From 4522a70db7aa5e77526a4079628578599821b193 Mon Sep 17 00:00:00 2001
+From 5164dd9ff2347c272419086ff11713d25ee57431 Mon Sep 17 00:00:00 2001
 From: Jacob Wen <jian.w.wen@oracle.com>
 Date: Wed, 30 Jan 2019 14:55:14 +0800
 Subject: [PATCH] l2tp: fix reading optional fields of L2TPv3
@@ -36,10 +36,10 @@ Acked-by: Guillaume Nault <gnault@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
-index 26f1d435696a..dd5ba0c11ab3 100644
+index cf40a4b8c94b..3848772f0bb8 100644
 --- a/net/l2tp/l2tp_core.c
 +++ b/net/l2tp/l2tp_core.c
-@@ -884,6 +884,10 @@ static int l2tp_udp_recv_core(struct l2tp_tunnel *tunnel, struct sk_buff *skb)
+@@ -893,6 +893,10 @@ static int l2tp_udp_recv_core(struct l2tp_tunnel *tunnel, struct sk_buff *skb,
  		goto error;
  	}
  
@@ -47,16 +47,16 @@ index 26f1d435696a..dd5ba0c11ab3 100644
 +	    l2tp_v3_ensure_opt_in_linear(session, skb, &ptr, &optr))
 +		goto error;
 +
- 	l2tp_recv_common(session, skb, ptr, optr, hdrflags, length);
+ 	l2tp_recv_common(session, skb, ptr, optr, hdrflags, length, payload_hook);
  	l2tp_session_dec_refcount(session);
  
 diff --git a/net/l2tp/l2tp_core.h b/net/l2tp/l2tp_core.h
-index 9c9afe94d389..b2ce90260c35 100644
+index c199020f8a8a..664bf731e3c3 100644
 --- a/net/l2tp/l2tp_core.h
 +++ b/net/l2tp/l2tp_core.h
-@@ -301,6 +301,26 @@ static inline bool l2tp_tunnel_uses_xfrm(const struct l2tp_tunnel *tunnel)
+@@ -292,6 +292,26 @@ static inline int l2tp_get_l2specific_len(struct l2tp_session *session)
+ 	}
  }
- #endif
  
 +static inline int l2tp_v3_ensure_opt_in_linear(struct l2tp_session *session, struct sk_buff *skb,
 +					       unsigned char **ptr, unsigned char **optr)
@@ -82,7 +82,7 @@ index 9c9afe94d389..b2ce90260c35 100644
  do {									\
  	if (((ptr)->debug) & (type))					\
 diff --git a/net/l2tp/l2tp_ip.c b/net/l2tp/l2tp_ip.c
-index 35f6f86d4dcc..d4c60523c549 100644
+index a9c05b2bc1b0..bd57c892b204 100644
 --- a/net/l2tp/l2tp_ip.c
 +++ b/net/l2tp/l2tp_ip.c
 @@ -165,6 +165,9 @@ static int l2tp_ip_recv(struct sk_buff *skb)
@@ -92,11 +92,11 @@ index 35f6f86d4dcc..d4c60523c549 100644
 +	if (l2tp_v3_ensure_opt_in_linear(session, skb, &ptr, &optr))
 +		goto discard_sess;
 +
- 	l2tp_recv_common(session, skb, ptr, optr, 0, skb->len);
+ 	l2tp_recv_common(session, skb, ptr, optr, 0, skb->len, tunnel->recv_payload_hook);
  	l2tp_session_dec_refcount(session);
  
 diff --git a/net/l2tp/l2tp_ip6.c b/net/l2tp/l2tp_ip6.c
-index 237f1a4a0b0c..0ae6899edac0 100644
+index 957369192ca1..9ce58f67e816 100644
 --- a/net/l2tp/l2tp_ip6.c
 +++ b/net/l2tp/l2tp_ip6.c
 @@ -178,6 +178,9 @@ static int l2tp_ip6_recv(struct sk_buff *skb)
@@ -106,9 +106,9 @@ index 237f1a4a0b0c..0ae6899edac0 100644
 +	if (l2tp_v3_ensure_opt_in_linear(session, skb, &ptr, &optr))
 +		goto discard_sess;
 +
- 	l2tp_recv_common(session, skb, ptr, optr, 0, skb->len);
+ 	l2tp_recv_common(session, skb, ptr, optr, 0, skb->len,
+ 			 tunnel->recv_payload_hook);
  	l2tp_session_dec_refcount(session);
- 
 -- 
 2.7.4
 
