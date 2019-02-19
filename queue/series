@@ -59,7 +59,6 @@ x86-entry-64-compat-Fix-stack-switching-for-XEN-PV.patch
 net-sun-cassini-Cleanup-license-conflict.patch
 irqchip-gic-v3-its-Align-PCI-Multi-MSI-allocation-on.patch
 can-bcm-check-timer-values-before-ktime-conversion.patch
-vt-make-vt_console_print-compatible-with-the-unicode.patch
 vt-always-call-notifier-with-the-console-lock-held.patch
 vt-invoke-notifier-on-screen-size-change.patch
 bpf-improve-verifier-branch-analysis.patch
