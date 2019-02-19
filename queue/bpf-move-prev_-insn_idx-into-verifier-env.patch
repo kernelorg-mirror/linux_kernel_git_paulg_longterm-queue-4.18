@@ -1,4 +1,4 @@
-From c08435ec7f2bc8f4109401f696fd55159b4b40cb Mon Sep 17 00:00:00 2001
+From 9ad5b9377af91bdeccbafdf2f65c223cfa9647f0 Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Thu, 3 Jan 2019 00:58:27 +0100
 Subject: [PATCH] bpf: move {prev_,}insn_idx into verifier env
@@ -15,12 +15,14 @@ on allows to hold state in env->insn_aux_data[env->insn_idx].
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+[PG: one less conversion site location in 4.18 codebase.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index c233efc106c6..3f84f3e87704 100644
+index 1fd6fa822d2c..b1587ffdea7b 100644
 --- a/include/linux/bpf_verifier.h
 +++ b/include/linux/bpf_verifier.h
-@@ -212,6 +212,8 @@ struct bpf_subprog_info {
+@@ -186,6 +186,8 @@ struct bpf_subprog_info {
   * one verifier_env per bpf_check() call
   */
  struct bpf_verifier_env {
@@ -30,10 +32,10 @@ index c233efc106c6..3f84f3e87704 100644
  	const struct bpf_verifier_ops *ops;
  	struct bpf_verifier_stack_elem *head; /* stack of verifier states to be processed */
 diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 71d86e3024ae..afa8515bbb34 100644
+index 1ac6ed183895..cb5bc5b53db4 100644
 --- a/kernel/bpf/verifier.c
 +++ b/kernel/bpf/verifier.c
-@@ -5650,7 +5650,6 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -4783,7 +4783,6 @@ static int do_check(struct bpf_verifier_env *env)
  	struct bpf_insn *insns = env->prog->insnsi;
  	struct bpf_reg_state *regs;
  	int insn_cnt = env->prog->len, i;
@@ -41,7 +43,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  	int insn_processed = 0;
  	bool do_print_state = false;
  
-@@ -5670,19 +5669,19 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -4802,19 +4801,19 @@ static int do_check(struct bpf_verifier_env *env)
  			BPF_MAIN_FUNC /* callsite */,
  			0 /* frameno */,
  			0 /* subprogno, zero == main subprog */);
@@ -65,7 +67,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  		class = BPF_CLASS(insn->code);
  
  		if (++insn_processed > BPF_COMPLEXITY_LIMIT_INSNS) {
-@@ -5692,7 +5691,7 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -4824,7 +4823,7 @@ static int do_check(struct bpf_verifier_env *env)
  			return -E2BIG;
  		}
  
@@ -74,7 +76,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  		if (err < 0)
  			return err;
  		if (err == 1) {
-@@ -5700,9 +5699,9 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -4832,9 +4831,9 @@ static int do_check(struct bpf_verifier_env *env)
  			if (env->log.level) {
  				if (do_print_state)
  					verbose(env, "\nfrom %d to %d: safe\n",
@@ -86,7 +88,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  			}
  			goto process_bpf_exit;
  		}
-@@ -5715,10 +5714,10 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -4847,10 +4846,10 @@ static int do_check(struct bpf_verifier_env *env)
  
  		if (env->log.level > 1 || (env->log.level && do_print_state)) {
  			if (env->log.level > 1)
@@ -99,13 +101,11 @@ index 71d86e3024ae..afa8515bbb34 100644
  			print_verifier_state(env, state->frame[state->curframe]);
  			do_print_state = false;
  		}
-@@ -5729,20 +5728,20 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -4861,19 +4860,19 @@ static int do_check(struct bpf_verifier_env *env)
  				.private_data	= env,
  			};
  
--			verbose_linfo(env, insn_idx, "; ");
 -			verbose(env, "%d: ", insn_idx);
-+			verbose_linfo(env, env->insn_idx, "; ");
 +			verbose(env, "%d: ", env->insn_idx);
  			print_bpf_insn(&cbs, insn, env->allow_ptr_leaks);
  		}
@@ -122,10 +122,10 @@ index 71d86e3024ae..afa8515bbb34 100644
  		regs = cur_regs(env);
 -		env->insn_aux_data[insn_idx].seen = true;
 +		env->insn_aux_data[env->insn_idx].seen = true;
- 
  		if (class == BPF_ALU || class == BPF_ALU64) {
  			err = check_alu_op(env, insn);
-@@ -5768,13 +5767,13 @@ static int do_check(struct bpf_verifier_env *env)
+ 			if (err)
+@@ -4898,13 +4897,13 @@ static int do_check(struct bpf_verifier_env *env)
  			/* check that memory (src_reg + off) is readable,
  			 * the state of dst_reg will be updated by this func
  			 */
@@ -143,7 +143,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  
  			if (*prev_src_type == NOT_INIT) {
  				/* saw a valid insn
-@@ -5799,10 +5798,10 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -4931,10 +4930,10 @@ static int do_check(struct bpf_verifier_env *env)
  			enum bpf_reg_type *prev_dst_type, dst_reg_type;
  
  			if (BPF_MODE(insn->code) == BPF_XADD) {
@@ -156,7 +156,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  				continue;
  			}
  
-@@ -5818,13 +5817,13 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -4950,13 +4949,13 @@ static int do_check(struct bpf_verifier_env *env)
  			dst_reg_type = regs[insn->dst_reg].type;
  
  			/* check that memory (dst_reg + off) is writeable */
@@ -174,7 +174,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  
  			if (*prev_dst_type == NOT_INIT) {
  				*prev_dst_type = dst_reg_type;
-@@ -5852,9 +5851,9 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -4985,9 +4984,9 @@ static int do_check(struct bpf_verifier_env *env)
  			}
  
  			/* check that memory (dst_reg + off) is writeable */
@@ -187,7 +187,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  			if (err)
  				return err;
  
-@@ -5872,9 +5871,9 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -5005,9 +5004,9 @@ static int do_check(struct bpf_verifier_env *env)
  				}
  
  				if (insn->src_reg == BPF_PSEUDO_CALL)
@@ -199,7 +199,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  				if (err)
  					return err;
  
-@@ -5887,7 +5886,7 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -5020,7 +5019,7 @@ static int do_check(struct bpf_verifier_env *env)
  					return -EINVAL;
  				}
  
@@ -208,7 +208,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  				continue;
  
  			} else if (opcode == BPF_EXIT) {
-@@ -5901,8 +5900,8 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -5034,8 +5033,8 @@ static int do_check(struct bpf_verifier_env *env)
  
  				if (state->curframe) {
  					/* exit from nested function */
@@ -219,7 +219,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  					if (err)
  						return err;
  					do_print_state = true;
-@@ -5932,7 +5931,8 @@ static int do_check(struct bpf_verifier_env *env)
+@@ -5061,7 +5060,8 @@ static int do_check(struct bpf_verifier_env *env)
  				if (err)
  					return err;
  process_bpf_exit:
@@ -229,7 +229,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  				if (err < 0) {
  					if (err != -ENOENT)
  						return err;
-@@ -5942,7 +5942,7 @@ process_bpf_exit:
+@@ -5071,7 +5071,7 @@ static int do_check(struct bpf_verifier_env *env)
  					continue;
  				}
  			} else {
@@ -238,7 +238,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  				if (err)
  					return err;
  			}
-@@ -5959,8 +5959,8 @@ process_bpf_exit:
+@@ -5088,8 +5088,8 @@ static int do_check(struct bpf_verifier_env *env)
  				if (err)
  					return err;
  
@@ -249,7 +249,7 @@ index 71d86e3024ae..afa8515bbb34 100644
  			} else {
  				verbose(env, "invalid BPF_LD mode\n");
  				return -EINVAL;
-@@ -5970,7 +5970,7 @@ process_bpf_exit:
+@@ -5099,7 +5099,7 @@ static int do_check(struct bpf_verifier_env *env)
  			return -EINVAL;
  		}
  
