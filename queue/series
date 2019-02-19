@@ -72,7 +72,6 @@ bpf-restrict-stack-pointer-arithmetic-for-unprivileg.patch
 bpf-restrict-unknown-scalars-of-mixed-signed-bounds-.patch
 bpf-fix-check_map_access-smin_value-test-when-pointe.patch
 bpf-fix-inner-map-masking-to-prevent-oob-under-specu.patch
-s390-smp-Fix-calling-smp_call_ipl_cpu-from-ipl-CPU.patch
 nvmet-rdma-Add-unlikely-for-response-allocated-check.patch
 usb-dwc3-gadget-Clear-req-needs_extra_trb-flag-on-cl.patch
 ide-fix-a-typo-in-the-settings-proc-file-name.patch
