@@ -4,7 +4,6 @@ staging-iio-adc-ad7280a-handle-error-from-__ad7280_r.patch
 drm-vgem-Fix-vgem_init-to-get-drm-device-available.patch
 pinctrl-bcm2835-Use-raw-spinlock-for-RT-compatibilit.patch
 ASoC-Intel-mrfld-fix-uninitialized-variable-access.patch
-drm-sun4i-Initialize-registers-in-tcon-top-driver.patch
 genirq-affinity-Spread-IRQs-to-all-available-NUMA-no.patch
 gpu-ipu-v3-image-convert-Prevent-race-between-run-an.patch
 nds32-Fix-gcc-8.0-compiler-option-incompatible.patch
