@@ -24,7 +24,6 @@ drm-vc4-x_scaling-1-should-never-be-set-to-VC4_SCALI.patch
 serial-fsl_lpuart-clear-parity-enable-bit-when-disab.patch
 ptp-check-gettime64-return-code-in-PTP_SYS_OFFSET-io.patch
 MIPS-Boston-Disable-EG20T-prefetch.patch
-dpaa2-ptp-defer-probe-when-portal-allocation-failed.patch
 iwlwifi-fw-do-not-set-sgi-bits-for-HE-connection.patch
 staging-iio-ad2s90-Make-probe-handle-spi_setup-failu.patch
 fpga-altera-cvp-Fix-registration-for-CvP-incapable-d.patch
