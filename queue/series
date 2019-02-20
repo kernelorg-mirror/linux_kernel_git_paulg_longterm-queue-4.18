@@ -79,7 +79,6 @@ Thermal-do-not-clear-passive-state-during-system-sle.patch
 thermal-Fix-locking-in-cooling-device-sysfs-update-c.patch
 firmware-efi-Add-NULL-pointer-checks-in-efivars-API-.patch
 s390-zcrypt-improve-special-ap-message-cmd-handling.patch
-mt76x0-dfs-fix-IBI_R11-configuration-on-non-radar-ch.patch
 arm64-ftrace-don-t-adjust-the-LR-value.patch
 drm-v3d-Fix-prime-imports-of-buffers-from-other-driv.patch
 ARM-dts-mmp2-fix-TWSI2.patch
