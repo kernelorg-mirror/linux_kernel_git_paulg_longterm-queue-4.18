@@ -101,8 +101,6 @@ driver-core-Move-async_synchronize_full-call.patch
 kobject-return-error-code-if-writing-sys-.-uevent-fa.patch
 IB-hfi1-Unreserve-a-reserved-request-when-it-is-comp.patch
 usb-dwc3-trace-add-missing-break-statement-to-make-c.patch
-gpio-mt7621-report-failure-of-devm_kasprintf.patch
-gpio-mt7621-pass-mediatek_gpio_bank_probe-failure-up.patch
 pinctrl-sx150x-handle-failure-case-of-devm_kstrdup.patch
 iommu-amd-Fix-amd_iommu-force_isolation.patch
 ARM-dts-Fix-OMAP4430-SDP-Ethernet-startup.patch
@@ -117,7 +115,6 @@ iommu-arm-smmu-Add-support-for-qcom-smmu-v2-variant.patch
 iommu-arm-smmu-v3-Use-explicit-mb-when-moving-cons-p.patch
 sata_rcar-fix-deferred-probing.patch
 clk-imx6sl-ensure-MMDC-CH0-handshake-is-bypassed.patch
-platform-x86-mlx-platform-Fix-tachometer-registers.patch
 cpuidle-big.LITTLE-fix-refcount-leak.patch
 OPP-Use-opp_table-regulators-to-verify-no-regulator-.patch
 tee-optee-avoid-possible-double-list_del.patch
@@ -148,7 +145,6 @@ serial-sh-sci-Fix-locking-in-sci_submit_rx.patch
 serial-sh-sci-Resume-PIO-in-sci_rx_interrupt-on-DMA-.patch
 tty-serial-samsung-Properly-set-flags-in-autoCTS-mod.patch
 perf-test-Fix-perf_event_attr-test-failure.patch
-perf-dso-Fix-unchecked-usage-of-strncpy.patch
 perf-header-Fix-unchecked-usage-of-strncpy.patch
 btrfs-use-tagged-writepage-to-mitigate-livelock-of-s.patch
 perf-probe-Fix-unchecked-usage-of-strncpy.patch
@@ -176,8 +172,6 @@ scsi-smartpqi-increase-fw-status-register-read-timeo.patch
 cw1200-Fix-concurrency-use-after-free-bugs-in-cw1200.patch
 net-hns3-add-max-vector-number-check-for-pf.patch
 powerpc-perf-Fix-thresholding-counter-data-for-unkno.patch
-iwlwifi-mvm-fix-setting-HE-ppe-FW-config.patch
-powerpc-powernv-ioda-Allocate-indirect-TCE-levels-of.patch
 mlx5-update-timecounter-at-least-twice-per-counter-o.patch
 drbd-narrow-rcu_read_lock-in-drbd_sync_handshake.patch
 drbd-disconnect-if-the-wrong-UUIDs-are-attached-on-a.patch
@@ -214,7 +208,6 @@ f2fs-fix-sbi-extent_list-corruption-issue.patch
 cgroup-fix-parsing-empty-mount-option-string.patch
 perf-python-Do-not-force-closing-original-perf-descr.patch
 scripts-decode_stacktrace-only-strip-base-path-when-.patch
-arch-sh-boards-mach-kfr2r09-setup.c-fix-struct-mtd_o.patch
 ocfs2-don-t-clear-bh-uptodate-for-block-read.patch
 ocfs2-improve-ocfs2-Makefile.patch
 mm-page_alloc.c-don-t-call-kasan_free_pages-at-defer.patch
@@ -256,14 +249,12 @@ net-dsa-mv88e6xxx-Fix-counting-of-ATU-violations.patch
 net-dsa-slave-Don-t-propagate-flag-changes-on-down-s.patch
 net-mlx5e-Force-CHECKSUM_UNNECESSARY-for-short-ether.patch
 net-systemport-Fix-WoL-with-password-after-deep-slee.patch
-rds-fix-refcount-bug-in-rds_sock_addref.patch
 Revert-net-phy-marvell-avoid-pause-mode-on-SGMII-to-.patch
 rxrpc-bad-unlock-balance-in-rxrpc_recvmsg.patch
 sctp-check-and-update-stream-out_curr-when-allocatin.patch
 sctp-walk-the-list-of-asoc-safely.patch
 skge-potential-memory-corruption-in-skge_get_regs.patch
 virtio_net-Account-for-tx-bytes-and-packets-on-sendi.patch
-net-mlx5e-FPGA-fix-Innova-IPsec-TX-offload-data-path.patch
 xfs-eof-trim-writeback-mapping-as-soon-as-it-is-cach.patch
 ALSA-compress-Fix-stop-handling-on-compressed-captur.patch
 ALSA-usb-audio-Add-support-for-new-T-A-USB-DAC.patch
@@ -290,16 +281,12 @@ scsi-aic94xx-fix-module-loading.patch
 KVM-x86-work-around-leak-of-uninitialized-stack-cont.patch
 kvm-fix-kvm_ioctl_create_device-reference-counting-C.patch
 KVM-nVMX-unconditionally-cancel-preemption-timer-in-.patch
-cpu-hotplug-Fix-SMT-disabled-by-BIOS-detection-for-K.patch
 perf-x86-intel-uncore-Add-Node-ID-mask.patch
 x86-MCE-Initialize-mce.bank-in-the-case-of-a-fatal-e.patch
 perf-core-Don-t-WARN-for-impossible-ring-buffer-size.patch
 perf-tests-evsel-tp-sched-Fix-bitwise-operator.patch
 serial-fix-race-between-flush_to_ldisc-and-tty_open.patch
 serial-8250_pci-Make-PCI-class-test-non-fatal.patch
-serial-sh-sci-Do-not-free-irqs-that-have-already-bee.patch
-cacheinfo-Keep-the-old-value-if-of_property_read_u32.patch
-IB-hfi1-Add-limit-test-for-RC-UC-send-via-loopback.patch
 perf-x86-intel-Delay-memory-deallocation-until-x86_p.patch
 ath9k-dynack-make-ewma-estimation-faster.patch
 ath9k-dynack-check-da-enabled-first-in-sampling-rout.patch
