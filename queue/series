@@ -114,7 +114,6 @@ cpuidle-big.LITTLE-fix-refcount-leak.patch
 OPP-Use-opp_table-regulators-to-verify-no-regulator-.patch
 tee-optee-avoid-possible-double-list_del.patch
 drm-msm-dsi-fix-dsi-clock-names-in-DSI-10nm-PLL-driv.patch
-drm-msm-dpu-Only-check-flush-register-against-pendin.patch
 lightnvm-pblk-fix-resubmission-of-overwritten-write-.patch
 lightnvm-pblk-add-lock-protection-to-list-operations.patch
 i2c-axxia-check-for-error-conditions-first.patch
