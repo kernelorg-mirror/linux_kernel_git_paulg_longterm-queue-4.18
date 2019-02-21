@@ -104,7 +104,6 @@ mips-bpf-fix-encoding-bug-for-mm_srlv32_op.patch
 media-coda-fix-H.264-deblocking-filter-controls.patch
 ARM-dts-Fix-up-the-D-Link-DIR-685-MTD-partition-info.patch
 watchdog-renesas_wdt-don-t-set-divider-while-watchdo.patch
-ARM-dts-imx51-zii-rdu1-Do-not-specify-power-gpio-for.patch
 usb-dwc3-gadget-Disable-CSP-for-stream-OUT-ep.patch
 iommu-arm-smmu-v3-Avoid-memory-corruption-from-Hisil.patch
 iommu-arm-smmu-Add-support-for-qcom-smmu-v2-variant.patch
