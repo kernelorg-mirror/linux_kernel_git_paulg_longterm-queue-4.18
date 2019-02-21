@@ -1,4 +1,4 @@
-From f5d6c3e5a359c0507800e7ac68d565c21de9b5a1 Mon Sep 17 00:00:00 2001
+From f382f481e1b56e94b1e6b1b4ebc0989bedcd301e Mon Sep 17 00:00:00 2001
 From: Hoang Le <hoang.h.le@dektech.com.au>
 Date: Thu, 6 Dec 2018 09:00:09 +0700
 Subject: [PATCH] tipc: fix node keep alive interval calculation
@@ -48,10 +48,10 @@ Signed-off-by: Hoang Le <hoang.h.le@dektech.com.au>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/tipc/node.c b/net/tipc/node.c
-index 488019766433..32556f480a60 100644
+index 0453bd451ce8..39c85822f3d3 100644
 --- a/net/tipc/node.c
 +++ b/net/tipc/node.c
-@@ -624,6 +624,12 @@ static void tipc_node_timeout(struct timer_list *t)
+@@ -556,6 +556,12 @@ static void tipc_node_timeout(struct timer_list *t)
  
  	__skb_queue_head_init(&xmitq);
  
@@ -61,7 +61,7 @@ index 488019766433..32556f480a60 100644
 +	tipc_node_read_lock(n);
 +	n->keepalive_intv = 10000;
 +	tipc_node_read_unlock(n);
- 	for (bearer_id = 0; remains && (bearer_id < MAX_BEARERS); bearer_id++) {
+ 	for (bearer_id = 0; bearer_id < MAX_BEARERS; bearer_id++) {
  		tipc_node_read_lock(n);
  		le = &n->links[bearer_id];
 -- 
