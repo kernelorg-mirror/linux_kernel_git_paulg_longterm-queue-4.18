@@ -133,8 +133,6 @@ mmc-sdhci-xenon-Fix-timeout-checks.patch
 mmc-jz4740-Get-CD-WP-GPIOs-from-descriptors.patch
 usb-renesas_usbhs-add-support-for-RZ-G2E.patch
 btrfs-harden-agaist-duplicate-fsid-on-scanned-device.patch
-serial-sh-sci-Fix-locking-in-sci_submit_rx.patch
-serial-sh-sci-Resume-PIO-in-sci_rx_interrupt-on-DMA-.patch
 tty-serial-samsung-Properly-set-flags-in-autoCTS-mod.patch
 perf-test-Fix-perf_event_attr-test-failure.patch
 perf-header-Fix-unchecked-usage-of-strncpy.patch
