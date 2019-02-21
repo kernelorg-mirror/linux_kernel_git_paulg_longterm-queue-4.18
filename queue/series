@@ -117,7 +117,6 @@ lightnvm-pblk-fix-resubmission-of-overwritten-write-.patch
 lightnvm-pblk-add-lock-protection-to-list-operations.patch
 i2c-axxia-check-for-error-conditions-first.patch
 phy-sun4i-usb-add-support-for-missing-USB-PHY-index.patch
-mlxsw-spectrum_acl-Limit-priority-value.patch
 udf-Fix-BUG-on-corrupted-inode.patch
 switchtec-Fix-SWITCHTEC_IOCTL_EVENT_IDX_ALL-flags-ov.patch
 selftests-bpf-use-__bpf_constant_htons-in-test_prog..patch
