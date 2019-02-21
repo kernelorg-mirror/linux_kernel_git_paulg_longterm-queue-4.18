@@ -47,7 +47,6 @@ soc-tegra-Don-t-leak-device-tree-node-reference.patch
 media-rc-ensure-close-is-called-on-rc_unregister_dev.patch
 media-video-i2c-avoid-accessing-released-memory-area.patch
 media-mtk-vcodec-Release-device-nodes-in-mtk_vcodec_.patch
-staging-erofs-fix-the-definition-of-DBG_BUGON.patch
 clk-meson-meson8b-do-not-use-cpu_div3-for-cpu_scale_.patch
 clk-meson-meson8b-fix-the-width-of-the-cpu_scale_div.patch
 clk-meson-meson8b-mark-the-CPU-clock-as-CLK_IS_CRITI.patch
