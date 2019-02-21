@@ -1,4 +1,4 @@
-From c37d721c68ad88925ba0e72f6e14acb829a8c6bb Mon Sep 17 00:00:00 2001
+From af65a7f38dce3dd418f50e92b370fb15594adcdd Mon Sep 17 00:00:00 2001
 From: Alexander Duyck <alexander.h.duyck@linux.intel.com>
 Date: Wed, 28 Nov 2018 16:32:11 -0800
 Subject: [PATCH] driver core: Move async_synchronize_full call
@@ -26,10 +26,10 @@ Reviewed-by: Luis Chamberlain <mcgrof@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/base/dd.c b/drivers/base/dd.c
-index 689ac9dc6d81..88713f182086 100644
+index 476838e3e9b3..47b1bc26c2e7 100644
 --- a/drivers/base/dd.c
 +++ b/drivers/base/dd.c
-@@ -931,9 +931,6 @@ static void __device_release_driver(struct device *dev, struct device *parent)
+@@ -844,9 +844,6 @@ static void __device_release_driver(struct device *dev, struct device *parent)
  
  	drv = dev->driver;
  	if (drv) {
@@ -38,8 +38,8 @@ index 689ac9dc6d81..88713f182086 100644
 -
  		while (device_links_busy(dev)) {
  			device_unlock(dev);
- 			if (parent)
-@@ -1039,6 +1036,9 @@ void driver_detach(struct device_driver *drv)
+ 			if (parent && dev->bus->need_parent_lock)
+@@ -952,6 +949,9 @@ void driver_detach(struct device_driver *drv)
  	struct device_private *dev_prv;
  	struct device *dev;
  
