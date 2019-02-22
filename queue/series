@@ -146,7 +146,6 @@ arm64-KVM-Skip-MMIO-insn-after-emulation.patch
 usb-musb-dsps-fix-otg-state-machine.patch
 usb-musb-dsps-fix-runtime-pm-for-peripheral-mode.patch
 perf-header-Fix-up-argument-to-ctime.patch
-perf-tools-Cast-off_t-to-s64-to-avoid-warning-on-bio.patch
 percpu-convert-spin_lock_irq-to-spin_lock_irqsave.patch
 net-hns3-fix-incomplete-uninitialization-of-IRQ-in-t.patch
 drm-amd-display-Add-retry-to-read-ddc_clock-pin.patch
