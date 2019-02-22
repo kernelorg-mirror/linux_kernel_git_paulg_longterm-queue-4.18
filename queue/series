@@ -220,7 +220,6 @@ scripts-gdb-fix-lx-version-string-output.patch
 xfs-Fix-xqmstats-offsets-in-proc-fs-xfs-xqmstat.patch
 xfs-cancel-COW-blocks-before-swapext.patch
 xfs-Fix-error-code-in-xfs_ioc_getbmap.patch
-xfs-fix-overflow-in-xfs_attr3_leaf_verify.patch
 xfs-fix-shared-extent-data-corruption-due-to-missing.patch
 xfs-fix-transient-reference-count-error-in-xfs_buf_r.patch
 xfs-delalloc-unwritten-COW-fork-allocation-can-go-wr.patch
