@@ -245,7 +245,6 @@ ALSA-usb-audio-Add-support-for-new-T-A-USB-DAC.patch
 ALSA-hda-Serialize-codec-registrations.patch
 ALSA-hda-realtek-Fix-lose-hp_pins-for-disable-auto-m.patch
 ALSA-hda-realtek-Use-a-common-helper-for-hp-pin-refe.patch
-ALSA-hda-realtek-Headset-microphone-support-for-Syst.patch
 fuse-call-pipe_buf_release-under-pipe-lock.patch
 fuse-decrement-NR_WRITEBACK_TEMP-on-the-right-page.patch
 fuse-handle-zero-sized-retrieve-correctly.patch
