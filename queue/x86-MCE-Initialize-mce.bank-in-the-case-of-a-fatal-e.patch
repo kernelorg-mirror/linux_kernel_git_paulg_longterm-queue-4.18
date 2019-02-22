@@ -1,4 +1,4 @@
-From d28af26faa0b1daf3c692603d46bc4687c16f19e Mon Sep 17 00:00:00 2001
+From 3421fdd57b95e5b2f3ac7f45db94ec24ba1a787e Mon Sep 17 00:00:00 2001
 From: Tony Luck <tony.luck@intel.com>
 Date: Thu, 31 Jan 2019 16:33:41 -0800
 Subject: [PATCH] x86/MCE: Initialize mce.bank in the case of a fatal error in
@@ -32,12 +32,14 @@ Cc: Vishal Verma <vishal.l.verma@intel.com>
 Cc: x86-ml <x86@kernel.org>
 Cc: stable@vger.kernel.org # v4.18 Note pre-v5.0 arch/x86/kernel/cpu/mce/core.c was called arch/x86/kernel/cpu/mcheck/mce.c
 Link: https://lkml.kernel.org/r/20190201003341.10638-1-tony.luck@intel.com
+[PG: update file path for older 4.18.x codebase.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
-diff --git a/arch/x86/kernel/cpu/mce/core.c b/arch/x86/kernel/cpu/mce/core.c
-index 672c7225cb1b..6ce290c506d9 100644
---- a/arch/x86/kernel/cpu/mce/core.c
-+++ b/arch/x86/kernel/cpu/mce/core.c
-@@ -784,6 +784,7 @@ static int mce_no_way_out(struct mce *m, char **msg, unsigned long *validp,
+diff --git a/arch/x86/kernel/cpu/mcheck/mce.c b/arch/x86/kernel/cpu/mcheck/mce.c
+index c51b9d116be1..3f4aebfc2f15 100644
+--- a/arch/x86/kernel/cpu/mcheck/mce.c
++++ b/arch/x86/kernel/cpu/mcheck/mce.c
+@@ -787,6 +787,7 @@ static int mce_no_way_out(struct mce *m, char **msg, unsigned long *validp,
  			quirk_no_way_out(i, m, regs);
  
  		if (mce_severity(m, mca_cfg.tolerant, &tmp, true) >= MCE_PANIC_SEVERITY) {
