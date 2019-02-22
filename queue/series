@@ -233,7 +233,6 @@ net-dsa-Fix-lockdep-false-positive-splat.patch
 net-dsa-Fix-NULL-checking-in-dsa_slave_set_eee.patch
 net-dsa-mv88e6xxx-Fix-counting-of-ATU-violations.patch
 net-dsa-slave-Don-t-propagate-flag-changes-on-down-s.patch
-net-mlx5e-Force-CHECKSUM_UNNECESSARY-for-short-ether.patch
 net-systemport-Fix-WoL-with-password-after-deep-slee.patch
 rxrpc-bad-unlock-balance-in-rxrpc_recvmsg.patch
 sctp-walk-the-list-of-asoc-safely.patch
