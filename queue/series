@@ -236,7 +236,6 @@ net-dsa-mv88e6xxx-Fix-counting-of-ATU-violations.patch
 net-dsa-slave-Don-t-propagate-flag-changes-on-down-s.patch
 net-mlx5e-Force-CHECKSUM_UNNECESSARY-for-short-ether.patch
 net-systemport-Fix-WoL-with-password-after-deep-slee.patch
-Revert-net-phy-marvell-avoid-pause-mode-on-SGMII-to-.patch
 rxrpc-bad-unlock-balance-in-rxrpc_recvmsg.patch
 sctp-check-and-update-stream-out_curr-when-allocatin.patch
 sctp-walk-the-list-of-asoc-safely.patch
