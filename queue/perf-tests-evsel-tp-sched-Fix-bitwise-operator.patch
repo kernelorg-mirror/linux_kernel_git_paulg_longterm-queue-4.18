@@ -1,4 +1,4 @@
-From 489338a717a0dfbbd5a3fabccf172b78f0ac9015 Mon Sep 17 00:00:00 2001
+From 3b0d7a62e2c42505459964443dbd124674bc5d07 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Tue, 22 Jan 2019 17:34:39 -0600
 Subject: [PATCH] perf tests evsel-tp-sched: Fix bitwise operator
@@ -24,15 +24,15 @@ Link: http://lkml.kernel.org/r/20190122233439.GA5868@embeddedor
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 
 diff --git a/tools/perf/tests/evsel-tp-sched.c b/tools/perf/tests/evsel-tp-sched.c
-index 5f8501c68da4..5cbba70bcdd0 100644
+index 699561fa512c..67bcbf876776 100644
 --- a/tools/perf/tests/evsel-tp-sched.c
 +++ b/tools/perf/tests/evsel-tp-sched.c
 @@ -17,7 +17,7 @@ static int perf_evsel__test_field(struct perf_evsel *evsel, const char *name,
  		return -1;
  	}
  
--	is_signed = !!(field->flags | TEP_FIELD_IS_SIGNED);
-+	is_signed = !!(field->flags & TEP_FIELD_IS_SIGNED);
+-	is_signed = !!(field->flags | FIELD_IS_SIGNED);
++	is_signed = !!(field->flags & FIELD_IS_SIGNED);
  	if (should_be_signed && !is_signed) {
  		pr_debug("%s: \"%s\" signedness(%d) is wrong, should be %d\n",
  			 evsel->name, name, is_signed, should_be_signed);
