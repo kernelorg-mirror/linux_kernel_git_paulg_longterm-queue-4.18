@@ -1,4 +1,4 @@
-From 9509941e9c534920ccc4771ae70bd6cbbe79df1c Mon Sep 17 00:00:00 2001
+From a3ac54e0861a1d563fd4b63d75e5b01550c59219 Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Sat, 12 Jan 2019 02:39:05 +0100
 Subject: [PATCH] fuse: call pipe_buf_release() under pipe lock
@@ -19,10 +19,10 @@ Signed-off-by: Jann Horn <jannh@google.com>
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 
 diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
-index fc29264011a6..809c0f2f9942 100644
+index 97f15787cfeb..5e5e054a1f22 100644
 --- a/fs/fuse/dev.c
 +++ b/fs/fuse/dev.c
-@@ -2077,8 +2077,10 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
+@@ -2028,8 +2028,10 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
  
  	ret = fuse_dev_do_write(fud, &cs, len);
  
@@ -32,7 +32,7 @@ index fc29264011a6..809c0f2f9942 100644
 +	pipe_unlock(pipe);
  
  out:
- 	kvfree(bufs);
+ 	kfree(bufs);
 -- 
 2.7.4
 
