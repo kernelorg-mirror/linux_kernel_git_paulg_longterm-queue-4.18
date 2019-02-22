@@ -1,4 +1,4 @@
-From c8101f7729daee251f4f6505f9d135ec08e1342f Mon Sep 17 00:00:00 2001
+From 7c3e1b7fc054182d301f7b5bb19080c8a5b20e5e Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Sat, 2 Feb 2019 17:53:29 +0000
 Subject: [PATCH] net: dsa: Fix lockdep false positive splat
@@ -84,27 +84,27 @@ Reviewed-by: Florian Fainelli <f.fainelli@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/dsa/master.c b/net/dsa/master.c
-index 71bb15f491c8..54f5551fb799 100644
+index c90ee3227dea..aae478d61101 100644
 --- a/net/dsa/master.c
 +++ b/net/dsa/master.c
-@@ -205,6 +205,8 @@ static void dsa_master_reset_mtu(struct net_device *dev)
- 	rtnl_unlock();
+@@ -158,6 +158,8 @@ static void dsa_master_ethtool_teardown(struct net_device *dev)
+ 	cpu_dp->orig_ethtool_ops = NULL;
  }
  
 +static struct lock_class_key dsa_master_addr_list_lock_key;
 +
  int dsa_master_setup(struct net_device *dev, struct dsa_port *cpu_dp)
  {
- 	int ret;
-@@ -218,6 +220,8 @@ int dsa_master_setup(struct net_device *dev, struct dsa_port *cpu_dp)
+ 	/* If we use a tagging format that doesn't have an ethertype
+@@ -167,6 +169,8 @@ int dsa_master_setup(struct net_device *dev, struct dsa_port *cpu_dp)
  	wmb();
  
  	dev->dsa_ptr = cpu_dp;
 +	lockdep_set_class(&dev->addr_list_lock,
 +			  &dsa_master_addr_list_lock_key);
  
- 	ret = dsa_master_ethtool_setup(dev);
- 	if (ret)
+ 	return dsa_master_ethtool_setup(dev);
+ }
 -- 
 2.7.4
 
