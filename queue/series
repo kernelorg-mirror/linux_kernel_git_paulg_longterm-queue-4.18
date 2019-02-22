@@ -190,7 +190,6 @@ crypto-ux500-Use-proper-enum-in-cryp_set_dma_transfe.patch
 crypto-ux500-Use-proper-enum-in-hash_set_dma_transfe.patch
 MIPS-ralink-Select-CONFIG_CPU_MIPSR2_IRQ_VI-on-MT762.patch
 cifs-check-ntwrk_buf_start-for-NULL-before-dereferen.patch
-f2fs-fix-use-after-free-issue-when-accessing-sbi-sta.patch
 um-Avoid-marking-pages-with-changed-protection.patch
 niu-fix-missing-checks-of-niu_pci_eeprom_read.patch
 f2fs-fix-sbi-extent_list-corruption-issue.patch

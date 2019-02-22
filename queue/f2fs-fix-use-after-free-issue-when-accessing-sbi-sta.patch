@@ -1,4 +1,4 @@
-From 60aa4d5536ab7fe32433ca1173bd9d6633851f27 Mon Sep 17 00:00:00 2001
+From 204b43360c005b0c644b8a93aa6e45d07499a307 Mon Sep 17 00:00:00 2001
 From: Sahitya Tummala <stummala@codeaurora.org>
 Date: Wed, 26 Dec 2018 11:20:29 +0530
 Subject: [PATCH] f2fs: fix use-after-free issue when accessing sbi->stat_info
@@ -32,10 +32,10 @@ Reviewed-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
 
 diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index 9b17e367aa8c..c46a1d4318d4 100644
+index b9694432c559..abad5c1efaae 100644
 --- a/fs/f2fs/super.c
 +++ b/fs/f2fs/super.c
-@@ -1058,9 +1058,6 @@ static void f2fs_put_super(struct super_block *sb)
+@@ -1015,9 +1015,6 @@ static void f2fs_put_super(struct super_block *sb)
  		f2fs_write_checkpoint(sbi, &cpc);
  	}
  
@@ -45,7 +45,7 @@ index 9b17e367aa8c..c46a1d4318d4 100644
  	/*
  	 * normally superblock is clean, so we need to release this.
  	 * In addition, EIO will skip do checkpoint, we need this as well.
-@@ -1080,6 +1077,12 @@ static void f2fs_put_super(struct super_block *sb)
+@@ -1033,6 +1030,12 @@ static void f2fs_put_super(struct super_block *sb)
  	iput(sbi->node_inode);
  	iput(sbi->meta_inode);
  
@@ -58,7 +58,7 @@ index 9b17e367aa8c..c46a1d4318d4 100644
  	/* destroy f2fs internal modules */
  	f2fs_destroy_node_manager(sbi);
  	f2fs_destroy_segment_manager(sbi);
-@@ -3256,30 +3259,30 @@ try_onemore:
+@@ -2922,24 +2925,24 @@ static int f2fs_fill_super(struct super_block *sb, void *data, int silent)
  
  	f2fs_build_gc_manager(sbi);
  
@@ -87,16 +87,9 @@ index 9b17e367aa8c..c46a1d4318d4 100644
 -		goto free_stats;
 +		goto free_node_inode;
  	}
- 	if (!S_ISDIR(root->i_mode) || !root->i_blocks ||
- 			!root->i_size || !root->i_nlink) {
+ 	if (!S_ISDIR(root->i_mode) || !root->i_blocks || !root->i_size) {
  		iput(root);
- 		err = -EINVAL;
--		goto free_stats;
-+		goto free_node_inode;
- 	}
- 
- 	sb->s_root = d_make_root(root); /* allocate root dentry */
-@@ -3403,12 +3406,12 @@ free_meta:
+@@ -3065,12 +3068,12 @@ static int f2fs_fill_super(struct super_block *sb, void *data, int silent)
  free_root_inode:
  	dput(sb->s_root);
  	sb->s_root = NULL;
