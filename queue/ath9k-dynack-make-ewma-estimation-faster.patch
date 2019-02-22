@@ -1,4 +1,4 @@
-From 0c60c490830a1a756c80f8de8d33d9c6359d4a36 Mon Sep 17 00:00:00 2001
+From 60cfdc2c2d4e4c58b0f09d8cb986019f50720b17 Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Fri, 2 Nov 2018 21:49:58 +0100
 Subject: [PATCH] ath9k: dynack: make ewma estimation faster
@@ -14,7 +14,7 @@ Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
 
 diff --git a/drivers/net/wireless/ath/ath9k/ath9k.h b/drivers/net/wireless/ath/ath9k/ath9k.h
-index 21ba20981a80..0fca44e91a71 100644
+index ef0de4f1312c..f7b02b2ef489 100644
 --- a/drivers/net/wireless/ath/ath9k/ath9k.h
 +++ b/drivers/net/wireless/ath/ath9k/ath9k.h
 @@ -272,7 +272,7 @@ struct ath_node {
@@ -27,7 +27,7 @@ index 21ba20981a80..0fca44e91a71 100644
  };
  
 diff --git a/drivers/net/wireless/ath/ath9k/dynack.c b/drivers/net/wireless/ath/ath9k/dynack.c
-index 5c3b32f4e61b..f112fa5b2eac 100644
+index cc0dc966c512..d2a7531ceafe 100644
 --- a/drivers/net/wireless/ath/ath9k/dynack.c
 +++ b/drivers/net/wireless/ath/ath9k/dynack.c
 @@ -29,9 +29,13 @@
@@ -82,9 +82,9 @@ index 5c3b32f4e61b..f112fa5b2eac 100644
 +			     struct ath_tx_status *ts,
 +			     struct ieee80211_sta *sta)
  {
+ 	u8 ridx;
  	struct ieee80211_hdr *hdr;
- 	struct ath_dynack *da = &ah->dynack;
-@@ -191,9 +198,16 @@ void ath_dynack_sample_tx_ts(struct ath_hw *ah, struct sk_buff *skb,
+@@ -190,9 +197,16 @@ void ath_dynack_sample_tx_ts(struct ath_hw *ah, struct sk_buff *skb,
  		    ieee80211_is_assoc_resp(hdr->frame_control) ||
  		    ieee80211_is_auth(hdr->frame_control)) {
  			ath_dbg(common, DYNACK, "late ack\n");
@@ -126,10 +126,10 @@ index 6d7bef976742..cf60224d40df 100644
  
  #endif /* DYNACK_H */
 diff --git a/drivers/net/wireless/ath/ath9k/xmit.c b/drivers/net/wireless/ath/ath9k/xmit.c
-index 25b3fc82d4ac..f448d5716639 100644
+index a249ee747dc9..a82ecd846264 100644
 --- a/drivers/net/wireless/ath/ath9k/xmit.c
 +++ b/drivers/net/wireless/ath/ath9k/xmit.c
-@@ -629,7 +629,7 @@ static void ath_tx_complete_aggr(struct ath_softc *sc, struct ath_txq *txq,
+@@ -621,7 +621,7 @@ static void ath_tx_complete_aggr(struct ath_softc *sc, struct ath_txq *txq,
  				if (bf == bf->bf_lastbf)
  					ath_dynack_sample_tx_ts(sc->sc_ah,
  								bf->bf_mpdu,
@@ -138,7 +138,7 @@ index 25b3fc82d4ac..f448d5716639 100644
  			}
  
  			ath_tx_complete_buf(sc, bf, txq, &bf_head, sta, ts,
-@@ -773,7 +773,8 @@ static void ath_tx_process_buffer(struct ath_softc *sc, struct ath_txq *txq,
+@@ -765,7 +765,8 @@ static void ath_tx_process_buffer(struct ath_softc *sc, struct ath_txq *txq,
  			memcpy(info->control.rates, bf->rates,
  			       sizeof(info->control.rates));
  			ath_tx_rc_status(sc, bf, ts, 1, txok ? 0 : 1, txok);
