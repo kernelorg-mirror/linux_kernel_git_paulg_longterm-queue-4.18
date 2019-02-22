@@ -1,4 +1,4 @@
-From e8c8b53ccaff568fef4c13a6ccaf08bf241aa01a Mon Sep 17 00:00:00 2001
+From ebbfc23b22f09da623beec9fba26078aa3446e0e Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Mon, 3 Dec 2018 22:14:04 -0800
 Subject: [PATCH] net/mlx5e: Force CHECKSUM_UNNECESSARY for short ethernet
@@ -28,11 +28,11 @@ Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-index 1d0bb5ff8c26..f86e4804e83e 100644
+index 7b97f2bb4484..963d1e61282c 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-@@ -732,6 +732,8 @@ static u8 get_ip_proto(struct sk_buff *skb, int network_depth, __be16 proto)
- 					    ((struct ipv6hdr *)ip_p)->nexthdr;
+@@ -702,6 +702,8 @@ static u32 mlx5e_get_fcs(const struct sk_buff *skb)
+ 	return __get_unaligned_cpu32(fcs_bytes);
  }
  
 +#define short_frame(size) ((size) <= ETH_ZLEN + ETH_FCS_LEN)
@@ -40,9 +40,9 @@ index 1d0bb5ff8c26..f86e4804e83e 100644
  static inline void mlx5e_handle_csum(struct net_device *netdev,
  				     struct mlx5_cqe64 *cqe,
  				     struct mlx5e_rq *rq,
-@@ -754,6 +756,17 @@ static inline void mlx5e_handle_csum(struct net_device *netdev,
- 	if (unlikely(test_bit(MLX5E_RQ_STATE_NO_CSUM_COMPLETE, &rq->state)))
- 		goto csum_unnecessary;
+@@ -720,6 +722,17 @@ static inline void mlx5e_handle_csum(struct net_device *netdev,
+ 		return;
+ 	}
  
 +	/* CQE csum doesn't cover padding octets in short ethernet
 +	 * frames. And the pad field is appended prior to calculating
@@ -55,9 +55,9 @@ index 1d0bb5ff8c26..f86e4804e83e 100644
 +	if (short_frame(skb->len))
 +		goto csum_unnecessary;
 +
- 	if (likely(is_last_ethertype_ip(skb, &network_depth, &proto))) {
- 		if (unlikely(get_ip_proto(skb, network_depth, proto) == IPPROTO_SCTP))
- 			goto csum_unnecessary;
+ 	if (likely(is_last_ethertype_ip(skb, &network_depth))) {
+ 		skb->ip_summed = CHECKSUM_COMPLETE;
+ 		skb->csum = csum_unfold((__force __sum16)cqe->check_sum);
 -- 
 2.7.4
 
