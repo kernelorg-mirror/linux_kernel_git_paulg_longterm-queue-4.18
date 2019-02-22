@@ -1,4 +1,4 @@
-From 602cae04c4864bb3487dfe4c2126c8d9e7e1614a Mon Sep 17 00:00:00 2001
+From 7d3dd2c46f5306e4afcffe19464b9d1fa8b34a34 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 19 Dec 2018 17:53:50 +0100
 Subject: [PATCH] perf/x86/intel: Delay memory deallocation until
@@ -52,19 +52,22 @@ Cc: <stable@vger.kernel.org>
 Fixes: a7e3ed1e47011 ("perf: Add support for supplementary event registers").
 Link: https://lkml.kernel.org/r/20181219165350.6s3jvyxbibpvlhtq@linutronix.de
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+[ He Zhe: Fixes conflict caused by missing disable_counter_freeze which is
+ introduced since v4.20 af3bdb991a5cb. ]
+Signed-off-by: He Zhe <zhe.he@windriver.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[PG: use 4.19.21 version for 4.18.x for reason listed above by He Zhe]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index 40e12cfc87f6..daafb893449b 100644
+index 71488745d8f2..9942797c5966 100644
 --- a/arch/x86/events/intel/core.c
 +++ b/arch/x86/events/intel/core.c
-@@ -3559,6 +3559,14 @@ static void free_excl_cntrs(int cpu)
+@@ -3435,6 +3435,11 @@ static void free_excl_cntrs(int cpu)
  
  static void intel_pmu_cpu_dying(int cpu)
  {
 +	fini_debug_store_on_cpu(cpu);
-+
-+	if (x86_pmu.counter_freezing)
-+		disable_counter_freeze();
 +}
 +
 +static void intel_pmu_cpu_dead(int cpu)
@@ -72,19 +75,16 @@ index 40e12cfc87f6..daafb893449b 100644
  	struct cpu_hw_events *cpuc = &per_cpu(cpu_hw_events, cpu);
  	struct intel_shared_regs *pc;
  
-@@ -3570,11 +3578,6 @@ static void intel_pmu_cpu_dying(int cpu)
+@@ -3446,8 +3451,6 @@ static void intel_pmu_cpu_dying(int cpu)
  	}
  
  	free_excl_cntrs(cpu);
 -
 -	fini_debug_store_on_cpu(cpu);
--
--	if (x86_pmu.counter_freezing)
--		disable_counter_freeze();
  }
  
  static void intel_pmu_sched_task(struct perf_event_context *ctx,
-@@ -3663,6 +3666,7 @@ static __initconst const struct x86_pmu core_pmu = {
+@@ -3536,6 +3539,7 @@ static __initconst const struct x86_pmu core_pmu = {
  	.cpu_prepare		= intel_pmu_cpu_prepare,
  	.cpu_starting		= intel_pmu_cpu_starting,
  	.cpu_dying		= intel_pmu_cpu_dying,
@@ -92,7 +92,7 @@ index 40e12cfc87f6..daafb893449b 100644
  };
  
  static struct attribute *intel_pmu_attrs[];
-@@ -3703,6 +3707,8 @@ static __initconst const struct x86_pmu intel_pmu = {
+@@ -3576,6 +3580,8 @@ static __initconst const struct x86_pmu intel_pmu = {
  	.cpu_prepare		= intel_pmu_cpu_prepare,
  	.cpu_starting		= intel_pmu_cpu_starting,
  	.cpu_dying		= intel_pmu_cpu_dying,
