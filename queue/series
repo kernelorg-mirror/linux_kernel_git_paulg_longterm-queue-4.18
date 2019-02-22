@@ -273,3 +273,5 @@ serial-8250_pci-Make-PCI-class-test-non-fatal.patch
 perf-x86-intel-Delay-memory-deallocation-until-x86_p.patch
 ath9k-dynack-make-ewma-estimation-faster.patch
 ath9k-dynack-check-da-enabled-first-in-sampling-rout.patch
+
+Linux-4.18.29.patch
