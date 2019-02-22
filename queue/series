@@ -236,7 +236,6 @@ net-dsa-slave-Don-t-propagate-flag-changes-on-down-s.patch
 net-mlx5e-Force-CHECKSUM_UNNECESSARY-for-short-ether.patch
 net-systemport-Fix-WoL-with-password-after-deep-slee.patch
 rxrpc-bad-unlock-balance-in-rxrpc_recvmsg.patch
-sctp-check-and-update-stream-out_curr-when-allocatin.patch
 sctp-walk-the-list-of-asoc-safely.patch
 skge-potential-memory-corruption-in-skge_get_regs.patch
 ALSA-compress-Fix-stop-handling-on-compressed-captur.patch
