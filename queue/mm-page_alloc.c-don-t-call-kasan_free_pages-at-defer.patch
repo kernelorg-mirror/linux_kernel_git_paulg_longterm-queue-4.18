@@ -1,4 +1,4 @@
-From 3c0c12cc8f00ca5f81acb010023b8eb13e9a7004 Mon Sep 17 00:00:00 2001
+From 683cc2d4f5cbc969dae92458819fa4075ece2651 Mon Sep 17 00:00:00 2001
 From: Waiman Long <longman@redhat.com>
 Date: Fri, 28 Dec 2018 00:38:51 -0800
 Subject: [PATCH] mm/page_alloc.c: don't call kasan_free_pages() at deferred
@@ -62,7 +62,7 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index cd1c9d32ef9a..2cd1f9bb1b52 100644
+index 478317ecf0c2..ed4e7d87948c 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
 @@ -294,6 +294,32 @@ EXPORT_SYMBOL(nr_online_nodes);
@@ -98,8 +98,8 @@ index cd1c9d32ef9a..2cd1f9bb1b52 100644
  /* Returns true if the struct page for the pfn is uninitialised */
  static inline bool __meminit early_page_uninitialised(unsigned long pfn)
  {
-@@ -340,6 +366,8 @@ defer_init(int nid, unsigned long pfn, unsigned long end_pfn)
- 	return false;
+@@ -326,6 +352,8 @@ static inline bool update_defer_init(pg_data_t *pgdat,
+ 	return true;
  }
  #else
 +#define kasan_free_nondeferred_pages(p, o)	kasan_free_pages(p, o)
@@ -107,7 +107,7 @@ index cd1c9d32ef9a..2cd1f9bb1b52 100644
  static inline bool early_page_uninitialised(unsigned long pfn)
  {
  	return false;
-@@ -1043,7 +1071,7 @@ static __always_inline bool free_pages_prepare(struct page *page,
+@@ -1030,7 +1058,7 @@ static __always_inline bool free_pages_prepare(struct page *page,
  	arch_free_page(page, order);
  	kernel_poison_pages(page, 1 << order, 0);
  	kernel_map_pages(page, 1 << order, 0);
@@ -116,7 +116,7 @@ index cd1c9d32ef9a..2cd1f9bb1b52 100644
  
  	return true;
  }
-@@ -1613,13 +1641,6 @@ static int __init deferred_init_memmap(void *data)
+@@ -1594,13 +1622,6 @@ static int __init deferred_init_memmap(void *data)
  }
  
  /*
