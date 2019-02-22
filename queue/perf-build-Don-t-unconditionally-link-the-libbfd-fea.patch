@@ -1,4 +1,4 @@
-From 14541b1e7e723859ff2c75c6fc10cdbbec6b8c34 Mon Sep 17 00:00:00 2001
+From 41b473ba3171d8118912bf946e57c4f2276cc82a Mon Sep 17 00:00:00 2001
 From: Stanislav Fomichev <sdf@google.com>
 Date: Thu, 15 Nov 2018 16:32:01 -0800
 Subject: [PATCH] perf build: Don't unconditionally link the libbfd feature
@@ -40,10 +40,10 @@ Link: http://lkml.kernel.org/r/4dfc634cfcfb236883971b5107cf3c28ec8a31be.15423282
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 
 diff --git a/tools/build/Makefile.feature b/tools/build/Makefile.feature
-index d47b8f73e2e7..5467c6bf9ceb 100644
+index 5b6dda3b1ca8..11f7e755363b 100644
 --- a/tools/build/Makefile.feature
 +++ b/tools/build/Makefile.feature
-@@ -82,8 +82,8 @@ FEATURE_TESTS_EXTRA :=                  \
+@@ -78,8 +78,8 @@ FEATURE_TESTS_EXTRA :=                  \
           cplus-demangle                 \
           hello                          \
           libbabeltrace                  \
@@ -55,13 +55,13 @@ index d47b8f73e2e7..5467c6bf9ceb 100644
           libunwind-debug-frame-arm      \
           libunwind-debug-frame-aarch64  \
 diff --git a/tools/build/feature/Makefile b/tools/build/feature/Makefile
-index 2dbcc0d00f52..7ceb4441b627 100644
+index dac9563b5470..d9cc6ba6ce97 100644
 --- a/tools/build/feature/Makefile
 +++ b/tools/build/feature/Makefile
-@@ -17,8 +17,8 @@ FILES=                                          \
+@@ -14,8 +14,8 @@ FILES=                                          \
+          test-libaudit.bin                      \
           test-libbfd.bin                        \
           test-disassembler-four-args.bin        \
-          test-reallocarray.bin			\
 -         test-liberty.bin                       \
 -         test-liberty-z.bin                     \
 +         test-libbfd-liberty.bin                \
@@ -69,7 +69,7 @@ index 2dbcc0d00f52..7ceb4441b627 100644
           test-cplus-demangle.bin                \
           test-libelf.bin                        \
           test-libelf-getphdrnum.bin             \
-@@ -210,7 +210,7 @@ $(OUTPUT)test-libpython-version.bin:
+@@ -199,15 +199,15 @@ $(OUTPUT)test-libpython-version.bin:
  	$(BUILD)
  
  $(OUTPUT)test-libbfd.bin:
@@ -78,9 +78,6 @@ index 2dbcc0d00f52..7ceb4441b627 100644
  
  $(OUTPUT)test-disassembler-four-args.bin:
  	$(BUILD) -DPACKAGE='"perf"' -lbfd -lopcodes
-@@ -218,10 +218,10 @@ $(OUTPUT)test-disassembler-four-args.bin:
- $(OUTPUT)test-reallocarray.bin:
- 	$(BUILD)
  
 -$(OUTPUT)test-liberty.bin:
 +$(OUTPUT)test-libbfd-liberty.bin:
@@ -92,10 +89,10 @@ index 2dbcc0d00f52..7ceb4441b627 100644
  
  $(OUTPUT)test-cplus-demangle.bin:
 diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
-index 07c1857c3d7a..b441c88cafa1 100644
+index bc993119c9d4..d48522eaac53 100644
 --- a/tools/perf/Makefile.config
 +++ b/tools/perf/Makefile.config
-@@ -702,18 +702,20 @@ endif
+@@ -686,18 +686,20 @@ endif
  
  ifeq ($(feature-libbfd), 1)
    EXTLIBS += -lbfd
@@ -123,7 +120,7 @@ index 07c1857c3d7a..b441c88cafa1 100644
      endif
    endif
  endif
-@@ -723,24 +725,24 @@ ifdef NO_DEMANGLE
+@@ -707,24 +709,24 @@ ifdef NO_DEMANGLE
  else
    ifdef HAVE_CPLUS_DEMANGLE_SUPPORT
      EXTLIBS += -liberty
