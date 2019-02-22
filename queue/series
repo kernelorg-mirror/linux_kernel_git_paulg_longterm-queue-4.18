@@ -218,7 +218,6 @@ exec-load_script-don-t-blindly-truncate-shebang-stri.patch
 kernel-kcov.c-mark-write_comp_data-as-notrace.patch
 scripts-gdb-fix-lx-version-string-output.patch
 xfs-Fix-xqmstats-offsets-in-proc-fs-xfs-xqmstat.patch
-xfs-cancel-COW-blocks-before-swapext.patch
 xfs-Fix-error-code-in-xfs_ioc_getbmap.patch
 xfs-fix-shared-extent-data-corruption-due-to-missing.patch
 xfs-fix-transient-reference-count-error-in-xfs_buf_r.patch
