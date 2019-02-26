@@ -1,4 +1,4 @@
-From 964f4843a455d2ffb199512b08be8d5f077c4cac Mon Sep 17 00:00:00 2001
+From 46273a031f3ee5902f105ea1ff25c20e4ed48020 Mon Sep 17 00:00:00 2001
 From: Wei Wang <wvw@google.com>
 Date: Wed, 7 Nov 2018 14:36:11 -0800
 Subject: [PATCH] Thermal: do not clear passive state during system sleep
@@ -21,9 +21,10 @@ afterwards.
 Reported-by: Kame Wang <kamewang@google.com>
 Signed-off-by: Wei Wang <wvw@google.com>
 Signed-off-by: Zhang Rui <rui.zhang@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thermal/thermal_core.c b/drivers/thermal/thermal_core.c
-index 39fc8124741c..6590bb5cb688 100644
+index 441778100887..bf9721fc2824 100644
 --- a/drivers/thermal/thermal_core.c
 +++ b/drivers/thermal/thermal_core.c
 @@ -451,16 +451,20 @@ static void update_temperature(struct thermal_zone_device *tz)

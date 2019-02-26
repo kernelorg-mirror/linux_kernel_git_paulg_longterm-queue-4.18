@@ -1,4 +1,4 @@
-From 0a6a40c2a8c184a2fb467efacfb1cd338d719e0b Mon Sep 17 00:00:00 2001
+From f61f28d70572ff7487e1daaec5915e07ed1e1902 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Wed, 17 Oct 2018 21:37:58 -0700
 Subject: [PATCH] crypto: aes_ti - disable interrupts while accessing S-box
@@ -24,12 +24,13 @@ software.  But it's valuable to make such attacks more difficult.
 Reviewed-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/Kconfig b/crypto/Kconfig
-index f7a235db56aa..752005201013 100644
+index 59e32623a7ce..0fb9586766a7 100644
 --- a/crypto/Kconfig
 +++ b/crypto/Kconfig
-@@ -1006,7 +1006,8 @@ config CRYPTO_AES_TI
+@@ -1056,7 +1056,8 @@ config CRYPTO_AES_TI
  	  8 for decryption), this implementation only uses just two S-boxes of
  	  256 bytes each, and attempts to eliminate data dependent latencies by
  	  prefetching the entire table into the cache at the start of each

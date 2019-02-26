@@ -1,4 +1,4 @@
-From 397bd9211fe014b347ca8f95a8f4e1017bac1aeb Mon Sep 17 00:00:00 2001
+From 40844788ae6833a053a14369d1967483a97f4f69 Mon Sep 17 00:00:00 2001
 From: Andy Duan <fugang.duan@nxp.com>
 Date: Tue, 16 Oct 2018 07:32:22 +0000
 Subject: [PATCH] serial: fsl_lpuart: clear parity enable bit when disable
@@ -18,12 +18,13 @@ Signed-off-by: Andy Duan <fugang.duan@nxp.com>
 Reviewed-by: Fabio Estevam <festevam@gmail.com>
 Acked-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/fsl_lpuart.c b/drivers/tty/serial/fsl_lpuart.c
-index cabae83d43ab..241a48e5052c 100644
+index 3f8d1274fc85..7d030c2e42ff 100644
 --- a/drivers/tty/serial/fsl_lpuart.c
 +++ b/drivers/tty/serial/fsl_lpuart.c
-@@ -1479,6 +1479,8 @@ lpuart_set_termios(struct uart_port *port, struct ktermios *termios,
+@@ -1477,6 +1477,8 @@ lpuart_set_termios(struct uart_port *port, struct ktermios *termios,
  			else
  				cr1 &= ~UARTCR1_PT;
  		}
@@ -32,7 +33,7 @@ index cabae83d43ab..241a48e5052c 100644
  	}
  
  	/* ask the core to calculate the divisor */
-@@ -1690,6 +1692,8 @@ lpuart32_set_termios(struct uart_port *port, struct ktermios *termios,
+@@ -1688,6 +1690,8 @@ lpuart32_set_termios(struct uart_port *port, struct ktermios *termios,
  			else
  				ctrl &= ~UARTCTRL_PT;
  		}

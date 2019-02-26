@@ -1,4 +1,4 @@
-From 6460d32014717686d3b7963595950ba2c6d1bb5e Mon Sep 17 00:00:00 2001
+From b70eeae148c4672b5aae55f2accb544125565acf Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Wed, 7 Nov 2018 23:06:15 +0000
 Subject: [PATCH] arm64: io: Ensure calls to delay routines are ordered against
@@ -33,12 +33,13 @@ can not be executed until the readX() has returned its result.
 Cc: Benjamin Herrenschmidt <benh@kernel.crashing.org>
 Cc: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/include/asm/io.h b/arch/arm64/include/asm/io.h
-index 9f8b915af3a7..d42d00d8d5b6 100644
+index 35b2e50f17fb..b2bc7dbc1fa6 100644
 --- a/arch/arm64/include/asm/io.h
 +++ b/arch/arm64/include/asm/io.h
-@@ -104,7 +104,22 @@ static inline u64 __raw_readq(const volatile void __iomem *addr)
+@@ -106,7 +106,22 @@ static inline u64 __raw_readq(const volatile void __iomem *addr)
  }
  
  /* IO barriers */
@@ -62,7 +63,7 @@ index 9f8b915af3a7..d42d00d8d5b6 100644
  #define __iowmb()		wmb()
  
  #define mmiowb()		do { } while (0)
-@@ -129,10 +144,10 @@ static inline u64 __raw_readq(const volatile void __iomem *addr)
+@@ -131,10 +146,10 @@ static inline u64 __raw_readq(const volatile void __iomem *addr)
   * following Normal memory access. Writes are ordered relative to any prior
   * Normal memory access.
   */
@@ -77,7 +78,7 @@ index 9f8b915af3a7..d42d00d8d5b6 100644
  
  #define writeb(v,c)		({ __iowmb(); writeb_relaxed((v),(c)); })
  #define writew(v,c)		({ __iowmb(); writew_relaxed((v),(c)); })
-@@ -183,9 +198,9 @@ extern void __iomem *ioremap_cache(phys_addr_t phys_addr, size_t size);
+@@ -185,9 +200,9 @@ extern void __iomem *ioremap_cache(phys_addr_t phys_addr, size_t size);
  /*
   * io{read,write}{16,32,64}be() macros
   */

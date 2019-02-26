@@ -1,4 +1,4 @@
-From a53469a68eb886e84dd8b69a1458a623d3591793 Mon Sep 17 00:00:00 2001
+From a8a988a3104f7c74d0948d9930eca22797d5ec40 Mon Sep 17 00:00:00 2001
 From: Bin Liu <b-liu@ti.com>
 Date: Wed, 16 Jan 2019 11:54:07 -0600
 Subject: [PATCH] usb: phy: am335x: fix race condition in _probe
@@ -14,6 +14,7 @@ Fixes: 2fc711d76352 ("usb: phy: am335x: Enable USB remote wakeup using PHY wakeu
 Cc: stable@vger.kernel.org # v3.18+
 Signed-off-by: Bin Liu <b-liu@ti.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/phy/phy-am335x.c b/drivers/usb/phy/phy-am335x.c
 index 27bdb7222527..f5f0568d8533 100644

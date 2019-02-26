@@ -1,4 +1,4 @@
-From b413b1abeb21b4a152c0bf8d1379efa30759b6e3 Mon Sep 17 00:00:00 2001
+From 142995e45e3789f4669119284c757f227910ce07 Mon Sep 17 00:00:00 2001
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Date: Wed, 21 Nov 2018 15:43:37 +0200
 Subject: [PATCH] ACPI: SPCR: Consider baud rate 0 as preconfigured state
@@ -13,6 +13,7 @@ Assume firmware or bootloader configures console correctly.
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Reviewed-by: Prarit Bhargava <prarit@redhat.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/spcr.c b/drivers/acpi/spcr.c
 index 9d52743080a4..c336784d0bcb 100644

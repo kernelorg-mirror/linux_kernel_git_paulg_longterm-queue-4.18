@@ -1,4 +1,4 @@
-From d43aaf1685aa471f0593685c9f54d53e3af3cf3f Mon Sep 17 00:00:00 2001
+From 48a5c9a65461918165f6bb1ee56a88cad88b74a1 Mon Sep 17 00:00:00 2001
 From: Dave Chinner <dchinner@redhat.com>
 Date: Mon, 19 Nov 2018 13:31:08 -0800
 Subject: [PATCH] xfs: fix transient reference count error in
@@ -26,12 +26,13 @@ Signed-off-by: Dave Chinner <dchinner@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/xfs_buf_item.c b/fs/xfs/xfs_buf_item.c
-index 12d8455bfbb2..010db5f8fb00 100644
+index 1c9d1398980b..7ad967fa2373 100644
 --- a/fs/xfs/xfs_buf_item.c
 +++ b/fs/xfs/xfs_buf_item.c
-@@ -1233,9 +1233,23 @@ xfs_buf_iodone(
+@@ -1224,9 +1224,23 @@ xfs_buf_iodone(
  }
  
  /*
@@ -57,7 +58,7 @@ index 12d8455bfbb2..010db5f8fb00 100644
   */
  bool
  xfs_buf_resubmit_failed_buffers(
-@@ -1243,16 +1257,16 @@ xfs_buf_resubmit_failed_buffers(
+@@ -1234,16 +1248,16 @@ xfs_buf_resubmit_failed_buffers(
  	struct list_head	*buffer_list)
  {
  	struct xfs_log_item	*lip;

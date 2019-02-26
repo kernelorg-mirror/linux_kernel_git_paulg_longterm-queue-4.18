@@ -1,4 +1,4 @@
-From 5d8678365c90b9ce1fd2243ff5ea562609f6cec1 Mon Sep 17 00:00:00 2001
+From 7bd9760546844c1de6c376bc1536f9e72de4ac7f Mon Sep 17 00:00:00 2001
 From: Miroslav Lichvar <mlichvar@redhat.com>
 Date: Mon, 3 Dec 2018 13:59:41 +0100
 Subject: [PATCH] mlx5: update timecounter at least twice per counter overflow
@@ -23,12 +23,13 @@ Cc: Ariel Levkovich <lariel@mellanox.com>
 Cc: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: Miroslav Lichvar <mlichvar@redhat.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/clock.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/clock.c
-index d27c239e7d6c..53f021df4934 100644
+index 3f767cde4c1d..54f1a40a68ed 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/lib/clock.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/clock.c
-@@ -517,14 +517,14 @@ void mlx5_init_clock(struct mlx5_core_dev *mdev)
+@@ -511,14 +511,14 @@ void mlx5_init_clock(struct mlx5_core_dev *mdev)
  			 ktime_to_ns(ktime_get_real()));
  
  	/* Calculate period in seconds to call the overflow watchdog - to make

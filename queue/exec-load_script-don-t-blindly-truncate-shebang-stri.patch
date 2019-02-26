@@ -1,4 +1,4 @@
-From 8099b047ecc431518b9bb6bdbba3549bbecdc343 Mon Sep 17 00:00:00 2001
+From 9706a2be4bc2ec43d7a7e903b693b0b1957f2441 Mon Sep 17 00:00:00 2001
 From: Oleg Nesterov <oleg@redhat.com>
 Date: Thu, 3 Jan 2019 15:28:07 -0800
 Subject: [PATCH] exec: load_script: don't blindly truncate shebang string
@@ -22,6 +22,7 @@ Cc: Ben Woodard <woodard@redhat.com>
 Cc: "Eric W. Biederman" <ebiederm@xmission.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/binfmt_script.c b/fs/binfmt_script.c
 index 7cde3f46ad26..d0078cbb718b 100644

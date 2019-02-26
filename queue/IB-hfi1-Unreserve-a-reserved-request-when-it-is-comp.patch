@@ -1,4 +1,4 @@
-From ca95f802ef5139722acc8d30aeaab6fe5bbe939e Mon Sep 17 00:00:00 2001
+From b2b4438d05042869e395566bfdc47357452df609 Mon Sep 17 00:00:00 2001
 From: Kaike Wan <kaike.wan@intel.com>
 Date: Wed, 28 Nov 2018 10:22:09 -0800
 Subject: [PATCH] IB/hfi1: Unreserve a reserved request when it is completed
@@ -16,9 +16,10 @@ Reviewed-by: Mike Marciniszyn <mike.marciniszyn@intel.com>
 Signed-off-by: Kaike Wan <kaike.wan@intel.com>
 Signed-off-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/hfi1/rc.c b/drivers/infiniband/hw/hfi1/rc.c
-index a677f5a53360..be603f35d7e4 100644
+index f15c93102081..5e9d1fa5e904 100644
 --- a/drivers/infiniband/hw/hfi1/rc.c
 +++ b/drivers/infiniband/hw/hfi1/rc.c
 @@ -1157,6 +1157,7 @@ void hfi1_rc_send_complete(struct rvt_qp *qp, struct hfi1_opa_header *opah)

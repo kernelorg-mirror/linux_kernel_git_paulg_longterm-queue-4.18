@@ -1,4 +1,4 @@
-From aad172b017617994343e36d8659c69e14cd694fd Mon Sep 17 00:00:00 2001
+From b635ec826fec4d61fda5238a11ddda5331e2be40 Mon Sep 17 00:00:00 2001
 From: Nicholas Mc Guire <hofrat@osadl.org>
 Date: Thu, 22 Nov 2018 08:46:43 +0100
 Subject: [PATCH] iio: adc: meson-saradc: check for devm_kasprintf failure
@@ -15,12 +15,13 @@ Fixes: 3adbf3427330 ("iio: adc: add a driver for the SAR ADC found in Amlogic Me
 Acked-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Tested-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/adc/meson_saradc.c b/drivers/iio/adc/meson_saradc.c
-index 26011254ffbc..6155d26091eb 100644
+index 2948909f3ee3..23f2c7f641ca 100644
 --- a/drivers/iio/adc/meson_saradc.c
 +++ b/drivers/iio/adc/meson_saradc.c
-@@ -658,6 +658,9 @@ static int meson_sar_adc_clk_init(struct iio_dev *indio_dev,
+@@ -589,6 +589,9 @@ static int meson_sar_adc_clk_init(struct iio_dev *indio_dev,
  
  	init.name = devm_kasprintf(&indio_dev->dev, GFP_KERNEL, "%pOF#adc_div",
  				   indio_dev->dev.of_node);
@@ -30,7 +31,7 @@ index 26011254ffbc..6155d26091eb 100644
  	init.flags = 0;
  	init.ops = &clk_divider_ops;
  	clk_parents[0] = __clk_get_name(priv->clkin);
-@@ -677,6 +680,9 @@ static int meson_sar_adc_clk_init(struct iio_dev *indio_dev,
+@@ -608,6 +611,9 @@ static int meson_sar_adc_clk_init(struct iio_dev *indio_dev,
  
  	init.name = devm_kasprintf(&indio_dev->dev, GFP_KERNEL, "%pOF#adc_en",
  				   indio_dev->dev.of_node);

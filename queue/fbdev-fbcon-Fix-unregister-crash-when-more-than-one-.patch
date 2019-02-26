@@ -1,4 +1,4 @@
-From 2122b40580dd9d0620398739c773d07a7b7939d0 Mon Sep 17 00:00:00 2001
+From 14e897eb8cd043e17585308654ab202fc25bbb95 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Noralf=20Tr=C3=B8nnes?= <noralf@tronnes.org>
 Date: Thu, 20 Dec 2018 19:13:09 +0100
 Subject: [PATCH] fbdev: fbcon: Fix unregister crash when more than one
@@ -62,12 +62,13 @@ Signed-off-by: Noralf Trønnes <noralf@tronnes.org>
 Reviewed-by: Mikulas Patocka <mpatocka@redhat.com>
 Acked-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/core/fbcon.c b/drivers/video/fbdev/core/fbcon.c
-index 8958ccc8b1ac..8976190b6c1f 100644
+index c910e74d46ff..816c31ac037e 100644
 --- a/drivers/video/fbdev/core/fbcon.c
 +++ b/drivers/video/fbdev/core/fbcon.c
-@@ -3064,7 +3064,7 @@ static int fbcon_fb_unbind(int idx)
+@@ -3050,7 +3050,7 @@ static int fbcon_fb_unbind(int idx)
  	for (i = first_fb_vc; i <= last_fb_vc; i++) {
  		if (con2fb_map[i] != idx &&
  		    con2fb_map[i] != -1) {

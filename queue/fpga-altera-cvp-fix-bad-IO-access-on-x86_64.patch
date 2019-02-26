@@ -1,4 +1,4 @@
-From 6a38a50cb5a8ba2c79c46204529f42ab6d396d32 Mon Sep 17 00:00:00 2001
+From 8fd3078056e1fcdcda853cc78b4a1002fb497cbf Mon Sep 17 00:00:00 2001
 From: Anatolij Gustschin <agust@denx.de>
 Date: Wed, 7 Nov 2018 11:51:45 -0600
 Subject: [PATCH] fpga: altera-cvp: fix 'bad IO access' on x86_64
@@ -13,6 +13,7 @@ On x86_64, passing NULL address to pci_iounmap() generates
 Signed-off-by: Anatolij Gustschin <agust@denx.de>
 Acked-by: Alan Tull <atull@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/fpga/altera-cvp.c b/drivers/fpga/altera-cvp.c
 index 1f4c26b4794a..7a42c194b944 100644

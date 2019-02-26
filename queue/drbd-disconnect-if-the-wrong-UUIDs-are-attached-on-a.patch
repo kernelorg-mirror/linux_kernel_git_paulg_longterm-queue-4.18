@@ -1,4 +1,4 @@
-From b17b59602b6dcf8f97a7dc7bc489a48388d7063a Mon Sep 17 00:00:00 2001
+From 087261739b11f6269ffff4a651f5605ace779462 Mon Sep 17 00:00:00 2001
 From: Lars Ellenberg <lars.ellenberg@linbit.com>
 Date: Thu, 20 Dec 2018 17:23:32 +0100
 Subject: [PATCH] drbd: disconnect, if the wrong UUIDs are attached on a
@@ -24,12 +24,13 @@ attached to the "wrong" dataset.
 
 Signed-off-by: Lars Ellenberg <lars.ellenberg@linbit.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
-index fbf30fe45862..0a9f3c65f70a 100644
+index b07369bf7afc..a3d9852d520b 100644
 --- a/drivers/block/drbd/drbd_receiver.c
 +++ b/drivers/block/drbd/drbd_receiver.c
-@@ -4170,7 +4170,7 @@ static int receive_uuids(struct drbd_connection *connection, struct packet_info
+@@ -4140,7 +4140,7 @@ static int receive_uuids(struct drbd_connection *connection, struct packet_info
  	kfree(device->p_uuid);
  	device->p_uuid = p_uuid;
  

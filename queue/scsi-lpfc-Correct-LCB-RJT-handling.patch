@@ -1,4 +1,4 @@
-From b114d9009d386276bfc3352289fc235781ae3353 Mon Sep 17 00:00:00 2001
+From b4aed1648499e4fa23c50bb2c35a357579ba21de Mon Sep 17 00:00:00 2001
 From: James Smart <jsmart2021@gmail.com>
 Date: Tue, 23 Oct 2018 13:41:07 -0700
 Subject: [PATCH] scsi: lpfc: Correct LCB RJT handling
@@ -13,12 +13,13 @@ Signed-off-by: Dick Kennedy <dick.kennedy@broadcom.com>
 Signed-off-by: James Smart <jsmart2021@gmail.com>
 Reviewed-by: Hannes Reinecke <hare@suse.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
-index 25625c03a5b3..832e5e00c1c9 100644
+index 6d84a10fef07..23e2729c3afe 100644
 --- a/drivers/scsi/lpfc/lpfc_els.c
 +++ b/drivers/scsi/lpfc/lpfc_els.c
-@@ -5776,6 +5776,9 @@ error:
+@@ -5697,6 +5697,9 @@ lpfc_els_lcb_rsp(struct lpfc_hba *phba, LPFC_MBOXQ_t *pmb)
  	stat = (struct ls_rjt *)(pcmd + sizeof(uint32_t));
  	stat->un.b.lsRjtRsnCode = LSRJT_UNABLE_TPC;
  

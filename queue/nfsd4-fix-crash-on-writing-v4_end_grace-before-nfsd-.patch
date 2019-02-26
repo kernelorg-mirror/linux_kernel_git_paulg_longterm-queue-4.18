@@ -1,4 +1,4 @@
-From 62a063b8e7d1db684db3f207261a466fa3194e72 Mon Sep 17 00:00:00 2001
+From df36687e8da8725c24dd78687a3b2c1cecb53ca8 Mon Sep 17 00:00:00 2001
 From: "J. Bruce Fields" <bfields@redhat.com>
 Date: Tue, 27 Nov 2018 15:54:17 -0500
 Subject: [PATCH] nfsd4: fix crash on writing v4_end_grace before nfsd startup
@@ -17,9 +17,10 @@ Check that nfsd has been started before trying to end the grace period.
 
 Reported-by: Anatoly Trosinenko <anatoly.trosinenko@gmail.com>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfsd/nfsctl.c b/fs/nfsd/nfsctl.c
-index 6384c9b94898..b33f9785b756 100644
+index d107b4426f7e..ff5f2341b4cd 100644
 --- a/fs/nfsd/nfsctl.c
 +++ b/fs/nfsd/nfsctl.c
 @@ -1126,6 +1126,8 @@ static ssize_t write_v4_end_grace(struct file *file, char *buf, size_t size)

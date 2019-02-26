@@ -1,4 +1,4 @@
-From 9e6aea22802b5684c7e1d69822aeb0844dd01953 Mon Sep 17 00:00:00 2001
+From d3c826d3681e9a6015fd86b71a1fb36b56c987a9 Mon Sep 17 00:00:00 2001
 From: Larry Chen <lchen@suse.com>
 Date: Fri, 28 Dec 2018 00:32:46 -0800
 Subject: [PATCH] ocfs2: improve ocfs2 Makefile
@@ -29,6 +29,7 @@ Cc: Joseph Qi <jiangqi903@gmail.com>
 Cc: Changwei Ge <ge.changwei@h3c.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ocfs2/Makefile b/fs/ocfs2/Makefile
 index 99ee093182cb..cc9b32b9db7c 100644

@@ -1,4 +1,4 @@
-From 00670cb8a73b10b10d3c40f045c15411715e4465 Mon Sep 17 00:00:00 2001
+From cb91f6fd7485f6e479ce546c2217aaa3f7e52e24 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Wed, 6 Feb 2019 18:35:15 +0300
 Subject: [PATCH] net: dsa: Fix NULL checking in dsa_slave_set_eee()
@@ -13,12 +13,13 @@ Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Reviewed-by: Florian Fainelli <f.fainelli@gmail.com>
 Reviewed-by: Vivien Didelot <vivien.didelot@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/dsa/slave.c b/net/dsa/slave.c
-index b5e44825d173..a1c9fe155057 100644
+index 9864bcd3d317..14521f7e02f6 100644
 --- a/net/dsa/slave.c
 +++ b/net/dsa/slave.c
-@@ -642,7 +642,7 @@ static int dsa_slave_set_eee(struct net_device *dev, struct ethtool_eee *e)
+@@ -639,7 +639,7 @@ static int dsa_slave_set_eee(struct net_device *dev, struct ethtool_eee *e)
  	int ret;
  
  	/* Port's PHY and MAC both need to be EEE capable */
@@ -27,7 +28,7 @@ index b5e44825d173..a1c9fe155057 100644
  		return -ENODEV;
  
  	if (!ds->ops->set_mac_eee)
-@@ -662,7 +662,7 @@ static int dsa_slave_get_eee(struct net_device *dev, struct ethtool_eee *e)
+@@ -659,7 +659,7 @@ static int dsa_slave_get_eee(struct net_device *dev, struct ethtool_eee *e)
  	int ret;
  
  	/* Port's PHY and MAC both need to be EEE capable */

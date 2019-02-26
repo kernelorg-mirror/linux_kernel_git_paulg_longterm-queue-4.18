@@ -1,4 +1,4 @@
-From a9261d4125c97ce8624e9941b75dee1b43ad5df9 Mon Sep 17 00:00:00 2001
+From 97f30c6e9fe0155e7e97c226b459e6c2f6fe9e67 Mon Sep 17 00:00:00 2001
 From: Anand Jain <anand.jain@oracle.com>
 Date: Mon, 15 Oct 2018 10:45:17 +0800
 Subject: [PATCH] btrfs: harden agaist duplicate fsid on scanned devices
@@ -66,12 +66,13 @@ out of the system on to another system to change its fsid using the
 Signed-off-by: Anand Jain <anand.jain@oracle.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 29fc8a09dd2e..fc9a3d8f6238 100644
+index a737e6048840..ea481854f517 100644
 --- a/fs/btrfs/volumes.c
 +++ b/fs/btrfs/volumes.c
-@@ -857,6 +857,35 @@ static noinline struct btrfs_device *device_list_add(const char *path,
+@@ -853,6 +853,35 @@ static noinline struct btrfs_device *device_list_add(const char *path,
  			return ERR_PTR(-EEXIST);
  		}
  

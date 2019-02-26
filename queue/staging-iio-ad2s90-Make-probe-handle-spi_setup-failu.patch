@@ -1,4 +1,4 @@
-From b3a3eafeef769c6982e15f83631dcbf8d1794efb Mon Sep 17 00:00:00 2001
+From 130c1358075c31a2f39ea50dc11172dc57635e25 Mon Sep 17 00:00:00 2001
 From: Matheus Tavares <matheus.bernardino@usp.br>
 Date: Sat, 3 Nov 2018 19:49:44 -0300
 Subject: [PATCH] staging:iio:ad2s90: Make probe handle spi_setup failure
@@ -18,12 +18,13 @@ this whole block will be moved up in the function in the patch:
 
 Signed-off-by: Matheus Tavares <matheus.bernardino@usp.br>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/iio/resolver/ad2s90.c b/drivers/staging/iio/resolver/ad2s90.c
-index ba55de29ef36..4908c8a95fad 100644
+index 59586947a936..51cda9151412 100644
 --- a/drivers/staging/iio/resolver/ad2s90.c
 +++ b/drivers/staging/iio/resolver/ad2s90.c
-@@ -86,7 +86,12 @@ static int ad2s90_probe(struct spi_device *spi)
+@@ -85,7 +85,12 @@ static int ad2s90_probe(struct spi_device *spi)
  	/* need 600ns between CS and the first falling edge of SCLK */
  	spi->max_speed_hz = 830000;
  	spi->mode = SPI_MODE_3;

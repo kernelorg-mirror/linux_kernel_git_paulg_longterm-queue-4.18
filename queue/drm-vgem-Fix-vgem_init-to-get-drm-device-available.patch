@@ -1,4 +1,4 @@
-From d5c04dff24870ef07ce6453a3f4e1ffd9cf88d27 Mon Sep 17 00:00:00 2001
+From c79aca8c3f0d84cb71721b4838d90b4f8f332fa4 Mon Sep 17 00:00:00 2001
 From: Deepak Sharma <deepak.sharma@amd.com>
 Date: Tue, 23 Oct 2018 17:35:48 +0100
 Subject: [PATCH] drm/vgem: Fix vgem_init to get drm device available.
@@ -17,12 +17,13 @@ Reviewed-by: Sean Paul <seanpaul@chromium.org>
 Signed-off-by: Emil Velikov <emil.velikov@collabora.com>
 Reviewed-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181023163550.15211-1-emil.l.velikov@gmail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vgem/vgem_drv.c b/drivers/gpu/drm/vgem/vgem_drv.c
-index ec6af8b920da..f1f7ab9dcdbf 100644
+index 2524ff116f00..81c7ab10c083 100644
 --- a/drivers/gpu/drm/vgem/vgem_drv.c
 +++ b/drivers/gpu/drm/vgem/vgem_drv.c
-@@ -471,31 +471,31 @@ static int __init vgem_init(void)
+@@ -472,31 +472,31 @@ static int __init vgem_init(void)
  	if (!vgem_device)
  		return -ENOMEM;
  

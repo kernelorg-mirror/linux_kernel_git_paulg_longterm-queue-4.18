@@ -1,4 +1,4 @@
-From 341198eda723c8c1cddbb006a89ad9e362502ea2 Mon Sep 17 00:00:00 2001
+From 3dc321053972b3c72516939a8cdd3a6140f12e65 Mon Sep 17 00:00:00 2001
 From: Leonid Iziumtsev <leonid.iziumtsev@gmail.com>
 Date: Tue, 15 Jan 2019 17:15:23 +0000
 Subject: [PATCH] dmaengine: imx-dma: fix wrong callback invoke
@@ -29,12 +29,13 @@ That often lead to file system corruption.
 Signed-off-by: Leonid Iziumtsev <leonid.iziumtsev@gmail.com>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/imx-dma.c b/drivers/dma/imx-dma.c
-index c2fff3f6c9ca..4a09af3cd546 100644
+index 75b6ff0415ee..118d371a2a4a 100644
 --- a/drivers/dma/imx-dma.c
 +++ b/drivers/dma/imx-dma.c
-@@ -618,7 +618,7 @@ static void imxdma_tasklet(unsigned long data)
+@@ -617,7 +617,7 @@ static void imxdma_tasklet(unsigned long data)
  {
  	struct imxdma_channel *imxdmac = (void *)data;
  	struct imxdma_engine *imxdma = imxdmac->imxdma;
@@ -43,7 +44,7 @@ index c2fff3f6c9ca..4a09af3cd546 100644
  	unsigned long flags;
  
  	spin_lock_irqsave(&imxdma->lock, flags);
-@@ -648,10 +648,10 @@ static void imxdma_tasklet(unsigned long data)
+@@ -647,10 +647,10 @@ static void imxdma_tasklet(unsigned long data)
  	list_move_tail(imxdmac->ld_active.next, &imxdmac->ld_free);
  
  	if (!list_empty(&imxdmac->ld_queue)) {

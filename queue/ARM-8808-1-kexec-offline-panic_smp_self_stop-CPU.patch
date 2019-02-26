@@ -1,4 +1,4 @@
-From 82c08c3e7f171aa7f579b231d0abbc1d62e91974 Mon Sep 17 00:00:00 2001
+From 276870e160581d58633aca1cc70130d575ac2062 Mon Sep 17 00:00:00 2001
 From: Yufen Wang <wangyufen@huawei.com>
 Date: Fri, 2 Nov 2018 11:51:31 +0100
 Subject: [PATCH] ARM: 8808/1: kexec:offline panic_smp_self_stop CPU
@@ -27,6 +27,7 @@ and add set_cpu_online(smp_processor_id(), false).
 
 Signed-off-by: Yufen Wang <wangyufen@huawei.com>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/kernel/smp.c b/arch/arm/kernel/smp.c
 index 0978282d5fc2..f574a5e0d589 100644

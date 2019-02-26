@@ -1,4 +1,4 @@
-From 1a1fb985f2e2b85ec0d3dc2e519ee48389ec2434 Mon Sep 17 00:00:00 2001
+From 81b8d7e425b3f33f879879425af93039f79bcdf3 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 29 Jan 2019 23:15:12 +0100
 Subject: [PATCH] futex: Handle early deadlock return correctly
@@ -67,12 +67,13 @@ Cc: Stefan Liebler <stli@linux.ibm.com>
 Cc: Sebastian Sewior <bigeasy@linutronix.de>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/alpine.DEB.2.21.1901292311410.1950@nanos.tec.linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/futex.c b/kernel/futex.c
-index 5ec2473a3497..a0514e01c3eb 100644
+index e1ced8dc85dc..f66248b255b9 100644
 --- a/kernel/futex.c
 +++ b/kernel/futex.c
-@@ -2861,35 +2861,39 @@ retry_private:
+@@ -2850,35 +2850,39 @@ static int futex_lock_pi(u32 __user *uaddr, unsigned int flags,
  	 * and BUG when futex_unlock_pi() interleaves with this.
  	 *
  	 * Therefore acquire wait_lock while holding hb->lock, but drop the
@@ -122,7 +123,7 @@ index 5ec2473a3497..a0514e01c3eb 100644
  	 *
  	 * In particular; it is important that futex_unlock_pi() can not
  	 * observe this inconsistency.
-@@ -3013,6 +3017,10 @@ retry:
+@@ -3002,6 +3006,10 @@ static int futex_unlock_pi(u32 __user *uaddr, unsigned int flags)
  		 * there is no point where we hold neither; and therefore
  		 * wake_futex_pi() must observe a state consistent with what we
  		 * observed.
@@ -134,7 +135,7 @@ index 5ec2473a3497..a0514e01c3eb 100644
  		raw_spin_lock_irq(&pi_state->pi_mutex.wait_lock);
  		spin_unlock(&hb->lock);
 diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
-index 581edcc63c26..978d63a8261c 100644
+index 2823d4163a37..9562aaa2afdc 100644
 --- a/kernel/locking/rtmutex.c
 +++ b/kernel/locking/rtmutex.c
 @@ -1726,12 +1726,33 @@ void rt_mutex_proxy_unlock(struct rt_mutex *lock,

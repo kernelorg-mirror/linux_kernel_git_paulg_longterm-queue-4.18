@@ -1,4 +1,4 @@
-From 5ac93f808338f4dd465402e91869702eb87db241 Mon Sep 17 00:00:00 2001
+From c1f074243e6a0e2baea704b8c731d8ba1356dc1e Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Mon, 10 Dec 2018 16:49:54 -0700
 Subject: [PATCH] crypto: ux500 - Use proper enum in hash_set_dma_transfer
@@ -24,12 +24,13 @@ DMA_TO_DEVICE = DMA_MEM_TO_DEV = 1
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ux500/hash/hash_core.c b/drivers/crypto/ux500/hash/hash_core.c
-index 633321a8dd03..a0bb8a6eec3f 100644
+index 2d0a677bcc76..9313dcc11186 100644
 --- a/drivers/crypto/ux500/hash/hash_core.c
 +++ b/drivers/crypto/ux500/hash/hash_core.c
-@@ -166,7 +166,7 @@ static int hash_set_dma_transfer(struct hash_ctx *ctx, struct scatterlist *sg,
+@@ -165,7 +165,7 @@ static int hash_set_dma_transfer(struct hash_ctx *ctx, struct scatterlist *sg,
  		__func__);
  	desc = dmaengine_prep_slave_sg(channel,
  			ctx->device->dma.sg, ctx->device->dma.sg_len,

@@ -1,4 +1,4 @@
-From 738a05e673435afb986b53da43befd83ad87ec3b Mon Sep 17 00:00:00 2001
+From 938017ca0713e4fafbf9f0956ebd161a67ac5be5 Mon Sep 17 00:00:00 2001
 From: Linus Walleij <linus.walleij@linaro.org>
 Date: Thu, 17 May 2018 17:00:10 +0200
 Subject: [PATCH] ARM: dts: Fix up the D-Link DIR-685 MTD partition info
@@ -33,12 +33,13 @@ these starting with "RGCFG1" so we assume 0x1f8000-1fbfff is
 "rgdb" of 0x40000.
 
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/gemini-dlink-dir-685.dts b/arch/arm/boot/dts/gemini-dlink-dir-685.dts
-index 6f258b50eb44..502a361d1fe9 100644
+index fb5c954ab95a..f058eccb5ef8 100644
 --- a/arch/arm/boot/dts/gemini-dlink-dir-685.dts
 +++ b/arch/arm/boot/dts/gemini-dlink-dir-685.dts
-@@ -274,20 +274,16 @@
+@@ -180,20 +180,16 @@
  				read-only;
  			};
  			/*

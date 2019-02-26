@@ -1,4 +1,4 @@
-From b2d102bd0146d9eb1fa630ca0cd19a15ef2f74c8 Mon Sep 17 00:00:00 2001
+From 013f7db8458a383febe87f508c46b7a4920c70b5 Mon Sep 17 00:00:00 2001
 From: Zhizhou Zhang <zhizhouzhang@asrmicro.com>
 Date: Wed, 21 Nov 2018 11:01:43 +0800
 Subject: [PATCH] tee: optee: avoid possible double list_del()
@@ -25,6 +25,7 @@ or not.
 
 Signed-off-by: Zhizhou Zhang <zhizhouzhang@asrmicro.com>
 Signed-off-by: Jens Wiklander <jens.wiklander@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tee/optee/supp.c b/drivers/tee/optee/supp.c
 index df35fc01fd3e..43626e15703a 100644

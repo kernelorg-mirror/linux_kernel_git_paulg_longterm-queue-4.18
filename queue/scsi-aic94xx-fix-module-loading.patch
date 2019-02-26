@@ -1,4 +1,4 @@
-From 42caa0edabd6a0a392ec36a5f0943924e4954311 Mon Sep 17 00:00:00 2001
+From f4cb585b01264987533b3ec148d2c3d11710ffc2 Mon Sep 17 00:00:00 2001
 From: James Bottomley <James.Bottomley@HansenPartnership.com>
 Date: Wed, 30 Jan 2019 16:42:12 -0800
 Subject: [PATCH] scsi: aic94xx: fix module loading
@@ -19,12 +19,13 @@ Fixes: 702ed3be1b1b (PCI: Create revision file in sysfs)
 Cc: stable@vger.kernel.org
 Signed-off-by: James Bottomley <James.Bottomley@HansenPartnership.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/aic94xx/aic94xx_init.c b/drivers/scsi/aic94xx/aic94xx_init.c
-index f83f79b07b50..07efcb9b5b94 100644
+index 1391e5f35918..702da909cee5 100644
 --- a/drivers/scsi/aic94xx/aic94xx_init.c
 +++ b/drivers/scsi/aic94xx/aic94xx_init.c
-@@ -280,7 +280,7 @@ static ssize_t asd_show_dev_rev(struct device *dev,
+@@ -281,7 +281,7 @@ static ssize_t asd_show_dev_rev(struct device *dev,
  	return snprintf(buf, PAGE_SIZE, "%s\n",
  			asd_dev_rev[asd_ha->revision_id]);
  }
@@ -33,7 +34,7 @@ index f83f79b07b50..07efcb9b5b94 100644
  
  static ssize_t asd_show_dev_bios_build(struct device *dev,
  				       struct device_attribute *attr,char *buf)
-@@ -477,7 +477,7 @@ static int asd_create_dev_attrs(struct asd_ha_struct *asd_ha)
+@@ -478,7 +478,7 @@ static int asd_create_dev_attrs(struct asd_ha_struct *asd_ha)
  {
  	int err;
  
@@ -42,7 +43,7 @@ index f83f79b07b50..07efcb9b5b94 100644
  	if (err)
  		return err;
  
-@@ -499,13 +499,13 @@ err_update_bios:
+@@ -500,13 +500,13 @@ static int asd_create_dev_attrs(struct asd_ha_struct *asd_ha)
  err_biosb:
  	device_remove_file(&asd_ha->pcidev->dev, &dev_attr_bios_build);
  err_rev:

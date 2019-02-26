@@ -1,4 +1,4 @@
-From 3421fdd57b95e5b2f3ac7f45db94ec24ba1a787e Mon Sep 17 00:00:00 2001
+From f61425d9d3fbef6ef5d3af62eb7b9dc7d3375a2e Mon Sep 17 00:00:00 2001
 From: Tony Luck <tony.luck@intel.com>
 Date: Thu, 31 Jan 2019 16:33:41 -0800
 Subject: [PATCH] x86/MCE: Initialize mce.bank in the case of a fatal error in

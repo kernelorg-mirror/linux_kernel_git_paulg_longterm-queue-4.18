@@ -1,4 +1,4 @@
-From 12750d1647f118496f1da727146f255f5e44d500 Mon Sep 17 00:00:00 2001
+From 97be3c6edf85a5083e429887c5e281d4d4b87a46 Mon Sep 17 00:00:00 2001
 From: Eric Yang <Eric.Yang2@amd.com>
 Date: Thu, 22 Nov 2018 02:07:06 -0500
 Subject: [PATCH] drm/amd/display: fix YCbCr420 blank color
@@ -22,12 +22,13 @@ Signed-off-by: Eric Yang <Eric.Yang2@amd.com>
 Reviewed-by: Hugo Hu <Hugo.Hu@amd.com>
 Acked-by: Leo Li <sunpeng.li@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/dc/dce110/dce110_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/dce110/dce110_hw_sequencer.c
-index 6349ba7bec7c..4bf24758217f 100644
+index 1017eaa556bf..30925f17c54e 100644
 --- a/drivers/gpu/drm/amd/display/dc/dce110/dce110_hw_sequencer.c
 +++ b/drivers/gpu/drm/amd/display/dc/dce110/dce110_hw_sequencer.c
-@@ -1267,10 +1267,19 @@ static void program_scaler(const struct dc *dc,
+@@ -1224,10 +1224,19 @@ static void program_scaler(const struct dc *dc,
  		pipe_ctx->plane_res.scl_data.lb_params.depth,
  		&pipe_ctx->stream->bit_depth_params);
  
@@ -49,10 +50,10 @@ index 6349ba7bec7c..4bf24758217f 100644
  	pipe_ctx->plane_res.xfm->funcs->transform_set_scaler(pipe_ctx->plane_res.xfm,
  		&pipe_ctx->plane_res.scl_data);
 diff --git a/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c
-index 0bd33a713836..e917bdce477a 100644
+index 69729ed6a0eb..7b502cf076a9 100644
 --- a/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c
 +++ b/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c
-@@ -2159,6 +2159,15 @@ static void dcn10_blank_pixel_data(
+@@ -2075,6 +2075,15 @@ static void dcn10_blank_pixel_data(
  	color_space = stream->output_color_space;
  	color_space_to_black_color(dc, color_space, &black_color);
  

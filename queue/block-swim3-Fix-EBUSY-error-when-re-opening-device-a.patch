@@ -1,4 +1,4 @@
-From 296dcc40f2f2e402facf7cd26cf3f2c8f4b17d47 Mon Sep 17 00:00:00 2001
+From 353f42e35f8d06ed81d87b9cc5950d0e1f11ac80 Mon Sep 17 00:00:00 2001
 From: Finn Thain <fthain@telegraphics.com.au>
 Date: Mon, 31 Dec 2018 16:44:09 +1100
 Subject: [PATCH] block/swim3: Fix -EBUSY error when re-opening device after
@@ -16,12 +16,13 @@ Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: linuxppc-dev@lists.ozlabs.org
 Signed-off-by: Finn Thain <fthain@telegraphics.com.au>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/swim3.c b/drivers/block/swim3.c
-index ba1190f1276b..87ca8f207c7c 100644
+index 469541c1e51e..20907a0a043b 100644
 --- a/drivers/block/swim3.c
 +++ b/drivers/block/swim3.c
-@@ -995,7 +995,11 @@ static void floppy_release(struct gendisk *disk, fmode_t mode)
+@@ -1026,7 +1026,11 @@ static void floppy_release(struct gendisk *disk, fmode_t mode)
  	struct swim3 __iomem *sw = fs->swim3;
  
  	mutex_lock(&swim3_mutex);

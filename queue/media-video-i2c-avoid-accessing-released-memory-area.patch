@@ -1,4 +1,4 @@
-From c764da98a600a4b068d25c77164f092f159cecec Mon Sep 17 00:00:00 2001
+From 036f7b3618227e48f350220bdfc3c53ea4319d37 Mon Sep 17 00:00:00 2001
 From: Akinobu Mita <akinobu.mita@gmail.com>
 Date: Sat, 20 Oct 2018 10:26:23 -0400
 Subject: [PATCH] media: video-i2c: avoid accessing released memory area when
@@ -24,12 +24,13 @@ Signed-off-by: Akinobu Mita <akinobu.mita@gmail.com>
 Acked-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Hans Verkuil <hverkuil@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/video-i2c.c b/drivers/media/i2c/video-i2c.c
-index 4d49af86c15e..ec0758dca2fc 100644
+index 0b347cc19aa5..3ddbbfd1d33f 100644
 --- a/drivers/media/i2c/video-i2c.c
 +++ b/drivers/media/i2c/video-i2c.c
-@@ -510,7 +510,12 @@ static const struct v4l2_ioctl_ops video_i2c_ioctl_ops = {
+@@ -437,7 +437,12 @@ static const struct v4l2_ioctl_ops video_i2c_ioctl_ops = {
  
  static void video_i2c_release(struct video_device *vdev)
  {
@@ -43,7 +44,7 @@ index 4d49af86c15e..ec0758dca2fc 100644
  }
  
  static int video_i2c_probe(struct i2c_client *client,
-@@ -608,10 +613,6 @@ static int video_i2c_remove(struct i2c_client *client)
+@@ -527,10 +532,6 @@ static int video_i2c_remove(struct i2c_client *client)
  	struct video_i2c_data *data = i2c_get_clientdata(client);
  
  	video_unregister_device(&data->vdev);

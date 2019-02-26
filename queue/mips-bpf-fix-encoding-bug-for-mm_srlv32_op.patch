@@ -1,4 +1,4 @@
-From 17f6c83fb5ebf7db4fcc94a5be4c22d5a7bfe428 Mon Sep 17 00:00:00 2001
+From 985bb6abb699a2900eeb180755b35db66f96d175 Mon Sep 17 00:00:00 2001
 From: Jiong Wang <jiong.wang@netronome.com>
 Date: Mon, 3 Dec 2018 17:27:54 -0500
 Subject: [PATCH] mips: bpf: fix encoding bug for mm_srlv32_op
@@ -23,6 +23,7 @@ Acked-by: Jakub Kicinski <jakub.kicinski@netronome.com>
 Acked-by: Song Liu <songliubraving@fb.com>
 Signed-off-by: Jiong Wang <jiong.wang@netronome.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/include/uapi/asm/inst.h b/arch/mips/include/uapi/asm/inst.h
 index c05dcf5ab414..273ef58f4d43 100644

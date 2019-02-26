@@ -1,4 +1,4 @@
-From 634724431607f6f46c495dfef801a1c8b44a96d9 Mon Sep 17 00:00:00 2001
+From 830d883eb9bf4881ca1527458a797f093c22d558 Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Thu, 3 Jan 2019 15:28:24 -0800
 Subject: [PATCH] kernel/kcov.c: mark write_comp_data() as notrace
@@ -37,6 +37,7 @@ Acked-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
 Cc: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/kcov.c b/kernel/kcov.c
 index 97959d7b77e2..c2277dbdbfb1 100644

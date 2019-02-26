@@ -1,4 +1,4 @@
-From 7418e6520f22a2e35815122fa5a53d5bbfa2c10f Mon Sep 17 00:00:00 2001
+From 0b5177ebab613111f7b4230c4d03d09a57e3f422 Mon Sep 17 00:00:00 2001
 From: Jia-Ju Bai <baijiaju1990@gmail.com>
 Date: Wed, 26 Dec 2018 22:09:34 +0800
 Subject: [PATCH] isdn: hisax: hfc_pci: Fix a possible concurrency
@@ -25,12 +25,13 @@ access to cs->tx_skb.
 
 Signed-off-by: Jia-Ju Bai <baijiaju1990@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/isdn/hisax/hfc_pci.c b/drivers/isdn/hisax/hfc_pci.c
-index 5b719b561860..81dd465afcf4 100644
+index 8e5b03161b2f..64a63711fd95 100644
 --- a/drivers/isdn/hisax/hfc_pci.c
 +++ b/drivers/isdn/hisax/hfc_pci.c
-@@ -1169,11 +1169,13 @@ HFCPCI_l1hw(struct PStack *st, int pr, void *arg)
+@@ -1170,11 +1170,13 @@ HFCPCI_l1hw(struct PStack *st, int pr, void *arg)
  		if (cs->debug & L1_DEB_LAPD)
  			debugl1(cs, "-> PH_REQUEST_PULL");
  #endif

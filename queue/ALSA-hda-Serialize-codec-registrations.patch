@@ -1,4 +1,4 @@
-From 6e19f34c5451314eefc0352ec51f5efa2c263a49 Mon Sep 17 00:00:00 2001
+From e95d4e162ed7ef399d0782f0ce6fe70a1d509dc1 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Wed, 30 Jan 2019 17:46:03 +0100
 Subject: [PATCH] ALSA: hda - Serialize codec registrations

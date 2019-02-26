@@ -1,4 +1,4 @@
-From 594d1644cd59447f4fceb592448d5cd09eb09b5e Mon Sep 17 00:00:00 2001
+From eb390c0064d1f3ee712f3c531a0c8f6095383c6c Mon Sep 17 00:00:00 2001
 From: Chris Perl <cperl@janestreet.com>
 Date: Mon, 17 Dec 2018 10:56:38 -0500
 Subject: [PATCH] NFS: nfs_compare_mount_options always compare auth flavors.
@@ -31,9 +31,10 @@ df: ‘/tmp/b’: Input/output error
 
 Signed-off-by: Chris Perl <cperl@janestreet.com>
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/super.c b/fs/nfs/super.c
-index ac4b2f005778..5ef2c71348bd 100644
+index 5e470e233c83..deff7ec3951a 100644
 --- a/fs/nfs/super.c
 +++ b/fs/nfs/super.c
 @@ -2409,8 +2409,7 @@ static int nfs_compare_mount_options(const struct super_block *s, const struct n

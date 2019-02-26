@@ -1,4 +1,4 @@
-From c12fa401ac8c94a74aff68bb5736b3f1dc695fa8 Mon Sep 17 00:00:00 2001
+From 766e7c2a5c15b26ea5d688e9e2d648cf92dc576d Mon Sep 17 00:00:00 2001
 From: Hans Holmberg <hans.holmberg@cnexlabs.com>
 Date: Tue, 11 Dec 2018 20:16:10 +0100
 Subject: [PATCH] lightnvm: pblk: fix resubmission of overwritten write err
@@ -20,12 +20,13 @@ Signed-off-by: Hans Holmberg <hans.holmberg@cnexlabs.com>
 Reviewed-by: Javier González <javier@javigon.com>
 Signed-off-by: Matias Bjørling <mb@lightnvm.io>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/lightnvm/pblk-write.c b/drivers/lightnvm/pblk-write.c
-index fa8726493b39..3ddd16f47106 100644
+index 89ac60d4849e..07e37d769134 100644
 --- a/drivers/lightnvm/pblk-write.c
 +++ b/drivers/lightnvm/pblk-write.c
-@@ -148,9 +148,11 @@ static void pblk_prepare_resubmit(struct pblk *pblk, unsigned int sentry,
+@@ -158,9 +158,11 @@ static void pblk_prepare_resubmit(struct pblk *pblk, unsigned int sentry,
  		w_ctx = &entry->w_ctx;
  
  		/* Check if the lba has been overwritten */

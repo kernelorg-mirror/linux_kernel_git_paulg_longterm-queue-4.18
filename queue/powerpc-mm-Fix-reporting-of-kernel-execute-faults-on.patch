@@ -1,4 +1,4 @@
-From ffca395b11c4a5a6df6d6345f794b0e3d578e2d0 Mon Sep 17 00:00:00 2001
+From 4ab769ea7f928216810ded850b095aa27377eb2a Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Wed, 28 Nov 2018 09:27:04 +0000
 Subject: [PATCH] powerpc/mm: Fix reporting of kernel execute faults on the 8xx
@@ -14,12 +14,13 @@ This patch adds DSISR_PROTFAULT in the test mask.
 Fixes: d3ca587404b3 ("powerpc/mm: Fix reporting of kernel execute faults")
 Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/mm/fault.c b/arch/powerpc/mm/fault.c
-index c866d9a710fe..056b750071bb 100644
+index b1ca7a0974e3..8f27681c8d09 100644
 --- a/arch/powerpc/mm/fault.c
 +++ b/arch/powerpc/mm/fault.c
-@@ -226,7 +226,9 @@ static int mm_fault_error(struct pt_regs *regs, unsigned long addr,
+@@ -221,7 +221,9 @@ static int mm_fault_error(struct pt_regs *regs, unsigned long addr, int fault)
  static bool bad_kernel_fault(bool is_exec, unsigned long error_code,
  			     unsigned long address)
  {

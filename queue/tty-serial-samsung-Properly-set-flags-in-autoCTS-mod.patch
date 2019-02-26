@@ -1,4 +1,4 @@
-From 31e933645742ee6719d37573a27cce0761dcf92b Mon Sep 17 00:00:00 2001
+From 4523dda04b1d79413b2f1b7349defba0e45d7a4b Mon Sep 17 00:00:00 2001
 From: Beomho Seo <beomho.seo@samsung.com>
 Date: Fri, 14 Dec 2018 12:34:08 +0100
 Subject: [PATCH] tty: serial: samsung: Properly set flags in autoCTS mode
@@ -16,9 +16,10 @@ Signed-off-by: Beomho Seo <beomho.seo@samsung.com>
 [mszyprow: rephrased commit message]
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/samsung.c b/drivers/tty/serial/samsung.c
-index da1bd4bba8a9..2a49b6d876b8 100644
+index 2f8fa184aafa..c6058b52d5d5 100644
 --- a/drivers/tty/serial/samsung.c
 +++ b/drivers/tty/serial/samsung.c
 @@ -1365,11 +1365,14 @@ static void s3c24xx_serial_set_termios(struct uart_port *port,

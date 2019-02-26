@@ -1,4 +1,4 @@
-From 9b1f19d810e92d6cdc68455fbc22d9f961a58ce1 Mon Sep 17 00:00:00 2001
+From bf3b77e47f0df315a4dbcc7e8b4c11290a8a3833 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 30 Jan 2019 11:39:41 -0800
 Subject: [PATCH] dccp: fool proof ccid_hc_[rt]x_parse_options()
@@ -77,6 +77,7 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Cc: Gerrit Renker <gerrit@erg.abdn.ac.uk>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/dccp/ccid.h b/net/dccp/ccid.h
 index 6eb837a47b5c..baaaeb2b2c42 100644

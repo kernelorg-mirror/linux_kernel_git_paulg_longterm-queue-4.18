@@ -1,4 +1,4 @@
-From 41b473ba3171d8118912bf946e57c4f2276cc82a Mon Sep 17 00:00:00 2001
+From f0a01bec0ef3119eda70328085c6d9bd5d4ef101 Mon Sep 17 00:00:00 2001
 From: Stanislav Fomichev <sdf@google.com>
 Date: Thu, 15 Nov 2018 16:32:01 -0800
 Subject: [PATCH] perf build: Don't unconditionally link the libbfd feature
@@ -38,6 +38,7 @@ Cc: Namhyung Kim <namhyung@kernel.org>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Link: http://lkml.kernel.org/r/4dfc634cfcfb236883971b5107cf3c28ec8a31be.1542328222.git.sdf@google.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/build/Makefile.feature b/tools/build/Makefile.feature
 index 5b6dda3b1ca8..11f7e755363b 100644

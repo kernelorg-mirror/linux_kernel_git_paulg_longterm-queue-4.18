@@ -1,4 +1,4 @@
-From 5ec17af7ead09701e23d2065e16db6ce4e137289 Mon Sep 17 00:00:00 2001
+From 60577ba1ac1710b9ecb4983ec57cd3a129b62a91 Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@mips.com>
 Date: Sat, 10 Nov 2018 00:12:06 +0000
 Subject: [PATCH] MIPS: Boston: Disable EG20T prefetch
@@ -22,6 +22,7 @@ affected systems.
 Signed-off-by: Paul Burton <paul.burton@mips.com>
 Patchwork: https://patchwork.linux-mips.org/patch/21068/
 Cc: linux-mips@linux-mips.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/boot/dts/img/boston.dts b/arch/mips/boot/dts/img/boston.dts
 index 65af3f6ba81c..84328afa3a55 100644

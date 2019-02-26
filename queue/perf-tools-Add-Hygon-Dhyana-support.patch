@@ -1,4 +1,4 @@
-From 4787eff3fa88f62fede6ed7afa06477ae6bf984d Mon Sep 17 00:00:00 2001
+From a1e6658b63c75b2c7ecbf77000e408375d1b70f1 Mon Sep 17 00:00:00 2001
 From: Pu Wen <puwen@hygon.cn>
 Date: Mon, 12 Nov 2018 15:40:51 +0800
 Subject: [PATCH] perf tools: Add Hygon Dhyana support
@@ -19,6 +19,7 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: http://lkml.kernel.org/r/1542008451-31735-1-git-send-email-puwen@hygon.cn
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/arch/x86/util/kvm-stat.c b/tools/perf/arch/x86/util/kvm-stat.c
 index b32409a0e546..081353d7b095 100644

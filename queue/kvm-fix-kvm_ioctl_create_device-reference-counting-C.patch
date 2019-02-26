@@ -1,4 +1,4 @@
-From cfa39381173d5f969daf43582c95ad679189cbc9 Mon Sep 17 00:00:00 2001
+From e64b7d8b4530bf5483bc780b1034f0bc03b69db7 Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Sat, 26 Jan 2019 01:54:33 +0100
 Subject: [PATCH] kvm: fix kvm_ioctl_create_device() reference counting
@@ -27,12 +27,13 @@ Fixes: 852b6d57dc7f ("kvm: add device control API")
 Cc: stable@kernel.org
 Signed-off-by: Jann Horn <jannh@google.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 5ecea812cb6a..585845203db8 100644
+index 3befd15f4ac2..9301e16248f8 100644
 --- a/virt/kvm/kvm_main.c
 +++ b/virt/kvm/kvm_main.c
-@@ -3000,8 +3000,10 @@ static int kvm_ioctl_create_device(struct kvm *kvm,
+@@ -2903,8 +2903,10 @@ static int kvm_ioctl_create_device(struct kvm *kvm,
  	if (ops->init)
  		ops->init(dev);
  
@@ -43,7 +44,7 @@ index 5ecea812cb6a..585845203db8 100644
  		mutex_lock(&kvm->lock);
  		list_del(&dev->vm_node);
  		mutex_unlock(&kvm->lock);
-@@ -3009,7 +3011,6 @@ static int kvm_ioctl_create_device(struct kvm *kvm,
+@@ -2912,7 +2914,6 @@ static int kvm_ioctl_create_device(struct kvm *kvm,
  		return ret;
  	}
  

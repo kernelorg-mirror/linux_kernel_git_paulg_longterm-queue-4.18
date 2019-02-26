@@ -1,4 +1,4 @@
-From d083b2e2b7db5cca1791643d036e6597af27f49b Mon Sep 17 00:00:00 2001
+From 1fec84cfbafc8bf52501e914c008b57cca31d4ac Mon Sep 17 00:00:00 2001
 From: Alexei Avshalom Lazar <ailizaro@codeaurora.org>
 Date: Wed, 31 Oct 2018 10:52:10 +0200
 Subject: [PATCH] wil6210: fix reset flow for Talyn-mb
@@ -16,12 +16,13 @@ as a WA an HW issue.
 Signed-off-by: Alexei Avshalom Lazar <ailizaro@codeaurora.org>
 Signed-off-by: Maya Erez <merez@codeaurora.org>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ath/wil6210/main.c b/drivers/net/wireless/ath/wil6210/main.c
-index 398900a1c29e..c54b008996ee 100644
+index e7006c2428a0..aaad3301fad1 100644
 --- a/drivers/net/wireless/ath/wil6210/main.c
 +++ b/drivers/net/wireless/ath/wil6210/main.c
-@@ -998,10 +998,13 @@ static int wil_target_reset(struct wil6210_priv *wil, int no_flash)
+@@ -774,10 +774,13 @@ static int wil_target_reset(struct wil6210_priv *wil, int no_flash)
  
  	wil_dbg_misc(wil, "Resetting \"%s\"...\n", wil->hw_name);
  

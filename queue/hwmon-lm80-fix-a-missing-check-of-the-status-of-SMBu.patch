@@ -1,4 +1,4 @@
-From c9c63915519b1def7043b184680f33c24cd49d7b Mon Sep 17 00:00:00 2001
+From 70622d7ace9a9bc051c56d985994ebc53bf59b6d Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Fri, 21 Dec 2018 13:01:33 -0600
 Subject: [PATCH] hwmon: (lm80) fix a missing check of the status of SMBus read
@@ -15,6 +15,7 @@ error number.
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 [groeck: One variable for return values is enough]
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/lm80.c b/drivers/hwmon/lm80.c
 index 08e3945a6fbf..04f9df0d2341 100644

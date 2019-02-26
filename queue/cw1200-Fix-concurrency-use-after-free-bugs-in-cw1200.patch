@@ -1,4 +1,4 @@
-From 4f68ef64cd7feb1220232bd8f501d8aad340a099 Mon Sep 17 00:00:00 2001
+From 654acc80f35f2137b65edfca11d1186fbb031573 Mon Sep 17 00:00:00 2001
 From: Jia-Ju Bai <baijiaju1990@gmail.com>
 Date: Fri, 14 Dec 2018 11:55:21 +0800
 Subject: [PATCH] cw1200: Fix concurrency use-after-free bugs in
@@ -24,6 +24,7 @@ protect the accesses to the shared variable.
 
 Signed-off-by: Jia-Ju Bai <baijiaju1990@gmail.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/st/cw1200/scan.c b/drivers/net/wireless/st/cw1200/scan.c
 index 67213f11acbd..0a9eac93dd01 100644

@@ -1,4 +1,4 @@
-From 09be178400829dddc1189b50a7888495dd26aa84 Mon Sep 17 00:00:00 2001
+From c50aefb48cca6028bbc9de0364ec1db4ba5ffa57 Mon Sep 17 00:00:00 2001
 From: Cheng Lin <cheng.lin130@zte.com.cn>
 Date: Thu, 3 Jan 2019 15:26:13 -0800
 Subject: [PATCH] proc/sysctl: fix return error for proc_doulongvec_minmax()
@@ -81,12 +81,13 @@ Reviewed-by: Kees Cook <keescook@chromium.org>
 Cc: Alexey Dobriyan <adobriyan@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sysctl.c b/kernel/sysctl.c
-index 1825f712e73b..7f6c1a3b3485 100644
+index 2d9837c0aff4..03e9c66491e5 100644
 --- a/kernel/sysctl.c
 +++ b/kernel/sysctl.c
-@@ -2787,6 +2787,8 @@ static int __do_proc_doulongvec_minmax(void *data, struct ctl_table *table, int
+@@ -2746,6 +2746,8 @@ static int __do_proc_doulongvec_minmax(void *data, struct ctl_table *table, int
  			bool neg;
  
  			left -= proc_skip_spaces(&p);

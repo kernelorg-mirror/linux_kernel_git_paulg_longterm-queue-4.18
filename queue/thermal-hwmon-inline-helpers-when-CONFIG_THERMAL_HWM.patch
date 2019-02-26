@@ -1,4 +1,4 @@
-From 03334ba8b425b2ad275c8f390cf83c7b081c3095 Mon Sep 17 00:00:00 2001
+From b6530714aefe890217435ed1eb098ba0e014ae0b Mon Sep 17 00:00:00 2001
 From: Eduardo Valentin <edubezval@gmail.com>
 Date: Wed, 2 Jan 2019 00:34:03 +0000
 Subject: [PATCH] thermal: hwmon: inline helpers when CONFIG_THERMAL_HWMON is
@@ -16,6 +16,7 @@ thermal_hwmon.h:29:1: warning: ‘thermal_remove_hwmon_sysfs’ defined but not 
 Fixes: 0dd88793aacd ("thermal: hwmon: move hwmon support to single file")
 Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Eduardo Valentin <edubezval@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thermal/thermal_hwmon.h b/drivers/thermal/thermal_hwmon.h
 index 019f6f88224e..a160b9d62dd0 100644

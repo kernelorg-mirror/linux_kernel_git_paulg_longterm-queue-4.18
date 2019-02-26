@@ -1,4 +1,4 @@
-From beba24ac59133cb36ecd03f9af9ccb11971ee20e Mon Sep 17 00:00:00 2001
+From e74c942775226df941ec47ad3ae11560b4aab233 Mon Sep 17 00:00:00 2001
 From: Mathieu Malaterre <malat@debian.org>
 Date: Wed, 31 Oct 2018 13:31:56 +0100
 Subject: [PATCH] powerpc/32: Add .data..Lubsan_data*/.data..Lubsan_type*
@@ -25,12 +25,13 @@ Link: https://www.mail-archive.com/linuxppc-dev@lists.ozlabs.org/msg135407.html
 Suggested-by: Nicholas Piggin <npiggin@gmail.com>
 Signed-off-by: Mathieu Malaterre <malat@debian.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/vmlinux.lds.S b/arch/powerpc/kernel/vmlinux.lds.S
-index 434581bcd5b4..1148c3c60c3b 100644
+index 5baac79df97e..4052f88589e8 100644
 --- a/arch/powerpc/kernel/vmlinux.lds.S
 +++ b/arch/powerpc/kernel/vmlinux.lds.S
-@@ -308,6 +308,10 @@ SECTIONS
+@@ -294,6 +294,10 @@ SECTIONS
  #ifdef CONFIG_PPC32
  	.data : AT(ADDR(.data) - LOAD_OFFSET) {
  		DATA_DATA

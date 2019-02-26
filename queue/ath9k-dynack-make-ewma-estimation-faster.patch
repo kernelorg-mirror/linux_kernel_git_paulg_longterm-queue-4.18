@@ -1,4 +1,4 @@
-From 60cfdc2c2d4e4c58b0f09d8cb986019f50720b17 Mon Sep 17 00:00:00 2001
+From 92c0e9fcb15c918deb0b30e4cff44317625d7a69 Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Fri, 2 Nov 2018 21:49:58 +0100
 Subject: [PATCH] ath9k: dynack: make ewma estimation faster
@@ -12,6 +12,7 @@ tracking
 Tested-by: Koen Vandeputte <koen.vandeputte@ncentric.com>
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ath/ath9k/ath9k.h b/drivers/net/wireless/ath/ath9k/ath9k.h
 index ef0de4f1312c..f7b02b2ef489 100644

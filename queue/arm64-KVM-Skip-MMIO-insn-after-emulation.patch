@@ -1,4 +1,4 @@
-From 0d640732dbebed0f10f18526de21652931f0b2f2 Mon Sep 17 00:00:00 2001
+From 6f6936132233a2f33ecffab3277548eace277979 Mon Sep 17 00:00:00 2001
 From: Mark Rutland <mark.rutland@arm.com>
 Date: Fri, 9 Nov 2018 15:07:10 +0000
 Subject: [PATCH] arm64: KVM: Skip MMIO insn after emulation
@@ -24,6 +24,7 @@ Reviewed-by: Alex Bennée <alex.bennee@linaro.org>
 Reviewed-by: Christoffer Dall <christoffer.dall@arm.com>
 Signed-off-by: Mark Rutland <mark.rutland@arm.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/kvm/arm/mmio.c b/virt/kvm/arm/mmio.c
 index dac7ceb1a677..08443a15e6be 100644

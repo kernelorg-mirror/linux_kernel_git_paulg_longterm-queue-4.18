@@ -1,4 +1,4 @@
-From 7596175e99b3d4bce28022193efd954c201a782a Mon Sep 17 00:00:00 2001
+From 517051df1234f4fc7a9a1b8d49340e61c6125694 Mon Sep 17 00:00:00 2001
 From: Govindarajulu Varadarajan <gvaradar@cisco.com>
 Date: Wed, 30 Jan 2019 06:59:00 -0800
 Subject: [PATCH] enic: fix checksum validation for IPv6
@@ -10,6 +10,7 @@ not set skb->ip_summed. So IPv6 rx checksum is not offloaded.
 
 Signed-off-by: Govindarajulu Varadarajan <gvaradar@cisco.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cisco/enic/enic_main.c b/drivers/net/ethernet/cisco/enic/enic_main.c
 index 60641e202534..9a7f70db20c7 100644

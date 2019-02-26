@@ -1,4 +1,4 @@
-From 304ae42739b108305f8d7b3eb3c1aec7c2b643a9 Mon Sep 17 00:00:00 2001
+From 417d928235e8c7fd3abe81464ac78c1e3d29ea5e Mon Sep 17 00:00:00 2001
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Date: Thu, 3 Jan 2019 15:26:31 -0800
 Subject: [PATCH] kernel/hung_task.c: break RCU locks based on jiffies
@@ -24,12 +24,13 @@ Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 Cc: Vitaly Kuznetsov <vkuznets@redhat.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/hung_task.c b/kernel/hung_task.c
-index 85af0cde7f46..4a9191617076 100644
+index 32b479468e4d..0cec1241e26f 100644
 --- a/kernel/hung_task.c
 +++ b/kernel/hung_task.c
-@@ -34,7 +34,7 @@ int __read_mostly sysctl_hung_task_check_count = PID_MAX_LIMIT;
+@@ -33,7 +33,7 @@ int __read_mostly sysctl_hung_task_check_count = PID_MAX_LIMIT;
   * is disabled during the critical section. It also controls the size of
   * the RCU grace period. So it needs to be upper-bound.
   */
@@ -38,7 +39,7 @@ index 85af0cde7f46..4a9191617076 100644
  
  /*
   * Zero means infinite timeout - no checking done:
-@@ -171,7 +171,7 @@ static bool rcu_lock_break(struct task_struct *g, struct task_struct *t)
+@@ -164,7 +164,7 @@ static bool rcu_lock_break(struct task_struct *g, struct task_struct *t)
  static void check_hung_uninterruptible_tasks(unsigned long timeout)
  {
  	int max_count = sysctl_hung_task_check_count;
@@ -47,7 +48,7 @@ index 85af0cde7f46..4a9191617076 100644
  	struct task_struct *g, *t;
  
  	/*
-@@ -186,10 +186,10 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
+@@ -179,10 +179,10 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
  	for_each_process_thread(g, t) {
  		if (!max_count--)
  			goto unlock;

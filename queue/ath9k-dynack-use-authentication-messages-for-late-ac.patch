@@ -1,4 +1,4 @@
-From 3831a2a0010c72e3956020cbf1057a1701a2e469 Mon Sep 17 00:00:00 2001
+From 77b65fb9cd916de7957ab693f612090fa3913794 Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Fri, 2 Nov 2018 21:49:55 +0100
 Subject: [PATCH] ath9k: dynack: use authentication messages for 'late' ack
@@ -15,6 +15,7 @@ Reported-by: Koen Vandeputte <koen.vandeputte@ncentric.com>
 Tested-by: Koen Vandeputte <koen.vandeputte@ncentric.com>
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ath/ath9k/dynack.c b/drivers/net/wireless/ath/ath9k/dynack.c
 index 7334c9b09e82..cc0dc966c512 100644

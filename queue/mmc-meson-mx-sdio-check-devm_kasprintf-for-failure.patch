@@ -1,4 +1,4 @@
-From b0d06f1cb0e2079a3c64fb6e27c19d9a55c723a1 Mon Sep 17 00:00:00 2001
+From c4b40deb68b4e28db9e60e74b0256d416dc9cf98 Mon Sep 17 00:00:00 2001
 From: Nicholas Mc Guire <hofrat@osadl.org>
 Date: Thu, 22 Nov 2018 10:35:19 +0100
 Subject: [PATCH] mmc: meson-mx-sdio: check devm_kasprintf for failure
@@ -14,9 +14,10 @@ Signed-off-by: Nicholas Mc Guire <hofrat@osadl.org>
 Fixes: ed80a13bb4c4 ("mmc: meson-mx-sdio: Add a driver for the Amlogic Meson8 and Meson8b SoCs")
 Acked-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/meson-mx-sdio.c b/drivers/mmc/host/meson-mx-sdio.c
-index abe253c262a2..ec980bda071c 100644
+index 2cfec33178c1..9841b447ccde 100644
 --- a/drivers/mmc/host/meson-mx-sdio.c
 +++ b/drivers/mmc/host/meson-mx-sdio.c
 @@ -596,6 +596,9 @@ static int meson_mx_mmc_register_clks(struct meson_mx_mmc_host *host)

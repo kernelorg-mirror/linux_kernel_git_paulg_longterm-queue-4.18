@@ -1,4 +1,4 @@
-From 88af3209aa0881aa5ffd99664b6080a4be5f24e5 Mon Sep 17 00:00:00 2001
+From ddba8ad92069c77575ad889337488c29f59e562a Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 10 Dec 2018 22:58:39 +0100
 Subject: [PATCH] ARM: pxa: avoid section mismatch warning
@@ -25,6 +25,7 @@ annotation or the annotation of pxa3xx_set_u2d_info is wrong.
 
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Olof Johansson <olof@lixom.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-pxa/cm-x300.c b/arch/arm/mach-pxa/cm-x300.c
 index c5c0ab8ac9f9..024c1fbcc55a 100644
@@ -53,10 +54,10 @@ index 9e132b3e48c6..9960ea158829 100644
  	pxa_set_fb_info(NULL, &littleton_lcd_info);
  }
 diff --git a/arch/arm/mach-pxa/zeus.c b/arch/arm/mach-pxa/zeus.c
-index d53ea12fc766..54a32f0433a2 100644
+index e3851795d6d7..68a536de542d 100644
 --- a/arch/arm/mach-pxa/zeus.c
 +++ b/arch/arm/mach-pxa/zeus.c
-@@ -576,7 +576,7 @@ static struct pxaohci_platform_data zeus_ohci_platform_data = {
+@@ -559,7 +559,7 @@ static struct pxaohci_platform_data zeus_ohci_platform_data = {
  	.flags		= ENABLE_PORT_ALL | POWER_SENSE_LOW,
  };
  

@@ -1,4 +1,4 @@
-From 07c69f1148da7de3978686d3af9263325d9d60bd Mon Sep 17 00:00:00 2001
+From 29db7f149f4a7ca3ac0914b00beab8d4a5491adb Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Tue, 22 Jan 2019 15:28:08 -0600
 Subject: [PATCH] usb: gadget: udc: net2272: Fix bitwise and boolean operations
@@ -22,6 +22,7 @@ Fixes: ceb80363b2ec ("USB: net2272: driver for PLX NET2272 USB device controller
 Cc: stable@vger.kernel.org
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/net2272.c b/drivers/usb/gadget/udc/net2272.c
 index 660878a19505..b77f3126580e 100644

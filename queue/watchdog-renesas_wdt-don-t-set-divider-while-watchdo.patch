@@ -1,4 +1,4 @@
-From e990e12741877e9bfac402ca468f4007a75f6e2a Mon Sep 17 00:00:00 2001
+From 484c65305809a03e4122e47d2f1212d17797721e Mon Sep 17 00:00:00 2001
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Date: Wed, 7 Nov 2018 20:46:02 +0100
 Subject: [PATCH] watchdog: renesas_wdt: don't set divider while watchdog is
@@ -15,12 +15,13 @@ Reviewed-by: Fabrizio Castro <fabrizio.castro@bp.renesas.com>
 Reviewed-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Wim Van Sebroeck <wim@linux-watchdog.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/watchdog/renesas_wdt.c b/drivers/watchdog/renesas_wdt.c
-index b570962e84f3..c450e23e24a8 100644
+index 88d81feba4e6..d01efd342dc0 100644
 --- a/drivers/watchdog/renesas_wdt.c
 +++ b/drivers/watchdog/renesas_wdt.c
-@@ -74,12 +74,17 @@ static int rwdt_init_timeout(struct watchdog_device *wdev)
+@@ -77,12 +77,17 @@ static int rwdt_init_timeout(struct watchdog_device *wdev)
  static int rwdt_start(struct watchdog_device *wdev)
  {
  	struct rwdt_priv *priv = watchdog_get_drvdata(wdev);

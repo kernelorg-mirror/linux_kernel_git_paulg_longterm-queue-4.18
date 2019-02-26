@@ -1,4 +1,4 @@
-From a66d972465d15b1d89281258805eb8b47d66bd36 Mon Sep 17 00:00:00 2001
+From 79b307d69013a20d9afc946dc296b55742b977e0 Mon Sep 17 00:00:00 2001
 From: Alexey Brodkin <alexey.brodkin@synopsys.com>
 Date: Wed, 31 Oct 2018 18:25:47 +0300
 Subject: [PATCH] devres: Align data[] to ARCH_KMALLOC_MINALIGN
@@ -29,12 +29,13 @@ Cc: Will Deacon <will.deacon@arm.com>
 Cc: Greg KH <greg@kroah.com>
 Cc: <stable@vger.kernel.org> # 4.8+
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/base/devres.c b/drivers/base/devres.c
-index 4aaf00d2098b..e038e2b3b7ea 100644
+index f98a097e73f2..d68b52cf9225 100644
 --- a/drivers/base/devres.c
 +++ b/drivers/base/devres.c
-@@ -26,8 +26,14 @@ struct devres_node {
+@@ -24,8 +24,14 @@ struct devres_node {
  
  struct devres {
  	struct devres_node		node;

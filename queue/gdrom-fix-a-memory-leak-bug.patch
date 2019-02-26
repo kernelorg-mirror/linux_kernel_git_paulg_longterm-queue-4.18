@@ -1,4 +1,4 @@
-From 093c48213ee37c3c3ff1cf5ac1aa2a9d8bc66017 Mon Sep 17 00:00:00 2001
+From 3301796e33ac131ea51ca86657a2df9f69442eb0 Mon Sep 17 00:00:00 2001
 From: Wenwen Wang <wang6495@umn.edu>
 Date: Wed, 26 Dec 2018 20:15:13 -0600
 Subject: [PATCH] gdrom: fix a memory leak bug
@@ -17,12 +17,13 @@ above issue.
 
 Signed-off-by: Wenwen Wang <wang6495@umn.edu>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/cdrom/gdrom.c b/drivers/cdrom/gdrom.c
-index a5b8afe3609c..f8b7345fe1cb 100644
+index ae3a7537cf0f..72cd96a8eb19 100644
 --- a/drivers/cdrom/gdrom.c
 +++ b/drivers/cdrom/gdrom.c
-@@ -873,6 +873,7 @@ static void __exit exit_gdrom(void)
+@@ -889,6 +889,7 @@ static void __exit exit_gdrom(void)
  	platform_device_unregister(pd);
  	platform_driver_unregister(&gdrom_driver);
  	kfree(gd.toc);

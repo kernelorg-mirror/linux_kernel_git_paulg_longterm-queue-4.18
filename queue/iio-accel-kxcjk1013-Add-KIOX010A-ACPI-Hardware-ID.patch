@@ -1,4 +1,4 @@
-From 15e061afcf93694a0bcb1dbd79c2ad078aef1a59 Mon Sep 17 00:00:00 2001
+From 82553611f863f3c5fd5e918fb91539c63e3717e4 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Tue, 20 Nov 2018 12:10:14 +0100
 Subject: [PATCH] iio: accel: kxcjk1013: Add KIOX010A ACPI Hardware-ID
@@ -16,6 +16,7 @@ for now so that display rotation will work.
 Related: https://github.com/hadess/iio-sensor-proxy/issues/166
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/accel/kxcjk-1013.c b/drivers/iio/accel/kxcjk-1013.c
 index af53a1084ee5..471caa5323e4 100644

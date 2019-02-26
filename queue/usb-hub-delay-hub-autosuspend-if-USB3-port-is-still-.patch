@@ -1,4 +1,4 @@
-From e86108940e541febf35813402ff29fa6f4a9ac0b Mon Sep 17 00:00:00 2001
+From f0bda3e31f8d3f06e8a8c17e97c9637052127f7e Mon Sep 17 00:00:00 2001
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 Date: Wed, 28 Nov 2018 15:55:21 +0200
 Subject: [PATCH] usb: hub: delay hub autosuspend if USB3 port is still link
@@ -19,12 +19,13 @@ prevents unnecessary failed attempts to autosuspend the hub.
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Acked-by: Alan Stern <stern@rowland.harvard.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 0f9381b69a3b..009f92800e03 100644
+index 3d6d191c6d98..c4e64bc4ca7e 100644
 --- a/drivers/usb/core/hub.c
 +++ b/drivers/usb/core/hub.c
-@@ -1112,6 +1112,16 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
+@@ -1111,6 +1111,16 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
  						   USB_PORT_FEAT_ENABLE);
  		}
  

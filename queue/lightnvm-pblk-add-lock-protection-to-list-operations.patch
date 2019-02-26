@@ -1,4 +1,4 @@
-From fde201a466c6ad5efd72cb54fdf2cefa8b6c6ad7 Mon Sep 17 00:00:00 2001
+From 84f6bda132c6df98bee1f45cb419846b2e143722 Mon Sep 17 00:00:00 2001
 From: Hua Su <suhua.tanke@gmail.com>
 Date: Tue, 11 Dec 2018 20:16:18 +0100
 Subject: [PATCH] lightnvm: pblk: add lock protection to list operations
@@ -16,12 +16,13 @@ Signed-off-by: Hua Su <suhua.tanke@gmail.com>
 Reviewed-by: Javier González <javier@cnexlabs.com>
 Signed-off-by: Matias Bjørling <mb@lightnvm.io>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/lightnvm/pblk-core.c b/drivers/lightnvm/pblk-core.c
-index 6581c35f51ee..44c5dc046912 100644
+index f6427e805150..50709f3677d1 100644
 --- a/drivers/lightnvm/pblk-core.c
 +++ b/drivers/lightnvm/pblk-core.c
-@@ -1295,15 +1295,22 @@ int pblk_line_recov_alloc(struct pblk *pblk, struct pblk_line *line)
+@@ -1251,15 +1251,22 @@ int pblk_line_recov_alloc(struct pblk *pblk, struct pblk_line *line)
  
  	ret = pblk_line_alloc_bitmaps(pblk, line);
  	if (ret)

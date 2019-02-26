@@ -1,4 +1,4 @@
-From 0b15394475e3bcaf35ca4bf22fc55d56df67224e Mon Sep 17 00:00:00 2001
+From 71efe961e5fd580292f89c5c6c87f4a34fa797cc Mon Sep 17 00:00:00 2001
 From: Stefan Roese <sr@denx.de>
 Date: Mon, 17 Dec 2018 10:47:48 +0100
 Subject: [PATCH] MIPS: ralink: Select CONFIG_CPU_MIPSR2_IRQ_VI on MT7620/8
@@ -32,6 +32,7 @@ Cc: John Crispin <blogic@openwrt.org>
 Cc: Daniel Schwierzeck <daniel.schwierzeck@gmail.com>
 Cc: Ralf Baechle <ralf@linux-mips.org>
 Cc: linux-mips@linux-mips.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/ralink/Kconfig b/arch/mips/ralink/Kconfig
 index 1f9cb0e3c79a..613d61763433 100644

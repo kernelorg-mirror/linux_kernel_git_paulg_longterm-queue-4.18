@@ -1,4 +1,4 @@
-From 810eeb1f41a9a272eedc94ca18c072e75678ede4 Mon Sep 17 00:00:00 2001
+From 17da78c829df75c7fdb539d6d77898f4c78754b1 Mon Sep 17 00:00:00 2001
 From: Ben Dooks <ben.dooks@codethink.co.uk>
 Date: Wed, 14 Nov 2018 11:50:19 +0000
 Subject: [PATCH] usbnet: smsc95xx: fix rx packet alignment
@@ -17,6 +17,7 @@ Tested on Raspberry Pi B3.
 
 Signed-off-by: Ben Dooks <ben.dooks@codethink.co.uk>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/smsc95xx.c b/drivers/net/usb/smsc95xx.c
 index f2d01cb6f958..6e971628bb50 100644

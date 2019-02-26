@@ -1,4 +1,4 @@
-From f37598be4e3896359e87c824be57ddddc280cc3f Mon Sep 17 00:00:00 2001
+From 53a5fd733370c17bc46b71bafa56b23cdc1284e9 Mon Sep 17 00:00:00 2001
 From: Max Filippov <jcmvbkbc@gmail.com>
 Date: Tue, 4 Dec 2018 16:08:20 -0800
 Subject: [PATCH] xtensa: xtfpga.dtsi: fix dtc warnings about SPI
@@ -30,6 +30,7 @@ arch/xtensa/boot/dts/lx60.dtb: Warning (spi_bus_reg):
  Failed prerequisite 'spi_bus_bridge'
 
 Signed-off-by: Max Filippov <jcmvbkbc@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/xtensa/boot/dts/xtfpga.dtsi b/arch/xtensa/boot/dts/xtfpga.dtsi
 index 1090528825ec..e46ae07bab05 100644

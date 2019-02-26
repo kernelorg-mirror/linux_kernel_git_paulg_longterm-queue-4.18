@@ -1,4 +1,4 @@
-From 30e196cacefdd9a38c857caed23cefc9621bc5c1 Mon Sep 17 00:00:00 2001
+From 28289c05250e706a6141c06fd6adbe317b82db65 Mon Sep 17 00:00:00 2001
 From: James Smart <jsmart2021@gmail.com>
 Date: Tue, 23 Oct 2018 13:41:03 -0700
 Subject: [PATCH] scsi: lpfc: Fix LOGO/PLOGI handling when triggerd by ABTS
@@ -34,9 +34,10 @@ Signed-off-by: Dick Kennedy <dick.kennedy@broadcom.com>
 Signed-off-by: James Smart <jsmart2021@gmail.com>
 Reviewed-by: Hannes Reinecke <hare@suse.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
-index f1c1faa74b46..8160a5ebad08 100644
+index 23e2729c3afe..655fececb400 100644
 --- a/drivers/scsi/lpfc/lpfc_els.c
 +++ b/drivers/scsi/lpfc/lpfc_els.c
 @@ -242,6 +242,8 @@ lpfc_prep_els_iocb(struct lpfc_vport *vport, uint8_t expectRsp,
@@ -71,7 +72,7 @@ index f1c1faa74b46..8160a5ebad08 100644
  				 ndlp->nlp_DID, irsp->ulpStatus,
  				 irsp->un.ulpWord[4]);
  		/* Do not call DSM for lpfc_els_abort'ed ELS cmds */
-@@ -2737,7 +2738,8 @@ out:
+@@ -2737,7 +2738,8 @@ lpfc_cmpl_els_logo(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
  	 * For any other port type, the rpi is unregistered as an implicit
  	 * LOGO.
  	 */
@@ -81,7 +82,7 @@ index f1c1faa74b46..8160a5ebad08 100644
  		lpfc_cancel_retry_delay_tmo(vport, ndlp);
  		spin_lock_irqsave(shost->host_lock, flags);
  		ndlp->nlp_flag |= NLP_NPR_2B_DISC;
-@@ -2770,6 +2772,8 @@ out:
+@@ -2770,6 +2772,8 @@ lpfc_cmpl_els_logo(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
   * will be stored into the context1 field of the IOCB for the completion
   * callback function to the LOGO ELS command.
   *
@@ -133,7 +134,7 @@ index f1c1faa74b46..8160a5ebad08 100644
  	return 0;
  }
  
-@@ -9505,7 +9497,8 @@ lpfc_sli_abts_recover_port(struct lpfc_vport *vport,
+@@ -9473,7 +9465,8 @@ lpfc_sli_abts_recover_port(struct lpfc_vport *vport,
  				"rport in state 0x%x\n", ndlp->nlp_state);
  		return;
  	}
@@ -143,7 +144,7 @@ index f1c1faa74b46..8160a5ebad08 100644
  			"3094 Start rport recovery on shost id 0x%x "
  			"fc_id 0x%06x vpi 0x%x rpi 0x%x state 0x%x "
  			"flags 0x%x\n",
-@@ -9518,8 +9511,8 @@ lpfc_sli_abts_recover_port(struct lpfc_vport *vport,
+@@ -9486,8 +9479,8 @@ lpfc_sli_abts_recover_port(struct lpfc_vport *vport,
  	 */
  	spin_lock_irqsave(shost->host_lock, flags);
  	ndlp->nlp_fcp_info &= ~NLP_FCP_2_DEVICE;
@@ -155,7 +156,7 @@ index f1c1faa74b46..8160a5ebad08 100644
  }
  
 diff --git a/drivers/scsi/lpfc/lpfc_nportdisc.c b/drivers/scsi/lpfc/lpfc_nportdisc.c
-index 269808e8480f..394ffbe9cb6d 100644
+index 1a803975bcbc..ee463574ee1a 100644
 --- a/drivers/scsi/lpfc/lpfc_nportdisc.c
 +++ b/drivers/scsi/lpfc/lpfc_nportdisc.c
 @@ -836,7 +836,9 @@ lpfc_disc_set_adisc(struct lpfc_vport *vport, struct lpfc_nodelist *ndlp)

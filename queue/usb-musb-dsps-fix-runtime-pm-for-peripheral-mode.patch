@@ -1,4 +1,4 @@
-From 54578ee883e34d2d1c518d48f1c1e2dd3f387188 Mon Sep 17 00:00:00 2001
+From 5465c5071566d7bded066408bebce3b12a27c919 Mon Sep 17 00:00:00 2001
 From: Bin Liu <b-liu@ti.com>
 Date: Tue, 18 Dec 2018 07:58:05 -0600
 Subject: [PATCH] usb: musb: dsps: fix runtime pm for peripheral mode
@@ -17,9 +17,10 @@ Fixes: ea2f35c01d5e ("usb: musb: Fix sleeping function called from invalid conte
 Acked-by: Tony Lindgren <tony@atomide.com>
 Signed-off-by: Bin Liu <b-liu@ti.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/musb/musb_dsps.c b/drivers/usb/musb/musb_dsps.c
-index 1e6d78b1334e..403eb97915f8 100644
+index 08cf82e081e6..e4b4adb1d43e 100644
 --- a/drivers/usb/musb/musb_dsps.c
 +++ b/drivers/usb/musb/musb_dsps.c
 @@ -181,9 +181,11 @@ static void dsps_musb_enable(struct musb *musb)

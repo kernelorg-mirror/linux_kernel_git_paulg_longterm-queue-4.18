@@ -1,4 +1,4 @@
-From 824d17c57b0abbcb9128fb3f7327fae14761914b Mon Sep 17 00:00:00 2001
+From cdf8cf3f919c1874369d992b626fd19e4b6c0f67 Mon Sep 17 00:00:00 2001
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Date: Thu, 24 Jan 2019 23:51:21 +0200
 Subject: [PATCH] serial: 8250_pci: Make PCI class test non fatal
@@ -24,6 +24,7 @@ Tested-by: Guan Yung Tseng <guan.yung.tseng@ni.com>
 Tested-by: KHUENY.Gerhard <Gerhard.KHUENY@bachmann.info>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/8250/8250_pci.c b/drivers/tty/serial/8250/8250_pci.c
 index f80a300b5d68..48bd694a5fa1 100644

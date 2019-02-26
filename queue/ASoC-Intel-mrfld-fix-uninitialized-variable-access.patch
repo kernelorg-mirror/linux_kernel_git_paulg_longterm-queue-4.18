@@ -1,4 +1,4 @@
-From 1539c7f23f256120f89f8b9ec53160790bce9ed2 Mon Sep 17 00:00:00 2001
+From c86c3940b5120d4c4631b76ac04ffb02e9b2c9ef Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Sat, 3 Nov 2018 22:21:22 +0100
 Subject: [PATCH] ASoC: Intel: mrfld: fix uninitialized variable access
@@ -21,9 +21,10 @@ Fixes: 9012c9544eea ("ASoC: Intel: mrfld - Add DSP load and management")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Acked-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/intel/atom/sst/sst_loader.c b/sound/soc/intel/atom/sst/sst_loader.c
-index 27413ebae956..b8c456753f01 100644
+index a686eef2cf7f..d9fb40ed4933 100644
 --- a/sound/soc/intel/atom/sst/sst_loader.c
 +++ b/sound/soc/intel/atom/sst/sst_loader.c
 @@ -354,14 +354,14 @@ static int sst_request_fw(struct intel_sst_drv *sst)

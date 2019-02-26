@@ -1,4 +1,4 @@
-From 353c0956a618a07ba4bbe7ad00ff29fe70e8412a Mon Sep 17 00:00:00 2001
+From 2224b5c0be765b99bb218eb193073238c3fdb949 Mon Sep 17 00:00:00 2001
 From: Paolo Bonzini <pbonzini@redhat.com>
 Date: Tue, 29 Jan 2019 18:41:16 +0100
 Subject: [PATCH] KVM: x86: work around leak of uninitialized stack contents
@@ -22,12 +22,13 @@ Embargoed until Feb 7th 2019.
 Reported-by: Felix Wilhelm <fwilhelm@google.com>
 Cc: stable@kernel.org
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 3d27206f6c01..e67ecf25e690 100644
+index f3f02263fd0a..4f878f3f76d3 100644
 --- a/arch/x86/kvm/x86.c
 +++ b/arch/x86/kvm/x86.c
-@@ -5116,6 +5116,13 @@ int kvm_read_guest_virt(struct kvm_vcpu *vcpu,
+@@ -4831,6 +4831,13 @@ int kvm_read_guest_virt(struct kvm_vcpu *vcpu,
  {
  	u32 access = (kvm_x86_ops->get_cpl(vcpu) == 3) ? PFERR_USER_MASK : 0;
  

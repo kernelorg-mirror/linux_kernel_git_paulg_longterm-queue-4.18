@@ -1,4 +1,4 @@
-From 3c7b30f704b6f5e53eed6bf89cf2c8d1b38b02c0 Mon Sep 17 00:00:00 2001
+From 62db37e4e8bd6f12a974522081299bf1fb7f936c Mon Sep 17 00:00:00 2001
 From: Lukas Wunner <lukas@wunner.de>
 Date: Sat, 27 Oct 2018 10:15:33 +0200
 Subject: [PATCH] pinctrl: bcm2835: Use raw spinlock for RT compatibility
@@ -24,6 +24,7 @@ Cc: Mathias Duckeck <m.duckeck@kunbus.de>
 Signed-off-by: Lukas Wunner <lukas@wunner.de>
 Acked-by: Julia Cartwright <julia@ni.com>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pinctrl/bcm/pinctrl-bcm2835.c b/drivers/pinctrl/bcm/pinctrl-bcm2835.c
 index fa530913a2c8..08925d24180b 100644

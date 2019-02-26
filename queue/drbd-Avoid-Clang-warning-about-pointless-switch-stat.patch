@@ -1,4 +1,4 @@
-From a52c5a16cf19d8a85831bb1b915a221dd4ffae3c Mon Sep 17 00:00:00 2001
+From a6ad00bca7c866fb98576d6b37d0a5e72ed31a8f Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Thu, 20 Dec 2018 17:23:43 +0100
 Subject: [PATCH] drbd: Avoid Clang warning about pointless switch statment
@@ -32,6 +32,7 @@ Link: https://github.com/ClangBuiltLinux/linux/issues/43
 Suggested-by: Lars Ellenberg <lars.ellenberg@linbit.com>
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/genl_magic_struct.h b/include/linux/genl_magic_struct.h
 index 5972e4969197..eeae59d3ceb7 100644

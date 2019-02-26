@@ -1,4 +1,4 @@
-From 19e95cd16428709df27c9f40bb05692579860196 Mon Sep 17 00:00:00 2001
+From 09cb99bb758bb0e5b7d1054500ebeced4fa4b087 Mon Sep 17 00:00:00 2001
 From: Luca Ceresoli <luca@lucaceresoli.net>
 Date: Tue, 27 Nov 2018 03:34:45 -0500
 Subject: [PATCH] media: imx274: select REGMAP_I2C
@@ -24,6 +24,7 @@ and others.
 Signed-off-by: Luca Ceresoli <luca@lucaceresoli.net>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
 index ba7098f1afcc..5350d957050b 100644

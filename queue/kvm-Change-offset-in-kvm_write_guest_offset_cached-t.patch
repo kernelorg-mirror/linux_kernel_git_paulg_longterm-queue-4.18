@@ -1,4 +1,4 @@
-From 7a86dab8cf2f0fdf508f3555dddfc236623bff60 Mon Sep 17 00:00:00 2001
+From 0c0a11d1ed84e47ac64078d3bc20abe1da8da1e6 Mon Sep 17 00:00:00 2001
 From: Jim Mattson <jmattson@google.com>
 Date: Fri, 14 Dec 2018 14:34:43 -0800
 Subject: [PATCH] kvm: Change offset in kvm_write_guest_offset_cached to
@@ -25,12 +25,13 @@ Reviewed-by: Peter Shier <pshier@google.com>
 Reviewed-by: Krish Sadhukhan <krish.sadhukhan@oracle.com>
 Reviewed-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
-index e065aeaae29e..c38cc5eb7e73 100644
+index 4ee7bc548a83..0b913b30a29d 100644
 --- a/include/linux/kvm_host.h
 +++ b/include/linux/kvm_host.h
-@@ -695,7 +695,8 @@ int kvm_write_guest(struct kvm *kvm, gpa_t gpa, const void *data,
+@@ -687,7 +687,8 @@ int kvm_write_guest(struct kvm *kvm, gpa_t gpa, const void *data,
  int kvm_write_guest_cached(struct kvm *kvm, struct gfn_to_hva_cache *ghc,
  			   void *data, unsigned long len);
  int kvm_write_guest_offset_cached(struct kvm *kvm, struct gfn_to_hva_cache *ghc,
@@ -41,10 +42,10 @@ index e065aeaae29e..c38cc5eb7e73 100644
  			      gpa_t gpa, unsigned long len);
  int kvm_clear_guest_page(struct kvm *kvm, gfn_t gfn, int offset, int len);
 diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 3be46841db06..f90ceab3840e 100644
+index 8b47507faab5..3befd15f4ac2 100644
 --- a/virt/kvm/kvm_main.c
 +++ b/virt/kvm/kvm_main.c
-@@ -2043,7 +2043,8 @@ int kvm_gfn_to_hva_cache_init(struct kvm *kvm, struct gfn_to_hva_cache *ghc,
+@@ -1955,7 +1955,8 @@ int kvm_gfn_to_hva_cache_init(struct kvm *kvm, struct gfn_to_hva_cache *ghc,
  EXPORT_SYMBOL_GPL(kvm_gfn_to_hva_cache_init);
  
  int kvm_write_guest_offset_cached(struct kvm *kvm, struct gfn_to_hva_cache *ghc,

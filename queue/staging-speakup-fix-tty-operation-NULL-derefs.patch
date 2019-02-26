@@ -1,4 +1,4 @@
-From a1960e0f1639cb1f7a3d94521760fc73091f6640 Mon Sep 17 00:00:00 2001
+From 4c9b98f3127d718a841a0ec1fdbaf84c605a9897 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Wed, 30 Jan 2019 10:49:34 +0100
 Subject: [PATCH] staging: speakup: fix tty-operation NULL derefs
@@ -16,9 +16,10 @@ Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Reviewed-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/speakup/spk_ttyio.c b/drivers/staging/speakup/spk_ttyio.c
-index c92bbd05516e..005de0024dd4 100644
+index eac63aab8162..93742dbdee77 100644
 --- a/drivers/staging/speakup/spk_ttyio.c
 +++ b/drivers/staging/speakup/spk_ttyio.c
 @@ -265,7 +265,8 @@ static void spk_ttyio_send_xchar(char ch)

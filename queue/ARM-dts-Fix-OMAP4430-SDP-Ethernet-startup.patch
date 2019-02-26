@@ -1,4 +1,4 @@
-From 84fb6c7feb1494ebb7d1ec8b95cfb7ada0264465 Mon Sep 17 00:00:00 2001
+From ea82fa727853b333c0170570cd0b3b36aa0c663e Mon Sep 17 00:00:00 2001
 From: Russell King - ARM Linux <linux@armlinux.org.uk>
 Date: Fri, 7 Dec 2018 09:17:07 -0800
 Subject: [PATCH] ARM: dts: Fix OMAP4430 SDP Ethernet startup
@@ -43,9 +43,10 @@ Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Reviewed-by: Peter Ujfalusi <peter.ujfalusi@ti.com>
 [tony@atomide.com: updated with notes from schematics from Peter]
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/omap4-sdp.dts b/arch/arm/boot/dts/omap4-sdp.dts
-index 490726b52216..9dc7ec7655cb 100644
+index 280d92d42bf1..bfad6aadfe88 100644
 --- a/arch/arm/boot/dts/omap4-sdp.dts
 +++ b/arch/arm/boot/dts/omap4-sdp.dts
 @@ -33,6 +33,7 @@

@@ -1,4 +1,4 @@
-From b058809bfc8faeb7b7cae047666e23375a060059 Mon Sep 17 00:00:00 2001
+From 07ca9bd22df43519b3fa76a19f58a3e98d4ddee8 Mon Sep 17 00:00:00 2001
 From: Du Changbin <changbin.du@gmail.com>
 Date: Thu, 3 Jan 2019 15:28:27 -0800
 Subject: [PATCH] scripts/gdb: fix lx-version string output
@@ -33,6 +33,7 @@ Cc: Jason Wessel <jason.wessel@windriver.com>
 Cc: Daniel Thompson <daniel.thompson@linaro.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/gdb/linux/proc.py b/scripts/gdb/linux/proc.py
 index 086d27223c0c..0aebd7565b03 100644

@@ -1,4 +1,4 @@
-From 168e06f7937d96c7222037d8a05565e8a6eb00fe Mon Sep 17 00:00:00 2001
+From e146de35f3a7e86df96df71f3a8feda8c38cc747 Mon Sep 17 00:00:00 2001
 From: "Liu, Chuansheng" <chuansheng.liu@intel.com>
 Date: Thu, 3 Jan 2019 15:26:27 -0800
 Subject: [PATCH] kernel/hung_task.c: force console verbose before panic
@@ -37,12 +37,13 @@ Reviewed-by: Sergey Senozhatsky <sergey.senozhatsky@gmail.com>
 Cc: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/hung_task.c b/kernel/hung_task.c
-index cb8e3e8ac7b9..85af0cde7f46 100644
+index 0cec1241e26f..f9aaf4994062 100644
 --- a/kernel/hung_task.c
 +++ b/kernel/hung_task.c
-@@ -112,8 +112,11 @@ static void check_hung_task(struct task_struct *t, unsigned long timeout)
+@@ -103,8 +103,11 @@ static void check_hung_task(struct task_struct *t, unsigned long timeout)
  
  	trace_sched_process_hang(t);
  
@@ -56,7 +57,7 @@ index cb8e3e8ac7b9..85af0cde7f46 100644
  
  	/*
  	 * Ok, the task did not get scheduled for more than 2 minutes,
-@@ -135,11 +138,6 @@ static void check_hung_task(struct task_struct *t, unsigned long timeout)
+@@ -126,11 +129,6 @@ static void check_hung_task(struct task_struct *t, unsigned long timeout)
  	}
  
  	touch_nmi_watchdog();

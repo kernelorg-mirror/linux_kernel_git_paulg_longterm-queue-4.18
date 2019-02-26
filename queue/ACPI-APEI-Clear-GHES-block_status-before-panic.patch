@@ -1,4 +1,4 @@
-From 98cff8b23ed1c763a029ee81ea300df0d153d07d Mon Sep 17 00:00:00 2001
+From cea972848948866e593333fb5bd11a377bc9a396 Mon Sep 17 00:00:00 2001
 From: Lenny Szubowicz <lszubowi@redhat.com>
 Date: Wed, 19 Dec 2018 11:50:52 -0500
 Subject: [PATCH] ACPI/APEI: Clear GHES block_status before panic()
@@ -19,6 +19,7 @@ Signed-off-by: David Arcari <darcari@redhat.com>
 Tested-by: Tyler Baicar <baicar.tyler@gmail.com>
 Acked-by: Borislav Petkov <bp@suse.de>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
 index 02c6fd9caff7..f008ba7c9ced 100644

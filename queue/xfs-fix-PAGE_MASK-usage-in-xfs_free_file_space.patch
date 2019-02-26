@@ -1,4 +1,4 @@
-From a579121f94aba4e8bad1a121a0fad050d6925296 Mon Sep 17 00:00:00 2001
+From 5bbf32263f8f1431ed80c49aab447e0a127eb9f8 Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Tue, 27 Nov 2018 11:01:43 -0800
 Subject: [PATCH] xfs: fix PAGE_MASK usage in xfs_free_file_space
@@ -21,12 +21,13 @@ Fixes: e53c4b598 ("xfs: ensure post-EOF zeroing happens after zeroing part of a 
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Dave Chinner <dchinner@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/xfs_bmap_util.c b/fs/xfs/xfs_bmap_util.c
-index 404e581f1ea1..1ee8c5539fa4 100644
+index 83b1e8c6c18f..b0fb0d573a8d 100644
 --- a/fs/xfs/xfs_bmap_util.c
 +++ b/fs/xfs/xfs_bmap_util.c
-@@ -1126,9 +1126,9 @@ xfs_free_file_space(
+@@ -1197,9 +1197,9 @@ xfs_free_file_space(
  	 * page could be mmap'd and iomap_zero_range doesn't do that for us.
  	 * Writeback of the eof page will do this, albeit clumsily.
  	 */

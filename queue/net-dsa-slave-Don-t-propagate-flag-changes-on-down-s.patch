@@ -1,4 +1,4 @@
-From 17ab4f61b8cd6f9c38e9d0b935d86d73b5d0d2b5 Mon Sep 17 00:00:00 2001
+From 8d01da0eab2a292ef236ac7fb80848435c662f7f Mon Sep 17 00:00:00 2001
 From: Rundong Ge <rdong.ge@gmail.com>
 Date: Sat, 2 Feb 2019 14:29:35 +0000
 Subject: [PATCH] net: dsa: slave: Don't propagate flag changes on down slave
@@ -24,9 +24,10 @@ same problem and was fixed, and changes here follows that fix.
 Fixes: 91da11f870f0 ("net: Distributed Switch Architecture protocol support")
 Signed-off-by: Rundong Ge <rdong.ge@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/dsa/slave.c b/net/dsa/slave.c
-index a3fcc1d01615..b5e44825d173 100644
+index 14521f7e02f6..56590527e29e 100644
 --- a/net/dsa/slave.c
 +++ b/net/dsa/slave.c
 @@ -140,11 +140,14 @@ static int dsa_slave_close(struct net_device *dev)

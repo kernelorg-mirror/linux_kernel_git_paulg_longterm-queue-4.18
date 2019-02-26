@@ -1,4 +1,4 @@
-From 9848b6ddd8c92305252f94592c5e278574e7a6ac Mon Sep 17 00:00:00 2001
+From e44bcafe0465ce799a260df0a0ae124c1598e0aa Mon Sep 17 00:00:00 2001
 From: Lars Ellenberg <lars.ellenberg@linbit.com>
 Date: Thu, 20 Dec 2018 17:23:41 +0100
 Subject: [PATCH] drbd: skip spurious timeout (ping-timeo) when failing promote
@@ -23,12 +23,13 @@ and spuriously delaying the error return becomes annoying.
 
 Signed-off-by: Lars Ellenberg <lars.ellenberg@linbit.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
-index 82915880c5e9..bfe1b0062d62 100644
+index b4f02768ba47..319fabdd63a3 100644
 --- a/drivers/block/drbd/drbd_nl.c
 +++ b/drivers/block/drbd/drbd_nl.c
-@@ -697,14 +697,15 @@ drbd_set_role(struct drbd_device *const device, enum drbd_role new_role, int for
+@@ -668,14 +668,15 @@ drbd_set_role(struct drbd_device *const device, enum drbd_role new_role, int for
  		if (rv == SS_TWO_PRIMARIES) {
  			/* Maybe the peer is detected as dead very soon...
  			   retry at most once more in this case. */

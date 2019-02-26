@@ -1,4 +1,4 @@
-From d56c19d07e0bc3ceff366a49b7d7a2440c967b1b Mon Sep 17 00:00:00 2001
+From 88e81c3affc7f5556c0eec7c8d544bc256753fb1 Mon Sep 17 00:00:00 2001
 From: Matthias Brugger <mbrugger@suse.com>
 Date: Sun, 21 Oct 2018 23:58:48 +0200
 Subject: [PATCH] thermal: bcm2835: enable hwmon explicitly
@@ -12,6 +12,7 @@ through the common hwmon sysfs.
 Signed-off-by: Matthias Brugger <mbrugger@suse.com>
 Acked-by: Stefan Wahren <stefan.wahren@i2se.com>
 Signed-off-by: Eduardo Valentin <edubezval@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thermal/broadcom/bcm2835_thermal.c b/drivers/thermal/broadcom/bcm2835_thermal.c
 index 23ad4f9f2143..24b006a95142 100644

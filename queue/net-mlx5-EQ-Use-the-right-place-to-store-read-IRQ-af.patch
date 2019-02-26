@@ -1,4 +1,4 @@
-From 1e86ace4c140fd5a693e266c9b23409358f25381 Mon Sep 17 00:00:00 2001
+From b3d63846bc5a5a174710340ae07ecefa2972d71c Mon Sep 17 00:00:00 2001
 From: Saeed Mahameed <saeedm@mellanox.com>
 Date: Mon, 19 Nov 2018 10:52:31 -0800
 Subject: [PATCH] net/mlx5: EQ, Use the right place to store/read IRQ affinity
@@ -17,12 +17,13 @@ Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 Reviewed-by: Leon Romanovsky <leonro@mellanox.com>
 Reviewed-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: Leon Romanovsky <leonro@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 1243edbedc9e..2839c30dd3a0 100644
+index efaa84b7a5e1..8363ecb5faf3 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -1760,7 +1760,7 @@ static void mlx5e_close_cq(struct mlx5e_cq *cq)
+@@ -1742,7 +1742,7 @@ static void mlx5e_close_cq(struct mlx5e_cq *cq)
  
  static int mlx5e_get_cpu(struct mlx5e_priv *priv, int ix)
  {
@@ -32,10 +33,10 @@ index 1243edbedc9e..2839c30dd3a0 100644
  
  static int mlx5e_open_tx_cqs(struct mlx5e_channel *c,
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net/ethernet/mellanox/mlx5/core/main.c
-index 28132c7dc05f..d5cea0a36e6a 100644
+index 76e6ca87db11..23f27d55707f 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/main.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/main.c
-@@ -640,18 +640,19 @@ u64 mlx5_read_internal_timer(struct mlx5_core_dev *dev)
+@@ -636,18 +636,19 @@ u64 mlx5_read_internal_timer(struct mlx5_core_dev *dev)
  static int mlx5_irq_set_affinity_hint(struct mlx5_core_dev *mdev, int i)
  {
  	struct mlx5_priv *priv  = &mdev->priv;
@@ -59,7 +60,7 @@ index 28132c7dc05f..d5cea0a36e6a 100644
  		mlx5_core_warn(mdev, "irq_set_affinity_hint failed, irq 0x%.4x", irq);
  
  	return 0;
-@@ -659,11 +660,12 @@ static int mlx5_irq_set_affinity_hint(struct mlx5_core_dev *mdev, int i)
+@@ -655,11 +656,12 @@ static int mlx5_irq_set_affinity_hint(struct mlx5_core_dev *mdev, int i)
  
  static void mlx5_irq_clear_affinity_hint(struct mlx5_core_dev *mdev, int i)
  {
@@ -75,10 +76,10 @@ index 28132c7dc05f..d5cea0a36e6a 100644
  
  static int mlx5_irq_set_affinity_hints(struct mlx5_core_dev *mdev)
 diff --git a/include/linux/mlx5/driver.h b/include/linux/mlx5/driver.h
-index aa5963b5d38e..7d4ed995b4ce 100644
+index e27e1cb0a023..9bdafdcc198d 100644
 --- a/include/linux/mlx5/driver.h
 +++ b/include/linux/mlx5/driver.h
-@@ -1309,7 +1309,7 @@ enum {
+@@ -1316,7 +1316,7 @@ enum {
  static inline const struct cpumask *
  mlx5_get_vector_affinity_hint(struct mlx5_core_dev *dev, int vector)
  {

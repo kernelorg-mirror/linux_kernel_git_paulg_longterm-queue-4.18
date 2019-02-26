@@ -1,4 +1,4 @@
-From 59a63e479ce36a3f24444c3a36efe82b78e4a8e0 Mon Sep 17 00:00:00 2001
+From abf389eb0a1c7a9d2c91137bd8e9efa7d033bfc3 Mon Sep 17 00:00:00 2001
 From: Ronnie Sahlberg <lsahlber@redhat.com>
 Date: Thu, 13 Dec 2018 08:06:16 +1000
 Subject: [PATCH] cifs: check ntwrk_buf_start for NULL before dereferencing it
@@ -18,6 +18,7 @@ issue.
 
 Signed-off-by: Ronnie Sahlberg <lsahlber@redhat.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/readdir.c b/fs/cifs/readdir.c
 index e169e1a5fd35..3925a7bfc74d 100644

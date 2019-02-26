@@ -1,4 +1,4 @@
-From 4c3d6174e0e17599549f636ec48ddf78627a17fe Mon Sep 17 00:00:00 2001
+From c2904c9eabf6f1d017c200db2c407f4fc293bbc6 Mon Sep 17 00:00:00 2001
 From: Nickhu <nickhu@andestech.com>
 Date: Thu, 18 Oct 2018 16:37:55 +0800
 Subject: [PATCH] nds32: Fix gcc 8.0 compiler option incompatible.
@@ -14,6 +14,7 @@ Signed-off-by: Nickhu <nickhu@andestech.com>
 Signed-off-by: Zong Li <zong@andestech.com>
 Acked-by: Greentime Hu <greentime@andestech.com>
 Signed-off-by: Greentime Hu <greentime@andestech.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/nds32/mm/Makefile b/arch/nds32/mm/Makefile
 index 6b6855852223..7c5c15ad854a 100644

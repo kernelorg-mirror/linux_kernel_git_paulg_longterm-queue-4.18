@@ -1,4 +1,4 @@
-From b61ac5b720146c619c7cdf17eff2551b934399e5 Mon Sep 17 00:00:00 2001
+From ac87797db37f76ef11e8b9a03d1957e04fe64ae2 Mon Sep 17 00:00:00 2001
 From: Yunlei He <heyunlei@huawei.com>
 Date: Tue, 6 Nov 2018 10:25:29 +0800
 Subject: [PATCH] f2fs: move dir data flush to write checkpoint process
@@ -24,12 +24,13 @@ now:
 
 Signed-off-by: Yunlei He <heyunlei@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index c25228a1593c..439d340dbe1a 100644
+index 4c9f9bcbd2d9..25a321b55525 100644
 --- a/fs/f2fs/file.c
 +++ b/fs/f2fs/file.c
-@@ -216,6 +216,9 @@ static int f2fs_do_sync_file(struct file *file, loff_t start, loff_t end,
+@@ -219,6 +219,9 @@ static int f2fs_do_sync_file(struct file *file, loff_t start, loff_t end,
  
  	trace_f2fs_sync_file_enter(inode);
  

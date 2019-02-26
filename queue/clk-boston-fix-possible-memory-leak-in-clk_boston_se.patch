@@ -1,4 +1,4 @@
-From 46fda5b5067a391912cf73bf3d32c26b6a22ad09 Mon Sep 17 00:00:00 2001
+From 70091ddee89a8ee632b5f14b14369afa9cb08c9e Mon Sep 17 00:00:00 2001
 From: Yi Wang <wang.yi59@zte.com.cn>
 Date: Wed, 31 Oct 2018 15:41:41 +0800
 Subject: [PATCH] clk: boston: fix possible memory leak in clk_boston_setup()
@@ -15,6 +15,7 @@ before leaving from the error handling cases.
 
 Signed-off-by: Yi Wang <wang.yi59@zte.com.cn>
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/imgtec/clk-boston.c b/drivers/clk/imgtec/clk-boston.c
 index 15af423cc0c9..f5d54a64d33c 100644

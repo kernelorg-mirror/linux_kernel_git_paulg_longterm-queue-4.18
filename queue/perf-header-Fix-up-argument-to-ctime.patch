@@ -1,4 +1,4 @@
-From 0afcf29bab35d3785204cd9bd51693b231ad7181 Mon Sep 17 00:00:00 2001
+From 25cf5eb420c1b5fe904628e0d710ba1634cfcbae Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Tue, 11 Dec 2018 16:11:54 -0300
 Subject: [PATCH] perf header: Fix up argument to ctime()
@@ -23,12 +23,13 @@ Cc: Jiri Olsa <jolsa@kernel.org>
 Cc: Namhyung Kim <namhyung@kernel.org>
 Link: https://lkml.kernel.org/n/tip-6bz74zp080yhmtiwb36enso9@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/header.c b/tools/perf/util/header.c
-index 1171d8400bf4..dec6d218c31c 100644
+index c9032274d087..30943e99634e 100644
 --- a/tools/perf/util/header.c
 +++ b/tools/perf/util/header.c
-@@ -2698,6 +2698,7 @@ int perf_header__fprintf_info(struct perf_session *session, FILE *fp, bool full)
+@@ -2639,6 +2639,7 @@ int perf_header__fprintf_info(struct perf_session *session, FILE *fp, bool full)
  	struct perf_header *header = &session->header;
  	int fd = perf_data__fd(session->data);
  	struct stat st;
@@ -36,7 +37,7 @@ index 1171d8400bf4..dec6d218c31c 100644
  	int ret, bit;
  
  	hd.fp = fp;
-@@ -2707,7 +2708,8 @@ int perf_header__fprintf_info(struct perf_session *session, FILE *fp, bool full)
+@@ -2648,7 +2649,8 @@ int perf_header__fprintf_info(struct perf_session *session, FILE *fp, bool full)
  	if (ret == -1)
  		return -1;
  

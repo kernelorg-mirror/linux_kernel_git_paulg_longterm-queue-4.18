@@ -1,4 +1,4 @@
-From 9e63a7894fd302082cf3627fe90844421a6cbe7f Mon Sep 17 00:00:00 2001
+From 27f56cd90dcc0a6f8e576971afcdee159ca2e633 Mon Sep 17 00:00:00 2001
 From: Kan Liang <kan.liang@linux.intel.com>
 Date: Sun, 27 Jan 2019 06:53:14 -0800
 Subject: [PATCH] perf/x86/intel/uncore: Add Node ID mask
@@ -33,6 +33,7 @@ Cc: <stable@vger.kernel.org> # v3.7+
 Fixes: 7c94ee2e0917 ("perf/x86: Add Intel Nehalem and Sandy Bridge-EP uncore support")
 Link: https://lkml.kernel.org/r/1548600794-33162-1-git-send-email-kan.liang@linux.intel.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
 index c07bee31abe8..b10e04387f38 100644

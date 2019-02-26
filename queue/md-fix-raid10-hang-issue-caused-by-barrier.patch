@@ -1,4 +1,4 @@
-From e820d55cb99dd93ac2dc949cf486bb187e5cd70d Mon Sep 17 00:00:00 2001
+From 68da544c777a8debeb645d534fa0bc0876d781c4 Mon Sep 17 00:00:00 2001
 From: Guoqing Jiang <gqjiang@suse.com>
 Date: Wed, 19 Dec 2018 14:19:25 +0800
 Subject: [PATCH] md: fix raid10 hang issue caused by barrier
@@ -93,12 +93,13 @@ Fixes: fc9977dd069e ("md/raid10: simplify the splitting of requests.")
 Reported-and-tested-by: Siniša Bandin <sinisa@4net.rs>
 Signed-off-by: Guoqing Jiang <gqjiang@suse.com>
 Signed-off-by: Shaohua Li <shli@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 76c92e31afc0..abb5d382f64d 100644
+index e555221fb75b..cb3e5221956c 100644
 --- a/drivers/md/raid10.c
 +++ b/drivers/md/raid10.c
-@@ -1209,7 +1209,9 @@ static void raid10_read_request(struct mddev *mddev, struct bio *bio,
+@@ -1208,7 +1208,9 @@ static void raid10_read_request(struct mddev *mddev, struct bio *bio,
  		struct bio *split = bio_split(bio, max_sectors,
  					      gfp, &conf->bio_split);
  		bio_chain(split, bio);
@@ -108,7 +109,7 @@ index 76c92e31afc0..abb5d382f64d 100644
  		bio = split;
  		r10_bio->master_bio = bio;
  		r10_bio->sectors = max_sectors;
-@@ -1492,7 +1494,9 @@ retry_write:
+@@ -1513,7 +1515,9 @@ static void raid10_write_request(struct mddev *mddev, struct bio *bio,
  		struct bio *split = bio_split(bio, r10_bio->sectors,
  					      GFP_NOIO, &conf->bio_split);
  		bio_chain(split, bio);

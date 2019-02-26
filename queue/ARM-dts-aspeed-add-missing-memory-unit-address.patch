@@ -1,4 +1,4 @@
-From 8ef86955fe59f7912a40d57ae4c6d511f0187b4d Mon Sep 17 00:00:00 2001
+From 01fd55aa57e1ed28ea52b29f4ac91d2690a88e8f Mon Sep 17 00:00:00 2001
 From: Rob Herring <robh@kernel.org>
 Date: Thu, 29 Nov 2018 19:52:51 -0600
 Subject: [PATCH] ARM: dts: aspeed: add missing memory unit-address
@@ -20,6 +20,7 @@ Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-aspeed@lists.ozlabs.org
 Signed-off-by: Rob Herring <robh@kernel.org>
 Signed-off-by: Olof Johansson <olof@lixom.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/aspeed-bmc-arm-centriq2400-rep.dts b/arch/arm/boot/dts/aspeed-bmc-arm-centriq2400-rep.dts
 index df1227613d48..c2ece0b91885 100644

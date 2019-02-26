@@ -1,4 +1,4 @@
-From f75df8d4b4fabfad7e3cba2debfad12741c6fde7 Mon Sep 17 00:00:00 2001
+From b2943ef452a5014f13649aaa9aeabb2452d41e83 Mon Sep 17 00:00:00 2001
 From: Peter Rosin <peda@axentia.se>
 Date: Thu, 20 Dec 2018 19:13:07 +0100
 Subject: [PATCH] fbdev: fbmem: behave better with small rotated displays and
@@ -27,12 +27,13 @@ Cc: Geert Uytterhoeven <geert+renesas@glider.be>
 cc: Geoff Levand <geoff@infradead.org>
 Cc: James Simmons <jsimmons@users.sf.net>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
-index 861bf8081619..7dd6924feaa8 100644
+index 9ae2fb1344de..67c19db8762b 100644
 --- a/drivers/video/fbdev/core/fbmem.c
 +++ b/drivers/video/fbdev/core/fbmem.c
-@@ -436,7 +436,9 @@ static void fb_do_show_logo(struct fb_info *info, struct fb_image *image,
+@@ -435,7 +435,9 @@ static void fb_do_show_logo(struct fb_info *info, struct fb_image *image,
  			image->dx += image->width + 8;
  		}
  	} else if (rotate == FB_ROTATE_UD) {
@@ -43,7 +44,7 @@ index 861bf8081619..7dd6924feaa8 100644
  			info->fbops->fb_imageblit(info, image);
  			image->dx -= image->width + 8;
  		}
-@@ -448,7 +450,9 @@ static void fb_do_show_logo(struct fb_info *info, struct fb_image *image,
+@@ -447,7 +449,9 @@ static void fb_do_show_logo(struct fb_info *info, struct fb_image *image,
  			image->dy += image->height + 8;
  		}
  	} else if (rotate == FB_ROTATE_CCW) {

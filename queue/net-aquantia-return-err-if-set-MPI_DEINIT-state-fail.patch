@@ -1,4 +1,4 @@
-From c5ef6c07891037fef9d16945c5b7b6713a0ce84c Mon Sep 17 00:00:00 2001
+From 04de6ec565a0fa2591a5ced7a58842d4da052316 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Sat, 24 Nov 2018 18:16:41 +0800
 Subject: [PATCH] net: aquantia: return 'err' if set MPI_DEINIT state fails
@@ -16,6 +16,7 @@ in hw_atl_utils_soft_reset.
 Fixes: cce96d1883da ("net: aquantia: Regression on reset with 1.x firmware")
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_utils.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_utils.c
 index e652d86b87d4..35b5946626bc 100644

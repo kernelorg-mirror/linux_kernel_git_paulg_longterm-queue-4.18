@@ -1,4 +1,4 @@
-From 4f5c85fe3a60ace555d09898166af372547f97fc Mon Sep 17 00:00:00 2001
+From c1ded501db69f8af3abe58e78376f40fad9e8aa9 Mon Sep 17 00:00:00 2001
 From: "Adamski, Krzysztof (Nokia - PL/Wroclaw)" <krzysztof.adamski@nokia.com>
 Date: Mon, 10 Dec 2018 15:01:27 +0000
 Subject: [PATCH] i2c-axxia: check for error conditions first
@@ -25,9 +25,10 @@ using of sequentional mode in next patch.
 Signed-off-by: Krzysztof Adamski <krzysztof.adamski@nokia.com>
 Reviewed-by: Alexander Sverdlin <alexander.sverdlin@nokia.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-axxia.c b/drivers/i2c/busses/i2c-axxia.c
-index d37caf694fbf..35258321e81b 100644
+index 51d34959709b..fb5bac079e83 100644
 --- a/drivers/i2c/busses/i2c-axxia.c
 +++ b/drivers/i2c/busses/i2c-axxia.c
 @@ -296,22 +296,7 @@ static irqreturn_t axxia_i2c_isr(int irq, void *_dev)

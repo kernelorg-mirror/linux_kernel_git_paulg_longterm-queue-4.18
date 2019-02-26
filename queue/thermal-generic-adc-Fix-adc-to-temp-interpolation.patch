@@ -1,4 +1,4 @@
-From 9d216211fded20fff301d0317af3238d8383634c Mon Sep 17 00:00:00 2001
+From 206e7638d08120b9a4ef6377fe89e2b8ee2fb6f8 Mon Sep 17 00:00:00 2001
 From: Bjorn Andersson <bjorn.andersson@linaro.org>
 Date: Sun, 23 Dec 2018 23:26:44 -0800
 Subject: [PATCH] thermal: generic-adc: Fix adc to temp interpolation
@@ -19,6 +19,7 @@ used to prevent issues with overflowing the int.
 Cc: Laxman Dewangan <ldewangan@nvidia.com>
 Signed-off-by: Bjorn Andersson <bjorn.andersson@linaro.org>
 Signed-off-by: Eduardo Valentin <edubezval@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thermal/thermal-generic-adc.c b/drivers/thermal/thermal-generic-adc.c
 index bf1c628d4a7a..e22fc60ad36d 100644

@@ -1,4 +1,4 @@
-From fdac751355cd76e049f628afe6acb8ff4b1399f7 Mon Sep 17 00:00:00 2001
+From f7ca9e89d63d748c518b7140061b4e65f9113077 Mon Sep 17 00:00:00 2001
 From: Alexey Khoroshilov <khoroshilov@ispras.ru>
 Date: Thu, 20 Dec 2018 19:13:07 +0100
 Subject: [PATCH] video: clps711x-fb: release disp device node in probe()
@@ -14,6 +14,7 @@ Found by Linux Driver Verification project (linuxtesting.org).
 Signed-off-by: Alexey Khoroshilov <khoroshilov@ispras.ru>
 Cc: Alexander Shiyan <shc_work@mail.ru>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/clps711x-fb.c b/drivers/video/fbdev/clps711x-fb.c
 index ff561073ee4e..42f909618f04 100644

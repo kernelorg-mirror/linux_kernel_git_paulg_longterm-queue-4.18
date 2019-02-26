@@ -1,4 +1,4 @@
-From a0517a0f7ef23550b4484c37e2b9c2d32abebf64 Mon Sep 17 00:00:00 2001
+From ee088c2c12332775c9f816c47a20ab47e218b382 Mon Sep 17 00:00:00 2001
 From: Stanislav Fomichev <sdf@google.com>
 Date: Tue, 11 Dec 2018 19:20:52 -0800
 Subject: [PATCH] selftests/bpf: use __bpf_constant_htons in test_prog.c
@@ -19,9 +19,10 @@ I tried to use simple htons, but it produces the following:
 Signed-off-by: Stanislav Fomichev <sdf@google.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/bpf/test_progs.c b/tools/testing/selftests/bpf/test_progs.c
-index 26f1fdf3e2bf..126fc624290d 100644
+index 0ef68204c84b..d029cad08cbd 100644
 --- a/tools/testing/selftests/bpf/test_progs.c
 +++ b/tools/testing/selftests/bpf/test_progs.c
 @@ -51,10 +51,10 @@ static struct {

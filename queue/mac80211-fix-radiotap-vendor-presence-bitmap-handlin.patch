@@ -1,4 +1,4 @@
-From efc38dd7d5fa5c8cdd0c917c5d00947aa0539443 Mon Sep 17 00:00:00 2001
+From bfb34a13ffc2c751ee879341d5c82e146912262c Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Sat, 15 Dec 2018 11:03:12 +0200
 Subject: [PATCH] mac80211: fix radiotap vendor presence bitmap handling
@@ -17,12 +17,13 @@ the alignment for the data properly.
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index 8327440aa24b..c90904ce6e99 100644
+index 0fbbe3321377..0960480ecacf 100644
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -143,6 +143,9 @@ ieee80211_rx_radiotap_hdrlen(struct ieee80211_local *local,
+@@ -142,6 +142,9 @@ ieee80211_rx_radiotap_hdrlen(struct ieee80211_local *local,
  	/* allocate extra bitmaps */
  	if (status->chains)
  		len += 4 * hweight8(status->chains);
@@ -32,7 +33,7 @@ index 8327440aa24b..c90904ce6e99 100644
  
  	if (ieee80211_have_rx_timestamp(status)) {
  		len = ALIGN(len, 8);
-@@ -207,8 +210,6 @@ ieee80211_rx_radiotap_hdrlen(struct ieee80211_local *local,
+@@ -183,8 +186,6 @@ ieee80211_rx_radiotap_hdrlen(struct ieee80211_local *local,
  	if (status->flag & RX_FLAG_RADIOTAP_VENDOR_DATA) {
  		struct ieee80211_vendor_radiotap *rtap = (void *)skb->data;
  

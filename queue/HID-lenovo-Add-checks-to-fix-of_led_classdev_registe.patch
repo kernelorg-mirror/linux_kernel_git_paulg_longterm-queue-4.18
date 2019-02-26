@@ -1,4 +1,4 @@
-From 6ae16dfb61bce538d48b7fe98160fada446056c5 Mon Sep 17 00:00:00 2001
+From cf3b98084e03adf64120f3269a0c07d095d36247 Mon Sep 17 00:00:00 2001
 From: Aditya Pakki <pakki001@umn.edu>
 Date: Mon, 24 Dec 2018 15:39:14 -0600
 Subject: [PATCH] HID: lenovo: Add checks to fix of_led_classdev_register
@@ -10,6 +10,7 @@ return an error value that is unchecked. The fix adds these checks.
 
 Signed-off-by: Aditya Pakki <pakki001@umn.edu>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-lenovo.c b/drivers/hid/hid-lenovo.c
 index 643b6eb54442..eacc76d2ab96 100644

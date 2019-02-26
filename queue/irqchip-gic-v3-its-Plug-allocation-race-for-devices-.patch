@@ -1,4 +1,4 @@
-From 371c0968cc439e1dba2a3f063e0e63d67f72ea59 Mon Sep 17 00:00:00 2001
+From addb38d5cb73cc65c65a8d87f2df2a32449303f4 Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Tue, 29 Jan 2019 10:02:33 +0000
 Subject: [PATCH] irqchip/gic-v3-its: Plug allocation race for devices sharing
@@ -27,6 +27,7 @@ Reported-by: Zheng Xiang <zhengxiang9@huawei.com>
 Tested-by: Zheng Xiang <zhengxiang9@huawei.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
 index 34d05af8ea54..718dcab397b8 100644

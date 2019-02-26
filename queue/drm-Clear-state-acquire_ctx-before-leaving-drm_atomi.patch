@@ -1,4 +1,4 @@
-From aa394b0dd68cb00c483e151dcd84713d4d517ed1 Mon Sep 17 00:00:00 2001
+From 2536919416fd7ed4bdfd6995ba44cdcb3008eb34 Mon Sep 17 00:00:00 2001
 From: Sean Paul <seanpaul@chromium.org>
 Date: Thu, 29 Nov 2018 10:04:14 -0500
 Subject: [PATCH] drm: Clear state->acquire_ctx before leaving
@@ -19,12 +19,13 @@ Suggested-by: Daniel Vetter <daniel@ffwll.ch>
 Reviewed-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181129150423.239081-1-sean@poorly.run
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
-index bc9fc9665614..8bce94731cd6 100644
+index 0a80052d98d4..34de7681323a 100644
 --- a/drivers/gpu/drm/drm_atomic_helper.c
 +++ b/drivers/gpu/drm/drm_atomic_helper.c
-@@ -3229,7 +3229,7 @@ EXPORT_SYMBOL(drm_atomic_helper_suspend);
+@@ -3128,7 +3128,7 @@ EXPORT_SYMBOL(drm_atomic_helper_suspend);
  int drm_atomic_helper_commit_duplicated_state(struct drm_atomic_state *state,
  					      struct drm_modeset_acquire_ctx *ctx)
  {
@@ -33,7 +34,7 @@ index bc9fc9665614..8bce94731cd6 100644
  	struct drm_plane *plane;
  	struct drm_plane_state *new_plane_state;
  	struct drm_connector *connector;
-@@ -3248,7 +3248,11 @@ int drm_atomic_helper_commit_duplicated_state(struct drm_atomic_state *state,
+@@ -3152,7 +3152,11 @@ int drm_atomic_helper_commit_duplicated_state(struct drm_atomic_state *state,
  	for_each_new_connector_in_state(state, connector, new_conn_state, i)
  		state->connectors[i].old_state = connector->state;
  

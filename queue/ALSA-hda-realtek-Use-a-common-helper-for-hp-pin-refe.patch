@@ -1,4 +1,4 @@
-From 35a39f98567d8d3f1cea48f0f30de1a7e736b644 Mon Sep 17 00:00:00 2001
+From f046a3c51ae215bd2084559d5ea7c5e3ac36f724 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Fri, 1 Feb 2019 11:19:50 +0100
 Subject: [PATCH] ALSA: hda/realtek - Use a common helper for hp pin reference
@@ -13,12 +13,13 @@ weird devices, too.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index 5b1a71fb909c..6df758adff84 100644
+index 3418cc4d1045..745eb4566268 100644
 --- a/sound/pci/hda/patch_realtek.c
 +++ b/sound/pci/hda/patch_realtek.c
-@@ -515,6 +515,15 @@ static void alc_auto_init_amp(struct hda_codec *codec, int type)
+@@ -477,6 +477,15 @@ static void alc_auto_init_amp(struct hda_codec *codec, int type)
  	}
  }
  
@@ -34,7 +35,7 @@ index 5b1a71fb909c..6df758adff84 100644
  
  /*
   * Realtek SSID verification
-@@ -725,9 +734,7 @@ do_sku:
+@@ -685,9 +694,7 @@ static int alc_subsystem_id(struct hda_codec *codec, const hda_nid_t *ports)
  	 * 15   : 1 --> enable the function "Mute internal speaker
  	 *	        when the external headphone out jack is plugged"
  	 */
@@ -45,7 +46,7 @@ index 5b1a71fb909c..6df758adff84 100644
  		hda_nid_t nid;
  		tmp = (ass >> 11) & 0x3;	/* HP to chassis */
  		nid = ports[tmp];
-@@ -2959,15 +2966,10 @@ static void alc282_restore_default_value(struct hda_codec *codec)
+@@ -2914,15 +2921,10 @@ static void alc282_restore_default_value(struct hda_codec *codec)
  static void alc282_init(struct hda_codec *codec)
  {
  	struct alc_spec *spec = codec->spec;
@@ -62,7 +63,7 @@ index 5b1a71fb909c..6df758adff84 100644
  	alc282_restore_default_value(codec);
  
  	if (!hp_pin)
-@@ -3001,15 +3003,10 @@ static void alc282_init(struct hda_codec *codec)
+@@ -2956,15 +2958,10 @@ static void alc282_init(struct hda_codec *codec)
  static void alc282_shutup(struct hda_codec *codec)
  {
  	struct alc_spec *spec = codec->spec;
@@ -79,7 +80,7 @@ index 5b1a71fb909c..6df758adff84 100644
  	if (!hp_pin) {
  		alc269_shutup(codec);
  		return;
-@@ -3084,14 +3081,9 @@ static void alc283_restore_default_value(struct hda_codec *codec)
+@@ -3039,14 +3036,9 @@ static void alc283_restore_default_value(struct hda_codec *codec)
  static void alc283_init(struct hda_codec *codec)
  {
  	struct alc_spec *spec = codec->spec;
@@ -95,7 +96,7 @@ index 5b1a71fb909c..6df758adff84 100644
  	alc283_restore_default_value(codec);
  
  	if (!hp_pin)
-@@ -3125,14 +3117,9 @@ static void alc283_init(struct hda_codec *codec)
+@@ -3080,14 +3072,9 @@ static void alc283_init(struct hda_codec *codec)
  static void alc283_shutup(struct hda_codec *codec)
  {
  	struct alc_spec *spec = codec->spec;
@@ -111,7 +112,7 @@ index 5b1a71fb909c..6df758adff84 100644
  	if (!hp_pin) {
  		alc269_shutup(codec);
  		return;
-@@ -3166,14 +3153,9 @@ static void alc283_shutup(struct hda_codec *codec)
+@@ -3121,14 +3108,9 @@ static void alc283_shutup(struct hda_codec *codec)
  static void alc256_init(struct hda_codec *codec)
  {
  	struct alc_spec *spec = codec->spec;
@@ -127,7 +128,7 @@ index 5b1a71fb909c..6df758adff84 100644
  	if (!hp_pin)
  		return;
  
-@@ -3207,14 +3189,9 @@ static void alc256_init(struct hda_codec *codec)
+@@ -3162,14 +3144,9 @@ static void alc256_init(struct hda_codec *codec)
  static void alc256_shutup(struct hda_codec *codec)
  {
  	struct alc_spec *spec = codec->spec;
@@ -143,7 +144,7 @@ index 5b1a71fb909c..6df758adff84 100644
  	if (!hp_pin) {
  		alc269_shutup(codec);
  		return;
-@@ -3248,14 +3225,9 @@ static void alc256_shutup(struct hda_codec *codec)
+@@ -3203,14 +3180,9 @@ static void alc256_shutup(struct hda_codec *codec)
  static void alc225_init(struct hda_codec *codec)
  {
  	struct alc_spec *spec = codec->spec;
@@ -159,7 +160,7 @@ index 5b1a71fb909c..6df758adff84 100644
  	if (!hp_pin)
  		return;
  
-@@ -3296,14 +3268,9 @@ static void alc225_init(struct hda_codec *codec)
+@@ -3251,14 +3223,9 @@ static void alc225_init(struct hda_codec *codec)
  static void alc225_shutup(struct hda_codec *codec)
  {
  	struct alc_spec *spec = codec->spec;
@@ -175,7 +176,7 @@ index 5b1a71fb909c..6df758adff84 100644
  	if (!hp_pin) {
  		alc269_shutup(codec);
  		return;
-@@ -3345,14 +3312,9 @@ static void alc225_shutup(struct hda_codec *codec)
+@@ -3300,14 +3267,9 @@ static void alc225_shutup(struct hda_codec *codec)
  static void alc_default_init(struct hda_codec *codec)
  {
  	struct alc_spec *spec = codec->spec;
@@ -191,7 +192,7 @@ index 5b1a71fb909c..6df758adff84 100644
  	if (!hp_pin)
  		return;
  
-@@ -3379,14 +3341,9 @@ static void alc_default_init(struct hda_codec *codec)
+@@ -3334,14 +3296,9 @@ static void alc_default_init(struct hda_codec *codec)
  static void alc_default_shutup(struct hda_codec *codec)
  {
  	struct alc_spec *spec = codec->spec;
@@ -207,7 +208,34 @@ index 5b1a71fb909c..6df758adff84 100644
  	if (!hp_pin) {
  		alc269_shutup(codec);
  		return;
-@@ -3416,14 +3373,9 @@ static void alc_default_shutup(struct hda_codec *codec)
+@@ -4805,7 +4762,7 @@ static void alc_update_headset_mode(struct hda_codec *codec)
+ 	struct alc_spec *spec = codec->spec;
+ 
+ 	hda_nid_t mux_pin = spec->gen.imux_pins[spec->gen.cur_mux[0]];
+-	hda_nid_t hp_pin = spec->gen.autocfg.hp_pins[0];
++	hda_nid_t hp_pin = alc_get_hp_pin(spec);
+ 
+ 	int new_headset_mode;
+ 
+@@ -5083,7 +5040,7 @@ static void alc_fixup_tpt470_dock(struct hda_codec *codec,
+ static void alc_shutup_dell_xps13(struct hda_codec *codec)
+ {
+ 	struct alc_spec *spec = codec->spec;
+-	int hp_pin = spec->gen.autocfg.hp_pins[0];
++	int hp_pin = alc_get_hp_pin(spec);
+ 
+ 	/* Prevent pop noises when headphones are plugged in */
+ 	snd_hda_codec_write(codec, hp_pin, 0,
+@@ -5177,7 +5134,7 @@ static void alc271_hp_gate_mic_jack(struct hda_codec *codec,
+ 
+ 	if (action == HDA_FIXUP_ACT_PROBE) {
+ 		int mic_pin = find_ext_mic_pin(codec);
+-		int hp_pin = spec->gen.autocfg.hp_pins[0];
++		int hp_pin = alc_get_hp_pin(spec);
+ 
+ 		if (snd_BUG_ON(!mic_pin || !hp_pin))
+ 			return;
+@@ -7199,14 +7156,9 @@ static void alc269_fill_coef(struct hda_codec *codec)
  static void alc294_hp_init(struct hda_codec *codec)
  {
  	struct alc_spec *spec = codec->spec;
@@ -223,33 +251,6 @@ index 5b1a71fb909c..6df758adff84 100644
  	if (!hp_pin)
  		return;
  
-@@ -4825,7 +4777,7 @@ static void alc_update_headset_mode(struct hda_codec *codec)
- 	struct alc_spec *spec = codec->spec;
- 
- 	hda_nid_t mux_pin = spec->gen.imux_pins[spec->gen.cur_mux[0]];
--	hda_nid_t hp_pin = spec->gen.autocfg.hp_pins[0];
-+	hda_nid_t hp_pin = alc_get_hp_pin(spec);
- 
- 	int new_headset_mode;
- 
-@@ -5104,7 +5056,7 @@ static void alc_fixup_tpt470_dock(struct hda_codec *codec,
- static void alc_shutup_dell_xps13(struct hda_codec *codec)
- {
- 	struct alc_spec *spec = codec->spec;
--	int hp_pin = spec->gen.autocfg.hp_pins[0];
-+	int hp_pin = alc_get_hp_pin(spec);
- 
- 	/* Prevent pop noises when headphones are plugged in */
- 	snd_hda_codec_write(codec, hp_pin, 0,
-@@ -5197,7 +5149,7 @@ static void alc271_hp_gate_mic_jack(struct hda_codec *codec,
- 
- 	if (action == HDA_FIXUP_ACT_PROBE) {
- 		int mic_pin = find_ext_mic_pin(codec);
--		int hp_pin = spec->gen.autocfg.hp_pins[0];
-+		int hp_pin = alc_get_hp_pin(spec);
- 
- 		if (snd_BUG_ON(!mic_pin || !hp_pin))
- 			return;
 -- 
 2.7.4
 

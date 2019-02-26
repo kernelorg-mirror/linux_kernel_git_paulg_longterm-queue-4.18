@@ -1,4 +1,4 @@
-From 7d048df4e9b05ba89b74d062df59498aa81f3785 Mon Sep 17 00:00:00 2001
+From 2c52d47183039a564c9079acf6a7131128ee5937 Mon Sep 17 00:00:00 2001
 From: Eric Sandeen <sandeen@redhat.com>
 Date: Fri, 30 Nov 2018 07:55:57 -0800
 Subject: [PATCH] xfs: fix inverted return from xfs_btree_sblock_verify_crc
@@ -16,6 +16,7 @@ Signed-off-by: Eric Sandeen <sandeen@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_btree.c b/fs/xfs/libxfs/xfs_btree.c
 index 34c6d7bd4d18..bbdae2b4559f 100644

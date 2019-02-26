@@ -1,4 +1,4 @@
-From 2bd345cd2bfc0bd44528896313c0b45f087bdf67 Mon Sep 17 00:00:00 2001
+From 598f893738a3df65c3da5889fa09edfe5d35c28d Mon Sep 17 00:00:00 2001
 From: Brian Norris <briannorris@chromium.org>
 Date: Fri, 2 Nov 2018 10:17:47 -0700
 Subject: [PATCH] ath10k: assign 'n_cipher_suites' for WCN3990
@@ -20,12 +20,13 @@ Cc: Rakesh Pillai <pillair@qti.qualcomm.com>
 Cc: Govind Singh <govinds@qti.qualcomm.com>
 Signed-off-by: Brian Norris <briannorris@chromium.org>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
-index 9d0b3515989a..22cbe9a2e646 100644
+index ad4f6e3c0737..7c7534dc5037 100644
 --- a/drivers/net/wireless/ath/ath10k/core.c
 +++ b/drivers/net/wireless/ath/ath10k/core.c
-@@ -561,6 +561,7 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+@@ -521,6 +521,7 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
  		.hw_ops = &wcn3990_ops,
  		.decap_align_bytes = 1,
  		.num_peers = TARGET_HL_10_TLV_NUM_PEERS,

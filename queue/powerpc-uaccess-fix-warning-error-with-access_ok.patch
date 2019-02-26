@@ -1,4 +1,4 @@
-From 05a4ab823983d9136a460b7b5e0d49ee709a6f86 Mon Sep 17 00:00:00 2001
+From 63a0b78d7e9ff4ceacf648f3996159fe9dd3852e Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Mon, 10 Dec 2018 06:50:09 +0000
 Subject: [PATCH] powerpc/uaccess: fix warning/error with access_ok()
@@ -22,12 +22,13 @@ doing nothing with it.
 
 Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/uaccess.h b/arch/powerpc/include/asm/uaccess.h
-index 15bea9a0f260..ebc0b916dcf9 100644
+index 327f6112fe8e..1a83dffbd46b 100644
 --- a/arch/powerpc/include/asm/uaccess.h
 +++ b/arch/powerpc/include/asm/uaccess.h
-@@ -63,7 +63,7 @@ static inline int __access_ok(unsigned long addr, unsigned long size,
+@@ -64,7 +64,7 @@ static inline int __access_ok(unsigned long addr, unsigned long size,
  #endif
  
  #define access_ok(type, addr, size)		\

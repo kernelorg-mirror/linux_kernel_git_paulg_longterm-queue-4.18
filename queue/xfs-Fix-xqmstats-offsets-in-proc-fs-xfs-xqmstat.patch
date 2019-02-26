@@ -1,4 +1,4 @@
-From 41657e5507b13e963be906d5d874f4f02374fd5c Mon Sep 17 00:00:00 2001
+From 9c8d429c0f25e751dfa943b1d0a67bcf2628561b Mon Sep 17 00:00:00 2001
 From: Carlos Maiolino <cmaiolino@redhat.com>
 Date: Thu, 18 Oct 2018 17:21:34 +1100
 Subject: [PATCH] xfs: Fix xqmstats offsets in /proc/fs/xfs/xqmstat
@@ -19,6 +19,7 @@ Fixes: 46eeb521 xfs: introduce refcount btree definitions
 Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
 Reviewed-by: Eric Sandeen <sandeen@redhat.com>
 Signed-off-by: Dave Chinner <david@fromorbit.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/xfs_stats.c b/fs/xfs/xfs_stats.c
 index 4e4423153071..740ac9674848 100644

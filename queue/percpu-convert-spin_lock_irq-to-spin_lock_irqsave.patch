@@ -1,4 +1,4 @@
-From 6ab7d47bcbf0144a8cb81536c2cead4cde18acfe Mon Sep 17 00:00:00 2001
+From 93b2a94fb365644d12b82d1bd9e957061289420a Mon Sep 17 00:00:00 2001
 From: Dennis Zhou <dennis@kernel.org>
 Date: Tue, 18 Dec 2018 08:42:27 -0800
 Subject: [PATCH] percpu: convert spin_lock_irq to spin_lock_irqsave.
@@ -23,6 +23,7 @@ Fixes: b38d08f3181c ("percpu: restructure locking")
 Reported-and-tested-by: Michael Cree <mcree@orcon.net.nz>
 Acked-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Dennis Zhou <dennis@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/percpu-km.c b/mm/percpu-km.c
 index 38de70ab1a0d..0f643dc2dc65 100644

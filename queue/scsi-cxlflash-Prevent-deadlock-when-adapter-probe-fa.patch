@@ -1,4 +1,4 @@
-From bb61b843ffd46978d7ca5095453e572714934eeb Mon Sep 17 00:00:00 2001
+From 9239a6821269888455342673d344430f4c4137ad Mon Sep 17 00:00:00 2001
 From: Vaibhav Jain <vaibhav@linux.ibm.com>
 Date: Wed, 30 Jan 2019 17:56:51 +0530
 Subject: [PATCH] scsi: cxlflash: Prevent deadlock when adapter probe fails
@@ -46,12 +46,13 @@ Cc: stable@vger.kernel.org
 Fixes: c21e0bbfc485("cxlflash: Base support for IBM CXL Flash Adapter")
 Signed-off-by: Vaibhav Jain <vaibhav@linux.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/cxlflash/main.c b/drivers/scsi/cxlflash/main.c
-index bfa13e3b191c..c8bad2c093b8 100644
+index 6637116529aa..f987c40c47a1 100644
 --- a/drivers/scsi/cxlflash/main.c
 +++ b/drivers/scsi/cxlflash/main.c
-@@ -3687,6 +3687,7 @@ static int cxlflash_probe(struct pci_dev *pdev,
+@@ -3694,6 +3694,7 @@ static int cxlflash_probe(struct pci_dev *pdev,
  	host->max_cmd_len = CXLFLASH_MAX_CDB_LEN;
  
  	cfg = shost_priv(host);
@@ -59,7 +60,7 @@ index bfa13e3b191c..c8bad2c093b8 100644
  	cfg->host = host;
  	rc = alloc_mem(cfg);
  	if (rc) {
-@@ -3775,6 +3776,7 @@ out:
+@@ -3782,6 +3783,7 @@ static int cxlflash_probe(struct pci_dev *pdev,
  	return rc;
  
  out_remove:

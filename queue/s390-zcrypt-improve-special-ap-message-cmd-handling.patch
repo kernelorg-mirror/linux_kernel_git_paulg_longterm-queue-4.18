@@ -1,4 +1,4 @@
-From be534791011100d204602e2e0496e9e6ce8edf63 Mon Sep 17 00:00:00 2001
+From a48037a0d8434fc69737216ca08308a4c4173b30 Mon Sep 17 00:00:00 2001
 From: Harald Freudenberger <freude@linux.ibm.com>
 Date: Mon, 19 Nov 2018 11:36:13 +0100
 Subject: [PATCH] s390/zcrypt: improve special ap message cmd handling
@@ -21,12 +21,13 @@ is not switched to offline state any more.
 
 Signed-off-by: Harald Freudenberger <freude@linux.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/include/uapi/asm/zcrypt.h b/arch/s390/include/uapi/asm/zcrypt.h
-index 42c81a95e97b..494c34c50716 100644
+index b62e0614e440..be1d65490c38 100644
 --- a/arch/s390/include/uapi/asm/zcrypt.h
 +++ b/arch/s390/include/uapi/asm/zcrypt.h
-@@ -150,8 +150,8 @@ struct ica_xcRB {
+@@ -147,8 +147,8 @@ struct ica_xcRB {
   * @cprb_len:		CPRB header length [0x0020]
   * @cprb_ver_id:	CPRB version id.   [0x04]
   * @pad_000:		Alignment pad bytes
@@ -38,10 +39,10 @@ index 42c81a95e97b..494c34c50716 100644
   * @target_id:		Target id [usage/ctrl domain id]
   * @ret_code:		Return code
 diff --git a/drivers/s390/crypto/zcrypt_error.h b/drivers/s390/crypto/zcrypt_error.h
-index 240b27f3f5f6..f34ee41cbed8 100644
+index 01598d83c60a..f7d416bf583b 100644
 --- a/drivers/s390/crypto/zcrypt_error.h
 +++ b/drivers/s390/crypto/zcrypt_error.h
-@@ -51,6 +51,7 @@ struct error_hdr {
+@@ -52,6 +52,7 @@ struct error_hdr {
  #define REP82_ERROR_FORMAT_FIELD	    0x29
  #define REP82_ERROR_INVALID_COMMAND	    0x30
  #define REP82_ERROR_MALFORMED_MSG	    0x40
@@ -49,7 +50,7 @@ index 240b27f3f5f6..f34ee41cbed8 100644
  #define REP82_ERROR_INVALID_DOMAIN_PRECHECK 0x42
  #define REP82_ERROR_RESERVED_FIELDO	    0x50 /* old value	*/
  #define REP82_ERROR_WORD_ALIGNMENT	    0x60
-@@ -89,6 +90,7 @@ static inline int convert_error(struct zcrypt_queue *zq,
+@@ -90,6 +91,7 @@ static inline int convert_error(struct zcrypt_queue *zq,
  	case REP88_ERROR_MESSAGE_MALFORMD:
  	case REP82_ERROR_INVALID_DOMAIN_PRECHECK:
  	case REP82_ERROR_INVALID_DOMAIN_PENDING:

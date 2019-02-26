@@ -1,4 +1,4 @@
-From ae6017a71115ebc4e5c1a3f0f451319ab3f5c447 Mon Sep 17 00:00:00 2001
+From b1f7c33106477b432cb370be1f44145fc63cdedc Mon Sep 17 00:00:00 2001
 From: Huazhong Tan <tanhuazhong@huawei.com>
 Date: Tue, 18 Dec 2018 19:37:53 +0800
 Subject: [PATCH] net: hns3: fix incomplete uninitialization of IRQ in the
@@ -15,12 +15,13 @@ Fixes: 424eb834a9be ("net: hns3: Unified HNS3 {VF|PF} Ethernet Driver for hip08 
 Signed-off-by: Huazhong Tan <tanhuazhong@huawei.com>
 Signed-off-by: Peng Li <lipeng321@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3_enet.c b/drivers/net/ethernet/hisilicon/hns3/hns3_enet.c
-index e7cde084ef33..354eca864229 100644
+index 542f16074dc9..be53cf3cdafa 100644
 --- a/drivers/net/ethernet/hisilicon/hns3/hns3_enet.c
 +++ b/drivers/net/ethernet/hisilicon/hns3/hns3_enet.c
-@@ -3181,12 +3181,12 @@ static int hns3_nic_uninit_vector_data(struct hns3_nic_priv *priv)
+@@ -2753,12 +2753,12 @@ static int hns3_nic_uninit_vector_data(struct hns3_nic_priv *priv)
  
  		hns3_free_vector_ring_chain(tqp_vector, &vector_ring_chain);
  

@@ -1,4 +1,4 @@
-From d288d95842f1503414b7eebce3773bac3390457e Mon Sep 17 00:00:00 2001
+From 61e620fb55b4d397cc90e762073355f1b28ef271 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Wed, 12 Dec 2018 14:29:20 +0100
 Subject: [PATCH] udf: Fix BUG on corrupted inode
@@ -11,12 +11,13 @@ is valid when loading the inode to memory.
 
 Reported-by: Anatoly Trosinenko <anatoly.trosinenko@gmail.com>
 Signed-off-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/udf/inode.c b/fs/udf/inode.c
-index 5df554a9f9c9..ae796e10f68b 100644
+index 9915a58fbabd..5167374975b6 100644
 --- a/fs/udf/inode.c
 +++ b/fs/udf/inode.c
-@@ -1357,6 +1357,12 @@ reread:
+@@ -1358,6 +1358,12 @@ static int udf_read_inode(struct inode *inode, bool hidden_inode)
  
  	iinfo->i_alloc_type = le16_to_cpu(fe->icbTag.flags) &
  							ICBTAG_FLAG_AD_MASK;

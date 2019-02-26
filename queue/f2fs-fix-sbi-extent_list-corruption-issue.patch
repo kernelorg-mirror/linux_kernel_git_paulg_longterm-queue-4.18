@@ -1,4 +1,4 @@
-From e4589fa545e0020dbbc3c9bde35f35f949901392 Mon Sep 17 00:00:00 2001
+From 97cb4273582fefbdafc59e6bfa7a4c3adc360b27 Mon Sep 17 00:00:00 2001
 From: Sahitya Tummala <stummala@codeaurora.org>
 Date: Tue, 18 Dec 2018 16:39:24 +0530
 Subject: [PATCH] f2fs: fix sbi->extent_list corruption issue
@@ -44,12 +44,13 @@ those files can have extents again.
 
 Signed-off-by: Sahitya Tummala <stummala@codeaurora.org>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-index 8dc85cf0dde2..e7eb58161942 100644
+index 181aade161e8..0be19704a7eb 100644
 --- a/fs/f2fs/f2fs.h
 +++ b/fs/f2fs/f2fs.h
-@@ -2694,10 +2694,19 @@ static inline bool is_dot_dotdot(const struct qstr *str)
+@@ -2585,10 +2585,19 @@ static inline bool is_dot_dotdot(const struct qstr *str)
  
  static inline bool f2fs_may_extent_tree(struct inode *inode)
  {
@@ -71,10 +72,10 @@ index 8dc85cf0dde2..e7eb58161942 100644
  }
  
 diff --git a/fs/f2fs/shrinker.c b/fs/f2fs/shrinker.c
-index 9e13db994fdf..a467aca29cfe 100644
+index 36cfd816c160..29042e6d5126 100644
 --- a/fs/f2fs/shrinker.c
 +++ b/fs/f2fs/shrinker.c
-@@ -135,6 +135,6 @@ void f2fs_leave_shrinker(struct f2fs_sb_info *sbi)
+@@ -138,6 +138,6 @@ void f2fs_leave_shrinker(struct f2fs_sb_info *sbi)
  	f2fs_shrink_extent_tree(sbi, __count_extent_cache(sbi));
  
  	spin_lock(&f2fs_list_lock);

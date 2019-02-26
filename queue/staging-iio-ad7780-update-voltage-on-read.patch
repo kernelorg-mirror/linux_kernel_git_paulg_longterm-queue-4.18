@@ -1,4 +1,4 @@
-From 336650c785b62c3bea7c8cf6061c933a90241f67 Mon Sep 17 00:00:00 2001
+From d6d2a5e4505dea5a3d74c32d8beac668f900cd5b Mon Sep 17 00:00:00 2001
 From: Renato Lui Geh <renatogeh@gmail.com>
 Date: Mon, 5 Nov 2018 17:14:58 -0200
 Subject: [PATCH] staging: iio: ad7780: update voltage on read
@@ -12,12 +12,13 @@ voltage on read.
 Signed-off-by: Renato Lui Geh <renatogeh@gmail.com>
 Acked-by: Alexandru Ardelean <alexandru.ardelean@analog.com>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/iio/adc/ad7780.c b/drivers/staging/iio/adc/ad7780.c
-index ff8e3b2d0efc..aa0521a309db 100644
+index 16d72072c076..8bcb5d5de749 100644
 --- a/drivers/staging/iio/adc/ad7780.c
 +++ b/drivers/staging/iio/adc/ad7780.c
-@@ -96,12 +96,16 @@ static int ad7780_read_raw(struct iio_dev *indio_dev,
+@@ -87,12 +87,16 @@ static int ad7780_read_raw(struct iio_dev *indio_dev,
  			   long m)
  {
  	struct ad7780_state *st = iio_priv(indio_dev);

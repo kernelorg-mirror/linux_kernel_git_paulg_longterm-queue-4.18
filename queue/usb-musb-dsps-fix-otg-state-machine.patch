@@ -1,4 +1,4 @@
-From 6010abf2c2c0e382d7e8ee44bd11f343aae90cce Mon Sep 17 00:00:00 2001
+From 5e7ab2031e08aad833b2b84987131ba3f9ee24d6 Mon Sep 17 00:00:00 2001
 From: Bin Liu <b-liu@ti.com>
 Date: Tue, 18 Dec 2018 07:58:04 -0600
 Subject: [PATCH] usb: musb: dsps: fix otg state machine
@@ -21,9 +21,10 @@ port, if no usb device is attached to the port.
 
 Signed-off-by: Bin Liu <b-liu@ti.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/musb/musb_dsps.c b/drivers/usb/musb/musb_dsps.c
-index 23a0df79ef21..1e6d78b1334e 100644
+index a129d601a0c3..08cf82e081e6 100644
 --- a/drivers/usb/musb/musb_dsps.c
 +++ b/drivers/usb/musb/musb_dsps.c
 @@ -227,8 +227,13 @@ static int dsps_check_status(struct musb *musb, void *unused)

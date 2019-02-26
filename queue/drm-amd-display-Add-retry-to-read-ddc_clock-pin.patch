@@ -1,4 +1,4 @@
-From bd4905a9583c760da31ded7256dca6f71483c3dc Mon Sep 17 00:00:00 2001
+From e496be6b429684bdae54f3285e8378607deaf9d7 Mon Sep 17 00:00:00 2001
 From: Paul Hsieh <paul.hsieh@amd.com>
 Date: Thu, 22 Nov 2018 18:43:45 +0800
 Subject: [PATCH] drm/amd/display: Add retry to read ddc_clock pin
@@ -19,12 +19,13 @@ Signed-off-by: Paul Hsieh <paul.hsieh@amd.com>
 Reviewed-by: Eric Yang <eric.yang2@amd.com>
 Acked-by: Leo Li <sunpeng.li@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_link.c b/drivers/gpu/drm/amd/display/dc/core/dc_link.c
-index 9f551fc68622..912036c9e5c2 100644
+index b6cbc787efaf..3955c83ca43c 100644
 --- a/drivers/gpu/drm/amd/display/dc/core/dc_link.c
 +++ b/drivers/gpu/drm/amd/display/dc/core/dc_link.c
-@@ -342,7 +342,7 @@ bool dc_link_is_dp_sink_present(struct dc_link *link)
+@@ -316,7 +316,7 @@ static bool is_dp_sink_present(struct dc_link *link)
  {
  	enum gpio_result gpio_result;
  	uint32_t clock_pin = 0;
@@ -33,7 +34,7 @@ index 9f551fc68622..912036c9e5c2 100644
  	struct ddc *ddc;
  
  	enum connector_id connector_id =
-@@ -371,11 +371,22 @@ bool dc_link_is_dp_sink_present(struct dc_link *link)
+@@ -345,11 +345,22 @@ static bool is_dp_sink_present(struct dc_link *link)
  		return present;
  	}
  

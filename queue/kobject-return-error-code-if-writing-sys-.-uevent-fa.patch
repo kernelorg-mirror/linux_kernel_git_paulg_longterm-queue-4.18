@@ -1,4 +1,4 @@
-From df44b479654f62b478c18ee4d8bc4e9f897a9844 Mon Sep 17 00:00:00 2001
+From 7ab6cb02d9f0ea5b237c0ba52248eaac528a2ee4 Mon Sep 17 00:00:00 2001
 From: Peter Rajnoha <prajnoha@redhat.com>
 Date: Wed, 5 Dec 2018 12:27:44 +0100
 Subject: [PATCH] kobject: return error code if writing /sys/.../uevent fails
@@ -16,12 +16,13 @@ a uevent that is not delivered.
 
 Signed-off-by: Peter Rajnoha <prajnoha@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/base/bus.c b/drivers/base/bus.c
-index 8bfd27ec73d6..b886b15cb53b 100644
+index 585e2e1c9c8f..e06a57936cc9 100644
 --- a/drivers/base/bus.c
 +++ b/drivers/base/bus.c
-@@ -611,8 +611,10 @@ static void remove_probe_files(struct bus_type *bus)
+@@ -614,8 +614,10 @@ static void remove_probe_files(struct bus_type *bus)
  static ssize_t uevent_store(struct device_driver *drv, const char *buf,
  			    size_t count)
  {
@@ -34,7 +35,7 @@ index 8bfd27ec73d6..b886b15cb53b 100644
  }
  static DRIVER_ATTR_WO(uevent);
  
-@@ -828,8 +830,10 @@ static void klist_devices_put(struct klist_node *n)
+@@ -831,8 +833,10 @@ static void klist_devices_put(struct klist_node *n)
  static ssize_t bus_uevent_store(struct bus_type *bus,
  				const char *buf, size_t count)
  {
@@ -48,10 +49,10 @@ index 8bfd27ec73d6..b886b15cb53b 100644
  static BUS_ATTR(uevent, S_IWUSR, NULL, bus_uevent_store);
  
 diff --git a/drivers/base/core.c b/drivers/base/core.c
-index e2285059161d..a4ced331bc50 100644
+index 3aba4ad8af5c..f1ebfc818ba4 100644
 --- a/drivers/base/core.c
 +++ b/drivers/base/core.c
-@@ -1073,8 +1073,14 @@ out:
+@@ -1017,8 +1017,14 @@ static ssize_t uevent_show(struct device *dev, struct device_attribute *attr,
  static ssize_t uevent_store(struct device *dev, struct device_attribute *attr,
  			    const char *buf, size_t count)
  {
@@ -68,7 +69,7 @@ index e2285059161d..a4ced331bc50 100644
  	return count;
  }
 diff --git a/kernel/module.c b/kernel/module.c
-index 49a405891587..0812a7f80fa7 100644
+index 4a6b9c6d5f2c..84b544bb99c4 100644
 --- a/kernel/module.c
 +++ b/kernel/module.c
 @@ -1207,8 +1207,10 @@ static ssize_t store_uevent(struct module_attribute *mattr,

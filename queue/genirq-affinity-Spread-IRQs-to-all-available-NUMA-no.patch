@@ -1,4 +1,4 @@
-From b82592199032bf7c778f861b936287e37ebc9f62 Mon Sep 17 00:00:00 2001
+From c72486f486d897ad3c3718ba505cf9b083056e34 Mon Sep 17 00:00:00 2001
 From: Long Li <longli@microsoft.com>
 Date: Fri, 2 Nov 2018 18:02:48 +0000
 Subject: [PATCH] genirq/affinity: Spread IRQs to all available NUMA nodes
@@ -30,6 +30,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Reviewed-by: Ming Lei <ming.lei@redhat.com>
 Cc: Michael Kelley <mikelley@microsoft.com>
 Link: https://lkml.kernel.org/r/20181102180248.13583-1-longli@linuxonhyperv.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/irq/affinity.c b/kernel/irq/affinity.c
 index f4f29b9d90ee..e12cdf637c71 100644

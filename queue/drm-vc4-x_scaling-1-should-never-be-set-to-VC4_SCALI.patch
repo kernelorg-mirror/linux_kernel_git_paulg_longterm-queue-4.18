@@ -1,4 +1,4 @@
-From 0560054da5673b25d56bea6c57c8d069673af73b Mon Sep 17 00:00:00 2001
+From 3e4d93bcb302a12307fcde1788b1e3f5714dc9fe Mon Sep 17 00:00:00 2001
 From: Boris Brezillon <boris.brezillon@bootlin.com>
 Date: Fri, 9 Nov 2018 11:26:32 +0100
 Subject: [PATCH] drm/vc4: ->x_scaling[1] should never be set to
@@ -21,12 +21,13 @@ Fixes: fc04023fafec ("drm/vc4: Add support for YUV planes.")
 Signed-off-by: Boris Brezillon <boris.brezillon@bootlin.com>
 Reviewed-by: Eric Anholt <eric@anholt.net>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181109102633.32603-1-boris.brezillon@bootlin.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vc4/vc4_plane.c b/drivers/gpu/drm/vc4/vc4_plane.c
-index 98fae4daa08c..6caa678edcff 100644
+index 1f63137af2ae..d8e8515d78aa 100644
 --- a/drivers/gpu/drm/vc4/vc4_plane.c
 +++ b/drivers/gpu/drm/vc4/vc4_plane.c
-@@ -341,12 +341,14 @@ static int vc4_plane_setup_clipping_and_scaling(struct drm_plane_state *state)
+@@ -315,12 +315,14 @@ static int vc4_plane_setup_clipping_and_scaling(struct drm_plane_state *state)
  			vc4_get_scaling_mode(vc4_state->src_h[1],
  					     vc4_state->crtc_h);
  

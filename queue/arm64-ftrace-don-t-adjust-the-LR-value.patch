@@ -1,4 +1,4 @@
-From 6e803e2e6e367db9a0d6ecae1bd24bb5752011bd Mon Sep 17 00:00:00 2001
+From f5c23070e82ee496b822f9c3311e93783fd4a0eb Mon Sep 17 00:00:00 2001
 From: Mark Rutland <mark.rutland@arm.com>
 Date: Thu, 15 Nov 2018 22:42:01 +0000
 Subject: [PATCH] arm64: ftrace: don't adjust the LR value
@@ -31,9 +31,10 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>
 Cc: Torsten Duwe <duwe@suse.de>
 Cc: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/entry-ftrace.S b/arch/arm64/kernel/entry-ftrace.S
-index bb549f71948d..bc1ccd253007 100644
+index 1175f5827ae1..295951f3172e 100644
 --- a/arch/arm64/kernel/entry-ftrace.S
 +++ b/arch/arm64/kernel/entry-ftrace.S
 @@ -79,7 +79,6 @@

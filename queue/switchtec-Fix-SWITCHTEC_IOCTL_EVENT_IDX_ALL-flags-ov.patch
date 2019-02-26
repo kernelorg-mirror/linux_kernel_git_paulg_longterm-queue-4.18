@@ -1,4 +1,4 @@
-From e4a7dca5de625018b29417ecc39dc5037d9a5a36 Mon Sep 17 00:00:00 2001
+From 6cb7b4bb638a5a9a5c2c940b965808130ac5f2ca Mon Sep 17 00:00:00 2001
 From: Joey Zhang <joey.zhang@microchip.com>
 Date: Mon, 10 Dec 2018 17:12:22 +0800
 Subject: [PATCH] switchtec: Fix SWITCHTEC_IOCTL_EVENT_IDX_ALL flags overwrite
@@ -18,12 +18,13 @@ Signed-off-by: Wesley Sheng <wesley.sheng@microchip.com>
 [bhelgaas: changelog]
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Logan Gunthorpe <logang@deltatee.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/switch/switchtec.c b/drivers/pci/switch/switchtec.c
-index 480107ecb2ab..a90867099ff8 100644
+index f96af1467984..38069503ca4e 100644
 --- a/drivers/pci/switch/switchtec.c
 +++ b/drivers/pci/switch/switchtec.c
-@@ -796,6 +796,7 @@ static int ioctl_event_ctl(struct switchtec_dev *stdev,
+@@ -800,6 +800,7 @@ static int ioctl_event_ctl(struct switchtec_dev *stdev,
  {
  	int ret;
  	int nr_idxs;
@@ -31,7 +32,7 @@ index 480107ecb2ab..a90867099ff8 100644
  	struct switchtec_ioctl_event_ctl ctl;
  
  	if (copy_from_user(&ctl, uctl, sizeof(ctl)))
-@@ -817,7 +818,9 @@ static int ioctl_event_ctl(struct switchtec_dev *stdev,
+@@ -821,7 +822,9 @@ static int ioctl_event_ctl(struct switchtec_dev *stdev,
  		else
  			return -EINVAL;
  

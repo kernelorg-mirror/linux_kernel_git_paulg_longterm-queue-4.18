@@ -1,4 +1,4 @@
-From de4aaab5cc9770a8c4dc13d9bfb6a83b06bba57e Mon Sep 17 00:00:00 2001
+From 43eb6216fe73703b18b2ae0ef06dfcbaa4d4e97b Mon Sep 17 00:00:00 2001
 From: Alex Deucher <alexander.deucher@amd.com>
 Date: Thu, 29 Nov 2018 19:22:07 -0500
 Subject: [PATCH] drm/amdgpu/powerplay: fix clock stretcher limits on polaris
@@ -12,12 +12,13 @@ v2: fix polaris11 kicker (Jerry)
 
 Reviewed-by: Junwei Zhang <Jerry.Zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/powerplay/smumgr/polaris10_smumgr.c b/drivers/gpu/drm/amd/powerplay/smumgr/polaris10_smumgr.c
-index 2b2c26616902..94898b2da282 100644
+index 0b5db99b86e6..743a68da9453 100644
 --- a/drivers/gpu/drm/amd/powerplay/smumgr/polaris10_smumgr.c
 +++ b/drivers/gpu/drm/amd/powerplay/smumgr/polaris10_smumgr.c
-@@ -1528,8 +1528,21 @@ static int polaris10_populate_clock_stretcher_data_table(struct pp_hwmgr *hwmgr)
+@@ -1583,8 +1583,21 @@ static int polaris10_populate_clock_stretcher_data_table(struct pp_hwmgr *hwmgr)
  	efuse = efuse >> 24;
  
  	if (hwmgr->chip_id == CHIP_POLARIS10) {

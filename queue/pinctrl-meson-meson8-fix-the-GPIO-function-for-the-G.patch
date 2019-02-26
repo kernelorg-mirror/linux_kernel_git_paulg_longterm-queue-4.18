@@ -1,4 +1,4 @@
-From 42f9b48cc5402be11d2364275eb18c257d2a79e8 Mon Sep 17 00:00:00 2001
+From 10783172fbe8adcec0a485b7bb5bd0d36b2642ae Mon Sep 17 00:00:00 2001
 From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Date: Sun, 9 Dec 2018 20:50:50 +0100
 Subject: [PATCH] pinctrl: meson: meson8: fix the GPIO function for the GPIOAO
@@ -18,9 +18,10 @@ the GXBB and GXL drivers implement this functionality.
 Fixes: 9dab1868ec0db4 ("pinctrl: amlogic: Make driver independent from two-domain configuration")
 Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pinctrl/meson/pinctrl-meson8.c b/drivers/pinctrl/meson/pinctrl-meson8.c
-index c6d79315218f..8863841d0dba 100644
+index 86466173114d..e482672e833a 100644
 --- a/drivers/pinctrl/meson/pinctrl-meson8.c
 +++ b/drivers/pinctrl/meson/pinctrl-meson8.c
 @@ -807,7 +807,9 @@ static const char * const gpio_groups[] = {

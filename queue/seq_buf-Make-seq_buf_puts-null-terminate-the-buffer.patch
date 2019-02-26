@@ -1,4 +1,4 @@
-From 0464ed24380905d640030d368cd84a4e4d1e15e2 Mon Sep 17 00:00:00 2001
+From 174ed09879c375af20a1b99c1936f64b75a1e215 Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Fri, 19 Oct 2018 15:21:08 +1100
 Subject: [PATCH] seq_buf: Make seq_buf_puts() null-terminate the buffer
@@ -40,6 +40,7 @@ Link: http://lkml.kernel.org/r/20181019042109.8064-1-mpe@ellerman.id.au
 Acked-by: Kees Cook <keescook@chromium.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/seq_buf.c b/lib/seq_buf.c
 index 11f2ae0f9099..6aabb609dd87 100644

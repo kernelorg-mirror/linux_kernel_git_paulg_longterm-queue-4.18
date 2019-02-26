@@ -1,4 +1,4 @@
-From 3b0d7a62e2c42505459964443dbd124674bc5d07 Mon Sep 17 00:00:00 2001
+From d10eb1c78de1c304e4ae836819ca98b7a405b604 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Tue, 22 Jan 2019 17:34:39 -0600
 Subject: [PATCH] perf tests evsel-tp-sched: Fix bitwise operator
@@ -22,6 +22,7 @@ Cc: stable@vger.kernel.org
 Fixes: 6a6cd11d4e57 ("perf test: Add test for the sched tracepoint format fields")
 Link: http://lkml.kernel.org/r/20190122233439.GA5868@embeddedor
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/tests/evsel-tp-sched.c b/tools/perf/tests/evsel-tp-sched.c
 index 699561fa512c..67bcbf876776 100644

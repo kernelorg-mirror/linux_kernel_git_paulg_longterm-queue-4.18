@@ -1,4 +1,4 @@
-From a8662eadd1032018f31e37deda811790b2326662 Mon Sep 17 00:00:00 2001
+From 42363ba30b7a19981d85b7d0335c3d4d80511856 Mon Sep 17 00:00:00 2001
 From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Date: Thu, 27 Sep 2018 10:59:21 +0200
 Subject: [PATCH] clk: meson: meson8b: fix the width of the cpu_scale_div clock
@@ -25,12 +25,13 @@ Fixes: 251b6fd38bcb9c ("clk: meson: rework meson8b cpu clock")
 Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Signed-off-by: Neil Armstrong <narmstrong@baylibre.com>
 Link: https://lkml.kernel.org/r/20180927085921.24627-3-martin.blumenstingl@googlemail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/meson/meson8b.c b/drivers/clk/meson/meson8b.c
-index badf7a2ae70d..9bd5920da0ff 100644
+index 580a86d120e8..0da8334f2e43 100644
 --- a/drivers/clk/meson/meson8b.c
 +++ b/drivers/clk/meson/meson8b.c
-@@ -595,7 +595,7 @@ static struct clk_regmap meson8b_cpu_scale_div = {
+@@ -583,7 +583,7 @@ static struct clk_regmap meson8b_cpu_scale_div = {
  	.data = &(struct clk_regmap_div_data){
  		.offset =  HHI_SYS_CPU_CLK_CNTL1,
  		.shift = 20,

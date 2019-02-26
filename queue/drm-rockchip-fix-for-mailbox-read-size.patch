@@ -1,4 +1,4 @@
-From fa68d4f8476bea4cdf441062b614b41bb85ef1da Mon Sep 17 00:00:00 2001
+From 0c1212796b1c1f3f3010d7e36df7fd482bcefdd5 Mon Sep 17 00:00:00 2001
 From: Damian Kos <dkos@cadence.com>
 Date: Tue, 6 Nov 2018 15:37:05 +0000
 Subject: [PATCH] drm/rockchip: fix for mailbox read size
@@ -22,9 +22,10 @@ scenario).
 Signed-off-by: Damian Kos <dkos@cadence.com>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
 Link: https://patchwork.freedesktop.org/patch/msgid/1541518625-25984-1-git-send-email-dkos@cadence.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/rockchip/cdn-dp-reg.c b/drivers/gpu/drm/rockchip/cdn-dp-reg.c
-index 3105965fc260..5a485489a1e2 100644
+index eb3042c6d1b2..a464cee3538c 100644
 --- a/drivers/gpu/drm/rockchip/cdn-dp-reg.c
 +++ b/drivers/gpu/drm/rockchip/cdn-dp-reg.c
 @@ -147,7 +147,7 @@ static int cdn_dp_mailbox_validate_receive(struct cdn_dp_device *dp,

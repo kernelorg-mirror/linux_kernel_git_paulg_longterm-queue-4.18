@@ -1,4 +1,4 @@
-From 2912289a518077ddb8214e05336700148e97e235 Mon Sep 17 00:00:00 2001
+From 53d96097a18f09eaa5a419425bd179b28c892538 Mon Sep 17 00:00:00 2001
 From: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Date: Thu, 8 Nov 2018 04:51:51 -0500
 Subject: [PATCH] media: adv*/tc358743/ths8200: fill in min
@@ -21,9 +21,10 @@ v4l2-dv-timings.h header).
 
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/ad9389b.c b/drivers/media/i2c/ad9389b.c
-index 5b008b0002c0..aa8b04cfed0f 100644
+index 91ff06088572..f4c6c93010d7 100644
 --- a/drivers/media/i2c/ad9389b.c
 +++ b/drivers/media/i2c/ad9389b.c
 @@ -578,7 +578,7 @@ static const struct v4l2_dv_timings_cap ad9389b_timings_cap = {
@@ -36,7 +37,7 @@ index 5b008b0002c0..aa8b04cfed0f 100644
  			V4L2_DV_BT_STD_GTF | V4L2_DV_BT_STD_CVT,
  		V4L2_DV_BT_CAP_PROGRESSIVE | V4L2_DV_BT_CAP_REDUCED_BLANKING |
 diff --git a/drivers/media/i2c/adv7511.c b/drivers/media/i2c/adv7511.c
-index f3899cc84e27..88349b5053cc 100644
+index cd6e7372ef9c..201bebc80f93 100644
 --- a/drivers/media/i2c/adv7511.c
 +++ b/drivers/media/i2c/adv7511.c
 @@ -130,7 +130,7 @@ static const struct v4l2_dv_timings_cap adv7511_timings_cap = {
@@ -49,10 +50,10 @@ index f3899cc84e27..88349b5053cc 100644
  		V4L2_DV_BT_STD_CEA861 | V4L2_DV_BT_STD_DMT |
  			V4L2_DV_BT_STD_GTF | V4L2_DV_BT_STD_CVT,
 diff --git a/drivers/media/i2c/adv7604.c b/drivers/media/i2c/adv7604.c
-index 88786276dbe4..43d27edac636 100644
+index 2437f72f7caf..22843ebcc8eb 100644
 --- a/drivers/media/i2c/adv7604.c
 +++ b/drivers/media/i2c/adv7604.c
-@@ -771,7 +771,7 @@ static const struct v4l2_dv_timings_cap adv7604_timings_cap_analog = {
+@@ -766,7 +766,7 @@ static const struct v4l2_dv_timings_cap adv7604_timings_cap_analog = {
  	.type = V4L2_DV_BT_656_1120,
  	/* keep this initialization for compatibility with GCC < 4.4.6 */
  	.reserved = { 0 },
@@ -61,7 +62,7 @@ index 88786276dbe4..43d27edac636 100644
  		V4L2_DV_BT_STD_CEA861 | V4L2_DV_BT_STD_DMT |
  			V4L2_DV_BT_STD_GTF | V4L2_DV_BT_STD_CVT,
  		V4L2_DV_BT_CAP_PROGRESSIVE | V4L2_DV_BT_CAP_REDUCED_BLANKING |
-@@ -782,7 +782,7 @@ static const struct v4l2_dv_timings_cap adv76xx_timings_cap_digital = {
+@@ -777,7 +777,7 @@ static const struct v4l2_dv_timings_cap adv76xx_timings_cap_digital = {
  	.type = V4L2_DV_BT_656_1120,
  	/* keep this initialization for compatibility with GCC < 4.4.6 */
  	.reserved = { 0 },
@@ -71,7 +72,7 @@ index 88786276dbe4..43d27edac636 100644
  			V4L2_DV_BT_STD_GTF | V4L2_DV_BT_STD_CVT,
  		V4L2_DV_BT_CAP_PROGRESSIVE | V4L2_DV_BT_CAP_REDUCED_BLANKING |
 diff --git a/drivers/media/i2c/adv7842.c b/drivers/media/i2c/adv7842.c
-index 4721d49dcf0f..5305c3ad80e6 100644
+index ceca6be13ca9..ee73a886c93c 100644
 --- a/drivers/media/i2c/adv7842.c
 +++ b/drivers/media/i2c/adv7842.c
 @@ -663,7 +663,7 @@ static const struct v4l2_dv_timings_cap adv7842_timings_cap_analog = {
@@ -93,7 +94,7 @@ index 4721d49dcf0f..5305c3ad80e6 100644
  			V4L2_DV_BT_STD_GTF | V4L2_DV_BT_STD_CVT,
  		V4L2_DV_BT_CAP_PROGRESSIVE | V4L2_DV_BT_CAP_REDUCED_BLANKING |
 diff --git a/drivers/media/i2c/tc358743.c b/drivers/media/i2c/tc358743.c
-index 41d470d9ca94..00dc930e049f 100644
+index 865639587a97..535e86674423 100644
 --- a/drivers/media/i2c/tc358743.c
 +++ b/drivers/media/i2c/tc358743.c
 @@ -59,7 +59,7 @@ static const struct v4l2_dv_timings_cap tc358743_timings_cap = {

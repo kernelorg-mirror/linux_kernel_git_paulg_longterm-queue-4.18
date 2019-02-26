@@ -1,4 +1,4 @@
-From 99b922f9ed6a6313c0d2247cde8aa1e4a0bd67e4 Mon Sep 17 00:00:00 2001
+From 327a16e174d8540c5b871feb3bc6bda9f6932896 Mon Sep 17 00:00:00 2001
 From: Wenjing Liu <Wenjing.Liu@amd.com>
 Date: Wed, 5 Dec 2018 12:14:45 -0500
 Subject: [PATCH] drm/amd/display: validate extended dongle caps
@@ -20,12 +20,13 @@ Reviewed-by: Jun Lei <Jun.Lei@amd.com>
 Acked-by: Abdoulaye Berthe <Abdoulaye.Berthe@amd.com>
 Acked-by: Leo Li <sunpeng.li@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_link_dp.c b/drivers/gpu/drm/amd/display/dc/core/dc_link_dp.c
-index 0999102e7130..0caacb60b02f 100644
+index bdd121485cbc..335381448262 100644
 --- a/drivers/gpu/drm/amd/display/dc/core/dc_link_dp.c
 +++ b/drivers/gpu/drm/amd/display/dc/core/dc_link_dp.c
-@@ -2247,7 +2247,8 @@ static void get_active_converter_info(
+@@ -2214,7 +2214,8 @@ static void get_active_converter_info(
  					translate_dpcd_max_bpc(
  						hdmi_color_caps.bits.MAX_BITS_PER_COLOR_COMPONENT);
  

@@ -1,4 +1,4 @@
-From 0d9c9a238faf925823bde866182c663b6d734f2e Mon Sep 17 00:00:00 2001
+From 7d773e03dccae6be87acc91e68d08c98f5c348f0 Mon Sep 17 00:00:00 2001
 From: Scott Wood <oss@buserror.net>
 Date: Thu, 27 Dec 2018 18:29:09 -0600
 Subject: [PATCH] fsl/fman: Use GFP_ATOMIC in
@@ -37,9 +37,10 @@ These functions are called from atomic context:
 
 Signed-off-by: Scott Wood <oss@buserror.net>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/freescale/fman/fman_memac.c b/drivers/net/ethernet/freescale/fman/fman_memac.c
-index bc6eb30aa20f..41c6fa200e74 100644
+index 446a97b792e3..b976b30c2ce0 100644
 --- a/drivers/net/ethernet/freescale/fman/fman_memac.c
 +++ b/drivers/net/ethernet/freescale/fman/fman_memac.c
 @@ -928,7 +928,7 @@ int memac_add_hash_mac_address(struct fman_mac *memac, enet_addr_t *eth_addr)
@@ -52,10 +53,10 @@ index bc6eb30aa20f..41c6fa200e74 100644
  		return -ENOMEM;
  	hash_entry->addr = addr;
 diff --git a/drivers/net/ethernet/freescale/fman/fman_tgec.c b/drivers/net/ethernet/freescale/fman/fman_tgec.c
-index 40705938eecc..f75b9c11b2d2 100644
+index 284735d4ebe9..899de17d618f 100644
 --- a/drivers/net/ethernet/freescale/fman/fman_tgec.c
 +++ b/drivers/net/ethernet/freescale/fman/fman_tgec.c
-@@ -553,7 +553,7 @@ int tgec_add_hash_mac_address(struct fman_mac *tgec, enet_addr_t *eth_addr)
+@@ -552,7 +552,7 @@ int tgec_add_hash_mac_address(struct fman_mac *tgec, enet_addr_t *eth_addr)
  	hash = (crc >> TGEC_HASH_MCAST_SHIFT) & TGEC_HASH_ADR_MSK;
  
  	/* Create element to be added to the driver hash table */

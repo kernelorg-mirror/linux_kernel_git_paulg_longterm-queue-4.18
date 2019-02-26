@@ -1,4 +1,4 @@
-From fc42a689c4c097859e5bd37b5ea11b60dc426df6 Mon Sep 17 00:00:00 2001
+From 4b23b2fe600773b0ecd783a67ab3a42f53146cca Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bvanassche@acm.org>
 Date: Wed, 30 Jan 2019 10:42:30 -0800
 Subject: [PATCH] lib/test_rhashtable: Make test_insert_dup() allocate its hash
@@ -47,9 +47,10 @@ Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 Acked-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/test_rhashtable.c b/lib/test_rhashtable.c
-index 6a8ac7626797..e52f8cafe227 100644
+index fb6968109113..5e3969cff99e 100644
 --- a/lib/test_rhashtable.c
 +++ b/lib/test_rhashtable.c
 @@ -541,38 +541,45 @@ static unsigned int __init print_ht(struct rhltable *rhlt)

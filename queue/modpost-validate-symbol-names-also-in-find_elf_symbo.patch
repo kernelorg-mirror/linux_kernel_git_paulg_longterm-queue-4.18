@@ -1,4 +1,4 @@
-From 5818c683a619c534c113e1f66d24f636defc29bc Mon Sep 17 00:00:00 2001
+From eedc0e3b19078b49bbc9fa05d3e606f25cf872d2 Mon Sep 17 00:00:00 2001
 From: Sami Tolvanen <samitolvanen@google.com>
 Date: Tue, 23 Oct 2018 15:15:35 -0700
 Subject: [PATCH] modpost: validate symbol names also in find_elf_symbol
@@ -17,9 +17,10 @@ to how it's already used in find_elf_symbol2.
 
 Signed-off-by: Sami Tolvanen <samitolvanen@google.com>
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
-index 0d998c54564d..b709b2e623d6 100644
+index b95cf57782a3..ae524b050c0b 100644
 --- a/scripts/mod/modpost.c
 +++ b/scripts/mod/modpost.c
 @@ -1204,6 +1204,30 @@ static int secref_whitelist(const struct sectioncheck *mismatch,

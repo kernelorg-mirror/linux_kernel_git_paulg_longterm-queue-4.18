@@ -1,4 +1,4 @@
-From a389aece97938966616ce0336466b98b0351ef10 Mon Sep 17 00:00:00 2001
+From e0f704e03b84959bf30afa5e2c994654fe65b774 Mon Sep 17 00:00:00 2001
 From: Jiri Olsa <jolsa@kernel.org>
 Date: Wed, 26 Dec 2018 12:21:21 +0100
 Subject: [PATCH] perf python: Do not force closing original perf descriptor in
@@ -40,12 +40,13 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Fixes: 66dfdff03d19 ("perf tools: Add Python 3 support")
 Link: http://lkml.kernel.org/r/20181226112121.5285-1-jolsa@kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
-index 47628e85c5eb..dda0ac978b1e 100644
+index 863b61478edd..c0ea02606bbc 100644
 --- a/tools/perf/util/python.c
 +++ b/tools/perf/util/python.c
-@@ -939,7 +939,8 @@ static PyObject *pyrf_evlist__get_pollfd(struct pyrf_evlist *pevlist,
+@@ -938,7 +938,8 @@ static PyObject *pyrf_evlist__get_pollfd(struct pyrf_evlist *pevlist,
  
  		file = PyFile_FromFile(fp, "perf", "r", NULL);
  #else

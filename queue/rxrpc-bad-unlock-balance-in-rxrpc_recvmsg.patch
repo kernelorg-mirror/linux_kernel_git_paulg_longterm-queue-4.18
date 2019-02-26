@@ -1,4 +1,4 @@
-From 6dce3c20ac429e7a651d728e375853370c796e8d Mon Sep 17 00:00:00 2001
+From f32269697c584f67d63168146e99cfa99a066d82 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Mon, 4 Feb 2019 08:36:06 -0800
 Subject: [PATCH] rxrpc: bad unlock balance in rxrpc_recvmsg
@@ -58,12 +58,13 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Cc: David Howells <dhowells@redhat.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/rxrpc/recvmsg.c b/net/rxrpc/recvmsg.c
-index eaf19ebaa964..3f7bb11f3290 100644
+index 7bff716e911e..53e6ccf51840 100644
 --- a/net/rxrpc/recvmsg.c
 +++ b/net/rxrpc/recvmsg.c
-@@ -596,6 +596,7 @@ error_requeue_call:
+@@ -592,6 +592,7 @@ int rxrpc_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
  	}
  error_no_call:
  	release_sock(&rx->sk);
@@ -71,7 +72,7 @@ index eaf19ebaa964..3f7bb11f3290 100644
  	trace_rxrpc_recvmsg(call, rxrpc_recvmsg_return, 0, 0, 0, ret);
  	return ret;
  
-@@ -604,7 +605,7 @@ wait_interrupted:
+@@ -600,7 +601,7 @@ int rxrpc_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
  wait_error:
  	finish_wait(sk_sleep(&rx->sk), &wait);
  	call = NULL;

@@ -1,4 +1,4 @@
-From 2659392e5c08dff626e6db1d739adff58a94604d Mon Sep 17 00:00:00 2001
+From 5ccd3f68e09566185c23abd93171953760991096 Mon Sep 17 00:00:00 2001
 From: Icenowy Zheng <icenowy@aosc.io>
 Date: Thu, 4 Oct 2018 20:28:47 +0800
 Subject: [PATCH] phy: sun4i-usb: add support for missing USB PHY index
@@ -13,6 +13,7 @@ Add support for this kind of missing USB PHY index.
 Signed-off-by: Icenowy Zheng <icenowy@aosc.io>
 Reviewed-by: Chen-Yu Tsai <wens@csie.org>
 Signed-off-by: Kishon Vijay Abraham I <kishon@ti.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
 index d4dcd39b8d76..881078ff73f6 100644

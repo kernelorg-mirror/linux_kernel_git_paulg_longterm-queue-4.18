@@ -1,4 +1,4 @@
-From 79e89e36dc8a47ef965a35b484d737a5227feed1 Mon Sep 17 00:00:00 2001
+From 842596d417fd5480137dac7bef78d8016e950f44 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Tue, 2 Oct 2018 17:12:43 -0400
 Subject: [PATCH] media: i2c: TDA1997x: select CONFIG_HDMI
@@ -22,9 +22,10 @@ Fixes: 9ac0038db9a7 ("media: i2c: Add TDA1997x HDMI receiver driver")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-index 66bbbec487ec..e7197c3593f2 100644
+index 341452fe98df..ba7098f1afcc 100644
 --- a/drivers/media/i2c/Kconfig
 +++ b/drivers/media/i2c/Kconfig
 @@ -61,6 +61,7 @@ config VIDEO_TDA1997X

@@ -1,4 +1,4 @@
-From add6883619a9e3bf9658eaff1a547354131bbcd9 Mon Sep 17 00:00:00 2001
+From 9752868b84344a5fcb8d24ed82589b82b5a5c7e8 Mon Sep 17 00:00:00 2001
 From: Fabio Estevam <festevam@gmail.com>
 Date: Thu, 13 Dec 2018 00:08:38 -0200
 Subject: [PATCH] ASoC: fsl: Fix SND_SOC_EUKREA_TLV320 build error on i.MX8M
@@ -22,6 +22,7 @@ Reported-by: kbuild test robot <lkp@intel.com>
 Signed-off-by: Fabio Estevam <festevam@gmail.com>
 Acked-by: Shawn Guo <shawnguo@kernel.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/fsl/Kconfig b/sound/soc/fsl/Kconfig
 index 6ec19fb4a934..2e75b5bc5f1d 100644

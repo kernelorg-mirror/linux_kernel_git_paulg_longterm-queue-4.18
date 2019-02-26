@@ -1,4 +1,4 @@
-From 0559ef7fde67bc6c83c6eb6329dbd6649528263e Mon Sep 17 00:00:00 2001
+From 9349d0d8df1cccbc93a7abdbbe1fd408d06595b3 Mon Sep 17 00:00:00 2001
 From: Slawomir Stepien <sst@poczta.fm>
 Date: Sat, 20 Oct 2018 23:04:11 +0200
 Subject: [PATCH] staging: iio: adc: ad7280a: handle error from
@@ -12,9 +12,10 @@ in the call stack, so it can be handled.
 
 Signed-off-by: Slawomir Stepien <sst@poczta.fm>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/iio/adc/ad7280a.c b/drivers/staging/iio/adc/ad7280a.c
-index 58420dcb406d..cbeb52485a31 100644
+index b736275c10f5..6a48ad067a8b 100644
 --- a/drivers/staging/iio/adc/ad7280a.c
 +++ b/drivers/staging/iio/adc/ad7280a.c
 @@ -256,7 +256,9 @@ static int ad7280_read(struct ad7280_state *st, unsigned int devaddr,

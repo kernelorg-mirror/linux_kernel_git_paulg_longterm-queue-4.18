@@ -1,4 +1,4 @@
-From a868e8530441286342f90c1fd9c5f24de3aa2880 Mon Sep 17 00:00:00 2001
+From e252e44193fb8bbaa937492449b9a4c951c23ad8 Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Wed, 7 Nov 2018 22:58:24 +0000
 Subject: [PATCH] iommu/arm-smmu-v3: Use explicit mb() when moving cons pointer
@@ -19,12 +19,13 @@ read->write ordering which we require.
 
 Cc: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/arm-smmu-v3.c b/drivers/iommu/arm-smmu-v3.c
-index 62ef4afc9ee5..11f528e727a1 100644
+index eb0bfcb80234..91a5e324faf9 100644
 --- a/drivers/iommu/arm-smmu-v3.c
 +++ b/drivers/iommu/arm-smmu-v3.c
-@@ -679,7 +679,13 @@ static void queue_inc_cons(struct arm_smmu_queue *q)
+@@ -688,7 +688,13 @@ static void queue_inc_cons(struct arm_smmu_queue *q)
  	u32 cons = (Q_WRP(q, q->cons) | Q_IDX(q, q->cons)) + 1;
  
  	q->cons = Q_OVF(q, q->cons) | Q_WRP(q, cons) | Q_IDX(q, cons);

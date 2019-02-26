@@ -1,4 +1,4 @@
-From c418fd6c01fbc5516a2cd1eaf1df1ec86869028a Mon Sep 17 00:00:00 2001
+From 5da21a01ca35a31cab5c4929bc0a8aefb09d8870 Mon Sep 17 00:00:00 2001
 From: Paul Elder <paul.elder@ideasonboard.com>
 Date: Wed, 30 Jan 2019 08:13:21 -0600
 Subject: [PATCH] usb: gadget: musb: fix short isoc packets with inventra dma
@@ -32,6 +32,7 @@ Signed-off-by: Paul Elder <paul.elder@ideasonboard.com>
 Signed-off-by: Bin Liu <b-liu@ti.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/musb/musb_gadget.c b/drivers/usb/musb/musb_gadget.c
 index eae8b1b1b45b..ffe462a657b1 100644

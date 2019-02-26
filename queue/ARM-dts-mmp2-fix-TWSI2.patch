@@ -1,4 +1,4 @@
-From 1147e05ac9fc2ef86a3691e7ca5c2db7602d81dd Mon Sep 17 00:00:00 2001
+From 1eab8b782d3617561b23c4c86d7d47c4b2dc281c Mon Sep 17 00:00:00 2001
 From: Lubomir Rintel <lkundrak@v3.sk>
 Date: Wed, 28 Nov 2018 18:53:10 +0100
 Subject: [PATCH] ARM: dts: mmp2: fix TWSI2
@@ -23,12 +23,13 @@ Tested on a OLPC XO 1.75 machine, where the RTC is on TWSI2.
 Signed-off-by: Lubomir Rintel <lkundrak@v3.sk>
 Tested-by: Pavel Machek <pavel@ucw.cz>
 Signed-off-by: Olof Johansson <olof@lixom.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/mmp2.dtsi b/arch/arm/boot/dts/mmp2.dtsi
-index 1120fe6abbdc..c5787eea57c7 100644
+index 766bbb8495b6..47e5b63339d1 100644
 --- a/arch/arm/boot/dts/mmp2.dtsi
 +++ b/arch/arm/boot/dts/mmp2.dtsi
-@@ -257,12 +257,15 @@
+@@ -220,12 +220,15 @@
  				status = "disabled";
  			};
  

@@ -1,4 +1,4 @@
-From 9e528c799d17a4ac37d788c81440b50377dd592d Mon Sep 17 00:00:00 2001
+From a187f33664195b3830e9c5541f3de2ec586ac358 Mon Sep 17 00:00:00 2001
 From: Lukas Wunner <lukas@wunner.de>
 Date: Wed, 23 Jan 2019 09:26:00 +0100
 Subject: [PATCH] dmaengine: bcm2835: Fix abort of transactions
@@ -74,12 +74,13 @@ Cc: Matthias Reichl <hias@horus.com>
 Tested-by: Stefan Wahren <stefan.wahren@i2se.com>
 Acked-by: Florian Kauer <florian.kauer@koalo.de>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-index 0c3f5c71bb48..ae10f5614f95 100644
+index f84e20ca3d97..2b11d967acd0 100644
 --- a/drivers/dma/bcm2835-dma.c
 +++ b/drivers/dma/bcm2835-dma.c
-@@ -406,13 +406,11 @@ static void bcm2835_dma_fill_cb_chain_with_sg(
+@@ -415,13 +415,11 @@ static void bcm2835_dma_fill_cb_chain_with_sg(
  	}
  }
  
@@ -95,7 +96,7 @@ index 0c3f5c71bb48..ae10f5614f95 100644
  	/*
  	 * A zero control block address means the channel is idle.
  	 * (The ACTIVE flag in the CS register is not a reliable indicator.)
-@@ -424,25 +422,16 @@ static int bcm2835_dma_abort(void __iomem *chan_base)
+@@ -433,25 +431,16 @@ static int bcm2835_dma_abort(void __iomem *chan_base)
  	writel(0, chan_base + BCM2835_DMA_CS);
  
  	/* Wait for any current AXI transfer to complete */
@@ -127,7 +128,7 @@ index 0c3f5c71bb48..ae10f5614f95 100644
  	return 0;
  }
  
-@@ -787,7 +776,6 @@ static int bcm2835_dma_terminate_all(struct dma_chan *chan)
+@@ -804,7 +793,6 @@ static int bcm2835_dma_terminate_all(struct dma_chan *chan)
  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
  	struct bcm2835_dmadev *d = to_bcm2835_dma_dev(c->vc.chan.device);
  	unsigned long flags;
@@ -135,7 +136,7 @@ index 0c3f5c71bb48..ae10f5614f95 100644
  	LIST_HEAD(head);
  
  	spin_lock_irqsave(&c->vc.lock, flags);
-@@ -801,18 +789,7 @@ static int bcm2835_dma_terminate_all(struct dma_chan *chan)
+@@ -818,18 +806,7 @@ static int bcm2835_dma_terminate_all(struct dma_chan *chan)
  	if (c->desc) {
  		vchan_terminate_vdesc(&c->desc->vd);
  		c->desc = NULL;

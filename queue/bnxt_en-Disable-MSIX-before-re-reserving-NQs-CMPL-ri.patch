@@ -1,4 +1,4 @@
-From 95d4c1016e481ec8b0881ba44bb7340e6d3f00a7 Mon Sep 17 00:00:00 2001
+From 85c51cf1eb888eafdb7a4758b60b7f4d359145bd Mon Sep 17 00:00:00 2001
 From: Michael Chan <michael.chan@broadcom.com>
 Date: Sun, 16 Dec 2018 18:46:24 -0500
 Subject: [PATCH] bnxt_en: Disable MSIX before re-reserving NQs/CMPL rings.
@@ -17,6 +17,7 @@ decreased and we must use the new sequence to prevent MSIX errors.
 
 Signed-off-by: Michael Chan <michael.chan@broadcom.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 index 33f0861057fd..68b1885d4ae2 100644

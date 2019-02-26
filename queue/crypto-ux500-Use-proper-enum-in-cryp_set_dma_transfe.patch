@@ -1,4 +1,4 @@
-From 9d880c5945c748d8edcac30965f3349a602158c4 Mon Sep 17 00:00:00 2001
+From 1effcf406854400afec53ef5769d5510ec1420fc Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Mon, 10 Dec 2018 16:49:29 -0700
 Subject: [PATCH] crypto: ux500 - Use proper enum in cryp_set_dma_transfer
@@ -30,12 +30,13 @@ DMA_FROM_DEVICE = DMA_DEV_TO_MEM = 2
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ux500/cryp/cryp_core.c b/drivers/crypto/ux500/cryp/cryp_core.c
-index d2663a4e1f5e..a92a66b1ff46 100644
+index cb31b59c9d53..46367df97670 100644
 --- a/drivers/crypto/ux500/cryp/cryp_core.c
 +++ b/drivers/crypto/ux500/cryp/cryp_core.c
-@@ -556,7 +556,7 @@ static int cryp_set_dma_transfer(struct cryp_ctx *ctx,
+@@ -555,7 +555,7 @@ static int cryp_set_dma_transfer(struct cryp_ctx *ctx,
  		desc = dmaengine_prep_slave_sg(channel,
  				ctx->device->dma.sg_src,
  				ctx->device->dma.sg_src_len,
@@ -44,7 +45,7 @@ index d2663a4e1f5e..a92a66b1ff46 100644
  		break;
  
  	case DMA_FROM_DEVICE:
-@@ -580,7 +580,7 @@ static int cryp_set_dma_transfer(struct cryp_ctx *ctx,
+@@ -579,7 +579,7 @@ static int cryp_set_dma_transfer(struct cryp_ctx *ctx,
  		desc = dmaengine_prep_slave_sg(channel,
  				ctx->device->dma.sg_dst,
  				ctx->device->dma.sg_dst_len,

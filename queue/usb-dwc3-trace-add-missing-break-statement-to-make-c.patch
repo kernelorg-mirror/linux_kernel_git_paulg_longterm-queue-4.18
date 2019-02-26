@@ -1,4 +1,4 @@
-From 54d48183d21e03f780053d7129312049cb5dd591 Mon Sep 17 00:00:00 2001
+From 612b8e46c4f657b7c1866c04f853d39a9b343b2e Mon Sep 17 00:00:00 2001
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Date: Mon, 3 Dec 2018 11:28:47 +0200
 Subject: [PATCH] usb: dwc3: trace: add missing break statement to make
@@ -26,9 +26,10 @@ Fixes: fa8d965d736b ("usb: dwc3: trace: pretty print high-bandwidth transfers to
 Cc: Felipe Balbi <felipe.balbi@linux.intel.com>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc3/trace.h b/drivers/usb/dwc3/trace.h
-index 50fb6f2d92dd..e97a00593dda 100644
+index f22714cce070..f27c5cbe285c 100644
 --- a/drivers/usb/dwc3/trace.h
 +++ b/drivers/usb/dwc3/trace.h
 @@ -251,9 +251,11 @@ DECLARE_EVENT_CLASS(dwc3_log_trb,

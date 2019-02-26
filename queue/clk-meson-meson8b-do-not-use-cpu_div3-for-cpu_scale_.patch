@@ -1,4 +1,4 @@
-From a5ac1ead32c9aac285f6436e09b4f6111996e9b8 Mon Sep 17 00:00:00 2001
+From f88f3f8008f3ddf31d9c97f90e15054e1f8dd109 Mon Sep 17 00:00:00 2001
 From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Date: Thu, 15 Nov 2018 23:40:44 +0100
 Subject: [PATCH] clk: meson: meson8b: do not use cpu_div3 for
@@ -21,12 +21,13 @@ Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
 Signed-off-by: Neil Armstrong <narmstrong@baylibre.com>
 Link: https://lkml.kernel.org/r/20181115224048.13511-3-martin.blumenstingl@googlemail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/meson/meson8b.c b/drivers/clk/meson/meson8b.c
-index 9bd5920da0ff..a96bfee58a61 100644
+index 50060e895e7a..580a86d120e8 100644
 --- a/drivers/clk/meson/meson8b.c
 +++ b/drivers/clk/meson/meson8b.c
-@@ -608,20 +608,27 @@ static struct clk_regmap meson8b_cpu_scale_div = {
+@@ -596,20 +596,27 @@ static struct clk_regmap meson8b_cpu_scale_div = {
  	},
  };
  

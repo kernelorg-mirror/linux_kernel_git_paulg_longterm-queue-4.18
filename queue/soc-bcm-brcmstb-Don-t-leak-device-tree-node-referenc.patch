@@ -1,4 +1,4 @@
-From 1861a7f07e02292830a1ca256328d370deefea30 Mon Sep 17 00:00:00 2001
+From b18d0d0db5a4d22164de86c1caad1afc147d762d Mon Sep 17 00:00:00 2001
 From: Yangtao Li <tiny.windzz@gmail.com>
 Date: Sat, 24 Nov 2018 09:52:23 -0500
 Subject: [PATCH] soc: bcm: brcmstb: Don't leak device tree node reference
@@ -14,6 +14,7 @@ doesn't do that, so fix it.
 Fixes: d52fad262041 ("soc: add stubs for brcmstb SoC's")
 Signed-off-by: Yangtao Li <tiny.windzz@gmail.com>
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/soc/bcm/brcmstb/common.c b/drivers/soc/bcm/brcmstb/common.c
 index 14185451901d..bf9123f727e8 100644

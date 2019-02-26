@@ -1,4 +1,4 @@
-From e03e303edf1c63e6dd455ccd568c74e93ef3ba8c Mon Sep 17 00:00:00 2001
+From 537986caf3bcaeeb56d5c81793fb1f801f2b604a Mon Sep 17 00:00:00 2001
 From: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Date: Mon, 5 Nov 2018 16:45:04 +0800
 Subject: [PATCH] memstick: Prevent memstick host from getting runtime
@@ -19,6 +19,7 @@ is done.
 Signed-off-by: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Tested-by: Oleksandr Natalenko <oleksandr@natalenko.name>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/memstick/core/memstick.c b/drivers/memstick/core/memstick.c
 index 76382c858c35..1246d69ba187 100644
@@ -40,7 +41,7 @@ index 76382c858c35..1246d69ba187 100644
  	mutex_lock(&host->lock);
  	if (!host->card) {
  		if (memstick_power_on(host))
-@@ -479,6 +481,7 @@ out_power_off:
+@@ -479,6 +481,7 @@ static void memstick_check(struct work_struct *work)
  		host->set_param(host, MEMSTICK_POWER, MEMSTICK_POWER_OFF);
  
  	mutex_unlock(&host->lock);

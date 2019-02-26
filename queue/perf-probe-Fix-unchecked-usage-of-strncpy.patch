@@ -1,4 +1,4 @@
-From bef0b8970f27da5ca223e522a174d03e2587761d Mon Sep 17 00:00:00 2001
+From 82d81544777b1bde25aa733e146f2e6f165c4688 Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Thu, 6 Dec 2018 11:50:08 -0300
 Subject: [PATCH] perf probe: Fix unchecked usage of strncpy()
@@ -30,9 +30,10 @@ Cc: Namhyung Kim <namhyung@kernel.org>
 Fixes: 1f3736c9c833 ("perf probe: Show all cached probes")
 Link: https://lkml.kernel.org/n/tip-l7n8ggc9kl38qtdlouke5yp5@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/probe-file.c b/tools/perf/util/probe-file.c
-index aac7817d9e14..0b1195cad0e5 100644
+index b76088fadf3d..6a6548890d5a 100644
 --- a/tools/perf/util/probe-file.c
 +++ b/tools/perf/util/probe-file.c
 @@ -424,7 +424,7 @@ static int probe_cache__open(struct probe_cache *pcache, const char *target,

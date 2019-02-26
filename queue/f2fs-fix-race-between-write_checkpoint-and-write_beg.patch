@@ -1,4 +1,4 @@
-From 2866fb16d67992195b0526d19e65acb6640fb87f Mon Sep 17 00:00:00 2001
+From e55f92883c7dbe5d4ab2ddd2dec03824f1c18673 Mon Sep 17 00:00:00 2001
 From: Sheng Yong <shengyong1@huawei.com>
 Date: Wed, 14 Nov 2018 19:34:28 +0800
 Subject: [PATCH] f2fs: fix race between write_checkpoint and write_begin
@@ -34,12 +34,13 @@ incorrectly.
 Signed-off-by: Sheng Yong <shengyong1@huawei.com>
 Reviewed-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index 8aef1abc910a..8780f3d737c4 100644
+index e397515261dc..757dd086abd7 100644
 --- a/fs/f2fs/data.c
 +++ b/fs/f2fs/data.c
-@@ -2322,6 +2322,7 @@ static int prepare_write_begin(struct f2fs_sb_info *sbi,
+@@ -2177,6 +2177,7 @@ static int prepare_write_begin(struct f2fs_sb_info *sbi,
  	bool locked = false;
  	struct extent_info ei = {0,0,0};
  	int err = 0;
@@ -47,7 +48,7 @@ index 8aef1abc910a..8780f3d737c4 100644
  
  	/*
  	 * we already allocated all the blocks, so we don't need to get
-@@ -2331,9 +2332,15 @@ static int prepare_write_begin(struct f2fs_sb_info *sbi,
+@@ -2186,9 +2187,15 @@ static int prepare_write_begin(struct f2fs_sb_info *sbi,
  			!is_inode_flag_set(inode, FI_NO_PREALLOC))
  		return 0;
  
@@ -64,7 +65,7 @@ index 8aef1abc910a..8780f3d737c4 100644
  		locked = true;
  	}
  restart:
-@@ -2371,6 +2378,7 @@ restart:
+@@ -2226,6 +2233,7 @@ static int prepare_write_begin(struct f2fs_sb_info *sbi,
  				f2fs_put_dnode(&dn);
  				__do_map_lock(sbi, F2FS_GET_BLOCK_PRE_AIO,
  								true);
@@ -72,7 +73,7 @@ index 8aef1abc910a..8780f3d737c4 100644
  				locked = true;
  				goto restart;
  			}
-@@ -2384,7 +2392,7 @@ out:
+@@ -2239,7 +2247,7 @@ static int prepare_write_begin(struct f2fs_sb_info *sbi,
  	f2fs_put_dnode(&dn);
  unlock_out:
  	if (locked)

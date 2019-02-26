@@ -1,4 +1,4 @@
-From 9230a0b65b47fe6856c4468ec0175c4987e5bede Mon Sep 17 00:00:00 2001
+From 58838266b627194879c130e216a1c523c7a0e5cc Mon Sep 17 00:00:00 2001
 From: Dave Chinner <dchinner@redhat.com>
 Date: Mon, 19 Nov 2018 22:50:08 -0800
 Subject: [PATCH] xfs: delalloc -> unwritten COW fork allocation can go wrong
@@ -75,12 +75,13 @@ Signed-off-by: Dave Chinner <dchinner@redhat.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
-index 74d7228e755b..19e921d1586f 100644
+index 7205268b30bc..869618461401 100644
 --- a/fs/xfs/libxfs/xfs_bmap.c
 +++ b/fs/xfs/libxfs/xfs_bmap.c
-@@ -1694,10 +1694,13 @@ xfs_bmap_add_extent_delay_real(
+@@ -1702,10 +1702,13 @@ xfs_bmap_add_extent_delay_real(
  	case BMAP_LEFT_FILLING | BMAP_RIGHT_FILLING | BMAP_RIGHT_CONTIG:
  		/*
  		 * Filling in all of a previously delayed allocation extent.

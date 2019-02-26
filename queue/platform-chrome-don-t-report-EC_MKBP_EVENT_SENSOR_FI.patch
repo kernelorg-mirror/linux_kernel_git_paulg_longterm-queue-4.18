@@ -1,4 +1,4 @@
-From 6ad16b78a039b45294b1ad5d69c14ac57b2fe706 Mon Sep 17 00:00:00 2001
+From 6935ae694fc87f367c1cf5c08f965455b087d1f7 Mon Sep 17 00:00:00 2001
 From: Brian Norris <briannorris@chromium.org>
 Date: Wed, 7 Nov 2018 18:49:39 -0800
 Subject: [PATCH] platform/chrome: don't report EC_MKBP_EVENT_SENSOR_FIFO as
@@ -27,12 +27,13 @@ interrupting our ability to suspend the system.
 
 Signed-off-by: Brian Norris <briannorris@chromium.org>
 Signed-off-by: Benson Leung <bleung@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/chrome/cros_ec_proto.c b/drivers/platform/chrome/cros_ec_proto.c
-index fff67b389c87..cc7baf0ecb3c 100644
+index 8350ca2311c7..409e0eda4b5b 100644
 --- a/drivers/platform/chrome/cros_ec_proto.c
 +++ b/drivers/platform/chrome/cros_ec_proto.c
-@@ -575,6 +575,7 @@ static int get_keyboard_state_event(struct cros_ec_device *ec_dev)
+@@ -553,6 +553,7 @@ static int get_keyboard_state_event(struct cros_ec_device *ec_dev)
  
  int cros_ec_get_next_event(struct cros_ec_device *ec_dev, bool *wake_event)
  {
@@ -40,7 +41,7 @@ index fff67b389c87..cc7baf0ecb3c 100644
  	u32 host_event;
  	int ret;
  
-@@ -594,11 +595,22 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev, bool *wake_event)
+@@ -572,11 +573,22 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev, bool *wake_event)
  		return ret;
  
  	if (wake_event) {

@@ -1,4 +1,4 @@
-From ee1b465b303591d3a04d403122bbc0d7026520fb Mon Sep 17 00:00:00 2001
+From 6d97f79fb7c1528037e077cd90d594cf00d3af81 Mon Sep 17 00:00:00 2001
 From: Dave Martin <Dave.Martin@arm.com>
 Date: Fri, 4 Jan 2019 13:09:50 +0000
 Subject: [PATCH] arm64/sve: ptrace: Fix SVE_PT_REGS_OFFSET definition
@@ -21,12 +21,13 @@ there is no functional or ABI change.
 
 Signed-off-by: Dave Martin <Dave.Martin@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/include/uapi/asm/ptrace.h b/arch/arm64/include/uapi/asm/ptrace.h
-index c2f249bcd829..6c40b3db3285 100644
+index 98c4ce55d9c3..ad64d2c92ef5 100644
 --- a/arch/arm64/include/uapi/asm/ptrace.h
 +++ b/arch/arm64/include/uapi/asm/ptrace.h
-@@ -131,7 +131,7 @@ struct user_sve_header {
+@@ -130,7 +130,7 @@ struct user_sve_header {
  
  /* Offset from the start of struct user_sve_header to the register data */
  #define SVE_PT_REGS_OFFSET					\

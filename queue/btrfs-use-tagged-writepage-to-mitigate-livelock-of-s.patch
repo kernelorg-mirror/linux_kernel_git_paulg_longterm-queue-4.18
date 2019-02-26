@@ -1,4 +1,4 @@
-From 3cd24c698004d2f7668e0eb9fc1f096f533c791b Mon Sep 17 00:00:00 2001
+From c9d8414a3c2fbeeae6e415f593dd248f42d3c5ba Mon Sep 17 00:00:00 2001
 From: Ethan Lien <ethanlien@synology.com>
 Date: Thu, 1 Nov 2018 14:49:03 +0800
 Subject: [PATCH] btrfs: use tagged writepage to mitigate livelock of snapshot
@@ -47,9 +47,10 @@ Reviewed-by: Nikolay Borisov <nborisov@suse.com>
 Signed-off-by: Ethan Lien <ethanlien@synology.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
-index 213a6a63dac5..4de321aee7a5 100644
+index 80ce47525baa..1582ba76c44f 100644
 --- a/fs/btrfs/btrfs_inode.h
 +++ b/fs/btrfs/btrfs_inode.h
 @@ -29,6 +29,7 @@ enum {
@@ -61,10 +62,10 @@ index 213a6a63dac5..4de321aee7a5 100644
  
  /* in memory btrfs inode */
 diff --git a/fs/btrfs/ctree.h b/fs/btrfs/ctree.h
-index c48fcaf4004d..e62824cae00a 100644
+index 663ce0518d27..5cb3f59bbc3d 100644
 --- a/fs/btrfs/ctree.h
 +++ b/fs/btrfs/ctree.h
-@@ -3170,7 +3170,7 @@ int btrfs_truncate_inode_items(struct btrfs_trans_handle *trans,
+@@ -3185,7 +3185,7 @@ int btrfs_truncate_inode_items(struct btrfs_trans_handle *trans,
  			       struct inode *inode, u64 new_size,
  			       u32 min_type);
  
@@ -74,10 +75,10 @@ index c48fcaf4004d..e62824cae00a 100644
  int btrfs_set_extent_delalloc(struct inode *inode, u64 start, u64 end,
  			      unsigned int extra_bits,
 diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-index c1c4a8f204cb..926bf30c2f2e 100644
+index b3e45714d28f..aab9816989e5 100644
 --- a/fs/btrfs/extent_io.c
 +++ b/fs/btrfs/extent_io.c
-@@ -3911,12 +3911,25 @@ static int extent_write_cache_pages(struct address_space *mapping,
+@@ -3942,12 +3942,25 @@ static int extent_write_cache_pages(struct address_space *mapping,
  			range_whole = 1;
  		scanned = 1;
  	}
@@ -106,10 +107,10 @@ index c1c4a8f204cb..926bf30c2f2e 100644
  	done_index = index;
  	while (!done && !nr_to_write_done && (index <= end) &&
 diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index d7fa0fba49f8..2585200cb43a 100644
+index c1747ce952a3..e275766b4e45 100644
 --- a/fs/btrfs/inode.c
 +++ b/fs/btrfs/inode.c
-@@ -9961,7 +9961,7 @@ static struct btrfs_delalloc_work *btrfs_alloc_delalloc_work(struct inode *inode
+@@ -9970,7 +9970,7 @@ static struct btrfs_delalloc_work *btrfs_alloc_delalloc_work(struct inode *inode
   * some fairly slow code that needs optimization. This walks the list
   * of all the inodes with pending delalloc and forces them to disk.
   */
@@ -118,7 +119,7 @@ index d7fa0fba49f8..2585200cb43a 100644
  {
  	struct btrfs_inode *binode;
  	struct inode *inode;
-@@ -9989,6 +9989,9 @@ static int start_delalloc_inodes(struct btrfs_root *root, int nr)
+@@ -9998,6 +9998,9 @@ static int start_delalloc_inodes(struct btrfs_root *root, int nr)
  		}
  		spin_unlock(&root->delalloc_lock);
  
@@ -128,7 +129,7 @@ index d7fa0fba49f8..2585200cb43a 100644
  		work = btrfs_alloc_delalloc_work(inode);
  		if (!work) {
  			iput(inode);
-@@ -10022,7 +10025,7 @@ out:
+@@ -10031,7 +10034,7 @@ static int start_delalloc_inodes(struct btrfs_root *root, int nr)
  	return ret;
  }
  
@@ -137,7 +138,7 @@ index d7fa0fba49f8..2585200cb43a 100644
  {
  	struct btrfs_fs_info *fs_info = root->fs_info;
  	int ret;
-@@ -10030,7 +10033,7 @@ int btrfs_start_delalloc_inodes(struct btrfs_root *root)
+@@ -10039,7 +10042,7 @@ int btrfs_start_delalloc_inodes(struct btrfs_root *root)
  	if (test_bit(BTRFS_FS_STATE_ERROR, &fs_info->fs_state))
  		return -EROFS;
  
@@ -146,7 +147,7 @@ index d7fa0fba49f8..2585200cb43a 100644
  	if (ret > 0)
  		ret = 0;
  	return ret;
-@@ -10059,7 +10062,7 @@ int btrfs_start_delalloc_roots(struct btrfs_fs_info *fs_info, int nr)
+@@ -10068,7 +10071,7 @@ int btrfs_start_delalloc_roots(struct btrfs_fs_info *fs_info, int nr)
  			       &fs_info->delalloc_roots);
  		spin_unlock(&fs_info->delalloc_root_lock);
  
@@ -156,10 +157,10 @@ index d7fa0fba49f8..2585200cb43a 100644
  		if (ret < 0)
  			goto out;
 diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-index 36d8dcc7a475..3e9bf28155ca 100644
+index ec021bd947ba..40ad6fa8ad29 100644
 --- a/fs/btrfs/ioctl.c
 +++ b/fs/btrfs/ioctl.c
-@@ -788,7 +788,7 @@ static int create_snapshot(struct btrfs_root *root, struct inode *dir,
+@@ -792,7 +792,7 @@ static int create_snapshot(struct btrfs_root *root, struct inode *dir,
  	wait_event(root->subv_writers->wait,
  		   percpu_counter_sum(&root->subv_writers->counter) == 0);
  

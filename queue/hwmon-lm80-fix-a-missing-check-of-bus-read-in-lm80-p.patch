@@ -1,4 +1,4 @@
-From 9aa3aa15f4c2f74f47afd6c5db4b420fadf3f315 Mon Sep 17 00:00:00 2001
+From 01a70d595604a185c3d4bf7436e27d04d1afaf30 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Fri, 21 Dec 2018 13:10:39 -0600
 Subject: [PATCH] hwmon: (lm80) fix a missing check of bus read in lm80 probe
@@ -14,6 +14,7 @@ error number.
 
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/lm80.c b/drivers/hwmon/lm80.c
 index 04f9df0d2341..0e30fa00204c 100644

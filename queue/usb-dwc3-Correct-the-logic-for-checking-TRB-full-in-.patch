@@ -1,4 +1,4 @@
-From b7a4fbe2300a8965ea760c7e871507b84aea17f6 Mon Sep 17 00:00:00 2001
+From d5f78340d5ecd6506ebb1dff2d6101144226b158 Mon Sep 17 00:00:00 2001
 From: Anurag Kumar Vulisha <anurag.kumar.vulisha@xilinx.com>
 Date: Sat, 1 Dec 2018 16:43:29 +0530
 Subject: [PATCH] usb: dwc3: Correct the logic for checking TRB full in
@@ -33,12 +33,13 @@ Signed-off-by: Anurag Kumar Vulisha <anurag.kumar.vulisha@xilinx.com>
 Reviewed-by: Thinh Nguyen <thinhn@synopsys.com>
 Tested-by: Tejas Joglekar <tejas.joglekar@synopsys.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 08dea6fdb4a8..38d6df98e9ce 100644
+index a51e565905d5..023a6a5dd682 100644
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
-@@ -917,8 +917,6 @@ static void __dwc3_prepare_one_trb(struct dwc3_ep *dep, struct dwc3_trb *trb,
+@@ -911,8 +911,6 @@ static void __dwc3_prepare_one_trb(struct dwc3_ep *dep, struct dwc3_trb *trb,
  	struct usb_gadget	*gadget = &dwc->gadget;
  	enum usb_device_speed	speed = gadget->speed;
  
@@ -47,7 +48,7 @@ index 08dea6fdb4a8..38d6df98e9ce 100644
  	trb->size = DWC3_TRB_SIZE_LENGTH(length);
  	trb->bpl = lower_32_bits(dma);
  	trb->bph = upper_32_bits(dma);
-@@ -997,7 +995,7 @@ static void __dwc3_prepare_one_trb(struct dwc3_ep *dep, struct dwc3_trb *trb,
+@@ -991,7 +989,7 @@ static void __dwc3_prepare_one_trb(struct dwc3_ep *dep, struct dwc3_trb *trb,
  	}
  
  	if ((!no_interrupt && !chain) ||
@@ -56,7 +57,7 @@ index 08dea6fdb4a8..38d6df98e9ce 100644
  		trb->ctrl |= DWC3_TRB_CTRL_IOC;
  
  	if (chain)
-@@ -1008,6 +1006,8 @@ static void __dwc3_prepare_one_trb(struct dwc3_ep *dep, struct dwc3_trb *trb,
+@@ -1002,6 +1000,8 @@ static void __dwc3_prepare_one_trb(struct dwc3_ep *dep, struct dwc3_trb *trb,
  
  	trb->ctrl |= DWC3_TRB_CTRL_HWO;
  

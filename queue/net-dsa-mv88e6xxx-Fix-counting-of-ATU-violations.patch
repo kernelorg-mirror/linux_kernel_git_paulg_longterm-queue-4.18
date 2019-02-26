@@ -1,4 +1,4 @@
-From 75c05a74e745ae7d663b04d75777af80ada2233c Mon Sep 17 00:00:00 2001
+From de7daecc47413ba736759d610ea3372aabb68d63 Mon Sep 17 00:00:00 2001
 From: Andrew Lunn <andrew@lunn.ch>
 Date: Wed, 6 Feb 2019 00:02:58 +0100
 Subject: [PATCH] net: dsa: mv88e6xxx: Fix counting of ATU violations
@@ -18,6 +18,7 @@ Tested-by: Chris Healy <Chris.Healy@zii.aero>
 Fixes: 65f60e4582bd ("net: dsa: mv88e6xxx: Keep ATU/VTU violation statistics")
 Signed-off-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/mv88e6xxx/global1_atu.c b/drivers/net/dsa/mv88e6xxx/global1_atu.c
 index 5200e4bdce93..ea243840ee0f 100644

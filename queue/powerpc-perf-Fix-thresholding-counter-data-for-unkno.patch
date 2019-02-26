@@ -1,4 +1,4 @@
-From 17cfccc91545682513541924245abb876d296063 Mon Sep 17 00:00:00 2001
+From 0b80dc2bd1016e00d440fcd852c686eb94f296f7 Mon Sep 17 00:00:00 2001
 From: Madhavan Srinivasan <maddy@linux.vnet.ibm.com>
 Date: Sun, 9 Dec 2018 14:48:15 +0530
 Subject: [PATCH] powerpc/perf: Fix thresholding counter data for unknown type
@@ -15,12 +15,13 @@ type is unknown or reserved.
 Fixes: 170a315f41c6('powerpc/perf: Support to export MMCRA[TEC*] field to userspace')
 Signed-off-by: Madhavan Srinivasan <maddy@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/perf/isa207-common.c b/arch/powerpc/perf/isa207-common.c
-index 177de814286f..6a2f65d3d088 100644
+index 2efee3f196f5..cf9c35aa0cf4 100644
 --- a/arch/powerpc/perf/isa207-common.c
 +++ b/arch/powerpc/perf/isa207-common.c
-@@ -226,8 +226,13 @@ void isa207_get_mem_weight(u64 *weight)
+@@ -228,8 +228,13 @@ void isa207_get_mem_weight(u64 *weight)
  	u64 mmcra = mfspr(SPRN_MMCRA);
  	u64 exp = MMCRA_THR_CTR_EXP(mmcra);
  	u64 mantissa = MMCRA_THR_CTR_MANT(mmcra);

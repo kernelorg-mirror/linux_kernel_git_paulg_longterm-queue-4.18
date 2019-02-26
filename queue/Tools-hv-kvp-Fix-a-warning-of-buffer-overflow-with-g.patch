@@ -1,4 +1,4 @@
-From 4fcba7802c3e15a6e56e255871d6c72f829b9dd8 Mon Sep 17 00:00:00 2001
+From 923cc9eaefad94181e8cf9b1b19ee3d4f086f8d1 Mon Sep 17 00:00:00 2001
 From: Dexuan Cui <decui@microsoft.com>
 Date: Thu, 18 Oct 2018 05:09:32 +0000
 Subject: [PATCH] Tools: hv: kvp: Fix a warning of buffer overflow with gcc
@@ -23,6 +23,7 @@ Cc: Haiyang Zhang <haiyangz@microsoft.com>
 Cc: Stephen Hemminger <sthemmin@microsoft.com>
 Signed-off-by: K. Y. Srinivasan <kys@microsoft.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/hv/hv_kvp_daemon.c b/tools/hv/hv_kvp_daemon.c
 index bbb2a8ef367c..d7e06fe0270e 100644

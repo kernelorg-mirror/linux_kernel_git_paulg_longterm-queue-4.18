@@ -1,4 +1,4 @@
-From f26cf206625d4eb63ba135710fefc28f7bdc939f Mon Sep 17 00:00:00 2001
+From 961830087848a437745c0058bf7bc5fc74726cec Mon Sep 17 00:00:00 2001
 From: Stanislav Fomichev <sdf@google.com>
 Date: Mon, 19 Nov 2018 14:49:01 -0800
 Subject: [PATCH] bpf: libbpf: retry map creation without the name
@@ -16,6 +16,7 @@ v2 changes:
 
 Signed-off-by: Stanislav Fomichev <sdf@google.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/lib/bpf/bpf.c b/tools/lib/bpf/bpf.c
 index 9ddc89dae962..a3d96ef09b70 100644

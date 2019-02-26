@@ -1,4 +1,4 @@
-From 53bc8d2af08654659abfadfd3e98eb9922ff787c Mon Sep 17 00:00:00 2001
+From cda0937e5ca50e46fcb7c79fe55416274c00b247 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Mon, 4 Feb 2019 11:20:29 +0100
 Subject: [PATCH] net: dp83640: expire old TX-skb
@@ -26,12 +26,13 @@ Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Reviewed-by: Kurt Kanzenbach <kurt@linutronix.de>
 Acked-by: Richard Cochran <richardcochran@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/dp83640.c b/drivers/net/phy/dp83640.c
-index 18b41bc345ab..6e8807212aa3 100644
+index 79e9b103188b..9c91be8304f6 100644
 --- a/drivers/net/phy/dp83640.c
 +++ b/drivers/net/phy/dp83640.c
-@@ -898,14 +898,14 @@ static void decode_txts(struct dp83640_private *dp83640,
+@@ -893,14 +893,14 @@ static void decode_txts(struct dp83640_private *dp83640,
  			struct phy_txts *phy_txts)
  {
  	struct skb_shared_hwtstamps shhwtstamps;
@@ -49,7 +50,7 @@ index 18b41bc345ab..6e8807212aa3 100644
  	if (!skb) {
  		pr_debug("have timestamp but tx_queue empty\n");
  		return;
-@@ -920,6 +920,11 @@ static void decode_txts(struct dp83640_private *dp83640,
+@@ -915,6 +915,11 @@ static void decode_txts(struct dp83640_private *dp83640,
  		}
  		return;
  	}
@@ -61,7 +62,7 @@ index 18b41bc345ab..6e8807212aa3 100644
  
  	ns = phy2txts(phy_txts);
  	memset(&shhwtstamps, 0, sizeof(shhwtstamps));
-@@ -1472,6 +1477,7 @@ static bool dp83640_rxtstamp(struct phy_device *phydev,
+@@ -1467,6 +1472,7 @@ static bool dp83640_rxtstamp(struct phy_device *phydev,
  static void dp83640_txtstamp(struct phy_device *phydev,
  			     struct sk_buff *skb, int type)
  {
@@ -69,7 +70,7 @@ index 18b41bc345ab..6e8807212aa3 100644
  	struct dp83640_private *dp83640 = phydev->priv;
  
  	switch (dp83640->hwts_tx_en) {
-@@ -1484,6 +1490,7 @@ static void dp83640_txtstamp(struct phy_device *phydev,
+@@ -1479,6 +1485,7 @@ static void dp83640_txtstamp(struct phy_device *phydev,
  		/* fall through */
  	case HWTSTAMP_TX_ON:
  		skb_shinfo(skb)->tx_flags |= SKBTX_IN_PROGRESS;

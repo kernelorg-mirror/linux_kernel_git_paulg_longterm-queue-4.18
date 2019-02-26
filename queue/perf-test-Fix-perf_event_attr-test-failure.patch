@@ -1,4 +1,4 @@
-From 741dad88dde296999da30332157ca47f0543747d Mon Sep 17 00:00:00 2001
+From ca88c454dadf8881a943683078f71fb74d3556be Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Thu, 22 Nov 2018 16:04:56 +0200
 Subject: [PATCH] perf test: Fix perf_event_attr test failure
@@ -23,6 +23,7 @@ Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
 Cc: Jiri Olsa <jolsa@redhat.com>
 Link: http://lkml.kernel.org/r/20181122140456.16817-1-adrian.hunter@intel.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/tests/attr.py b/tools/perf/tests/attr.py
 index ff9b60b99f52..44090a9a19f3 100644

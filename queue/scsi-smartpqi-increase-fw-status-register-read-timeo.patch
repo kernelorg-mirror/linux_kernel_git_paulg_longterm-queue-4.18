@@ -1,4 +1,4 @@
-From 65111785acccb836ec75263b03b0e33f21e74f47 Mon Sep 17 00:00:00 2001
+From bf871f6b4ef859d3a5bb870709c2bd37f9c2bde6 Mon Sep 17 00:00:00 2001
 From: Mahesh Rajashekhara <mahesh.rajashekhara@microsemi.com>
 Date: Tue, 18 Dec 2018 17:39:01 -0600
 Subject: [PATCH] scsi: smartpqi: increase fw status register read timeout
@@ -23,9 +23,10 @@ Reviewed-by: Kevin Barnett <kevin.barnett@microsemi.com>
 Signed-off-by: Mahesh Rajashekhara <mahesh.rajashekhara@microsemi.com>
 Signed-off-by: Don Brace <don.brace@microsemi.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/smartpqi/smartpqi_sis.c b/drivers/scsi/smartpqi/smartpqi_sis.c
-index ea91658c7060..9d3043df22af 100644
+index 5141bd4c9f06..ca7dfb3a520f 100644
 --- a/drivers/scsi/smartpqi/smartpqi_sis.c
 +++ b/drivers/scsi/smartpqi/smartpqi_sis.c
 @@ -59,7 +59,7 @@

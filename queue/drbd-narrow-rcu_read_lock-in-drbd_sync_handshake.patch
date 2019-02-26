@@ -1,4 +1,4 @@
-From d29e89e34952a9ad02c77109c71a80043544296e Mon Sep 17 00:00:00 2001
+From 4c9967b0c391ecf472624fa529400eea5b7f8dee Mon Sep 17 00:00:00 2001
 From: Roland Kammerer <roland.kammerer@linbit.com>
 Date: Thu, 20 Dec 2018 17:23:28 +0100
 Subject: [PATCH] drbd: narrow rcu_read_lock in drbd_sync_handshake
@@ -35,12 +35,13 @@ Reported-by: Jia-Ju Bai <baijiaju1990@163.com>
 Reviewed-by: Lars Ellenberg <lars.ellenberg@linbit.com>
 Signed-off-by: Roland Kammerer <roland.kammerer@linbit.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/drbd/drbd_receiver.c b/drivers/block/drbd/drbd_receiver.c
-index 61c392752fe4..1b9822f264d2 100644
+index be9450f5ad1c..b07369bf7afc 100644
 --- a/drivers/block/drbd/drbd_receiver.c
 +++ b/drivers/block/drbd/drbd_receiver.c
-@@ -3364,7 +3364,7 @@ static enum drbd_conns drbd_sync_handshake(struct drbd_peer_device *peer_device,
+@@ -3362,7 +3362,7 @@ static enum drbd_conns drbd_sync_handshake(struct drbd_peer_device *peer_device,
  	enum drbd_conns rv = C_MASK;
  	enum drbd_disk_state mydisk;
  	struct net_conf *nc;
@@ -49,7 +50,7 @@ index 61c392752fe4..1b9822f264d2 100644
  
  	mydisk = device->state.disk;
  	if (mydisk == D_NEGOTIATING)
-@@ -3415,8 +3415,12 @@ static enum drbd_conns drbd_sync_handshake(struct drbd_peer_device *peer_device,
+@@ -3413,8 +3413,12 @@ static enum drbd_conns drbd_sync_handshake(struct drbd_peer_device *peer_device,
  
  	rcu_read_lock();
  	nc = rcu_dereference(peer_device->connection->net_conf);
@@ -63,7 +64,7 @@ index 61c392752fe4..1b9822f264d2 100644
  		int pcount = (device->state.role == R_PRIMARY)
  			   + (peer_role == R_PRIMARY);
  		int forced = (hg == -100);
-@@ -3455,9 +3459,6 @@ static enum drbd_conns drbd_sync_handshake(struct drbd_peer_device *peer_device,
+@@ -3453,9 +3457,6 @@ static enum drbd_conns drbd_sync_handshake(struct drbd_peer_device *peer_device,
  			     "Sync from %s node\n",
  			     (hg < 0) ? "peer" : "this");
  	}

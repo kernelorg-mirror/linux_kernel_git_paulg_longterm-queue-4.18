@@ -1,4 +1,4 @@
-From c12b08ebbe16f0d3a96a116d86709b04c1ee8e74 Mon Sep 17 00:00:00 2001
+From 143dcba6ac4c0265f1e9dcebcfedafb8e7190b75 Mon Sep 17 00:00:00 2001
 From: Yu Zhao <yuzhao@google.com>
 Date: Thu, 6 Dec 2018 14:39:15 -0700
 Subject: [PATCH] iommu/amd: Fix amd_iommu=force_isolation
@@ -25,12 +25,13 @@ Fixes: aafd8ba0ca74 ("iommu/amd: Implement add_device and remove_device")
 
 Signed-off-by: Yu Zhao <yuzhao@google.com>
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/amd_iommu.c b/drivers/iommu/amd_iommu.c
-index c5d78c87248a..49a669b1ce11 100644
+index c2b511a16b0e..a541e4adf8cd 100644
 --- a/drivers/iommu/amd_iommu.c
 +++ b/drivers/iommu/amd_iommu.c
-@@ -440,7 +440,14 @@ static int iommu_init_device(struct device *dev)
+@@ -438,7 +438,14 @@ static int iommu_init_device(struct device *dev)
  
  	dev_data->alias = get_alias(dev);
  

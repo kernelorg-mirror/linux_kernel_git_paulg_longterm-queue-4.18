@@ -1,4 +1,4 @@
-From 0db6896ff6332ba694f1e61b93ae3b2640317633 Mon Sep 17 00:00:00 2001
+From 4770397340d23fcaceab36038865c08a7c740a89 Mon Sep 17 00:00:00 2001
 From: Mahesh Salgaonkar <mahesh@linux.vnet.ibm.com>
 Date: Mon, 20 Aug 2018 13:47:32 +0530
 Subject: [PATCH] powerpc/fadump: Do not allow hot-remove memory from fadump
@@ -20,12 +20,13 @@ manually stopping fadump service before hot-remove operation.
 
 Signed-off-by: Mahesh Salgaonkar <mahesh@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/fadump.h b/arch/powerpc/include/asm/fadump.h
-index 0a4e37159276..188776befaf9 100644
+index 1e7a33592e29..15bc07a31c46 100644
 --- a/arch/powerpc/include/asm/fadump.h
 +++ b/arch/powerpc/include/asm/fadump.h
-@@ -205,7 +205,7 @@ struct fad_crash_memory_ranges {
+@@ -200,7 +200,7 @@ struct fad_crash_memory_ranges {
  	unsigned long long	size;
  };
  
@@ -35,10 +36,10 @@ index 0a4e37159276..188776befaf9 100644
  		const char *uname, int depth, void *data);
  extern int fadump_reserve_mem(void);
 diff --git a/arch/powerpc/kernel/fadump.c b/arch/powerpc/kernel/fadump.c
-index b7f83d6eb697..45a8d0be1c96 100644
+index 958eb5cd2a9e..12462c58ec3d 100644
 --- a/arch/powerpc/kernel/fadump.c
 +++ b/arch/powerpc/kernel/fadump.c
-@@ -183,13 +183,19 @@ int __init early_init_dt_scan_fw_dump(unsigned long node,
+@@ -117,13 +117,19 @@ int __init early_init_dt_scan_fw_dump(unsigned long node,
  
  /*
   * If fadump is registered, check if the memory provided
@@ -61,10 +62,10 @@ index b7f83d6eb697..45a8d0be1c96 100644
  }
  
 diff --git a/arch/powerpc/platforms/pseries/hotplug-memory.c b/arch/powerpc/platforms/pseries/hotplug-memory.c
-index 3b881ac66d9a..be8a6db3558e 100644
+index c1578f54c626..e4c658cda3a7 100644
 --- a/arch/powerpc/platforms/pseries/hotplug-memory.c
 +++ b/arch/powerpc/platforms/pseries/hotplug-memory.c
-@@ -353,8 +353,11 @@ static bool lmb_is_removable(struct drmem_lmb *lmb)
+@@ -389,8 +389,11 @@ static bool lmb_is_removable(struct drmem_lmb *lmb)
  	phys_addr = lmb->base_addr;
  
  #ifdef CONFIG_FA_DUMP

@@ -1,4 +1,4 @@
-From 75fa6e4f83a0923fe753827d354998d448b4fd6a Mon Sep 17 00:00:00 2001
+From d4553d99c03c354d00a369103356d4f95187ae51 Mon Sep 17 00:00:00 2001
 From: Philipp Zabel <p.zabel@pengutronix.de>
 Date: Wed, 28 Nov 2018 08:01:22 -0500
 Subject: [PATCH] media: coda: fix H.264 deblocking filter controls
@@ -21,12 +21,13 @@ specification.
 Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/coda/coda-bit.c b/drivers/media/platform/coda/coda-bit.c
-index f2c0aa261c9b..8e0194993a52 100644
+index 68ed2a564ad1..6048f223579b 100644
 --- a/drivers/media/platform/coda/coda-bit.c
 +++ b/drivers/media/platform/coda/coda-bit.c
-@@ -1002,16 +1002,15 @@ static int coda_start_encoding(struct coda_ctx *ctx)
+@@ -973,16 +973,15 @@ static int coda_start_encoding(struct coda_ctx *ctx)
  		else
  			coda_write(dev, CODA_STD_H264,
  				   CODA_CMD_ENC_SEQ_COD_STD);
@@ -53,10 +54,10 @@ index f2c0aa261c9b..8e0194993a52 100644
  		break;
  	case V4L2_PIX_FMT_JPEG:
 diff --git a/drivers/media/platform/coda/coda-common.c b/drivers/media/platform/coda/coda-common.c
-index a62c47843d2f..7518f01c48f7 100644
+index 1ae15d4ec5ed..52267364f6a7 100644
 --- a/drivers/media/platform/coda/coda-common.c
 +++ b/drivers/media/platform/coda/coda-common.c
-@@ -1831,14 +1831,13 @@ static int coda_s_ctrl(struct v4l2_ctrl *ctrl)
+@@ -1708,14 +1708,13 @@ static int coda_s_ctrl(struct v4l2_ctrl *ctrl)
  		ctx->params.h264_max_qp = ctrl->val;
  		break;
  	case V4L2_CID_MPEG_VIDEO_H264_LOOP_FILTER_ALPHA:
@@ -74,7 +75,7 @@ index a62c47843d2f..7518f01c48f7 100644
  		break;
  	case V4L2_CID_MPEG_VIDEO_H264_PROFILE:
  		/* TODO: switch between baseline and constrained baseline */
-@@ -1919,13 +1918,13 @@ static void coda_encode_ctrls(struct coda_ctx *ctx)
+@@ -1797,13 +1796,13 @@ static void coda_encode_ctrls(struct coda_ctx *ctx)
  	v4l2_ctrl_new_std(&ctx->ctrls, &coda_ctrl_ops,
  		V4L2_CID_MPEG_VIDEO_H264_MAX_QP, 0, 51, 1, 51);
  	v4l2_ctrl_new_std(&ctx->ctrls, &coda_ctrl_ops,
@@ -93,7 +94,7 @@ index a62c47843d2f..7518f01c48f7 100644
  		V4L2_CID_MPEG_VIDEO_H264_PROFILE,
  		V4L2_MPEG_VIDEO_H264_PROFILE_BASELINE, 0x0,
 diff --git a/drivers/media/platform/coda/coda.h b/drivers/media/platform/coda/coda.h
-index 22f6efaf9510..31cea72f5b2a 100644
+index c70cfab2433f..1264c7eacf4e 100644
 --- a/drivers/media/platform/coda/coda.h
 +++ b/drivers/media/platform/coda/coda.h
 @@ -115,9 +115,9 @@ struct coda_params {
@@ -110,10 +111,10 @@ index 22f6efaf9510..31cea72f5b2a 100644
  	u8			h264_level_idc;
  	u8			mpeg4_intra_qp;
 diff --git a/drivers/media/platform/coda/coda_regs.h b/drivers/media/platform/coda/coda_regs.h
-index 5e7b00a97671..e675e38f3475 100644
+index 3b650b8aabe9..771139d70d92 100644
 --- a/drivers/media/platform/coda/coda_regs.h
 +++ b/drivers/media/platform/coda/coda_regs.h
-@@ -292,7 +292,7 @@
+@@ -291,7 +291,7 @@
  #define		CODA_264PARAM_DEBLKFILTEROFFSETALPHA_OFFSET	8
  #define		CODA_264PARAM_DEBLKFILTEROFFSETALPHA_MASK	0x0f
  #define		CODA_264PARAM_DISABLEDEBLK_OFFSET		6

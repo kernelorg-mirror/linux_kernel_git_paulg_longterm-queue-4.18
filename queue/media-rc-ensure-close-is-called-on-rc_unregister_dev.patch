@@ -1,4 +1,4 @@
-From 8e782fcf78275f505194e767c515202d4fd274bc Mon Sep 17 00:00:00 2001
+From f5c12295502e35d01e4cbc4ac806c47dde0b58fb Mon Sep 17 00:00:00 2001
 From: Sean Young <sean@mess.org>
 Date: Sun, 4 Nov 2018 05:12:09 -0500
 Subject: [PATCH] media: rc: ensure close() is called on rc_unregister_device
@@ -14,12 +14,13 @@ during shutdown.
 
 Signed-off-by: Sean Young <sean@mess.org>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/rc/rc-main.c b/drivers/media/rc/rc-main.c
-index 877978dbd409..66a174979b3c 100644
+index 8b2c16dd58bd..0f218afdadaa 100644
 --- a/drivers/media/rc/rc-main.c
 +++ b/drivers/media/rc/rc-main.c
-@@ -1952,6 +1952,8 @@ void rc_unregister_device(struct rc_dev *dev)
+@@ -1956,6 +1956,8 @@ void rc_unregister_device(struct rc_dev *dev)
  	rc_free_rx_device(dev);
  
  	mutex_lock(&dev->lock);

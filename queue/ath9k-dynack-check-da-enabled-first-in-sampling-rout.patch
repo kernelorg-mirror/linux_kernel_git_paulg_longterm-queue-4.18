@@ -1,4 +1,4 @@
-From 27bb9e9bd3d0980579f8e6a8f171fd584d4de4c8 Mon Sep 17 00:00:00 2001
+From 1dfd99982f7ece8ac1ca2bd2e82327fd39849fe1 Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Fri, 2 Nov 2018 21:49:57 +0100
 Subject: [PATCH] ath9k: dynack: check da->enabled first in sampling routines
@@ -12,6 +12,7 @@ processing
 Tested-by: Koen Vandeputte <koen.vandeputte@ncentric.com>
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ath/ath9k/dynack.c b/drivers/net/wireless/ath/ath9k/dynack.c
 index d2a7531ceafe..6e236a485431 100644

@@ -1,4 +1,4 @@
-From 693ac10a88a2219bde553b2e8460dbec97e594e6 Mon Sep 17 00:00:00 2001
+From 78ce43c9cf97339181d8a12852e4f53cd2fe54fe Mon Sep 17 00:00:00 2001
 From: Suraj Jitindar Singh <sjitindarsingh@gmail.com>
 Date: Fri, 14 Dec 2018 16:29:03 +1100
 Subject: [PATCH] KVM: PPC: Book3S: Only report KVM_CAP_SPAPR_TCE_VFIO on
@@ -18,12 +18,13 @@ CPU_FTR_HVMODE.
 
 Signed-off-by: Suraj Jitindar Singh <sjitindarsingh@gmail.com>
 Signed-off-by: Paul Mackerras <paulus@ozlabs.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kvm/powerpc.c b/arch/powerpc/kvm/powerpc.c
-index 6a7a6a101efd..18dd98f35ac1 100644
+index 0e8c20c5eaac..f365575dfc67 100644
 --- a/arch/powerpc/kvm/powerpc.c
 +++ b/arch/powerpc/kvm/powerpc.c
-@@ -543,8 +543,11 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+@@ -544,8 +544,11 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
  #ifdef CONFIG_PPC_BOOK3S_64
  	case KVM_CAP_SPAPR_TCE:
  	case KVM_CAP_SPAPR_TCE_64:

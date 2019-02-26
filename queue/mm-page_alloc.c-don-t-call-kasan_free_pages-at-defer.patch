@@ -1,4 +1,4 @@
-From 683cc2d4f5cbc969dae92458819fa4075ece2651 Mon Sep 17 00:00:00 2001
+From 1b5892b498f81cb874d6be6bb0f5500cf167e407 Mon Sep 17 00:00:00 2001
 From: Waiman Long <longman@redhat.com>
 Date: Fri, 28 Dec 2018 00:38:51 -0800
 Subject: [PATCH] mm/page_alloc.c: don't call kasan_free_pages() at deferred
@@ -60,6 +60,7 @@ Cc: Pasha Tatashin <Pavel.Tatashin@microsoft.com>
 Cc: Oscar Salvador <osalvador@suse.de>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
 index 478317ecf0c2..ed4e7d87948c 100644

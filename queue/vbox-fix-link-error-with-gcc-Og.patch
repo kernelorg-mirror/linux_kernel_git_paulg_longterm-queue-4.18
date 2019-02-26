@@ -1,4 +1,4 @@
-From b8ae30a7020d61e0504529adf45abb08fa5c59f5 Mon Sep 17 00:00:00 2001
+From 61531817a4af1288f4f4d62d52753ac162728951 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Fri, 2 Nov 2018 16:38:53 +0100
 Subject: [PATCH] vbox: fix link error with 'gcc -Og'
@@ -20,6 +20,7 @@ Tested-by: Randy Dunlap <rdunlap@infradead.org>
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Reviewed-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/virt/vboxguest/vboxguest_core.c b/drivers/virt/vboxguest/vboxguest_core.c
 index 3093655c7b92..1475ed5ffcde 100644

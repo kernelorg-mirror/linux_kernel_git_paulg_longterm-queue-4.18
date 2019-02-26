@@ -1,4 +1,4 @@
-From 75cb8d20c112aba70f23d98e3f8d0a38ace16006 Mon Sep 17 00:00:00 2001
+From 4cd000828163ffcbaa1b61d6543e3e0c21740852 Mon Sep 17 00:00:00 2001
 From: Richard Zhu <hongxing.zhu@nxp.com>
 Date: Fri, 21 Dec 2018 04:33:38 +0000
 Subject: [PATCH] PCI: imx: Enable MSI from downstream components
@@ -30,12 +30,13 @@ Tested-by: Sven Van Asbroeck <TheSven73@googlemail.com>
 Tested-by: Trent Piepho <tpiepho@impinj.com>
 Reviewed-by: Lucas Stach <l.stach@pengutronix.de>
 Acked-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
-index 2cbef2d7c207..bd02760257e5 100644
+index d2d751dcd831..ea851278313d 100644
 --- a/drivers/pci/controller/dwc/pci-imx6.c
 +++ b/drivers/pci/controller/dwc/pci-imx6.c
-@@ -67,6 +67,7 @@ struct imx6_pcie {
+@@ -66,6 +66,7 @@ struct imx6_pcie {
  #define PHY_PLL_LOCK_WAIT_USLEEP_MAX	200
  
  /* PCIe Root Complex registers (memory-mapped) */
@@ -43,7 +44,7 @@ index 2cbef2d7c207..bd02760257e5 100644
  #define PCIE_RC_LCR				0x7c
  #define PCIE_RC_LCR_MAX_LINK_SPEEDS_GEN1	0x1
  #define PCIE_RC_LCR_MAX_LINK_SPEEDS_GEN2	0x2
-@@ -848,6 +849,7 @@ static int imx6_pcie_probe(struct platform_device *pdev)
+@@ -683,6 +684,7 @@ static int imx6_pcie_probe(struct platform_device *pdev)
  	struct resource *dbi_base;
  	struct device_node *node = dev->of_node;
  	int ret;
@@ -51,7 +52,7 @@ index 2cbef2d7c207..bd02760257e5 100644
  
  	imx6_pcie = devm_kzalloc(dev, sizeof(*imx6_pcie), GFP_KERNEL);
  	if (!imx6_pcie)
-@@ -989,6 +991,14 @@ static int imx6_pcie_probe(struct platform_device *pdev)
+@@ -817,6 +819,14 @@ static int imx6_pcie_probe(struct platform_device *pdev)
  	if (ret < 0)
  		return ret;
  

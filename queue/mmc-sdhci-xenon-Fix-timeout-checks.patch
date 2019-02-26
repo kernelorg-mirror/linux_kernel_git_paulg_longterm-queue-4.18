@@ -1,4 +1,4 @@
-From 0e6e7c2ff397e1bbebc882ca3132148aaaef1ddd Mon Sep 17 00:00:00 2001
+From 7c229014d0467ff65bdb4bfeaa427647b4fb9d26 Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Mon, 10 Dec 2018 10:56:26 +0200
 Subject: [PATCH] mmc: sdhci-xenon: Fix timeout checks
@@ -10,9 +10,10 @@ Always check the wait condition before returning timeout.
 Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
 Reviewed-by: Zhoujie Wu <zjwu@marvell.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-xenon-phy.c b/drivers/mmc/host/sdhci-xenon-phy.c
-index 5956e90380e8..5b5eb53a63d2 100644
+index a35804b203a7..c5cc314c06cb 100644
 --- a/drivers/mmc/host/sdhci-xenon-phy.c
 +++ b/drivers/mmc/host/sdhci-xenon-phy.c
 @@ -357,9 +357,13 @@ static int xenon_emmc_phy_enable_dll(struct sdhci_host *host)

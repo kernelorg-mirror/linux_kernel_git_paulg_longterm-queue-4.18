@@ -1,4 +1,4 @@
-From 216f0efd19b9cc32207934fd1b87a45f2c4c593e Mon Sep 17 00:00:00 2001
+From fccf53ba06023cc07e0d1931acc526f45d457217 Mon Sep 17 00:00:00 2001
 From: Bob Peterson <rpeterso@redhat.com>
 Date: Thu, 8 Nov 2018 14:04:50 -0500
 Subject: [PATCH] dlm: Don't swamp the CPU with callbacks queued during
@@ -14,6 +14,7 @@ of other RT processes like corosync.
 
 Signed-off-by: Bob Peterson <rpeterso@redhat.com>
 Signed-off-by: David Teigland <teigland@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/dlm/ast.c b/fs/dlm/ast.c
 index 562fa8c3edff..47ee66d70109 100644

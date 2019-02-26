@@ -1,4 +1,4 @@
-From 76699a67f3041ff4c7af6d6ee9be2bfbf1ffb671 Mon Sep 17 00:00:00 2001
+From fb8d8dd5c8efc2bb4309b44db5f1be5e90ecc891 Mon Sep 17 00:00:00 2001
 From: Davidlohr Bueso <dave@stgolabs.net>
 Date: Thu, 3 Jan 2019 15:27:09 -0800
 Subject: [PATCH] fs/epoll: drop ovflist branch prediction
@@ -32,12 +32,13 @@ Cc: Al Viro <viro@zeniv.linux.org.uk>
 Cc: Jason Baron <jbaron@akamai.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/eventpoll.c b/fs/eventpoll.c
-index aaf614ee08e4..fb7f05f4099d 100644
+index 67db22fe99c5..727aa6dba072 100644
 --- a/fs/eventpoll.c
 +++ b/fs/eventpoll.c
-@@ -1153,7 +1153,7 @@ static int ep_poll_callback(wait_queue_entry_t *wait, unsigned mode, int sync, v
+@@ -1150,7 +1150,7 @@ static int ep_poll_callback(wait_queue_entry_t *wait, unsigned mode, int sync, v
  	 * semantics). All the events that happen during that period of time are
  	 * chained in ep->ovflist and requeued later on.
  	 */

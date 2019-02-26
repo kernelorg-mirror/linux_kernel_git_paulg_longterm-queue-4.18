@@ -1,4 +1,4 @@
-From 50314f98b0ac468218e7c9af8c99f215a35436df Mon Sep 17 00:00:00 2001
+From c670ab7841766bcae6477f5f5c55a9510ff7b105 Mon Sep 17 00:00:00 2001
 From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Date: Thu, 22 Nov 2018 23:01:11 +0100
 Subject: [PATCH] iio: adc: meson-saradc: fix internal clock names
@@ -28,12 +28,13 @@ Fix mux clock names").
 Fixes: 3921db46a8c5bc ("iio: Convert to using %pOF instead of full_name")
 Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/adc/meson_saradc.c b/drivers/iio/adc/meson_saradc.c
-index 6155d26091eb..729becb2d3d9 100644
+index 23f2c7f641ca..b8b191e4279e 100644
 --- a/drivers/iio/adc/meson_saradc.c
 +++ b/drivers/iio/adc/meson_saradc.c
-@@ -656,8 +656,8 @@ static int meson_sar_adc_clk_init(struct iio_dev *indio_dev,
+@@ -587,8 +587,8 @@ static int meson_sar_adc_clk_init(struct iio_dev *indio_dev,
  	struct clk_init_data init;
  	const char *clk_parents[1];
  
@@ -44,7 +45,7 @@ index 6155d26091eb..729becb2d3d9 100644
  	if (!init.name)
  		return -ENOMEM;
  
-@@ -678,8 +678,8 @@ static int meson_sar_adc_clk_init(struct iio_dev *indio_dev,
+@@ -609,8 +609,8 @@ static int meson_sar_adc_clk_init(struct iio_dev *indio_dev,
  	if (WARN_ON(IS_ERR(priv->adc_div_clk)))
  		return PTR_ERR(priv->adc_div_clk);
  

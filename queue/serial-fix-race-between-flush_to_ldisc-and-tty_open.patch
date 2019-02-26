@@ -1,4 +1,4 @@
-From fedb5760648a291e949f2380d383b5b2d2749b5e Mon Sep 17 00:00:00 2001
+From 0f61d73b9cd5d651689caa86a60badbf6375b870 Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Date: Thu, 31 Jan 2019 17:43:16 +0800
 Subject: [PATCH] serial: fix race between flush_to_ldisc and tty_open
@@ -53,9 +53,10 @@ Signed-off-by: Zhang Yu <zhangyu31@baidu.com>
 Signed-off-by: Li RongQing <lirongqing@baidu.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index 5c01bb6d1c24..556f50aa1b58 100644
+index ad126f51d549..4a35edc6f401 100644
 --- a/drivers/tty/serial/serial_core.c
 +++ b/drivers/tty/serial/serial_core.c
 @@ -130,6 +130,9 @@ static void uart_start(struct tty_struct *tty)
@@ -68,7 +69,7 @@ index 5c01bb6d1c24..556f50aa1b58 100644
  	port = uart_port_lock(state, flags);
  	__uart_start(tty);
  	uart_port_unlock(port, flags);
-@@ -727,6 +730,9 @@ static void uart_unthrottle(struct tty_struct *tty)
+@@ -723,6 +726,9 @@ static void uart_unthrottle(struct tty_struct *tty)
  	upstat_t mask = UPSTAT_SYNC_FIFO;
  	struct uart_port *port;
  

@@ -1,4 +1,4 @@
-From a9d9f6b83f1bb05da849b3540e6d1f70ef1c2343 Mon Sep 17 00:00:00 2001
+From a22ad716cf48432e2f5a1e169838d9dc8fe5c177 Mon Sep 17 00:00:00 2001
 From: Nicholas Mc Guire <hofrat@osadl.org>
 Date: Sun, 2 Dec 2018 11:04:17 +0100
 Subject: [PATCH] pinctrl: sx150x: handle failure case of devm_kstrdup
@@ -13,6 +13,7 @@ returns -ENOMEM.
 Signed-off-by: Nicholas Mc Guire <hofrat@osadl.org>
 Fixes: 9e80f9064e73 ("pinctrl: Add SX150X GPIO Extender Pinctrl Driver")
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pinctrl/pinctrl-sx150x.c b/drivers/pinctrl/pinctrl-sx150x.c
 index cbf58a10113d..4d87d75b9c6e 100644

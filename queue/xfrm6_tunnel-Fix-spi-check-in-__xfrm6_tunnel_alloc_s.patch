@@ -1,4 +1,4 @@
-From fa89a4593b927b3f59c3b69379f31d3b22272e4e Mon Sep 17 00:00:00 2001
+From 6b6c12567b9d8461eea2d2d8889925030e462010 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Wed, 19 Dec 2018 14:45:09 +0800
 Subject: [PATCH] xfrm6_tunnel: Fix spi check in __xfrm6_tunnel_alloc_spi
@@ -15,6 +15,7 @@ because of wrap around. So the second forloop will never reach.
 
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/xfrm6_tunnel.c b/net/ipv6/xfrm6_tunnel.c
 index 4a46df8441c9..f5b4febeaa25 100644

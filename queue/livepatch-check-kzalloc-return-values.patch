@@ -1,4 +1,4 @@
-From 5f30b2e823484ce6a79f2b59901b6351c15effa6 Mon Sep 17 00:00:00 2001
+From ff0c0e8c289993c2a22403cb28c2895e7a224371 Mon Sep 17 00:00:00 2001
 From: Nicholas Mc Guire <hofrat@osadl.org>
 Date: Fri, 14 Dec 2018 17:56:10 +0100
 Subject: [PATCH] livepatch: check kzalloc return values
@@ -17,6 +17,7 @@ Acked-by: Joe Lawrence <joe.lawrence@redhat.com>
 Reviewed-by: Petr Mladek <pmladek@suse.com>
 Acked-by: Miroslav Benes <mbenes@suse.cz>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/samples/livepatch/livepatch-shadow-fix1.c b/samples/livepatch/livepatch-shadow-fix1.c
 index 49b13553eaae..e8f1bd6b29b1 100644

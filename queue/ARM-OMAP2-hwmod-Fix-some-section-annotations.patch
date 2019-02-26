@@ -1,4 +1,4 @@
-From c10b26abeb53cabc1e6271a167d3f3d396ce0218 Mon Sep 17 00:00:00 2001
+From a4d11318f2bda809b7eec7b82af7812488c729f3 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Wed, 17 Oct 2018 17:52:07 -0700
 Subject: [PATCH] ARM: OMAP2+: hwmod: Fix some section annotations
@@ -35,12 +35,13 @@ functions must be moved out of the init section, which this patch does.
 
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-omap2/omap_hwmod.c b/arch/arm/mach-omap2/omap_hwmod.c
-index 083dcd9942ce..921c9aaee63f 100644
+index cd65ea4e9c54..ec3789ba17b8 100644
 --- a/arch/arm/mach-omap2/omap_hwmod.c
 +++ b/arch/arm/mach-omap2/omap_hwmod.c
-@@ -2413,7 +2413,7 @@ static int __init _init(struct omap_hwmod *oh, void *data)
+@@ -2397,7 +2397,7 @@ static int __init _init(struct omap_hwmod *oh, void *data)
   * a stub; implementing this properly requires iclk autoidle usecounting in
   * the clock code.   No return value.
   */
@@ -49,7 +50,7 @@ index 083dcd9942ce..921c9aaee63f 100644
  {
  	struct omap_hwmod_ocp_if *os;
  
-@@ -2444,7 +2444,7 @@ static void __init _setup_iclk_autoidle(struct omap_hwmod *oh)
+@@ -2428,7 +2428,7 @@ static void __init _setup_iclk_autoidle(struct omap_hwmod *oh)
   * reset.  Returns 0 upon success or a negative error code upon
   * failure.
   */
@@ -58,7 +59,7 @@ index 083dcd9942ce..921c9aaee63f 100644
  {
  	int r;
  
-@@ -2505,7 +2505,7 @@ static int __init _setup_reset(struct omap_hwmod *oh)
+@@ -2489,7 +2489,7 @@ static int __init _setup_reset(struct omap_hwmod *oh)
   *
   * No return value.
   */

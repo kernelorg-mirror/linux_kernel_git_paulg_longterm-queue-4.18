@@ -1,4 +1,4 @@
-From 70306d9dce75abde855cefaf32b3f71eed8602a3 Mon Sep 17 00:00:00 2001
+From 98a39a383df2b1ca38a145091e86999068c20920 Mon Sep 17 00:00:00 2001
 From: Junxiao Bi <junxiao.bi@oracle.com>
 Date: Fri, 28 Dec 2018 00:32:57 -0800
 Subject: [PATCH] ocfs2: don't clear bh uptodate for block read
@@ -38,12 +38,13 @@ Cc: Jun Piao <piaojun@huawei.com>
 Cc: Mark Fasheh <mfasheh@versity.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ocfs2/buffer_head_io.c b/fs/ocfs2/buffer_head_io.c
-index 4ebbd57cbf84..f9b84f7a3e4b 100644
+index 1d098c3c00e0..9f8250df99f1 100644
 --- a/fs/ocfs2/buffer_head_io.c
 +++ b/fs/ocfs2/buffer_head_io.c
-@@ -161,7 +161,6 @@ int ocfs2_read_blocks_sync(struct ocfs2_super *osb, u64 block,
+@@ -152,7 +152,6 @@ int ocfs2_read_blocks_sync(struct ocfs2_super *osb, u64 block,
  #endif
  		}
  
@@ -51,7 +52,7 @@ index 4ebbd57cbf84..f9b84f7a3e4b 100644
  		get_bh(bh); /* for end_buffer_read_sync() */
  		bh->b_end_io = end_buffer_read_sync;
  		submit_bh(REQ_OP_READ, 0, bh);
-@@ -341,7 +340,6 @@ int ocfs2_read_blocks(struct ocfs2_caching_info *ci, u64 block, int nr,
+@@ -306,7 +305,6 @@ int ocfs2_read_blocks(struct ocfs2_caching_info *ci, u64 block, int nr,
  				continue;
  			}
  

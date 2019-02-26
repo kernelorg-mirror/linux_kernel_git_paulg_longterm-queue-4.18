@@ -1,4 +1,4 @@
-From 244add8ebfb231c39db9e33b204bd0ce8f24f782 Mon Sep 17 00:00:00 2001
+From b80e281c637fed06fda7eeba0ebdeea61bf2d6cd Mon Sep 17 00:00:00 2001
 From: Tejas Joglekar <tejas.joglekar@synopsys.com>
 Date: Mon, 10 Dec 2018 16:08:13 +0530
 Subject: [PATCH] usb: dwc3: gadget: Disable CSP for stream OUT ep
@@ -20,12 +20,13 @@ assigned.
 
 Signed-off-by: Tejas Joglekar <joglekar@synopsys.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index e2caf9eec30a..2ecde30ad0b7 100644
+index 023a6a5dd682..07c2f854643d 100644
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
-@@ -986,9 +986,13 @@ static void __dwc3_prepare_one_trb(struct dwc3_ep *dep, struct dwc3_trb *trb,
+@@ -980,9 +980,13 @@ static void __dwc3_prepare_one_trb(struct dwc3_ep *dep, struct dwc3_trb *trb,
  				usb_endpoint_type(dep->endpoint.desc));
  	}
  
