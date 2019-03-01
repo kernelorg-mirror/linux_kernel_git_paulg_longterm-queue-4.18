@@ -30,6 +30,7 @@ both f2fs_put_super() and f2fs_fill_super() paths.
 Signed-off-by: Sahitya Tummala <stummala@codeaurora.org>
 Reviewed-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
 index b9694432c559..abad5c1efaae 100644

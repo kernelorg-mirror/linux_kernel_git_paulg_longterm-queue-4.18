@@ -61,6 +61,7 @@ staging-pi433-fix-potential-null-dereference.patch
 f2fs-move-dir-data-flush-to-write-checkpoint-process.patch
 f2fs-fix-race-between-write_checkpoint-and-write_beg.patch
 f2fs-fix-wrong-return-value-of-f2fs_acl_create.patch
+f2fs-fix-use-after-free-issue-when-accessing-sbi-sta.patch
 i2c-sh_mobile-add-support-for-r8a77990-R-Car-E3.patch
 arm64-io-Ensure-calls-to-delay-routines-are-ordered-.patch
 net-aquantia-return-err-if-set-MPI_DEINIT-state-fail.patch
