@@ -1,4 +1,4 @@
-From 579b9239c1f38665b21e8d0e6ee83ecc96dbd6bb Mon Sep 17 00:00:00 2001
+From 32bea2fdc6dc0721f672b6ec3522e8a38fcb12cc Mon Sep 17 00:00:00 2001
 From: "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>
 Date: Wed, 23 Jan 2019 11:51:38 +0530
 Subject: [PATCH] powerpc/radix: Fix kernel crash with mremap()
@@ -28,10 +28,10 @@ Signed-off-by: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
 
 diff --git a/arch/powerpc/include/asm/book3s/64/pgtable.h b/arch/powerpc/include/asm/book3s/64/pgtable.h
-index 2e6ada28da64..c9bfe526ca9d 100644
+index 9532dff28091..10f34486a41a 100644
 --- a/arch/powerpc/include/asm/book3s/64/pgtable.h
 +++ b/arch/powerpc/include/asm/book3s/64/pgtable.h
-@@ -1258,21 +1258,13 @@ extern pmd_t pmdp_invalidate(struct vm_area_struct *vma, unsigned long address,
+@@ -1220,21 +1220,13 @@ extern pmd_t pmdp_invalidate(struct vm_area_struct *vma, unsigned long address,
  
  #define pmd_move_must_withdraw pmd_move_must_withdraw
  struct spinlock;
@@ -61,13 +61,13 @@ index 2e6ada28da64..c9bfe526ca9d 100644
  static inline bool arch_needs_pgtable_deposit(void)
  {
 diff --git a/arch/powerpc/mm/pgtable-book3s64.c b/arch/powerpc/mm/pgtable-book3s64.c
-index f3c31f5e1026..ecd31569a120 100644
+index 78d0b3d5ebad..b19be3101b17 100644
 --- a/arch/powerpc/mm/pgtable-book3s64.c
 +++ b/arch/powerpc/mm/pgtable-book3s64.c
-@@ -400,3 +400,25 @@ void arch_report_meminfo(struct seq_file *m)
- 		   atomic_long_read(&direct_pages_count[MMU_PAGE_1G]) << 20);
+@@ -455,3 +455,25 @@ void pgtable_free_tlb(struct mmu_gather *tlb, void *table, int index)
+ 	return pgtable_free(table, index);
  }
- #endif /* CONFIG_PROC_FS */
+ #endif
 +
 +/*
 + * For hash translation mode, we use the deposited table to store hash slot
