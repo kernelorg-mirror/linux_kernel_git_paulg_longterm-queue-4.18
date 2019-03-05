@@ -16,7 +16,6 @@ pinctrl-sunxi-Correct-number-of-IRQ-banks-on-H6-main.patch
 pinctrl-cherryview-fix-Strago-DMI-workaround.patch
 tracing-uprobes-Fix-typo-in-pr_fmt-string.patch
 mips-cm-reprime-error-cause.patch
-MIPS-VDSO-Use-same-m-float-cflag-as-the-kernel-prope.patch
 mips-loongson64-remove-unreachable-fix-loongson_powe.patch
 MIPS-VDSO-Include-ccflags-vdso-in-o32-n32-.lds-build.patch
 ARM-iop32x-n2100-fix-PCI-IRQ-mapping.patch
