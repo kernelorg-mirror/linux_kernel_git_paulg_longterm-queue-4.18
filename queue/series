@@ -28,7 +28,6 @@ drm-modes-Prevent-division-by-zero-htotal.patch
 drm-amd-powerplay-Fix-missing-break-in-switch.patch
 drm-vmwgfx-Fix-setting-of-dma-masks.patch
 drm-vmwgfx-Return-error-code-from-vmw_execbuf_copy_f.patch
-SUNRPC-Clean-up-transport-write-space-handling.patch
 libceph-avoid-KEEPALIVE_PENDING-races-in-ceph_con_ke.patch
 xfrm-refine-validation-of-template-and-selector-fami.patch
 batman-adv-Avoid-WARN-on-net_device-without-parent-i.patch
