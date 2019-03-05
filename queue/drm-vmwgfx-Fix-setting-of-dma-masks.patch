@@ -1,4 +1,4 @@
-From 4cbfa1e6c09e98450aab3240e5119b0ab2c9795b Mon Sep 17 00:00:00 2001
+From ba56e12ba306a373d146a96025ffbfc83e788fd2 Mon Sep 17 00:00:00 2001
 From: Thomas Hellstrom <thellstrom@vmware.com>
 Date: Mon, 28 Jan 2019 10:31:33 +0100
 Subject: [PATCH] drm/vmwgfx: Fix setting of dma masks
@@ -14,10 +14,10 @@ Signed-off-by: Thomas Hellstrom <thellstrom@vmware.com>
 Reviewed-by: Deepak Rawat <drawat@vmware.com>
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-index 3e2bcff34032..ae9df4432bfc 100644
+index 09cc721160c4..80684673d115 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-@@ -600,13 +600,16 @@ static int vmw_dma_select_mode(struct vmw_private *dev_priv)
+@@ -606,13 +606,16 @@ static int vmw_dma_select_mode(struct vmw_private *dev_priv)
  static int vmw_dma_masks(struct vmw_private *dev_priv)
  {
  	struct drm_device *dev = dev_priv->dev;
@@ -35,8 +35,8 @@ index 3e2bcff34032..ae9df4432bfc 100644
 +
 +	return ret;
  }
- 
- static int vmw_driver_load(struct drm_device *dev, unsigned long chipset)
+ #else
+ static int vmw_dma_masks(struct vmw_private *dev_priv)
 -- 
 2.7.4
 
