@@ -1,4 +1,4 @@
-From ea6eb5e7d15e1838de335609994b4546e2abcaaf Mon Sep 17 00:00:00 2001
+From 2944f3ec15cf57fae3dbf625a56195e4288abd66 Mon Sep 17 00:00:00 2001
 From: Andreas Ziegler <andreas.ziegler@fau.de>
 Date: Thu, 17 Jan 2019 14:30:23 +0100
 Subject: [PATCH] tracing: uprobes: Fix typo in pr_fmt string
@@ -19,18 +19,18 @@ Signed-off-by: Andreas Ziegler <andreas.ziegler@fau.de>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
 
 diff --git a/kernel/trace/trace_uprobe.c b/kernel/trace/trace_uprobe.c
-index e335576b9411..19a1a8e19062 100644
+index ac02fafc9f1b..a4ac804330c6 100644
 --- a/kernel/trace/trace_uprobe.c
 +++ b/kernel/trace/trace_uprobe.c
-@@ -5,7 +5,7 @@
+@@ -17,7 +17,7 @@
   * Copyright (C) IBM Corporation, 2010-2012
   * Author:	Srikar Dronamraju <srikar@linux.vnet.ibm.com>
   */
 -#define pr_fmt(fmt)	"trace_kprobe: " fmt
 +#define pr_fmt(fmt)	"trace_uprobe: " fmt
  
- #include <linux/ctype.h>
  #include <linux/module.h>
+ #include <linux/uaccess.h>
 -- 
 2.7.4
 
