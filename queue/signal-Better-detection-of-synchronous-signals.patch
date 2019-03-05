@@ -1,4 +1,4 @@
-From 7146db3317c67b517258cb5e1b08af387da0618b Mon Sep 17 00:00:00 2001
+From 00be44df9fc16bb9e0edd60136ad416254a4f085 Mon Sep 17 00:00:00 2001
 From: "Eric W. Biederman" <ebiederm@xmission.com>
 Date: Wed, 6 Feb 2019 17:51:47 -0600
 Subject: [PATCH] signal: Better detection of synchronous signals
@@ -40,12 +40,12 @@ Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: "Eric W. Biederman" <ebiederm@xmission.com>
 
 diff --git a/kernel/signal.c b/kernel/signal.c
-index 5424cb0006bc..99fa8ff06fd9 100644
+index 19deefb1d12b..335bf5a13aa8 100644
 --- a/kernel/signal.c
 +++ b/kernel/signal.c
-@@ -688,6 +688,48 @@ int dequeue_signal(struct task_struct *tsk, sigset_t *mask, kernel_siginfo_t *in
+@@ -678,6 +678,48 @@ void signal_wake_up_state(struct task_struct *t, unsigned int state)
+ 		kick_process(t);
  }
- EXPORT_SYMBOL_GPL(dequeue_signal);
  
 +static int dequeue_synchronous_signal(kernel_siginfo_t *info)
 +{
@@ -90,9 +90,9 @@ index 5424cb0006bc..99fa8ff06fd9 100644
 +}
 +
  /*
-  * Tell a process that it has a new active signal..
-  *
-@@ -2411,7 +2453,15 @@ relock:
+  * Remove signals in mask from the pending set and queue.
+  * Returns 1 if any signals were found.
+@@ -2363,7 +2405,15 @@ int get_signal(struct ksignal *ksig)
  			goto relock;
  		}
  
