@@ -1,4 +1,4 @@
-From b8cf66182eddb22e9c7539821ed6eecdb4f86d1a Mon Sep 17 00:00:00 2001
+From 4eb08c541525c98b47433afde89bfce103b2242c Mon Sep 17 00:00:00 2001
 From: Emily Deng <Emily.Deng@amd.com>
 Date: Sat, 29 Dec 2018 17:46:05 +0800
 Subject: [PATCH] drm/amdgpu/sriov:Correct pfvf exchange logic
@@ -13,11 +13,11 @@ Reviewed-By: Xiangliang Yu <Xiangliang.Yu@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index 98df8e4704eb..7ff3a28fc903 100644
+index 2c5f093e79e3..3f5eee9d716a 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -1701,8 +1701,10 @@ static int amdgpu_device_ip_init(struct amdgpu_device *adev)
- 		amdgpu_xgmi_add_device(adev);
+@@ -1654,8 +1654,10 @@ static int amdgpu_device_ip_init(struct amdgpu_device *adev)
+ 
  	amdgpu_amdkfd_device_init(adev);
  
 -	if (amdgpu_sriov_vf(adev))
@@ -28,7 +28,7 @@ index 98df8e4704eb..7ff3a28fc903 100644
  
  	return 0;
  }
-@@ -2632,9 +2634,6 @@ fence_driver_init:
+@@ -2460,9 +2462,6 @@ int amdgpu_device_init(struct amdgpu_device *adev,
  		goto failed;
  	}
  
@@ -38,7 +38,7 @@ index 98df8e4704eb..7ff3a28fc903 100644
  	amdgpu_fbdev_init(adev);
  
  	r = amdgpu_pm_sysfs_init(adev);
-@@ -3226,6 +3225,7 @@ static int amdgpu_device_reset_sriov(struct amdgpu_device *adev,
+@@ -3179,6 +3178,7 @@ static int amdgpu_device_reset_sriov(struct amdgpu_device *adev,
  	r = amdgpu_ib_ring_tests(adev);
  
  error:
@@ -47,7 +47,7 @@ index 98df8e4704eb..7ff3a28fc903 100644
  	if (!r && adev->virt.gim_feature & AMDGIM_FEATURE_GIM_FLR_VRAMLOST) {
  		atomic_inc(&adev->vram_lost_counter);
 diff --git a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c b/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
-index 8cbb4655896a..b11a1c17a7f2 100644
+index 078f70faedcb..d06332be59d3 100644
 --- a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
 +++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
 @@ -174,7 +174,7 @@ static int xgpu_ai_send_access_requests(struct amdgpu_device *adev,
