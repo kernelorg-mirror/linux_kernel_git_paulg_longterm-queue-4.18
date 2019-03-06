@@ -1,4 +1,4 @@
-From 3aa2df6ec2ca6bc143a65351cca4266d03a8bc41 Mon Sep 17 00:00:00 2001
+From 27b4d7d37734341b2ed0956f04e75f6fb1fabc3d Mon Sep 17 00:00:00 2001
 From: Julien Thierry <julien.thierry@arm.com>
 Date: Tue, 11 Sep 2018 10:12:18 +0100
 Subject: [PATCH] ARM: 8791/1: vfp: use __copy_to_user() when saving VFP state
@@ -14,7 +14,7 @@ Signed-off-by: Julien Thierry <julien.thierry@arm.com>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 
 diff --git a/arch/arm/include/asm/thread_info.h b/arch/arm/include/asm/thread_info.h
-index 9b37b6ab27fe..8f55dc520a3e 100644
+index e71cc35de163..479d12c0f745 100644
 --- a/arch/arm/include/asm/thread_info.h
 +++ b/arch/arm/include/asm/thread_info.h
 @@ -121,8 +121,8 @@ extern void vfp_flush_hwstate(struct thread_info *);
@@ -25,11 +25,11 @@ index 9b37b6ab27fe..8f55dc520a3e 100644
 -					   struct user_vfp_exc __user *);
 +extern int vfp_preserve_user_clear_hwstate(struct user_vfp *,
 +					   struct user_vfp_exc *);
- extern int vfp_restore_user_hwstate(struct user_vfp *,
- 				    struct user_vfp_exc *);
+ extern int vfp_restore_user_hwstate(struct user_vfp __user *,
+ 				    struct user_vfp_exc __user *);
  #endif
 diff --git a/arch/arm/kernel/signal.c b/arch/arm/kernel/signal.c
-index 240a30e167fd..a5c5235ed39c 100644
+index 5b3997e8277c..9872877b3a08 100644
 --- a/arch/arm/kernel/signal.c
 +++ b/arch/arm/kernel/signal.c
 @@ -137,17 +137,18 @@ static int restore_iwmmxt_context(char __user **auxp)
@@ -58,10 +58,10 @@ index 240a30e167fd..a5c5235ed39c 100644
  
  static int restore_vfp_context(char __user **auxp)
 diff --git a/arch/arm/vfp/vfpmodule.c b/arch/arm/vfp/vfpmodule.c
-index 859d50ea17d3..3b75f1d8a491 100644
+index 35d0f823e823..8ef3b04b1570 100644
 --- a/arch/arm/vfp/vfpmodule.c
 +++ b/arch/arm/vfp/vfpmodule.c
-@@ -554,12 +554,11 @@ void vfp_flush_hwstate(struct thread_info *thread)
+@@ -553,12 +553,11 @@ void vfp_flush_hwstate(struct thread_info *thread)
   * Save the current VFP state into the provided structures and prepare
   * for entry into a new function (signal handler).
   */
@@ -76,7 +76,7 @@ index 859d50ea17d3..3b75f1d8a491 100644
  
  	/* Ensure that the saved hwstate is up-to-date. */
  	vfp_sync_hwstate(thread);
-@@ -568,22 +567,19 @@ int vfp_preserve_user_clear_hwstate(struct user_vfp __user *ufp,
+@@ -567,22 +566,19 @@ int vfp_preserve_user_clear_hwstate(struct user_vfp __user *ufp,
  	 * Copy the floating point registers. There can be unused
  	 * registers see asm/hwcap.h for details.
  	 */
