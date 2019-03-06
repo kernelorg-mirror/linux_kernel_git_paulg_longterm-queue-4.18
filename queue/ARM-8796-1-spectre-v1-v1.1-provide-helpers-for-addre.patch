@@ -1,4 +1,4 @@
-From b7a95704e9229a6f78987a0e851a6fbea407de03 Mon Sep 17 00:00:00 2001
+From 20f8cfa686ce1d5989ad955608c0926e89bbe372 Mon Sep 17 00:00:00 2001
 From: Julien Thierry <julien.thierry@arm.com>
 Date: Wed, 13 Feb 2019 16:32:14 -0500
 Subject: [PATCH] ARM: 8796/1: spectre-v1,v1.1: provide helpers for address
@@ -41,11 +41,11 @@ index b17ee03d280b..88286dd483ff 100644
  #ifdef CONFIG_CPU_SW_DOMAIN_PAN
  	/*
 diff --git a/arch/arm/include/asm/uaccess.h b/arch/arm/include/asm/uaccess.h
-index 1191e7da8fab..c136eef8f690 100644
+index 0853de15e45e..8380e4678d2e 100644
 --- a/arch/arm/include/asm/uaccess.h
 +++ b/arch/arm/include/asm/uaccess.h
-@@ -100,6 +100,32 @@ static inline void set_fs(mm_segment_t fs)
- 	__typeof__(__builtin_choose_expr(sizeof(x) > sizeof(0UL), 0ULL, 0UL))
+@@ -93,6 +93,32 @@ static inline void set_fs(mm_segment_t fs)
+ 	flag; })
  
  /*
 + * Sanitise a uaccess pointer such that it becomes NULL if addr+size
