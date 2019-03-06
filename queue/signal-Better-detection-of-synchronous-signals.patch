@@ -38,6 +38,7 @@ Fixes: a27341cd5fcb ("Prioritize synchronous signals over 'normal' signals")
 Tested-by: Dmitry Vyukov <dvyukov@google.com>
 Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: "Eric W. Biederman" <ebiederm@xmission.com>
+[PG: kernel_siginfo_t --> siginfo_t for older 4.18.x codebase.]
 
 diff --git a/kernel/signal.c b/kernel/signal.c
 index 19deefb1d12b..335bf5a13aa8 100644
@@ -47,7 +48,7 @@ index 19deefb1d12b..335bf5a13aa8 100644
  		kick_process(t);
  }
  
-+static int dequeue_synchronous_signal(kernel_siginfo_t *info)
++static int dequeue_synchronous_signal(siginfo_t *info)
 +{
 +	struct task_struct *tsk = current;
 +	struct sigpending *pending = &tsk->pending;
