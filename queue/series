@@ -37,6 +37,7 @@ svcrdma-Remove-max_sge-check-at-connect-time.patch
 dt-bindings-eeprom-at24-add-atmel-24c2048-compatible.patch
 eeprom-at24-add-support-for-24c2048.patch
 blk-mq-fix-a-hung-issue-when-fsync.patch
+ARM-spectre-v1-mitigate-user-accesses.patch
 ARM-8789-1-signal-copy-registers-using-__copy_to_use.patch
 ARM-8790-1-signal-always-use-__copy_to_user-to-save-.patch
 ARM-8791-1-vfp-use-__copy_to_user-when-saving-VFP-st.patch
