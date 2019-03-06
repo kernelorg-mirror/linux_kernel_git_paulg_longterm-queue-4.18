@@ -9,7 +9,6 @@ iio-ti-ads8688-Update-buffer-allocation-for-timestam.patch
 signal-Always-notice-exiting-tasks.patch
 signal-Better-detection-of-synchronous-signals.patch
 misc-vexpress-Off-by-one-in-vexpress_syscfg_exec.patch
-mei-me-add-ice-lake-point-device-id.patch
 samples-mei-use-dev-mei0-instead-of-dev-mei.patch
 debugfs-fix-debugfs_rename-parameter-checking.patch
 pinctrl-sunxi-Correct-number-of-IRQ-banks-on-H6-main.patch
