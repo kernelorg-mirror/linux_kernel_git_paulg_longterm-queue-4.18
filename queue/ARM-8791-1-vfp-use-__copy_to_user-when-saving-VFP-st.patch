@@ -1,4 +1,4 @@
-From 9cad5755b6e208afe1cc9143f167f7555552274e Mon Sep 17 00:00:00 2001
+From a6d368d27fb6c87e81474e140aa961bc2413f811 Mon Sep 17 00:00:00 2001
 From: Julien Thierry <julien.thierry@arm.com>
 Date: Wed, 13 Feb 2019 16:32:09 -0500
 Subject: [PATCH] ARM: 8791/1: vfp: use __copy_to_user() when saving VFP state
@@ -18,7 +18,7 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 [PG: Use 4.19.24 version of ARM32 spectre series of commits.]
 
 diff --git a/arch/arm/include/asm/thread_info.h b/arch/arm/include/asm/thread_info.h
-index 9b37b6ab27fe..8f55dc520a3e 100644
+index e71cc35de163..479d12c0f745 100644
 --- a/arch/arm/include/asm/thread_info.h
 +++ b/arch/arm/include/asm/thread_info.h
 @@ -121,8 +121,8 @@ extern void vfp_flush_hwstate(struct thread_info *);
@@ -29,11 +29,11 @@ index 9b37b6ab27fe..8f55dc520a3e 100644
 -					   struct user_vfp_exc __user *);
 +extern int vfp_preserve_user_clear_hwstate(struct user_vfp *,
 +					   struct user_vfp_exc *);
- extern int vfp_restore_user_hwstate(struct user_vfp *,
- 				    struct user_vfp_exc *);
+ extern int vfp_restore_user_hwstate(struct user_vfp __user *,
+ 				    struct user_vfp_exc __user *);
  #endif
 diff --git a/arch/arm/kernel/signal.c b/arch/arm/kernel/signal.c
-index 464393d241e1..1e2ecfe080bb 100644
+index 5b3997e8277c..9872877b3a08 100644
 --- a/arch/arm/kernel/signal.c
 +++ b/arch/arm/kernel/signal.c
 @@ -137,17 +137,18 @@ static int restore_iwmmxt_context(char __user **auxp)
@@ -62,7 +62,7 @@ index 464393d241e1..1e2ecfe080bb 100644
  
  static int restore_vfp_context(char __user **auxp)
 diff --git a/arch/arm/vfp/vfpmodule.c b/arch/arm/vfp/vfpmodule.c
-index dc7e6b50ef67..2b287d0d6bc2 100644
+index 35d0f823e823..8ef3b04b1570 100644
 --- a/arch/arm/vfp/vfpmodule.c
 +++ b/arch/arm/vfp/vfpmodule.c
 @@ -553,12 +553,11 @@ void vfp_flush_hwstate(struct thread_info *thread)
