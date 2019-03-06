@@ -1,4 +1,4 @@
-From e248aa7be86e8179f20ac0931774ecd746f3f5bf Mon Sep 17 00:00:00 2001
+From de4b246c636f940a379092fb52dbf552ad0d1d22 Mon Sep 17 00:00:00 2001
 From: Chuck Lever <chuck.lever@oracle.com>
 Date: Fri, 25 Jan 2019 16:54:54 -0500
 Subject: [PATCH] svcrdma: Remove max_sge check at connect time
@@ -37,10 +37,10 @@ Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
 
 diff --git a/net/sunrpc/xprtrdma/svc_rdma_sendto.c b/net/sunrpc/xprtrdma/svc_rdma_sendto.c
-index cf51b8f9b15f..1f200119268c 100644
+index 4a3efaea277c..1152bc132698 100644
 --- a/net/sunrpc/xprtrdma/svc_rdma_sendto.c
 +++ b/net/sunrpc/xprtrdma/svc_rdma_sendto.c
-@@ -537,6 +537,99 @@ void svc_rdma_sync_reply_hdr(struct svcxprt_rdma *rdma,
+@@ -564,6 +564,99 @@ void svc_rdma_sync_reply_hdr(struct svcxprt_rdma *rdma,
  				      DMA_TO_DEVICE);
  }
  
@@ -140,7 +140,7 @@ index cf51b8f9b15f..1f200119268c 100644
  /* svc_rdma_map_reply_msg - Map the buffer holding RPC message
   * @rdma: controlling transport
   * @ctxt: send_ctxt for the Send WR
-@@ -559,8 +652,10 @@ int svc_rdma_map_reply_msg(struct svcxprt_rdma *rdma,
+@@ -586,8 +679,10 @@ int svc_rdma_map_reply_msg(struct svcxprt_rdma *rdma,
  	u32 xdr_pad;
  	int ret;
  
@@ -153,7 +153,7 @@ index cf51b8f9b15f..1f200119268c 100644
  	ret = svc_rdma_dma_map_buf(rdma, ctxt,
  				   xdr->head[0].iov_base,
  				   xdr->head[0].iov_len);
-@@ -591,8 +686,7 @@ int svc_rdma_map_reply_msg(struct svcxprt_rdma *rdma,
+@@ -618,8 +713,7 @@ int svc_rdma_map_reply_msg(struct svcxprt_rdma *rdma,
  	while (remaining) {
  		len = min_t(u32, PAGE_SIZE - page_off, remaining);
  
@@ -163,7 +163,7 @@ index cf51b8f9b15f..1f200119268c 100644
  		ret = svc_rdma_dma_map_page(rdma, ctxt, *ppages++,
  					    page_off, len);
  		if (ret < 0)
-@@ -606,8 +700,7 @@ int svc_rdma_map_reply_msg(struct svcxprt_rdma *rdma,
+@@ -633,8 +727,7 @@ int svc_rdma_map_reply_msg(struct svcxprt_rdma *rdma,
  	len = xdr->tail[0].iov_len;
  tail:
  	if (len) {
@@ -174,21 +174,21 @@ index cf51b8f9b15f..1f200119268c 100644
  		if (ret < 0)
  			return ret;
 diff --git a/net/sunrpc/xprtrdma/svc_rdma_transport.c b/net/sunrpc/xprtrdma/svc_rdma_transport.c
-index 924c17d46903..57f86c63a463 100644
+index 3c2d6ae32543..097c43be3e0f 100644
 --- a/net/sunrpc/xprtrdma/svc_rdma_transport.c
 +++ b/net/sunrpc/xprtrdma/svc_rdma_transport.c
-@@ -419,12 +419,9 @@ static struct svc_xprt *svc_rdma_accept(struct svc_xprt *xprt)
+@@ -479,12 +479,9 @@ static struct svc_xprt *svc_rdma_accept(struct svc_xprt *xprt)
  	/* Transport header, head iovec, tail iovec */
  	newxprt->sc_max_send_sges = 3;
  	/* Add one SGE per page list entry */
 -	newxprt->sc_max_send_sges += svcrdma_max_req_size / PAGE_SIZE;
--	if (newxprt->sc_max_send_sges > dev->attrs.max_send_sge) {
+-	if (newxprt->sc_max_send_sges > dev->attrs.max_sge) {
 -		pr_err("svcrdma: too few Send SGEs available (%d needed)\n",
 -		       newxprt->sc_max_send_sges);
 -		goto errout;
 -	}
 +	newxprt->sc_max_send_sges += (svcrdma_max_req_size / PAGE_SIZE) + 1;
-+	if (newxprt->sc_max_send_sges > dev->attrs.max_send_sge)
++	if (newxprt->sc_max_send_sges > dev->attrs.max_sge)
 +		newxprt->sc_max_send_sges = dev->attrs.max_send_sge;
  	newxprt->sc_max_req_size = svcrdma_max_req_size;
  	newxprt->sc_max_requests = svcrdma_max_requests;
