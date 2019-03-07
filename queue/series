@@ -129,7 +129,6 @@ gpio-pxa-avoid-attempting-to-set-pin-direction-via-p.patch
 mac80211-Restore-vif-beacon-interval-if-start-ap-fai.patch
 mac80211-Use-linked-list-instead-of-rhashtable-walk-.patch
 mac80211-Free-mpath-object-when-rhashtable-insertion.patch
-libceph-handle-an-empty-authorize-reply.patch
 ceph-avoid-repeatedly-adding-inode-to-mdsc-snap_flus.patch
 numa-change-get_mempolicy-to-use-nr_node_ids-instead.patch
 proc-oom-do-not-report-alien-mms-when-setting-oom_sc.patch
