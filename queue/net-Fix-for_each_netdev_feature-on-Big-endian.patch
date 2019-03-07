@@ -1,4 +1,4 @@
-From 3b89ea9c5902acccdbbdec307c85edd1bf52515e Mon Sep 17 00:00:00 2001
+From d9783b9af0da49948a2aa814485a42bd41f7a87f Mon Sep 17 00:00:00 2001
 From: Hauke Mehrtens <hauke.mehrtens@intel.com>
 Date: Fri, 15 Feb 2019 17:58:54 +0100
 Subject: [PATCH] net: Fix for_each_netdev_feature on Big endian
@@ -21,7 +21,7 @@ Signed-off-by: Hauke Mehrtens <hauke.mehrtens@intel.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/include/linux/netdev_features.h b/include/linux/netdev_features.h
-index 2b2a6dce1630..fce28562bed2 100644
+index 623bb8ced060..dc252be64194 100644
 --- a/include/linux/netdev_features.h
 +++ b/include/linux/netdev_features.h
 @@ -11,6 +11,7 @@
@@ -32,9 +32,9 @@ index 2b2a6dce1630..fce28562bed2 100644
  
  typedef u64 netdev_features_t;
  
-@@ -154,8 +155,26 @@ enum {
+@@ -152,8 +153,26 @@ enum {
+ #define NETIF_F_GSO_UDP_L4	__NETIF_F(GSO_UDP_L4)
  #define NETIF_F_HW_TLS_TX	__NETIF_F(HW_TLS_TX)
- #define NETIF_F_HW_TLS_RX	__NETIF_F(HW_TLS_RX)
  
 -#define for_each_netdev_feature(mask_addr, bit)	\
 -	for_each_set_bit(bit, (unsigned long *)mask_addr, NETDEV_FEATURE_COUNT)
@@ -62,10 +62,10 @@ index 2b2a6dce1630..fce28562bed2 100644
  /* Features valid for ethtool to change */
  /* = all defined minus driver/device-class-related */
 diff --git a/net/core/dev.c b/net/core/dev.c
-index 8e276e0192a1..5d03889502eb 100644
+index 791513828ee3..9ba39b020547 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -8152,7 +8152,7 @@ static netdev_features_t netdev_sync_upper_features(struct net_device *lower,
+@@ -7556,7 +7556,7 @@ static netdev_features_t netdev_sync_upper_features(struct net_device *lower,
  	netdev_features_t feature;
  	int feature_bit;
  
@@ -74,7 +74,7 @@ index 8e276e0192a1..5d03889502eb 100644
  		feature = __NETIF_F_BIT(feature_bit);
  		if (!(upper->wanted_features & feature)
  		    && (features & feature)) {
-@@ -8172,7 +8172,7 @@ static void netdev_sync_lower_features(struct net_device *upper,
+@@ -7576,7 +7576,7 @@ static void netdev_sync_lower_features(struct net_device *upper,
  	netdev_features_t feature;
  	int feature_bit;
  
