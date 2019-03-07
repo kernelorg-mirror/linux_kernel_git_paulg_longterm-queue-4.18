@@ -61,7 +61,6 @@ perf-test-shell-Use-a-fallback-to-get-the-pathname-i.patch
 tools-uapi-fix-RISC-V-64-bit-support.patch
 riscv-fix-trace_sys_exit-hook.patch
 cpufreq-check-if-policy-is-inactive-early-in-__cpufr.patch
-drm-bridge-tc358767-add-bus-flags.patch
 drm-bridge-tc358767-add-defines-for-DP1_SRCCTRL-PHY_.patch
 drm-bridge-tc358767-fix-single-lane-configuration.patch
 drm-bridge-tc358767-fix-initial-DP0-1_SRCCTRL-value.patch
