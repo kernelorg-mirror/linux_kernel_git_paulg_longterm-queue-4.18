@@ -1,4 +1,4 @@
-From 2c4cc9712364c051b1de2d175d5fbea6be948ebf Mon Sep 17 00:00:00 2001
+From 4d03cf57af6a5c12978304de1038f9d43bd3d059 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 15 Feb 2019 13:36:21 -0800
 Subject: [PATCH] tcp: tcp_v4_err() should be more careful
@@ -17,12 +17,14 @@ Reported-by: soukjin bae <soukjin.bae@samsung.com>
 Acked-by: Neal Cardwell <ncardwell@google.com>
 Acked-by: Soheil Hassas Yeganeh <soheil@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+[PG: also delete the now useless BUG_ON found in older code base.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index efc6fef692ff..ec3cea9d6828 100644
+index d380856ba488..4dc757a262fa 100644
 --- a/net/ipv4/tcp_ipv4.c
 +++ b/net/ipv4/tcp_ipv4.c
-@@ -536,12 +536,15 @@ int tcp_v4_err(struct sk_buff *icmp_skb, u32 info)
+@@ -534,14 +534,15 @@ void tcp_v4_err(struct sk_buff *icmp_skb, u32 info)
  		if (sock_owned_by_user(sk))
  			break;
  
@@ -36,9 +38,11 @@ index efc6fef692ff..ec3cea9d6828 100644
  		icsk->icsk_rto = inet_csk_rto_backoff(icsk, TCP_RTO_MAX);
  
 -		skb = tcp_rtx_queue_head(sk);
- 
+-		BUG_ON(!skb);
+-
  		tcp_mstamp_refresh(tp);
- 		delta_us = (u32)(tp->tcp_mstamp - tcp_skb_timestamp_us(skb));
+ 		delta_us = (u32)(tp->tcp_mstamp - skb->skb_mstamp);
+ 		remaining = icsk->icsk_rto -
 -- 
 2.7.4
 
