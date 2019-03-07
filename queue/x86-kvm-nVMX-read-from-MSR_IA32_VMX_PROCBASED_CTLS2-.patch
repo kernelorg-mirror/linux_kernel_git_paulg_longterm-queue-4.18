@@ -1,4 +1,4 @@
-From 6b1971c694975e49af302229202c0043568b1791 Mon Sep 17 00:00:00 2001
+From a8e3c93b536a5638456dd67f33768b1fee2189be Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Thu, 7 Feb 2019 11:42:14 +0100
 Subject: [PATCH] x86/kvm/nVMX: read from MSR_IA32_VMX_PROCBASED_CTLS2 only
@@ -18,11 +18,11 @@ Reviewed-by: Jim Mattson <jmattson@google.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index d8ea4ebd79e7..8b45205b4e1d 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -5557,9 +5557,11 @@ void nested_vmx_setup_ctls_msrs(struct nested_vmx_msrs *msrs, u32 ept_caps,
+diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
+index 54fb94bab6bf..b25538e333da 100644
+--- a/arch/x86/kvm/vmx.c
++++ b/arch/x86/kvm/vmx.c
+@@ -3455,9 +3455,11 @@ static void nested_vmx_setup_ctls_msrs(struct nested_vmx_msrs *msrs, bool apicv)
  	 * secondary cpu-based controls.  Do not include those that
  	 * depend on CPUID bits, they are added later by vmx_cpuid_update.
  	 */
