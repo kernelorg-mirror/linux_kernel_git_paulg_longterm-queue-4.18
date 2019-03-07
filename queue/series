@@ -169,7 +169,6 @@ pvcalls-front-Avoid-get_free_pages-GFP_KERNEL-under-.patch
 bpf-fix-panic-in-stack_map_get_build_id-on-i386-and-.patch
 netfilter-nft_flow_offload-fix-interaction-with-vrf-.patch
 acpi-nfit-Fix-race-accessing-memdev-in-nfit_get_smbi.patch
-net-stmmac-Fix-PCI-module-removal-leak.patch
 net-stmmac-dwxgmac2-Only-clear-interrupts-that-are-a.patch
 net-stmmac-Check-if-CBS-is-supported-before-configur.patch
 net-stmmac-Fix-the-logic-of-checking-if-RX-Watchdog-.patch
