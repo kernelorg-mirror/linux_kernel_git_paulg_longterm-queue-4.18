@@ -1,4 +1,4 @@
-From dfcc34c99f3ebc16b787b118763bf9cb6b1efc7a Mon Sep 17 00:00:00 2001
+From fe3bd49c7bcf54d3620d76cad797d6bff3f02fbf Mon Sep 17 00:00:00 2001
 From: Nate Dailey <nate.dailey@stratus.com>
 Date: Thu, 7 Feb 2019 14:19:01 -0500
 Subject: [PATCH] md/raid1: don't clear bitmap bits on interrupted recovery.
@@ -23,10 +23,10 @@ Signed-off-by: Nate Dailey <nate.dailey@stratus.com>
 Signed-off-by: Song Liu <songliubraving@fb.com>
 
 diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
-index 1d54109071cc..fa47249fa3e4 100644
+index c9362463d266..47ced6a4dec4 100644
 --- a/drivers/md/raid1.c
 +++ b/drivers/md/raid1.c
-@@ -1863,6 +1863,20 @@ static void end_sync_read(struct bio *bio)
+@@ -1865,6 +1865,20 @@ static void end_sync_read(struct bio *bio)
  		reschedule_retry(r1_bio);
  }
  
@@ -38,7 +38,7 @@ index 1d54109071cc..fa47249fa3e4 100644
 +
 +	/* make sure these bits don't get cleared. */
 +	do {
-+		md_bitmap_end_sync(mddev->bitmap, s, &sync_blocks, 1);
++		bitmap_end_sync(mddev->bitmap, s, &sync_blocks, 1);
 +		s += sync_blocks;
 +		sectors_to_go -= sync_blocks;
 +	} while (sectors_to_go > 0);
@@ -47,7 +47,7 @@ index 1d54109071cc..fa47249fa3e4 100644
  static void end_sync_write(struct bio *bio)
  {
  	int uptodate = !bio->bi_status;
-@@ -1874,15 +1888,7 @@ static void end_sync_write(struct bio *bio)
+@@ -1876,16 +1890,7 @@ static void end_sync_write(struct bio *bio)
  	struct md_rdev *rdev = conf->mirrors[find_bio_disk(r1_bio, bio)].rdev;
  
  	if (!uptodate) {
@@ -56,7 +56,8 @@ index 1d54109071cc..fa47249fa3e4 100644
 -		long sectors_to_go = r1_bio->sectors;
 -		/* make sure these bits doesn't get cleared. */
 -		do {
--			md_bitmap_end_sync(mddev->bitmap, s, &sync_blocks, 1);
+-			bitmap_end_sync(mddev->bitmap, s,
+-					&sync_blocks, 1);
 -			s += sync_blocks;
 -			sectors_to_go -= sync_blocks;
 -		} while (sectors_to_go > 0);
@@ -64,7 +65,7 @@ index 1d54109071cc..fa47249fa3e4 100644
  		set_bit(WriteErrorSeen, &rdev->flags);
  		if (!test_and_set_bit(WantReplacement, &rdev->flags))
  			set_bit(MD_RECOVERY_NEEDED, &
-@@ -2172,8 +2178,10 @@ static void sync_request_write(struct mddev *mddev, struct r1bio *r1_bio)
+@@ -2175,8 +2180,10 @@ static void sync_request_write(struct mddev *mddev, struct r1bio *r1_bio)
  		     (i == r1_bio->read_disk ||
  		      !test_bit(MD_RECOVERY_SYNC, &mddev->recovery))))
  			continue;
