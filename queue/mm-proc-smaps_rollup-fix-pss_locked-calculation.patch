@@ -1,4 +1,4 @@
-From 27dd768ed8db48beefc4d9e006c58e7a00342bde Mon Sep 17 00:00:00 2001
+From 39f916ab847c420dc370c2ad2eaa46ac22df0eee Mon Sep 17 00:00:00 2001
 From: Sandeep Patil <sspatil@android.com>
 Date: Tue, 12 Feb 2019 15:36:11 -0800
 Subject: [PATCH] mm: proc: smaps_rollup: fix pss_locked calculation
@@ -22,10 +22,10 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index f0ec9edab2f3..85b0ef890b28 100644
+index 3437da437099..0c587ad1efe8 100644
 --- a/fs/proc/task_mmu.c
 +++ b/fs/proc/task_mmu.c
-@@ -423,7 +423,7 @@ struct mem_size_stats {
+@@ -455,7 +455,7 @@ struct mem_size_stats {
  };
  
  static void smaps_account(struct mem_size_stats *mss, struct page *page,
@@ -34,7 +34,7 @@ index f0ec9edab2f3..85b0ef890b28 100644
  {
  	int i, nr = compound ? 1 << compound_order(page) : 1;
  	unsigned long size = nr * PAGE_SIZE;
-@@ -450,24 +450,31 @@ static void smaps_account(struct mem_size_stats *mss, struct page *page,
+@@ -482,24 +482,31 @@ static void smaps_account(struct mem_size_stats *mss, struct page *page,
  		else
  			mss->private_clean += size;
  		mss->pss += (u64)size << PSS_SHIFT;
@@ -68,7 +68,7 @@ index f0ec9edab2f3..85b0ef890b28 100644
  		}
  	}
  }
-@@ -490,6 +497,7 @@ static void smaps_pte_entry(pte_t *pte, unsigned long addr,
+@@ -522,6 +529,7 @@ static void smaps_pte_entry(pte_t *pte, unsigned long addr,
  {
  	struct mem_size_stats *mss = walk->private;
  	struct vm_area_struct *vma = walk->vma;
@@ -76,7 +76,7 @@ index f0ec9edab2f3..85b0ef890b28 100644
  	struct page *page = NULL;
  
  	if (pte_present(*pte)) {
-@@ -532,7 +540,7 @@ static void smaps_pte_entry(pte_t *pte, unsigned long addr,
+@@ -564,7 +572,7 @@ static void smaps_pte_entry(pte_t *pte, unsigned long addr,
  	if (!page)
  		return;
  
@@ -85,7 +85,7 @@ index f0ec9edab2f3..85b0ef890b28 100644
  }
  
  #ifdef CONFIG_TRANSPARENT_HUGEPAGE
-@@ -541,6 +549,7 @@ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
+@@ -573,6 +581,7 @@ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
  {
  	struct mem_size_stats *mss = walk->private;
  	struct vm_area_struct *vma = walk->vma;
@@ -93,7 +93,7 @@ index f0ec9edab2f3..85b0ef890b28 100644
  	struct page *page;
  
  	/* FOLL_DUMP will return -EFAULT on huge zero page */
-@@ -555,7 +564,7 @@ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
+@@ -587,7 +596,7 @@ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
  		/* pass */;
  	else
  		VM_BUG_ON_PAGE(1, page);
@@ -102,7 +102,7 @@ index f0ec9edab2f3..85b0ef890b28 100644
  }
  #else
  static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
-@@ -737,11 +746,8 @@ static void smap_gather_stats(struct vm_area_struct *vma,
+@@ -791,11 +800,8 @@ static int show_smap(struct seq_file *m, void *v, int is_pid)
  		}
  	}
  #endif
@@ -111,9 +111,9 @@ index f0ec9edab2f3..85b0ef890b28 100644
  	walk_page_vma(vma, &smaps_walk);
 -	if (vma->vm_flags & VM_LOCKED)
 -		mss->pss_locked += mss->pss;
- }
  
- #define SEQ_PUT_DEC(str, val) \
+ 	if (!rollup_mode) {
+ 		show_map_vma(m, vma, is_pid);
 -- 
 2.7.4
 
