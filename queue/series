@@ -146,9 +146,6 @@ mfd-ab8500-core-Return-zero-in-get_register_interrup.patch
 mfd-bd9571mwv-Add-volatile-register-to-make-DVFS-wor.patch
 mfd-qcom_rpm-write-fw_version-to-CTRL_REG.patch
 mfd-wm5110-Add-missing-ASRC-rate-register.patch
-mfd-axp20x-Add-AC-power-supply-cell-for-AXP813.patch
-mfd-axp20x-Re-align-MFD-cell-entries.patch
-mfd-axp20x-Add-supported-cells-for-AXP803.patch
 mfd-cros_ec_dev-Add-missing-mfd_remove_devices-call-.patch
 mfd-tps65218-Use-devm_regmap_add_irq_chip-and-clean-.patch
 mfd-mc13xxx-Fix-a-missing-check-of-a-register-read-f.patch
