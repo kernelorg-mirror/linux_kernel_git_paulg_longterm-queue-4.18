@@ -1,4 +1,4 @@
-From f331e766c4be33f4338574f3c9f7f77e98ab4571 Mon Sep 17 00:00:00 2001
+From cb12e595315f7839ddf1a6e22ea4e18d976cb072 Mon Sep 17 00:00:00 2001
 From: Hedi Berriche <hedi.berriche@hpe.com>
 Date: Wed, 13 Feb 2019 19:34:13 +0000
 Subject: [PATCH] x86/platform/UV: Use efi_runtime_lock to serialise BIOS calls
@@ -104,23 +104,23 @@ index 4a6a5a26c582..eb33432f2f24 100644
  }
  
 diff --git a/drivers/firmware/efi/runtime-wrappers.c b/drivers/firmware/efi/runtime-wrappers.c
-index 8903b9ccfc2b..e2abfdb5cee6 100644
+index ae54870b2788..000be1e60e74 100644
 --- a/drivers/firmware/efi/runtime-wrappers.c
 +++ b/drivers/firmware/efi/runtime-wrappers.c
-@@ -147,6 +147,13 @@ void efi_call_virt_check_flags(unsigned long flags, const char *call)
+@@ -90,6 +90,13 @@ void efi_call_virt_check_flags(unsigned long flags, const char *call)
+  */
  static DEFINE_SEMAPHORE(efi_runtime_lock);
  
- /*
++/*
 + * Expose the EFI runtime lock to the UV platform
 + */
 +#ifdef CONFIG_X86_UV
 +extern struct semaphore __efi_uv_runtime_lock __alias(efi_runtime_lock);
 +#endif
 +
-+/*
-  * Calls the appropriate efi_runtime_service() with the appropriate
-  * arguments.
-  *
+ static efi_status_t virt_efi_get_time(efi_time_t *tm, efi_time_cap_t *tc)
+ {
+ 	efi_status_t status;
 -- 
 2.7.4
 
