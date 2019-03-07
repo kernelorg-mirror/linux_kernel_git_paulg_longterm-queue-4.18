@@ -1,4 +1,4 @@
-From 9e28989d41c0eab57ec0bb156617a8757406ff8a Mon Sep 17 00:00:00 2001
+From fc49dbca2590871e874d0e5e0c4fa010229e91ee Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Thu, 20 Dec 2018 15:12:11 -0600
 Subject: [PATCH] mfd: mc13xxx: Fix a missing check of a register-read failure
@@ -15,7 +15,7 @@ Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 
 diff --git a/drivers/mfd/mc13xxx-core.c b/drivers/mfd/mc13xxx-core.c
-index f475e848252f..d0bf50e3568d 100644
+index c63e331738c1..234febfe6398 100644
 --- a/drivers/mfd/mc13xxx-core.c
 +++ b/drivers/mfd/mc13xxx-core.c
 @@ -274,7 +274,9 @@ int mc13xxx_adc_do_conversion(struct mc13xxx *mc13xxx, unsigned int mode,
@@ -27,8 +27,8 @@ index f475e848252f..d0bf50e3568d 100644
 +	if (ret)
 +		goto out;
  
- 	adc0 = MC13XXX_ADC0_ADINC1 | MC13XXX_ADC0_ADINC2 |
- 	       MC13XXX_ADC0_CHRGRAWDIV;
+ 	adc0 = MC13XXX_ADC0_ADINC1 | MC13XXX_ADC0_ADINC2;
+ 	adc1 = MC13XXX_ADC1_ADEN | MC13XXX_ADC1_ADTRIGIGN | MC13XXX_ADC1_ASC;
 -- 
 2.7.4
 
