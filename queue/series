@@ -69,7 +69,6 @@ drm-bridge-tc358767-reject-modes-which-require-too-m.patch
 drm-bridge-tc358767-fix-output-H-V-syncs.patch
 nvme-pci-use-the-same-attributes-when-freeing-host_m.patch
 nvme-pci-fix-out-of-bounds-access-in-nvme_cqe_pendin.patch
-nvme-multipath-zero-out-ANA-log-buffer.patch
 nvme-pad-fake-subsys-NQN-vid-and-ssvid-with-zeros.patch
 drm-amdgpu-set-WRITE_BURST_LENGTH-to-64B-to-workarou.patch
 ARM-dts-da850-evm-Correct-the-audio-codec-regulators.patch
