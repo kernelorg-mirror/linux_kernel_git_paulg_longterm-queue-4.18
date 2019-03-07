@@ -189,7 +189,7 @@ index 3c2d6ae32543..097c43be3e0f 100644
 -	}
 +	newxprt->sc_max_send_sges += (svcrdma_max_req_size / PAGE_SIZE) + 1;
 +	if (newxprt->sc_max_send_sges > dev->attrs.max_sge)
-+		newxprt->sc_max_send_sges = dev->attrs.max_send_sge;
++		newxprt->sc_max_send_sges = dev->attrs.max_sge;
  	newxprt->sc_max_req_size = svcrdma_max_req_size;
  	newxprt->sc_max_requests = svcrdma_max_requests;
  	newxprt->sc_max_bc_requests = svcrdma_max_bc_requests;
