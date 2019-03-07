@@ -78,7 +78,6 @@ drm-nouveau-falcon-avoid-touching-registers-if-engin.patch
 cifs-Limit-memory-used-by-lock-request-calls-to-a-pa.patch
 kvm-sev-Fail-KVM_SEV_INIT-if-already-initialized.patch
 CIFS-Do-not-assume-one-credit-for-async-responses.patch
-gpio-mxc-move-gpio-noirq-suspend-resume-to-syscore-p.patch
 Revert-Input-elan_i2c-add-ACPI-ID-for-touchpad-in-AS.patch
 Input-elan_i2c-add-ACPI-ID-for-touchpad-in-Lenovo-V3.patch
 ARM-OMAP5-Fix-inverted-nirq-pin-interrupts-with-irq_.patch
