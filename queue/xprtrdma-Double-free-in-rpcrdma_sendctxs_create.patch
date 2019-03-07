@@ -1,4 +1,4 @@
-From 6e17f58c486d9554341f70aa5b63b8fbed07b3fa Mon Sep 17 00:00:00 2001
+From 8317c57b5a1d231b2f329e889468d935e984f087 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Sat, 5 Jan 2019 16:06:48 +0300
 Subject: [PATCH] xprtrdma: Double free in rpcrdma_sendctxs_create()
@@ -14,10 +14,10 @@ Reviewed-by: Chuck Lever <chuck.lever@oracle.com>
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
 
 diff --git a/net/sunrpc/xprtrdma/verbs.c b/net/sunrpc/xprtrdma/verbs.c
-index 3dde05892c8e..4994e75945b8 100644
+index e8d1024dc547..a530bea36892 100644
 --- a/net/sunrpc/xprtrdma/verbs.c
 +++ b/net/sunrpc/xprtrdma/verbs.c
-@@ -845,17 +845,13 @@ static int rpcrdma_sendctxs_create(struct rpcrdma_xprt *r_xprt)
+@@ -872,7 +872,7 @@ static int rpcrdma_sendctxs_create(struct rpcrdma_xprt *r_xprt)
  	for (i = 0; i <= buf->rb_sc_last; i++) {
  		sc = rpcrdma_sendctx_create(&r_xprt->rx_ia);
  		if (!sc)
@@ -26,7 +26,8 @@ index 3dde05892c8e..4994e75945b8 100644
  
  		sc->sc_xprt = r_xprt;
  		buf->rb_sc_ctxs[i] = sc;
- 	}
+@@ -880,10 +880,6 @@ static int rpcrdma_sendctxs_create(struct rpcrdma_xprt *r_xprt)
+ 	buf->rb_flags = 0;
  
  	return 0;
 -
