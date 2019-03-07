@@ -1,4 +1,4 @@
-From e7afe6c1d486b516ed586dcc10b3e7e3e85a9c2b Mon Sep 17 00:00:00 2001
+From c86768b4d651351ca6c559bec6195350b73a1827 Mon Sep 17 00:00:00 2001
 From: Scott Mayhew <smayhew@redhat.com>
 Date: Fri, 15 Feb 2019 13:42:02 -0500
 Subject: [PATCH] sunrpc: fix 4 more call sites that were using stack memory
@@ -21,19 +21,19 @@ Cc: stable@vger.kernel.org
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
 
 diff --git a/net/sunrpc/auth_gss/gss_krb5_seqnum.c b/net/sunrpc/auth_gss/gss_krb5_seqnum.c
-index fb6656295204..507105127095 100644
+index c8b9082f4a9d..ad427652130a 100644
 --- a/net/sunrpc/auth_gss/gss_krb5_seqnum.c
 +++ b/net/sunrpc/auth_gss/gss_krb5_seqnum.c
 @@ -44,7 +44,7 @@ krb5_make_rc4_seq_num(struct krb5_ctx *kctx, int direction, s32 seqnum,
  		      unsigned char *cksum, unsigned char *buf)
  {
- 	struct crypto_sync_skcipher *cipher;
+ 	struct crypto_skcipher *cipher;
 -	unsigned char plain[8];
 +	unsigned char *plain;
  	s32 code;
  
  	dprintk("RPC:       %s:\n", __func__);
-@@ -52,6 +52,10 @@ krb5_make_rc4_seq_num(struct krb5_ctx *kctx, int direction, s32 seqnum,
+@@ -53,6 +53,10 @@ krb5_make_rc4_seq_num(struct krb5_ctx *kctx, int direction, s32 seqnum,
  	if (IS_ERR(cipher))
  		return PTR_ERR(cipher);
  
@@ -44,15 +44,15 @@ index fb6656295204..507105127095 100644
  	plain[0] = (unsigned char) ((seqnum >> 24) & 0xff);
  	plain[1] = (unsigned char) ((seqnum >> 16) & 0xff);
  	plain[2] = (unsigned char) ((seqnum >> 8) & 0xff);
-@@ -67,6 +71,7 @@ krb5_make_rc4_seq_num(struct krb5_ctx *kctx, int direction, s32 seqnum,
+@@ -68,6 +72,7 @@ krb5_make_rc4_seq_num(struct krb5_ctx *kctx, int direction, s32 seqnum,
  
  	code = krb5_encrypt(cipher, cksum, plain, buf, 8);
  out:
 +	kfree(plain);
- 	crypto_free_sync_skcipher(cipher);
+ 	crypto_free_skcipher(cipher);
  	return code;
  }
-@@ -77,12 +82,17 @@ krb5_make_seq_num(struct krb5_ctx *kctx,
+@@ -78,12 +83,17 @@ krb5_make_seq_num(struct krb5_ctx *kctx,
  		u32 seqnum,
  		unsigned char *cksum, unsigned char *buf)
  {
@@ -71,7 +71,7 @@ index fb6656295204..507105127095 100644
  	plain[0] = (unsigned char) (seqnum & 0xff);
  	plain[1] = (unsigned char) ((seqnum >> 8) & 0xff);
  	plain[2] = (unsigned char) ((seqnum >> 16) & 0xff);
-@@ -93,7 +103,9 @@ krb5_make_seq_num(struct krb5_ctx *kctx,
+@@ -94,7 +104,9 @@ krb5_make_seq_num(struct krb5_ctx *kctx,
  	plain[6] = direction;
  	plain[7] = direction;
  
@@ -82,16 +82,16 @@ index fb6656295204..507105127095 100644
  }
  
  static s32
-@@ -101,7 +113,7 @@ krb5_get_rc4_seq_num(struct krb5_ctx *kctx, unsigned char *cksum,
+@@ -102,7 +114,7 @@ krb5_get_rc4_seq_num(struct krb5_ctx *kctx, unsigned char *cksum,
  		     unsigned char *buf, int *direction, s32 *seqnum)
  {
- 	struct crypto_sync_skcipher *cipher;
+ 	struct crypto_skcipher *cipher;
 -	unsigned char plain[8];
 +	unsigned char *plain;
  	s32 code;
  
  	dprintk("RPC:       %s:\n", __func__);
-@@ -113,20 +125,28 @@ krb5_get_rc4_seq_num(struct krb5_ctx *kctx, unsigned char *cksum,
+@@ -115,20 +127,28 @@ krb5_get_rc4_seq_num(struct krb5_ctx *kctx, unsigned char *cksum,
  	if (code)
  		goto out;
  
@@ -120,18 +120,18 @@ index fb6656295204..507105127095 100644
 +out_plain:
 +	kfree(plain);
  out:
- 	crypto_free_sync_skcipher(cipher);
+ 	crypto_free_skcipher(cipher);
  	return code;
-@@ -139,7 +159,7 @@ krb5_get_seq_num(struct krb5_ctx *kctx,
+@@ -141,7 +161,7 @@ krb5_get_seq_num(struct krb5_ctx *kctx,
  	       int *direction, u32 *seqnum)
  {
  	s32 code;
 -	unsigned char plain[8];
 +	unsigned char *plain;
- 	struct crypto_sync_skcipher *key = kctx->seq;
+ 	struct crypto_skcipher *key = kctx->seq;
  
  	dprintk("RPC:       krb5_get_seq_num:\n");
-@@ -147,18 +167,25 @@ krb5_get_seq_num(struct krb5_ctx *kctx,
+@@ -149,18 +169,25 @@ krb5_get_seq_num(struct krb5_ctx *kctx,
  	if (kctx->enctype == ENCTYPE_ARCFOUR_HMAC)
  		return krb5_get_rc4_seq_num(kctx, cksum, buf,
  					    direction, seqnum);
