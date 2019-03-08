@@ -180,7 +180,6 @@ netfilter-nft_flow_offload-fix-checking-method-of-co.patch
 always-clear-the-X2APIC_ENABLE-bit-for-PV-guest.patch
 drm-meson-add-missing-of_node_put.patch
 drm-amdkfd-Don-t-assign-dGPUs-to-APU-topology-device.patch
-vhost-return-EINVAL-if-iovecs-size-does-not-match-th.patch
 drm-sun4i-backend-add-missing-of_node_puts.patch
 selftests-tc-testing-drop-test-on-missing-tunnel-key.patch
 selftests-tc-testing-fix-tunnel_key-failure-if-dst_p.patch
