@@ -1,4 +1,4 @@
-From 0b52dbec0fc8ae313d1241b2d568c26db46f9185 Mon Sep 17 00:00:00 2001
+From 34c71107ede5c93697f5e12b3edf8320415ea85a Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Fri, 25 Jan 2019 22:43:19 +0100
 Subject: [PATCH] net: socket: fix SIOCGIFNAME in compat
@@ -25,10 +25,10 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/socket.c b/net/socket.c
-index 6ea2aa60c9de..96fecbed747e 100644
+index dcc80b5aa756..43966980d32a 100644
 --- a/net/socket.c
 +++ b/net/socket.c
-@@ -3017,6 +3017,7 @@ static int compat_ifreq_ioctl(struct net *net, struct socket *sock,
+@@ -3013,6 +3013,7 @@ static int compat_ifreq_ioctl(struct net *net, struct socket *sock,
  		case SIOCGIFTXQLEN:
  		case SIOCGMIIPHY:
  		case SIOCGMIIREG:
@@ -36,7 +36,7 @@ index 6ea2aa60c9de..96fecbed747e 100644
  			if (copy_in_user(uifr32, uifr, sizeof(*uifr32)))
  				err = -EFAULT;
  			break;
-@@ -3241,6 +3242,7 @@ static int compat_sock_ioctl_trans(struct file *file, struct socket *sock,
+@@ -3236,6 +3237,7 @@ static int compat_sock_ioctl_trans(struct file *file, struct socket *sock,
  	case SIOCSIFTXQLEN:
  	case SIOCBRADDIF:
  	case SIOCBRDELIF:
@@ -44,14 +44,14 @@ index 6ea2aa60c9de..96fecbed747e 100644
  	case SIOCSIFNAME:
  	case SIOCGMIIPHY:
  	case SIOCGMIIREG:
-@@ -3255,7 +3257,6 @@ static int compat_sock_ioctl_trans(struct file *file, struct socket *sock,
+@@ -3250,7 +3252,6 @@ static int compat_sock_ioctl_trans(struct file *file, struct socket *sock,
  	case SIOCBONDRELEASE:
  	case SIOCBONDSETHWADDR:
  	case SIOCBONDCHANGEACTIVE:
 -	case SIOCGIFNAME:
- 		return sock_do_ioctl(net, sock, cmd, arg,
- 				     sizeof(struct compat_ifreq));
+ 		return sock_do_ioctl(net, sock, cmd, arg);
  	}
+ 
 -- 
 2.7.4
 
