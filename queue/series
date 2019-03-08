@@ -234,3 +234,5 @@ netfilter-nf_tables-fix-flush-after-rule-deletion-in.patch
 netfilter-ipt_CLUSTERIP-fix-sleep-in-atomic-bug-in-c.patch
 udlfb-handle-unplug-properly.patch
 pinctrl-max77620-Use-define-directive-for-max77620_p.patch
+
+Linux-4.18.30.patch
