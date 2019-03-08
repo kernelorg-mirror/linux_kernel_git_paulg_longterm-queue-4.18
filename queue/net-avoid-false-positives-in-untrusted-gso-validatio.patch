@@ -1,4 +1,4 @@
-From 34849457f6ee9f684e96eb27cf20d93f8a24a855 Mon Sep 17 00:00:00 2001
+From b8cbf45613427d1da9c2bd48f3af743b06e17ec4 Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Mon, 18 Feb 2019 23:37:12 -0500
 Subject: [PATCH] net: avoid false positives in untrusted gso validation
@@ -19,6 +19,7 @@ Exclude callers for which network header offset is not known.
 Fixes: d5be7f632bad ("net: validate untrusted gso packets without csum offload")
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
 index 71f2394abbf7..e0348cb0a1dd 100644

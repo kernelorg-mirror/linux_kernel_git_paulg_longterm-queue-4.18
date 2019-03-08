@@ -1,4 +1,4 @@
-From cc667f6d5de023ee131e96bb88e5cddca23272bd Mon Sep 17 00:00:00 2001
+From d466c2648907aabcf2aa5248a4c5bd34de6365d8 Mon Sep 17 00:00:00 2001
 From: Liviu Dudau <liviu@dudau.co.uk>
 Date: Sat, 29 Dec 2018 17:23:43 +0000
 Subject: [PATCH] nvme-pci: use the same attributes when freeing
@@ -12,12 +12,13 @@ correct dma_free_attrs() function to free the buffers.
 
 Signed-off-by: Liviu Dudau <liviu@dudau.co.uk>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index cc65fa8a537b..efe46f518022 100644
+index e10b0d20c4a7..491ad8609734 100644
 --- a/drivers/nvme/host/pci.c
 +++ b/drivers/nvme/host/pci.c
-@@ -1885,8 +1885,9 @@ static void nvme_free_host_mem(struct nvme_dev *dev)
+@@ -1798,8 +1798,9 @@ static void nvme_free_host_mem(struct nvme_dev *dev)
  		struct nvme_host_mem_buf_desc *desc = &dev->host_mem_descs[i];
  		size_t size = le32_to_cpu(desc->size) * dev->ctrl.page_size;
  
@@ -29,7 +30,7 @@ index cc65fa8a537b..efe46f518022 100644
  	}
  
  	kfree(dev->host_mem_desc_bufs);
-@@ -1952,8 +1953,9 @@ out_free_bufs:
+@@ -1865,8 +1866,9 @@ static int __nvme_alloc_host_mem(struct nvme_dev *dev, u64 preferred,
  	while (--i >= 0) {
  		size_t size = le32_to_cpu(descs[i].size) * dev->ctrl.page_size;
  

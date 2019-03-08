@@ -1,4 +1,4 @@
-From 10970e1b4be9c74fce8ab6e3c34a7d718f063f2c Mon Sep 17 00:00:00 2001
+From 2b67aa4c8cbd5c0a27f9bcdab9cc6a55ac77144c Mon Sep 17 00:00:00 2001
 From: Borislav Petkov <bp@suse.de>
 Date: Tue, 12 Feb 2019 14:28:03 +0100
 Subject: [PATCH] x86/a.out: Clear the dump structure initially
@@ -24,9 +24,10 @@ Cc: Michael Matz <matz@suse.de>
 Cc: x86@kernel.org
 Cc: <stable@vger.kernel.org>
 Link: https://lkml.kernel.org/r/20190202005512.3144-1-robsonde@gmail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/ia32/ia32_aout.c b/arch/x86/ia32/ia32_aout.c
-index f65b78d32f5e..7dbbe9ffda17 100644
+index 8e02b30cf08e..3ebd77770f98 100644
 --- a/arch/x86/ia32/ia32_aout.c
 +++ b/arch/x86/ia32/ia32_aout.c
 @@ -51,7 +51,7 @@ static unsigned long get_dr(int n)

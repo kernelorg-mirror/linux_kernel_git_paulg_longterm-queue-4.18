@@ -1,4 +1,4 @@
-From 4ffcbfac60642f63ae3d80891f573ba7e94a265c Mon Sep 17 00:00:00 2001
+From 218bf093269bdb3e513b51bb87023397eddb4ec0 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Mon, 11 Feb 2019 14:41:22 -0800
 Subject: [PATCH] batman-adv: fix uninit-value in batadv_interface_tx()
@@ -79,9 +79,10 @@ Cc:	Marek Lindner <mareklindner@neomailbox.ch>
 Cc:	Simon Wunderlich <sw@simonwunderlich.de>
 Cc:	Antonio Quartulli <a@unstable.cc>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/batman-adv/soft-interface.c b/net/batman-adv/soft-interface.c
-index b85ca809e509..ffc83bebfe40 100644
+index 3899fa6e201d..a2976adeeedc 100644
 --- a/net/batman-adv/soft-interface.c
 +++ b/net/batman-adv/soft-interface.c
 @@ -227,6 +227,8 @@ static netdev_tx_t batadv_interface_tx(struct sk_buff *skb,

@@ -1,4 +1,4 @@
-From a2fcd5c84f7a7825e028381b10182439067aa90d Mon Sep 17 00:00:00 2001
+From 029c896ad3d1e8cd00bedd8a35298f6c7db07b9e Mon Sep 17 00:00:00 2001
 From: Tina Zhang <tina.zhang@intel.com>
 Date: Wed, 23 Jan 2019 15:28:59 +0800
 Subject: [PATCH] drm/modes: Prevent division by zero htotal
@@ -81,12 +81,13 @@ Cc: Daniel Vetter <daniel@ffwll.ch>
 Cc: stable@vger.kernel.org
 Signed-off-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Link: https://patchwork.freedesktop.org/patch/msgid/1548228539-3061-1-git-send-email-tina.zhang@intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_modes.c b/drivers/gpu/drm/drm_modes.c
-index 24a750436559..f91e02c87fd8 100644
+index c78ca0e84ffd..6416c1f22e5f 100644
 --- a/drivers/gpu/drm/drm_modes.c
 +++ b/drivers/gpu/drm/drm_modes.c
-@@ -758,7 +758,7 @@ int drm_mode_hsync(const struct drm_display_mode *mode)
+@@ -751,7 +751,7 @@ int drm_mode_hsync(const struct drm_display_mode *mode)
  	if (mode->hsync)
  		return mode->hsync;
  

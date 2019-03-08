@@ -1,4 +1,4 @@
-From d88c93f090f708c18195553b352b9f205e65418f Mon Sep 17 00:00:00 2001
+From e1bf3455b16df759f002dee6d7835a8d56dda472 Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Date: Wed, 23 Jan 2019 11:27:02 +0100
 Subject: [PATCH] debugfs: fix debugfs_rename parameter checking
@@ -14,6 +14,7 @@ error.
 
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/debugfs/inode.c b/fs/debugfs/inode.c
 index 13b01351dd1c..41ef452c1fcf 100644

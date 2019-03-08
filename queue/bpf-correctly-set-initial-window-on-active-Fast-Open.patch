@@ -1,4 +1,4 @@
-From 31aa6503a15ba00182ea6dbbf51afb63bf9e851d Mon Sep 17 00:00:00 2001
+From 4e138ce502fdf60ca0845f39a93ee074fb130c9b Mon Sep 17 00:00:00 2001
 From: Yuchung Cheng <ycheng@google.com>
 Date: Tue, 8 Jan 2019 18:12:24 -0800
 Subject: [PATCH] bpf: correctly set initial window on active Fast Open sender
@@ -16,12 +16,13 @@ Signed-off-by: Yuchung Cheng <ycheng@google.com>
 Reviewed-by: Neal Cardwell <ncardwell@google.com>
 Acked-by: Lawrence Brakmo <brakmo@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/filter.c b/net/core/filter.c
-index 447dd1bad31f..2b3b436ef545 100644
+index d7ca58e22e0d..c3ef893df479 100644
 --- a/net/core/filter.c
 +++ b/net/core/filter.c
-@@ -4203,7 +4203,7 @@ BPF_CALL_5(bpf_setsockopt, struct bpf_sock_ops_kern *, bpf_sock,
+@@ -3949,7 +3949,7 @@ BPF_CALL_5(bpf_setsockopt, struct bpf_sock_ops_kern *, bpf_sock,
  			/* Only some options are supported */
  			switch (optname) {
  			case TCP_BPF_IW:

@@ -1,4 +1,4 @@
-From 34c71107ede5c93697f5e12b3edf8320415ea85a Mon Sep 17 00:00:00 2001
+From 932b06b2c2949ca01052fdca7f7315003c746bc7 Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Fri, 25 Jan 2019 22:43:19 +0100
 Subject: [PATCH] net: socket: fix SIOCGIFNAME in compat
@@ -23,6 +23,7 @@ Fixes: 4cf808e7ac32 ("kill dev_ifname32()")
 Reported-by: Robert O'Callahan <robert@ocallahan.org>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/socket.c b/net/socket.c
 index dcc80b5aa756..43966980d32a 100644

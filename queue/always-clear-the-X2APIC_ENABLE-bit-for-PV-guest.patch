@@ -1,4 +1,4 @@
-From 5268c8f39e0efef81af2aaed160272d9eb507beb Mon Sep 17 00:00:00 2001
+From 00301c2114ee5ca2d467ff046ed1a4585050c743 Mon Sep 17 00:00:00 2001
 From: Talons Lee <xin.li@citrix.com>
 Date: Mon, 10 Dec 2018 18:03:00 +0800
 Subject: [PATCH] always clear the X2APIC_ENABLE bit for PV guest
@@ -13,12 +13,13 @@ always clear the X2APIC_ENABLE bit.
 Signed-off-by: Talons Lee <xin.li@citrix.com>
 Reviewed-by: Juergen Gross <jgross@suse.com>
 Signed-off-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/xen/enlighten_pv.c b/arch/x86/xen/enlighten_pv.c
-index 2f6787fc7106..c54a493e139a 100644
+index c5e3f2acc7f0..c3508f1b4b49 100644
 --- a/arch/x86/xen/enlighten_pv.c
 +++ b/arch/x86/xen/enlighten_pv.c
-@@ -898,10 +898,7 @@ static u64 xen_read_msr_safe(unsigned int msr, int *err)
+@@ -876,10 +876,7 @@ static u64 xen_read_msr_safe(unsigned int msr, int *err)
  	val = native_read_msr_safe(msr, err);
  	switch (msr) {
  	case MSR_IA32_APICBASE:

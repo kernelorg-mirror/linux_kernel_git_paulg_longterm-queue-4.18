@@ -1,4 +1,4 @@
-From ff0c129d3b5ecb3df7c8f5e2236582bf745b6c5f Mon Sep 17 00:00:00 2001
+From 1ce0c19d964a169e96d66838a2c36ee2bcdb8f1e Mon Sep 17 00:00:00 2001
 From: Mikulas Patocka <mpatocka@redhat.com>
 Date: Fri, 8 Feb 2019 10:52:07 -0500
 Subject: [PATCH] dm crypt: don't overallocate the integrity tag space
@@ -21,12 +21,13 @@ Cc: stable@vger.kernel.org # 4.12+
 Reported-by: Milan Broz <mbroz@redhat.com>
 Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index 47d4e0d30bf0..dd538e6b2748 100644
+index e977c69fa728..6c66212cc87e 100644
 --- a/drivers/md/dm-crypt.c
 +++ b/drivers/md/dm-crypt.c
-@@ -932,7 +932,7 @@ static int dm_crypt_integrity_io_alloc(struct dm_crypt_io *io, struct bio *bio)
+@@ -935,7 +935,7 @@ static int dm_crypt_integrity_io_alloc(struct dm_crypt_io *io, struct bio *bio)
  	if (IS_ERR(bip))
  		return PTR_ERR(bip);
  

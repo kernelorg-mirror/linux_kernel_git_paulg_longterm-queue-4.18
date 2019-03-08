@@ -1,4 +1,4 @@
-From b6835ea77729e7faf4656ca637ba53f42b8ee3fd Mon Sep 17 00:00:00 2001
+From a3528499daa7cc30987e5561cd058daef96ed3ee Mon Sep 17 00:00:00 2001
 From: Alexey Brodkin <abrodkin@synopsys.com>
 Date: Fri, 8 Feb 2019 13:55:19 +0300
 Subject: [PATCH] ARC: define ARCH_SLAB_MINALIGN = 8
@@ -51,9 +51,10 @@ Signed-off-by: Alexey Brodkin <abrodkin@synopsys.com>
 Cc: <stable@vger.kernel.org> # 4.8+
 Signed-off-by: Vineet Gupta <vgupta@synopsys.com>
 [vgupta: reworked changelog, added dependency on LL64+LLSC]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arc/include/asm/cache.h b/arch/arc/include/asm/cache.h
-index f393b663413e..2ad77fb43639 100644
+index ff7d3232764a..db681cf4959c 100644
 --- a/arch/arc/include/asm/cache.h
 +++ b/arch/arc/include/asm/cache.h
 @@ -52,6 +52,17 @@

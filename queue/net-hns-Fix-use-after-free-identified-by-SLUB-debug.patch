@@ -1,4 +1,4 @@
-From bb989501abcafa0de5f18b0ec0ec459b5b817908 Mon Sep 17 00:00:00 2001
+From 2eb7f64f85a78b00970646b1f4d4d46a23f364f7 Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Fri, 4 Jan 2019 20:18:11 +0800
 Subject: [PATCH] net: hns: Fix use after free identified by SLUB debug
@@ -64,9 +64,10 @@ This patch frees vf_cb after hnae_handle used.
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: Huazhong Tan <tanhuazhong@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_ae_adapt.c b/drivers/net/ethernet/hisilicon/hns/hns_ae_adapt.c
-index ad1779fc410e..a78bfafd212c 100644
+index a185a8be7999..53904f257b19 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_ae_adapt.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_ae_adapt.c
 @@ -147,12 +147,10 @@ static void hns_ae_put_handle(struct hnae_handle *handle)

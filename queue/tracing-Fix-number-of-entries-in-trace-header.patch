@@ -1,4 +1,4 @@
-From 9e7382153f80ba45a0bbcd540fb77d4b15f6e966 Mon Sep 17 00:00:00 2001
+From 0b13901d0beab071ac056df5e31ff0ad5c743234 Mon Sep 17 00:00:00 2001
 From: Quentin Perret <quentin.perret@arm.com>
 Date: Thu, 14 Feb 2019 15:29:50 +0000
 Subject: [PATCH] tracing: Fix number of entries in trace header
@@ -22,12 +22,13 @@ Cc: stable@vger.kernel.org
 Fixes: 441dae8f2f29 ("tracing: Add support for display of tgid in trace output")
 Signed-off-by: Quentin Perret <quentin.perret@arm.com>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index c521b7347482..c4238b441624 100644
+index ddae35127571..2c949996c8aa 100644
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
-@@ -3384,6 +3384,8 @@ static void print_func_help_header_irq(struct trace_buffer *buf, struct seq_file
+@@ -3382,6 +3382,8 @@ static void print_func_help_header_irq(struct trace_buffer *buf, struct seq_file
  	const char tgid_space[] = "          ";
  	const char space[] = "  ";
  

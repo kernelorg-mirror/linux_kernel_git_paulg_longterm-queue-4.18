@@ -1,4 +1,4 @@
-From a3c0f84765bb429ba0fd23de1c57b5e1591c9389 Mon Sep 17 00:00:00 2001
+From 7e96cb14f6fbb504207b50c2f9a1b35f63659d2f Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Mon, 14 May 2018 09:40:24 +0100
 Subject: [PATCH] ARM: spectre-v1: mitigate user accesses
@@ -33,9 +33,10 @@ arm_copy_from_user() code, and NULLing the pointer if out of bounds.
 
 Acked-by: Mark Rutland <mark.rutland@arm.com>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/assembler.h b/arch/arm/include/asm/assembler.h
-index ef1386b1af9b..f0515f60cff5 100644
+index 0cd4dccbae78..b17ee03d280b 100644
 --- a/arch/arm/include/asm/assembler.h
 +++ b/arch/arm/include/asm/assembler.h
 @@ -460,6 +460,10 @@ THUMB(	orr	\reg , \reg , #PSR_T_BIT	)

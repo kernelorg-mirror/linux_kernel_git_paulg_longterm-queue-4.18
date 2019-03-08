@@ -1,4 +1,4 @@
-From b4c3fbe6360178dc2181b7b43b7ae793a192b282 Mon Sep 17 00:00:00 2001
+From cc1008eaf95ecb125df560dbe84913f7f9358e48 Mon Sep 17 00:00:00 2001
 From: Herbert Xu <herbert@gondor.apana.org.au>
 Date: Thu, 14 Feb 2019 22:03:24 +0800
 Subject: [PATCH] mac80211: Use linked list instead of rhashtable walk for mesh
@@ -33,9 +33,10 @@ other, potentially resulting in a double-free.
 Cc: stable@vger.kernel.org
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/mesh.h b/net/mac80211/mesh.h
-index cad6592c52a1..2ec7011a4d07 100644
+index 21526630bf65..e84103b40534 100644
 --- a/net/mac80211/mesh.h
 +++ b/net/mac80211/mesh.h
 @@ -70,6 +70,7 @@ enum mesh_deferred_task_flags {

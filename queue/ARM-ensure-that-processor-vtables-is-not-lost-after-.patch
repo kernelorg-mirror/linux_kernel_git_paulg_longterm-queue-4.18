@@ -1,4 +1,4 @@
-From e7a8dabe92f1c59bb5f992e4d40bb88dbedd9baf Mon Sep 17 00:00:00 2001
+From 1f197c6a588a94aabce5c70db340148f455b61f9 Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Wed, 13 Feb 2019 16:32:22 -0500
 Subject: [PATCH] ARM: ensure that processor vtables is not lost after boot
@@ -21,6 +21,7 @@ Reviewed-by: Julien Thierry <julien.thierry@arm.com>
 Tested-by: Julien Thierry <julien.thierry@arm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 [PG: Use 4.19.24 version of ARM32 spectre series of commits.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mm/proc-macros.S b/arch/arm/mm/proc-macros.S
 index 81d0efb055c6..19516fbc2c55 100644

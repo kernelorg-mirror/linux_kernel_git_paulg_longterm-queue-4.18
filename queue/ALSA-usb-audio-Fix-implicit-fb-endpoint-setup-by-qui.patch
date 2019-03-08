@@ -1,4 +1,4 @@
-From 2bc16b9f3223d049b57202ee702fcb5b9b507019 Mon Sep 17 00:00:00 2001
+From 2c650f94880c44e344ad9a277399eeb83671fdf3 Mon Sep 17 00:00:00 2001
 From: Manuel Reinhardt <manuel.rhdt@gmail.com>
 Date: Thu, 31 Jan 2019 15:32:35 +0100
 Subject: [PATCH] ALSA: usb-audio: Fix implicit fb endpoint setup by quirk
@@ -16,9 +16,10 @@ Fixes: a60945fd08e4 ("ALSA: usb-audio: move implicit fb quirks to separate funct
 Signed-off-by: Manuel Reinhardt <manuel.rhdt@gmail.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/usb/pcm.c b/sound/usb/pcm.c
-index 382847154227..db114f3977e0 100644
+index 160f52c4871b..187cda24117d 100644
 --- a/sound/usb/pcm.c
 +++ b/sound/usb/pcm.c
 @@ -314,6 +314,9 @@ static int search_roland_implicit_fb(struct usb_device *dev, int ifnum,
@@ -31,7 +32,7 @@ index 382847154227..db114f3977e0 100644
  static int set_sync_ep_implicit_fb_quirk(struct snd_usb_substream *subs,
  					 struct usb_device *dev,
  					 struct usb_interface_descriptor *altsd,
-@@ -384,7 +387,7 @@ add_sync_ep:
+@@ -384,7 +387,7 @@ static int set_sync_ep_implicit_fb_quirk(struct snd_usb_substream *subs,
  
  	subs->data_endpoint->sync_master = subs->sync_endpoint;
  

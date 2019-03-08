@@ -1,4 +1,4 @@
-From fe3bd49c7bcf54d3620d76cad797d6bff3f02fbf Mon Sep 17 00:00:00 2001
+From 087d08ac4f959cf1e4a4ecdacb199d6620826d2e Mon Sep 17 00:00:00 2001
 From: Nate Dailey <nate.dailey@stratus.com>
 Date: Thu, 7 Feb 2019 14:19:01 -0500
 Subject: [PATCH] md/raid1: don't clear bitmap bits on interrupted recovery.
@@ -21,9 +21,10 @@ Reviewed-by: Jack Wang <jinpu.wang@cloud.ionos.com>
 Tested-by: Jack Wang <jinpu.wang@cloud.ionos.com>
 Signed-off-by: Nate Dailey <nate.dailey@stratus.com>
 Signed-off-by: Song Liu <songliubraving@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
-index c9362463d266..47ced6a4dec4 100644
+index c9362463d266..a8e6e6943829 100644
 --- a/drivers/md/raid1.c
 +++ b/drivers/md/raid1.c
 @@ -1865,6 +1865,20 @@ static void end_sync_read(struct bio *bio)

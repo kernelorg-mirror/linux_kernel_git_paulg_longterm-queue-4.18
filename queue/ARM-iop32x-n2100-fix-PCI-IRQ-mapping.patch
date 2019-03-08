@@ -1,4 +1,4 @@
-From db4090920ba2d61a5827a23e441447926a02ffee Mon Sep 17 00:00:00 2001
+From cb6f54491704e84ee80eff568fa072545555e88d Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Fri, 25 Jan 2019 20:10:15 +0000
 Subject: [PATCH] ARM: iop32x/n2100: fix PCI IRQ mapping
@@ -11,6 +11,7 @@ PCI, due to n2100_pci_map_irq() having been discarded during boot.
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Cc: stable@vger.kernel.org # 2.6.18+
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-iop32x/n2100.c b/arch/arm/mach-iop32x/n2100.c
 index 3b73813c6b04..23e8c93515d4 100644

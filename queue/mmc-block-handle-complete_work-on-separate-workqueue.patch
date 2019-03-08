@@ -1,4 +1,4 @@
-From dcf6e2e38a1c7ccbc535de5e1d9b14998847499d Mon Sep 17 00:00:00 2001
+From e0145f7d0966892469e2775a6535d309c747cc4c Mon Sep 17 00:00:00 2001
 From: Zachary Hays <zhays@lexmark.com>
 Date: Thu, 7 Feb 2019 10:03:08 -0500
 Subject: [PATCH] mmc: block: handle complete_work on separate workqueue
@@ -36,12 +36,13 @@ Signed-off-by: Zachary Hays <zhays@lexmark.com>
 Fixes: 81196976ed94 ("mmc: block: Add blk-mq support")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/core/block.c b/drivers/mmc/core/block.c
-index aef1185f383d..14f3fdb8c6bb 100644
+index f6755b86eba2..eee004fb3c3e 100644
 --- a/drivers/mmc/core/block.c
 +++ b/drivers/mmc/core/block.c
-@@ -2112,7 +2112,7 @@ static void mmc_blk_mq_req_done(struct mmc_request *mrq)
+@@ -2114,7 +2114,7 @@ static void mmc_blk_mq_req_done(struct mmc_request *mrq)
  		if (waiting)
  			wake_up(&mq->wait);
  		else
@@ -50,7 +51,7 @@ index aef1185f383d..14f3fdb8c6bb 100644
  
  		return;
  	}
-@@ -2924,6 +2924,13 @@ static int mmc_blk_probe(struct mmc_card *card)
+@@ -2928,6 +2928,13 @@ static int mmc_blk_probe(struct mmc_card *card)
  
  	mmc_fixup_device(card, mmc_blk_fixups);
  
@@ -64,7 +65,7 @@ index aef1185f383d..14f3fdb8c6bb 100644
  	md = mmc_blk_alloc(card);
  	if (IS_ERR(md))
  		return PTR_ERR(md);
-@@ -2987,6 +2994,7 @@ static void mmc_blk_remove(struct mmc_card *card)
+@@ -2991,6 +2998,7 @@ static void mmc_blk_remove(struct mmc_card *card)
  	pm_runtime_put_noidle(&card->dev);
  	mmc_blk_remove_req(md);
  	dev_set_drvdata(&card->dev, NULL);

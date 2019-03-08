@@ -1,4 +1,4 @@
-From 10f4e765879e514e1ce7f52ed26603047af196e2 Mon Sep 17 00:00:00 2001
+From 021edcf1e88730bc9262ac2f21f5a644d337bf7e Mon Sep 17 00:00:00 2001
 From: wenxu <wenxu@ucloud.cn>
 Date: Thu, 10 Jan 2019 14:51:35 +0800
 Subject: [PATCH] netfilter: nft_flow_offload: fix interaction with vrf slave
@@ -30,9 +30,10 @@ After this patch, the following example works fine:
 
 Signed-off-by: wenxu <wenxu@ucloud.cn>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
-index 7d5cda7ce32a..3e370cb36263 100644
+index ba9fa4592f2b..07d9e1e3f6bf 100644
 --- a/include/net/netfilter/nf_flow_table.h
 +++ b/include/net/netfilter/nf_flow_table.h
 @@ -84,7 +84,6 @@ struct flow_offload {
@@ -44,7 +45,7 @@ index 7d5cda7ce32a..3e370cb36263 100644
  };
  
 diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
-index fa0844e2a68d..c0c72ae9df42 100644
+index eb0d1658ac05..870d7c8e1cc8 100644
 --- a/net/netfilter/nf_flow_table_core.c
 +++ b/net/netfilter/nf_flow_table_core.c
 @@ -28,6 +28,7 @@ flow_offload_fill_dir(struct flow_offload *flow, struct nf_conn *ct,
@@ -67,7 +68,7 @@ index fa0844e2a68d..c0c72ae9df42 100644
  }
  
 diff --git a/net/netfilter/nft_flow_offload.c b/net/netfilter/nft_flow_offload.c
-index ccdb8f5ababb..188c6bbf4e16 100644
+index e0c04851a349..4d7cf943fff2 100644
 --- a/net/netfilter/nft_flow_offload.c
 +++ b/net/netfilter/nft_flow_offload.c
 @@ -30,9 +30,11 @@ static int nft_flow_route(const struct nft_pktinfo *pkt,

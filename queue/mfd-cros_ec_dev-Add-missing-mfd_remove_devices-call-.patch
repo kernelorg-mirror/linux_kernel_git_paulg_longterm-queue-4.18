@@ -1,4 +1,4 @@
-From 18e294ddafaeb80a1e2e10c9bd750a6cb8388d5b Mon Sep 17 00:00:00 2001
+From 37644149cb091d460bdf56d0b04f43a0cf5a370a Mon Sep 17 00:00:00 2001
 From: Enric Balletbo i Serra <enric.balletbo@collabora.com>
 Date: Mon, 10 Dec 2018 19:00:02 +0100
 Subject: [PATCH] mfd: cros_ec_dev: Add missing mfd_remove_devices() call in
@@ -13,12 +13,13 @@ devices.
 Fixes: 5e0115581bbc ("cros_ec: Move cros_ec_dev module to drivers/mfd")
 Signed-off-by: Enric Balletbo i Serra <enric.balletbo@collabora.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mfd/cros_ec_dev.c b/drivers/mfd/cros_ec_dev.c
-index 8f9d6964173e..ff788d3e6d5f 100644
+index f257b53b6927..25a7d867b15b 100644
 --- a/drivers/mfd/cros_ec_dev.c
 +++ b/drivers/mfd/cros_ec_dev.c
-@@ -493,6 +493,7 @@ static int ec_device_remove(struct platform_device *pdev)
+@@ -466,6 +466,7 @@ static int ec_device_remove(struct platform_device *pdev)
  
  	cros_ec_debugfs_remove(ec);
  

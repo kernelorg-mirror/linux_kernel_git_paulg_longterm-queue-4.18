@@ -1,4 +1,4 @@
-From ff4f2eb286f6036d1a08d57f719be9ca5a465133 Mon Sep 17 00:00:00 2001
+From 5f427473b971984a732989d0f285aa6495c08df3 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Thu, 20 Dec 2018 19:13:07 +0100
 Subject: [PATCH] udlfb: fix some inconsistent NULL checking
@@ -20,6 +20,7 @@ Cc: Colin Ian King <colin.king@canonical.com>
 Cc: Wen Yang <wen.yang99@zte.com.cn>
 [b.zolnierkie: added "Fixes:" tag]
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/udlfb.c b/drivers/video/fbdev/udlfb.c
 index 44fd8572a76c..80186b3ecfe6 100644

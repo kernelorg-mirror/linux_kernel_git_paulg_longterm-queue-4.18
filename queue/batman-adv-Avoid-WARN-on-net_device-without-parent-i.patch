@@ -1,4 +1,4 @@
-From 955d3411a17f590364238bd0d3329b61f20c1cd2 Mon Sep 17 00:00:00 2001
+From d6aee91e41f9c54e9bcf5d71fe4ddb5d27780955 Mon Sep 17 00:00:00 2001
 From: Sven Eckelmann <sven@narfation.org>
 Date: Sun, 30 Dec 2018 12:46:01 +0100
 Subject: [PATCH] batman-adv: Avoid WARN on net_device without parent in netns
@@ -20,9 +20,10 @@ Reported-by: syzbot+c764de0fcfadca9a8595@syzkaller.appspotmail.com
 Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/batman-adv/hard-interface.c b/net/batman-adv/hard-interface.c
-index 508f4416dfc9..415d494cbe22 100644
+index 2f0d42f2f913..08690d06b7be 100644
 --- a/net/batman-adv/hard-interface.c
 +++ b/net/batman-adv/hard-interface.c
 @@ -20,7 +20,6 @@

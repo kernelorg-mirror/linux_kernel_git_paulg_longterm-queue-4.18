@@ -1,4 +1,4 @@
-From 450d007d199e632a1a4c4b91302deacd7d56815f Mon Sep 17 00:00:00 2001
+From 37af0f8642bb68df25b093f7a6b8f2bde063c239 Mon Sep 17 00:00:00 2001
 From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 Date: Thu, 14 Feb 2019 23:46:19 +0100
 Subject: [PATCH] gpu: drm: radeon: Set DPM_FLAG_NEVER_SKIP when enabling
@@ -32,6 +32,7 @@ Tested-by: Ярослав Семченко <ukrkyi@gmail.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/radeon/radeon_kms.c b/drivers/gpu/drm/radeon/radeon_kms.c
 index dec1e081f529..6a8fb6fd183c 100644

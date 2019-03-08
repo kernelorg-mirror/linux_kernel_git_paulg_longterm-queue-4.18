@@ -1,4 +1,4 @@
-From ba56e12ba306a373d146a96025ffbfc83e788fd2 Mon Sep 17 00:00:00 2001
+From d2d2b3d10b3281273ff731f28200c34384ec7268 Mon Sep 17 00:00:00 2001
 From: Thomas Hellstrom <thellstrom@vmware.com>
 Date: Mon, 28 Jan 2019 10:31:33 +0100
 Subject: [PATCH] drm/vmwgfx: Fix setting of dma masks
@@ -12,6 +12,7 @@ Cc: <stable@vger.kernel.org>
 Fixes: 0d00c488f3de: ("drm/vmwgfx: Fix the driver for large dma addresses")
 Signed-off-by: Thomas Hellstrom <thellstrom@vmware.com>
 Reviewed-by: Deepak Rawat <drawat@vmware.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
 index 09cc721160c4..80684673d115 100644

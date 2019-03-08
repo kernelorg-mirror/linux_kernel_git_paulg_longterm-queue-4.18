@@ -1,4 +1,4 @@
-From 37ac39bdddc528c998a9f36db36937de923fdf2a Mon Sep 17 00:00:00 2001
+From c354a09654ecc140de7a4f4e20bd5b9c52495098 Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Fri, 25 Jan 2019 22:43:18 +0100
 Subject: [PATCH] Revert "kill dev_ifsioc()"
@@ -22,12 +22,13 @@ Cc: stable@vger.kernel.org
 Fixes: bf4405737f9f ("kill dev_ifsioc()")
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/socket.c b/net/socket.c
-index 63b53af7379b..fbf80f9fb057 100644
+index a39202217cbb..dcc80b5aa756 100644
 --- a/net/socket.c
 +++ b/net/socket.c
-@@ -2990,6 +2990,53 @@ static int compat_ifr_data_ioctl(struct net *net, unsigned int cmd,
+@@ -2974,6 +2974,53 @@ static int compat_ifr_data_ioctl(struct net *net, unsigned int cmd,
  	return dev_ioctl(net, cmd, &ifreq, NULL);
  }
  
@@ -81,7 +82,7 @@ index 63b53af7379b..fbf80f9fb057 100644
  static int compat_sioc_ifmap(struct net *net, unsigned int cmd,
  			struct compat_ifreq __user *uifr32)
  {
-@@ -3209,6 +3256,8 @@ static int compat_sock_ioctl_trans(struct file *file, struct socket *sock,
+@@ -3193,6 +3240,8 @@ static int compat_sock_ioctl_trans(struct file *file, struct socket *sock,
  	case SIOCGMIIPHY:
  	case SIOCGMIIREG:
  	case SIOCSMIIREG:

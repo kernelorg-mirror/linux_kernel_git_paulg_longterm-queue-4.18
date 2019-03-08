@@ -1,4 +1,4 @@
-From e3e1b2a20ad3773311ce626e682b4cc04b589e85 Mon Sep 17 00:00:00 2001
+From 997949f60b2d1302098173b98197df9e7ee96f65 Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Wed, 13 Feb 2019 16:32:17 -0500
 Subject: [PATCH] ARM: make lookup_processor_type() non-__init
@@ -15,6 +15,7 @@ Reviewed-by: Julien Thierry <julien.thierry@arm.com>
 Tested-by: Julien Thierry <julien.thierry@arm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 [PG: Use 4.19.24 version of ARM32 spectre series of commits.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/kernel/head-common.S b/arch/arm/kernel/head-common.S
 index 6e0375e7db05..997b02302c31 100644

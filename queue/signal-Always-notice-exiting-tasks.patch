@@ -1,4 +1,4 @@
-From 35634ffa1751b6efd8cf75010b509dcb0263e29b Mon Sep 17 00:00:00 2001
+From 3ee71a8e76675298b92e3ff18b69234428059769 Mon Sep 17 00:00:00 2001
 From: "Eric W. Biederman" <ebiederm@xmission.com>
 Date: Wed, 6 Feb 2019 18:39:40 -0600
 Subject: [PATCH] signal: Always notice exiting tasks
@@ -33,12 +33,13 @@ Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Ref: ebf5ebe31d2c ("[PATCH] signal-fixes-2.5.59-A4")
 History Tree: https://git.kernel.org/pub/scm/linux/kernel/git/tglx/history.git
 Signed-off-by: "Eric W. Biederman" <ebiederm@xmission.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/signal.c b/kernel/signal.c
-index 9ca8e5278c8e..5424cb0006bc 100644
+index dce9859f6547..19deefb1d12b 100644
 --- a/kernel/signal.c
 +++ b/kernel/signal.c
-@@ -2393,6 +2393,11 @@ relock:
+@@ -2345,6 +2345,11 @@ int get_signal(struct ksignal *ksig)
  		goto relock;
  	}
  
@@ -50,7 +51,7 @@ index 9ca8e5278c8e..5424cb0006bc 100644
  	for (;;) {
  		struct k_sigaction *ka;
  
-@@ -2488,6 +2493,7 @@ relock:
+@@ -2440,6 +2445,7 @@ int get_signal(struct ksignal *ksig)
  			continue;
  		}
  

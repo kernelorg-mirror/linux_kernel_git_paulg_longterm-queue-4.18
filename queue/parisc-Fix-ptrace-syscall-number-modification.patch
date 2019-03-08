@@ -1,4 +1,4 @@
-From b7dc5a071ddf69c0350396b203cba32fe5bab510 Mon Sep 17 00:00:00 2001
+From 01fa9d87299a68ff2b9388a127d3b4ac73fec204 Mon Sep 17 00:00:00 2001
 From: "Dmitry V. Levin" <ldv@altlinux.org>
 Date: Sat, 16 Feb 2019 16:10:39 +0300
 Subject: [PATCH] parisc: Fix ptrace syscall number modification
@@ -34,9 +34,10 @@ Cc: stable@vger.kernel.org # v4.5+
 Signed-off-by: Dmitry V. Levin <ldv@altlinux.org>
 Tested-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/parisc/kernel/ptrace.c b/arch/parisc/kernel/ptrace.c
-index 2582df1c529b..0964c236e3e5 100644
+index 7aa1d4d0d444..9ea534d67615 100644
 --- a/arch/parisc/kernel/ptrace.c
 +++ b/arch/parisc/kernel/ptrace.c
 @@ -308,15 +308,29 @@ long compat_arch_ptrace(struct task_struct *child, compat_long_t request,

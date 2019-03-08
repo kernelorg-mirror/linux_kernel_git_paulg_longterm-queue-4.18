@@ -1,4 +1,4 @@
-From 8a7493e58ad688eb23b81e45461c5d314f4402f1 Mon Sep 17 00:00:00 2001
+From b47ba43dcbb41496caa76601e5f33c7aba0b547f Mon Sep 17 00:00:00 2001
 From: Jose Abreu <jose.abreu@synopsys.com>
 Date: Mon, 18 Feb 2019 14:35:03 +0100
 Subject: [PATCH] net: stmmac: Fix a race in EEE enable callback
@@ -19,12 +19,13 @@ Cc: David S. Miller <davem@davemloft.net>
 Cc: Giuseppe Cavallaro <peppe.cavallaro@st.com>
 Cc: Alexandre Torgue <alexandre.torgue@st.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_ethtool.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_ethtool.c
-index 5d85742a2be0..3c749c327cbd 100644
+index 5710864fa809..9caf79ba5ef1 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_ethtool.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_ethtool.c
-@@ -696,25 +696,27 @@ static int stmmac_ethtool_op_set_eee(struct net_device *dev,
+@@ -692,25 +692,27 @@ static int stmmac_ethtool_op_set_eee(struct net_device *dev,
  				     struct ethtool_eee *edata)
  {
  	struct stmmac_priv *priv = netdev_priv(dev);

@@ -1,4 +1,4 @@
-From 63530aba7826a0f8e129874df9c4d264f9db3f9e Mon Sep 17 00:00:00 2001
+From c2b92f896405c74357d229db9d3f6da10e8eeeae Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Tue, 22 Jan 2019 10:40:59 -0800
 Subject: [PATCH] ax25: fix possible use-after-free
@@ -130,6 +130,7 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Cc: Ralf Baechle <ralf@linux-mips.org>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/ax25.h b/include/net/ax25.h
 index 3f9aea8087e3..8b7eb46ad72d 100644
@@ -155,7 +156,7 @@ index 3f9aea8087e3..8b7eb46ad72d 100644
  {
  	if (refcount_dec_and_test(&ax25_rt->refcount))
 diff --git a/net/ax25/ax25_ip.c b/net/ax25/ax25_ip.c
-index 70417e9b932d..314bbc8010fb 100644
+index 183b1c583d56..dd526c91363d 100644
 --- a/net/ax25/ax25_ip.c
 +++ b/net/ax25/ax25_ip.c
 @@ -114,6 +114,7 @@ netdev_tx_t ax25_ip_xmit(struct sk_buff *skb)

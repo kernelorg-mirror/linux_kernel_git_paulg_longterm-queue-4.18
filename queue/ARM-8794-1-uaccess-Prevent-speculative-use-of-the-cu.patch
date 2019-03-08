@@ -1,4 +1,4 @@
-From 39b282ade6d042424d06abb19013a4f9f62deb73 Mon Sep 17 00:00:00 2001
+From 6796296ee300952dbaa4ad13d3a269140e7be511 Mon Sep 17 00:00:00 2001
 From: Julien Thierry <julien.thierry@arm.com>
 Date: Wed, 13 Feb 2019 16:32:12 -0500
 Subject: [PATCH] ARM: 8794/1: uaccess: Prevent speculative use of the current
@@ -23,9 +23,10 @@ Signed-off-by: David A. Long <dave.long@linaro.org>
 Reviewed-by: Julien Thierry <julien.thierry@arm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 [PG: Use 4.19.24 version of ARM32 spectre series of commits.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/uaccess.h b/arch/arm/include/asm/uaccess.h
-index 5451e1f05a19..d65ef85fc617 100644
+index 3d614e90c19f..c49adb42d3c7 100644
 --- a/arch/arm/include/asm/uaccess.h
 +++ b/arch/arm/include/asm/uaccess.h
 @@ -69,6 +69,14 @@ extern int __put_user_bad(void);

@@ -1,4 +1,4 @@
-From 118780066e30c34de3d9349710b51780bfa0ba83 Mon Sep 17 00:00:00 2001
+From 0c9886bd9699caff882d3efc7c42ba2c09ac4b28 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Wed, 12 Sep 2018 12:58:43 +0200
 Subject: [PATCH] drm/nouveau: Don't disable polling in fallback mode
@@ -16,6 +16,7 @@ Reported-by: Thomas Blume <thomas.blume@suse.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Reviewed-by: Martin Peres <martin.peres@free.fr>
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/therm/base.c b/drivers/gpu/drm/nouveau/nvkm/subdev/therm/base.c
 index 3695cde669f8..07914e36939e 100644

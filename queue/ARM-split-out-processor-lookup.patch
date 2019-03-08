@@ -1,4 +1,4 @@
-From 8a4cf73fed230059bf6adbde4793c01ba2d41f53 Mon Sep 17 00:00:00 2001
+From 3ad10668311bf35e8e97fb35009ced06761dc1e8 Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Wed, 13 Feb 2019 16:32:18 -0500
 Subject: [PATCH] ARM: split out processor lookup
@@ -16,6 +16,7 @@ Reviewed-by: Julien Thierry <julien.thierry@arm.com>
 Tested-by: Julien Thierry <julien.thierry@arm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 [PG: Use 4.19.24 version of ARM32 spectre series of commits.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/cputype.h b/arch/arm/include/asm/cputype.h
 index 0d289240b6ca..775cac3c02bb 100644
@@ -30,7 +31,7 @@ index 0d289240b6ca..775cac3c02bb 100644
  #ifdef CONFIG_CPU_CP15
  #define read_cpuid(reg)							\
 diff --git a/arch/arm/kernel/setup.c b/arch/arm/kernel/setup.c
-index 4c249cb261f3..8fd7baa158a4 100644
+index 35ca494c028c..2b1371055455 100644
 --- a/arch/arm/kernel/setup.c
 +++ b/arch/arm/kernel/setup.c
 @@ -667,22 +667,29 @@ static void __init smp_build_mpidr_hash(void)

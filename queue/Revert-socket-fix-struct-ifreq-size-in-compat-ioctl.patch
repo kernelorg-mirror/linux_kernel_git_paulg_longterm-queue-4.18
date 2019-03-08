@@ -1,4 +1,4 @@
-From 6735e22dddee7589bddb52b80024b2c3e6c74148 Mon Sep 17 00:00:00 2001
+From 2dfa5a4bd3befd2d47e43fc45fa0a0d2b87e5b26 Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Fri, 25 Jan 2019 22:43:17 +0100
 Subject: [PATCH] Revert "socket: fix struct ifreq size in compat ioctl"
@@ -16,6 +16,7 @@ Cc: stable@vger.kernel.org
 Fixes: 1cebf8f143c2 ("socket: fix struct ifreq size in compat ioctl")
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/socket.c b/net/socket.c
 index fcb18a7ed14b..a39202217cbb 100644

@@ -1,4 +1,4 @@
-From 8838555089f0345b87f4277fe5a8dd647dc65589 Mon Sep 17 00:00:00 2001
+From 5403619dba409ec5104e9d4558fa89037deeda15 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Wed, 17 Oct 2018 10:13:23 -0700
 Subject: [PATCH] mfd: twl-core: Fix section annotations on
@@ -22,6 +22,7 @@ there is no more mismatch.
 
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mfd/twl-core.c b/drivers/mfd/twl-core.c
 index 4be3d239da9e..299016bc46d9 100644

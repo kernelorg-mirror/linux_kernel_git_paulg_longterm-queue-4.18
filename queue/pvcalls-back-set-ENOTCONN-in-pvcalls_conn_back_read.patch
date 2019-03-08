@@ -1,4 +1,4 @@
-From e6587cdbd732eacb4c7ce592ed46f7bbcefb655f Mon Sep 17 00:00:00 2001
+From 90b1ac8eacf820cd1803aadb85025eb2be291411 Mon Sep 17 00:00:00 2001
 From: Stefano Stabellini <sstabellini@kernel.org>
 Date: Fri, 21 Dec 2018 15:06:33 -0800
 Subject: [PATCH] pvcalls-back: set -ENOTCONN in pvcalls_conn_back_read
@@ -16,9 +16,10 @@ pvcalls_back_ioworker.
 Signed-off-by: Stefano Stabellini <stefanos@xilinx.com>
 Reviewed-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
 Signed-off-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/xen/pvcalls-back.c b/drivers/xen/pvcalls-back.c
-index 2e5d845b5091..71b628774c6f 100644
+index b1092fbefa63..e8b3ff8e7868 100644
 --- a/drivers/xen/pvcalls-back.c
 +++ b/drivers/xen/pvcalls-back.c
 @@ -160,9 +160,10 @@ static void pvcalls_conn_back_read(void *opaque)

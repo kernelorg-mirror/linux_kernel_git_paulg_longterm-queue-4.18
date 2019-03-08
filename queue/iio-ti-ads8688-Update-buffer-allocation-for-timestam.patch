@@ -1,4 +1,4 @@
-From f214ff521fb1f861c8d7f7d0af98b06bf61b3369 Mon Sep 17 00:00:00 2001
+From ab01ec50623c2d280e51bf3e930d885029cc0d5c Mon Sep 17 00:00:00 2001
 From: Dan Murphy <dmurphy@ti.com>
 Date: Fri, 11 Jan 2019 13:57:07 -0600
 Subject: [PATCH] iio: ti-ads8688: Update buffer allocation for timestamps
@@ -13,6 +13,7 @@ Fixes: 2a86487786b5c ("iio: adc: ti-ads8688: add trigger and buffer support")
 Signed-off-by: Dan Murphy <dmurphy@ti.com>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/adc/ti-ads8688.c b/drivers/iio/adc/ti-ads8688.c
 index 184d686ebd99..8b4568edd5cb 100644

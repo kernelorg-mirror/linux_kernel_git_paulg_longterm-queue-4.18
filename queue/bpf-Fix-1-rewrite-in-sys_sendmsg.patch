@@ -1,4 +1,4 @@
-From e8e36984080b55ac5e57bdb09a5b570f2fc8e963 Mon Sep 17 00:00:00 2001
+From 3af859d8187139d96f88608fe56d230de6b2ce62 Mon Sep 17 00:00:00 2001
 From: Andrey Ignatov <rdna@fb.com>
 Date: Fri, 4 Jan 2019 01:07:07 -0800
 Subject: [PATCH] bpf: Fix [::] -> [::1] rewrite in sys_sendmsg
@@ -28,12 +28,13 @@ Fixes: 1cedee13d25a ("bpf: Hooks for sys_sendmsg")
 Reported-by: Nitin Rawat <nitin.rawat@intel.com>
 Signed-off-by: Andrey Ignatov <rdna@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/udp.c b/net/ipv6/udp.c
-index 9cbf363172bd..7c3505006f8e 100644
+index c32c6efa718d..8e9e82ddc8af 100644
 --- a/net/ipv6/udp.c
 +++ b/net/ipv6/udp.c
-@@ -1390,10 +1390,7 @@ do_udp_sendmsg:
+@@ -1321,10 +1321,7 @@ int udpv6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
  	ipc6.opt = opt;
  
  	fl6.flowi6_proto = sk->sk_protocol;
@@ -45,7 +46,7 @@ index 9cbf363172bd..7c3505006f8e 100644
  	if (ipv6_addr_any(&fl6.saddr) && !ipv6_addr_any(&np->saddr))
  		fl6.saddr = np->saddr;
  	fl6.fl6_sport = inet->inet_sport;
-@@ -1421,6 +1418,9 @@ do_udp_sendmsg:
+@@ -1352,6 +1349,9 @@ int udpv6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
  		}
  	}
  

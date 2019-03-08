@@ -1,4 +1,4 @@
-From d0243693fbf6fbd48b4efb2ba7210765983b03e3 Mon Sep 17 00:00:00 2001
+From d1f38237387c31a95b549f97831275d4f0648211 Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Tue, 15 Jan 2019 10:09:38 -0800
 Subject: [PATCH] ARM: OMAP5+: Fix inverted nirq pin interrupts with
@@ -54,9 +54,10 @@ Cc: Thierry Reding <treding@nvidia.com>
 Cc: stable@vger.kernel.org # v4.17+
 Reported-by: Belisko Marek <marek.belisko@gmail.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/omap5-board-common.dtsi b/arch/arm/boot/dts/omap5-board-common.dtsi
-index bc853ebeda22..61a06f6add3c 100644
+index 3b2244560c28..7ee24bf2ce66 100644
 --- a/arch/arm/boot/dts/omap5-board-common.dtsi
 +++ b/arch/arm/boot/dts/omap5-board-common.dtsi
 @@ -317,7 +317,8 @@

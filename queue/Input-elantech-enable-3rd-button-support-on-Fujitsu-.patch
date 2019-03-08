@@ -1,4 +1,4 @@
-From e8b22d0a329f0fb5c7ef95406872d268f01ee3b1 Mon Sep 17 00:00:00 2001
+From c0cfd5f75656dd5a3c97c59afb2b8da4348d6996 Mon Sep 17 00:00:00 2001
 From: Matti Kurkela <Matti.Kurkela@iki.fi>
 Date: Thu, 7 Feb 2019 23:49:23 -0800
 Subject: [PATCH] Input: elantech - enable 3rd button support on Fujitsu
@@ -18,9 +18,10 @@ H780 models.
 Signed-off-by: Matti Kurkela <Matti.Kurkela@iki.fi>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/elantech.c b/drivers/input/mouse/elantech.c
-index 9fe075c137dc..a7f8b1614559 100644
+index c7e5d232e21b..21eab939558c 100644
 --- a/drivers/input/mouse/elantech.c
 +++ b/drivers/input/mouse/elantech.c
 @@ -1119,6 +1119,8 @@ static int elantech_get_resolution_v4(struct psmouse *psmouse,

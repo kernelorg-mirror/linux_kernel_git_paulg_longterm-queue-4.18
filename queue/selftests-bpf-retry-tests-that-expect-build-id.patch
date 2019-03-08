@@ -1,4 +1,4 @@
-From f67ad87ab3120e82845521b18a2b99273a340308 Mon Sep 17 00:00:00 2001
+From b6926e86686f0957f3560be39e9396eb3d45e2e5 Mon Sep 17 00:00:00 2001
 From: Stanislav Fomichev <sdf@google.com>
 Date: Wed, 16 Jan 2019 14:03:17 -0800
 Subject: [PATCH] selftests/bpf: retry tests that expect build-id
@@ -18,12 +18,13 @@ Fixes: 13790d1cc72c ("bpf: add selftest for stackmap with build_id in NMI contex
 Acked-by: Song Liu <songliubraving@fb.com>
 Signed-off-by: Stanislav Fomichev <sdf@google.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/bpf/test_progs.c b/tools/testing/selftests/bpf/test_progs.c
-index 126fc624290d..25f0083a9b2e 100644
+index d029cad08cbd..89f8b0dae7ef 100644
 --- a/tools/testing/selftests/bpf/test_progs.c
 +++ b/tools/testing/selftests/bpf/test_progs.c
-@@ -1188,7 +1188,9 @@ static void test_stacktrace_build_id(void)
+@@ -1136,7 +1136,9 @@ static void test_stacktrace_build_id(void)
  	int i, j;
  	struct bpf_stack_build_id id_offs[PERF_MAX_STACK_DEPTH];
  	int build_id_matches = 0;
@@ -33,7 +34,7 @@ index 126fc624290d..25f0083a9b2e 100644
  	err = bpf_prog_load(file, BPF_PROG_TYPE_TRACEPOINT, &obj, &prog_fd);
  	if (CHECK(err, "prog_load", "err %d errno %d\n", err, errno))
  		goto out;
-@@ -1301,6 +1303,19 @@ static void test_stacktrace_build_id(void)
+@@ -1249,6 +1251,19 @@ static void test_stacktrace_build_id(void)
  		previous_key = key;
  	} while (bpf_map_get_next_key(stackmap_fd, &previous_key, &key) == 0);
  
@@ -53,7 +54,7 @@ index 126fc624290d..25f0083a9b2e 100644
  	if (CHECK(build_id_matches < 1, "build id match",
  		  "Didn't find expected build ID from the map\n"))
  		goto disable_pmu;
-@@ -1341,7 +1356,9 @@ static void test_stacktrace_build_id_nmi(void)
+@@ -1289,7 +1304,9 @@ static void test_stacktrace_build_id_nmi(void)
  	int i, j;
  	struct bpf_stack_build_id id_offs[PERF_MAX_STACK_DEPTH];
  	int build_id_matches = 0;
@@ -63,7 +64,7 @@ index 126fc624290d..25f0083a9b2e 100644
  	err = bpf_prog_load(file, BPF_PROG_TYPE_PERF_EVENT, &obj, &prog_fd);
  	if (CHECK(err, "prog_load", "err %d errno %d\n", err, errno))
  		return;
-@@ -1436,6 +1453,19 @@ static void test_stacktrace_build_id_nmi(void)
+@@ -1384,6 +1401,19 @@ static void test_stacktrace_build_id_nmi(void)
  		previous_key = key;
  	} while (bpf_map_get_next_key(stackmap_fd, &previous_key, &key) == 0);
  

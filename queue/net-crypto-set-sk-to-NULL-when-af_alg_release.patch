@@ -1,4 +1,4 @@
-From 9060cb719e61b685ec0102574e10337fa5f445ea Mon Sep 17 00:00:00 2001
+From 0faf3bef94c471bb1d91c23d6446e37d4e129a9c Mon Sep 17 00:00:00 2001
 From: Mao Wenan <maowenan@huawei.com>
 Date: Mon, 18 Feb 2019 10:44:44 +0800
 Subject: [PATCH] net: crypto set sk to NULL when af_alg_release.
@@ -98,9 +98,10 @@ fchownat(r4, &(0x7f00000000c0)='\x00', 0x0, 0x0, 0x1000)
 Fixes: 6d8c50dcb029 ("socket: close race condition between sock_close() and sockfs_setattr()")
 Signed-off-by: Mao Wenan <maowenan@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/af_alg.c b/crypto/af_alg.c
-index 17eb09d222ff..ec78a04eb136 100644
+index c166f424871c..1c713507fe3e 100644
 --- a/crypto/af_alg.c
 +++ b/crypto/af_alg.c
 @@ -122,8 +122,10 @@ static void alg_do_release(const struct af_alg_type *type, void *private)

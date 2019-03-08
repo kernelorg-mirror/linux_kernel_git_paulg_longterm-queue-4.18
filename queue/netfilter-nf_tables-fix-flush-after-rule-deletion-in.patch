@@ -1,4 +1,4 @@
-From 23b7ca4f745f21c2b9cfcb67fdd33733b3ae7e66 Mon Sep 17 00:00:00 2001
+From 9fa706edc6779341f29ac140af93ff9d0fdfcb91 Mon Sep 17 00:00:00 2001
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 Date: Fri, 15 Feb 2019 12:50:24 +0100
 Subject: [PATCH] netfilter: nf_tables: fix flush after rule deletion in the
@@ -14,12 +14,13 @@ Fixes: cf9dc09d0949 ("netfilter: nf_tables: fix missing rules flushing per table
 Reported-by: Phil Sutter <phil@nwl.cc>
 Acked-by: Phil Sutter <phil@nwl.cc>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index 5a92f23f179f..4893f248dfdc 100644
+index 9e2abcfe2bee..3b6c1c7bdc6e 100644
 --- a/net/netfilter/nf_tables_api.c
 +++ b/net/netfilter/nf_tables_api.c
-@@ -313,6 +313,9 @@ static int nft_delrule_by_chain(struct nft_ctx *ctx)
+@@ -290,6 +290,9 @@ static int nft_delrule_by_chain(struct nft_ctx *ctx)
  	int err;
  
  	list_for_each_entry(rule, &ctx->chain->rules, list) {

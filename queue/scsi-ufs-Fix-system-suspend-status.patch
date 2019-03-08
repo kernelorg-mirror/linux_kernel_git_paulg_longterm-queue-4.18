@@ -1,4 +1,4 @@
-From ce9e7bce43526626f7cffe2e657953997870197e Mon Sep 17 00:00:00 2001
+From d06b9cb96cae939fce556e114ad185d489d21ddd Mon Sep 17 00:00:00 2001
 From: Stanley Chu <stanley.chu@mediatek.com>
 Date: Mon, 7 Jan 2019 22:19:34 +0800
 Subject: [PATCH] scsi: ufs: Fix system suspend status
@@ -18,12 +18,13 @@ Simply fix this flag to correct host status logs.
 Signed-off-by: Stanley Chu <stanley.chu@mediatek.com>
 Reviewed-by: Avri Altman <avri.altman@wdc.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
-index 9ba7671b84f8..71334aaf1447 100644
+index 83f71c266c66..200d2797a17e 100644
 --- a/drivers/scsi/ufs/ufshcd.c
 +++ b/drivers/scsi/ufs/ufshcd.c
-@@ -8001,6 +8001,8 @@ out:
+@@ -7746,6 +7746,8 @@ int ufshcd_system_resume(struct ufs_hba *hba)
  	trace_ufshcd_system_resume(dev_name(hba->dev), ret,
  		ktime_to_us(ktime_sub(ktime_get(), start)),
  		hba->curr_dev_pwr_mode, hba->uic_link_state);

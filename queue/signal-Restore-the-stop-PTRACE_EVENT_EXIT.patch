@@ -1,4 +1,4 @@
-From 9767f764747a42733b1f6457607b557a1c3b1df5 Mon Sep 17 00:00:00 2001
+From 60947d5e599b78b00b7ae289fc0e051c1de29252 Mon Sep 17 00:00:00 2001
 From: "Eric W. Biederman" <ebiederm@xmission.com>
 Date: Mon, 11 Feb 2019 23:27:42 -0600
 Subject: [PATCH] signal: Restore the stop PTRACE_EVENT_EXIT
@@ -31,6 +31,7 @@ Reported-by: Ivan Delalande <colona@arista.com>
 Cc: stable@vger.kernel.org
 Fixes: 35634ffa1751 ("signal: Always notice exiting tasks")
 Signed-off-by: "Eric W. Biederman" <ebiederm@xmission.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/signal.c b/kernel/signal.c
 index cd7bbe7a5900..47db2ffabbde 100644

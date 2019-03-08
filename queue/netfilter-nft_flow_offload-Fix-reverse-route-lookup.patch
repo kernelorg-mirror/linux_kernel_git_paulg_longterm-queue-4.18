@@ -1,4 +1,4 @@
-From a799aea0988ea0d1b1f263e996fdad2f6133c680 Mon Sep 17 00:00:00 2001
+From fada8cfc91d9d8f9d9514804171573c477e376a4 Mon Sep 17 00:00:00 2001
 From: wenxu <wenxu@ucloud.cn>
 Date: Wed, 9 Jan 2019 10:40:11 +0800
 Subject: [PATCH] netfilter: nft_flow_offload: Fix reverse route lookup
@@ -23,9 +23,10 @@ that is 10.0.0.7.
 
 Signed-off-by: wenxu <wenxu@ucloud.cn>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nft_flow_offload.c b/net/netfilter/nft_flow_offload.c
-index 974525eb92df..ccdb8f5ababb 100644
+index 5fd4c57c79cc..e0c04851a349 100644
 --- a/net/netfilter/nft_flow_offload.c
 +++ b/net/netfilter/nft_flow_offload.c
 @@ -29,10 +29,10 @@ static int nft_flow_route(const struct nft_pktinfo *pkt,

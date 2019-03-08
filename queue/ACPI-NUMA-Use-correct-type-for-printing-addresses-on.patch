@@ -1,4 +1,4 @@
-From b9ced18acf68dffebe6888c7ec765a2b1db7a039 Mon Sep 17 00:00:00 2001
+From e16f4ca5bf17e8c5690f2ac4ef507496290f4c1c Mon Sep 17 00:00:00 2001
 From: Chao Fan <fanc.fnst@cn.fujitsu.com>
 Date: Wed, 26 Dec 2018 11:34:50 +0800
 Subject: [PATCH] ACPI: NUMA: Use correct type for printing addresses on
@@ -63,12 +63,13 @@ Fix the value type, to get the correct values in the log as follows:
 Signed-off-by: Chao Fan <fanc.fnst@cn.fujitsu.com>
 [ rjw: Subject & changelog ]
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/numa.c b/drivers/acpi/numa.c
-index 274699463b4f..7bbbf8256a41 100644
+index 85167603b9c9..0da58f0bf7e5 100644
 --- a/drivers/acpi/numa.c
 +++ b/drivers/acpi/numa.c
-@@ -146,9 +146,9 @@ acpi_table_print_srat_entry(struct acpi_subtable_header *header)
+@@ -147,9 +147,9 @@ acpi_table_print_srat_entry(struct acpi_subtable_header *header)
  		{
  			struct acpi_srat_mem_affinity *p =
  			    (struct acpi_srat_mem_affinity *)header;

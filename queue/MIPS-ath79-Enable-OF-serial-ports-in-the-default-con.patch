@@ -1,4 +1,4 @@
-From 565dc8a4f55e491935bfb04866068d21784ea9a4 Mon Sep 17 00:00:00 2001
+From 4895ed6de23452d215020f308b64604f9d839bb2 Mon Sep 17 00:00:00 2001
 From: Alban Bedel <albeu@free.fr>
 Date: Mon, 7 Jan 2019 20:45:15 +0100
 Subject: [PATCH] MIPS: ath79: Enable OF serial ports in the default config
@@ -15,12 +15,13 @@ Cc: linux-mips@vger.kernel.org
 Cc: Ralf Baechle <ralf@linux-mips.org>
 Cc: James Hogan <jhogan@kernel.org>
 Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/configs/ath79_defconfig b/arch/mips/configs/ath79_defconfig
-index 4e4ec779f182..6f981af67826 100644
+index 951c4231bdb8..4c47b3fd958b 100644
 --- a/arch/mips/configs/ath79_defconfig
 +++ b/arch/mips/configs/ath79_defconfig
-@@ -66,6 +66,7 @@ CONFIG_SERIAL_8250_CONSOLE=y
+@@ -71,6 +71,7 @@ CONFIG_SERIAL_8250_CONSOLE=y
  # CONFIG_SERIAL_8250_PCI is not set
  CONFIG_SERIAL_8250_NR_UARTS=1
  CONFIG_SERIAL_8250_RUNTIME_UARTS=1

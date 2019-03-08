@@ -1,4 +1,4 @@
-From 72b4a0465f995175a2e22cf4a636bf781f1f28a7 Mon Sep 17 00:00:00 2001
+From 6f34fc91e977730176fc618d3f9fb55c6107b521 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Thu, 20 Dec 2018 11:16:07 +0800
 Subject: [PATCH] scsi: qla4xxx: check return code of
@@ -11,12 +11,13 @@ The return code should be check while qla4xxx_copy_from_fwddb_param fails.
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Acked-by: Manish Rangankar <mrangankar@marvell.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qla4xxx/ql4_os.c b/drivers/scsi/qla4xxx/ql4_os.c
-index 949e186cc5d7..1bc4db6e6d16 100644
+index 0e13349dce57..575445c761b4 100644
 --- a/drivers/scsi/qla4xxx/ql4_os.c
 +++ b/drivers/scsi/qla4xxx/ql4_os.c
-@@ -7232,6 +7232,8 @@ static int qla4xxx_sysfs_ddb_tgt_create(struct scsi_qla_host *ha,
+@@ -7237,6 +7237,8 @@ static int qla4xxx_sysfs_ddb_tgt_create(struct scsi_qla_host *ha,
  
  	rc = qla4xxx_copy_from_fwddb_param(fnode_sess, fnode_conn,
  					   fw_ddb_entry);

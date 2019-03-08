@@ -1,4 +1,4 @@
-From c4a46acf1db3ce547d290c29e55b3476c78dd76c Mon Sep 17 00:00:00 2001
+From ae8cd7c43c9340ac0148fc3862f1dfa1cfb70185 Mon Sep 17 00:00:00 2001
 From: Tomas Winkler <tomas.winkler@intel.com>
 Date: Thu, 24 Jan 2019 14:45:03 +0200
 Subject: [PATCH] samples: mei: use /dev/mei0 instead of /dev/mei
@@ -11,9 +11,10 @@ to support multiple mei devices.
 Cc: <stable@vger.kernel.org> #v4.9+
 Signed-off-by: Tomas Winkler <tomas.winkler@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/samples/mei/mei-amt-version.c b/samples/mei/mei-amt-version.c
-index 33e67bd1dc34..32234481ad7d 100644
+index 57d0d871dcf7..bb9988914a56 100644
 --- a/samples/mei/mei-amt-version.c
 +++ b/samples/mei/mei-amt-version.c
 @@ -117,7 +117,7 @@ static bool mei_init(struct mei *me, const uuid_le *guid,

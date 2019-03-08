@@ -1,4 +1,4 @@
-From 7fdc1adc52d3975740547a78c2df329bb207f15d Mon Sep 17 00:00:00 2001
+From 0e52a135aa8c153ed49cb4b4e2eceb9c42cdf192 Mon Sep 17 00:00:00 2001
 From: Tariq Toukan <tariqt@mellanox.com>
 Date: Thu, 8 Nov 2018 12:06:53 +0200
 Subject: [PATCH] net/mlx5e: Fix wrong (zero) TX drop counter indication for
@@ -11,12 +11,13 @@ per-ring counters. Fix it.
 
 Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
-index 96cc0c6a4014..c9a7081a5329 100644
+index 2b8040a3cdbd..3a60c3b686c5 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
-@@ -179,6 +179,7 @@ static void mlx5e_rep_update_sw_counters(struct mlx5e_priv *priv)
+@@ -144,6 +144,7 @@ static void mlx5e_rep_update_sw_counters(struct mlx5e_priv *priv)
  
  			s->tx_packets		+= sq_stats->packets;
  			s->tx_bytes		+= sq_stats->bytes;

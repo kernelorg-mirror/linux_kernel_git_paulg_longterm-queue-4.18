@@ -1,4 +1,4 @@
-From cb12e595315f7839ddf1a6e22ea4e18d976cb072 Mon Sep 17 00:00:00 2001
+From 848f4302c13712af4641049a0491cd648dc1ac1c Mon Sep 17 00:00:00 2001
 From: Hedi Berriche <hedi.berriche@hpe.com>
 Date: Wed, 13 Feb 2019 19:34:13 +0000
 Subject: [PATCH] x86/platform/UV: Use efi_runtime_lock to serialise BIOS calls
@@ -27,6 +27,7 @@ Cc: Steve Wahl <steve.wahl@hpe.com>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/20190213193413.25560-5-hedi.berriche@hpe.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/uv/bios.h b/arch/x86/include/asm/uv/bios.h
 index e652a7cc6186..3f697a9e3f59 100644

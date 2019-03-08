@@ -1,4 +1,4 @@
-From f672b93e4a0a4947d2e1103ed8780e01e13eadb6 Mon Sep 17 00:00:00 2001
+From 2c0eb3ba202a3f5b861be92fab79df9f3dd112ba Mon Sep 17 00:00:00 2001
 From: Julia Lawall <Julia.Lawall@lip6.fr>
 Date: Sun, 13 Jan 2019 10:44:51 +0100
 Subject: [PATCH] drm/meson: add missing of_node_put
@@ -35,12 +35,13 @@ Signed-off-by: Julia Lawall <Julia.Lawall@lip6.fr>
 Acked-by: Neil Armstrong <narmstrong@baylibre.com>
 Signed-off-by: Neil Armstrong <narmstrong@baylibre.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/1547372691-28324-4-git-send-email-Julia.Lawall@lip6.fr
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
-index 3ee4d4a4ecba..b59c7570f4cb 100644
+index d3443125e661..a593295ecc98 100644
 --- a/drivers/gpu/drm/meson/meson_drv.c
 +++ b/drivers/gpu/drm/meson/meson_drv.c
-@@ -388,8 +388,10 @@ static int meson_probe_remote(struct platform_device *pdev,
+@@ -363,8 +363,10 @@ static int meson_probe_remote(struct platform_device *pdev,
  		remote_node = of_graph_get_remote_port_parent(ep);
  		if (!remote_node ||
  		    remote_node == parent || /* Ignore parent endpoint */
@@ -52,7 +53,7 @@ index 3ee4d4a4ecba..b59c7570f4cb 100644
  
  		count += meson_probe_remote(pdev, match, remote, remote_node);
  
-@@ -408,10 +410,13 @@ static int meson_drv_probe(struct platform_device *pdev)
+@@ -383,10 +385,13 @@ static int meson_drv_probe(struct platform_device *pdev)
  
  	for_each_endpoint_of_node(np, ep) {
  		remote = of_graph_get_remote_port_parent(ep);

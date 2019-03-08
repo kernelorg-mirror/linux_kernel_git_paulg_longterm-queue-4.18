@@ -1,4 +1,4 @@
-From b91d9036883793122cf6575ca4dfbfbdd201a83d Mon Sep 17 00:00:00 2001
+From 5db930363bd1e9a723ec53e90f9074110d41d268 Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Fri, 4 Jan 2019 17:56:16 +0900
 Subject: [PATCH] netfilter: nf_tables: fix leaking object reference count
@@ -33,12 +33,13 @@ removed by 'nft delete counter ip filter c1'.
 Fixes: 8aeff920dcc9 ("netfilter: nf_tables: add stateful object reference to set elements")
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index e3ddd8e95e58..dcea979423bc 100644
+index 1153075e55b0..9e2abcfe2bee 100644
 --- a/net/netfilter/nf_tables_api.c
 +++ b/net/netfilter/nf_tables_api.c
-@@ -4506,6 +4506,8 @@ err6:
+@@ -4380,6 +4380,8 @@ static int nft_add_set_elem(struct nft_ctx *ctx, struct nft_set *set,
  err5:
  	kfree(trans);
  err4:

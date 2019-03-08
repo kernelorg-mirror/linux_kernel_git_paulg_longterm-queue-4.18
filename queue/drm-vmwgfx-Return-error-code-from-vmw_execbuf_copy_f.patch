@@ -1,4 +1,4 @@
-From 728354c005c36eaf44b6e5552372b67e60d17f56 Mon Sep 17 00:00:00 2001
+From 3b9bcefe2f0cb58a9876ab76a92035ae9092fab3 Mon Sep 17 00:00:00 2001
 From: Thomas Hellstrom <thellstrom@vmware.com>
 Date: Thu, 31 Jan 2019 10:55:37 +0100
 Subject: [PATCH] drm/vmwgfx: Return error code from
@@ -18,12 +18,13 @@ Cc: <stable@vger.kernel.org>
 Fixes: ae2a104058e2: ("vmwgfx: Implement fence objects")
 Signed-off-by: Thomas Hellstrom <thellstrom@vmware.com>
 Reviewed-by: Deepak Rawat <drawat@vmware.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-index f2d13a72c05d..88b8178d4687 100644
+index c9d5cc237124..e1bc966c9244 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-@@ -3570,7 +3570,7 @@ int vmw_execbuf_fence_commands(struct drm_file *file_priv,
+@@ -3817,7 +3817,7 @@ int vmw_execbuf_fence_commands(struct drm_file *file_priv,
  		*p_fence = NULL;
  	}
  

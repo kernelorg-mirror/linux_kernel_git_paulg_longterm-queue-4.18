@@ -1,4 +1,4 @@
-From dcca1662727220d18fa351097ddff33f95f516c5 Mon Sep 17 00:00:00 2001
+From 9ff7f47f48f0e318555181ed674d401ba15723db Mon Sep 17 00:00:00 2001
 From: Hongbo Yao <yaohongbo@huawei.com>
 Date: Mon, 7 Jan 2019 10:22:07 +0800
 Subject: [PATCH] nvme-pci: fix out of bounds access in nvme_cqe_pending
@@ -17,12 +17,13 @@ uses its value as an array index, the index will be out of bounds.
 Signed-off-by: Hongbo Yao <yaohongbo@huawei.com>
 [hch: slight coding style update]
 Signed-off-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index f891eb57f263..3f53a2c3042d 100644
+index 491ad8609734..24e294978a94 100644
 --- a/drivers/nvme/host/pci.c
 +++ b/drivers/nvme/host/pci.c
-@@ -1020,9 +1020,11 @@ static void nvme_complete_cqes(struct nvme_queue *nvmeq, u16 start, u16 end)
+@@ -979,9 +979,11 @@ static void nvme_complete_cqes(struct nvme_queue *nvmeq, u16 start, u16 end)
  
  static inline void nvme_update_cq_head(struct nvme_queue *nvmeq)
  {

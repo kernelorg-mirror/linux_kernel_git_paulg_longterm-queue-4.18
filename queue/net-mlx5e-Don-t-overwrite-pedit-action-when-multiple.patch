@@ -1,4 +1,4 @@
-From f2db4647f0115d37c6270d8ae14630bb33d607ab Mon Sep 17 00:00:00 2001
+From 283197a18beaf87ce25a76ec291d8bc40e612d4b Mon Sep 17 00:00:00 2001
 From: Tonghao Zhang <xiangxia.m.yue@gmail.com>
 Date: Mon, 28 Jan 2019 15:28:06 -0800
 Subject: [PATCH] net/mlx5e: Don't overwrite pedit action when multiple pedit
@@ -29,6 +29,7 @@ Signed-off-by: Tonghao Zhang <xiangxia.m.yue@gmail.com>
 Reviewed-by: Or Gerlitz <ogerlitz@mellanox.com>
 Acked-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
 index 679675a9645d..fb1c5a66e67e 100644

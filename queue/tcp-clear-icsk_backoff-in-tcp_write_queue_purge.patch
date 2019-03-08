@@ -1,4 +1,4 @@
-From 04c03114be82194d4a4858d41dba8e286ad1787c Mon Sep 17 00:00:00 2001
+From c4908d819f7d188acb36e5801594db06a81dc0db Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 15 Feb 2019 13:36:20 -0800
 Subject: [PATCH] tcp: clear icsk_backoff in tcp_write_queue_purge()
@@ -22,12 +22,13 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: soukjin bae <soukjin.bae@samsung.com>
 Acked-by: Neal Cardwell <ncardwell@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 2079145a3b7c..cf3c5095c10e 100644
+index 4cd360983993..f8bcbc489421 100644
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c
-@@ -2528,6 +2528,7 @@ void tcp_write_queue_purge(struct sock *sk)
+@@ -2526,6 +2526,7 @@ void tcp_write_queue_purge(struct sock *sk)
  	sk_mem_reclaim(sk);
  	tcp_clear_all_retrans_hints(tcp_sk(sk));
  	tcp_sk(sk)->packets_out = 0;
@@ -35,7 +36,7 @@ index 2079145a3b7c..cf3c5095c10e 100644
  }
  
  int tcp_disconnect(struct sock *sk, int flags)
-@@ -2576,7 +2577,6 @@ int tcp_disconnect(struct sock *sk, int flags)
+@@ -2574,7 +2575,6 @@ int tcp_disconnect(struct sock *sk, int flags)
  	tp->write_seq += tp->max_window + 2;
  	if (tp->write_seq == 0)
  		tp->write_seq = 1;

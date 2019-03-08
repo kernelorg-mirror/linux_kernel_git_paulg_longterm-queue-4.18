@@ -1,4 +1,4 @@
-From 2f66196208c98b3d1b4294edffb2c5a8197be899 Mon Sep 17 00:00:00 2001
+From 09f00764705c923d786dd494a8fbf64d2c6591fb Mon Sep 17 00:00:00 2001
 From: Sudeep Holla <sudeep.holla@arm.com>
 Date: Mon, 7 Jan 2019 18:51:53 +0000
 Subject: [PATCH] cpufreq: check if policy is inactive early in __cpufreq_get()
@@ -48,12 +48,13 @@ __cpufreq_get before attempting to get the current frequency.
 Signed-off-by: Sudeep Holla <sudeep.holla@arm.com>
 Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 7aa3dcad2175..df34a12a388f 100644
+index b0dfd3222013..ab307223b037 100644
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -1530,17 +1530,16 @@ static unsigned int __cpufreq_get(struct cpufreq_policy *policy)
+@@ -1525,17 +1525,16 @@ static unsigned int __cpufreq_get(struct cpufreq_policy *policy)
  {
  	unsigned int ret_freq = 0;
  
@@ -74,7 +75,7 @@ index 7aa3dcad2175..df34a12a388f 100644
  		return ret_freq;
  
  	if (ret_freq && policy->cur &&
-@@ -1569,10 +1568,7 @@ unsigned int cpufreq_get(unsigned int cpu)
+@@ -1564,10 +1563,7 @@ unsigned int cpufreq_get(unsigned int cpu)
  
  	if (policy) {
  		down_read(&policy->rwsem);

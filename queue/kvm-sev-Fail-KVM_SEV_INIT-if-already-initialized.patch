@@ -1,4 +1,4 @@
-From 3f14a89d1132dcae3c8ce6721c6ef51f6e6d9b5f Mon Sep 17 00:00:00 2001
+From 24b363dfa5697269d8f7e7f27a2c59ea98566263 Mon Sep 17 00:00:00 2001
 From: David Rientjes <rientjes@google.com>
 Date: Wed, 2 Jan 2019 12:56:33 -0800
 Subject: [PATCH] kvm: sev: Fail KVM_SEV_INIT if already initialized
@@ -20,12 +20,13 @@ Fixes: 1654efcbc431 ("KVM: SVM: Add KVM_SEV_INIT command")
 Reported-by: Cfir Cohen <cfir@google.com>
 Signed-off-by: David Rientjes <rientjes@google.com>
 Signed-off-by: Radim Krčmář <rkrcmar@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/svm.c b/arch/x86/kvm/svm.c
-index 307e5bddb6d9..a157ca5b6869 100644
+index 8f7d46981f12..dfa7fd27f3f2 100644
 --- a/arch/x86/kvm/svm.c
 +++ b/arch/x86/kvm/svm.c
-@@ -6278,6 +6278,9 @@ static int sev_guest_init(struct kvm *kvm, struct kvm_sev_cmd *argp)
+@@ -6254,6 +6254,9 @@ static int sev_guest_init(struct kvm *kvm, struct kvm_sev_cmd *argp)
  	int asid, ret;
  
  	ret = -EBUSY;

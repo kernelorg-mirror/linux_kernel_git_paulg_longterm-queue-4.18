@@ -1,4 +1,4 @@
-From 2e7bd10e05afb866b5fb13eda25095c35d7a27cc Mon Sep 17 00:00:00 2001
+From ea8f6f07006c194880518b9dac89783c7a5d9931 Mon Sep 17 00:00:00 2001
 From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Date: Thu, 7 Feb 2019 10:54:53 +0200
 Subject: [PATCH] drm/i915: Prevent a race during I915_GEM_MMAP ioctl with WC
@@ -30,12 +30,13 @@ Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@intel.com> #v1
 Link: https://patchwork.freedesktop.org/patch/msgid/20190207085454.10598-1-joonas.lahtinen@linux.intel.com
 (cherry picked from commit 5c4604e757ba9b193b09768d75a7d2105a5b883f)
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/i915_gem.c b/drivers/gpu/drm/i915/i915_gem.c
-index 216f52b744a6..c882ea94172c 100644
+index 4b77325d135a..05f292f9e402 100644
 --- a/drivers/gpu/drm/i915/i915_gem.c
 +++ b/drivers/gpu/drm/i915/i915_gem.c
-@@ -1824,6 +1824,16 @@ i915_gem_sw_finish_ioctl(struct drm_device *dev, void *data,
+@@ -1807,6 +1807,16 @@ i915_gem_sw_finish_ioctl(struct drm_device *dev, void *data,
  	return 0;
  }
  
@@ -52,7 +53,7 @@ index 216f52b744a6..c882ea94172c 100644
  /**
   * i915_gem_mmap_ioctl - Maps the contents of an object, returning the address
   *			 it is mapped to.
-@@ -1882,7 +1892,7 @@ i915_gem_mmap_ioctl(struct drm_device *dev, void *data,
+@@ -1865,7 +1875,7 @@ i915_gem_mmap_ioctl(struct drm_device *dev, void *data,
  			return -EINTR;
  		}
  		vma = find_vma(mm, addr);

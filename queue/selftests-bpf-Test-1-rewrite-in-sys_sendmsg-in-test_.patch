@@ -1,4 +1,4 @@
-From 976b4f3a4646fbf0d189caca25f91f82e4be4b5a Mon Sep 17 00:00:00 2001
+From 68fb34f1f26ecd96808875ad795f3c4cbf8cafe7 Mon Sep 17 00:00:00 2001
 From: Andrey Ignatov <rdna@fb.com>
 Date: Fri, 4 Jan 2019 01:07:08 -0800
 Subject: [PATCH] selftests/bpf: Test [::] -> [::1] rewrite in sys_sendmsg in
@@ -26,12 +26,13 @@ Example of relevant output:
 
 Signed-off-by: Andrey Ignatov <rdna@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/bpf/test_sock_addr.c b/tools/testing/selftests/bpf/test_sock_addr.c
-index 73b7493d4120..d94336cbd8bd 100644
+index a5e76b9219b9..3b9a1ac99dc8 100644
 --- a/tools/testing/selftests/bpf/test_sock_addr.c
 +++ b/tools/testing/selftests/bpf/test_sock_addr.c
-@@ -44,6 +44,7 @@
+@@ -47,6 +47,7 @@
  #define SERV6_V4MAPPED_IP	"::ffff:192.168.0.4"
  #define SRC6_IP			"::1"
  #define SRC6_REWRITE_IP		"::6"
@@ -39,7 +40,7 @@ index 73b7493d4120..d94336cbd8bd 100644
  #define SERV6_PORT		6060
  #define SERV6_REWRITE_PORT	6666
  
-@@ -85,12 +86,14 @@ static int bind4_prog_load(const struct sock_addr_test *test);
+@@ -88,12 +89,14 @@ static int bind4_prog_load(const struct sock_addr_test *test);
  static int bind6_prog_load(const struct sock_addr_test *test);
  static int connect4_prog_load(const struct sock_addr_test *test);
  static int connect6_prog_load(const struct sock_addr_test *test);
@@ -54,7 +55,7 @@ index 73b7493d4120..d94336cbd8bd 100644
  
  static struct sock_addr_test tests[] = {
  	/* bind */
-@@ -463,6 +466,34 @@ static struct sock_addr_test tests[] = {
+@@ -466,6 +469,34 @@ static struct sock_addr_test tests[] = {
  		SYSCALL_ENOTSUPP,
  	},
  	{
@@ -89,7 +90,7 @@ index 73b7493d4120..d94336cbd8bd 100644
  		"sendmsg6: deny call",
  		sendmsg_deny_prog_load,
  		BPF_CGROUP_UDP6_SENDMSG,
-@@ -734,16 +765,27 @@ static int connect6_prog_load(const struct sock_addr_test *test)
+@@ -717,16 +748,27 @@ static int connect6_prog_load(const struct sock_addr_test *test)
  	return load_path(test, CONNECT6_PROG_PATH);
  }
  
@@ -120,7 +121,7 @@ index 73b7493d4120..d94336cbd8bd 100644
  static int sendmsg4_rw_asm_prog_load(const struct sock_addr_test *test)
  {
  	struct sockaddr_in dst4_rw_addr;
-@@ -864,6 +906,11 @@ static int sendmsg6_rw_v4mapped_prog_load(const struct sock_addr_test *test)
+@@ -847,6 +889,11 @@ static int sendmsg6_rw_v4mapped_prog_load(const struct sock_addr_test *test)
  	return sendmsg6_rw_dst_asm_prog_load(test, SERV6_V4MAPPED_IP);
  }
  

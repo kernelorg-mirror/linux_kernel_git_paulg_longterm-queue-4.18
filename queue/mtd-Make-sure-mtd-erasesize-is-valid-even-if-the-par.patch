@@ -1,4 +1,4 @@
-From ad4635153034c20c6f6e211e2ed3fd38b658649a Mon Sep 17 00:00:00 2001
+From 0e32f141e09f661f21648689571fe7e7b37bffe7 Mon Sep 17 00:00:00 2001
 From: Boris Brezillon <bbrezillon@kernel.org>
 Date: Wed, 30 Jan 2019 12:55:52 +0100
 Subject: [PATCH] mtd: Make sure mtd->erasesize is valid even if the partition
@@ -20,12 +20,13 @@ Cc: <stable@vger.kernel.org>
 Cc: Geert Uytterhoeven <geert@linux-m68k.org>
 Signed-off-by: Boris Brezillon <bbrezillon@kernel.org>
 Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mtd/mtdpart.c b/drivers/mtd/mtdpart.c
-index e6d9467f6be0..37f174ccbcec 100644
+index f8d3a015cdad..5c2d2b48f8f3 100644
 --- a/drivers/mtd/mtdpart.c
 +++ b/drivers/mtd/mtdpart.c
-@@ -480,6 +480,10 @@ static struct mtd_part *allocate_partition(struct mtd_info *parent,
+@@ -486,6 +486,10 @@ static struct mtd_part *allocate_partition(struct mtd_info *parent,
  		/* let's register it anyway to preserve ordering */
  		slave->offset = 0;
  		slave->mtd.size = 0;

@@ -1,4 +1,4 @@
-From 7c0db24cc431e2196d98a5d5ddaa9088e2fcbfe5 Mon Sep 17 00:00:00 2001
+From b0732ec77c3ae7157bce09c52f2ac30dca873951 Mon Sep 17 00:00:00 2001
 From: John David Anglin <dave.anglin@bell.net>
 Date: Mon, 11 Feb 2019 13:40:21 -0500
 Subject: [PATCH] dsa: mv88e6xxx: Ensure all pending interrupts are handled
@@ -35,9 +35,10 @@ Fixes: dc30c35be720 ("net: dsa: mv88e6xxx: Implement interrupt support.")
 Signed-off-by:  John David Anglin <dave.anglin@bell.net>
 Tested-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index 8dca2c949e73..12fd7ce3f1ff 100644
+index 1e24e978d6d4..e66c6d014136 100644
 --- a/drivers/net/dsa/mv88e6xxx/chip.c
 +++ b/drivers/net/dsa/mv88e6xxx/chip.c
 @@ -261,6 +261,7 @@ static irqreturn_t mv88e6xxx_g1_irq_thread_work(struct mv88e6xxx_chip *chip)

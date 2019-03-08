@@ -1,4 +1,4 @@
-From 4bb0e6d7258213d4893c2c876712fbba40e712fe Mon Sep 17 00:00:00 2001
+From 7e587054d643ca66ee817ea95ac4b3d05f1b0aff Mon Sep 17 00:00:00 2001
 From: Julia Lawall <Julia.Lawall@lip6.fr>
 Date: Sun, 13 Jan 2019 09:47:44 +0100
 Subject: [PATCH] drm/sun4i: backend: add missing of_node_puts
@@ -37,12 +37,13 @@ iterator name for_each_child_of_node;
 Signed-off-by: Julia Lawall <Julia.Lawall@lip6.fr>
 Signed-off-by: Maxime Ripard <maxime.ripard@bootlin.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/1547369264-24831-5-git-send-email-Julia.Lawall@lip6.fr
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/sun4i/sun4i_backend.c b/drivers/gpu/drm/sun4i/sun4i_backend.c
-index 9e9255ee59cd..a021bab11a4f 100644
+index de0a76dfa1a2..19c4376a5b8b 100644
 --- a/drivers/gpu/drm/sun4i/sun4i_backend.c
 +++ b/drivers/gpu/drm/sun4i/sun4i_backend.c
-@@ -786,17 +786,18 @@ static struct sun4i_frontend *sun4i_backend_find_frontend(struct sun4i_drv *drv,
+@@ -723,17 +723,18 @@ static struct sun4i_frontend *sun4i_backend_find_frontend(struct sun4i_drv *drv,
  		remote = of_graph_get_remote_port_parent(ep);
  		if (!remote)
  			continue;

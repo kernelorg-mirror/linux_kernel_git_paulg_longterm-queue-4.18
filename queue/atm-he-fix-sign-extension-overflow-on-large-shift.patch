@@ -1,4 +1,4 @@
-From cb12d72b27a6f41325ae23a11033cf5fedfa1b97 Mon Sep 17 00:00:00 2001
+From ce595ab3d195e48036a4bbaccee0ce4550b8ff1a Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Tue, 15 Jan 2019 18:03:38 +0000
 Subject: [PATCH] atm: he: fix sign-extension overflow on large shift
@@ -15,12 +15,13 @@ Detected by cppcheck:
 
 Signed-off-by: Colin Ian King <colin.king@canonical.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/atm/he.c b/drivers/atm/he.c
-index 2e9d1cfe3aeb..211607986134 100644
+index 29f102dcfec4..329ce9072ee9 100644
 --- a/drivers/atm/he.c
 +++ b/drivers/atm/he.c
-@@ -718,7 +718,7 @@ static int he_init_cs_block_rcm(struct he_dev *he_dev)
+@@ -717,7 +717,7 @@ static int he_init_cs_block_rcm(struct he_dev *he_dev)
  			instead of '/ 512', use '>> 9' to prevent a call
  			to divdu3 on x86 platforms
  		*/

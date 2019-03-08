@@ -1,4 +1,4 @@
-From 4cd3016ce996494f78fdfd87ea35c8ca5d0b413e Mon Sep 17 00:00:00 2001
+From 1a5b55ad9fcc8ff3e090309fb95a9aeeeeef4485 Mon Sep 17 00:00:00 2001
 From: Jurica Vukadin <jurica.vukadin@rt-rk.com>
 Date: Thu, 7 Feb 2019 16:29:37 +0100
 Subject: [PATCH] ALSA: hda - Add quirk for HP EliteBook 840 G5
@@ -11,12 +11,13 @@ is docked.
 Signed-off-by: Jurica Vukadin <jurica.vukadin@rt-rk.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/patch_conexant.c b/sound/pci/hda/patch_conexant.c
-index 152f54137082..a4ee7656d9ee 100644
+index 51e8d4bb5b43..de891348eb34 100644
 --- a/sound/pci/hda/patch_conexant.c
 +++ b/sound/pci/hda/patch_conexant.c
-@@ -924,6 +924,7 @@ static const struct snd_pci_quirk cxt5066_fixups[] = {
+@@ -961,6 +961,7 @@ static const struct snd_pci_quirk cxt5066_fixups[] = {
  	SND_PCI_QUIRK(0x103c, 0x807C, "HP EliteBook 820 G3", CXT_FIXUP_HP_DOCK),
  	SND_PCI_QUIRK(0x103c, 0x80FD, "HP ProBook 640 G2", CXT_FIXUP_HP_DOCK),
  	SND_PCI_QUIRK(0x103c, 0x828c, "HP EliteBook 840 G4", CXT_FIXUP_HP_DOCK),

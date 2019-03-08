@@ -1,4 +1,4 @@
-From 1f60652dd586d1b3eee7c4602892a97a62fa937a Mon Sep 17 00:00:00 2001
+From 1ae8a8eea10efee5b37214d3ed8525b632b0cdbc Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Wed, 31 Oct 2018 17:50:21 -0700
 Subject: [PATCH] pinctrl: max77620: Use define directive for
@@ -23,6 +23,7 @@ same thing here so that Clang no longer warns.
 Link: https://github.com/ClangBuiltLinux/linux/issues/139
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pinctrl/pinctrl-max77620.c b/drivers/pinctrl/pinctrl-max77620.c
 index a7f37063518e..3d05bc1937d4 100644

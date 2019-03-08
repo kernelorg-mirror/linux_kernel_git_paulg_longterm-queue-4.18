@@ -1,4 +1,4 @@
-From b5bfc21af5cb3d53f9cee0ef82eaa43762a90f81 Mon Sep 17 00:00:00 2001
+From 553c9fca5d6981c3026e0d680efca342599587dd Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Wed, 6 Feb 2019 10:52:30 +0000
 Subject: [PATCH] net: sfp: do not probe SFP module before we're attached
@@ -17,6 +17,7 @@ driver.
 
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/sfp-bus.c b/drivers/net/phy/sfp-bus.c
 index ad9db652874d..fef701bfad62 100644
@@ -39,10 +40,10 @@ index ad9db652874d..fef701bfad62 100644
  			ops->disconnect_phy(bus->upstream);
  	}
 diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
-index fd8bb998ae52..68c8fbf099f8 100644
+index c4c92db86dfa..9979d030626f 100644
 --- a/drivers/net/phy/sfp.c
 +++ b/drivers/net/phy/sfp.c
-@@ -184,6 +184,7 @@ struct sfp {
+@@ -121,6 +121,7 @@ struct sfp {
  
  	struct gpio_desc *gpio[GPIO_MAX];
  
@@ -50,7 +51,7 @@ index fd8bb998ae52..68c8fbf099f8 100644
  	unsigned int state;
  	struct delayed_work poll;
  	struct delayed_work timeout;
-@@ -1475,7 +1476,7 @@ static void sfp_sm_event(struct sfp *sfp, unsigned int event)
+@@ -669,7 +670,7 @@ static void sfp_sm_event(struct sfp *sfp, unsigned int event)
  	 */
  	switch (sfp->sm_mod_state) {
  	default:
@@ -59,7 +60,7 @@ index fd8bb998ae52..68c8fbf099f8 100644
  			sfp_module_tx_disable(sfp);
  			sfp_sm_ins_next(sfp, SFP_MOD_PROBE, T_PROBE_INIT);
  		}
-@@ -1607,6 +1608,19 @@ static void sfp_sm_event(struct sfp *sfp, unsigned int event)
+@@ -799,6 +800,19 @@ static void sfp_sm_event(struct sfp *sfp, unsigned int event)
  	mutex_unlock(&sfp->sm_mutex);
  }
  
@@ -79,7 +80,7 @@ index fd8bb998ae52..68c8fbf099f8 100644
  static void sfp_start(struct sfp *sfp)
  {
  	sfp_sm_event(sfp, SFP_E_DEV_UP);
-@@ -1667,6 +1681,8 @@ static int sfp_module_eeprom(struct sfp *sfp, struct ethtool_eeprom *ee,
+@@ -859,6 +873,8 @@ static int sfp_module_eeprom(struct sfp *sfp, struct ethtool_eeprom *ee,
  }
  
  static const struct sfp_socket_ops sfp_module_ops = {
@@ -88,7 +89,7 @@ index fd8bb998ae52..68c8fbf099f8 100644
  	.start = sfp_start,
  	.stop = sfp_stop,
  	.module_info = sfp_module_info,
-@@ -1834,10 +1850,6 @@ static int sfp_probe(struct platform_device *pdev)
+@@ -1026,10 +1042,6 @@ static int sfp_probe(struct platform_device *pdev)
  	dev_info(sfp->dev, "Host maximum power %u.%uW\n",
  		 sfp->max_power_mW / 1000, (sfp->max_power_mW / 100) % 10);
  
@@ -99,7 +100,7 @@ index fd8bb998ae52..68c8fbf099f8 100644
  	/* Get the initial state, and always signal TX disable,
  	 * since the network interface will not be up.
  	 */
-@@ -1848,10 +1860,6 @@ static int sfp_probe(struct platform_device *pdev)
+@@ -1040,10 +1052,6 @@ static int sfp_probe(struct platform_device *pdev)
  		sfp->state |= SFP_F_RATE_SELECT;
  	sfp_set_state(sfp, sfp->state);
  	sfp_module_tx_disable(sfp);
@@ -110,7 +111,7 @@ index fd8bb998ae52..68c8fbf099f8 100644
  
  	for (i = 0; i < GPIO_MAX; i++) {
  		if (gpio_flags[i] != GPIOD_IN || !sfp->gpio[i])
-@@ -1884,6 +1892,10 @@ static int sfp_probe(struct platform_device *pdev)
+@@ -1076,6 +1084,10 @@ static int sfp_probe(struct platform_device *pdev)
  		dev_warn(sfp->dev,
  			 "No tx_disable pin: SFP modules will always be emitting.\n");
  

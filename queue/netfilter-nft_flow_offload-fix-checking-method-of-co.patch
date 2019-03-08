@@ -1,4 +1,4 @@
-From 2314e879747e82896f51cce4488f6a00f3e1af7b Mon Sep 17 00:00:00 2001
+From 859d6ba04b1f976d149d618e6e835d9d419f00ee Mon Sep 17 00:00:00 2001
 From: Henry Yen <henry.yen@mediatek.com>
 Date: Mon, 14 Jan 2019 17:59:43 +0800
 Subject: [PATCH] netfilter: nft_flow_offload: fix checking method of conntrack
@@ -22,9 +22,10 @@ Signed-off-by: Henry Yen <henry.yen@mediatek.com>
 Reviewed-by: Ryder Lee <ryder.lee@mediatek.com>
 Tested-by: John Crispin <john@phrozen.org>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nft_flow_offload.c b/net/netfilter/nft_flow_offload.c
-index 188c6bbf4e16..6e6b9adf7d38 100644
+index 4d7cf943fff2..436cc14cfc59 100644
 --- a/net/netfilter/nft_flow_offload.c
 +++ b/net/netfilter/nft_flow_offload.c
 @@ -12,6 +12,7 @@

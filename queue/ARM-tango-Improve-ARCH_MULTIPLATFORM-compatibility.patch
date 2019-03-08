@@ -1,4 +1,4 @@
-From d0f9f16788e15d9eb40f68b047732d49658c5a3a Mon Sep 17 00:00:00 2001
+From 9f2674b690c20cdadbcf32d59e4f094cbfd62c60 Mon Sep 17 00:00:00 2001
 From: Marc Gonzalez <marc.w.gonzalez@free.fr>
 Date: Wed, 16 Jan 2019 16:49:58 +0100
 Subject: [PATCH] ARM: tango: Improve ARCH_MULTIPLATFORM compatibility
@@ -14,6 +14,7 @@ Acked-by: Pavel Machek <pavel@ucw.cz>
 Cc: stable@vger.kernel.org # v4.8+
 Fixes: a30eceb7a59d ("ARM: tango: add Suspend-to-RAM support")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-tango/pm.c b/arch/arm/mach-tango/pm.c
 index 028e50c6383f..a32c3b631484 100644

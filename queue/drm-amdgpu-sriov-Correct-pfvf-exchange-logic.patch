@@ -1,4 +1,4 @@
-From 4eb08c541525c98b47433afde89bfce103b2242c Mon Sep 17 00:00:00 2001
+From f1f5ce0a31f13820265e218f82df45e93de50de4 Mon Sep 17 00:00:00 2001
 From: Emily Deng <Emily.Deng@amd.com>
 Date: Sat, 29 Dec 2018 17:46:05 +0800
 Subject: [PATCH] drm/amdgpu/sriov:Correct pfvf exchange logic
@@ -11,6 +11,7 @@ reset.
 Signed-off-by: Emily Deng <Emily.Deng@amd.com>
 Reviewed-By: Xiangliang Yu <Xiangliang.Yu@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
 index 2c5f093e79e3..3f5eee9d716a 100644

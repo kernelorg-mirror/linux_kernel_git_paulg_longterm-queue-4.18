@@ -1,4 +1,4 @@
-From f8a70d8b889f180e6860cb1f85fed43d37844c5a Mon Sep 17 00:00:00 2001
+From 8fbe6350d3933e8c2f4c8f0d4a0c3beeb8cc7912 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Mon, 3 Dec 2018 17:52:19 +0300
 Subject: [PATCH] misc: vexpress: Off by one in vexpress_syscfg_exec()
@@ -15,9 +15,10 @@ Fixes: 974cc7b93441 ("mfd: vexpress: Define the device as MFD cells")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Acked-by: Sudeep Holla <sudeep.holla@arm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/vexpress-syscfg.c b/drivers/misc/vexpress-syscfg.c
-index 6c3591cdf855..a3c6c773d9dc 100644
+index 80a6f199077c..6bafbb00922a 100644
 --- a/drivers/misc/vexpress-syscfg.c
 +++ b/drivers/misc/vexpress-syscfg.c
 @@ -61,7 +61,7 @@ static int vexpress_syscfg_exec(struct vexpress_syscfg_func *func,

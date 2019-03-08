@@ -1,4 +1,4 @@
-From 67fc5dc8a541e8f458d7f08bf88ff55933bf9f9d Mon Sep 17 00:00:00 2001
+From 08d1674038862d4e69f89fcfea6ce1b48b38cd28 Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@mips.com>
 Date: Mon, 28 Jan 2019 23:16:22 +0000
 Subject: [PATCH] MIPS: VDSO: Include $(ccflags-vdso) in o32,n32 .lds builds
@@ -32,12 +32,13 @@ Cc: Kevin Hilman <khilman@baylibre.com>
 Cc: Guenter Roeck <linux@roeck-us.net>
 Cc: Maciej W . Rozycki <macro@linux-mips.org>
 Cc: stable@vger.kernel.org # v4.4+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/vdso/Makefile b/arch/mips/vdso/Makefile
-index 314949b2261d..0ede4deb8181 100644
+index ce196046ac3e..d1a60690e690 100644
 --- a/arch/mips/vdso/Makefile
 +++ b/arch/mips/vdso/Makefile
-@@ -130,7 +130,7 @@ $(obj)/%-o32.o: $(src)/%.c FORCE
+@@ -121,7 +121,7 @@ $(obj)/%-o32.o: $(src)/%.c FORCE
  	$(call cmd,force_checksrc)
  	$(call if_changed_rule,cc_o_c)
  
@@ -46,7 +47,7 @@ index 314949b2261d..0ede4deb8181 100644
  $(obj)/vdso-o32.lds: $(src)/vdso.lds.S FORCE
  	$(call if_changed_dep,cpp_lds_S)
  
-@@ -170,7 +170,7 @@ $(obj)/%-n32.o: $(src)/%.c FORCE
+@@ -161,7 +161,7 @@ $(obj)/%-n32.o: $(src)/%.c FORCE
  	$(call cmd,force_checksrc)
  	$(call if_changed_rule,cc_o_c)
  

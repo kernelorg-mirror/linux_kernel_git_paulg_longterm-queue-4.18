@@ -1,4 +1,4 @@
-From f420c54e4b12c1361c6ed313002ee7bd7ac58362 Mon Sep 17 00:00:00 2001
+From f1b595ea471f9a3f5bd0eaff0fdf3031058604a6 Mon Sep 17 00:00:00 2001
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Date: Mon, 11 Feb 2019 14:32:40 -0800
 Subject: [PATCH] Revert "Input: elan_i2c - add ACPI ID for touchpad in ASUS
@@ -15,6 +15,7 @@ breaks Acer Aspire V-371 and other devices. According to Elan:
 Bugzilla: https://bugzilla.kernel.org/show_bug.cgi?id=202503
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/elan_i2c_core.c b/drivers/input/mouse/elan_i2c_core.c
 index f322a1768fbb..a94b6494e71a 100644

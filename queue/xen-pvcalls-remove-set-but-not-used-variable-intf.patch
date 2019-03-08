@@ -1,4 +1,4 @@
-From 1f8ce09b36c41a026a37a24b20efa32000892a64 Mon Sep 17 00:00:00 2001
+From fee5353fdbb3513f745cdd62dcf400e6c401c798 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Fri, 4 Jan 2019 06:03:40 +0000
 Subject: [PATCH] xen/pvcalls: remove set but not used variable 'intf'
@@ -17,9 +17,10 @@ pvcalls_conn_back_read")
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Reviewed-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
 Signed-off-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/xen/pvcalls-back.c b/drivers/xen/pvcalls-back.c
-index 71b628774c6f..7aa64d1b119c 100644
+index e8b3ff8e7868..d4ea33581ac2 100644
 --- a/drivers/xen/pvcalls-back.c
 +++ b/drivers/xen/pvcalls-back.c
 @@ -283,12 +283,10 @@ static int pvcalls_back_socket(struct xenbus_device *dev,

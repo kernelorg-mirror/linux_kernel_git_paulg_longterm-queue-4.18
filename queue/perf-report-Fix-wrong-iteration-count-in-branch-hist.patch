@@ -1,4 +1,4 @@
-From a3366db06bb656cef2e03f30f780d93059bcc594 Mon Sep 17 00:00:00 2001
+From fa6e1c1ead3a6f05e83703ec6fb6ea3baed5af0d Mon Sep 17 00:00:00 2001
 From: Jin Yao <yao.jin@linux.intel.com>
 Date: Fri, 4 Jan 2019 14:10:30 +0800
 Subject: [PATCH] perf report: Fix wrong iteration count in --branch-history
@@ -83,6 +83,7 @@ Cc: Kan Liang <kan.liang@linux.intel.com>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Link: http://lkml.kernel.org/r/1546582230-17507-1-git-send-email-yao.jin@linux.intel.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/callchain.c b/tools/perf/util/callchain.c
 index 32ef7bdca1cf..dc2212e12184 100644
@@ -202,10 +203,10 @@ index 154560b1eb65..99d38ac019b8 100644
  	u64			abort_count;
  	u64			cycles_count;
 diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
-index 6fcb3bce0442..143f7057d581 100644
+index b70cce40ca97..853e18edc65e 100644
 --- a/tools/perf/util/machine.c
 +++ b/tools/perf/util/machine.c
-@@ -2005,7 +2005,7 @@ static void save_iterations(struct iterations *iter,
+@@ -1948,7 +1948,7 @@ static void save_iterations(struct iterations *iter,
  {
  	int i;
  

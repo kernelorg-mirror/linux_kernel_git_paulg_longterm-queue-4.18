@@ -1,4 +1,4 @@
-From 2f10d823739680d2477ce34437e8a08a53117f40 Mon Sep 17 00:00:00 2001
+From c5b2f7c936a81ed745d654576913f69aba49028e Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Fri, 25 Jan 2019 15:55:33 -0600
 Subject: [PATCH] drm/amd/powerplay: Fix missing break in switch
@@ -19,12 +19,13 @@ Fixes: cd70f3d6e3fa ("drm/amd/powerplay: PP/DAL interface changes for dynamic cl
 Cc: stable@vger.kernel.org
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c b/drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c
-index f95c5f50eb0f..5273de3c5b98 100644
+index d4bc83e81389..2d6421c7fa88 100644
 --- a/drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c
 +++ b/drivers/gpu/drm/amd/powerplay/hwmgr/smu10_hwmgr.c
-@@ -1033,6 +1033,7 @@ static int smu10_get_clock_by_type_with_latency(struct pp_hwmgr *hwmgr,
+@@ -984,6 +984,7 @@ static int smu10_get_clock_by_type_with_latency(struct pp_hwmgr *hwmgr,
  		break;
  	case amd_pp_dpp_clock:
  		pclk_vol_table = pinfo->vdd_dep_on_dppclk;

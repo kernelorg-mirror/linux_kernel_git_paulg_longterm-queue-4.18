@@ -1,4 +1,4 @@
-From 9e8f1c79831424d30c0e3df068be7f4a244157c9 Mon Sep 17 00:00:00 2001
+From 95e67eb1bd7a3f86948b32d139fa0ec16cc5d76b Mon Sep 17 00:00:00 2001
 From: Varun Prakash <varun@chelsio.com>
 Date: Thu, 10 Jan 2019 23:29:28 +0530
 Subject: [PATCH] scsi: cxgb4i: add wait_for_completion()
@@ -11,9 +11,10 @@ wait_for_completion().
 
 Signed-off-by: Varun Prakash <varun@chelsio.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/cxgbi/cxgb3i/cxgb3i.c b/drivers/scsi/cxgbi/cxgb3i/cxgb3i.c
-index 8a20411699d9..75e1273a44b3 100644
+index bf07735275a4..0fc382cb977b 100644
 --- a/drivers/scsi/cxgbi/cxgb3i/cxgb3i.c
 +++ b/drivers/scsi/cxgbi/cxgb3i/cxgb3i.c
 @@ -1144,7 +1144,7 @@ static void ddp_clear_map(struct cxgbi_device *cdev, struct cxgbi_ppm *ppm,
@@ -57,10 +58,10 @@ index 8a20411699d9..75e1273a44b3 100644
  	req->word = htons(31);
  	req->mask = cpu_to_be64(0x0F000000);
 diff --git a/drivers/scsi/cxgbi/cxgb4i/cxgb4i.c b/drivers/scsi/cxgbi/cxgb4i/cxgb4i.c
-index 49f8028ac524..d26f50af00ea 100644
+index 211da1d5a869..689d6c813a50 100644
 --- a/drivers/scsi/cxgbi/cxgb4i/cxgb4i.c
 +++ b/drivers/scsi/cxgbi/cxgb4i/cxgb4i.c
-@@ -1548,16 +1548,22 @@ static void do_set_tcb_rpl(struct cxgbi_device *cdev, struct sk_buff *skb)
+@@ -1517,16 +1517,22 @@ static void do_set_tcb_rpl(struct cxgbi_device *cdev, struct sk_buff *skb)
  	struct cxgbi_sock *csk;
  
  	csk = lookup_tid(t, tid);
@@ -85,7 +86,7 @@ index 49f8028ac524..d26f50af00ea 100644
  
  	__kfree_skb(skb);
  }
-@@ -1983,7 +1989,7 @@ static int ddp_set_map(struct cxgbi_ppm *ppm, struct cxgbi_sock *csk,
+@@ -1903,7 +1909,7 @@ static int ddp_set_map(struct cxgbi_ppm *ppm, struct cxgbi_sock *csk,
  }
  
  static int ddp_setup_conn_pgidx(struct cxgbi_sock *csk, unsigned int tid,
@@ -94,7 +95,7 @@ index 49f8028ac524..d26f50af00ea 100644
  {
  	struct sk_buff *skb;
  	struct cpl_set_tcb_field *req;
-@@ -1999,7 +2005,7 @@ static int ddp_setup_conn_pgidx(struct cxgbi_sock *csk, unsigned int tid,
+@@ -1919,7 +1925,7 @@ static int ddp_setup_conn_pgidx(struct cxgbi_sock *csk, unsigned int tid,
  	req = (struct cpl_set_tcb_field *)skb->head;
  	INIT_TP_WR(req, csk->tid);
  	OPCODE_TID(req) = htonl(MK_OPCODE_TID(CPL_SET_TCB_FIELD, csk->tid));
@@ -103,7 +104,7 @@ index 49f8028ac524..d26f50af00ea 100644
  	req->word_cookie = htons(0);
  	req->mask = cpu_to_be64(0x3 << 8);
  	req->val = cpu_to_be64(pg_idx << 8);
-@@ -2008,12 +2014,15 @@ static int ddp_setup_conn_pgidx(struct cxgbi_sock *csk, unsigned int tid,
+@@ -1928,12 +1934,15 @@ static int ddp_setup_conn_pgidx(struct cxgbi_sock *csk, unsigned int tid,
  	log_debug(1 << CXGBI_DBG_TOE | 1 << CXGBI_DBG_SOCK,
  		"csk 0x%p, tid 0x%x, pg_idx %u.\n", csk, csk->tid, pg_idx);
  
@@ -121,7 +122,7 @@ index 49f8028ac524..d26f50af00ea 100644
  {
  	struct sk_buff *skb;
  	struct cpl_set_tcb_field *req;
-@@ -2031,7 +2040,7 @@ static int ddp_setup_conn_digest(struct cxgbi_sock *csk, unsigned int tid,
+@@ -1951,7 +1960,7 @@ static int ddp_setup_conn_digest(struct cxgbi_sock *csk, unsigned int tid,
  	req = (struct cpl_set_tcb_field *)skb->head;
  	INIT_TP_WR(req, tid);
  	OPCODE_TID(req) = htonl(MK_OPCODE_TID(CPL_SET_TCB_FIELD, tid));
@@ -130,7 +131,7 @@ index 49f8028ac524..d26f50af00ea 100644
  	req->word_cookie = htons(0);
  	req->mask = cpu_to_be64(0x3 << 4);
  	req->val = cpu_to_be64(((hcrc ? ULP_CRC_HEADER : 0) |
-@@ -2041,8 +2050,11 @@ static int ddp_setup_conn_digest(struct cxgbi_sock *csk, unsigned int tid,
+@@ -1961,8 +1970,11 @@ static int ddp_setup_conn_digest(struct cxgbi_sock *csk, unsigned int tid,
  	log_debug(1 << CXGBI_DBG_TOE | 1 << CXGBI_DBG_SOCK,
  		"csk 0x%p, tid 0x%x, crc %d,%d.\n", csk, csk->tid, hcrc, dcrc);
  
@@ -144,7 +145,7 @@ index 49f8028ac524..d26f50af00ea 100644
  
  static struct cxgbi_ppm *cdev2ppm(struct cxgbi_device *cdev)
 diff --git a/drivers/scsi/cxgbi/libcxgbi.c b/drivers/scsi/cxgbi/libcxgbi.c
-index 75f876409fb9..245742557c03 100644
+index 3f3af5e74a07..f2c561ca731a 100644
 --- a/drivers/scsi/cxgbi/libcxgbi.c
 +++ b/drivers/scsi/cxgbi/libcxgbi.c
 @@ -573,6 +573,7 @@ static struct cxgbi_sock *cxgbi_sock_create(struct cxgbi_device *cdev)
@@ -155,7 +156,7 @@ index 75f876409fb9..245742557c03 100644
  	rwlock_init(&csk->callback_lock);
  	csk->cdev = cdev;
  	csk->flags = 0;
-@@ -2251,14 +2252,14 @@ int cxgbi_set_conn_param(struct iscsi_cls_conn *cls_conn,
+@@ -2252,14 +2253,14 @@ int cxgbi_set_conn_param(struct iscsi_cls_conn *cls_conn,
  		if (!err && conn->hdrdgst_en)
  			err = csk->cdev->csk_ddp_setup_digest(csk, csk->tid,
  							conn->hdrdgst_en,
@@ -172,7 +173,7 @@ index 75f876409fb9..245742557c03 100644
  		break;
  	case ISCSI_PARAM_MAX_R2T:
  		return iscsi_tcp_set_max_r2t(conn, buf);
-@@ -2384,7 +2385,7 @@ int cxgbi_bind_conn(struct iscsi_cls_session *cls_session,
+@@ -2385,7 +2386,7 @@ int cxgbi_bind_conn(struct iscsi_cls_session *cls_session,
  
  	ppm = csk->cdev->cdev2ppm(csk->cdev);
  	err = csk->cdev->csk_ddp_setup_pgidx(csk, csk->tid,
@@ -182,10 +183,10 @@ index 75f876409fb9..245742557c03 100644
  		return err;
  
 diff --git a/drivers/scsi/cxgbi/libcxgbi.h b/drivers/scsi/cxgbi/libcxgbi.h
-index 5d5d8b50d842..1917ff57651d 100644
+index dcb190e75343..3bf7414a75e5 100644
 --- a/drivers/scsi/cxgbi/libcxgbi.h
 +++ b/drivers/scsi/cxgbi/libcxgbi.h
-@@ -149,6 +149,7 @@ struct cxgbi_sock {
+@@ -146,6 +146,7 @@ struct cxgbi_sock {
  	struct sk_buff_head receive_queue;
  	struct sk_buff_head write_queue;
  	struct timer_list retry_timer;
@@ -193,7 +194,7 @@ index 5d5d8b50d842..1917ff57651d 100644
  	int err;
  	rwlock_t callback_lock;
  	void *user_data;
-@@ -490,9 +491,9 @@ struct cxgbi_device {
+@@ -487,9 +488,9 @@ struct cxgbi_device {
  				  struct cxgbi_ppm *,
  				  struct cxgbi_task_tag_info *);
  	int (*csk_ddp_setup_digest)(struct cxgbi_sock *,

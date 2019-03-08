@@ -1,4 +1,4 @@
-From 70ed7148dadb812f2f7c9927e98ef3cf4869dfa9 Mon Sep 17 00:00:00 2001
+From 1bde5740fc473d3fbb9eca35b954c54c3d21e209 Mon Sep 17 00:00:00 2001
 From: Vincent Whitchurch <vincent.whitchurch@axis.com>
 Date: Fri, 1 Feb 2019 10:03:12 +0100
 Subject: [PATCH] mic: vop: Fix use-after-free on remove
@@ -88,12 +88,13 @@ Fixes: 0063e8bbd2b62d136 ("virtio_vop: don't kfree device on register failure")
 Signed-off-by: Vincent Whitchurch <vincent.whitchurch@axis.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/mic/vop/vop_main.c b/drivers/misc/mic/vop/vop_main.c
-index 2bd57c2ca02b..9ee3fff3446a 100644
+index 3633202e18f4..de7f035a176d 100644
 --- a/drivers/misc/mic/vop/vop_main.c
 +++ b/drivers/misc/mic/vop/vop_main.c
-@@ -589,6 +589,8 @@ static int _vop_remove_device(struct mic_device_desc __iomem *d,
+@@ -563,6 +563,8 @@ static int _vop_remove_device(struct mic_device_desc __iomem *d,
  	int ret = -1;
  
  	if (ioread8(&dc->config_change) == MIC_VIRTIO_PARAM_DEV_REMOVE) {
@@ -102,7 +103,7 @@ index 2bd57c2ca02b..9ee3fff3446a 100644
  		dev_dbg(&vpdev->dev,
  			"%s %d config_change %d type %d vdev %p\n",
  			__func__, __LINE__,
-@@ -600,7 +602,7 @@ static int _vop_remove_device(struct mic_device_desc __iomem *d,
+@@ -574,7 +576,7 @@ static int _vop_remove_device(struct mic_device_desc __iomem *d,
  		iowrite8(-1, &dc->h2c_vdev_db);
  		if (status & VIRTIO_CONFIG_S_DRIVER_OK)
  			wait_for_completion(&vdev->reset_done);

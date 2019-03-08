@@ -1,4 +1,4 @@
-From a6d368d27fb6c87e81474e140aa961bc2413f811 Mon Sep 17 00:00:00 2001
+From 79d198b303a6654738e365eafe9562089f2b4b60 Mon Sep 17 00:00:00 2001
 From: Julien Thierry <julien.thierry@arm.com>
 Date: Wed, 13 Feb 2019 16:32:09 -0500
 Subject: [PATCH] ARM: 8791/1: vfp: use __copy_to_user() when saving VFP state
@@ -16,6 +16,7 @@ Signed-off-by: David A. Long <dave.long@linaro.org>
 Reviewed-by: Julien Thierry <julien.thierry@arm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 [PG: Use 4.19.24 version of ARM32 spectre series of commits.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/thread_info.h b/arch/arm/include/asm/thread_info.h
 index e71cc35de163..479d12c0f745 100644

@@ -1,4 +1,4 @@
-From cc29a1b0a3f2597ce887d339222fa85b9307706d Mon Sep 17 00:00:00 2001
+From 277e2e49f3fba1449dbc1a84c4be75bd93961cb9 Mon Sep 17 00:00:00 2001
 From: Logan Gunthorpe <logang@deltatee.com>
 Date: Tue, 8 Jan 2019 13:50:43 -0700
 Subject: [PATCH] scsi: isci: initialize shost fully before calling
@@ -56,12 +56,13 @@ Cc: Jeff Moyer <jmoyer@redhat.com>
 Reviewed-by: Jeff Moyer <jmoyer@redhat.com>
 Reviewed-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/isci/init.c b/drivers/scsi/isci/init.c
-index 68b90c4f79a3..1727d0c71b12 100644
+index 08c7b1e25fe4..dde84f744313 100644
 --- a/drivers/scsi/isci/init.c
 +++ b/drivers/scsi/isci/init.c
-@@ -576,6 +576,13 @@ static struct isci_host *isci_host_alloc(struct pci_dev *pdev, int id)
+@@ -588,6 +588,13 @@ static struct isci_host *isci_host_alloc(struct pci_dev *pdev, int id)
  	shost->max_lun = ~0;
  	shost->max_cmd_len = MAX_COMMAND_SIZE;
  
@@ -75,7 +76,7 @@ index 68b90c4f79a3..1727d0c71b12 100644
  	err = scsi_add_host(shost, &pdev->dev);
  	if (err)
  		goto err_shost;
-@@ -663,13 +670,6 @@ static int isci_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+@@ -675,13 +682,6 @@ static int isci_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
  			goto err_host_alloc;
  		}
  		pci_info->hosts[i] = h;

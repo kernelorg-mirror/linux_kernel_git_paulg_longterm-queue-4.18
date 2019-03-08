@@ -1,4 +1,4 @@
-From 225d9464268599a5b4d094d02ec17808e44c7553 Mon Sep 17 00:00:00 2001
+From c3dcb89d4271076eb034bc5ee8b542edadf8c706 Mon Sep 17 00:00:00 2001
 From: Paolo Abeni <pabeni@redhat.com>
 Date: Thu, 7 Feb 2019 14:13:18 +0100
 Subject: [PATCH] vsock: cope with memory allocation failure at socket creation
@@ -19,6 +19,7 @@ Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
 Reviewed-by: Jorgen Hansen <jhansen@vmware.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/vmw_vsock/vmci_transport.c b/net/vmw_vsock/vmci_transport.c
 index c361ce782412..c3d5ab01fba7 100644

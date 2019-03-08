@@ -1,4 +1,4 @@
-From de4b246c636f940a379092fb52dbf552ad0d1d22 Mon Sep 17 00:00:00 2001
+From 6288076264013161539d0c4f2eb94e003e51c254 Mon Sep 17 00:00:00 2001
 From: Chuck Lever <chuck.lever@oracle.com>
 Date: Fri, 25 Jan 2019 16:54:54 -0500
 Subject: [PATCH] svcrdma: Remove max_sge check at connect time
@@ -35,6 +35,7 @@ Fixes: 25fd86eca11c ("svcrdma: Don't overrun the SGE array in ...")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sunrpc/xprtrdma/svc_rdma_sendto.c b/net/sunrpc/xprtrdma/svc_rdma_sendto.c
 index 4a3efaea277c..1152bc132698 100644
@@ -174,7 +175,7 @@ index 4a3efaea277c..1152bc132698 100644
  		if (ret < 0)
  			return ret;
 diff --git a/net/sunrpc/xprtrdma/svc_rdma_transport.c b/net/sunrpc/xprtrdma/svc_rdma_transport.c
-index 3c2d6ae32543..097c43be3e0f 100644
+index 3c2d6ae32543..16ed2c7de46c 100644
 --- a/net/sunrpc/xprtrdma/svc_rdma_transport.c
 +++ b/net/sunrpc/xprtrdma/svc_rdma_transport.c
 @@ -479,12 +479,9 @@ static struct svc_xprt *svc_rdma_accept(struct svc_xprt *xprt)

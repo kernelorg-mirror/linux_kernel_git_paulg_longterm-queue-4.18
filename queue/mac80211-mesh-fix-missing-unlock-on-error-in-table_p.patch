@@ -1,4 +1,4 @@
-From 1b2a34fc587c1ae3f14bdb5713a549a041f9c43d Mon Sep 17 00:00:00 2001
+From 8f8241935551ffb527258df66b65bc94a6adedeb Mon Sep 17 00:00:00 2001
 From: Wei Yongjun <weiyongjun1@huawei.com>
 Date: Mon, 18 Feb 2019 11:29:29 +0100
 Subject: [PATCH] mac80211: mesh: fix missing unlock on error in
@@ -15,6 +15,7 @@ Acked-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Wei Yongjun <weiyongjun1@huawei.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/mesh_pathtbl.c b/net/mac80211/mesh_pathtbl.c
 index c3a7396fb955..88a6d5e18ccc 100644

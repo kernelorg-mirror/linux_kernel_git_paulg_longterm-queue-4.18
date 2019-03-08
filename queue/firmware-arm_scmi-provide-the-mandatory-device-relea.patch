@@ -1,4 +1,4 @@
-From 46edb8d1322c1763dd04e179992f8e9996085047 Mon Sep 17 00:00:00 2001
+From fdf888efc37a1b54d8fcfcfc216790e8a6472d7b Mon Sep 17 00:00:00 2001
 From: Sudeep Holla <sudeep.holla@arm.com>
 Date: Tue, 22 Jan 2019 11:35:25 +0000
 Subject: [PATCH] firmware: arm_scmi: provide the mandatory device release
@@ -50,6 +50,7 @@ Fixes: 933c504424a2 ("firmware: arm_scmi: add scmi protocol bus to enumerate pro
 Signed-off-by: Sudeep Holla <sudeep.holla@arm.com>
 Cc: stable@vger.kernel.org # 4.17+
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/firmware/arm_scmi/bus.c b/drivers/firmware/arm_scmi/bus.c
 index 472c88ae1c0f..92f843eaf1e0 100644
@@ -75,7 +76,7 @@ index 472c88ae1c0f..92f843eaf1e0 100644
  	dev_set_name(&scmi_dev->dev, "scmi_dev.%d", id);
  
  	retval = device_register(&scmi_dev->dev);
-@@ -156,9 +162,8 @@ free_mem:
+@@ -156,9 +162,8 @@ scmi_device_create(struct device_node *np, struct device *parent, int protocol)
  void scmi_device_destroy(struct scmi_device *scmi_dev)
  {
  	scmi_handle_put(scmi_dev->handle);

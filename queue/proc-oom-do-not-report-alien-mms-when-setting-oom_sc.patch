@@ -1,4 +1,4 @@
-From b2b469939e93458753cfbf8282ad52636495965e Mon Sep 17 00:00:00 2001
+From a3c553768c7c408703254e4291b4869ace44601b Mon Sep 17 00:00:00 2001
 From: Michal Hocko <mhocko@suse.com>
 Date: Wed, 20 Feb 2019 22:19:42 -0800
 Subject: [PATCH] proc, oom: do not report alien mms when setting oom_score_adj
@@ -33,12 +33,13 @@ Cc: Yong-Taek Lee <ytk.lee@samsung.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/proc/base.c b/fs/proc/base.c
-index 633a63462573..f5ed9512d193 100644
+index bbcad104505c..2d8c255c11c8 100644
 --- a/fs/proc/base.c
 +++ b/fs/proc/base.c
-@@ -1086,10 +1086,6 @@ static int __set_oom_adj(struct file *file, int oom_adj, bool legacy)
+@@ -1084,10 +1084,6 @@ static int __set_oom_adj(struct file *file, int oom_adj, bool legacy)
  
  			task_lock(p);
  			if (!p->vfork_done && process_shares_mm(p, mm)) {

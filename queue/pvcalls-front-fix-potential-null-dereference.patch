@@ -1,4 +1,4 @@
-From 4769906a8dd526101ab303619bcd9880cf9258c4 Mon Sep 17 00:00:00 2001
+From f3a0ce916859788c9e996a6e33ceab1dadea1048 Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Tue, 15 Jan 2019 10:31:27 +0800
 Subject: [PATCH] pvcalls-front: fix potential null dereference
@@ -53,6 +53,7 @@ CC: Dan Carpenter <dan.carpenter@oracle.com>
 CC: xen-devel@lists.xenproject.org
 CC: linux-kernel@vger.kernel.org
 Signed-off-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/xen/pvcalls-front.c b/drivers/xen/pvcalls-front.c
 index 6357160d466a..91da7e44d5d4 100644

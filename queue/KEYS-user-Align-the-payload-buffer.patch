@@ -1,4 +1,4 @@
-From cc1780fc42c76c705dd07ea123f1143dc5057630 Mon Sep 17 00:00:00 2001
+From c86cd54897edd2911eb753e1ea9552aded715370 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Wed, 20 Feb 2019 13:32:11 +0000
 Subject: [PATCH] KEYS: user: Align the payload buffer
@@ -22,6 +22,7 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 Tested-by: Aaro Koskinen <aaro.koskinen@iki.fi>
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: James Morris <james.morris@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/keys/user-type.h b/include/keys/user-type.h
 index e098cbe27db5..12babe991594 100644

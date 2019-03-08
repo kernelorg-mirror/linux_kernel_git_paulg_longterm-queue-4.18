@@ -1,4 +1,4 @@
-From 504e4175829c44328773b96ad9c538e4783a8d22 Mon Sep 17 00:00:00 2001
+From b8e25bef6c552b370623de9a82a12592e6564f4c Mon Sep 17 00:00:00 2001
 From: Jonathan Marek <jonathan@marek.ca>
 Date: Mon, 19 Nov 2018 14:53:17 -0500
 Subject: [PATCH] mfd: qcom_rpm: write fw_version to CTRL_REG
@@ -12,6 +12,7 @@ This fixes the driver on apq8060 (HP TouchPad device).
 
 Signed-off-by: Jonathan Marek <jonathan@marek.ca>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mfd/qcom_rpm.c b/drivers/mfd/qcom_rpm.c
 index 52fafea06067..8d420c37b2a6 100644

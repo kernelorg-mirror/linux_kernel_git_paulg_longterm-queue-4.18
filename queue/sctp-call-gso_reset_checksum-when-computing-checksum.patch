@@ -1,4 +1,4 @@
-From fc228abc2347e106a44c0e9b29ab70b712c4ca51 Mon Sep 17 00:00:00 2001
+From 88d14108f25a88597e16df1b46738a4b7ce5a275 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Tue, 12 Feb 2019 18:47:30 +0800
 Subject: [PATCH] sctp: call gso_reset_checksum when computing checksum in
@@ -51,6 +51,7 @@ Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Acked-by: Neil Horman <nhorman@tuxdriver.com>
 Acked-by: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sctp/offload.c b/net/sctp/offload.c
 index 123e9f2dc226..edfcf16e704c 100644

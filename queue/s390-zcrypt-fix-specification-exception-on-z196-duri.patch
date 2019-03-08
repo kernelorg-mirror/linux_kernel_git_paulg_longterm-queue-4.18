@@ -1,4 +1,4 @@
-From 8f9aca0c45322a807a343fc32f95f2500f83b9ae Mon Sep 17 00:00:00 2001
+From 0d86d574587d1508497c8ea14fa2445d2dbc0392 Mon Sep 17 00:00:00 2001
 From: Harald Freudenberger <freude@linux.ibm.com>
 Date: Wed, 23 Jan 2019 13:41:35 +0100
 Subject: [PATCH] s390/zcrypt: fix specification exception on z196 during ap
@@ -27,9 +27,10 @@ Cc: stable@vger.kernel.org # v4.17+
 Fixes: af4a72276d49 ("s390/zcrypt: Support up to 256 crypto adapters.")
 Signed-off-by: Harald Freudenberger <freude@linux.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/crypto/ap_bus.c b/drivers/s390/crypto/ap_bus.c
-index 48ea0004a56d..5a699746c357 100644
+index 35a0c2b52f82..543fa75dd1ee 100644
 --- a/drivers/s390/crypto/ap_bus.c
 +++ b/drivers/s390/crypto/ap_bus.c
 @@ -248,7 +248,8 @@ static inline int ap_test_config(unsigned int *field, unsigned int nr)

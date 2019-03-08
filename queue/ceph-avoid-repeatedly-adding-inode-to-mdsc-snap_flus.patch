@@ -1,4 +1,4 @@
-From 04242ff3ac0abbaa4362f97781dac268e6c3541a Mon Sep 17 00:00:00 2001
+From eff7c1214be86756ddabdbbf795d8e3c1ecf9b40 Mon Sep 17 00:00:00 2001
 From: "Yan, Zheng" <zyan@redhat.com>
 Date: Mon, 11 Feb 2019 15:18:52 +0800
 Subject: [PATCH] ceph: avoid repeatedly adding inode to mdsc->snap_flush_list
@@ -11,9 +11,10 @@ Cc: stable@vger.kernel.org
 Signed-off-by: "Yan, Zheng" <zyan@redhat.com>
 Reviewed-by: Ilya Dryomov <idryomov@gmail.com>
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index 041c27ea8de1..f74193da0e09 100644
+index af81555c14fd..fae016f21f06 100644
 --- a/fs/ceph/snap.c
 +++ b/fs/ceph/snap.c
 @@ -616,7 +616,8 @@ int __ceph_finish_cap_snap(struct ceph_inode_info *ci,

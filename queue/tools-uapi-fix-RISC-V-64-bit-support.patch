@@ -1,4 +1,4 @@
-From d0df00e30e4bf9bc27ddbd092ad683ff6121b360 Mon Sep 17 00:00:00 2001
+From e214516991f841ded9fa5429408e6fb0c3db5483 Mon Sep 17 00:00:00 2001
 From: Aurelien Jarno <aurelien@aurel32.net>
 Date: Tue, 25 Dec 2018 15:46:24 +0100
 Subject: [PATCH] tools uapi: fix RISC-V 64-bit support
@@ -26,6 +26,7 @@ tools/include/uapi/asm/bitsperlong.h.
 
 Signed-off-by: Aurelien Jarno <aurelien@aurel32.net>
 Signed-off-by: Palmer Dabbelt <palmer@sifive.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/arch/riscv/include/uapi/asm/bitsperlong.h b/tools/arch/riscv/include/uapi/asm/bitsperlong.h
 new file mode 100644

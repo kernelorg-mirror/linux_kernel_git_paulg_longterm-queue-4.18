@@ -1,4 +1,4 @@
-From 03fa483821c0b4db7c2b1453d3332f397d82313f Mon Sep 17 00:00:00 2001
+From a73d7a41b634aa69426b08d8576db403256b6a26 Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Fri, 4 Jan 2019 15:10:00 -0300
 Subject: [PATCH] perf test shell: Use a fallback to get the pathname in
@@ -24,6 +24,7 @@ Cc: Jiri Olsa <jolsa@kernel.org>
 Cc: Namhyung Kim <namhyung@kernel.org>
 Link: https://lkml.kernel.org/n/tip-klt3n0i58dfqttveti09q3fi@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/tests/shell/lib/probe_vfs_getname.sh b/tools/perf/tests/shell/lib/probe_vfs_getname.sh
 index 1c16e56cd93e..7cb99b433888 100644

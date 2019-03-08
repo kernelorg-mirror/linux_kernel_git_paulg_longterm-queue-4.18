@@ -1,4 +1,4 @@
-From fa0be0a43f101888ac677dba31b590963eafeaa1 Mon Sep 17 00:00:00 2001
+From b341b0ca5c5c6fc39cc6ae2714c7a9eae3830c7f Mon Sep 17 00:00:00 2001
 From: Jose Abreu <jose.abreu@synopsys.com>
 Date: Wed, 9 Jan 2019 10:06:00 +0100
 Subject: [PATCH] net: stmmac: Prevent RX starvation in stmmac_napi_poll()
@@ -22,12 +22,13 @@ Cc: Giuseppe Cavallaro <peppe.cavallaro@st.com>
 Cc: Alexandre Torgue <alexandre.torgue@st.com>
 Signed-off-by: Jose Abreu <joabreu@synopsys.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 83ceb1a12e77..3f23e14891df 100644
+index 8917b524a051..115347033a8b 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -3525,27 +3525,28 @@ static int stmmac_napi_poll(struct napi_struct *napi, int budget)
+@@ -3498,27 +3498,28 @@ static int stmmac_napi_poll(struct napi_struct *napi, int budget)
  	struct stmmac_channel *ch =
  		container_of(napi, struct stmmac_channel, napi);
  	struct stmmac_priv *priv = ch->priv_data;

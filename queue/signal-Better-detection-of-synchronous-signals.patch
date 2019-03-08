@@ -1,4 +1,4 @@
-From 00be44df9fc16bb9e0edd60136ad416254a4f085 Mon Sep 17 00:00:00 2001
+From cddcab7f02dfe380d09d9e155db8a03966200a43 Mon Sep 17 00:00:00 2001
 From: "Eric W. Biederman" <ebiederm@xmission.com>
 Date: Wed, 6 Feb 2019 17:51:47 -0600
 Subject: [PATCH] signal: Better detection of synchronous signals
@@ -39,9 +39,10 @@ Tested-by: Dmitry Vyukov <dvyukov@google.com>
 Reported-by: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: "Eric W. Biederman" <ebiederm@xmission.com>
 [PG: kernel_siginfo_t --> siginfo_t for older 4.18.x codebase.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/signal.c b/kernel/signal.c
-index 19deefb1d12b..335bf5a13aa8 100644
+index 19deefb1d12b..cd7bbe7a5900 100644
 --- a/kernel/signal.c
 +++ b/kernel/signal.c
 @@ -678,6 +678,48 @@ void signal_wake_up_state(struct task_struct *t, unsigned int state)

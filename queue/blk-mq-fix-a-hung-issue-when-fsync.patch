@@ -1,4 +1,4 @@
-From 85bd6e61f34dffa8ec2dc75ff3c02ee7b2f1cbce Mon Sep 17 00:00:00 2001
+From 989f29eb891e03a9fdbb8eb2d3b82a015fa14454 Mon Sep 17 00:00:00 2001
 From: Jianchao Wang <jianchao.w.wang@oracle.com>
 Date: Wed, 30 Jan 2019 17:01:56 +0800
 Subject: [PATCH] blk-mq: fix a hung issue when fsync
@@ -37,12 +37,13 @@ Reported-by: Florian Stecker <m19@florianstecker.de>
 Tested-by: Florian Stecker <m19@florianstecker.de>
 Signed-off-by: Jianchao Wang <jianchao.w.wang@oracle.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/blk-flush.c b/block/blk-flush.c
-index a3fc7191c694..6e0f2d97fc6d 100644
+index ce41f666de3e..76487948a27f 100644
 --- a/block/blk-flush.c
 +++ b/block/blk-flush.c
-@@ -335,7 +335,7 @@ static void mq_flush_data_end_io(struct request *rq, blk_status_t error)
+@@ -424,7 +424,7 @@ static void mq_flush_data_end_io(struct request *rq, blk_status_t error)
  	blk_flush_complete_seq(rq, fq, REQ_FSEQ_DATA, error);
  	spin_unlock_irqrestore(&fq->mq_flush_lock, flags);
  

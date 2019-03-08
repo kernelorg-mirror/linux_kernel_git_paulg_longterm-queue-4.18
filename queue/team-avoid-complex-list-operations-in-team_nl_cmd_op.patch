@@ -1,4 +1,4 @@
-From 2fdeee2549231b1f989f011bb18191f5660d3745 Mon Sep 17 00:00:00 2001
+From 2e97f1b9a8962ccd1dfc9ecb24251d7ffec76d59 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Mon, 11 Feb 2019 21:59:51 -0800
 Subject: [PATCH] team: avoid complex list operations in
@@ -41,12 +41,13 @@ Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Reviewed-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/team/team.c b/drivers/net/team/team.c
-index afd9d25d1992..958f1cf67282 100644
+index 00fbff43fad7..cbcac66eee5d 100644
 --- a/drivers/net/team/team.c
 +++ b/drivers/net/team/team.c
-@@ -256,17 +256,6 @@ static void __team_option_inst_mark_removed_port(struct team *team,
+@@ -261,17 +261,6 @@ static void __team_option_inst_mark_removed_port(struct team *team,
  	}
  }
  
@@ -64,7 +65,7 @@ index afd9d25d1992..958f1cf67282 100644
  static int __team_options_register(struct team *team,
  				   const struct team_option *option,
  				   size_t option_count)
-@@ -2460,7 +2449,6 @@ static int team_nl_cmd_options_set(struct sk_buff *skb, struct genl_info *info)
+@@ -2467,7 +2456,6 @@ static int team_nl_cmd_options_set(struct sk_buff *skb, struct genl_info *info)
  	int err = 0;
  	int i;
  	struct nlattr *nl_option;
@@ -72,7 +73,7 @@ index afd9d25d1992..958f1cf67282 100644
  
  	rtnl_lock();
  
-@@ -2480,6 +2468,7 @@ static int team_nl_cmd_options_set(struct sk_buff *skb, struct genl_info *info)
+@@ -2487,6 +2475,7 @@ static int team_nl_cmd_options_set(struct sk_buff *skb, struct genl_info *info)
  		struct nlattr *opt_attrs[TEAM_ATTR_OPTION_MAX + 1];
  		struct nlattr *attr;
  		struct nlattr *attr_data;
@@ -80,7 +81,7 @@ index afd9d25d1992..958f1cf67282 100644
  		enum team_option_type opt_type;
  		int opt_port_ifindex = 0; /* != 0 for per-port options */
  		u32 opt_array_index = 0;
-@@ -2584,23 +2573,17 @@ static int team_nl_cmd_options_set(struct sk_buff *skb, struct genl_info *info)
+@@ -2591,23 +2580,17 @@ static int team_nl_cmd_options_set(struct sk_buff *skb, struct genl_info *info)
  			if (err)
  				goto team_put;
  			opt_inst->changed = true;

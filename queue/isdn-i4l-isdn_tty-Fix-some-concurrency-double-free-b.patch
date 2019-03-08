@@ -1,4 +1,4 @@
-From 2ff33d6637393fe9348357285931811b76e1402f Mon Sep 17 00:00:00 2001
+From 8f9b395f368dd83402113942022cf0a9188a0248 Mon Sep 17 00:00:00 2001
 From: Jia-Ju Bai <baijiaju1990@gmail.com>
 Date: Tue, 8 Jan 2019 21:04:48 +0800
 Subject: [PATCH] isdn: i4l: isdn_tty: Fix some concurrency double-free bugs
@@ -32,12 +32,13 @@ isdn_tty_tiocmset() is added in isdn_tty_set_termios().
 
 Signed-off-by: Jia-Ju Bai <baijiaju1990@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/isdn/i4l/isdn_tty.c b/drivers/isdn/i4l/isdn_tty.c
-index 1b2239c1d569..dc1cded716c1 100644
+index 960f26348bb5..c2565af4cf23 100644
 --- a/drivers/isdn/i4l/isdn_tty.c
 +++ b/drivers/isdn/i4l/isdn_tty.c
-@@ -1437,15 +1437,19 @@ isdn_tty_set_termios(struct tty_struct *tty, struct ktermios *old_termios)
+@@ -1456,15 +1456,19 @@ isdn_tty_set_termios(struct tty_struct *tty, struct ktermios *old_termios)
  {
  	modem_info *info = (modem_info *) tty->driver_data;
  

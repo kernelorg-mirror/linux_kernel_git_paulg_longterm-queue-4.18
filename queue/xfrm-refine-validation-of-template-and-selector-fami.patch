@@ -1,4 +1,4 @@
-From 35e6103861a3a970de6c84688c6e7a1f65b164ca Mon Sep 17 00:00:00 2001
+From 87a6377326f4f958fbdacb132d6b77814ee2bac0 Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Wed, 9 Jan 2019 14:37:34 +0100
 Subject: [PATCH] xfrm: refine validation of template and selector families
@@ -32,12 +32,13 @@ Reported-by: 3ntr0py1337@gmail.com
 Reported-by: Daniel Borkmann <daniel@iogearbox.net>
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index 277c1c46fe94..c6d26afcf89d 100644
+index ce7c56cbf373..97e79d3d3870 100644
 --- a/net/xfrm/xfrm_user.c
 +++ b/net/xfrm/xfrm_user.c
-@@ -1488,10 +1488,15 @@ static int validate_tmpl(int nr, struct xfrm_user_tmpl *ut, u16 family)
+@@ -1451,10 +1451,15 @@ static int validate_tmpl(int nr, struct xfrm_user_tmpl *ut, u16 family)
  		if (!ut[i].family)
  			ut[i].family = family;
  

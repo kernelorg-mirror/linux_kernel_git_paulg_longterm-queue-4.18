@@ -1,4 +1,4 @@
-From 0b698005a9d11c0e91141ec11a2c4918a129f703 Mon Sep 17 00:00:00 2001
+From e412a70260ee04ffa8fcf8deeabde247bbd701ae Mon Sep 17 00:00:00 2001
 From: Stanislav Fomichev <sdf@google.com>
 Date: Wed, 16 Jan 2019 14:03:15 -0800
 Subject: [PATCH] bpf: don't assume build-id length is always 20 bytes
@@ -23,9 +23,10 @@ Fixes: 615755a77b24 ("bpf: extend stackmap to save binary_build_id+offset instea
 Acked-by: Song Liu <songliubraving@fb.com>
 Signed-off-by: Stanislav Fomichev <sdf@google.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/stackmap.c b/kernel/bpf/stackmap.c
-index d9e2483669d0..f9df545e92f6 100644
+index f7a7a0c4b765..86ec33fb97e7 100644
 --- a/kernel/bpf/stackmap.c
 +++ b/kernel/bpf/stackmap.c
 @@ -180,11 +180,14 @@ static inline int stack_map_parse_build_id(void *page_addr,

@@ -1,4 +1,4 @@
-From 050c17f239fd53adb55aa768d4f41bc76c0fe045 Mon Sep 17 00:00:00 2001
+From 999e16e6f105d359e9c7d2ca6a4c6f9a5a281090 Mon Sep 17 00:00:00 2001
 From: Ralph Campbell <rcampbell@nvidia.com>
 Date: Wed, 20 Feb 2019 22:18:58 -0800
 Subject: [PATCH] numa: change get_mempolicy() to use nr_node_ids instead of
@@ -33,12 +33,13 @@ Cc: Waiman Long <longman@redhat.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index d4496d9d34f5..ee2bce59d2bf 100644
+index 73fd00d2df8c..8cd1800fb0f4 100644
 --- a/mm/mempolicy.c
 +++ b/mm/mempolicy.c
-@@ -1314,7 +1314,7 @@ static int copy_nodes_to_user(unsigned long __user *mask, unsigned long maxnode,
+@@ -1300,7 +1300,7 @@ static int copy_nodes_to_user(unsigned long __user *mask, unsigned long maxnode,
  			      nodemask_t *nodes)
  {
  	unsigned long copy = ALIGN(maxnode-1, 64) / 8;
@@ -47,7 +48,7 @@ index d4496d9d34f5..ee2bce59d2bf 100644
  
  	if (copy > nbytes) {
  		if (copy > PAGE_SIZE)
-@@ -1491,7 +1491,7 @@ static int kernel_get_mempolicy(int __user *policy,
+@@ -1477,7 +1477,7 @@ static int kernel_get_mempolicy(int __user *policy,
  	int uninitialized_var(pval);
  	nodemask_t nodes;
  
@@ -56,7 +57,7 @@ index d4496d9d34f5..ee2bce59d2bf 100644
  		return -EINVAL;
  
  	err = do_get_mempolicy(&pval, &nodes, addr, flags);
-@@ -1527,7 +1527,7 @@ COMPAT_SYSCALL_DEFINE5(get_mempolicy, int __user *, policy,
+@@ -1513,7 +1513,7 @@ COMPAT_SYSCALL_DEFINE5(get_mempolicy, int __user *, policy,
  	unsigned long nr_bits, alloc_size;
  	DECLARE_BITMAP(bm, MAX_NUMNODES);
  

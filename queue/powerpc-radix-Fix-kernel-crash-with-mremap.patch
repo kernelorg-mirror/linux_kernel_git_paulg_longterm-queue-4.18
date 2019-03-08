@@ -1,4 +1,4 @@
-From 32bea2fdc6dc0721f672b6ec3522e8a38fcb12cc Mon Sep 17 00:00:00 2001
+From 45bbd5c6f965379b09051ce955928b44cca1a573 Mon Sep 17 00:00:00 2001
 From: "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>
 Date: Wed, 23 Jan 2019 11:51:38 +0530
 Subject: [PATCH] powerpc/radix: Fix kernel crash with mremap()
@@ -26,6 +26,7 @@ Fixes: 675d995297d4 ("powerpc/book3s64: Enable split pmd ptlock.")
 Cc: stable@vger.kernel.org # v4.18+
 Signed-off-by: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/book3s/64/pgtable.h b/arch/powerpc/include/asm/book3s/64/pgtable.h
 index 9532dff28091..10f34486a41a 100644

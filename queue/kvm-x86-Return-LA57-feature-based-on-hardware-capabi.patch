@@ -1,4 +1,4 @@
-From 0a1e1f3a6decb1552ca15a34d1d47211e34db3f8 Mon Sep 17 00:00:00 2001
+From 0dc1e0d1bec955b689163aac4a0e729a748930ff Mon Sep 17 00:00:00 2001
 From: Yu Zhang <yu.c.zhang@linux.intel.com>
 Date: Fri, 1 Feb 2019 00:09:43 +0800
 Subject: [PATCH] kvm: x86: Return LA57 feature based on hardware capability
@@ -18,6 +18,7 @@ by return the true hardware capability when Qemu queries.
 Signed-off-by: Yu Zhang <yu.c.zhang@linux.intel.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/cpuid.c b/arch/x86/kvm/cpuid.c
 index 7e042e3d47fd..dbc05447a516 100644

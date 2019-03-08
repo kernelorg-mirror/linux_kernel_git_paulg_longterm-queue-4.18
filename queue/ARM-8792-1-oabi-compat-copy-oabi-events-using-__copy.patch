@@ -1,4 +1,4 @@
-From 73dad6efbe311d36786ea8cd6d748794a446b580 Mon Sep 17 00:00:00 2001
+From 325347117ff2d670032d330648c482d0ceebe39c Mon Sep 17 00:00:00 2001
 From: Julien Thierry <julien.thierry@arm.com>
 Date: Wed, 13 Feb 2019 16:32:10 -0500
 Subject: [PATCH] ARM: 8792/1: oabi-compat: copy oabi events using
@@ -17,9 +17,10 @@ Signed-off-by: David A. Long <dave.long@linaro.org>
 Reviewed-by: Julien Thierry <julien.thierry@arm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 [PG: Use 4.19.24 version of ARM32 spectre series of commits.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/kernel/sys_oabi-compat.c b/arch/arm/kernel/sys_oabi-compat.c
-index f0dd4b6ebb63..40da0872170f 100644
+index 1df21a61e379..8154c0594fb9 100644
 --- a/arch/arm/kernel/sys_oabi-compat.c
 +++ b/arch/arm/kernel/sys_oabi-compat.c
 @@ -277,6 +277,7 @@ asmlinkage long sys_oabi_epoll_wait(int epfd,

@@ -1,4 +1,4 @@
-From c54f0ea9f7fe8a7dd1b61d17455060f5f7044971 Mon Sep 17 00:00:00 2001
+From 9f6ea6d7b86b3c13d63f15d318dd0abb39d0fa1c Mon Sep 17 00:00:00 2001
 From: Mikulas Patocka <mpatocka@redhat.com>
 Date: Mon, 8 Oct 2018 12:57:34 +0200
 Subject: [PATCH] udlfb: handle unplug properly
@@ -37,6 +37,7 @@ cc: Dave Airlie <airlied@redhat.com>
 Cc: Bernie Thompson <bernie@plugable.com>,
 Cc: Ladislav Michl <ladis@linux-mips.org>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/udlfb.c b/drivers/video/fbdev/udlfb.c
 index 862e8027acf6..44fd8572a76c 100644

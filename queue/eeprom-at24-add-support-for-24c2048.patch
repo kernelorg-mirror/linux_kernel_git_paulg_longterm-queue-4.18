@@ -1,4 +1,4 @@
-From 37cf28d3b5bca1b532a0b6aac722e7f2788a9294 Mon Sep 17 00:00:00 2001
+From b1ac56b7f8c7a1cc3b7007a64d16d45367fceec6 Mon Sep 17 00:00:00 2001
 From: Adrian Bunk <bunk@kernel.org>
 Date: Thu, 29 Nov 2018 21:58:58 +0200
 Subject: [PATCH] eeprom: at24: add support for 24c2048
@@ -9,9 +9,10 @@ Works with ST M24M02.
 
 Signed-off-by: Adrian Bunk <bunk@kernel.org>
 Signed-off-by: Bartosz Golaszewski <brgl@bgdev.pl>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/eeprom/Kconfig b/drivers/misc/eeprom/Kconfig
-index fe7a1d27a017..a846faefa210 100644
+index 68a1ac929917..d382b13c27dd 100644
 --- a/drivers/misc/eeprom/Kconfig
 +++ b/drivers/misc/eeprom/Kconfig
 @@ -13,7 +13,7 @@ config EEPROM_AT24
@@ -24,10 +25,10 @@ index fe7a1d27a017..a846faefa210 100644
  	  Unless you like data loss puzzles, always be sure that any chip
  	  you configure as a 24c32 (32 kbit) or larger is NOT really a
 diff --git a/drivers/misc/eeprom/at24.c b/drivers/misc/eeprom/at24.c
-index 636ed7149793..ddfcf4ade7bf 100644
+index 7e50e1d6f58c..94836fcbe721 100644
 --- a/drivers/misc/eeprom/at24.c
 +++ b/drivers/misc/eeprom/at24.c
-@@ -156,6 +156,7 @@ AT24_CHIP_DATA(at24_data_24c128, 131072 / 8, AT24_FLAG_ADDR16);
+@@ -173,6 +173,7 @@ AT24_CHIP_DATA(at24_data_24c128, 131072 / 8, AT24_FLAG_ADDR16);
  AT24_CHIP_DATA(at24_data_24c256, 262144 / 8, AT24_FLAG_ADDR16);
  AT24_CHIP_DATA(at24_data_24c512, 524288 / 8, AT24_FLAG_ADDR16);
  AT24_CHIP_DATA(at24_data_24c1024, 1048576 / 8, AT24_FLAG_ADDR16);
@@ -35,7 +36,7 @@ index 636ed7149793..ddfcf4ade7bf 100644
  /* identical to 24c08 ? */
  AT24_CHIP_DATA(at24_data_INT3499, 8192 / 8, 0);
  
-@@ -182,6 +183,7 @@ static const struct i2c_device_id at24_ids[] = {
+@@ -199,6 +200,7 @@ static const struct i2c_device_id at24_ids[] = {
  	{ "24c256",	(kernel_ulong_t)&at24_data_24c256 },
  	{ "24c512",	(kernel_ulong_t)&at24_data_24c512 },
  	{ "24c1024",	(kernel_ulong_t)&at24_data_24c1024 },
@@ -43,7 +44,7 @@ index 636ed7149793..ddfcf4ade7bf 100644
  	{ "at24",	0 },
  	{ /* END OF LIST */ }
  };
-@@ -210,6 +212,7 @@ static const struct of_device_id at24_of_match[] = {
+@@ -227,6 +229,7 @@ static const struct of_device_id at24_of_match[] = {
  	{ .compatible = "atmel,24c256",		.data = &at24_data_24c256 },
  	{ .compatible = "atmel,24c512",		.data = &at24_data_24c512 },
  	{ .compatible = "atmel,24c1024",	.data = &at24_data_24c1024 },

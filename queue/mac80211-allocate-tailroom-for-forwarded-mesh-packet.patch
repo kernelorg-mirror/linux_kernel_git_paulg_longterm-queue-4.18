@@ -1,4 +1,4 @@
-From 51d0af222f6fa43134c6187ab4f374630f6e0d96 Mon Sep 17 00:00:00 2001
+From 09acfbb2369f6c677cc182776fcdff5593cc0cc0 Mon Sep 17 00:00:00 2001
 From: Felix Fietkau <nbd@nbd.name>
 Date: Fri, 22 Feb 2019 13:21:15 +0100
 Subject: [PATCH] mac80211: allocate tailroom for forwarded mesh packets
@@ -12,12 +12,13 @@ Fixes WARN_ON in ccmp_encrypt_skb and resulting packet loss.
 Cc: stable@vger.kernel.org
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index bb4d71efb6fb..c2a6da5d80da 100644
+index 0960480ecacf..538bc0428014 100644
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -2644,6 +2644,7 @@ ieee80211_rx_h_mesh_fwding(struct ieee80211_rx_data *rx)
+@@ -2482,6 +2482,7 @@ ieee80211_rx_h_mesh_fwding(struct ieee80211_rx_data *rx)
  	struct ieee80211_sub_if_data *sdata = rx->sdata;
  	struct ieee80211_if_mesh *ifmsh = &sdata->u.mesh;
  	u16 ac, q, hdrlen;
@@ -25,7 +26,7 @@ index bb4d71efb6fb..c2a6da5d80da 100644
  
  	hdr = (struct ieee80211_hdr *) skb->data;
  	hdrlen = ieee80211_hdrlen(hdr->frame_control);
-@@ -2732,8 +2733,12 @@ ieee80211_rx_h_mesh_fwding(struct ieee80211_rx_data *rx)
+@@ -2568,8 +2569,12 @@ ieee80211_rx_h_mesh_fwding(struct ieee80211_rx_data *rx)
  	if (!ifmsh->mshcfg.dot11MeshForwarding)
  		goto out;
  

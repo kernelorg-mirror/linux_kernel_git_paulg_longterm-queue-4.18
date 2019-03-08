@@ -1,4 +1,4 @@
-From 1ec17dbd90f8b638f41ee650558609c1af63dfa0 Mon Sep 17 00:00:00 2001
+From 1ce675a721ee70312fcc2a37e7ce0d2ba44b719a Mon Sep 17 00:00:00 2001
 From: Konstantin Khlebnikov <khlebnikov@yandex-team.ru>
 Date: Sat, 9 Feb 2019 13:35:52 +0300
 Subject: [PATCH] inet_diag: fix reporting cgroup classid and fallback to
@@ -31,6 +31,7 @@ for most common setup when net_cls isn't set and/or cgroup2 in use.
 Fixes: 0888e372c37f ("net: inet: diag: expose sockets cgroup classid")
 Signed-off-by: Konstantin Khlebnikov <khlebnikov@yandex-team.ru>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/uapi/linux/inet_diag.h b/include/uapi/linux/inet_diag.h
 index 14565d703291..e8baca85bac6 100644

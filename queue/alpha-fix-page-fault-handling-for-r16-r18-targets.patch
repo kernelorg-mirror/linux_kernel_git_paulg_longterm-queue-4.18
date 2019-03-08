@@ -1,4 +1,4 @@
-From 491af60ffb848b59e82f7c9145833222e0bf27a5 Mon Sep 17 00:00:00 2001
+From d0b44feac2472f6cc4f8d2ef62d13df06f1adfd2 Mon Sep 17 00:00:00 2001
 From: Sergei Trofimovich <slyfox@gentoo.org>
 Date: Mon, 31 Dec 2018 11:53:55 +0000
 Subject: [PATCH] alpha: fix page fault handling for r16-r18 targets
@@ -97,9 +97,10 @@ Cc: stable@vger.kernel.org # v2.1.32+
 Bug: https://bugs.gentoo.org/672040
 Signed-off-by: Sergei Trofimovich <slyfox@gentoo.org>
 Signed-off-by: Matt Turner <mattst88@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/alpha/mm/fault.c b/arch/alpha/mm/fault.c
-index d73dc473fbb9..188fc9256baf 100644
+index de2bd217adad..40bb133bb5c5 100644
 --- a/arch/alpha/mm/fault.c
 +++ b/arch/alpha/mm/fault.c
 @@ -78,7 +78,7 @@ __load_new_mm_context(struct mm_struct *next_mm)

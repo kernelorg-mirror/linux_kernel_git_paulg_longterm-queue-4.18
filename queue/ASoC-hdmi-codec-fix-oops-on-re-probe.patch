@@ -1,4 +1,4 @@
-From 0ce23d6d42147a692768e6baaaa3db75c44f4235 Mon Sep 17 00:00:00 2001
+From 4669ab58ce6d88d84c46c4851d3ec45ef5752428 Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Thu, 17 Jan 2019 17:32:05 +0000
 Subject: [PATCH] ASoC: hdmi-codec: fix oops on re-probe
@@ -42,6 +42,7 @@ this oops.
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/hdmi-codec.c b/sound/soc/codecs/hdmi-codec.c
 index d00734d31e04..e5b6769b9797 100644

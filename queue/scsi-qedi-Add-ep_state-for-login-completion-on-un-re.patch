@@ -1,4 +1,4 @@
-From 34a2ce887668db9dda4b56e6f155c49ac13f3e54 Mon Sep 17 00:00:00 2001
+From f0a850a7352cc05381d8f41150c36daedc0289f8 Mon Sep 17 00:00:00 2001
 From: Manish Rangankar <mrangankar@marvell.com>
 Date: Wed, 9 Jan 2019 01:39:07 -0800
 Subject: [PATCH] scsi: qedi: Add ep_state for login completion on un-reachable
@@ -14,12 +14,13 @@ un-reachable target and thus proceed login to other reachable targets.
 
 Signed-off-by: Manish Rangankar <mrangankar@marvell.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qedi/qedi_iscsi.c b/drivers/scsi/qedi/qedi_iscsi.c
-index 4da660c1c431..6d6d6013e35b 100644
+index 2f0a4f2c5ff8..d4821b9dea45 100644
 --- a/drivers/scsi/qedi/qedi_iscsi.c
 +++ b/drivers/scsi/qedi/qedi_iscsi.c
-@@ -953,6 +953,7 @@ static int qedi_ep_poll(struct iscsi_endpoint *ep, int timeout_ms)
+@@ -954,6 +954,7 @@ static int qedi_ep_poll(struct iscsi_endpoint *ep, int timeout_ms)
  
  	qedi_ep = ep->dd_data;
  	if (qedi_ep->state == EP_STATE_IDLE ||
@@ -27,7 +28,7 @@ index 4da660c1c431..6d6d6013e35b 100644
  	    qedi_ep->state == EP_STATE_OFLDCONN_FAILED)
  		return -1;
  
-@@ -1035,6 +1036,7 @@ static void qedi_ep_disconnect(struct iscsi_endpoint *ep)
+@@ -1036,6 +1037,7 @@ static void qedi_ep_disconnect(struct iscsi_endpoint *ep)
  
  	switch (qedi_ep->state) {
  	case EP_STATE_OFLDCONN_START:
@@ -35,7 +36,7 @@ index 4da660c1c431..6d6d6013e35b 100644
  		goto ep_release_conn;
  	case EP_STATE_OFLDCONN_FAILED:
  			break;
-@@ -1225,6 +1227,7 @@ static int qedi_set_path(struct Scsi_Host *shost, struct iscsi_path *path_data)
+@@ -1226,6 +1228,7 @@ static int qedi_set_path(struct Scsi_Host *shost, struct iscsi_path *path_data)
  
  	if (!is_valid_ether_addr(&path_data->mac_addr[0])) {
  		QEDI_NOTICE(&qedi->dbg_ctx, "dst mac NOT VALID\n");

@@ -1,4 +1,4 @@
-From 248b57015f35c94d4eae2fdd8c6febf5cd703900 Mon Sep 17 00:00:00 2001
+From e8af920d29b499d2aaae39336b483591da5688c4 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Tue, 25 Dec 2018 22:18:23 -0600
 Subject: [PATCH] leds: lp5523: fix a missing check of return value of
@@ -14,6 +14,7 @@ fails, returns with its error code.
 
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Signed-off-by: Jacek Anaszewski <jacek.anaszewski@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/leds/leds-lp5523.c b/drivers/leds/leds-lp5523.c
 index a2e74feee2b2..fd64df5a57a5 100644

@@ -1,4 +1,4 @@
-From 9be9db9f78f52ef03ee90063730cb9d730e7032b Mon Sep 17 00:00:00 2001
+From 85d98632927ce7abe544a4430022e62382107cbd Mon Sep 17 00:00:00 2001
 From: Avri Altman <avri.altman@wdc.com>
 Date: Thu, 10 Jan 2019 13:31:26 +0200
 Subject: [PATCH] scsi: ufs: Fix geometry descriptor size
@@ -15,9 +15,10 @@ according to UFS2.1, and wasn't changed in UFS3.0.
 Fixes: c720c091222e (scsi: ufs: sysfs: geometry descriptor)
 Signed-off-by: Avri Altman <avri.altman@wdc.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ufs/ufs.h b/drivers/scsi/ufs/ufs.h
-index dd65fea07687..6d176815e6ce 100644
+index 14e5bf7af0bb..c3bcaaec0fc5 100644
 --- a/drivers/scsi/ufs/ufs.h
 +++ b/drivers/scsi/ufs/ufs.h
 @@ -195,7 +195,7 @@ enum ufs_desc_def_size {

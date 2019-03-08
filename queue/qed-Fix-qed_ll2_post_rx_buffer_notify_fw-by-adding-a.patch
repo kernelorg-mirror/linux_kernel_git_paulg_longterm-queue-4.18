@@ -1,4 +1,4 @@
-From 46721c3d9e273aea880e9ff835b0e1271e1cd2fb Mon Sep 17 00:00:00 2001
+From c061ec0155e05949a4b03de94213546e28912789 Mon Sep 17 00:00:00 2001
 From: Denis Bolotin <dbolotin@marvell.com>
 Date: Thu, 3 Jan 2019 12:02:40 +0200
 Subject: [PATCH] qed: Fix qed_ll2_post_rx_buffer_notify_fw() by adding a write
@@ -11,12 +11,13 @@ Make sure chain element is updated before ringing the doorbell.
 Signed-off-by: Denis Bolotin <dbolotin@marvell.com>
 Signed-off-by: Ariel Elior <aelior@marvell.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_ll2.c b/drivers/net/ethernet/qlogic/qed/qed_ll2.c
-index 90afd514ffe1..d9237c65a838 100644
+index b2c8d0b16b0d..54bf975fe1e1 100644
 --- a/drivers/net/ethernet/qlogic/qed/qed_ll2.c
 +++ b/drivers/net/ethernet/qlogic/qed/qed_ll2.c
-@@ -1619,6 +1619,10 @@ static void qed_ll2_post_rx_buffer_notify_fw(struct qed_hwfn *p_hwfn,
+@@ -1591,6 +1591,10 @@ static void qed_ll2_post_rx_buffer_notify_fw(struct qed_hwfn *p_hwfn,
  	cq_prod = qed_chain_get_prod_idx(&p_rx->rcq_chain);
  	rx_prod.bd_prod = cpu_to_le16(bd_prod);
  	rx_prod.cqe_prod = cpu_to_le16(cq_prod);

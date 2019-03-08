@@ -1,4 +1,4 @@
-From 59d49076ae3e6912e6d7df2fd68e2337f3d02036 Mon Sep 17 00:00:00 2001
+From ce30118622ad6bd0dbebee199ed959bbf630f32d Mon Sep 17 00:00:00 2001
 From: David Howells <dhowells@redhat.com>
 Date: Wed, 9 Jan 2019 17:23:54 +0000
 Subject: [PATCH] afs: Fix key refcounting in file locking code
@@ -11,12 +11,13 @@ holding a ref, but it isn't always given an extra ref, however.
 
 Fixes: 0fafdc9f888b ("afs: Fix file locking")
 Signed-off-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/afs/flock.c b/fs/afs/flock.c
-index 0568fd986821..e432bd27a2e7 100644
+index dc62d15a964b..1bb300ef362b 100644
 --- a/fs/afs/flock.c
 +++ b/fs/afs/flock.c
-@@ -208,7 +208,7 @@ again:
+@@ -208,7 +208,7 @@ void afs_lock_work(struct work_struct *work)
  		/* The new front of the queue now owns the state variables. */
  		next = list_entry(vnode->pending_locks.next,
  				  struct file_lock, fl_u.afs.link);
@@ -35,10 +36,10 @@ index 0568fd986821..e432bd27a2e7 100644
  	vnode->lock_state = AFS_VNODE_LOCK_WAITING_FOR_CB;
  	afs_lock_may_be_available(vnode);
 diff --git a/fs/afs/inode.c b/fs/afs/inode.c
-index 211343831c30..1a4ce07fb406 100644
+index 071075d775a9..4dba299bdb01 100644
 --- a/fs/afs/inode.c
 +++ b/fs/afs/inode.c
-@@ -545,6 +545,8 @@ void afs_evict_inode(struct inode *inode)
+@@ -543,6 +543,8 @@ void afs_evict_inode(struct inode *inode)
  #endif
  
  	afs_put_permits(rcu_access_pointer(vnode->permit_cache));

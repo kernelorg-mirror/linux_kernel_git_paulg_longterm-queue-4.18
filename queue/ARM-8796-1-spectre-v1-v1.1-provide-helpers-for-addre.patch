@@ -1,4 +1,4 @@
-From 20f8cfa686ce1d5989ad955608c0926e89bbe372 Mon Sep 17 00:00:00 2001
+From 603988b822c2b23f6f9cd44f57db16743597db73 Mon Sep 17 00:00:00 2001
 From: Julien Thierry <julien.thierry@arm.com>
 Date: Wed, 13 Feb 2019 16:32:14 -0500
 Subject: [PATCH] ARM: 8796/1: spectre-v1,v1.1: provide helpers for address
@@ -17,6 +17,7 @@ Signed-off-by: David A. Long <dave.long@linaro.org>
 Reviewed-by: Julien Thierry <julien.thierry@arm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 [PG: Use 4.19.24 version of ARM32 spectre series of commits.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/assembler.h b/arch/arm/include/asm/assembler.h
 index b17ee03d280b..88286dd483ff 100644

@@ -1,4 +1,4 @@
-From 4af396ae4836c4ecab61e975b8e61270c551894d Mon Sep 17 00:00:00 2001
+From 42ce65bb0b88dcb896cbc2284982cfa2847c3ae4 Mon Sep 17 00:00:00 2001
 From: Stanislav Fomichev <sdf@google.com>
 Date: Wed, 16 Jan 2019 14:03:16 -0800
 Subject: [PATCH] bpf: zero out build_id for BPF_STACK_BUILD_ID_IP
@@ -14,9 +14,10 @@ Fixes: 615755a77b24 ("bpf: extend stackmap to save binary_build_id+offset instea
 Acked-by: Song Liu <songliubraving@fb.com>
 Signed-off-by: Stanislav Fomichev <sdf@google.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/stackmap.c b/kernel/bpf/stackmap.c
-index f9df545e92f6..d43b14535827 100644
+index 86ec33fb97e7..c50debe74189 100644
 --- a/kernel/bpf/stackmap.c
 +++ b/kernel/bpf/stackmap.c
 @@ -314,6 +314,7 @@ static void stack_map_get_build_id_offset(struct bpf_stack_build_id *id_offs,

@@ -1,4 +1,4 @@
-From b0aff01e7aa6ad2d6998ef1323843212d1db8b04 Mon Sep 17 00:00:00 2001
+From a1d44a7b419d698d73535feca831964d48909551 Mon Sep 17 00:00:00 2001
 From: Dien Pham <dien.pham.ry@renesas.com>
 Date: Wed, 3 Oct 2018 15:58:41 +0200
 Subject: [PATCH] mfd: bd9571mwv: Add volatile register to make DVFS work
@@ -15,6 +15,7 @@ Signed-off-by: Dien Pham <dien.pham.ry@renesas.com>
 Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Reviewed-by: Marek Vasut <marek.vasut@gmail.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mfd/bd9571mwv.c b/drivers/mfd/bd9571mwv.c
 index 503979c81dae..fab3cdc27ed6 100644

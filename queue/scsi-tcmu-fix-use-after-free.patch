@@ -1,4 +1,4 @@
-From b5a2e0d5956db5b84c994de38f17399208ac294a Mon Sep 17 00:00:00 2001
+From 1a8bdedb9c4ab9044690a415cbc20d2c16d854d7 Mon Sep 17 00:00:00 2001
 From: Xiubo Li <xiubli@redhat.com>
 Date: Tue, 22 Jan 2019 18:10:51 +0800
 Subject: [PATCH] scsi: tcmu: fix use after free
@@ -11,6 +11,7 @@ Cc: Mike Christie <mchristi@redhat.com>
 Signed-off-by: Xiubo Li <xiubli@redhat.com>
 Reviewed-by: Mike Christie <mchristi@redhat.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
 index f3a8d0e56c03..3b62dbfb6fd3 100644

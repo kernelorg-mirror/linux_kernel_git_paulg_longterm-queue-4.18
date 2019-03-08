@@ -1,4 +1,4 @@
-From 33a78fcc56780cc7e2e47b732096dc3ce04b59f3 Mon Sep 17 00:00:00 2001
+From 2cc7c3e80a4575269851279546c43ed8b6b66435 Mon Sep 17 00:00:00 2001
 From: Madalin Bucur <madalin.bucur@nxp.com>
 Date: Thu, 17 Jan 2019 11:42:27 +0200
 Subject: [PATCH] dpaa_eth: NETIF_F_LLTX requires to do our own update of
@@ -11,6 +11,7 @@ trans_start does not get updated if NETIF_F_LLTX is declared.
 
 Signed-off-by: Madalin Bucur <madalin.bucur@nxp.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c b/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c
 index ab02057ac730..a5a3da42c78c 100644

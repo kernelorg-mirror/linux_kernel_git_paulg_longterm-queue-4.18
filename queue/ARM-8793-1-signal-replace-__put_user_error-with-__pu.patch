@@ -1,4 +1,4 @@
-From ba22d59418232925d07891857149156d8cbe77b2 Mon Sep 17 00:00:00 2001
+From 60d65104403e2c07b2af5b9d9a821ec118e8aff8 Mon Sep 17 00:00:00 2001
 From: Julien Thierry <julien.thierry@arm.com>
 Date: Wed, 13 Feb 2019 16:32:11 -0500
 Subject: [PATCH] ARM: 8793/1: signal: replace __put_user_error with __put_user
@@ -14,9 +14,10 @@ Signed-off-by: David A. Long <dave.long@linaro.org>
 Reviewed-by: Julien Thierry <julien.thierry@arm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 [PG: Use 4.19.24 version of ARM32 spectre series of commits.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/kernel/signal.c b/arch/arm/kernel/signal.c
-index 1e2ecfe080bb..b908382b69ff 100644
+index 9872877b3a08..55a11de43219 100644
 --- a/arch/arm/kernel/signal.c
 +++ b/arch/arm/kernel/signal.c
 @@ -336,7 +336,7 @@ setup_sigframe(struct sigframe __user *sf, struct pt_regs *regs, sigset_t *set)

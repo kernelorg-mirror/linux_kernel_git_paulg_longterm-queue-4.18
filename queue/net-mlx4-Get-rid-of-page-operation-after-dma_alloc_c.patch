@@ -1,4 +1,4 @@
-From f65e192af35058e5c82da9e90871b472d24912bc Mon Sep 17 00:00:00 2001
+From d15760956eedd98f2a03ffc1affdcbd4a1e60509 Mon Sep 17 00:00:00 2001
 From: Stephen Warren <swarren@nvidia.com>
 Date: Thu, 3 Jan 2019 10:23:23 -0700
 Subject: [PATCH] net/mlx4: Get rid of page operation after dma_alloc_coherent
@@ -22,9 +22,10 @@ Based-on-code-from: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Stephen Warren <swarren@nvidia.com>
 Reviewed-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/icm.c b/drivers/net/ethernet/mellanox/mlx4/icm.c
-index 4b4351141b94..76b84d08a058 100644
+index 7262c6310650..288fca826a55 100644
 --- a/drivers/net/ethernet/mellanox/mlx4/icm.c
 +++ b/drivers/net/ethernet/mellanox/mlx4/icm.c
 @@ -57,12 +57,12 @@ static void mlx4_free_icm_pages(struct mlx4_dev *dev, struct mlx4_icm_chunk *chu

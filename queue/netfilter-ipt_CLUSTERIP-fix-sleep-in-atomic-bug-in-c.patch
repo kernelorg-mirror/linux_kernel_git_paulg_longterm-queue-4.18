@@ -1,4 +1,4 @@
-From 2a61d8b883bbad26b06d2e6cc3777a697e78830d Mon Sep 17 00:00:00 2001
+From 511c26290ad3df0206849c4f751264021f7b4ee5 Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Mon, 5 Nov 2018 18:23:13 +0900
 Subject: [PATCH] netfilter: ipt_CLUSTERIP: fix sleep-in-atomic bug in
@@ -52,9 +52,10 @@ SHELL#2
 Fixes: b3e456fce9f5 ("netfilter: ipt_CLUSTERIP: fix a race condition of proc file creation")
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/netfilter/ipt_CLUSTERIP.c b/net/ipv4/netfilter/ipt_CLUSTERIP.c
-index ddf9a878932a..d4d549a46c04 100644
+index fb1e7f237f53..3cd237b42f44 100644
 --- a/net/ipv4/netfilter/ipt_CLUSTERIP.c
 +++ b/net/ipv4/netfilter/ipt_CLUSTERIP.c
 @@ -56,7 +56,7 @@ struct clusterip_config {
@@ -110,7 +111,7 @@ index ddf9a878932a..d4d549a46c04 100644
  		if (!c->pde) {
  			err = -ENOMEM;
  			goto err;
-@@ -832,6 +837,7 @@ static int clusterip_net_init(struct net *net)
+@@ -833,6 +838,7 @@ static int clusterip_net_init(struct net *net)
  		pr_err("Unable to proc dir entry\n");
  		return -ENOMEM;
  	}
@@ -118,7 +119,7 @@ index ddf9a878932a..d4d549a46c04 100644
  #endif /* CONFIG_PROC_FS */
  
  	return 0;
-@@ -840,9 +846,12 @@ static int clusterip_net_init(struct net *net)
+@@ -841,9 +847,12 @@ static int clusterip_net_init(struct net *net)
  static void clusterip_net_exit(struct net *net)
  {
  	struct clusterip_net *cn = clusterip_pernet(net);

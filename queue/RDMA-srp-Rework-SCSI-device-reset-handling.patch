@@ -1,4 +1,4 @@
-From 48396e80fb6526ea5ed267bd84f028bae56d2f9e Mon Sep 17 00:00:00 2001
+From 5ab043ffc714cabf0868e414964e955e7cfff621 Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bvanassche@acm.org>
 Date: Wed, 30 Jan 2019 14:05:55 -0800
 Subject: [PATCH] RDMA/srp: Rework SCSI device reset handling
@@ -31,12 +31,13 @@ Cc: <stable@vger.kernel.org>
 Fixes: 94a9174c630c ("IB/srp: reduce lock coverage of command completion")
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/srp/ib_srp.c b/drivers/infiniband/ulp/srp/ib_srp.c
-index 31d91538bbf4..694324b37480 100644
+index 2b8cc76bb77e..b7a2a49fc77d 100644
 --- a/drivers/infiniband/ulp/srp/ib_srp.c
 +++ b/drivers/infiniband/ulp/srp/ib_srp.c
-@@ -3032,7 +3032,6 @@ static int srp_reset_device(struct scsi_cmnd *scmnd)
+@@ -2954,7 +2954,6 @@ static int srp_reset_device(struct scsi_cmnd *scmnd)
  {
  	struct srp_target_port *target = host_to_target(scmnd->device->host);
  	struct srp_rdma_ch *ch;
@@ -44,7 +45,7 @@ index 31d91538bbf4..694324b37480 100644
  	u8 status;
  
  	shost_printk(KERN_ERR, target->scsi_host, "SRP reset_device called\n");
-@@ -3044,15 +3043,6 @@ static int srp_reset_device(struct scsi_cmnd *scmnd)
+@@ -2966,15 +2965,6 @@ static int srp_reset_device(struct scsi_cmnd *scmnd)
  	if (status)
  		return FAILED;
  

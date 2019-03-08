@@ -1,4 +1,4 @@
-From 9114daa825fc3f335f9bea3313ce667090187280 Mon Sep 17 00:00:00 2001
+From 1700f1c6808a0902626fdeeb4361cf9464ba2951 Mon Sep 17 00:00:00 2001
 From: Sven Eckelmann <sven@narfation.org>
 Date: Mon, 31 Dec 2018 22:31:01 +0100
 Subject: [PATCH] batman-adv: Force mac header to start of data on xmit
@@ -22,9 +22,10 @@ Reported-by: syzbot+9d7405c7faa390e60b4e@syzkaller.appspotmail.com
 Reported-by: syzbot+7d20bc3f1ddddc0f9079@syzkaller.appspotmail.com
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/batman-adv/soft-interface.c b/net/batman-adv/soft-interface.c
-index 5db5a0a4c959..b85ca809e509 100644
+index 626ddca332db..3899fa6e201d 100644
 --- a/net/batman-adv/soft-interface.c
 +++ b/net/batman-adv/soft-interface.c
 @@ -221,6 +221,8 @@ static netdev_tx_t batadv_interface_tx(struct sk_buff *skb,

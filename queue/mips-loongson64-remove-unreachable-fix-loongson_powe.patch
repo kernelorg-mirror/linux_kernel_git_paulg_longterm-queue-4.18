@@ -1,4 +1,4 @@
-From 8a96669d77897ff3613157bf43f875739205d66d Mon Sep 17 00:00:00 2001
+From 47a735923b5300969a3fee4f991c7dc0b769a2a2 Mon Sep 17 00:00:00 2001
 From: Yifeng Li <tomli@tomli.me>
 Date: Wed, 6 Feb 2019 15:07:21 +0800
 Subject: [PATCH] mips: loongson64: remove unreachable(), fix
@@ -35,6 +35,7 @@ Cc: James Hogan <jhogan@kernel.org>
 Cc: linux-kernel@vger.kernel.org
 Cc: Aaro Koskinen <aaro.koskinen@iki.fi>
 Cc: stable@vger.kernel.org # v4.17+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/loongson64/common/reset.c b/arch/mips/loongson64/common/reset.c
 index a60715e11306..b26892ce871c 100644

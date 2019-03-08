@@ -1,4 +1,4 @@
-From af14b2c98adb85e9517390bb88309338b9075350 Mon Sep 17 00:00:00 2001
+From 9f6e7a26f85c0d43b52044c87a7aedc10092b506 Mon Sep 17 00:00:00 2001
 From: Lubomir Rintel <lkundrak@v3.sk>
 Date: Thu, 14 Feb 2019 00:06:18 +0100
 Subject: [PATCH] gpio: pxa: avoid attempting to set pin direction via pinctrl
@@ -15,9 +15,10 @@ Fixes: a770d946371e ("gpio: pxa: add pin control gpio direction and request")
 Signed-off-by: Lubomir Rintel <lkundrak@v3.sk>
 Acked-by: Pavel Machek <pavel@ucw.cz>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-pxa.c b/drivers/gpio/gpio-pxa.c
-index e9600b556f39..bcc6be4a5cb2 100644
+index 5c4b6b214470..3e77bee3254e 100644
 --- a/drivers/gpio/gpio-pxa.c
 +++ b/drivers/gpio/gpio-pxa.c
 @@ -245,6 +245,7 @@ static bool pxa_gpio_has_pinctrl(void)

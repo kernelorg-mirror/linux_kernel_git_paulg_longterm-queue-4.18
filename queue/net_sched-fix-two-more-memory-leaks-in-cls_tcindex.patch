@@ -1,4 +1,4 @@
-From 1db817e75f5b9387b8db11e37d5f0624eb9223e0 Mon Sep 17 00:00:00 2001
+From 990c79a1b3a260b74ba97a199c914178ea213802 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Mon, 11 Feb 2019 13:06:16 -0800
 Subject: [PATCH] net_sched: fix two more memory leaks in cls_tcindex
@@ -19,6 +19,7 @@ Cc: Jamal Hadi Salim <jhs@mojatatu.com>
 Cc: Jiri Pirko <jiri@resnulli.us>
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sched/cls_tcindex.c b/net/sched/cls_tcindex.c
 index 70ea5b1a7889..38bb882bb958 100644
@@ -77,7 +78,7 @@ index 70ea5b1a7889..38bb882bb958 100644
  	}
  
  	if (oldp)
-@@ -486,7 +485,6 @@ errout_alloc:
+@@ -486,7 +485,6 @@ tcindex_set_parms(struct net *net, struct tcf_proto *tp, unsigned long base,
  	else if (balloc == 2)
  		kfree(cp->h);
  errout1:

@@ -1,4 +1,4 @@
-From 3bed3cc4156eedf652b4df72bdb35d4f1a2a739d Mon Sep 17 00:00:00 2001
+From f355fd7419cec29fa1543b8026cd71035ef64c4f Mon Sep 17 00:00:00 2001
 From: Alexander Duyck <alexander.h.duyck@linux.intel.com>
 Date: Fri, 15 Feb 2019 14:44:18 -0800
 Subject: [PATCH] net: Do not allocate page fragments that are not skb aligned
@@ -16,12 +16,13 @@ Fixes: ffde7328a36d ("net: Split netdev_alloc_frag into __alloc_page_frag and ad
 Reported-by: Jann Horn <jannh@google.com>
 Signed-off-by: Alexander Duyck <alexander.h.duyck@linux.intel.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 26d848484912..2415d9cb9b89 100644
+index ffe1dc026e0c..67ba591ad9a6 100644
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
-@@ -356,6 +356,8 @@ static void *__netdev_alloc_frag(unsigned int fragsz, gfp_t gfp_mask)
+@@ -353,6 +353,8 @@ static void *__netdev_alloc_frag(unsigned int fragsz, gfp_t gfp_mask)
   */
  void *netdev_alloc_frag(unsigned int fragsz)
  {
@@ -30,7 +31,7 @@ index 26d848484912..2415d9cb9b89 100644
  	return __netdev_alloc_frag(fragsz, GFP_ATOMIC);
  }
  EXPORT_SYMBOL(netdev_alloc_frag);
-@@ -369,6 +371,8 @@ static void *__napi_alloc_frag(unsigned int fragsz, gfp_t gfp_mask)
+@@ -366,6 +368,8 @@ static void *__napi_alloc_frag(unsigned int fragsz, gfp_t gfp_mask)
  
  void *napi_alloc_frag(unsigned int fragsz)
  {

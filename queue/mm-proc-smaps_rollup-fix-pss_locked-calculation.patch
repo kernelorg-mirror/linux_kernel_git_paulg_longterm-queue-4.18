@@ -1,4 +1,4 @@
-From 39f916ab847c420dc370c2ad2eaa46ac22df0eee Mon Sep 17 00:00:00 2001
+From 10f31035d0fc8f103b688c99a3573c234d273d2c Mon Sep 17 00:00:00 2001
 From: Sandeep Patil <sspatil@android.com>
 Date: Tue, 12 Feb 2019 15:36:11 -0800
 Subject: [PATCH] mm: proc: smaps_rollup: fix pss_locked calculation
@@ -20,6 +20,7 @@ Cc: Daniel Colascione <dancol@google.com>
 Cc: <stable@vger.kernel.org>	[4.14.x, 4.19.x]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
 index 3437da437099..0c587ad1efe8 100644

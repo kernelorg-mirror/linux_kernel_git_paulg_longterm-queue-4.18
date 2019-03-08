@@ -1,4 +1,4 @@
-From d6f11e7d91f2ac85f66194fe3ef8789b49901d64 Mon Sep 17 00:00:00 2001
+From cb05448ba6664af56cfbaf527f9eaab39cf41db5 Mon Sep 17 00:00:00 2001
 From: Chen-Yu Tsai <wens@csie.org>
 Date: Tue, 5 Feb 2019 23:42:24 +0800
 Subject: [PATCH] mmc: sunxi: Filter out unsupported modes declared in the
@@ -24,12 +24,13 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Chen-Yu Tsai <wens@csie.org>
 Acked-by: Maxime Ripard <maxime.ripard@bootlin.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index 7415af8c8ff6..70fadc976795 100644
+index 8e7f3e35ee3d..c3b6b44cd5aa 100644
 --- a/drivers/mmc/host/sunxi-mmc.c
 +++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -1415,6 +1415,21 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
+@@ -1394,6 +1394,21 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
  	if (ret)
  		goto error_free_dma;
  

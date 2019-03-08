@@ -1,4 +1,4 @@
-From beaf90b2d280b5bd397b8cd19b75184b1e5678f6 Mon Sep 17 00:00:00 2001
+From ffbea51bf7bfb5e403c2c5ec4076938b94b3e978 Mon Sep 17 00:00:00 2001
 From: Julien Thierry <julien.thierry@arm.com>
 Date: Wed, 13 Feb 2019 16:32:13 -0500
 Subject: [PATCH] ARM: 8795/1: spectre-v1.1: use put_user() for __put_user()
@@ -15,12 +15,13 @@ Signed-off-by: David A. Long <dave.long@linaro.org>
 Reviewed-by: Julien Thierry <julien.thierry@arm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 [PG: Use 4.19.24 version of ARM32 spectre series of commits.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/uaccess.h b/arch/arm/include/asm/uaccess.h
-index d65ef85fc617..1191e7da8fab 100644
+index c49adb42d3c7..0853de15e45e 100644
 --- a/arch/arm/include/asm/uaccess.h
 +++ b/arch/arm/include/asm/uaccess.h
-@@ -370,6 +370,14 @@ do {									\
+@@ -358,6 +358,14 @@ do {									\
  	__pu_err;							\
  })
  
@@ -35,7 +36,7 @@ index d65ef85fc617..1191e7da8fab 100644
  #define __put_user(x, ptr)						\
  ({									\
  	long __pu_err = 0;						\
-@@ -377,12 +385,6 @@ do {									\
+@@ -365,12 +373,6 @@ do {									\
  	__pu_err;							\
  })
  
@@ -48,7 +49,7 @@ index d65ef85fc617..1191e7da8fab 100644
  #define __put_user_nocheck(x, __pu_ptr, __err, __size)			\
  	do {								\
  		unsigned long __pu_addr = (unsigned long)__pu_ptr;	\
-@@ -462,6 +464,7 @@ do {									\
+@@ -450,6 +452,7 @@ do {									\
  	: "r" (x), "i" (-EFAULT)				\
  	: "cc")
  

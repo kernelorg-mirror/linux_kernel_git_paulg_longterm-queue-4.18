@@ -1,4 +1,4 @@
-From ede0fa98a900e657d1fcd80b50920efc896c1a4c Mon Sep 17 00:00:00 2001
+From a485d1b89d26d5d71be653077416ce7d2ff0bb41 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Fri, 22 Feb 2019 15:36:18 +0000
 Subject: [PATCH] KEYS: always initialize keyring_index_key::desc_len
@@ -39,9 +39,10 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: James Morris <james.morris@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index eadebb92986a..f81372f53dd7 100644
+index 41bcf57e96f2..99a55145ddcd 100644
 --- a/security/keys/keyring.c
 +++ b/security/keys/keyring.c
 @@ -661,9 +661,6 @@ static bool search_nested_keyrings(struct key *keyring,
@@ -63,10 +64,10 @@ index eadebb92986a..f81372f53dd7 100644
  		.match_data.cmp		= key_default_cmp,
  		.match_data.raw_data	= description,
 diff --git a/security/keys/proc.c b/security/keys/proc.c
-index d2b802072693..78ac305d715e 100644
+index 5af2934965d8..d38be9db2cc0 100644
 --- a/security/keys/proc.c
 +++ b/security/keys/proc.c
-@@ -165,8 +165,7 @@ static int proc_keys_show(struct seq_file *m, void *v)
+@@ -166,8 +166,7 @@ static int proc_keys_show(struct seq_file *m, void *v)
  	int rc;
  
  	struct keyring_search_context ctx = {
@@ -77,10 +78,10 @@ index d2b802072693..78ac305d715e 100644
  		.match_data.cmp		= lookup_user_key_possessed,
  		.match_data.raw_data	= key,
 diff --git a/security/keys/request_key.c b/security/keys/request_key.c
-index 3f56a312dd35..7a0c6b666ff0 100644
+index 114f7408feee..738553698649 100644
 --- a/security/keys/request_key.c
 +++ b/security/keys/request_key.c
-@@ -531,6 +531,7 @@ struct key *request_key_and_link(struct key_type *type,
+@@ -545,6 +545,7 @@ struct key *request_key_and_link(struct key_type *type,
  	struct keyring_search_context ctx = {
  		.index_key.type		= type,
  		.index_key.description	= description,
@@ -89,10 +90,10 @@ index 3f56a312dd35..7a0c6b666ff0 100644
  		.match_data.cmp		= key_default_cmp,
  		.match_data.raw_data	= description,
 diff --git a/security/keys/request_key_auth.c b/security/keys/request_key_auth.c
-index afc304e8b61e..bda6201c6c45 100644
+index 424e1d90412e..6797843154f0 100644
 --- a/security/keys/request_key_auth.c
 +++ b/security/keys/request_key_auth.c
-@@ -247,7 +247,7 @@ struct key *key_get_instantiation_authkey(key_serial_t target_id)
+@@ -246,7 +246,7 @@ struct key *key_get_instantiation_authkey(key_serial_t target_id)
  	struct key *authkey;
  	key_ref_t authkey_ref;
  

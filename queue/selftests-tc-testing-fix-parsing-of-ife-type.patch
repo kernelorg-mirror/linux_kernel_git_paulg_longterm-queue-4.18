@@ -1,4 +1,4 @@
-From 91fa038d9446b5bf5ea80822790af7dd9bcbb5a2 Mon Sep 17 00:00:00 2001
+From 6398a4ce640de90c11dfdc929deb62cda910e629 Mon Sep 17 00:00:00 2001
 From: Davide Caratti <dcaratti@redhat.com>
 Date: Mon, 14 Jan 2019 18:16:44 +0100
 Subject: [PATCH] selftests: tc-testing: fix parsing of ife type
@@ -54,6 +54,7 @@ While at it, fix a small typo in test case fac3 ('maximnum'->'maximum').
 Signed-off-by: Davide Caratti <dcaratti@redhat.com>
 Acked-by: Stephen Hemminger <stephen@networkplumber.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json b/tools/testing/selftests/tc-testing/tc-tests/actions/ife.json
 index 637ea0219617..0da3545cabdb 100644

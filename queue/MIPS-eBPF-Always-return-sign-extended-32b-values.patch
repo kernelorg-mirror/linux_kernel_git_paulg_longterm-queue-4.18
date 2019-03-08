@@ -1,4 +1,4 @@
-From 13443154f6cac61d148471ede6d7f1f6b5ea946a Mon Sep 17 00:00:00 2001
+From 4f5096164834ed7c1508bccf8f672f92627d2830 Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@mips.com>
 Date: Fri, 15 Feb 2019 20:14:15 +0000
 Subject: [PATCH] MIPS: eBPF: Always return sign extended 32b values
@@ -33,9 +33,10 @@ Signed-off-by: Paul Burton <paul.burton@mips.com>
 Fixes: b6bd53f9c4e8 ("MIPS: Add missing file for eBPF JIT.")
 Cc: stable@vger.kernel.org # v4.13+
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/net/ebpf_jit.c b/arch/mips/net/ebpf_jit.c
-index b16710a8a9e7..715415fa2345 100644
+index aeb7b1b0f202..252c00985c97 100644
 --- a/arch/mips/net/ebpf_jit.c
 +++ b/arch/mips/net/ebpf_jit.c
 @@ -343,12 +343,15 @@ static int build_int_epilogue(struct jit_ctx *ctx, int dest_reg)

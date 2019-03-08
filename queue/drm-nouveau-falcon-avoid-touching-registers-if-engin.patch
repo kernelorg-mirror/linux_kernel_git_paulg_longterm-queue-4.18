@@ -1,4 +1,4 @@
-From a5176a4cb85bb6213daadf691097cf411da35df2 Mon Sep 17 00:00:00 2001
+From cae593ee0245563d861feded4d65c595df53280a Mon Sep 17 00:00:00 2001
 From: Ilia Mirkin <imirkin@alum.mit.edu>
 Date: Thu, 13 Dec 2018 22:44:08 -0500
 Subject: [PATCH] drm/nouveau/falcon: avoid touching registers if engine is off
@@ -8,6 +8,7 @@ commit a5176a4cb85bb6213daadf691097cf411da35df2 upstream.
 Bugzilla: https://bugs.freedesktop.org/show_bug.cgi?id=108980
 Signed-off-by: Ilia Mirkin <imirkin@alum.mit.edu>
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/falcon.c b/drivers/gpu/drm/nouveau/nvkm/engine/falcon.c
 index 816ccaedfc73..8675613e142b 100644

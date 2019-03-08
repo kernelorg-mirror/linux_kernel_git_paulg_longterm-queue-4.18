@@ -1,4 +1,4 @@
-From c86768b4d651351ca6c559bec6195350b73a1827 Mon Sep 17 00:00:00 2001
+From 480165e74c28700f9a003323d888c2918c759c95 Mon Sep 17 00:00:00 2001
 From: Scott Mayhew <smayhew@redhat.com>
 Date: Fri, 15 Feb 2019 13:42:02 -0500
 Subject: [PATCH] sunrpc: fix 4 more call sites that were using stack memory
@@ -19,6 +19,7 @@ des3-cbc-sha1 and arcfour-hmac-md5.
 Signed-off-by: Scott Mayhew <smayhew@redhat.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sunrpc/auth_gss/gss_krb5_seqnum.c b/net/sunrpc/auth_gss/gss_krb5_seqnum.c
 index c8b9082f4a9d..ad427652130a 100644

@@ -1,4 +1,4 @@
-From 9d0f50b80222dc273e67e4e14410fcfa4130a90c Mon Sep 17 00:00:00 2001
+From 6c12c197657df71a0e03b24154774d96604b0e1b Mon Sep 17 00:00:00 2001
 From: Felix Fietkau <nbd@nbd.name>
 Date: Tue, 29 Jan 2019 11:10:57 +0100
 Subject: [PATCH] mac80211: ensure that mgmt tx skbs have tailroom for
@@ -18,12 +18,13 @@ crypto_tx_tailroom_needed_cnt is 0.
 Cc: stable@vger.kernel.org
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index f170d6c6629a..928f13a208b0 100644
+index 9e906b566a48..e762f74996fb 100644
 --- a/net/mac80211/tx.c
 +++ b/net/mac80211/tx.c
-@@ -1938,9 +1938,16 @@ static int ieee80211_skb_resize(struct ieee80211_sub_if_data *sdata,
+@@ -1905,9 +1905,16 @@ static int ieee80211_skb_resize(struct ieee80211_sub_if_data *sdata,
  				int head_need, bool may_encrypt)
  {
  	struct ieee80211_local *local = sdata->local;
@@ -41,7 +42,7 @@ index f170d6c6629a..928f13a208b0 100644
  		tail_need = IEEE80211_ENCRYPT_TAILROOM;
  		tail_need -= skb_tailroom(skb);
  		tail_need = max_t(int, tail_need, 0);
-@@ -1948,8 +1955,7 @@ static int ieee80211_skb_resize(struct ieee80211_sub_if_data *sdata,
+@@ -1915,8 +1922,7 @@ static int ieee80211_skb_resize(struct ieee80211_sub_if_data *sdata,
  
  	if (skb_cloned(skb) &&
  	    (!ieee80211_hw_check(&local->hw, SUPPORTS_CLONED_SKBS) ||

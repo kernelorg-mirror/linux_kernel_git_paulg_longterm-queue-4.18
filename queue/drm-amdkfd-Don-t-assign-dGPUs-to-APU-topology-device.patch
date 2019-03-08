@@ -1,4 +1,4 @@
-From bbdf514fe5648566b0754476cbcb92ac3422dde2 Mon Sep 17 00:00:00 2001
+From 2db4f699d5b12cf96bae0369c33dd5f47c67b808 Mon Sep 17 00:00:00 2001
 From: Felix Kuehling <Felix.Kuehling@amd.com>
 Date: Wed, 2 Jan 2019 17:47:39 -0500
 Subject: [PATCH] drm/amdkfd: Don't assign dGPUs to APU topology devices
@@ -13,12 +13,13 @@ Signed-off-by: Felix Kuehling <Felix.Kuehling@amd.com>
 Tested-by: Elias Konstantinidis <ekondis@gmail.com>
 Acked-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_topology.c b/drivers/gpu/drm/amd/amdkfd/kfd_topology.c
-index 4734f1a35516..09da91644f9f 100644
+index 80f5db4ef75f..0805c423a5ce 100644
 --- a/drivers/gpu/drm/amd/amdkfd/kfd_topology.c
 +++ b/drivers/gpu/drm/amd/amdkfd/kfd_topology.c
-@@ -1093,8 +1093,6 @@ static uint32_t kfd_generate_gpu_id(struct kfd_dev *gpu)
+@@ -1072,8 +1072,6 @@ static uint32_t kfd_generate_gpu_id(struct kfd_dev *gpu)
   *		the GPU device is not already present in the topology device
   *		list then return NULL. This means a new topology device has to
   *		be created for this GPU.
@@ -27,7 +28,7 @@ index 4734f1a35516..09da91644f9f 100644
   */
  static struct kfd_topology_device *kfd_assign_gpu(struct kfd_dev *gpu)
  {
-@@ -1102,12 +1100,20 @@ static struct kfd_topology_device *kfd_assign_gpu(struct kfd_dev *gpu)
+@@ -1081,12 +1079,20 @@ static struct kfd_topology_device *kfd_assign_gpu(struct kfd_dev *gpu)
  	struct kfd_topology_device *out_dev = NULL;
  
  	down_write(&topology_lock);

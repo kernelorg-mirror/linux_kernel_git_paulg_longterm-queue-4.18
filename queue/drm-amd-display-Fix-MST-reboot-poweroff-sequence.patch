@@ -1,4 +1,4 @@
-From d2f0b53bda3193874f3905bc839888f895d1c0cf Mon Sep 17 00:00:00 2001
+From fa8efa212ed0b5cc8947fe0da1069b2871fd50d5 Mon Sep 17 00:00:00 2001
 From: "Leo (Hanghong) Ma" <hanghong.ma@amd.com>
 Date: Thu, 24 Jan 2019 15:07:52 -0500
 Subject: [PATCH] drm/amd/display: Fix MST reboot/poweroff sequence
@@ -21,12 +21,13 @@ Reviewed-by: Roman Li <Roman.Li@amd.com>
 Acked-by: Leo Li <sunpeng.li@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 0b392bfca284..5296b8f3e0ab 100644
+index ed5ff548b334..2800b1aac4f7 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -786,12 +786,13 @@ static int dm_suspend(void *handle)
+@@ -625,12 +625,13 @@ static int dm_suspend(void *handle)
  	struct amdgpu_display_manager *dm = &adev->dm;
  	int ret = 0;
  

@@ -1,4 +1,4 @@
-From 96283f9a084e23d7cda2d3c5d1ffa6df6cf1ecec Mon Sep 17 00:00:00 2001
+From 239622d5d04e1fba5948cd380f76fcb647c13fa7 Mon Sep 17 00:00:00 2001
 From: Stefano Stabellini <sstabellini@kernel.org>
 Date: Fri, 21 Dec 2018 15:06:30 -0800
 Subject: [PATCH] pvcalls-front: don't try to free unallocated rings
@@ -11,6 +11,7 @@ no accept_map to free. Fix the check in pvcalls_front_release.
 Signed-off-by: Stefano Stabellini <stefanos@xilinx.com>
 Reviewed-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
 Signed-off-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/xen/pvcalls-front.c b/drivers/xen/pvcalls-front.c
 index e5d95aab2cb8..4f3d664b3f39 100644

@@ -1,4 +1,4 @@
-From c09551c6ff7fe16a79a42133bcecba5fc2fc3291 Mon Sep 17 00:00:00 2001
+From 82ad9653997ad57142b75556d7f17c656308d968 Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Wed, 6 Feb 2019 19:18:04 +0100
 Subject: [PATCH] net: ipv4: use a dedicated counter for icmp_v4 redirect
@@ -28,6 +28,7 @@ algorithm from commit 1da177e4c3f4 ("Linux-2.6.12-rc2")
 
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/inetpeer.h b/include/net/inetpeer.h
 index 00b5e7825508..74ff688568a0 100644
@@ -54,7 +55,7 @@ index d757b9642d0d..be778599bfed 100644
  			 * calculation of tokens is at its maximum.
  			 */
 diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index ce92f73cf104..5163b64f8fb3 100644
+index f80acb5f1896..5b9a77e9287c 100644
 --- a/net/ipv4/route.c
 +++ b/net/ipv4/route.c
 @@ -887,13 +887,15 @@ void ip_rt_send_redirect(struct sk_buff *skb)

@@ -1,4 +1,4 @@
-From 7afa81c55fca0cad589722cb4bce698b4803b0e1 Mon Sep 17 00:00:00 2001
+From 6485efb31c6fc6034905f994e0a28a4f95067e97 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Wed, 9 Jan 2019 22:41:08 -0700
 Subject: [PATCH] isdn: avm: Fix string plus integer warning from Clang
@@ -25,6 +25,7 @@ Link: https://github.com/ClangBuiltLinux/linux/issues/309
 Suggested-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/isdn/hardware/avm/b1.c b/drivers/isdn/hardware/avm/b1.c
 index 4ac378e48902..40ca1e8fa09f 100644

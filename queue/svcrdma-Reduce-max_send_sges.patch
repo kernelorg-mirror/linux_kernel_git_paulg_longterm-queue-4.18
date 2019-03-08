@@ -1,4 +1,4 @@
-From a64d98d4285d3cc18f64ac76a2fb17fb9db291c5 Mon Sep 17 00:00:00 2001
+From c5cec36320fc9d01783581725fc95cf1877bcf59 Mon Sep 17 00:00:00 2001
 From: Chuck Lever <chuck.lever@oracle.com>
 Date: Mon, 1 Oct 2018 14:15:56 -0400
 Subject: [PATCH] svcrdma: Reduce max_send_sges
@@ -11,6 +11,7 @@ inline threshold already constrains the number of SGEs per Send.
 Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
 Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sunrpc/xprtrdma/svc_rdma_transport.c b/net/sunrpc/xprtrdma/svc_rdma_transport.c
 index e9535a66bab0..3c2d6ae32543 100644

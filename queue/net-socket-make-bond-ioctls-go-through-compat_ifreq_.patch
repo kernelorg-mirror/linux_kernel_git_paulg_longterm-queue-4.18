@@ -1,4 +1,4 @@
-From dbf535a57efe0866bfccb86fdcca1ebfe4fcda4a Mon Sep 17 00:00:00 2001
+From e940392e47d25e1afffa7fb53e161331fe467ab6 Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Fri, 25 Jan 2019 22:43:20 +0100
 Subject: [PATCH] net: socket: make bond ioctls go through compat_ifreq_ioctl()
@@ -12,6 +12,7 @@ Cc: stable@vger.kernel.org
 Fixes: f92d4fc95341 ("kill bond_ioctl()")
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/socket.c b/net/socket.c
 index 43966980d32a..24dc59ad87ca 100644

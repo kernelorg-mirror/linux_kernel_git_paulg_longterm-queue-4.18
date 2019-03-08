@@ -1,4 +1,4 @@
-From 4012e7d09d99b62d80046790657c0b0e32310d50 Mon Sep 17 00:00:00 2001
+From fd6a529ccd79dcd1a6ea096f862a63030c24ee4e Mon Sep 17 00:00:00 2001
 From: Alexandre Torgue <alexandre.torgue@st.com>
 Date: Fri, 15 Feb 2019 10:49:09 +0100
 Subject: [PATCH] net: stmmac: handle endianness in dwmac4_get_timestamp
@@ -12,6 +12,7 @@ it. It was not the case for dwmac4_get_timestamp function.
 Fixes: ba1ffd74df74 ("stmmac: fix PTP support for GMAC4")
 Signed-off-by: Alexandre Torgue <alexandre.torgue@st.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac4_descs.c b/drivers/net/ethernet/stmicro/stmmac/dwmac4_descs.c
 index 20299f6f65fc..736e29635b77 100644

@@ -1,4 +1,4 @@
-From 41af167fbc0032f9d7562854f58114eaa9270336 Mon Sep 17 00:00:00 2001
+From 632e7f77d3b90189025639f338af4828c0e26554 Mon Sep 17 00:00:00 2001
 From: Thomas Bogendoerfer <tbogendoerfer@suse.de>
 Date: Wed, 9 Jan 2019 18:12:16 +0100
 Subject: [PATCH] MIPS: jazz: fix 64bit build
@@ -43,12 +43,13 @@ Cc: Ralf Baechle <ralf@linux-mips.org>
 Cc: James Hogan <jhogan@kernel.org>
 Cc: linux-mips@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/jazz/jazzdma.c b/arch/mips/jazz/jazzdma.c
-index 6256d35dbf4d..bedb5047aff3 100644
+index d626a9a391cc..e3c3d9483e14 100644
 --- a/arch/mips/jazz/jazzdma.c
 +++ b/arch/mips/jazz/jazzdma.c
-@@ -74,14 +74,15 @@ static int __init vdma_init(void)
+@@ -72,14 +72,15 @@ static int __init vdma_init(void)
  						    get_order(VDMA_PGTBL_SIZE));
  	BUG_ON(!pgtbl);
  	dma_cache_wback_inv((unsigned long)pgtbl, VDMA_PGTBL_SIZE);

@@ -1,4 +1,4 @@
-From 90cc55f067f6ca0e64e5e52883ece47d8af7b67b Mon Sep 17 00:00:00 2001
+From c2ca782a85640d34ef6d5436fc1569a9c23fca7d Mon Sep 17 00:00:00 2001
 From: Jonathan Bakker <xc-racer2@live.ca>
 Date: Wed, 6 Feb 2019 10:45:37 -0800
 Subject: [PATCH] Input: bma150 - register input device after setting private
@@ -60,6 +60,7 @@ Signed-off-by: Jonathan Bakker <xc-racer2@live.ca>
 Signed-off-by: Paweł Chmiel <pawel.mikolaj.chmiel@gmail.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/misc/bma150.c b/drivers/input/misc/bma150.c
 index 1efcfdf9f8a8..dd9dd4e40827 100644

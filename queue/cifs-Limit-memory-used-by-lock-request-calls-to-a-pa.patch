@@ -1,4 +1,4 @@
-From f2ac189cccaac46923aaf4fc4bb44c367c0e751d Mon Sep 17 00:00:00 2001
+From a6c8352c5a473db5c31442125dfef7c837f3f4f7 Mon Sep 17 00:00:00 2001
 From: Ross Lagerwall <ross.lagerwall@citrix.com>
 Date: Tue, 8 Jan 2019 18:30:56 +0000
 Subject: [PATCH] cifs: Limit memory used by lock request calls to a page
@@ -14,6 +14,7 @@ page to avoid memory allocation failures due to fragmentation.
 
 Signed-off-by: Ross Lagerwall <ross.lagerwall@citrix.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/file.c b/fs/cifs/file.c
 index 7b637fc27990..23db881daab5 100644

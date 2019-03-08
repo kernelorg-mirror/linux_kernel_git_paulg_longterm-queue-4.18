@@ -1,4 +1,4 @@
-From bdcc5bc25548ef6b08e2e43937148f907c212292 Mon Sep 17 00:00:00 2001
+From bdbe9b39bb97f305af751c0c44d4c71196c2b858 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Tue, 5 Feb 2019 15:38:44 -0800
 Subject: [PATCH] mISDN: fix a race in dev_expire_timer()
@@ -148,6 +148,7 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Cc: Karsten Keil <isdn@linux-pingi.de>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/isdn/mISDN/timerdev.c b/drivers/isdn/mISDN/timerdev.c
 index 211ed6cffd10..578978711887 100644

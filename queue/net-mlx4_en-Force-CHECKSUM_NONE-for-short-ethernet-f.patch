@@ -1,4 +1,4 @@
-From 29dded89e80e3fff61efb34f07a8a3fba3ea146d Mon Sep 17 00:00:00 2001
+From 34cb5db25b19465b56fd8f303b0e569cb5f376d7 Mon Sep 17 00:00:00 2001
 From: Saeed Mahameed <saeedm@mellanox.com>
 Date: Mon, 11 Feb 2019 18:04:17 +0200
 Subject: [PATCH] net/mlx4_en: Force CHECKSUM_NONE for short ethernet frames
@@ -28,12 +28,13 @@ Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/en_rx.c b/drivers/net/ethernet/mellanox/mlx4/en_rx.c
-index 9a0881cb7f51..6c01314e87b0 100644
+index 3360f7b9ee73..bb1b702c7e0e 100644
 --- a/drivers/net/ethernet/mellanox/mlx4/en_rx.c
 +++ b/drivers/net/ethernet/mellanox/mlx4/en_rx.c
-@@ -617,6 +617,8 @@ static int get_fixed_ipv6_csum(__wsum hw_checksum, struct sk_buff *skb,
+@@ -620,6 +620,8 @@ static int get_fixed_ipv6_csum(__wsum hw_checksum, struct sk_buff *skb,
  }
  #endif
  
@@ -42,7 +43,7 @@ index 9a0881cb7f51..6c01314e87b0 100644
  /* We reach this function only after checking that any of
   * the (IPv4 | IPv6) bits are set in cqe->status.
   */
-@@ -624,9 +626,20 @@ static int check_csum(struct mlx4_cqe *cqe, struct sk_buff *skb, void *va,
+@@ -627,9 +629,20 @@ static int check_csum(struct mlx4_cqe *cqe, struct sk_buff *skb, void *va,
  		      netdev_features_t dev_features)
  {
  	__wsum hw_checksum = 0;
@@ -65,7 +66,7 @@ index 9a0881cb7f51..6c01314e87b0 100644
  	hw_checksum = csum_unfold((__force __sum16)cqe->checksum);
  
  	if (cqe->vlan_my_qpn & cpu_to_be32(MLX4_CQE_CVLAN_PRESENT_MASK) &&
-@@ -819,6 +832,11 @@ xdp_drop_no_cnt:
+@@ -820,6 +833,11 @@ int mlx4_en_process_rx_cq(struct net_device *dev, struct mlx4_en_cq *cq, int bud
  		skb_record_rx_queue(skb, cq_ring);
  
  		if (likely(dev->features & NETIF_F_RXCSUM)) {

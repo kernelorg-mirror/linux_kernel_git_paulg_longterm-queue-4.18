@@ -1,4 +1,4 @@
-From 75d4c5e03c2ae9902ab521024b10291f6fc9515b Mon Sep 17 00:00:00 2001
+From cece0b61fcf9deb9bbe7e798d60cec918dd7eb8a Mon Sep 17 00:00:00 2001
 From: Keerthy <j-keerthy@ti.com>
 Date: Sun, 9 Dec 2018 19:29:31 +0530
 Subject: [PATCH] mfd: tps65218: Use devm_regmap_add_irq_chip and clean up
@@ -13,6 +13,7 @@ Reported-by: Christian Hohnstaedt <Christian.Hohnstaedt@wago.com>
 Signed-off-by: Keerthy <j-keerthy@ti.com>
 Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mfd/tps65218.c b/drivers/mfd/tps65218.c
 index 910f569ff77c..8bcdecf494d0 100644

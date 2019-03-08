@@ -1,4 +1,4 @@
-From 05dc6001af0630e200ad5ea08707187fe5537e6d Mon Sep 17 00:00:00 2001
+From b377e27e97e8a477b83aa544738668fc2a38e451 Mon Sep 17 00:00:00 2001
 From: Vladimir Kondratiev <vladimir.kondratiev@linux.intel.com>
 Date: Wed, 6 Feb 2019 13:46:17 +0200
 Subject: [PATCH] mips: cm: reprime error cause
@@ -23,6 +23,7 @@ Cc: James Hogan <jhogan@kernel.org>
 Cc: linux-mips@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org # v4.3+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/mips-cm.c b/arch/mips/kernel/mips-cm.c
 index 8f5bd04f320a..7f3f136572de 100644

@@ -1,4 +1,4 @@
-From 10628e3ecf544fa2e4e24f8e112d95c37884dc98 Mon Sep 17 00:00:00 2001
+From 9f6ec8000669498206939434a7808d384da839bd Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Thu, 25 Oct 2018 15:43:44 +0300
 Subject: [PATCH] mfd: ab8500-core: Return zero in get_register_interruptible()
@@ -17,6 +17,7 @@ Fixes: 47c1697508f2 ("mfd: Align ab8500 with the abx500 interface")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Reviewed-by: Linus Walleij <linus.walleij@linaro.org>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mfd/ab8500-core.c b/drivers/mfd/ab8500-core.c
 index 30d09d177171..11ab17f64c64 100644

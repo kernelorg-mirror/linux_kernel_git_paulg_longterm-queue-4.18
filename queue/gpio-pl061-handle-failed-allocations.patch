@@ -1,4 +1,4 @@
-From df209c43a0e8258e096fb722dfbdae4f0dd13fde Mon Sep 17 00:00:00 2001
+From 8aed47f89fdcd93ac77583df54b32d96fada409c Mon Sep 17 00:00:00 2001
 From: Nicholas Mc Guire <hofrat@osadl.org>
 Date: Sat, 1 Dec 2018 12:57:18 +0100
 Subject: [PATCH] gpio: pl061: handle failed allocations
@@ -16,6 +16,7 @@ continue;  but rather the probe function is simply exited with -ENOMEM.
 Signed-off-by: Nicholas Mc Guire <hofrat@osadl.org>
 Fixes: 684284b64aae ("ARM: integrator: add MMCI device to IM-PD1")
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-integrator/impd1.c b/arch/arm/mach-integrator/impd1.c
 index a109f6482413..0f916c245a2e 100644

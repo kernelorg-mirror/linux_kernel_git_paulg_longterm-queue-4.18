@@ -1,4 +1,4 @@
-From 4ae280b4ee3463fa57bbe6eede26b97daff8a0f1 Mon Sep 17 00:00:00 2001
+From 91837a66843217cf441bdade8d422b9df0c35477 Mon Sep 17 00:00:00 2001
 From: Nikos Tsironis <ntsironis@arrikto.com>
 Date: Thu, 14 Feb 2019 20:38:47 +0200
 Subject: [PATCH] dm thin: fix bug where bio that overwrites thin block ignores
@@ -31,9 +31,10 @@ Signed-off-by: Nikos Tsironis <ntsironis@arrikto.com>
 Acked-by: Joe Thornber <ejt@redhat.com>
 Acked-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-thin.c b/drivers/md/dm-thin.c
-index ca8af21bf644..e83b63608262 100644
+index 22e6bd43b380..460ccce250e9 100644
 --- a/drivers/md/dm-thin.c
 +++ b/drivers/md/dm-thin.c
 @@ -257,6 +257,7 @@ struct pool {
@@ -93,7 +94,7 @@ index ca8af21bf644..e83b63608262 100644
  	} else {
  		inc_all_io_entry(tc->pool, m->cell->holder);
  		remap_and_issue(tc, m->cell->holder, m->data_block);
-@@ -2317,7 +2351,7 @@ static void process_deferred_bios(struct pool *pool)
+@@ -2334,7 +2368,7 @@ static void process_deferred_bios(struct pool *pool)
  {
  	unsigned long flags;
  	struct bio *bio;
@@ -102,7 +103,7 @@ index ca8af21bf644..e83b63608262 100644
  	struct thin_c *tc;
  
  	tc = get_first_thin(pool);
-@@ -2328,26 +2362,36 @@ static void process_deferred_bios(struct pool *pool)
+@@ -2345,26 +2379,36 @@ static void process_deferred_bios(struct pool *pool)
  	}
  
  	/*
@@ -142,7 +143,7 @@ index ca8af21bf644..e83b63608262 100644
  	while ((bio = bio_list_pop(&bios)))
  		generic_make_request(bio);
  }
-@@ -2954,6 +2998,7 @@ static struct pool *pool_create(struct mapped_device *pool_md,
+@@ -2971,6 +3015,7 @@ static struct pool *pool_create(struct mapped_device *pool_md,
  	INIT_DELAYED_WORK(&pool->no_space_timeout, do_no_space_timeout);
  	spin_lock_init(&pool->lock);
  	bio_list_init(&pool->deferred_flush_bios);

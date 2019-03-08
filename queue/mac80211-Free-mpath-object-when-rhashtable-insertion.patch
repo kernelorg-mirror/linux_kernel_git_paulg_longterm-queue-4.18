@@ -1,4 +1,4 @@
-From 4ff3a9d14c6c06eaa4e5976c61599ea2bd9e81b2 Mon Sep 17 00:00:00 2001
+From 9c12fcbdfdca07591ec314534debb7686b3f37cf Mon Sep 17 00:00:00 2001
 From: Herbert Xu <herbert@gondor.apana.org.au>
 Date: Thu, 14 Feb 2019 22:03:25 +0800
 Subject: [PATCH] mac80211: Free mpath object when rhashtable insertion fails
@@ -11,6 +11,7 @@ the now-orphan mesh path object.  This patch fixes that.
 Cc: stable@vger.kernel.org
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/mesh_pathtbl.c b/net/mac80211/mesh_pathtbl.c
 index 884a0d212e8b..c3a7396fb955 100644

@@ -1,4 +1,4 @@
-From ec4842816f04dc67638d1105b2001f418c462071 Mon Sep 17 00:00:00 2001
+From d7a5302b522318ae06cc7c076b6a8c4bee3d33a0 Mon Sep 17 00:00:00 2001
 From: Julien Thierry <julien.thierry@arm.com>
 Date: Wed, 13 Feb 2019 16:32:07 -0500
 Subject: [PATCH] ARM: 8789/1: signal: copy registers using __copy_to_user()
@@ -16,9 +16,10 @@ Signed-off-by: David A. Long <dave.long@linaro.org>
 Reviewed-by: Julien Thierry <julien.thierry@arm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 [PG: Use 4.19.24 version of ARM32 spectre series of commits.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/kernel/signal.c b/arch/arm/kernel/signal.c
-index b8f766cf3a90..76fe75d36312 100644
+index dec130e7078c..dfb23e12a31f 100644
 --- a/arch/arm/kernel/signal.c
 +++ b/arch/arm/kernel/signal.c
 @@ -288,30 +288,35 @@ static int

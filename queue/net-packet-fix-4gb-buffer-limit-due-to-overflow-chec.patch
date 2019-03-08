@@ -1,4 +1,4 @@
-From fc62814d690cf62189854464f4bd07457d5e9e50 Mon Sep 17 00:00:00 2001
+From 90100b8e606ef69c817fa00246869e23acd38b7c Mon Sep 17 00:00:00 2001
 From: Kal Conley <kal.conley@dectris.com>
 Date: Sun, 10 Feb 2019 09:57:11 +0100
 Subject: [PATCH] net/packet: fix 4gb buffer limit due to overflow check
@@ -14,12 +14,13 @@ This change fixes support for packet ring buffers >= UINT_MAX.
 Fixes: 8f8d28e4d6d8 ("net/packet: fix overflow in check for tp_frame_nr")
 Signed-off-by: Kal Conley <kal.conley@dectris.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 3b1a78906bc0..1cd1d83a4be0 100644
+index 4609ed749e30..d73d6d49850d 100644
 --- a/net/packet/af_packet.c
 +++ b/net/packet/af_packet.c
-@@ -4292,7 +4292,7 @@ static int packet_set_ring(struct sock *sk, union tpacket_req_u *req_u,
+@@ -4266,7 +4266,7 @@ static int packet_set_ring(struct sock *sk, union tpacket_req_u *req_u,
  		rb->frames_per_block = req->tp_block_size / req->tp_frame_size;
  		if (unlikely(rb->frames_per_block == 0))
  			goto out;

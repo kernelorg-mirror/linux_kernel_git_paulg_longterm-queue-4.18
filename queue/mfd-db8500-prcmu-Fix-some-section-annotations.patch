@@ -1,4 +1,4 @@
-From a3888f62fe66429fad3be7f2ba962e1e08c26fd6 Mon Sep 17 00:00:00 2001
+From 76b55f38e7f164912478f2b2d6a8d9e515942c32 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Wed, 17 Oct 2018 17:56:28 -0700
 Subject: [PATCH] mfd: db8500-prcmu: Fix some section annotations
@@ -29,6 +29,7 @@ annotation from fw_project_name and init_prcm_registers.
 
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mfd/db8500-prcmu.c b/drivers/mfd/db8500-prcmu.c
 index 5970b8def548..aec20e1c7d3d 100644

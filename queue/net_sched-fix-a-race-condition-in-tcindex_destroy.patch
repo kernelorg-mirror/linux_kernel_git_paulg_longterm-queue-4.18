@@ -1,4 +1,4 @@
-From 8015d93ebd27484418d4952284fd02172fa4b0b2 Mon Sep 17 00:00:00 2001
+From 2d4525ad9f3b22876aeb8500ec12f7483a7a52a3 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Mon, 11 Feb 2019 13:06:14 -0800
 Subject: [PATCH] net_sched: fix a race condition in tcindex_destroy()
@@ -26,6 +26,7 @@ Cc: Jamal Hadi Salim <jhs@mojatatu.com>
 Cc: Jiri Pirko <jiri@resnulli.us>
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sched/cls_tcindex.c b/net/sched/cls_tcindex.c
 index 9ccc93f257db..79b52a637dda 100644

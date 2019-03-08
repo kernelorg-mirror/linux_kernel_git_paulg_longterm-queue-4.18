@@ -1,4 +1,4 @@
-From beaf3d1901f4ea46fbd5c9d857227d99751de469 Mon Sep 17 00:00:00 2001
+From d6b710e8b43edec8c549c34679633843e0f9f8d9 Mon Sep 17 00:00:00 2001
 From: Song Liu <songliubraving@fb.com>
 Date: Tue, 8 Jan 2019 14:20:44 -0800
 Subject: [PATCH] bpf: fix panic in stack_map_get_build_id() on i386 and arm32
@@ -16,9 +16,10 @@ Fixes: 615755a77b24 (" bpf: extend stackmap to save binary_build_id+offset inste
 Reported-by: Naresh Kamboju <naresh.kamboju@linaro.org>
 Signed-off-by: Song Liu <songliubraving@fb.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/stackmap.c b/kernel/bpf/stackmap.c
-index 90daf285de03..d9e2483669d0 100644
+index b675a3f3d141..f7a7a0c4b765 100644
 --- a/kernel/bpf/stackmap.c
 +++ b/kernel/bpf/stackmap.c
 @@ -260,7 +260,7 @@ static int stack_map_get_build_id(struct vm_area_struct *vma,

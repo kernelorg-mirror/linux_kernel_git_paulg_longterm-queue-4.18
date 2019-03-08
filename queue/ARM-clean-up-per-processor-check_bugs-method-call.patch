@@ -1,4 +1,4 @@
-From 06b5ec99f2eef0dcc2492f0623c95aa64fe064f3 Mon Sep 17 00:00:00 2001
+From 3e2ddbdf45409ef2471dfce56dc341e4c20fb1cf Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Wed, 13 Feb 2019 16:32:19 -0500
 Subject: [PATCH] ARM: clean up per-processor check_bugs method call
@@ -16,6 +16,7 @@ Reviewed-by: Julien Thierry <julien.thierry@arm.com>
 Tested-by: Julien Thierry <julien.thierry@arm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 [PG: Use 4.19.24 version of ARM32 spectre series of commits.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/proc-fns.h b/arch/arm/include/asm/proc-fns.h
 index e25f4392e1b2..30c499146320 100644

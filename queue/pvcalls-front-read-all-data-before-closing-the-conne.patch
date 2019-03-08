@@ -1,4 +1,4 @@
-From b79470b64fa9266948d1ce8d825ced94c4f63293 Mon Sep 17 00:00:00 2001
+From 8003c2a3ec316b6a8e756dc2628dc5976b5afb92 Mon Sep 17 00:00:00 2001
 From: Stefano Stabellini <sstabellini@kernel.org>
 Date: Fri, 21 Dec 2018 15:06:29 -0800
 Subject: [PATCH] pvcalls-front: read all data before closing the connection
@@ -12,6 +12,7 @@ closing the connection on the frontend side, drain the ring.
 Signed-off-by: Stefano Stabellini <stefanos@xilinx.com>
 Reviewed-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
 Signed-off-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/xen/pvcalls-front.c b/drivers/xen/pvcalls-front.c
 index 77224d8f3e6f..e5d95aab2cb8 100644

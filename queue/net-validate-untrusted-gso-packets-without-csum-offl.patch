@@ -1,4 +1,4 @@
-From 29fe04275dc08fae9c6fde739baf64fec6fcabeb Mon Sep 17 00:00:00 2001
+From 17163953f5d9cd394ff9c3f4347c8fce967a9d8b Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Fri, 15 Feb 2019 12:15:47 -0500
 Subject: [PATCH] net: validate untrusted gso packets without csum offload
@@ -25,6 +25,7 @@ Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
 index 2107db885ce5..20b36e44f4d0 100644

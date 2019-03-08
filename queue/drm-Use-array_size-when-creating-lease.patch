@@ -1,4 +1,4 @@
-From 69ef943dbc14b21987c79f8399ffea08f9a1b446 Mon Sep 17 00:00:00 2001
+From 169131d4a978425d14d4d95b28b92021bd35eb93 Mon Sep 17 00:00:00 2001
 From: Matthew Wilcox <willy@infradead.org>
 Date: Thu, 14 Feb 2019 11:03:48 -0800
 Subject: [PATCH] drm: Use array_size() when creating lease
@@ -17,12 +17,13 @@ Acked-by: Kees Cook <keescook@chromium.org>
 Acked-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Cc: <stable@vger.kernel.org> # v4.15+
 Signed-off-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_lease.c b/drivers/gpu/drm/drm_lease.c
-index 99cba8ea5d82..5df1256618cc 100644
+index 0021fdda6173..823ca4a669dc 100644
 --- a/drivers/gpu/drm/drm_lease.c
 +++ b/drivers/gpu/drm/drm_lease.c
-@@ -528,7 +528,8 @@ int drm_mode_create_lease_ioctl(struct drm_device *dev,
+@@ -521,7 +521,8 @@ int drm_mode_create_lease_ioctl(struct drm_device *dev,
  
  	object_count = cl->object_count;
  

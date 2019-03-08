@@ -1,4 +1,4 @@
-From 2d533a9287f2011632977e87ce2783f4c689c984 Mon Sep 17 00:00:00 2001
+From 7685b8b967efadc8d8fc6dfebbefeb5a68311a28 Mon Sep 17 00:00:00 2001
 From: Denis Bolotin <dbolotin@marvell.com>
 Date: Thu, 3 Jan 2019 12:02:39 +0200
 Subject: [PATCH] qed: Fix qed_chain_set_prod() for PBL chains with non power
@@ -13,12 +13,13 @@ producer index wrap around, page index should be calculated more carefully.
 Signed-off-by: Denis Bolotin <dbolotin@marvell.com>
 Signed-off-by: Ariel Elior <aelior@marvell.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/qed/qed_chain.h b/include/linux/qed/qed_chain.h
 index 59ddf9af909e..2dd0a9ed5b36 100644
 --- a/include/linux/qed/qed_chain.h
 +++ b/include/linux/qed/qed_chain.h
-@@ -663,6 +663,37 @@ out:
+@@ -663,6 +663,37 @@ static inline void *qed_chain_get_last_elem(struct qed_chain *p_chain)
  static inline void qed_chain_set_prod(struct qed_chain *p_chain,
  				      u32 prod_idx, void *p_prod_elem)
  {

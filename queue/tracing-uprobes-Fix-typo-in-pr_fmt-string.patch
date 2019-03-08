@@ -1,4 +1,4 @@
-From 2944f3ec15cf57fae3dbf625a56195e4288abd66 Mon Sep 17 00:00:00 2001
+From 005da0006cd12d169619e298dfb5490d3a6f22e8 Mon Sep 17 00:00:00 2001
 From: Andreas Ziegler <andreas.ziegler@fau.de>
 Date: Thu, 17 Jan 2019 14:30:23 +0100
 Subject: [PATCH] tracing: uprobes: Fix typo in pr_fmt string
@@ -17,6 +17,7 @@ Acked-by: Masami Hiramatsu <mhiramat@kernel.org>
 Fixes: 7257634135c24 ("tracing/probe: Show subsystem name in messages")
 Signed-off-by: Andreas Ziegler <andreas.ziegler@fau.de>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/trace_uprobe.c b/kernel/trace/trace_uprobe.c
 index ac02fafc9f1b..a4ac804330c6 100644

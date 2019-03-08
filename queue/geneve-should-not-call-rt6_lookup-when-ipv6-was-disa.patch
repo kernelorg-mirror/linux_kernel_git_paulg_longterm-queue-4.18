@@ -1,4 +1,4 @@
-From c0a47e44c0980b3b23ee31fa7936d70ea5dce491 Mon Sep 17 00:00:00 2001
+From dc743d6ee016d035a34ed244a1973dcd2beedc35 Mon Sep 17 00:00:00 2001
 From: Hangbin Liu <liuhangbin@gmail.com>
 Date: Thu, 7 Feb 2019 18:36:10 +0800
 Subject: [PATCH] geneve: should not call rt6_lookup() when ipv6 was disabled
@@ -22,12 +22,13 @@ Cc: Alexey Kodanev <alexey.kodanev@oracle.com>
 Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
 Reviewed-by: Stefano Brivio <sbrivio@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
-index 58bbba8582b0..3377ac66a347 100644
+index ada33c2d9ac2..3f383880cc60 100644
 --- a/drivers/net/geneve.c
 +++ b/drivers/net/geneve.c
-@@ -1512,9 +1512,13 @@ static void geneve_link_config(struct net_device *dev,
+@@ -1411,9 +1411,13 @@ static void geneve_link_config(struct net_device *dev,
  	}
  #if IS_ENABLED(CONFIG_IPV6)
  	case AF_INET6: {

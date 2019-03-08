@@ -1,4 +1,4 @@
-From 289289d9dc296a2c7503c75a1db8575a724b7e92 Mon Sep 17 00:00:00 2001
+From 3244685412411ea5503f898b77216875454ca56a Mon Sep 17 00:00:00 2001
 From: Xiubo Li <xiubli@redhat.com>
 Date: Fri, 23 Nov 2018 09:15:30 +0800
 Subject: [PATCH] scsi: tcmu: avoid cmd/qfull timers updated whenever a new cmd
@@ -21,6 +21,7 @@ ringbuffer and full queue.
 Signed-off-by: Xiubo Li <xiubli@redhat.com>
 Acked-by: Mike Christie <mchristi@redhat.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
 index b8dc5efc606b..f3a8d0e56c03 100644

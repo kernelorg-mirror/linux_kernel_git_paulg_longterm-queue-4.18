@@ -1,4 +1,4 @@
-From 479a2b761d61c04e2ae97325aa391a8a8c99c23e Mon Sep 17 00:00:00 2001
+From 47100db06e7206a7f6534ecf1cb0bdbec7215a21 Mon Sep 17 00:00:00 2001
 From: Ido Schimmel <idosch@mellanox.com>
 Date: Fri, 18 Jan 2019 15:58:03 +0000
 Subject: [PATCH] selftests: forwarding: Add a test case for externally learned
@@ -11,6 +11,7 @@ Test that externally learned FDB entries can roam, but not age out.
 Signed-off-by: Ido Schimmel <idosch@mellanox.com>
 Reviewed-by: Petr Machata <petrm@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/net/forwarding/bridge_vlan_aware.sh b/tools/testing/selftests/net/forwarding/bridge_vlan_aware.sh
 index 04c6431b2bd8..b90dff8d3a94 100755

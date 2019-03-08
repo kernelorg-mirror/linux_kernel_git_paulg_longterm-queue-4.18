@@ -1,4 +1,4 @@
-From 5a81f70f4060346cbc315f8ac19271d94119dceb Mon Sep 17 00:00:00 2001
+From bb8c63db82f87f583c39e5fc5c38f91a67b2bae4 Mon Sep 17 00:00:00 2001
 From: Arthur Kiyanovski <akiyano@amazon.com>
 Date: Mon, 11 Feb 2019 19:17:43 +0200
 Subject: [PATCH] net: ena: fix race between link up and device initalization
@@ -20,6 +20,7 @@ after ena_up() to ensure the device is ready when link is set up.
 Fixes: d18e4f683445 ("net: ena: fix race condition between device reset and link up setup")
 Signed-off-by: Arthur Kiyanovski <akiyano@amazon.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
 index 000f0d42a710..30356ea1fbce 100644

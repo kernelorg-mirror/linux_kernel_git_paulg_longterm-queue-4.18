@@ -1,4 +1,4 @@
-From a8e3c93b536a5638456dd67f33768b1fee2189be Mon Sep 17 00:00:00 2001
+From fcac61e448375e16fe54b397164c69c5c2e6a296 Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Thu, 7 Feb 2019 11:42:14 +0100
 Subject: [PATCH] x86/kvm/nVMX: read from MSR_IA32_VMX_PROCBASED_CTLS2 only
@@ -17,6 +17,7 @@ Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Reviewed-by: Jim Mattson <jmattson@google.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
 index 54fb94bab6bf..b25538e333da 100644

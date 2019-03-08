@@ -1,4 +1,4 @@
-From 173656accaf583698bac3f9e269884ba60d51ef4 Mon Sep 17 00:00:00 2001
+From 0683b093aac629fb25e81a8728a547b9fa4b4223 Mon Sep 17 00:00:00 2001
 From: Hangbin Liu <liuhangbin@gmail.com>
 Date: Thu, 7 Feb 2019 18:36:11 +0800
 Subject: [PATCH] sit: check if IPv6 enabled before calling
@@ -26,9 +26,10 @@ Cc: Oussama Ghorbel <ghorbel@pivasoftware.com>
 Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
 Reviewed-by: Stefano Brivio <sbrivio@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/sit.c b/net/ipv6/sit.c
-index 1e03305c0549..e8a1dabef803 100644
+index eb162bd0e041..da6d5a3f5399 100644
 --- a/net/ipv6/sit.c
 +++ b/net/ipv6/sit.c
 @@ -546,7 +546,8 @@ static int ipip6_err(struct sk_buff *skb, u32 info)

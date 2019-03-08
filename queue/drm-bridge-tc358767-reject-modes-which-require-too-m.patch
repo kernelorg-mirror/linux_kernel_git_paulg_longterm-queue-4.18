@@ -1,4 +1,4 @@
-From 51b9e62eb6950c762162ab7eb8390990179be067 Mon Sep 17 00:00:00 2001
+From 99bc928897ae762908e066bf8da17a4b94c396e3 Mon Sep 17 00:00:00 2001
 From: Tomi Valkeinen <tomi.valkeinen@ti.com>
 Date: Thu, 3 Jan 2019 13:59:52 +0200
 Subject: [PATCH] drm/bridge: tc358767: reject modes which require too much BW
@@ -15,9 +15,10 @@ Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ti.com>
 Reviewed-by: Andrzej Hajda <a.hajda@samsung.com>
 Signed-off-by: Andrzej Hajda <a.hajda@samsung.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190103115954.12785-6-tomi.valkeinen@ti.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/bridge/tc358767.c b/drivers/gpu/drm/bridge/tc358767.c
-index ab299f4debfa..a1f3dd2afbb1 100644
+index 4df9b21a78e8..a8f638a2cf70 100644
 --- a/drivers/gpu/drm/bridge/tc358767.c
 +++ b/drivers/gpu/drm/bridge/tc358767.c
 @@ -1114,10 +1114,20 @@ static bool tc_bridge_mode_fixup(struct drm_bridge *bridge,
