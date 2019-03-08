@@ -1,4 +1,4 @@
-From e1f1bd9bfbedcfce428ee7e1b82a6ec12d4c3863 Mon Sep 17 00:00:00 2001
+From 5a81f70f4060346cbc315f8ac19271d94119dceb Mon Sep 17 00:00:00 2001
 From: Arthur Kiyanovski <akiyano@amazon.com>
 Date: Mon, 11 Feb 2019 19:17:43 +0200
 Subject: [PATCH] net: ena: fix race between link up and device initalization
@@ -22,10 +22,10 @@ Signed-off-by: Arthur Kiyanovski <akiyano@amazon.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
-index a70bb1bb90e7..a6eacf2099c3 100644
+index 000f0d42a710..30356ea1fbce 100644
 --- a/drivers/net/ethernet/amazon/ena/ena_netdev.c
 +++ b/drivers/net/ethernet/amazon/ena/ena_netdev.c
-@@ -2663,11 +2663,6 @@ static int ena_restore_device(struct ena_adapter *adapter)
+@@ -2624,11 +2624,6 @@ static int ena_restore_device(struct ena_adapter *adapter)
  		goto err_device_destroy;
  	}
  
@@ -37,7 +37,7 @@ index a70bb1bb90e7..a6eacf2099c3 100644
  	rc = ena_enable_msix_and_set_admin_interrupts(adapter,
  						      adapter->num_queues);
  	if (rc) {
-@@ -2684,6 +2679,11 @@ static int ena_restore_device(struct ena_adapter *adapter)
+@@ -2645,6 +2640,11 @@ static int ena_restore_device(struct ena_adapter *adapter)
  	}
  
  	set_bit(ENA_FLAG_DEVICE_RUNNING, &adapter->flags);
@@ -47,8 +47,8 @@ index a70bb1bb90e7..a6eacf2099c3 100644
 +		netif_carrier_on(adapter->netdev);
 +
  	mod_timer(&adapter->timer_service, round_jiffies(jiffies + HZ));
- 	dev_err(&pdev->dev,
- 		"Device reset completed successfully, Driver info: %s\n",
+ 	dev_err(&pdev->dev, "Device reset completed successfully\n");
+ 
 -- 
 2.7.4
 
