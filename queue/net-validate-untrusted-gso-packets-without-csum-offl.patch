@@ -1,4 +1,4 @@
-From d5be7f632bad0f489879eed0ff4b99bd7fe0b74c Mon Sep 17 00:00:00 2001
+From 29fe04275dc08fae9c6fde739baf64fec6fcabeb Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Fri, 15 Feb 2019 12:15:47 -0500
 Subject: [PATCH] net: validate untrusted gso packets without csum offload
@@ -27,12 +27,12 @@ Reviewed-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index 95d25b010a25..4c1c82a5678c 100644
+index 2107db885ce5..20b36e44f4d0 100644
 --- a/include/linux/skbuff.h
 +++ b/include/linux/skbuff.h
-@@ -2434,7 +2434,7 @@ static inline void skb_probe_transport_header(struct sk_buff *skb,
+@@ -2372,7 +2372,7 @@ static inline void skb_probe_transport_header(struct sk_buff *skb,
  
- 	if (skb_flow_dissect_flow_keys_basic(skb, &keys, NULL, 0, 0, 0, 0))
+ 	if (skb_flow_dissect_flow_keys_basic(skb, &keys, 0, 0, 0, 0, 0))
  		skb_set_transport_header(skb, keys.control.thoff);
 -	else
 +	else if (offset_hint >= 0)
