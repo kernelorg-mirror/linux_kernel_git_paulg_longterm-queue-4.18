@@ -1,4 +1,4 @@
-From 98406133dd9cb9f195676eab540c270dceca879a Mon Sep 17 00:00:00 2001
+From 8aed78f52a648570370bce811a1917d751929494 Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Fri, 25 Jan 2019 22:43:20 +0100
 Subject: [PATCH] net: socket: make bond ioctls go through compat_ifreq_ioctl()
@@ -14,10 +14,10 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/socket.c b/net/socket.c
-index 473ac8d7c54e..d80d87a395ea 100644
+index 96fecbed747e..e17352b8d7f1 100644
 --- a/net/socket.c
 +++ b/net/socket.c
-@@ -3258,16 +3258,16 @@ static int compat_sock_ioctl_trans(struct file *file, struct socket *sock,
+@@ -3247,16 +3247,16 @@ static int compat_sock_ioctl_trans(struct file *file, struct socket *sock,
  	case SIOCGMIIPHY:
  	case SIOCGMIIREG:
  	case SIOCSMIIREG:
@@ -35,9 +35,9 @@ index 473ac8d7c54e..d80d87a395ea 100644
 -	case SIOCBONDRELEASE:
 -	case SIOCBONDSETHWADDR:
 -	case SIOCBONDCHANGEACTIVE:
- 		return sock_do_ioctl(net, sock, cmd, arg);
+ 		return sock_do_ioctl(net, sock, cmd, arg,
+ 				     sizeof(struct compat_ifreq));
  	}
- 
 -- 
 2.7.4
 
