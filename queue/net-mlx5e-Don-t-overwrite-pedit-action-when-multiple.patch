@@ -1,4 +1,4 @@
-From 218d05ce326f9e1b40a56085431fa1068b43d5d9 Mon Sep 17 00:00:00 2001
+From f2db4647f0115d37c6270d8ae14630bb33d607ab Mon Sep 17 00:00:00 2001
 From: Tonghao Zhang <xiangxia.m.yue@gmail.com>
 Date: Mon, 28 Jan 2019 15:28:06 -0800
 Subject: [PATCH] net/mlx5e: Don't overwrite pedit action when multiple pedit
@@ -31,18 +31,18 @@ Acked-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index 1c3c9fa26b55..b5c1b039375a 100644
+index 679675a9645d..fb1c5a66e67e 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -128,6 +128,7 @@ struct mlx5e_tc_flow_parse_attr {
- 	struct net_device *filter_dev;
+@@ -96,6 +96,7 @@ struct mlx5e_tc_flow_parse_attr {
+ 	struct ip_tunnel_info tun_info;
  	struct mlx5_flow_spec spec;
  	int num_mod_hdr_actions;
 +	int max_mod_hdr_actions;
  	void *mod_hdr_actions;
- 	int mirred_ifindex[MLX5_MAX_FLOW_FWD_VPORTS];
+ 	int mirred_ifindex;
  };
-@@ -1936,9 +1937,9 @@ static struct mlx5_fields fields[] = {
+@@ -1677,9 +1678,9 @@ static struct mlx5_fields fields[] = {
  	OFFLOAD(UDP_DPORT, 2, udp.dest,   0),
  };
  
@@ -55,7 +55,7 @@ index 1c3c9fa26b55..b5c1b039375a 100644
   */
  static int offload_pedit_fields(struct pedit_headers *masks,
  				struct pedit_headers *vals,
-@@ -1962,9 +1963,11 @@ static int offload_pedit_fields(struct pedit_headers *masks,
+@@ -1702,9 +1703,11 @@ static int offload_pedit_fields(struct pedit_headers *masks,
  	add_vals = &vals[TCA_PEDIT_KEY_EX_CMD_ADD];
  
  	action_size = MLX5_UN_SZ_BYTES(set_action_in_add_action_in_auto);
@@ -70,7 +70,7 @@ index 1c3c9fa26b55..b5c1b039375a 100644
  
  	for (i = 0; i < ARRAY_SIZE(fields); i++) {
  		f = &fields[i];
-@@ -2075,7 +2078,7 @@ static int alloc_mod_hdr_actions(struct mlx5e_priv *priv,
+@@ -1809,7 +1812,7 @@ static int alloc_mod_hdr_actions(struct mlx5e_priv *priv,
  	if (!parse_attr->mod_hdr_actions)
  		return -ENOMEM;
  
@@ -79,7 +79,7 @@ index 1c3c9fa26b55..b5c1b039375a 100644
  	return 0;
  }
  
-@@ -2121,9 +2124,11 @@ static int parse_tc_pedit_action(struct mlx5e_priv *priv,
+@@ -1853,9 +1856,11 @@ static int parse_tc_pedit_action(struct mlx5e_priv *priv,
  			goto out_err;
  	}
  
@@ -92,7 +92,7 @@ index 1c3c9fa26b55..b5c1b039375a 100644
 +			goto out_err;
 +	}
  
- 	err = offload_pedit_fields(masks, vals, parse_attr, extack);
+ 	err = offload_pedit_fields(masks, vals, parse_attr);
  	if (err < 0)
 -- 
 2.7.4
