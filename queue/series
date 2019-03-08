@@ -181,8 +181,6 @@ always-clear-the-X2APIC_ENABLE-bit-for-PV-guest.patch
 drm-meson-add-missing-of_node_put.patch
 drm-amdkfd-Don-t-assign-dGPUs-to-APU-topology-device.patch
 drm-sun4i-backend-add-missing-of_node_puts.patch
-selftests-tc-testing-drop-test-on-missing-tunnel-key.patch
-selftests-tc-testing-fix-tunnel_key-failure-if-dst_p.patch
 selftests-tc-testing-fix-parsing-of-ife-type.patch
 afs-Fix-key-refcounting-in-file-locking-code.patch
 bpf-don-t-assume-build-id-length-is-always-20-bytes.patch
