@@ -1,4 +1,4 @@
-From 68a958a915ca912b8ce71b9eea7445996f6e681e Mon Sep 17 00:00:00 2001
+From c54f0ea9f7fe8a7dd1b61d17455060f5f7044971 Mon Sep 17 00:00:00 2001
 From: Mikulas Patocka <mpatocka@redhat.com>
 Date: Mon, 8 Oct 2018 12:57:34 +0200
 Subject: [PATCH] udlfb: handle unplug properly
@@ -39,10 +39,10 @@ Cc: Ladislav Michl <ladis@linux-mips.org>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
 
 diff --git a/drivers/video/fbdev/udlfb.c b/drivers/video/fbdev/udlfb.c
-index afbd6101c78e..070026a7e55a 100644
+index 862e8027acf6..44fd8572a76c 100644
 --- a/drivers/video/fbdev/udlfb.c
 +++ b/drivers/video/fbdev/udlfb.c
-@@ -916,8 +916,6 @@ static int dlfb_ops_open(struct fb_info *info, int user)
+@@ -894,8 +894,6 @@ static int dlfb_ops_open(struct fb_info *info, int user)
  
  	dlfb->fb_count++;
  
@@ -51,7 +51,7 @@ index afbd6101c78e..070026a7e55a 100644
  	if (fb_defio && (info->fbdefio == NULL)) {
  		/* enable defio at last moment if not disabled by client */
  
-@@ -940,14 +938,17 @@ static int dlfb_ops_open(struct fb_info *info, int user)
+@@ -918,51 +916,27 @@ static int dlfb_ops_open(struct fb_info *info, int user)
  	return 0;
  }
  
@@ -74,10 +74,6 @@ index afbd6101c78e..070026a7e55a 100644
 +
 +	fb_destroy_modelist(&info->modelist);
  
- 	while (!list_empty(&dlfb->deferred_free)) {
- 		struct dlfb_deferred_free *d = list_entry(dlfb->deferred_free.next, struct dlfb_deferred_free, list);
-@@ -957,40 +958,13 @@ static void dlfb_free(struct kref *kref)
- 	}
  	vfree(dlfb->backing_buffer);
  	kfree(dlfb->edid);
 +	usb_put_dev(dlfb->udev);
@@ -120,7 +116,7 @@ index afbd6101c78e..070026a7e55a 100644
  /*
   * Assumes caller is holding info->lock mutex (for open and release at least)
   */
-@@ -1000,10 +974,6 @@ static int dlfb_ops_release(struct fb_info *info, int user)
+@@ -972,10 +946,6 @@ static int dlfb_ops_release(struct fb_info *info, int user)
  
  	dlfb->fb_count--;
  
@@ -131,7 +127,7 @@ index afbd6101c78e..070026a7e55a 100644
  	if ((dlfb->fb_count == 0) && (info->fbdefio)) {
  		fb_deferred_io_cleanup(info);
  		kfree(info->fbdefio);
-@@ -1013,8 +983,6 @@ static int dlfb_ops_release(struct fb_info *info, int user)
+@@ -985,8 +955,6 @@ static int dlfb_ops_release(struct fb_info *info, int user)
  
  	dev_dbg(info->dev, "release, user=%d count=%d\n", user, dlfb->fb_count);
  
@@ -140,7 +136,7 @@ index afbd6101c78e..070026a7e55a 100644
  	return 0;
  }
  
-@@ -1172,6 +1140,7 @@ static struct fb_ops dlfb_ops = {
+@@ -1143,6 +1111,7 @@ static struct fb_ops dlfb_ops = {
  	.fb_blank = dlfb_ops_blank,
  	.fb_check_var = dlfb_ops_check_var,
  	.fb_set_par = dlfb_ops_set_par,
@@ -148,7 +144,7 @@ index afbd6101c78e..070026a7e55a 100644
  };
  
  
-@@ -1615,12 +1584,13 @@ success:
+@@ -1579,12 +1548,13 @@ static int dlfb_parse_vendor_descriptor(struct dlfb_data *dlfb,
  	return true;
  }
  
@@ -164,19 +160,18 @@ index afbd6101c78e..070026a7e55a 100644
  	int retval = -ENOMEM;
  	struct usb_device *usbdev = interface_to_usbdev(intf);
  
-@@ -1631,10 +1601,9 @@ static int dlfb_usb_probe(struct usb_interface *intf,
+@@ -1595,9 +1565,8 @@ static int dlfb_usb_probe(struct usb_interface *intf,
  		goto error;
  	}
  
 -	kref_init(&dlfb->kref); /* matching kref_put in usb .disconnect fn */
- 	INIT_LIST_HEAD(&dlfb->deferred_free);
  
 -	dlfb->udev = usbdev;
 +	dlfb->udev = usb_get_dev(usbdev);
  	usb_set_intfdata(intf, dlfb);
  
  	dev_dbg(&intf->dev, "console enable=%d\n", console);
-@@ -1657,42 +1626,6 @@ static int dlfb_usb_probe(struct usb_interface *intf,
+@@ -1620,42 +1589,6 @@ static int dlfb_usb_probe(struct usb_interface *intf,
  	}
  
  
@@ -219,7 +214,7 @@ index afbd6101c78e..070026a7e55a 100644
  	/* allocates framebuffer driver structure, not framebuffer memory */
  	info = framebuffer_alloc(0, &dlfb->udev->dev);
  	if (!info) {
-@@ -1706,17 +1639,22 @@ static void dlfb_init_framebuffer_work(struct work_struct *work)
+@@ -1669,17 +1602,22 @@ static void dlfb_init_framebuffer_work(struct work_struct *work)
  	dlfb->ops = dlfb_ops;
  	info->fbops = &dlfb->ops;
  
@@ -247,7 +242,7 @@ index afbd6101c78e..070026a7e55a 100644
  	retval = dlfb_setup_modes(dlfb, info, NULL, 0);
  	if (retval != 0) {
  		dev_err(info->device,
-@@ -1760,10 +1698,16 @@ static void dlfb_init_framebuffer_work(struct work_struct *work)
+@@ -1721,10 +1659,16 @@ static void dlfb_init_framebuffer_work(struct work_struct *work)
  		 dev_name(info->dev), info->var.xres, info->var.yres,
  		 ((dlfb->backing_buffer) ?
  		 info->fix.smem_len * 2 : info->fix.smem_len) >> 10);
@@ -266,7 +261,7 @@ index afbd6101c78e..070026a7e55a 100644
  }
  
  static void dlfb_usb_disconnect(struct usb_interface *intf)
-@@ -1791,20 +1735,9 @@ static void dlfb_usb_disconnect(struct usb_interface *intf)
+@@ -1752,20 +1696,9 @@ static void dlfb_usb_disconnect(struct usb_interface *intf)
  		for (i = 0; i < ARRAY_SIZE(fb_device_attrs); i++)
  			device_remove_file(info->dev, &fb_device_attrs[i]);
  		device_remove_bin_file(info->dev, &edid_attr);
@@ -289,7 +284,7 @@ index afbd6101c78e..070026a7e55a 100644
  
  static struct usb_driver dlfb_driver = {
 diff --git a/include/video/udlfb.h b/include/video/udlfb.h
-index 3abd327bada6..7d09e54ae54e 100644
+index 6e1a2e790b1b..97b353214842 100644
 --- a/include/video/udlfb.h
 +++ b/include/video/udlfb.h
 @@ -36,12 +36,9 @@ struct dlfb_data {
