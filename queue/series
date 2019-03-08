@@ -208,6 +208,7 @@ net-sfp-do-not-probe-SFP-module-before-we-re-attache.patch
 sctp-call-gso_reset_checksum-when-computing-checksum.patch
 sctp-set-stream-ext-to-NULL-after-freeing-it-in-sctp.patch
 team-avoid-complex-list-operations-in-team_nl_cmd_op.patch
+Revert-socket-fix-struct-ifreq-size-in-compat-ioctl.patch
 Revert-kill-dev_ifsioc.patch
 net-socket-fix-SIOCGIFNAME-in-compat.patch
 net-socket-make-bond-ioctls-go-through-compat_ifreq_.patch
