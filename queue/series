@@ -234,5 +234,13 @@ netfilter-nf_tables-fix-flush-after-rule-deletion-in.patch
 netfilter-ipt_CLUSTERIP-fix-sleep-in-atomic-bug-in-c.patch
 udlfb-handle-unplug-properly.patch
 pinctrl-max77620-Use-define-directive-for-max77620_p.patch
+net-avoid-false-positives-in-untrusted-gso-validatio.patch
+mac80211-mesh-fix-missing-unlock-on-error-in-table_p.patch
+net-Add-header-for-usage-of-fls64.patch
+signal-Restore-the-stop-PTRACE_EVENT_EXIT.patch
+net-phylink-avoid-resolving-link-state-too-early.patch
+scsi-tcmu-fix-use-after-free.patch
+pvcalls-front-fix-potential-null-dereference.patch
+udlfb-fix-some-inconsistent-NULL-checking.patch
 
 Linux-4.18.30.patch
