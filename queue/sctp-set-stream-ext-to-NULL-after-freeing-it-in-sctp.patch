@@ -1,4 +1,4 @@
-From af98c5a78517c04adb5fd68bb64b1ad6fe3d473f Mon Sep 17 00:00:00 2001
+From bc938c70481cea40c8cb598038602217c88aa2ca Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Tue, 12 Feb 2019 18:51:01 +0800
 Subject: [PATCH] sctp: set stream ext to NULL after freeing it in
@@ -26,16 +26,16 @@ Acked-by: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/sctp/stream.c b/net/sctp/stream.c
-index f24633114dfd..2936ed17bf9e 100644
+index 4d403134db0f..c593b4c68021 100644
 --- a/net/sctp/stream.c
 +++ b/net/sctp/stream.c
-@@ -144,8 +144,10 @@ static void sctp_stream_outq_migrate(struct sctp_stream *stream,
+@@ -84,8 +84,10 @@ static void sctp_stream_outq_migrate(struct sctp_stream *stream,
  		}
  	}
  
 -	for (i = outcnt; i < stream->outcnt; i++)
 +	for (i = outcnt; i < stream->outcnt; i++) {
- 		kfree(SCTP_SO(stream, i)->ext);
+ 		kfree(stream->out[i].ext);
 +		SCTP_SO(stream, i)->ext = NULL;
 +	}
  }
