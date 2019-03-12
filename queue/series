@@ -16,7 +16,6 @@ selftests-rtc-rtctest-fix-alarm-tests.patch
 selftests-rtc-rtctest-add-alarm-test-on-minute-bound.patch
 genirq-Make-sure-the-initial-affinity-is-not-empty.patch
 x86-mm-mem_encrypt-Fix-erroneous-sizeof.patch
-ASoC-rt5682-Fix-PLL-source-register-definitions.patch
 ASoC-dapm-change-snprintf-to-scnprintf-for-possible-.patch
 ASoC-imx-audmux-change-snprintf-to-scnprintf-for-pos.patch
 selftests-vm-gup_benchmark.c-match-gup-struct-to-ker.patch
