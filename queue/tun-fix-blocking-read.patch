@@ -1,0 +1,41 @@
+From 71828b2240692cec0e68b8d867bc00e1745e7fae Mon Sep 17 00:00:00 2001
+From: Timur Celik <mail@timurcelik.de>
+Date: Sat, 23 Feb 2019 12:53:13 +0100
+Subject: [PATCH] tun: fix blocking read
+
+commit 71828b2240692cec0e68b8d867bc00e1745e7fae upstream.
+
+This patch moves setting of the current state into the loop. Otherwise
+the task may end up in a busy wait loop if none of the break conditions
+are met.
+
+Signed-off-by: Timur Celik <mail@timurcelik.de>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index fed298c0cb39..d291762b9e9d 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -2167,9 +2167,9 @@ static void *tun_ring_recv(struct tun_file *tfile, int noblock, int *err)
+ 	}
+ 
+ 	add_wait_queue(&tfile->wq.wait, &wait);
+-	current->state = TASK_INTERRUPTIBLE;
+ 
+ 	while (1) {
++		set_current_state(TASK_INTERRUPTIBLE);
+ 		ptr = ptr_ring_consume(&tfile->tx_ring);
+ 		if (ptr)
+ 			break;
+@@ -2185,7 +2185,7 @@ static void *tun_ring_recv(struct tun_file *tfile, int noblock, int *err)
+ 		schedule();
+ 	}
+ 
+-	current->state = TASK_RUNNING;
++	set_current_state(TASK_RUNNING);
+ 	remove_wait_queue(&tfile->wq.wait, &wait);
+ 
+ out:
+-- 
+2.7.4
+
