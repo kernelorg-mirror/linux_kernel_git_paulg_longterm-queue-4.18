@@ -1,7 +1,6 @@
 irq-matrix-Split-out-the-CPU-selection-code-into-a-h.patch
 irq-matrix-Spread-managed-interrupts-on-allocation.patch
 genirq-matrix-Improve-target-CPU-selection-for-manag.patch
-mac80211-Change-default-tx_sk_pacing_shift-to-7.patch
 scsi-libsas-Fix-rphy-phy_identifier-for-PHYs-with-en.patch
 drm-msm-Unblock-writer-if-reader-closes-file.patch
 ASoC-Intel-Haswell-Broadwell-fix-setting-for-.dynami.patch
