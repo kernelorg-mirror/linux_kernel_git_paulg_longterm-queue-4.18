@@ -1,4 +1,4 @@
-From 3fe931b31a4078395c1967f0495dcc9e5ec6b5e3 Mon Sep 17 00:00:00 2001
+From 497776a2f7a072be31bb44a3e9eaf33492e1742f Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Mon, 17 Dec 2018 10:02:42 +0300
 Subject: [PATCH] thermal: int340x_thermal: Fix a NULL vs IS_ERR() check
@@ -12,10 +12,10 @@ Fixes: 4d0dd6c1576b ("Thermal/int340x/processor_thermal: Enable auxiliary DTS fo
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Zhang Rui <rui.zhang@intel.com>
 
-diff --git a/drivers/thermal/intel/int340x_thermal/processor_thermal_device.c b/drivers/thermal/intel/int340x_thermal/processor_thermal_device.c
+diff --git a/drivers/thermal/int340x_thermal/processor_thermal_device.c b/drivers/thermal/int340x_thermal/processor_thermal_device.c
 index 284cf2c5a8fd..8e0f665cf06f 100644
---- a/drivers/thermal/intel/int340x_thermal/processor_thermal_device.c
-+++ b/drivers/thermal/intel/int340x_thermal/processor_thermal_device.c
+--- a/drivers/thermal/int340x_thermal/processor_thermal_device.c
++++ b/drivers/thermal/int340x_thermal/processor_thermal_device.c
 @@ -423,7 +423,7 @@ static int  proc_thermal_pci_probe(struct pci_dev *pdev,
  		proc_priv->soc_dts = intel_soc_dts_iosf_init(
  					INTEL_SOC_DTS_INTERRUPT_MSI, 2, 0);
