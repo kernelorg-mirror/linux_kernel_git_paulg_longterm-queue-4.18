@@ -1,4 +1,4 @@
-From 7fc5854f8c6efae9e7624970ab49a1eac2faefb1 Mon Sep 17 00:00:00 2001
+From cb827203071a0367bf58f4afdca3f78e23cb40f7 Mon Sep 17 00:00:00 2001
 From: Tejun Heo <tj@kernel.org>
 Date: Tue, 12 Dec 2017 08:38:30 -0800
 Subject: [PATCH] writeback: synchronize sync(2) against cgroup writeback
@@ -27,7 +27,7 @@ Acked-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 
 diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index b40168fcc94a..36855c1f8daf 100644
+index 471d863958bc..82ce6d4f7e31 100644
 --- a/fs/fs-writeback.c
 +++ b/fs/fs-writeback.c
 @@ -331,11 +331,22 @@ struct inode_switch_wbs_context {
@@ -54,7 +54,7 @@ index b40168fcc94a..36855c1f8daf 100644
  	struct bdi_writeback *old_wb = inode->i_wb;
  	struct bdi_writeback *new_wb = isw->new_wb;
 @@ -344,6 +355,12 @@ static void inode_switch_wbs_work_fn(struct work_struct *work)
- 	bool switched = false;
+ 	void **slot;
  
  	/*
 +	 * If @inode switches cgwb membership while sync_inodes_sb() is
@@ -66,7 +66,7 @@ index b40168fcc94a..36855c1f8daf 100644
  	 * By the time control reaches here, RCU grace period has passed
  	 * since I_WB_SWITCH assertion and all wb stat update transactions
  	 * between unlocked_inode_to_wb_begin/end() are guaranteed to be
-@@ -428,6 +445,8 @@ skip_switch:
+@@ -435,6 +452,8 @@ static void inode_switch_wbs_work_fn(struct work_struct *work)
  	spin_unlock(&new_wb->list_lock);
  	spin_unlock(&old_wb->list_lock);
  
@@ -75,7 +75,7 @@ index b40168fcc94a..36855c1f8daf 100644
  	if (switched) {
  		wb_wakeup(new_wb);
  		wb_put(old_wb);
-@@ -468,9 +487,18 @@ static void inode_switch_wbs(struct inode *inode, int new_wb_id)
+@@ -475,9 +494,18 @@ static void inode_switch_wbs(struct inode *inode, int new_wb_id)
  	if (inode->i_state & I_WB_SWITCH)
  		return;
  
@@ -95,7 +95,7 @@ index b40168fcc94a..36855c1f8daf 100644
  
  	/* find and pin the new wb */
  	rcu_read_lock();
-@@ -504,12 +532,14 @@ static void inode_switch_wbs(struct inode *inode, int new_wb_id)
+@@ -511,12 +539,14 @@ static void inode_switch_wbs(struct inode *inode, int new_wb_id)
  	 * Let's continue after I_WB_SWITCH is guaranteed to be visible.
  	 */
  	call_rcu(&isw->rcu_head, inode_switch_wbs_rcu_fn);
@@ -111,7 +111,7 @@ index b40168fcc94a..36855c1f8daf 100644
  }
  
  /**
-@@ -887,6 +917,9 @@ fs_initcall(cgroup_writeback_init);
+@@ -894,6 +924,9 @@ fs_initcall(cgroup_writeback_init);
  
  #else	/* CONFIG_CGROUP_WRITEBACK */
  
@@ -121,7 +121,7 @@ index b40168fcc94a..36855c1f8daf 100644
  static struct bdi_writeback *
  locked_inode_to_wb_and_lock_list(struct inode *inode)
  	__releases(&inode->i_lock)
-@@ -2413,8 +2446,11 @@ void sync_inodes_sb(struct super_block *sb)
+@@ -2420,8 +2453,11 @@ void sync_inodes_sb(struct super_block *sb)
  		return;
  	WARN_ON(!rwsem_is_locked(&sb->s_umount));
  
@@ -134,10 +134,10 @@ index b40168fcc94a..36855c1f8daf 100644
  	wait_sb_inodes(sb);
  }
 diff --git a/include/linux/backing-dev-defs.h b/include/linux/backing-dev-defs.h
-index c31157135598..07e02d6df5ad 100644
+index 67ed8ec1e690..0e8c6647c6bd 100644
 --- a/include/linux/backing-dev-defs.h
 +++ b/include/linux/backing-dev-defs.h
-@@ -190,6 +190,7 @@ struct backing_dev_info {
+@@ -189,6 +189,7 @@ struct backing_dev_info {
  	struct radix_tree_root cgwb_tree; /* radix tree of active cgroup wbs */
  	struct rb_root cgwb_congested_tree; /* their congested states */
  	struct mutex cgwb_release_mutex;  /* protect shutdown of wb structs */
@@ -146,10 +146,10 @@ index c31157135598..07e02d6df5ad 100644
  	struct bdi_writeback_congested *wb_congested;
  #endif
 diff --git a/mm/backing-dev.c b/mm/backing-dev.c
-index 8a8bb8796c6c..72e6d0c55cfa 100644
+index 2e5d3df0853d..12fec6b4f6ec 100644
 --- a/mm/backing-dev.c
 +++ b/mm/backing-dev.c
-@@ -689,6 +689,7 @@ static int cgwb_bdi_init(struct backing_dev_info *bdi)
+@@ -687,6 +687,7 @@ static int cgwb_bdi_init(struct backing_dev_info *bdi)
  	INIT_RADIX_TREE(&bdi->cgwb_tree, GFP_ATOMIC);
  	bdi->cgwb_congested_tree = RB_ROOT;
  	mutex_init(&bdi->cgwb_release_mutex);
