@@ -1,4 +1,4 @@
-From 4c4e3731564c8945ac5ac90fc2a1e1f21cb79c92 Mon Sep 17 00:00:00 2001
+From d83ccdbbbaa242d4b08038f41d7ee6b1dba78697 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Mon, 17 Dec 2018 10:14:53 +0100
 Subject: [PATCH] sched/wake_q: Fix wakeup ordering for wake_q
@@ -67,15 +67,15 @@ Cc: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index cc814933f7d6..d8d76a65cfdd 100644
+index 02909b28f3b8..d5ce6821f824 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -417,10 +417,11 @@ void wake_q_add(struct wake_q_head *head, struct task_struct *task)
+@@ -412,10 +412,11 @@ void wake_q_add(struct wake_q_head *head, struct task_struct *task)
  	 * its already queued (either by us or someone else) and will get the
  	 * wakeup due to that.
  	 *
--	 * This cmpxchg() executes a full barrier, which pairs with the full
--	 * barrier executed by the wakeup in wake_up_q().
+-	 * This cmpxchg() implies a full barrier, which pairs with the write
+-	 * barrier implied by the wakeup in wake_up_q().
 +	 * In order to ensure that a pending wakeup will observe our pending
 +	 * state, even in the failed case, an explicit smp_mb() must be used.
  	 */
