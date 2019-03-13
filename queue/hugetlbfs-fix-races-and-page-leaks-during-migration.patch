@@ -1,4 +1,4 @@
-From cb6acd01e2e43fd8bad11155752b7699c3d0fb76 Mon Sep 17 00:00:00 2001
+From 8f151b982f206db94bea6f586af688b9a9f09765 Mon Sep 17 00:00:00 2001
 From: Mike Kravetz <mike.kravetz@oracle.com>
 Date: Thu, 28 Feb 2019 16:22:02 -0800
 Subject: [PATCH] hugetlbfs: fix races and page leaks during migration
@@ -91,10 +91,10 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index 32920a10100e..a7fa037b876b 100644
+index 40d4c66c7751..19544b4813b3 100644
 --- a/fs/hugetlbfs/inode.c
 +++ b/fs/hugetlbfs/inode.c
-@@ -859,6 +859,18 @@ static int hugetlbfs_migrate_page(struct address_space *mapping,
+@@ -861,6 +861,18 @@ static int hugetlbfs_migrate_page(struct address_space *mapping,
  	rc = migrate_huge_page_move_mapping(mapping, newpage, page);
  	if (rc != MIGRATEPAGE_SUCCESS)
  		return rc;
@@ -114,26 +114,26 @@ index 32920a10100e..a7fa037b876b 100644
  		migrate_page_copy(newpage, page);
  	else
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index afef61656c1e..8dfdffc34a99 100644
+index c4df7e0bfe9d..063045af1f56 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -3624,7 +3624,6 @@ retry_avoidcopy:
+@@ -3611,7 +3611,6 @@ static int hugetlb_cow(struct mm_struct *mm, struct vm_area_struct *vma,
  	copy_user_huge_page(new_page, old_page, address, vma,
  			    pages_per_huge_page(h));
  	__SetPageUptodate(new_page);
 -	set_page_huge_active(new_page);
  
- 	mmu_notifier_range_init(&range, mm, haddr, haddr + huge_page_size(h));
- 	mmu_notifier_invalidate_range_start(&range);
-@@ -3645,6 +3644,7 @@ retry_avoidcopy:
+ 	mmun_start = address & huge_page_mask(h);
+ 	mmun_end = mmun_start + huge_page_size(h);
+@@ -3634,6 +3633,7 @@ static int hugetlb_cow(struct mm_struct *mm, struct vm_area_struct *vma,
  				make_huge_pte(vma, new_page, 1));
  		page_remove_rmap(old_page, true);
- 		hugepage_add_new_anon_rmap(new_page, vma, haddr);
+ 		hugepage_add_new_anon_rmap(new_page, vma, address);
 +		set_page_huge_active(new_page);
  		/* Make the old page be freed below */
  		new_page = old_page;
  	}
-@@ -3729,6 +3729,7 @@ static vm_fault_t hugetlb_no_page(struct mm_struct *mm,
+@@ -3717,6 +3717,7 @@ static int hugetlb_no_page(struct mm_struct *mm, struct vm_area_struct *vma,
  	pte_t new_pte;
  	spinlock_t *ptl;
  	unsigned long haddr = address & huge_page_mask(h);
@@ -141,7 +141,7 @@ index afef61656c1e..8dfdffc34a99 100644
  
  	/*
  	 * Currently, we are forced to kill the process in the event the
-@@ -3790,7 +3791,7 @@ retry:
+@@ -3782,7 +3783,7 @@ static int hugetlb_no_page(struct mm_struct *mm, struct vm_area_struct *vma,
  		}
  		clear_huge_page(page, address, pages_per_huge_page(h));
  		__SetPageUptodate(page);
@@ -150,7 +150,7 @@ index afef61656c1e..8dfdffc34a99 100644
  
  		if (vma->vm_flags & VM_MAYSHARE) {
  			int err = huge_add_to_page_cache(page, mapping, idx);
-@@ -3861,6 +3862,15 @@ retry:
+@@ -3853,6 +3854,15 @@ static int hugetlb_no_page(struct mm_struct *mm, struct vm_area_struct *vma,
  	}
  
  	spin_unlock(ptl);
@@ -166,7 +166,7 @@ index afef61656c1e..8dfdffc34a99 100644
  	unlock_page(page);
  out:
  	return ret;
-@@ -4095,7 +4105,6 @@ int hugetlb_mcopy_atomic_pte(struct mm_struct *dst_mm,
+@@ -4087,7 +4097,6 @@ int hugetlb_mcopy_atomic_pte(struct mm_struct *dst_mm,
  	 * the set_pte_at() write.
  	 */
  	__SetPageUptodate(page);
@@ -174,7 +174,7 @@ index afef61656c1e..8dfdffc34a99 100644
  
  	mapping = dst_vma->vm_file->f_mapping;
  	idx = vma_hugecache_offset(h, dst_vma, dst_addr);
-@@ -4163,6 +4172,7 @@ int hugetlb_mcopy_atomic_pte(struct mm_struct *dst_mm,
+@@ -4155,6 +4164,7 @@ int hugetlb_mcopy_atomic_pte(struct mm_struct *dst_mm,
  	update_mmu_cache(dst_vma, dst_addr, dst_pte);
  
  	spin_unlock(ptl);
@@ -183,10 +183,10 @@ index afef61656c1e..8dfdffc34a99 100644
  		unlock_page(page);
  	ret = 0;
 diff --git a/mm/migrate.c b/mm/migrate.c
-index d4fd680be3b0..181f5d2718a9 100644
+index 160e4ee1dcaf..304f0afe9afb 100644
 --- a/mm/migrate.c
 +++ b/mm/migrate.c
-@@ -1315,6 +1315,16 @@ static int unmap_and_move_huge_page(new_page_t get_new_page,
+@@ -1302,6 +1302,16 @@ static int unmap_and_move_huge_page(new_page_t get_new_page,
  		lock_page(hpage);
  	}
  
@@ -203,7 +203,7 @@ index d4fd680be3b0..181f5d2718a9 100644
  	if (PageAnon(hpage))
  		anon_vma = page_get_anon_vma(hpage);
  
-@@ -1345,6 +1355,7 @@ put_anon:
+@@ -1332,6 +1342,7 @@ static int unmap_and_move_huge_page(new_page_t get_new_page,
  		put_new_page = NULL;
  	}
  
