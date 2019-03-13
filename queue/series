@@ -45,7 +45,6 @@ net-altera_tse-fix-connect_local_phy-error-path.patch
 hv_netvsc-Fix-ethtool-change-hash-key-error.patch
 hv_netvsc-Refactor-assignments-of-struct-netvsc_devi.patch
 hv_netvsc-Fix-hash-key-value-reset-after-other-ops.patch
-nvme-rdma-fix-timeout-handler.patch
 net-usb-asix-ax88772_bind-return-error-when-hw_reset.patch
 net-dev_is_mac_header_xmit-true-for-ARPHRD_RAWIP.patch
 ibmveth-Do-not-process-frames-after-calling-napi_res.patch
