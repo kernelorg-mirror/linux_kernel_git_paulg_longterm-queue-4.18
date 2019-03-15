@@ -1,4 +1,4 @@
-From 232ba3a51cc224b339c7114888ed7f0d4d95695e Mon Sep 17 00:00:00 2001
+From 6f299184e3b4c9cf45aeec6469d32a336172017b Mon Sep 17 00:00:00 2001
 From: Rajasingh Thavamani <T.Rajasingh@landisgyr.com>
 Date: Wed, 27 Feb 2019 17:43:19 +0530
 Subject: [PATCH] net: phy: Micrel KSZ8061: link failure after cable connect
@@ -65,10 +65,10 @@ Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/phy/micrel.c b/drivers/net/phy/micrel.c
-index b1f959935f50..b7df0295a3ca 100644
+index 3db06b40580d..05a6ae32ff65 100644
 --- a/drivers/net/phy/micrel.c
 +++ b/drivers/net/phy/micrel.c
-@@ -344,6 +344,17 @@ static int ksz8041_config_aneg(struct phy_device *phydev)
+@@ -339,6 +339,17 @@ static int ksz8041_config_aneg(struct phy_device *phydev)
  	return genphy_config_aneg(phydev);
  }
  
@@ -86,10 +86,10 @@ index b1f959935f50..b7df0295a3ca 100644
  static int ksz9021_load_values_from_of(struct phy_device *phydev,
  				       const struct device_node *of_node,
  				       u16 reg,
-@@ -1040,7 +1051,7 @@ static struct phy_driver ksphy_driver[] = {
- 	.name		= "Micrel KSZ8061",
+@@ -934,7 +945,7 @@ static struct phy_driver ksphy_driver[] = {
  	.phy_id_mask	= MICREL_PHY_ID_MASK,
  	.features	= PHY_BASIC_FEATURES,
+ 	.flags		= PHY_HAS_INTERRUPT,
 -	.config_init	= kszphy_config_init,
 +	.config_init	= ksz8061_config_init,
  	.ack_interrupt	= kszphy_ack_interrupt,
