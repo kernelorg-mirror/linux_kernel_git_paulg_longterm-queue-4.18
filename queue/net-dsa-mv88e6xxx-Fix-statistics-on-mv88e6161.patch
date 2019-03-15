@@ -1,4 +1,4 @@
-From a6da21bb0eae459a375d5bd48baed821d14301d0 Mon Sep 17 00:00:00 2001
+From 72c7126c3b9c1fb8c291a0a78a0272c5f77a77e6 Mon Sep 17 00:00:00 2001
 From: Andrew Lunn <andrew@lunn.ch>
 Date: Fri, 1 Mar 2019 23:43:39 +0100
 Subject: [PATCH] net: dsa: mv88e6xxx: Fix statistics on mv88e6161
@@ -15,13 +15,13 @@ Signed-off-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index f5cad42875e9..7e3c00bd9532 100644
+index cbab0bb86ca3..c159a66918ce 100644
 --- a/drivers/net/dsa/mv88e6xxx/chip.c
 +++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -3093,7 +3093,7 @@ static const struct mv88e6xxx_ops mv88e6161_ops = {
+@@ -2819,7 +2819,7 @@ static const struct mv88e6xxx_ops mv88e6123_ops = {
+ 	.port_set_egress_floods = mv88e6352_port_set_egress_floods,
+ 	.port_disable_learn_limit = mv88e6xxx_port_disable_learn_limit,
  	.port_disable_pri_override = mv88e6xxx_port_disable_pri_override,
- 	.port_link_state = mv88e6352_port_link_state,
- 	.port_get_cmode = mv88e6185_port_get_cmode,
 -	.stats_snapshot = mv88e6320_g1_stats_snapshot,
 +	.stats_snapshot = mv88e6xxx_g1_stats_snapshot,
  	.stats_set_histogram = mv88e6095_g1_stats_set_histogram,
