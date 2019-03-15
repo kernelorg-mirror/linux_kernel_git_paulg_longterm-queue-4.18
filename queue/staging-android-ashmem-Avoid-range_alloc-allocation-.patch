@@ -1,4 +1,4 @@
-From ecd182cbf4e107928077866399100228d2359c60 Mon Sep 17 00:00:00 2001
+From e09e5891dc6c1c3ec6d0ef4e112bc500fe4f5605 Mon Sep 17 00:00:00 2001
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Date: Fri, 22 Feb 2019 20:03:55 +0900
 Subject: [PATCH] staging: android: ashmem: Avoid range_alloc() allocation with
@@ -23,10 +23,10 @@ Reviewed-by: Joel Fernandes <joel@joelfernandes.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/staging/android/ashmem.c b/drivers/staging/android/ashmem.c
-index 5d5b091b957a..74d497d39c5a 100644
+index 716573c21579..2ea108ee7bfd 100644
 --- a/drivers/staging/android/ashmem.c
 +++ b/drivers/staging/android/ashmem.c
-@@ -172,19 +172,15 @@ static inline void lru_del(struct ashmem_range *range)
+@@ -168,19 +168,15 @@ static inline void lru_del(struct ashmem_range *range)
   * @end:	   The ending page (inclusive)
   *
   * This function is protected by ashmem_mutex.
@@ -44,7 +44,7 @@ index 5d5b091b957a..74d497d39c5a 100644
 -	struct ashmem_range *range;
 -
 -	range = kmem_cache_zalloc(ashmem_range_cachep, GFP_KERNEL);
--	if (!range)
+-	if (unlikely(!range))
 -		return -ENOMEM;
 +	struct ashmem_range *range = *new_range;
  
@@ -52,7 +52,7 @@ index 5d5b091b957a..74d497d39c5a 100644
  	range->asma = asma;
  	range->pgstart = start;
  	range->pgend = end;
-@@ -194,8 +190,6 @@ static int range_alloc(struct ashmem_area *asma,
+@@ -190,8 +186,6 @@ static int range_alloc(struct ashmem_area *asma,
  
  	if (range_on_lru(range))
  		lru_add(range);
@@ -61,7 +61,7 @@ index 5d5b091b957a..74d497d39c5a 100644
  }
  
  /**
-@@ -597,7 +591,8 @@ static int get_name(struct ashmem_area *asma, void __user *name)
+@@ -582,7 +576,8 @@ static int get_name(struct ashmem_area *asma, void __user *name)
   *
   * Caller must hold ashmem_mutex.
   */
@@ -71,7 +71,7 @@ index 5d5b091b957a..74d497d39c5a 100644
  {
  	struct ashmem_range *range, *next;
  	int ret = ASHMEM_NOT_PURGED;
-@@ -650,7 +645,7 @@ static int ashmem_pin(struct ashmem_area *asma, size_t pgstart, size_t pgend)
+@@ -635,7 +630,7 @@ static int ashmem_pin(struct ashmem_area *asma, size_t pgstart, size_t pgend)
  			 * second half and adjust the first chunk's endpoint.
  			 */
  			range_alloc(asma, range, range->purged,
@@ -80,7 +80,7 @@ index 5d5b091b957a..74d497d39c5a 100644
  			range_shrink(range, range->pgstart, pgstart - 1);
  			break;
  		}
-@@ -664,7 +659,8 @@ static int ashmem_pin(struct ashmem_area *asma, size_t pgstart, size_t pgend)
+@@ -649,7 +644,8 @@ static int ashmem_pin(struct ashmem_area *asma, size_t pgstart, size_t pgend)
   *
   * Caller must hold ashmem_mutex.
   */
@@ -90,7 +90,7 @@ index 5d5b091b957a..74d497d39c5a 100644
  {
  	struct ashmem_range *range, *next;
  	unsigned int purged = ASHMEM_NOT_PURGED;
-@@ -690,7 +686,8 @@ restart:
+@@ -675,7 +671,8 @@ static int ashmem_unpin(struct ashmem_area *asma, size_t pgstart, size_t pgend)
  		}
  	}
  
@@ -100,13 +100,13 @@ index 5d5b091b957a..74d497d39c5a 100644
  }
  
  /*
-@@ -723,10 +720,17 @@ static int ashmem_pin_unpin(struct ashmem_area *asma, unsigned long cmd,
+@@ -708,10 +705,17 @@ static int ashmem_pin_unpin(struct ashmem_area *asma, unsigned long cmd,
  	struct ashmem_pin pin;
  	size_t pgstart, pgend;
  	int ret = -EINVAL;
 +	struct ashmem_range *range = NULL;
  
- 	if (copy_from_user(&pin, p, sizeof(pin)))
+ 	if (unlikely(copy_from_user(&pin, p, sizeof(pin))))
  		return -EFAULT;
  
 +	if (cmd == ASHMEM_PIN || cmd == ASHMEM_UNPIN) {
@@ -116,9 +116,9 @@ index 5d5b091b957a..74d497d39c5a 100644
 +	}
 +
  	mutex_lock(&ashmem_mutex);
- 	wait_event(ashmem_shrink_wait, !atomic_read(&ashmem_shrink_inflight));
  
-@@ -751,10 +755,10 @@ static int ashmem_pin_unpin(struct ashmem_area *asma, unsigned long cmd,
+ 	if (unlikely(!asma->file))
+@@ -735,10 +739,10 @@ static int ashmem_pin_unpin(struct ashmem_area *asma, unsigned long cmd,
  
  	switch (cmd) {
  	case ASHMEM_PIN:
@@ -131,7 +131,7 @@ index 5d5b091b957a..74d497d39c5a 100644
  		break;
  	case ASHMEM_GET_PIN_STATUS:
  		ret = ashmem_get_pin_status(asma, pgstart, pgend);
-@@ -763,6 +767,8 @@ static int ashmem_pin_unpin(struct ashmem_area *asma, unsigned long cmd,
+@@ -747,6 +751,8 @@ static int ashmem_pin_unpin(struct ashmem_area *asma, unsigned long cmd,
  
  out_unlock:
  	mutex_unlock(&ashmem_mutex);
