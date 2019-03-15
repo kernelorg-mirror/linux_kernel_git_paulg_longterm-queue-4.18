@@ -1,4 +1,4 @@
-From 5845f706388a4cde0f6b80f9e5d33527e942b7d9 Mon Sep 17 00:00:00 2001
+From 9c136806fcbaea8f4110b7233812ea3849e40fd0 Mon Sep 17 00:00:00 2001
 From: Sheng Lan <lansheng@huawei.com>
 Date: Thu, 28 Feb 2019 18:47:58 +0800
 Subject: [PATCH] net: netem: fix skb length BUG_ON in __skb_to_sgvec
@@ -61,18 +61,18 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/sched/sch_netem.c b/net/sched/sch_netem.c
-index 75046ec72144..cc9d8133afcd 100644
+index 7d6801fc5340..fa83054950b0 100644
 --- a/net/sched/sch_netem.c
 +++ b/net/sched/sch_netem.c
-@@ -447,6 +447,7 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+@@ -437,6 +437,7 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
  	int nb = 0;
  	int count = 1;
  	int rc = NET_XMIT_SUCCESS;
 +	int rc_drop = NET_XMIT_DROP;
  
- 	/* Do not fool qdisc_drop_all() */
- 	skb->prev = NULL;
-@@ -486,6 +487,7 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	/* Random duplication */
+ 	if (q->duplicate && q->duplicate >= get_crandom(&q->dup_cor))
+@@ -473,6 +474,7 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
  		q->duplicate = 0;
  		rootq->enqueue(skb2, rootq, to_free);
  		q->duplicate = dupsave;
@@ -80,7 +80,7 @@ index 75046ec72144..cc9d8133afcd 100644
  	}
  
  	/*
-@@ -498,7 +500,7 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+@@ -485,7 +487,7 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
  		if (skb_is_gso(skb)) {
  			segs = netem_segment(skb, sch, to_free);
  			if (!segs)
@@ -89,7 +89,7 @@ index 75046ec72144..cc9d8133afcd 100644
  		} else {
  			segs = skb;
  		}
-@@ -521,8 +523,10 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+@@ -508,8 +510,10 @@ static int netem_enqueue(struct sk_buff *skb, struct Qdisc *sch,
  			1<<(prandom_u32() % 8);
  	}
  
