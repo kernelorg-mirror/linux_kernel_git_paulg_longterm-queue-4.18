@@ -74,7 +74,6 @@ USB-serial-ftdi_sio-add-ID-for-Hjelmslund-Electronic.patch
 staging-comedi-ni_660x-fix-missing-break-in-switch-s.patch
 staging-wilc1000-fix-to-set-correct-value-for-vif_nu.patch
 staging-android-ion-fix-sys-heap-pool-s-gfp_flags.patch
-staging-android-ashmem-Don-t-call-fallocate-with-ash.patch
 staging-android-ashmem-Avoid-range_alloc-allocation-.patch
 ip6mr-Do-not-call-__IP6_INC_STATS-from-preemptible-c.patch
 net-dsa-mv88e6xxx-handle-unknown-duplex-modes-gracef.patch
