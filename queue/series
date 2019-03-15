@@ -80,7 +80,6 @@ net-dsa-mv88e6xxx-handle-unknown-duplex-modes-gracef.patch
 net-dsa-mv8e6xxx-fix-number-of-internal-PHYs-for-88E.patch
 net-sched-put-back-q.qlen-into-a-single-location.patch
 net-sysfs-Fix-mem-leak-in-netdev_register_kobject.patch
-qmi_wwan-Add-support-for-Quectel-EG12-EM12.patch
 sctp-call-iov_iter_revert-after-sending-ABORT.patch
 sky2-Disable-MSI-on-Dell-Inspiron-1545-and-Gateway-P.patch
 team-Free-BPF-filter-when-unregistering-netdev.patch
