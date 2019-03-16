@@ -1,4 +1,4 @@
-From d83ccdbbbaa242d4b08038f41d7ee6b1dba78697 Mon Sep 17 00:00:00 2001
+From 47e8cb75b19405676017a2338f6ecc584e35b4da Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Mon, 17 Dec 2018 10:14:53 +0100
 Subject: [PATCH] sched/wake_q: Fix wakeup ordering for wake_q
@@ -65,6 +65,7 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Waiman Long <longman@redhat.com>
 Cc: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
 index 02909b28f3b8..d5ce6821f824 100644

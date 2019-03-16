@@ -1,4 +1,4 @@
-From 99c66bc051e7407fe0bf0607b142ec0be1a1d1dd Mon Sep 17 00:00:00 2001
+From da75a0e143dc470a2f729c796337fae1cc88ded2 Mon Sep 17 00:00:00 2001
 From: "Kristian H. Kristensen" <hoegsberg@gmail.com>
 Date: Wed, 19 Dec 2018 08:57:41 -0800
 Subject: [PATCH] drm/msm: Unblock writer if reader closes file
@@ -9,9 +9,10 @@ Prevents deadlock when fifo is full and reader closes file.
 
 Signed-off-by: Kristian H. Kristensen <hoegsberg@chromium.org>
 Signed-off-by: Rob Clark <robdclark@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/msm/msm_rd.c b/drivers/gpu/drm/msm/msm_rd.c
-index b5672061ae08..d990b5f5154c 100644
+index f7a0edea4705..d4cc5ceb22d0 100644
 --- a/drivers/gpu/drm/msm/msm_rd.c
 +++ b/drivers/gpu/drm/msm/msm_rd.c
 @@ -115,7 +115,9 @@ static void rd_write(struct msm_rd_state *rd, const void *buf, int sz)
@@ -25,7 +26,7 @@ index b5672061ae08..d990b5f5154c 100644
  
  		/* Note that smp_load_acquire() is not strictly required
  		 * as CIRC_SPACE_TO_END() does not access the tail more
-@@ -213,7 +215,10 @@ out:
+@@ -213,7 +215,10 @@ static int rd_open(struct inode *inode, struct file *file)
  static int rd_release(struct inode *inode, struct file *file)
  {
  	struct msm_rd_state *rd = inode->i_private;

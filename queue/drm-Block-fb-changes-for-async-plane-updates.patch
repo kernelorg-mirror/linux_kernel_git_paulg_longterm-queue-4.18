@@ -1,4 +1,4 @@
-From 2216322919c8608a448d7ebc560a845238a5d6b6 Mon Sep 17 00:00:00 2001
+From 8d6a50c92724d672ca52d938a4b7d06257ff467c Mon Sep 17 00:00:00 2001
 From: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Date: Mon, 7 Jan 2019 12:41:46 -0500
 Subject: [PATCH] drm: Block fb changes for async plane updates
@@ -60,12 +60,13 @@ Reviewed-by: Daniel Vetter <daniel@ffwll.ch>
 Signed-off-by: Harry Wentland <harry.wentland@amd.com>
 Link: https://patchwork.freedesktop.org/patch/275364/
 Signed-off-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
-index 54e2ae614dcc..f4290f6b0c38 100644
+index 34de7681323a..607f29666511 100644
 --- a/drivers/gpu/drm/drm_atomic_helper.c
 +++ b/drivers/gpu/drm/drm_atomic_helper.c
-@@ -1602,6 +1602,15 @@ int drm_atomic_helper_async_check(struct drm_device *dev,
+@@ -1536,6 +1536,15 @@ int drm_atomic_helper_async_check(struct drm_device *dev,
  	    old_plane_state->crtc != new_plane_state->crtc)
  		return -EINVAL;
  

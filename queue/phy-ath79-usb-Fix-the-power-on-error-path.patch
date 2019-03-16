@@ -1,4 +1,4 @@
-From 009808154c69c48d5b41fc8cf5ad5ab5704efd8f Mon Sep 17 00:00:00 2001
+From 0cf3e26c0c97b6313f2bb9c669366bd2f8d32138 Mon Sep 17 00:00:00 2001
 From: Alban Bedel <albeu@free.fr>
 Date: Mon, 7 Jan 2019 20:44:53 +0100
 Subject: [PATCH] phy: ath79-usb: Fix the power on error path
@@ -11,6 +11,7 @@ line to enable the suspend override.
 
 Signed-off-by: Alban Bedel <albeu@free.fr>
 Signed-off-by: Kishon Vijay Abraham I <kishon@ti.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/phy/qualcomm/phy-ath79-usb.c b/drivers/phy/qualcomm/phy-ath79-usb.c
 index 6fd6e07ab345..f7d64f3910b4 100644

@@ -1,4 +1,4 @@
-From 8ffe4e61c06a48324cfd97f1199bb9838acce2f2 Mon Sep 17 00:00:00 2001
+From e06a06d94a802cc8cbdca2a356aae51068de68fa Mon Sep 17 00:00:00 2001
 From: Dou Liyang <douly.fnst@cn.fujitsu.com>
 Date: Sun, 9 Sep 2018 01:58:37 +0800
 Subject: [PATCH] irq/matrix: Split out the CPU selection code into a helper
@@ -16,6 +16,7 @@ Signed-off-by: Dou Liyang <douly.fnst@cn.fujitsu.com>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Cc: hpa@zytor.com
 Link: https://lkml.kernel.org/r/20180908175838.14450-1-dou_liyang@163.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/irq/matrix.c b/kernel/irq/matrix.c
 index 5092494bf261..67768bbe736e 100644

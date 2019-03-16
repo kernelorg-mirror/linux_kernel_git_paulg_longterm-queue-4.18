@@ -1,4 +1,4 @@
-From 5bbc73a841d7f0bbe025a342146dde462a796a5a Mon Sep 17 00:00:00 2001
+From 1609f1247ea88e8f237d42b1cde8b6be0060a59e Mon Sep 17 00:00:00 2001
 From: Fathi Boudra <fathi.boudra@linaro.org>
 Date: Wed, 16 Jan 2019 11:43:19 -0600
 Subject: [PATCH] selftests: seccomp: use LDLIBS instead of LDFLAGS
@@ -103,6 +103,7 @@ libpthread.
 Signed-off-by: Fathi Boudra <fathi.boudra@linaro.org>
 Acked-by: Kees Cook <keescook@chromium.org>
 Signed-off-by: Shuah Khan <shuah@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/seccomp/Makefile b/tools/testing/selftests/seccomp/Makefile
 index fce7f4ce0692..1760b3e39730 100644

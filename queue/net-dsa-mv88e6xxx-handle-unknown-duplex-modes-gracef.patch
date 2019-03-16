@@ -1,4 +1,4 @@
-From c6195a8bdfc62a7cecf7df685e64847a4b700275 Mon Sep 17 00:00:00 2001
+From 9fb9dc4da469f0e1bf1a06f590de87dbd19eb09a Mon Sep 17 00:00:00 2001
 From: Heiner Kallweit <hkallweit1@gmail.com>
 Date: Fri, 1 Mar 2019 19:53:57 +0100
 Subject: [PATCH] net: dsa: mv88e6xxx: handle unknown duplex modes gracefully
@@ -16,12 +16,13 @@ Fixes: 7f1ae07b51e8 ("net: dsa: mv88e6xxx: add port duplex setter")
 Signed-off-by: Heiner Kallweit <hkallweit1@gmail.com>
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/mv88e6xxx/port.c b/drivers/net/dsa/mv88e6xxx/port.c
-index 79ab51e69aee..184c2b1b3115 100644
+index 429d0ebcd5b1..9722a40f2677 100644
 --- a/drivers/net/dsa/mv88e6xxx/port.c
 +++ b/drivers/net/dsa/mv88e6xxx/port.c
-@@ -190,7 +190,7 @@ int mv88e6xxx_port_set_duplex(struct mv88e6xxx_chip *chip, int port, int dup)
+@@ -166,7 +166,7 @@ int mv88e6xxx_port_set_duplex(struct mv88e6xxx_chip *chip, int port, int dup)
  		/* normal duplex detection */
  		break;
  	default:

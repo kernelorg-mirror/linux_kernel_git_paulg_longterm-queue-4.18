@@ -1,4 +1,4 @@
-From 71828b2240692cec0e68b8d867bc00e1745e7fae Mon Sep 17 00:00:00 2001
+From f192ae32eb309ca21f47d41f88e4fb409f9adf46 Mon Sep 17 00:00:00 2001
 From: Timur Celik <mail@timurcelik.de>
 Date: Sat, 23 Feb 2019 12:53:13 +0100
 Subject: [PATCH] tun: fix blocking read
@@ -11,12 +11,13 @@ are met.
 
 Signed-off-by: Timur Celik <mail@timurcelik.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index fed298c0cb39..d291762b9e9d 100644
+index b63bca3ddd5a..9edc1069083a 100644
 --- a/drivers/net/tun.c
 +++ b/drivers/net/tun.c
-@@ -2167,9 +2167,9 @@ static void *tun_ring_recv(struct tun_file *tfile, int noblock, int *err)
+@@ -2163,9 +2163,9 @@ static void *tun_ring_recv(struct tun_file *tfile, int noblock, int *err)
  	}
  
  	add_wait_queue(&tfile->wq.wait, &wait);
@@ -27,7 +28,7 @@ index fed298c0cb39..d291762b9e9d 100644
  		ptr = ptr_ring_consume(&tfile->tx_ring);
  		if (ptr)
  			break;
-@@ -2185,7 +2185,7 @@ static void *tun_ring_recv(struct tun_file *tfile, int noblock, int *err)
+@@ -2181,7 +2181,7 @@ static void *tun_ring_recv(struct tun_file *tfile, int noblock, int *err)
  		schedule();
  	}
  

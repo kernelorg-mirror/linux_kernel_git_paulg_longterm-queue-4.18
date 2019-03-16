@@ -1,4 +1,4 @@
-From 4a067cf823d9d8e50d41cfb618011c0d4a969c72 Mon Sep 17 00:00:00 2001
+From f6323b136ff38e18455e77cfc3bceb958100a8e1 Mon Sep 17 00:00:00 2001
 From: Martin Wilck <mwilck@suse.com>
 Date: Thu, 14 Feb 2019 22:57:41 +0100
 Subject: [PATCH] scsi: core: reset host byte in DID_NEXUS_FAILURE case
@@ -22,12 +22,13 @@ Signed-off-by: Martin Wilck <mwilck@suse.com>
 Reviewed-by: Hannes Reinecke <hare@suse.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/scsi_lib.c b/drivers/scsi/scsi_lib.c
-index 6d65ac584eba..f8d51c3d5582 100644
+index 4fd92b1802cd..3f8cae8f8f68 100644
 --- a/drivers/scsi/scsi_lib.c
 +++ b/drivers/scsi/scsi_lib.c
-@@ -655,6 +655,7 @@ static blk_status_t scsi_result_to_blk_status(struct scsi_cmnd *cmd, int result)
+@@ -756,6 +756,7 @@ static blk_status_t scsi_result_to_blk_status(struct scsi_cmnd *cmd, int result)
  		set_host_byte(cmd, DID_OK);
  		return BLK_STS_TARGET;
  	case DID_NEXUS_FAILURE:

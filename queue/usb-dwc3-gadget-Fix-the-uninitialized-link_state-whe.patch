@@ -1,4 +1,4 @@
-From 88b1bb1f3b88e0bf20b05d543a53a5b99bd7ceb6 Mon Sep 17 00:00:00 2001
+From bcfa1e055425af0990cd54b5860a2e3ab7d7bed0 Mon Sep 17 00:00:00 2001
 From: Zeng Tao <prime.zeng@hisilicon.com>
 Date: Wed, 26 Dec 2018 19:22:00 +0800
 Subject: [PATCH] usb: dwc3: gadget: Fix the uninitialized link_state when udc
@@ -36,12 +36,13 @@ Call Trace:
 
 Signed-off-by: Zeng Tao <prime.zeng@hisilicon.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 6e2b6d6369aa..bed2ff42780b 100644
+index b91e6752ae72..5f6ccbd63d10 100644
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
-@@ -1985,6 +1985,7 @@ static int __dwc3_gadget_start(struct dwc3 *dwc)
+@@ -1863,6 +1863,7 @@ static int __dwc3_gadget_start(struct dwc3 *dwc)
  
  	/* begin to receive SETUP packets */
  	dwc->ep0state = EP0_SETUP_PHASE;

@@ -1,4 +1,4 @@
-From bf7d28c53453ea904584960de55e33e03b9d93b1 Mon Sep 17 00:00:00 2001
+From 95d2c62b751b447ad41e801338dc10e7feb122a4 Mon Sep 17 00:00:00 2001
 From: Peng Hao <peng.hao2@zte.com.cn>
 Date: Sat, 29 Dec 2018 14:34:12 +0800
 Subject: [PATCH] x86/mm/mem_encrypt: Fix erroneous sizeof()
@@ -23,12 +23,13 @@ Cc: dave.hansen@linux.intel.com
 Cc: peterz@infradead.org
 Cc: luto@kernel.org
 Link: https://lkml.kernel.org/r/1546065252-97996-1-git-send-email-peng.hao2@zte.com.cn
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/mm/mem_encrypt_identity.c b/arch/x86/mm/mem_encrypt_identity.c
-index a19ef1a416ff..4aa9b1480866 100644
+index 7ae36868aed2..c9faf34cbb62 100644
 --- a/arch/x86/mm/mem_encrypt_identity.c
 +++ b/arch/x86/mm/mem_encrypt_identity.c
-@@ -158,8 +158,8 @@ static void __init sme_populate_pgd(struct sme_populate_pgd_data *ppd)
+@@ -157,8 +157,8 @@ static void __init sme_populate_pgd(struct sme_populate_pgd_data *ppd)
  	pmd = pmd_offset(pud, ppd->vaddr);
  	if (pmd_none(*pmd)) {
  		pte = ppd->pgtable_area;

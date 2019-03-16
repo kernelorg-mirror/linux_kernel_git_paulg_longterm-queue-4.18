@@ -1,4 +1,4 @@
-From 3380ce1dbe622257a78c769e44dc442c1441d8db Mon Sep 17 00:00:00 2001
+From 7146eea9ba074ff00ca6548b9bc3a5778147766c Mon Sep 17 00:00:00 2001
 From: Haiyang Zhang <haiyangz@microsoft.com>
 Date: Fri, 22 Feb 2019 18:25:03 +0000
 Subject: [PATCH] hv_netvsc: Fix IP header checksum for coalesced packets
@@ -12,6 +12,7 @@ packets may be dropped, because Linux network stack always checks it.
 
 Signed-off-by: Haiyang Zhang <haiyangz@microsoft.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
 index 7c5d84ade6c6..bbd8d7ac580a 100644

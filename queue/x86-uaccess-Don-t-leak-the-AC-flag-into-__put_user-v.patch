@@ -1,4 +1,4 @@
-From f736e5e912e20d9eba94df38372b0764c835fa74 Mon Sep 17 00:00:00 2001
+From c15f4f440d782186670a19ee1410048ea85237ce Mon Sep 17 00:00:00 2001
 From: Andy Lutomirski <luto@kernel.org>
 Date: Fri, 22 Feb 2019 17:17:04 -0800
 Subject: [PATCH] x86/uaccess: Don't leak the AC flag into __put_user() value
@@ -29,6 +29,7 @@ Cc: Josh Poimboeuf <jpoimboe@redhat.com>
 Cc: Denys Vlasenko <dvlasenk@redhat.com>
 Cc: stable@vger.kernel.org
 Link: http://lkml.kernel.org/r/20190225125231.845656645@infradead.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/uaccess.h b/arch/x86/include/asm/uaccess.h
 index aae77eb8491c..1343dc976b44 100644

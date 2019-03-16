@@ -1,4 +1,4 @@
-From 94ee12b507db8b5876e31c9d6c9d84f556a4b49f Mon Sep 17 00:00:00 2001
+From 34d0b3fd7784a4b0affb22fb4827ddd0e1f27aeb Mon Sep 17 00:00:00 2001
 From: Michael Clark <michaeljclark@mac.com>
 Date: Mon, 11 Feb 2019 17:38:29 +1300
 Subject: [PATCH] MIPS: fix truncation in __cmpxchg_small for short values
@@ -24,6 +24,7 @@ Signed-off-by: Michael Clark <michaeljclark@mac.com>
 Signed-off-by: Paul Burton <paul.burton@mips.com>
 Fixes: 3ba7f44d2b19 ("MIPS: cmpxchg: Implement 1 byte & 2 byte cmpxchg()")
 Cc: stable@vger.kernel.org # v4.13+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/cmpxchg.c b/arch/mips/kernel/cmpxchg.c
 index 0b9535bc2c53..6b2a4a902a98 100644

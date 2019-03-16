@@ -1,4 +1,4 @@
-From 7b3027728f4d4f6763f4d7e771acfc9424cdd0e6 Mon Sep 17 00:00:00 2001
+From 8e2d49e35fff611a6c55385403dc670bd2b21aef Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Date: Tue, 18 Dec 2018 22:34:21 +0100
 Subject: [PATCH] selftests: rtc: rtctest: add alarm test on minute boundary
@@ -10,6 +10,7 @@ test for alarm on a minute boundary.
 
 Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Signed-off-by: Shuah Khan <shuah@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
 index dea4e3d6d9e1..b2065536d407 100644

@@ -1,4 +1,4 @@
-From 0a1d52994d440e21def1c2174932410b4f2a98a1 Mon Sep 17 00:00:00 2001
+From 2ee1d57a1ec8a0af31f0de8e8979b85044cae28e Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Wed, 27 Feb 2019 21:29:52 +0100
 Subject: [PATCH] mm: enforce min addr even if capable() in expand_downwards()
@@ -16,12 +16,13 @@ Fixes: 8869477a49c3 ("security: protect from stack expansion into low vm address
 Cc: stable@kernel.org
 Signed-off-by: Jann Horn <jannh@google.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/mmap.c b/mm/mmap.c
-index f901065c4c64..fc1809b1bed6 100644
+index 080c6b9b1d65..0b40dc3de049 100644
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -2426,12 +2426,11 @@ int expand_downwards(struct vm_area_struct *vma,
+@@ -2390,12 +2390,11 @@ int expand_downwards(struct vm_area_struct *vma,
  {
  	struct mm_struct *mm = vma->vm_mm;
  	struct vm_area_struct *prev;

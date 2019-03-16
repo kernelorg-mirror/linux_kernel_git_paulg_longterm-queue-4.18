@@ -1,4 +1,4 @@
-From 508cacd7da6659ae7b7bdd0a335f675422277758 Mon Sep 17 00:00:00 2001
+From b79de0c02d2330dc8c664ccae7d120601063056e Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Mon, 14 Jan 2019 14:51:33 +0100
 Subject: [PATCH] selftests: gpio-mockup-chardev: Check asprintf() for error
@@ -19,9 +19,10 @@ Handle asprintf() failures to fix this.
 
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Shuah Khan <shuah@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/gpio/gpio-mockup-chardev.c b/tools/testing/selftests/gpio/gpio-mockup-chardev.c
-index f8d468f54e98..aaa1e9f083c3 100644
+index 667e916fa7cc..6ceeeed4eeb9 100644
 --- a/tools/testing/selftests/gpio/gpio-mockup-chardev.c
 +++ b/tools/testing/selftests/gpio/gpio-mockup-chardev.c
 @@ -37,7 +37,7 @@ static int get_debugfs(char **path)

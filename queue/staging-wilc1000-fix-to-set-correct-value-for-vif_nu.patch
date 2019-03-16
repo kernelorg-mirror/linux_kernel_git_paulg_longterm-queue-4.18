@@ -1,4 +1,4 @@
-From dda037057a572f5c82ac2499eb4e6fb17600ba3e Mon Sep 17 00:00:00 2001
+From 20f0c5d77f0698c46f443cb70edc068d02f594c9 Mon Sep 17 00:00:00 2001
 From: Ajay Singh <ajay.kathat@microchip.com>
 Date: Thu, 7 Feb 2019 11:28:58 +0000
 Subject: [PATCH] staging: wilc1000: fix to set correct value for 'vif_num'
@@ -15,12 +15,13 @@ Suggested-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Ajay Singh <ajay.kathat@microchip.com>
 Reviewed-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/wilc1000/linux_wlan.c b/drivers/staging/wilc1000/linux_wlan.c
-index f096f9e6b274..f3e52af6cc7e 100644
+index 02e6b1338440..6441b1790e2b 100644
 --- a/drivers/staging/wilc1000/linux_wlan.c
 +++ b/drivers/staging/wilc1000/linux_wlan.c
-@@ -1020,8 +1020,8 @@ int wilc_netdev_init(struct wilc **wilc, struct device *dev, int io_type,
+@@ -1141,8 +1141,8 @@ int wilc_netdev_init(struct wilc **wilc, struct device *dev, int io_type,
  		vif->wilc = *wilc;
  		vif->ndev = ndev;
  		wl->vif[i] = vif;

@@ -1,4 +1,4 @@
-From df28169e1538e4a8bcd8b779b043e5aa6524545c Mon Sep 17 00:00:00 2001
+From ca094b4981d20ee34d8cf5e6692bfd80f08220db Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Fri, 21 Dec 2018 23:42:52 +0300
 Subject: [PATCH] usb: gadget: Potential NULL dereference on allocation error
@@ -14,6 +14,7 @@ this doesn't affect runtime.
 
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/function/f_sourcesink.c b/drivers/usb/gadget/function/f_sourcesink.c
 index 9cdef108fb1b..ed68a4860b7d 100644

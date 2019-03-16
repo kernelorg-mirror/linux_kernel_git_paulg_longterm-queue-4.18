@@ -1,4 +1,4 @@
-From 678e2b44c8e3fec3afc7202f1996a4500a50be93 Mon Sep 17 00:00:00 2001
+From dbea637472da93a6b9b95cf5901b02b0faeae890 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Fri, 21 Dec 2018 12:06:58 +0300
 Subject: [PATCH] ALSA: compress: prevent potential divide by zero bugs
@@ -21,12 +21,13 @@ allow zero fragments.
 
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/core/compress_offload.c b/sound/core/compress_offload.c
-index a5b09e75e787..f7d2b373da0a 100644
+index 4b01a37c836e..bc999c30ff35 100644
 --- a/sound/core/compress_offload.c
 +++ b/sound/core/compress_offload.c
-@@ -541,7 +541,8 @@ static int snd_compress_check_input(struct snd_compr_params *params)
+@@ -529,7 +529,8 @@ static int snd_compress_check_input(struct snd_compr_params *params)
  {
  	/* first let's check the buffer parameter's */
  	if (params->buffer.fragment_size == 0 ||

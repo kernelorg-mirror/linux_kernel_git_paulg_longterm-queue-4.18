@@ -1,4 +1,4 @@
-From c407cd008fd039320d147088b52d0fa34ed3ddcb Mon Sep 17 00:00:00 2001
+From 75438fe4f9e51b86b987761e6fd453124219bdfc Mon Sep 17 00:00:00 2001
 From: Silvio Cesare <silvio.cesare@gmail.com>
 Date: Tue, 15 Jan 2019 04:27:27 +0100
 Subject: [PATCH] ASoC: imx-audmux: change snprintf to scnprintf for possible
@@ -42,6 +42,7 @@ Signed-off-by: Willy Tarreau <w@1wt.eu>
 Acked-by: Nicolin Chen <nicoleotsuka@gmail.com>
 Reviewed-by: Kees Cook <keescook@chromium.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/fsl/imx-audmux.c b/sound/soc/fsl/imx-audmux.c
 index 392d5eef356d..99e07b01a2ce 100644

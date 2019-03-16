@@ -1,4 +1,4 @@
-From d25ed413d5e51644e18f66e34eec049f17a7abcb Mon Sep 17 00:00:00 2001
+From 8283d6b650efc39b16a4a549dfd1e1169ab6a394 Mon Sep 17 00:00:00 2001
 From: Heiner Kallweit <hkallweit1@gmail.com>
 Date: Tue, 26 Feb 2019 19:29:22 +0100
 Subject: [PATCH] net: phy: phylink: fix uninitialized variable in
@@ -20,12 +20,13 @@ v3:
 Fixes: 9525ae83959b ("phylink: add phylink infrastructure")
 Signed-off-by: Heiner Kallweit <hkallweit1@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index 938803237d7f..85987aac31c4 100644
+index 5d219c975588..06bfd51670d8 100644
 --- a/drivers/net/phy/phylink.c
 +++ b/drivers/net/phy/phylink.c
-@@ -320,6 +320,10 @@ static int phylink_get_mac_state(struct phylink *pl, struct phylink_link_state *
+@@ -348,6 +348,10 @@ static int phylink_get_mac_state(struct phylink *pl, struct phylink_link_state *
  	linkmode_zero(state->lp_advertising);
  	state->interface = pl->link_config.interface;
  	state->an_enabled = pl->link_config.an_enabled;

@@ -1,4 +1,4 @@
-From 619ad846fc3452adaf71ca246c5aa711e2055398 Mon Sep 17 00:00:00 2001
+From 4050e0edcb762cf3467a6e88c09364552a0ef29a Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Mon, 7 Jan 2019 19:44:51 +0100
 Subject: [PATCH] KVM: nSVM: clear events pending from
@@ -18,12 +18,13 @@ event injection and recovery").
 
 Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/svm.c b/arch/x86/kvm/svm.c
-index 8a0c9a1f6ac8..9caf1252c64a 100644
+index 3cbdfc59660b..7c4e51360849 100644
 --- a/arch/x86/kvm/svm.c
 +++ b/arch/x86/kvm/svm.c
-@@ -3414,6 +3414,14 @@ static int nested_svm_vmexit(struct vcpu_svm *svm)
+@@ -3401,6 +3401,14 @@ static int nested_svm_vmexit(struct vcpu_svm *svm)
  	kvm_mmu_reset_context(&svm->vcpu);
  	kvm_mmu_load(&svm->vcpu);
  

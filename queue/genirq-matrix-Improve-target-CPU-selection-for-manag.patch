@@ -1,4 +1,4 @@
-From e8da8794a7fd9eef1ec9a07f0d4897c68581c72b Mon Sep 17 00:00:00 2001
+From 44db589b7de850eca5d0dea1797e4ac41499c680 Mon Sep 17 00:00:00 2001
 From: Long Li <longli@microsoft.com>
 Date: Tue, 6 Nov 2018 04:00:00 +0000
 Subject: [PATCH] genirq/matrix: Improve target CPU selection for managed
@@ -123,9 +123,10 @@ Signed-off-by: Long Li <longli@microsoft.com>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Cc: Michael Kelley <mikelley@microsoft.com>
 Link: https://lkml.kernel.org/r/20181106040000.27316-1-longli@linuxonhyperv.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/irq/matrix.c b/kernel/irq/matrix.c
-index 1f0985adf193..30cc217b8631 100644
+index 6e6d467f3dec..92337703ca9f 100644
 --- a/kernel/irq/matrix.c
 +++ b/kernel/irq/matrix.c
 @@ -14,6 +14,7 @@ struct cpumap {

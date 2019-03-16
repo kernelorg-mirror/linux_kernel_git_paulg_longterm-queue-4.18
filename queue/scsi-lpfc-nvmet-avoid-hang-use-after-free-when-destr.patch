@@ -1,4 +1,4 @@
-From c41f59884be5cca293ed61f3d64637dbba3a6381 Mon Sep 17 00:00:00 2001
+From f24ae8c82475ea8b1e56cc403712b0bc5526d0bf Mon Sep 17 00:00:00 2001
 From: "Ewan D. Milne" <emilne@redhat.com>
 Date: Thu, 17 Jan 2019 11:14:45 -0500
 Subject: [PATCH] scsi: lpfc: nvmet: avoid hang / use-after-free when
@@ -16,9 +16,10 @@ Fix this by putting the completion on the stack.
 Signed-off-by: Ewan D. Milne <emilne@redhat.com>
 Acked-by: James Smart <james.smart@broadcom.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/lpfc/lpfc_nvmet.c b/drivers/scsi/lpfc/lpfc_nvmet.c
-index 6245f442d784..95fee83090eb 100644
+index 5e5ec3363b44..90583084caea 100644
 --- a/drivers/scsi/lpfc/lpfc_nvmet.c
 +++ b/drivers/scsi/lpfc/lpfc_nvmet.c
 @@ -1003,7 +1003,8 @@ lpfc_nvmet_targetport_delete(struct nvmet_fc_target_port *targetport)
@@ -31,7 +32,7 @@ index 6245f442d784..95fee83090eb 100644
  }
  
  static void
-@@ -1692,6 +1693,7 @@ lpfc_nvmet_destroy_targetport(struct lpfc_hba *phba)
+@@ -1700,6 +1701,7 @@ lpfc_nvmet_destroy_targetport(struct lpfc_hba *phba)
  	struct lpfc_nvmet_tgtport *tgtp;
  	struct lpfc_queue *wq;
  	uint32_t qidx;
@@ -39,7 +40,7 @@ index 6245f442d784..95fee83090eb 100644
  
  	if (phba->nvmet_support == 0)
  		return;
-@@ -1701,9 +1703,9 @@ lpfc_nvmet_destroy_targetport(struct lpfc_hba *phba)
+@@ -1709,9 +1711,9 @@ lpfc_nvmet_destroy_targetport(struct lpfc_hba *phba)
  			wq = phba->sli4_hba.nvme_wq[qidx];
  			lpfc_nvmet_wqfull_flush(phba, wq, NULL);
  		}
@@ -52,7 +53,7 @@ index 6245f442d784..95fee83090eb 100644
  	}
  	phba->targetport = NULL;
 diff --git a/drivers/scsi/lpfc/lpfc_nvmet.h b/drivers/scsi/lpfc/lpfc_nvmet.h
-index 1aaff63f1f41..0ec1082ce7ef 100644
+index 81f520abfd64..a523faeee126 100644
 --- a/drivers/scsi/lpfc/lpfc_nvmet.h
 +++ b/drivers/scsi/lpfc/lpfc_nvmet.h
 @@ -34,7 +34,7 @@

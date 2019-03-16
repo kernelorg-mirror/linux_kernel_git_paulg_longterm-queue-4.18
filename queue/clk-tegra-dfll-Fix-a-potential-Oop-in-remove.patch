@@ -1,4 +1,4 @@
-From d39eca547f3ec67140a5d765a426eb157b978a59 Mon Sep 17 00:00:00 2001
+From c8ef42d8ac89c54f6c6e0b0c32ec066ed3004071 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Tue, 18 Dec 2018 11:22:41 +0300
 Subject: [PATCH] clk: tegra: dfll: Fix a potential Oop in remove()
@@ -11,6 +11,7 @@ should just return instead of dereferencing it.
 Fixes: 1752c9ee23fb ("clk: tegra: dfll: Fix drvdata overwriting issue")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/tegra/clk-tegra124-dfll-fcpu.c b/drivers/clk/tegra/clk-tegra124-dfll-fcpu.c
 index 269d3595758b..edc31bb56674 100644

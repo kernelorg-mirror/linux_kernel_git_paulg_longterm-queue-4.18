@@ -1,4 +1,4 @@
-From d90b88fd3653f1fb66ecc6571b860d5a5749fa56 Mon Sep 17 00:00:00 2001
+From 3f6e12320e7e10a9196967a4b02482c4f7b76321 Mon Sep 17 00:00:00 2001
 From: Max Filippov <jcmvbkbc@gmail.com>
 Date: Wed, 2 Jan 2019 01:08:32 -0800
 Subject: [PATCH] xtensa: fix get_wchan
@@ -12,12 +12,13 @@ subtracts 4 or 3 from it.
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Filippov <jcmvbkbc@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/xtensa/kernel/process.c b/arch/xtensa/kernel/process.c
-index 74969a437a37..2e73395f0560 100644
+index 4bb68133a72a..5a0e0bd68b76 100644
 --- a/arch/xtensa/kernel/process.c
 +++ b/arch/xtensa/kernel/process.c
-@@ -321,8 +321,8 @@ unsigned long get_wchan(struct task_struct *p)
+@@ -320,8 +320,8 @@ unsigned long get_wchan(struct task_struct *p)
  
  		/* Stack layout: sp-4: ra, sp-3: sp' */
  

@@ -1,4 +1,4 @@
-From 7c9f335a3ff20557a92584199f3d35c7e992bbe5 Mon Sep 17 00:00:00 2001
+From ba3943c604b7b955c30c9d4aa7baacf3fc23af69 Mon Sep 17 00:00:00 2001
 From: Haiyang Zhang <haiyangz@microsoft.com>
 Date: Tue, 15 Jan 2019 00:51:43 +0000
 Subject: [PATCH] hv_netvsc: Refactor assignments of struct netvsc_device_info
@@ -13,12 +13,13 @@ Signed-off-by: Haiyang Zhang <haiyangz@microsoft.com>
 Reviewed-by: Michael Kelley <mikelley@microsoft.com>
 [sl: fix up subject line]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-index 91ed15ea5883..f424327f7206 100644
+index c0fc30a1f600..9935efbd00b2 100644
 --- a/drivers/net/hyperv/netvsc_drv.c
 +++ b/drivers/net/hyperv/netvsc_drv.c
-@@ -858,6 +858,36 @@ static void netvsc_get_channels(struct net_device *net,
+@@ -856,6 +856,36 @@ static void netvsc_get_channels(struct net_device *net,
  	}
  }
  
@@ -55,7 +56,7 @@ index 91ed15ea5883..f424327f7206 100644
  static int netvsc_detach(struct net_device *ndev,
  			 struct netvsc_device *nvdev)
  {
-@@ -943,7 +973,7 @@ static int netvsc_set_channels(struct net_device *net,
+@@ -941,7 +971,7 @@ static int netvsc_set_channels(struct net_device *net,
  	struct net_device_context *net_device_ctx = netdev_priv(net);
  	struct netvsc_device *nvdev = rtnl_dereference(net_device_ctx->nvdev);
  	unsigned int orig, count = channels->combined_count;
@@ -64,7 +65,7 @@ index 91ed15ea5883..f424327f7206 100644
  	int ret;
  
  	/* We do not support separate count for rx, tx, or other */
-@@ -962,24 +992,26 @@ static int netvsc_set_channels(struct net_device *net,
+@@ -960,24 +990,26 @@ static int netvsc_set_channels(struct net_device *net,
  
  	orig = nvdev->num_chn;
  
@@ -101,7 +102,7 @@ index 91ed15ea5883..f424327f7206 100644
  	return ret;
  }
  
-@@ -1048,48 +1080,45 @@ static int netvsc_change_mtu(struct net_device *ndev, int mtu)
+@@ -1044,48 +1076,45 @@ static int netvsc_change_mtu(struct net_device *ndev, int mtu)
  	struct net_device *vf_netdev = rtnl_dereference(ndevctx->vf_netdev);
  	struct netvsc_device *nvdev = rtnl_dereference(ndevctx->nvdev);
  	int orig_mtu = ndev->mtu;
@@ -163,7 +164,7 @@ index 91ed15ea5883..f424327f7206 100644
  	return ret;
  }
  
-@@ -1674,7 +1703,7 @@ static int netvsc_set_ringparam(struct net_device *ndev,
+@@ -1590,7 +1619,7 @@ static int netvsc_set_ringparam(struct net_device *ndev,
  {
  	struct net_device_context *ndevctx = netdev_priv(ndev);
  	struct netvsc_device *nvdev = rtnl_dereference(ndevctx->nvdev);
@@ -172,7 +173,7 @@ index 91ed15ea5883..f424327f7206 100644
  	struct ethtool_ringparam orig;
  	u32 new_tx, new_rx;
  	int ret = 0;
-@@ -1694,26 +1723,29 @@ static int netvsc_set_ringparam(struct net_device *ndev,
+@@ -1610,26 +1639,29 @@ static int netvsc_set_ringparam(struct net_device *ndev,
  	    new_rx == orig.rx_pending)
  		return 0;	 /* no change */
  
@@ -213,7 +214,7 @@ index 91ed15ea5883..f424327f7206 100644
  	return ret;
  }
  
-@@ -2167,7 +2199,7 @@ static int netvsc_probe(struct hv_device *dev,
+@@ -2043,7 +2075,7 @@ static int netvsc_probe(struct hv_device *dev,
  {
  	struct net_device *net = NULL;
  	struct net_device_context *net_device_ctx;
@@ -222,7 +223,7 @@ index 91ed15ea5883..f424327f7206 100644
  	struct netvsc_device *nvdev;
  	int ret = -ENOMEM;
  
-@@ -2214,21 +2246,21 @@ static int netvsc_probe(struct hv_device *dev,
+@@ -2090,21 +2122,21 @@ static int netvsc_probe(struct hv_device *dev,
  	netif_set_real_num_rx_queues(net, 1);
  
  	/* Notify the netvsc driver of the new device */
@@ -253,7 +254,7 @@ index 91ed15ea5883..f424327f7206 100644
  
  	/* We must get rtnl lock before scheduling nvdev->subchan_work,
  	 * otherwise netvsc_subchan_work() can get rtnl lock first and wait
-@@ -2266,12 +2298,16 @@ static int netvsc_probe(struct hv_device *dev,
+@@ -2142,12 +2174,16 @@ static int netvsc_probe(struct hv_device *dev,
  
  	list_add(&net_device_ctx->list, &netvsc_dev_list);
  	rtnl_unlock();

@@ -1,4 +1,4 @@
-From 7ed5285396c257fd4070b1e29e7b2341aae2a1ce Mon Sep 17 00:00:00 2001
+From 8b282750e4bbb1f1d927169b04dbe5b53b8a7090 Mon Sep 17 00:00:00 2001
 From: Balaji Pothunoori <bpothuno@codeaurora.org>
 Date: Mon, 21 Jan 2019 12:30:43 +0530
 Subject: [PATCH] mac80211: don't initiate TDLS connection if station is not
@@ -32,12 +32,13 @@ association.
 
 Signed-off-by: Balaji Pothunoori <bpothuno@codeaurora.org>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
-index de65fe3ed9cc..2493c74c2d37 100644
+index 1524174bd1d7..e779799131e6 100644
 --- a/net/mac80211/cfg.c
 +++ b/net/mac80211/cfg.c
-@@ -1490,6 +1490,10 @@ static int ieee80211_add_station(struct wiphy *wiphy, struct net_device *dev,
+@@ -1473,6 +1473,10 @@ static int ieee80211_add_station(struct wiphy *wiphy, struct net_device *dev,
  	if (params->sta_flags_set & BIT(NL80211_STA_FLAG_TDLS_PEER))
  		sta->sta.tdls = true;
  

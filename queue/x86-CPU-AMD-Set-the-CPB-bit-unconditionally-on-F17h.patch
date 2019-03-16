@@ -1,4 +1,4 @@
-From 0237199186e7a4aa5310741f0a6498a20c820fd7 Mon Sep 17 00:00:00 2001
+From 63d28c582bd3c476e3dc6b3259405bb12dae869c Mon Sep 17 00:00:00 2001
 From: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Date: Tue, 20 Nov 2018 11:00:18 +0800
 Subject: [PATCH] x86/CPU/AMD: Set the CPB bit unconditionally on F17h
@@ -20,12 +20,13 @@ Cc: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/20181120030018.5185-1-jiaxun.yang@flygoat.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/amd.c b/arch/x86/kernel/cpu/amd.c
-index 69f6bbb41be0..01004bfb1a1b 100644
+index 97e962afb967..909a474e74b1 100644
 --- a/arch/x86/kernel/cpu/amd.c
 +++ b/arch/x86/kernel/cpu/amd.c
-@@ -819,11 +819,9 @@ static void init_amd_bd(struct cpuinfo_x86 *c)
+@@ -812,11 +812,9 @@ static void init_amd_bd(struct cpuinfo_x86 *c)
  static void init_amd_zn(struct cpuinfo_x86 *c)
  {
  	set_cpu_cap(c, X86_FEATURE_ZEN);

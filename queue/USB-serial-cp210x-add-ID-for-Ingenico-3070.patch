@@ -1,4 +1,4 @@
-From dd9d3d86b08d6a106830364879c42c78db85389c Mon Sep 17 00:00:00 2001
+From fc0077f65941db7e0d3d31d3c9ef6fbb450ad102 Mon Sep 17 00:00:00 2001
 From: Ivan Mironov <mironov.ivan@gmail.com>
 Date: Wed, 6 Feb 2019 21:14:13 +0500
 Subject: [PATCH] USB: serial: cp210x: add ID for Ingenico 3070
@@ -19,9 +19,10 @@ Apparently this is a POS terminal with embedded USB-to-Serial converter.
 Cc: stable@vger.kernel.org
 Signed-off-by: Ivan Mironov <mironov.ivan@gmail.com>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/cp210x.c b/drivers/usb/serial/cp210x.c
-index c0777a374a88..3286ed462fc5 100644
+index 626a29d9aa58..bb167632a089 100644
 --- a/drivers/usb/serial/cp210x.c
 +++ b/drivers/usb/serial/cp210x.c
 @@ -61,6 +61,7 @@ static const struct usb_device_id id_table[] = {

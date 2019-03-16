@@ -1,4 +1,4 @@
-From 2137a109a5e39c2bdccfffe65230ed3fadbaac0e Mon Sep 17 00:00:00 2001
+From c5851e8867a3243b1d52042697a29dc6aebddbb0 Mon Sep 17 00:00:00 2001
 From: Marek Vasut <marek.vasut@gmail.com>
 Date: Sat, 15 Dec 2018 01:55:19 +0100
 Subject: [PATCH] clk: vc5: Abort clock configuration without upstream clock
@@ -23,9 +23,10 @@ Cc: linux-renesas-soc@vger.kernel.org
 [sboyd@kernel.org: Added comment about probe preventing this from
 happening in the first place]
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/clk-versaclock5.c b/drivers/clk/clk-versaclock5.c
-index 5b393e711e94..7d16ab0784ec 100644
+index decffb3826ec..a738af893532 100644
 --- a/drivers/clk/clk-versaclock5.c
 +++ b/drivers/clk/clk-versaclock5.c
 @@ -262,8 +262,10 @@ static int vc5_mux_set_parent(struct clk_hw *hw, u8 index)

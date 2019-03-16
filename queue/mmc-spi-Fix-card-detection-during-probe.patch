@@ -1,4 +1,4 @@
-From b754d12ccead7dc725353664b056bf58317583fe Mon Sep 17 00:00:00 2001
+From 12ce1e5168e26829d7af89d3213003485307ab7d Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Jonathan=20Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
 Date: Sun, 10 Feb 2019 18:31:07 +0100
 Subject: [PATCH] mmc: spi: Fix card detection during probe
@@ -35,6 +35,7 @@ Signed-off-by: Jonathan Neuschäfer <j.neuschaefer@gmx.net>
 Reviewed-by: Linus Walleij <linus.walleij@linaro.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/mmc_spi.c b/drivers/mmc/host/mmc_spi.c
 index 476e53d30128..67f6bd24a9d0 100644

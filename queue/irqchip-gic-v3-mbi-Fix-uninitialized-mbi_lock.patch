@@ -1,4 +1,4 @@
-From c530bb8a726a37811e9fb5d68cd6b5408173b545 Mon Sep 17 00:00:00 2001
+From 01af077745eb018d6a564edca5b7ad2083e80ae9 Mon Sep 17 00:00:00 2001
 From: Yang Yingliang <yangyingliang@huawei.com>
 Date: Fri, 26 Oct 2018 15:51:17 +0800
 Subject: [PATCH] irqchip/gic-v3-mbi: Fix uninitialized mbi_lock
@@ -11,6 +11,7 @@ to initialize it statically.
 Fixes: 505287525c24d ("irqchip/gic-v3: Add support for Message Based Interrupts as an MSI controller")
 Signed-off-by: Yang Yingliang <yangyingliang@huawei.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/irqchip/irq-gic-v3-mbi.c b/drivers/irqchip/irq-gic-v3-mbi.c
 index ad70e7c416e3..fbfa7ff6deb1 100644

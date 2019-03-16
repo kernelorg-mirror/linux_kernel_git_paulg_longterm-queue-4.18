@@ -1,4 +1,4 @@
-From 6e46e2d821bb22b285ae8187959096b65d063b0d Mon Sep 17 00:00:00 2001
+From bc85faa5a5e85dcd6b0a2a8847c033f053a2b665 Mon Sep 17 00:00:00 2001
 From: Andrew Lunn <andrew@lunn.ch>
 Date: Thu, 28 Feb 2019 18:14:03 +0100
 Subject: [PATCH] net: dsa: mv88e6xxx: Fix u64 statistics
@@ -13,12 +13,13 @@ Fixes: 80c4627b2719 ("dsa: mv88x6xxx: Refactor getting a single statistic")
 Reported-by: Chris Healy <Chris.Healy@zii.aero>
 Signed-off-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index 12fd7ce3f1ff..9d36d2b5fbc6 100644
+index c159a66918ce..503e07250764 100644
 --- a/drivers/net/dsa/mv88e6xxx/chip.c
 +++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -896,7 +896,7 @@ static uint64_t _mv88e6xxx_get_ethtool_stat(struct mv88e6xxx_chip *chip,
+@@ -791,7 +791,7 @@ static uint64_t _mv88e6xxx_get_ethtool_stat(struct mv88e6xxx_chip *chip,
  	default:
  		return U64_MAX;
  	}

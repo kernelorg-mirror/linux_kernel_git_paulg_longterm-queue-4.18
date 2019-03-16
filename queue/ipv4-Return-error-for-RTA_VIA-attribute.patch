@@ -1,4 +1,4 @@
-From b6e9e5df4ecf100f6a10ab2ade8e46d47a4b9779 Mon Sep 17 00:00:00 2001
+From e70e2d6a14839b32191d25ee68c43867e4102340 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsahern@gmail.com>
 Date: Tue, 26 Feb 2019 09:00:02 -0800
 Subject: [PATCH] ipv4: Return error for RTA_VIA attribute
@@ -22,12 +22,13 @@ Catch this and fail the route add:
 Fixes: 03c0566542f4c ("mpls: Netlink commands to add, remove, and dump routes")
 Signed-off-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/fib_frontend.c b/net/ipv4/fib_frontend.c
-index fe4f6a624238..ed14ec245584 100644
+index 958e185a8e8d..dae743b649c1 100644
 --- a/net/ipv4/fib_frontend.c
 +++ b/net/ipv4/fib_frontend.c
-@@ -710,6 +710,10 @@ static int rtm_to_fib_config(struct net *net, struct sk_buff *skb,
+@@ -700,6 +700,10 @@ static int rtm_to_fib_config(struct net *net, struct sk_buff *skb,
  		case RTA_GATEWAY:
  			cfg->fc_gw = nla_get_be32(attr);
  			break;

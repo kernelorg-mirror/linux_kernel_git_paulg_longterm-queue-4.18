@@ -1,4 +1,4 @@
-From 76f99ae5b54d48430d1f0c5512a84da0ff9761e0 Mon Sep 17 00:00:00 2001
+From b5880f4f49984a22a44204c118b233fffb08f2bc Mon Sep 17 00:00:00 2001
 From: Dou Liyang <douly.fnst@cn.fujitsu.com>
 Date: Sun, 9 Sep 2018 01:58:38 +0800
 Subject: [PATCH] irq/matrix: Spread managed interrupts on allocation
@@ -29,12 +29,13 @@ Signed-off-by: Dou Liyang <douly.fnst@cn.fujitsu.com>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Cc: hpa@zytor.com
 Link: https://lkml.kernel.org/r/20180908175838.14450-2-dou_liyang@163.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/apic/vector.c b/arch/x86/kernel/apic/vector.c
-index 7654febd5102..652e7ffa9b9d 100644
+index 21d1fa5eaa5f..34db9aa2821a 100644
 --- a/arch/x86/kernel/apic/vector.c
 +++ b/arch/x86/kernel/apic/vector.c
-@@ -313,14 +313,13 @@ assign_managed_vector(struct irq_data *irqd, const struct cpumask *dest)
+@@ -322,14 +322,13 @@ assign_managed_vector(struct irq_data *irqd, const struct cpumask *dest)
  	struct apic_chip_data *apicd = apic_chip_data(irqd);
  	int vector, cpu;
  

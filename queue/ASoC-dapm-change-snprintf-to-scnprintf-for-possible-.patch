@@ -1,4 +1,4 @@
-From e581e151e965bf1f2815dd94620b638fec4d0a7e Mon Sep 17 00:00:00 2001
+From c461f224140c641ebb07e53b703eac8d8fd44b72 Mon Sep 17 00:00:00 2001
 From: Silvio Cesare <silvio.cesare@gmail.com>
 Date: Sat, 12 Jan 2019 16:28:43 +0100
 Subject: [PATCH] ASoC: dapm: change snprintf to scnprintf for possible
@@ -37,12 +37,13 @@ Cc: Will Deacon <will.deacon@arm.com>
 Cc: Greg KH <greg@kroah.com>
 Signed-off-by: Willy Tarreau <w@1wt.eu>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/soc-dapm.c b/sound/soc/soc-dapm.c
-index a5178845065b..2c4c13419539 100644
+index 577f6178af57..0c63a6fe41c9 100644
 --- a/sound/soc/soc-dapm.c
 +++ b/sound/soc/soc-dapm.c
-@@ -2019,19 +2019,19 @@ static ssize_t dapm_widget_power_read_file(struct file *file,
+@@ -2034,19 +2034,19 @@ static ssize_t dapm_widget_power_read_file(struct file *file,
  		out = is_connected_output_ep(w, NULL, NULL);
  	}
  
@@ -66,7 +67,7 @@ index a5178845065b..2c4c13419539 100644
  				w->sname,
  				w->active ? "active" : "inactive");
  
-@@ -2044,7 +2044,7 @@ static ssize_t dapm_widget_power_read_file(struct file *file,
+@@ -2059,7 +2059,7 @@ static ssize_t dapm_widget_power_read_file(struct file *file,
  			if (!p->connect)
  				continue;
  

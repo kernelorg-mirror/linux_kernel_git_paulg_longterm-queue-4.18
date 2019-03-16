@@ -1,4 +1,4 @@
-From 6431866b6707d27151be381252d6eef13025cfce Mon Sep 17 00:00:00 2001
+From d96365d4fc8e82386477306b66409015c16ec8d1 Mon Sep 17 00:00:00 2001
 From: Daniele Palmas <dnlplm@gmail.com>
 Date: Wed, 20 Feb 2019 11:43:17 +0100
 Subject: [PATCH] USB: serial: option: add Telit ME910 ECM composition
@@ -10,9 +10,10 @@ This patch adds Telit ME910 family ECM composition 0x1102.
 Signed-off-by: Daniele Palmas <dnlplm@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/option.c b/drivers/usb/serial/option.c
-index aef15497ff31..11b21d9410f3 100644
+index fb544340888b..faf833e8f557 100644
 --- a/drivers/usb/serial/option.c
 +++ b/drivers/usb/serial/option.c
 @@ -1148,6 +1148,8 @@ static const struct usb_device_id option_ids[] = {

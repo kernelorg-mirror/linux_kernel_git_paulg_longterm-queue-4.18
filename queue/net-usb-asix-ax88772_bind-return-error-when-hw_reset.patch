@@ -1,4 +1,4 @@
-From 6eea3527e68acc22483f4763c8682f223eb90029 Mon Sep 17 00:00:00 2001
+From 81ab4bd4df0792ad64b164e6a221463a42819b4c Mon Sep 17 00:00:00 2001
 From: Zhang Run <zhang.run@zte.com.cn>
 Date: Thu, 24 Jan 2019 13:48:49 +0800
 Subject: [PATCH] net: usb: asix: ax88772_bind return error when hw_reset fail
@@ -33,12 +33,13 @@ Signed-off-by: Zhang Run <zhang.run@zte.com.cn>
 Reviewed-by: Yang Wei <yang.wei9@zte.com.cn>
 Tested-by: Marcel Ziswiler <marcel.ziswiler@toradex.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/asix_devices.c b/drivers/net/usb/asix_devices.c
-index b654f05b2ccd..3d93993e74da 100644
+index b1b3d8f7e67d..d0c0ac0c3519 100644
 --- a/drivers/net/usb/asix_devices.c
 +++ b/drivers/net/usb/asix_devices.c
-@@ -739,8 +739,13 @@ static int ax88772_bind(struct usbnet *dev, struct usb_interface *intf)
+@@ -731,8 +731,13 @@ static int ax88772_bind(struct usbnet *dev, struct usb_interface *intf)
  	asix_read_cmd(dev, AX_CMD_STATMNGSTS_REG, 0, 0, 1, &chipcode, 0);
  	chipcode &= AX_CHIPCODE_MASK;
  

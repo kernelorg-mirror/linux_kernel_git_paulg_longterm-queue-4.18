@@ -1,4 +1,4 @@
-From 3b707c3008cad04604c1f50e39f456621821c414 Mon Sep 17 00:00:00 2001
+From 0b26260787c11597594bc86ec0201e06175b3e85 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>
 Date: Thu, 24 Jan 2019 03:07:02 -0800
 Subject: [PATCH] net: dev_is_mac_header_xmit() true for ARPHRD_RAWIP
@@ -14,6 +14,7 @@ to determine whether to prefix an ethernet header.
 Signed-off-by: Maciej Żenczykowski <maze@google.com>
 Acked-by: Daniel Borkmann <daniel@iogearbox.net>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/if_arp.h b/include/linux/if_arp.h
 index 6756fea18b69..e44746de95cd 100644

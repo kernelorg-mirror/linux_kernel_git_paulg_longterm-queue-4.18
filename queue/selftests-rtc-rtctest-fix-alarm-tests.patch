@@ -1,4 +1,4 @@
-From fdac94489c4d247088b3885875b39b3e1eb621ef Mon Sep 17 00:00:00 2001
+From ff9e79b350c771bec8a843ef6b2228736b876d2c Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Date: Tue, 18 Dec 2018 22:34:20 +0100
 Subject: [PATCH] selftests: rtc: rtctest: fix alarm tests
@@ -10,6 +10,7 @@ detected.
 
 Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Signed-off-by: Shuah Khan <shuah@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
 index e20b017e7073..dea4e3d6d9e1 100644

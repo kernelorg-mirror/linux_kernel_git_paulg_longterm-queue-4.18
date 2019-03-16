@@ -1,4 +1,4 @@
-From a0dc02039a2ee54fb4ae400e0b755ed30e73e58c Mon Sep 17 00:00:00 2001
+From ba120aea4f02006f18412f653fe2a147be3406af Mon Sep 17 00:00:00 2001
 From: Bob Copeland <me@bobcopeland.com>
 Date: Thu, 17 Jan 2019 16:32:42 -0500
 Subject: [PATCH] mac80211: fix miscounting of ttl-dropped frames
@@ -19,12 +19,13 @@ peer in a ttl=1 network no longer increments the counter rapidly.
 
 Signed-off-by: Bob Copeland <bobcopeland@fb.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index 45aad3d3108c..27a337bc8acf 100644
+index 538bc0428014..9e0dc1de00f2 100644
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -2723,7 +2723,9 @@ ieee80211_rx_h_mesh_fwding(struct ieee80211_rx_data *rx)
+@@ -2562,7 +2562,9 @@ ieee80211_rx_h_mesh_fwding(struct ieee80211_rx_data *rx)
  	skb_set_queue_mapping(skb, q);
  
  	if (!--mesh_hdr->ttl) {

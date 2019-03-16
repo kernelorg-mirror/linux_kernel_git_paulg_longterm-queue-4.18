@@ -1,4 +1,4 @@
-From 9c136806fcbaea8f4110b7233812ea3849e40fd0 Mon Sep 17 00:00:00 2001
+From 6c8dc4e0a66cd3c80937d7f049c2610f5426fd2d Mon Sep 17 00:00:00 2001
 From: Sheng Lan <lansheng@huawei.com>
 Date: Thu, 28 Feb 2019 18:47:58 +0800
 Subject: [PATCH] net: netem: fix skb length BUG_ON in __skb_to_sgvec
@@ -59,6 +59,7 @@ Reported-by: Qin Ji <jiqin.ji@huawei.com>
 Suggested-by: Eric Dumazet <eric.dumazet@gmail.com>
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sched/sch_netem.c b/net/sched/sch_netem.c
 index 7d6801fc5340..fa83054950b0 100644

@@ -1,4 +1,4 @@
-From 479826cc86118e0d87e5cefb3df5b748e0480924 Mon Sep 17 00:00:00 2001
+From 8b9c9b20d21544428dd96aa54ef1cddac8a8d859 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Tue, 12 Feb 2019 12:44:50 -0600
 Subject: [PATCH] staging: comedi: ni_660x: fix missing break in switch
@@ -17,12 +17,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Reviewed-by: Ian Abbott <abbotti@mev.co.uk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/comedi/drivers/ni_660x.c b/drivers/staging/comedi/drivers/ni_660x.c
-index e70a461e723f..405573e927cf 100644
+index e521ed9d0887..35bd4d2efe16 100644
 --- a/drivers/staging/comedi/drivers/ni_660x.c
 +++ b/drivers/staging/comedi/drivers/ni_660x.c
-@@ -656,6 +656,7 @@ static int ni_660x_set_pfi_routing(struct comedi_device *dev,
+@@ -602,6 +602,7 @@ static int ni_660x_set_pfi_routing(struct comedi_device *dev,
  	case NI_660X_PFI_OUTPUT_DIO:
  		if (chan > 31)
  			return -EINVAL;

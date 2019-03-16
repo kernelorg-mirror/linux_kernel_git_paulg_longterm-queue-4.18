@@ -1,4 +1,4 @@
-From fe35a40e675473eb65f2f5462b82770f324b5689 Mon Sep 17 00:00:00 2001
+From 06bddce9147812bf427792b67f7d9fb217b31aa2 Mon Sep 17 00:00:00 2001
 From: Varun Prakash <varun@chelsio.com>
 Date: Sat, 12 Jan 2019 22:14:30 +0530
 Subject: [PATCH] scsi: csiostor: fix NULL pointer dereference in
@@ -13,6 +13,7 @@ ln->fc_vport is dereferenced in csio_vport_set_state().
 
 Signed-off-by: Varun Prakash <varun@chelsio.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/csiostor/csio_attr.c b/drivers/scsi/csiostor/csio_attr.c
 index 8a004036e3d7..9bd2bd8dc2be 100644

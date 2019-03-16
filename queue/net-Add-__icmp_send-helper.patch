@@ -1,4 +1,4 @@
-From 6f36bf6bcb7e7f11bef13f3d1e30817b8aaeffde Mon Sep 17 00:00:00 2001
+From 497567fc7482851f020941cd8f5baffdf5f27a03 Mon Sep 17 00:00:00 2001
 From: Nazarov Sergey <s-nazarov@yandex.ru>
 Date: Mon, 25 Feb 2019 19:24:15 +0300
 Subject: [PATCH] net: Add __icmp_send helper.
@@ -10,6 +10,7 @@ Add __icmp_send function having ip_options struct parameter
 Signed-off-by: Sergey Nazarov <s-nazarov@yandex.ru>
 Reviewed-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/icmp.h b/include/net/icmp.h
 index 3ef2743a8eec..8665bf24e3b7 100644

@@ -1,4 +1,4 @@
-From bfd07f3dd4f111b884d7922b37eb239280f83d8c Mon Sep 17 00:00:00 2001
+From 8d25aca4d8304e501318b702374637d6c812552a Mon Sep 17 00:00:00 2001
 From: Tung Nguyen <tung.q.nguyen@dektech.com.au>
 Date: Mon, 25 Feb 2019 10:57:20 +0700
 Subject: [PATCH] tipc: fix race condition causing hung sendto
@@ -50,12 +50,13 @@ and tipc_wait_for_cond().
 Acked-by: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: Tung Nguyen <tung.q.nguyen@dektech.com.au>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/socket.c b/net/tipc/socket.c
-index 684f2125fc6b..70343ac448b1 100644
+index 19877b5a0da2..510a197eca11 100644
 --- a/net/tipc/socket.c
 +++ b/net/tipc/socket.c
-@@ -379,11 +379,13 @@ static int tipc_sk_sock_err(struct socket *sock, long *timeout)
+@@ -377,11 +377,13 @@ static int tipc_sk_sock_err(struct socket *sock, long *timeout)
  
  #define tipc_wait_for_cond(sock_, timeo_, condition_)			       \
  ({                                                                             \
@@ -70,7 +71,7 @@ index 684f2125fc6b..70343ac448b1 100644
  		sk_ = (sock_)->sk;					       \
  		rc_ = tipc_sk_sock_err((sock_), timeo_);		       \
  		if (rc_)						       \
-@@ -1983,6 +1985,8 @@ static void tipc_sk_proto_rcv(struct sock *sk,
+@@ -1954,6 +1956,8 @@ static void tipc_sk_proto_rcv(struct sock *sk,
  		return;
  	case SOCK_WAKEUP:
  		tipc_dest_del(&tsk->cong_links, msg_orignode(hdr), 0);

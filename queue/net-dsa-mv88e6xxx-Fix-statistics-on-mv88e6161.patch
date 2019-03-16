@@ -1,4 +1,4 @@
-From 72c7126c3b9c1fb8c291a0a78a0272c5f77a77e6 Mon Sep 17 00:00:00 2001
+From e50e29648c64fab0c6f07d2d0754604cdca7e3b1 Mon Sep 17 00:00:00 2001
 From: Andrew Lunn <andrew@lunn.ch>
 Date: Fri, 1 Mar 2019 23:43:39 +0100
 Subject: [PATCH] net: dsa: mv88e6xxx: Fix statistics on mv88e6161
@@ -13,6 +13,7 @@ Tested-by: Chris.Healy@zii.aero
 Fixes: 0ac64c394900 ("net: dsa: mv88e6xxx: mv88e6161 uses mv88e6320 stats snapshot")
 Signed-off-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
 index cbab0bb86ca3..c159a66918ce 100644

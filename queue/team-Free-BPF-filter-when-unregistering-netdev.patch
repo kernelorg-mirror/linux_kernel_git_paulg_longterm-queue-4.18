@@ -1,4 +1,4 @@
-From 692c31bd4054212312396b1d303bffab2c5b93a7 Mon Sep 17 00:00:00 2001
+From fe952af8963438d4f7d4b6025e80671ba7a4e16f Mon Sep 17 00:00:00 2001
 From: Ido Schimmel <idosch@mellanox.com>
 Date: Sun, 3 Mar 2019 07:35:51 +0000
 Subject: [PATCH] team: Free BPF filter when unregistering netdev
@@ -59,6 +59,7 @@ Signed-off-by: Ido Schimmel <idosch@mellanox.com>
 Reported-by: Amit Cohen <amitc@mellanox.com>
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/team/team_mode_loadbalance.c b/drivers/net/team/team_mode_loadbalance.c
 index a5ef97010eb3..5541e1c19936 100644

@@ -1,4 +1,4 @@
-From 58bdd544e2933a21a51eecf17c3f5f94038261b5 Mon Sep 17 00:00:00 2001
+From c934fe0b6fb09a582df8ccf653759ed9b4fb482f Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Fri, 22 Feb 2019 15:37:58 +0800
 Subject: [PATCH] net: nfc: Fix NULL dereference on nfc_llcp_build_tlv fails
@@ -46,6 +46,7 @@ Fixes: eda21f16a5ed ("NFC: Set MIU and RW values from CONNECT and CC LLCP frames
 Fixes: d646960f7986 ("NFC: Initial LLCP support")
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/nfc/llcp_commands.c b/net/nfc/llcp_commands.c
 index 6a196e438b6c..d1fc019e932e 100644

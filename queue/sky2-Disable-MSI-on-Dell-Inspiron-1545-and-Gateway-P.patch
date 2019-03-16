@@ -1,4 +1,4 @@
-From b33b7cd6fd86478dd2890a9abeb6f036aa01fdf7 Mon Sep 17 00:00:00 2001
+From 00c6601060b12affda765956c08ae632738e5ca3 Mon Sep 17 00:00:00 2001
 From: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Date: Mon, 4 Mar 2019 15:00:03 +0800
 Subject: [PATCH] sky2: Disable MSI on Dell Inspiron 1545 and Gateway P-79
@@ -19,9 +19,10 @@ BugLink: https://bugs.launchpad.net/bugs/1807259
 BugLink: https://bugs.launchpad.net/bugs/1809843
 Signed-off-by: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/marvell/sky2.c b/drivers/net/ethernet/marvell/sky2.c
-index 57727fe1501e..8b3495ee2b6e 100644
+index ae2f35039343..1485f66cf7b0 100644
 --- a/drivers/net/ethernet/marvell/sky2.c
 +++ b/drivers/net/ethernet/marvell/sky2.c
 @@ -46,6 +46,7 @@
@@ -41,7 +42,7 @@ index 57727fe1501e..8b3495ee2b6e 100644
  module_param(disable_msi, int, 0);
  MODULE_PARM_DESC(disable_msi, "Disable Message Signaled Interrupt (MSI)");
  
-@@ -4917,6 +4918,24 @@ static const char *sky2_name(u8 chipid, char *buf, int sz)
+@@ -4931,6 +4932,24 @@ static const char *sky2_name(u8 chipid, char *buf, int sz)
  	return buf;
  }
  
@@ -66,7 +67,7 @@ index 57727fe1501e..8b3495ee2b6e 100644
  static int sky2_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
  {
  	struct net_device *dev, *dev1;
-@@ -5028,6 +5047,9 @@ static int sky2_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+@@ -5042,6 +5061,9 @@ static int sky2_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
  		goto err_out_free_pci;
  	}
  

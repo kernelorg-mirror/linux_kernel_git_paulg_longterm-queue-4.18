@@ -1,4 +1,4 @@
-From 95150f29ae480276e76368cdf8a9524b5a96c0ca Mon Sep 17 00:00:00 2001
+From 6f97ab0b9e151ed1bc72ce8ce6b9c76be55d0e67 Mon Sep 17 00:00:00 2001
 From: Heiner Kallweit <hkallweit1@gmail.com>
 Date: Sat, 2 Mar 2019 10:06:05 +0100
 Subject: [PATCH] net: dsa: mv8e6xxx: fix number of internal PHYs for 88E6x90
@@ -16,12 +16,13 @@ Fixes: bc3931557d1d ("net: dsa: mv88e6xxx: Add number of internal PHYs")
 Signed-off-by: Heiner Kallweit <hkallweit1@gmail.com>
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index 7e3c00bd9532..e7763e25ed8f 100644
+index e66c6d014136..cbab0bb86ca3 100644
 --- a/drivers/net/dsa/mv88e6xxx/chip.c
 +++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -4222,7 +4222,7 @@ static const struct mv88e6xxx_info mv88e6xxx_table[] = {
+@@ -3959,7 +3959,7 @@ static const struct mv88e6xxx_info mv88e6xxx_table[] = {
  		.name = "Marvell 88E6190",
  		.num_databases = 4096,
  		.num_ports = 11,	/* 10 + Z80 */
@@ -30,7 +31,7 @@ index 7e3c00bd9532..e7763e25ed8f 100644
  		.num_gpio = 16,
  		.max_vid = 8191,
  		.port_base_addr = 0x0,
-@@ -4245,7 +4245,7 @@ static const struct mv88e6xxx_info mv88e6xxx_table[] = {
+@@ -3982,7 +3982,7 @@ static const struct mv88e6xxx_info mv88e6xxx_table[] = {
  		.name = "Marvell 88E6190X",
  		.num_databases = 4096,
  		.num_ports = 11,	/* 10 + Z80 */
@@ -39,7 +40,7 @@ index 7e3c00bd9532..e7763e25ed8f 100644
  		.num_gpio = 16,
  		.max_vid = 8191,
  		.port_base_addr = 0x0,
-@@ -4268,7 +4268,7 @@ static const struct mv88e6xxx_info mv88e6xxx_table[] = {
+@@ -4005,7 +4005,7 @@ static const struct mv88e6xxx_info mv88e6xxx_table[] = {
  		.name = "Marvell 88E6191",
  		.num_databases = 4096,
  		.num_ports = 11,	/* 10 + Z80 */
@@ -48,7 +49,7 @@ index 7e3c00bd9532..e7763e25ed8f 100644
  		.max_vid = 8191,
  		.port_base_addr = 0x0,
  		.phy_base_addr = 0x0,
-@@ -4315,7 +4315,7 @@ static const struct mv88e6xxx_info mv88e6xxx_table[] = {
+@@ -4052,7 +4052,7 @@ static const struct mv88e6xxx_info mv88e6xxx_table[] = {
  		.name = "Marvell 88E6290",
  		.num_databases = 4096,
  		.num_ports = 11,	/* 10 + Z80 */
@@ -57,7 +58,7 @@ index 7e3c00bd9532..e7763e25ed8f 100644
  		.num_gpio = 16,
  		.max_vid = 8191,
  		.port_base_addr = 0x0,
-@@ -4477,7 +4477,7 @@ static const struct mv88e6xxx_info mv88e6xxx_table[] = {
+@@ -4214,7 +4214,7 @@ static const struct mv88e6xxx_info mv88e6xxx_table[] = {
  		.name = "Marvell 88E6390",
  		.num_databases = 4096,
  		.num_ports = 11,	/* 10 + Z80 */
@@ -66,7 +67,7 @@ index 7e3c00bd9532..e7763e25ed8f 100644
  		.num_gpio = 16,
  		.max_vid = 8191,
  		.port_base_addr = 0x0,
-@@ -4500,7 +4500,7 @@ static const struct mv88e6xxx_info mv88e6xxx_table[] = {
+@@ -4237,7 +4237,7 @@ static const struct mv88e6xxx_info mv88e6xxx_table[] = {
  		.name = "Marvell 88E6390X",
  		.num_databases = 4096,
  		.num_ports = 11,	/* 10 + Z80 */

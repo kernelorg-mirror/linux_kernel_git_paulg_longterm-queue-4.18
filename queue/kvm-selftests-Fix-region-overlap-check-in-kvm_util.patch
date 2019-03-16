@@ -1,4 +1,4 @@
-From 94a980c39c8e3f8abaff5d3b5bbcd4ccf1c02c4f Mon Sep 17 00:00:00 2001
+From 37ade9aff925c316bb249f4bc4f25106641a2139 Mon Sep 17 00:00:00 2001
 From: Ben Gardon <bgardon@google.com>
 Date: Wed, 16 Jan 2019 09:41:15 -0800
 Subject: [PATCH] kvm: selftests: Fix region overlap check in kvm_util
@@ -18,12 +18,13 @@ Tested: Compiled tools/testing/selftests/kvm with -static
 Signed-off-by: Ben Gardon <bgardon@google.com>
 Reviewed-by: Jim Mattson <jmattson@google.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/kvm/lib/kvm_util.c b/tools/testing/selftests/kvm/lib/kvm_util.c
-index 23022e9d32eb..b52cfdefecbf 100644
+index 37e2a787d2fc..ef3ec28aaf38 100644
 --- a/tools/testing/selftests/kvm/lib/kvm_util.c
 +++ b/tools/testing/selftests/kvm/lib/kvm_util.c
-@@ -571,7 +571,7 @@ void vm_userspace_mem_region_add(struct kvm_vm *vm,
+@@ -506,7 +506,7 @@ void vm_userspace_mem_region_add(struct kvm_vm *vm,
  	 * already exist.
  	 */
  	region = (struct userspace_mem_region *) userspace_mem_region_find(
@@ -32,7 +33,7 @@ index 23022e9d32eb..b52cfdefecbf 100644
  	if (region != NULL)
  		TEST_ASSERT(false, "overlapping userspace_mem_region already "
  			"exists\n"
-@@ -587,15 +587,10 @@ void vm_userspace_mem_region_add(struct kvm_vm *vm,
+@@ -522,15 +522,10 @@ void vm_userspace_mem_region_add(struct kvm_vm *vm,
  		region = region->next) {
  		if (region->region.slot == slot)
  			break;

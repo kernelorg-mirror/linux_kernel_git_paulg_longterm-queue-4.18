@@ -1,4 +1,4 @@
-From 3da1ed7ac398f34fff1694017a07054d69c5f5c5 Mon Sep 17 00:00:00 2001
+From 11ac1c366ab6785035a681f4e92b75df43f3b110 Mon Sep 17 00:00:00 2001
 From: Nazarov Sergey <s-nazarov@yandex.ru>
 Date: Mon, 25 Feb 2019 19:27:15 +0300
 Subject: [PATCH] net: avoid use IPCB in cipso_v4_error
@@ -10,12 +10,13 @@ Extract IP options in cipso_v4_error and use __icmp_send.
 Signed-off-by: Sergey Nazarov <s-nazarov@yandex.ru>
 Acked-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/ip.h b/include/net/ip.h
-index 8866bfce6121..f0e8d064e249 100644
+index 983ddfa77ecf..723015a2a056 100644
 --- a/include/net/ip.h
 +++ b/include/net/ip.h
-@@ -667,6 +667,8 @@ static inline int ip_options_echo(struct net *net, struct ip_options *dopt,
+@@ -615,6 +615,8 @@ static inline int ip_options_echo(struct net *net, struct ip_options *dopt,
  }
  
  void ip_options_fragment(struct sk_buff *skb);
@@ -25,10 +26,10 @@ index 8866bfce6121..f0e8d064e249 100644
  		       struct sk_buff *skb);
  int ip_options_get(struct net *net, struct ip_options_rcu **optp,
 diff --git a/net/ipv4/cipso_ipv4.c b/net/ipv4/cipso_ipv4.c
-index 777fa3b7fb13..eff86a71c1b0 100644
+index f4b83de2263e..f0165c5f376b 100644
 --- a/net/ipv4/cipso_ipv4.c
 +++ b/net/ipv4/cipso_ipv4.c
-@@ -1735,13 +1735,26 @@ validate_return:
+@@ -1736,13 +1736,26 @@ int cipso_v4_validate(const struct sk_buff *skb, unsigned char **option)
   */
  void cipso_v4_error(struct sk_buff *skb, int error, u32 gateway)
  {
@@ -73,7 +74,7 @@ index ed194d46c00e..32a35043c9f5 100644
  {
  	__be32 spec_dst = htonl(INADDR_ANY);
  	unsigned char *pp_ptr = NULL;
-@@ -468,11 +469,22 @@ eol:
+@@ -468,11 +469,22 @@ int ip_options_compile(struct net *net,
  		return 0;
  
  error:

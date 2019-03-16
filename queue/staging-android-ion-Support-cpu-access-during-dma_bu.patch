@@ -1,4 +1,4 @@
-From 31eb79db420a3f94c4c45a8c0a05cd30e333f981 Mon Sep 17 00:00:00 2001
+From 0c7839d99c49fbea4e32b6684770a660578a8899 Mon Sep 17 00:00:00 2001
 From: Liam Mark <lmark@codeaurora.org>
 Date: Fri, 18 Jan 2019 10:37:44 -0800
 Subject: [PATCH] staging: android: ion: Support cpu access during
@@ -26,12 +26,13 @@ Signed-off-by: Liam Mark <lmark@codeaurora.org>
 Acked-by: Laura Abbott <labbott@redhat.com>
 Acked-by: Andrew F. Davis <afd@ti.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/android/ion/ion.c b/drivers/staging/android/ion/ion.c
-index a0802de8c3a1..6f5afab7c1a1 100644
+index 9d1109e43ed4..616b5c988fae 100644
 --- a/drivers/staging/android/ion/ion.c
 +++ b/drivers/staging/android/ion/ion.c
-@@ -248,10 +248,10 @@ static void ion_dma_buf_detatch(struct dma_buf *dmabuf,
+@@ -237,10 +237,10 @@ static void ion_dma_buf_detatch(struct dma_buf *dmabuf,
  	struct ion_dma_buf_attachment *a = attachment->priv;
  	struct ion_buffer *buffer = dmabuf->priv;
  

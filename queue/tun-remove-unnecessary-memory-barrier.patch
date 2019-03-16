@@ -1,4 +1,4 @@
-From ecef67cb10db7b83b3b71c61dbb29aa070ab0112 Mon Sep 17 00:00:00 2001
+From 8cda6f4643abe18a75e26dccd66b60eeeb0efd1e Mon Sep 17 00:00:00 2001
 From: Timur Celik <mail@timurcelik.de>
 Date: Mon, 25 Feb 2019 21:13:13 +0100
 Subject: [PATCH] tun: remove unnecessary memory barrier
@@ -11,12 +11,13 @@ barrier is needed at this point.
 Signed-off-by: Timur Celik <mail@timurcelik.de>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index d291762b9e9d..53f4f37b0ffd 100644
+index 9edc1069083a..9dc46523eee7 100644
 --- a/drivers/net/tun.c
 +++ b/drivers/net/tun.c
-@@ -2185,7 +2185,7 @@ static void *tun_ring_recv(struct tun_file *tfile, int noblock, int *err)
+@@ -2181,7 +2181,7 @@ static void *tun_ring_recv(struct tun_file *tfile, int noblock, int *err)
  		schedule();
  	}
  

@@ -1,4 +1,4 @@
-From 2b3c6885386020b1b9d92d45e8349637e27d1f66 Mon Sep 17 00:00:00 2001
+From bf0df7663f34ae8cb751f0a23f57ff1e806446b5 Mon Sep 17 00:00:00 2001
 From: Michael Chan <michael.chan@broadcom.com>
 Date: Wed, 27 Feb 2019 03:58:53 -0500
 Subject: [PATCH] bnxt_en: Drop oversize TX packets to prevent errors.
@@ -21,12 +21,13 @@ TX BD.  Add a simple check to prevent this.
 
 Signed-off-by: Michael Chan <michael.chan@broadcom.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index d95730c6e0f2..803f7990d32b 100644
+index 68b1885d4ae2..106ebc80d4be 100644
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -500,6 +500,12 @@ normal_tx:
+@@ -461,6 +461,12 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
  	}
  
  	length >>= 9;

@@ -1,4 +1,4 @@
-From 17d91256898402daf4425cc541ac9cbf64574d9a Mon Sep 17 00:00:00 2001
+From 5394e6e917095bad4d62ba3f982ebf628ca15a53 Mon Sep 17 00:00:00 2001
 From: Haiyang Zhang <haiyangz@microsoft.com>
 Date: Tue, 15 Jan 2019 00:51:44 +0000
 Subject: [PATCH] hv_netvsc: Fix hash key value reset after other ops
@@ -16,9 +16,10 @@ Signed-off-by: Haiyang Zhang <haiyangz@microsoft.com>
 Reviewed-by: Michael Kelley <mikelley@microsoft.com>
 [sl: fix up subject line]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
-index ef6f766f6389..e598a684700b 100644
+index 4b6e308199d2..36048d017988 100644
 --- a/drivers/net/hyperv/hyperv_net.h
 +++ b/drivers/net/hyperv/hyperv_net.h
 @@ -144,6 +144,8 @@ struct hv_netvsc_packet {
@@ -48,7 +49,7 @@ index ef6f766f6389..e598a684700b 100644
  struct rndis_device {
  	struct net_device *ndev;
  
-@@ -209,7 +211,9 @@ int netvsc_recv_callback(struct net_device *net,
+@@ -210,7 +212,9 @@ int netvsc_recv_callback(struct net_device *net,
  void netvsc_channel_cb(void *context);
  int netvsc_poll(struct napi_struct *napi, int budget);
  
@@ -60,7 +61,7 @@ index ef6f766f6389..e598a684700b 100644
  int rndis_filter_close(struct netvsc_device *nvdev);
  struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
 diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
-index 922054c1d544..1910810e55bd 100644
+index 31c3d77b4733..80b8b51d09cb 100644
 --- a/drivers/net/hyperv/netvsc.c
 +++ b/drivers/net/hyperv/netvsc.c
 @@ -84,7 +84,7 @@ static void netvsc_subchan_work(struct work_struct *w)
@@ -73,10 +74,10 @@ index 922054c1d544..1910810e55bd 100644
  			netif_device_attach(rdev->ndev);
  		} else {
 diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-index f424327f7206..e281829a04ef 100644
+index 9935efbd00b2..7c5d84ade6c6 100644
 --- a/drivers/net/hyperv/netvsc_drv.c
 +++ b/drivers/net/hyperv/netvsc_drv.c
-@@ -877,6 +877,9 @@ static struct netvsc_device_info *netvsc_devinfo_get
+@@ -875,6 +875,9 @@ static struct netvsc_device_info *netvsc_devinfo_get
  		dev_info->send_section_size = nvdev->send_section_size;
  		dev_info->recv_sections = nvdev->recv_section_cnt;
  		dev_info->recv_section_size = nvdev->recv_section_size;
@@ -86,7 +87,7 @@ index f424327f7206..e281829a04ef 100644
  	} else {
  		dev_info->num_chn = VRSS_CHANNEL_DEFAULT;
  		dev_info->send_sections = NETVSC_DEFAULT_TX;
-@@ -939,7 +942,7 @@ static int netvsc_attach(struct net_device *ndev,
+@@ -937,7 +940,7 @@ static int netvsc_attach(struct net_device *ndev,
  		return PTR_ERR(nvdev);
  
  	if (nvdev->num_chn > 1) {
@@ -96,10 +97,10 @@ index f424327f7206..e281829a04ef 100644
  		/* if unavailable, just proceed with one queue */
  		if (ret) {
 diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-index a4661d396e3c..db81378e6624 100644
+index 0b05f7ebeb01..53c6039bffb6 100644
 --- a/drivers/net/hyperv/rndis_filter.c
 +++ b/drivers/net/hyperv/rndis_filter.c
-@@ -1134,7 +1134,9 @@ static void netvsc_sc_open(struct vmbus_channel *new_sc)
+@@ -1075,7 +1075,9 @@ static void netvsc_sc_open(struct vmbus_channel *new_sc)
   * This breaks overlap of processing the host message for the
   * new primary channel with the initialization of sub-channels.
   */
@@ -110,7 +111,7 @@ index a4661d396e3c..db81378e6624 100644
  {
  	struct nvsp_message *init_packet = &nvdev->channel_init_pkt;
  	struct net_device_context *ndev_ctx = netdev_priv(ndev);
-@@ -1175,7 +1177,10 @@ int rndis_set_subchannel(struct net_device *ndev, struct netvsc_device *nvdev)
+@@ -1116,7 +1118,10 @@ int rndis_set_subchannel(struct net_device *ndev, struct netvsc_device *nvdev)
  		   atomic_read(&nvdev->open_chn) == nvdev->num_chn);
  
  	/* ignore failues from setting rss parameters, still have channels */

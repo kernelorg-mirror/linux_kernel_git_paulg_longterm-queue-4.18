@@ -1,4 +1,4 @@
-From 11f8b2d65ca9029591c8df26bb6bd063c312b7fe Mon Sep 17 00:00:00 2001
+From 3a946bf6ba9a057cea811eb6100da5c9e6b58c96 Mon Sep 17 00:00:00 2001
 From: "Peter Zijlstra (Intel)" <peterz@infradead.org>
 Date: Tue, 5 Mar 2019 22:23:16 +0100
 Subject: [PATCH] perf/x86/intel: Generalize dynamic constraint creation
@@ -9,12 +9,13 @@ Such that we can re-use it.
 
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index dc39f2482a4f..9d69e107e19c 100644
+index 1e4632410055..2db2fc11e83f 100644
 --- a/arch/x86/events/intel/core.c
 +++ b/arch/x86/events/intel/core.c
-@@ -2769,6 +2769,35 @@ intel_stop_scheduling(struct cpu_hw_events *cpuc)
+@@ -2648,6 +2648,35 @@ intel_stop_scheduling(struct cpu_hw_events *cpuc)
  }
  
  static struct event_constraint *
@@ -50,7 +51,7 @@ index dc39f2482a4f..9d69e107e19c 100644
  intel_get_excl_constraints(struct cpu_hw_events *cpuc, struct perf_event *event,
  			   int idx, struct event_constraint *c)
  {
-@@ -2798,27 +2827,7 @@ intel_get_excl_constraints(struct cpu_hw_events *cpuc, struct perf_event *event,
+@@ -2677,27 +2706,7 @@ intel_get_excl_constraints(struct cpu_hw_events *cpuc, struct perf_event *event,
  	 * only needed when constraint has not yet
  	 * been cloned (marked dynamic)
  	 */

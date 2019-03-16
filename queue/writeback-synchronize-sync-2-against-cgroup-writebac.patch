@@ -1,4 +1,4 @@
-From cb827203071a0367bf58f4afdca3f78e23cb40f7 Mon Sep 17 00:00:00 2001
+From bb5be4a6b66375acb6cfac042fefa9e7c47eed1e Mon Sep 17 00:00:00 2001
 From: Tejun Heo <tj@kernel.org>
 Date: Tue, 12 Dec 2017 08:38:30 -0800
 Subject: [PATCH] writeback: synchronize sync(2) against cgroup writeback
@@ -25,6 +25,7 @@ Reported-by: Jiufei Xue <xuejiufei@gmail.com>
 Link: http://lkml.kernel.org/r/dc694ae2-f07f-61e1-7097-7c8411cee12d@gmail.com
 Acked-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
 index 471d863958bc..82ce6d4f7e31 100644

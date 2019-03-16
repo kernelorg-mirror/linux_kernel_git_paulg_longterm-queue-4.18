@@ -1,4 +1,4 @@
-From e30be063d6dbcc0f18b1eb25fa709fdef89201fb Mon Sep 17 00:00:00 2001
+From 418bd4b1435d3768c4fb331b2e60deb1ce5882c2 Mon Sep 17 00:00:00 2001
 From: BOUGH CHEN <haibo.chen@nxp.com>
 Date: Thu, 28 Feb 2019 10:15:42 +0000
 Subject: [PATCH] mmc: sdhci-esdhc-imx: correct the fix of ERR004536
@@ -54,12 +54,13 @@ Fixes: 18094430d6b5 ("mmc: sdhci-esdhc-imx: add ADMA Length Mismatch errata fix"
 Signed-off-by: Haibo Chen <haibo.chen@nxp.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-esdhc-imx.c b/drivers/mmc/host/sdhci-esdhc-imx.c
-index d0d319398a54..00d41b312c79 100644
+index 4eb3d29ecde1..29c849c469df 100644
 --- a/drivers/mmc/host/sdhci-esdhc-imx.c
 +++ b/drivers/mmc/host/sdhci-esdhc-imx.c
-@@ -1095,11 +1095,12 @@ static void sdhci_esdhc_imx_hwinit(struct sdhci_host *host)
+@@ -1100,11 +1100,12 @@ static void sdhci_esdhc_imx_hwinit(struct sdhci_host *host)
  		writel(readl(host->ioaddr + SDHCI_HOST_CONTROL)
  			| ESDHC_BURST_LEN_EN_INCR,
  			host->ioaddr + SDHCI_HOST_CONTROL);

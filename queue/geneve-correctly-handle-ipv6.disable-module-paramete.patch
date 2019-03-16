@@ -1,4 +1,4 @@
-From cf1c9ccba7308e48a68fa77f476287d9d614e4c7 Mon Sep 17 00:00:00 2001
+From 1894e5183ea0636e82029c562490a765d55dcffb Mon Sep 17 00:00:00 2001
 From: Jiri Benc <jbenc@redhat.com>
 Date: Thu, 28 Feb 2019 14:56:04 +0100
 Subject: [PATCH] geneve: correctly handle ipv6.disable module parameter
@@ -21,12 +21,13 @@ tunnels, while this patch is needed for metadata based tunnels.
 
 Signed-off-by: Jiri Benc <jbenc@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/geneve.c b/drivers/net/geneve.c
-index 3377ac66a347..5583d993480d 100644
+index 3f383880cc60..c91db91f318a 100644
 --- a/drivers/net/geneve.c
 +++ b/drivers/net/geneve.c
-@@ -692,15 +692,20 @@ out:
+@@ -634,15 +634,20 @@ static int geneve_sock_add(struct geneve_dev *geneve, bool ipv6)
  static int geneve_open(struct net_device *dev)
  {
  	struct geneve_dev *geneve = netdev_priv(dev);

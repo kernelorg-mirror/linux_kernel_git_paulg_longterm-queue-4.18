@@ -1,4 +1,4 @@
-From be48220edd48ca0d569782992840488a52373a24 Mon Sep 17 00:00:00 2001
+From a8a0223be5205b0cc9c9c517666ac0b96e893fb7 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsahern@gmail.com>
 Date: Tue, 26 Feb 2019 09:00:04 -0800
 Subject: [PATCH] mpls: Return error for RTA_GATEWAY attribute
@@ -12,12 +12,13 @@ clear by returning an error.
 Fixes: 03c0566542f4c ("mpls: Netlink commands to add, remove, and dump routes")
 Signed-off-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mpls/af_mpls.c b/net/mpls/af_mpls.c
-index 7d55d4c04088..fa763e2e50ec 100644
+index 7a4de6d618b1..47ca87d25493 100644
 --- a/net/mpls/af_mpls.c
 +++ b/net/mpls/af_mpls.c
-@@ -1838,6 +1838,9 @@ static int rtm_to_route_config(struct sk_buff *skb,
+@@ -1818,6 +1818,9 @@ static int rtm_to_route_config(struct sk_buff *skb,
  				goto errout;
  			break;
  		}

@@ -1,4 +1,4 @@
-From 497776a2f7a072be31bb44a3e9eaf33492e1742f Mon Sep 17 00:00:00 2001
+From c962188f1747c237d10e0ec4e4db29cdea653160 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Mon, 17 Dec 2018 10:02:42 +0300
 Subject: [PATCH] thermal: int340x_thermal: Fix a NULL vs IS_ERR() check
@@ -11,6 +11,7 @@ error pointers.
 Fixes: 4d0dd6c1576b ("Thermal/int340x/processor_thermal: Enable auxiliary DTS for Braswell")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Zhang Rui <rui.zhang@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thermal/int340x_thermal/processor_thermal_device.c b/drivers/thermal/int340x_thermal/processor_thermal_device.c
 index 284cf2c5a8fd..8e0f665cf06f 100644

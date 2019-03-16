@@ -1,4 +1,4 @@
-From 7c53eb5d87bc21464da4268c3c0c47457b6d9c9b Mon Sep 17 00:00:00 2001
+From 668bd5af30ac11124f9d1a4b79b321ca718532e9 Mon Sep 17 00:00:00 2001
 From: Mathieu Malaterre <malat@debian.org>
 Date: Thu, 24 Jan 2019 19:19:57 +0100
 Subject: [PATCH] mac80211: Add attribute aligned(2) to struct 'action'
@@ -39,12 +39,13 @@ Cc: Johannes Berg <johannes.berg@intel.com>
 Suggested-by: Johannes Berg <johannes@sipsolutions.net>
 Signed-off-by: Mathieu Malaterre <malat@debian.org>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index 27a337bc8acf..bb4d71efb6fb 100644
+index 9e0dc1de00f2..5ee7662a094f 100644
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -231,7 +231,7 @@ static void ieee80211_handle_mu_mimo_mon(struct ieee80211_sub_if_data *sdata,
+@@ -207,7 +207,7 @@ static void ieee80211_handle_mu_mimo_mon(struct ieee80211_sub_if_data *sdata,
  		struct ieee80211_hdr_3addr hdr;
  		u8 category;
  		u8 action_code;

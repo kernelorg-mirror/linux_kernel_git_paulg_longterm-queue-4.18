@@ -1,4 +1,4 @@
-From 97715058b70da1262fd07798c8b2e3e894f759dd Mon Sep 17 00:00:00 2001
+From 72590bfef3854bf32faaa94f2dd9f71af6d78f80 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Wed, 16 Jan 2019 06:20:11 -0700
 Subject: [PATCH] staging: rtl8723bs: Fix build error with Clang when inlining
@@ -32,9 +32,10 @@ checkpatch warning by switching from '__inline' to 'inline'.
 
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/rtl8723bs/include/ieee80211.h b/drivers/staging/rtl8723bs/include/ieee80211.h
-index bcc8dfa8e672..9efb4dcb9d3a 100644
+index 974e922f54fa..3f4b87cd4e7a 100644
 --- a/drivers/staging/rtl8723bs/include/ieee80211.h
 +++ b/drivers/staging/rtl8723bs/include/ieee80211.h
 @@ -850,18 +850,18 @@ enum ieee80211_state {

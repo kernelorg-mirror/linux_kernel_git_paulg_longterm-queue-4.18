@@ -1,4 +1,4 @@
-From e158488be27b157802753a59b336142dc0eb0380 Mon Sep 17 00:00:00 2001
+From c5d94be17d1be89ae511d47d3a9102f57b134afc Mon Sep 17 00:00:00 2001
 From: Xie Yongji <xieyongji@baidu.com>
 Date: Thu, 29 Nov 2018 20:50:30 +0800
 Subject: [PATCH] locking/rwsem: Fix (possible) missed wakeup
@@ -24,9 +24,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Fixes: e38513905eea ("locking/rwsem: Rework zeroing reader waiter->task")
 Link: https://lkml.kernel.org/r/1543495830-2644-1-git-send-email-xieyongji@baidu.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/locking/rwsem-xadd.c b/kernel/locking/rwsem-xadd.c
-index 09b180063ee1..50d9af615dc4 100644
+index 3064c50e181e..ef909357b84e 100644
 --- a/kernel/locking/rwsem-xadd.c
 +++ b/kernel/locking/rwsem-xadd.c
 @@ -198,15 +198,22 @@ static void __rwsem_mark_wake(struct rw_semaphore *sem,

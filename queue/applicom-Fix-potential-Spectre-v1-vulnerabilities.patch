@@ -1,4 +1,4 @@
-From d7ac3c6ef5d8ce14b6381d52eb7adafdd6c8bb3c Mon Sep 17 00:00:00 2001
+From 0662c4198a7402d09dba78bdadcef2661ff215b9 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Wed, 9 Jan 2019 16:05:10 -0600
 Subject: [PATCH] applicom: Fix potential Spectre v1 vulnerabilities
@@ -24,6 +24,7 @@ completed with a dependent load/store [1].
 Cc: stable@vger.kernel.org
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/applicom.c b/drivers/char/applicom.c
 index c0a5b1f3a986..4ccc39e00ced 100644

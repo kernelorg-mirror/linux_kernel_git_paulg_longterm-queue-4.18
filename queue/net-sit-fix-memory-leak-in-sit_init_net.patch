@@ -1,4 +1,4 @@
-From 07f12b26e21ab359261bf75cfcb424fdc7daeb6d Mon Sep 17 00:00:00 2001
+From dc8040f261aed6196c4981511cc2731deaaf74f1 Mon Sep 17 00:00:00 2001
 From: Mao Wenan <maowenan@huawei.com>
 Date: Fri, 1 Mar 2019 23:06:40 +0800
 Subject: [PATCH] net: sit: fix memory leak in sit_init_net()
@@ -34,9 +34,10 @@ backtrace:
 
 Signed-off-by: Mao Wenan <maowenan@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/sit.c b/net/ipv6/sit.c
-index e8a1dabef803..09e440e8dfae 100644
+index da6d5a3f5399..868d7da7a0cb 100644
 --- a/net/ipv6/sit.c
 +++ b/net/ipv6/sit.c
 @@ -1873,6 +1873,7 @@ static int __net_init sit_init_net(struct net *net)

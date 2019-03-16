@@ -1,4 +1,4 @@
-From 27ec9dc17c48ea2e642ccb90b4ebf7fd47468911 Mon Sep 17 00:00:00 2001
+From b109b6e19ad742bc20e14d5fed49eb15aef7a114 Mon Sep 17 00:00:00 2001
 From: Alamy Liu <alamy.liu@gmail.com>
 Date: Mon, 25 Feb 2019 11:22:13 -0800
 Subject: [PATCH] mmc: cqhci: fix space allocated for transfer descriptor
@@ -20,6 +20,7 @@ Signed-off-by: Alamy Liu <alamy.liu@gmail.com>
 Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/cqhci.c b/drivers/mmc/host/cqhci.c
 index 159270e947cf..bd9a59bc0e31 100644

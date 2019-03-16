@@ -1,4 +1,4 @@
-From 5e1a99eae84999a2536f50a0beaf5d5262337f40 Mon Sep 17 00:00:00 2001
+From 31c537b0e90b8a89c43d5df2d5c52e9deb52aea7 Mon Sep 17 00:00:00 2001
 From: Hangbin Liu <liuhangbin@gmail.com>
 Date: Wed, 27 Feb 2019 16:15:29 +0800
 Subject: [PATCH] ipv4: Add ICMPv6 support when parse route ipproto
@@ -17,12 +17,13 @@ Reported-by: Jianlin Shi <jishi@redhat.com>
 Fixes: eacb9384a3fe ("ipv6: support sport, dport and ip_proto in RTM_GETROUTE")
 Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/ip.h b/include/net/ip.h
-index f0e8d064e249..be3cad9c2e4c 100644
+index 0d2281b4b27a..983ddfa77ecf 100644
 --- a/include/net/ip.h
 +++ b/include/net/ip.h
-@@ -718,7 +718,7 @@ extern int sysctl_icmp_msgs_burst;
+@@ -664,7 +664,7 @@ extern int sysctl_icmp_msgs_burst;
  int ip_misc_proc_init(void);
  #endif
  
@@ -71,10 +72,10 @@ index f86bb4f06609..d8e3a1fb8e82 100644
  }
  EXPORT_SYMBOL_GPL(rtm_getroute_parse_ip_proto);
 diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index 5163b64f8fb3..7bb9128c8363 100644
+index 5b9a77e9287c..90570af6e206 100644
 --- a/net/ipv4/route.c
 +++ b/net/ipv4/route.c
-@@ -2803,7 +2803,7 @@ static int inet_rtm_getroute(struct sk_buff *in_skb, struct nlmsghdr *nlh,
+@@ -2810,7 +2810,7 @@ static int inet_rtm_getroute(struct sk_buff *in_skb, struct nlmsghdr *nlh,
  
  	if (tb[RTA_IP_PROTO]) {
  		err = rtm_getroute_parse_ip_proto(tb[RTA_IP_PROTO],
@@ -84,10 +85,10 @@ index 5163b64f8fb3..7bb9128c8363 100644
  			return err;
  	}
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index b7a620023a52..8dad1d690b78 100644
+index b8731cfd9355..072c0bf0c0fe 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -4893,7 +4893,8 @@ static int inet6_rtm_getroute(struct sk_buff *in_skb, struct nlmsghdr *nlh,
+@@ -4900,7 +4900,8 @@ static int inet6_rtm_getroute(struct sk_buff *in_skb, struct nlmsghdr *nlh,
  
  	if (tb[RTA_IP_PROTO]) {
  		err = rtm_getroute_parse_ip_proto(tb[RTA_IP_PROTO],

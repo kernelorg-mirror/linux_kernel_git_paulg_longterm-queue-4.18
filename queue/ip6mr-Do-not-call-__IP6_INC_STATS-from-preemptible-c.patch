@@ -1,4 +1,4 @@
-From 87c11f1ddbbad38ad8bad47af133a8208985fbdf Mon Sep 17 00:00:00 2001
+From 4ab43418cc9719d55c0e72834c91b503e3274c9d Mon Sep 17 00:00:00 2001
 From: Ido Schimmel <idosch@mellanox.com>
 Date: Sun, 3 Mar 2019 07:34:57 +0000
 Subject: [PATCH] ip6mr: Do not call __IP6_INC_STATS() from preemptible context
@@ -41,12 +41,13 @@ Fixes: 0912ea38de61 ("[IPV6] MROUTE: Add stats in multicast routing module metho
 Signed-off-by: Ido Schimmel <idosch@mellanox.com>
 Reported-by: Amit Cohen <amitc@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
-index 3594f1d9c68c..e4dd57976737 100644
+index bff7568d40e5..632cd8e12e2b 100644
 --- a/net/ipv6/ip6mr.c
 +++ b/net/ipv6/ip6mr.c
-@@ -1988,10 +1988,10 @@ int ip6mr_compat_ioctl(struct sock *sk, unsigned int cmd, void __user *arg)
+@@ -1953,10 +1953,10 @@ int ip6mr_compat_ioctl(struct sock *sk, unsigned int cmd, void __user *arg)
  
  static inline int ip6mr_forward2_finish(struct net *net, struct sock *sk, struct sk_buff *skb)
  {

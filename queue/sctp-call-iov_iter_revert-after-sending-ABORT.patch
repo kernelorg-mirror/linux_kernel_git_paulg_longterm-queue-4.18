@@ -1,4 +1,4 @@
-From 901efe12318b1ea8d3e2c88a7b75ed6e6d5d7245 Mon Sep 17 00:00:00 2001
+From 8bd5acf9bef89347b23d357c232713eac236f8a9 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Sun, 3 Mar 2019 16:50:26 +0800
 Subject: [PATCH] sctp: call iov_iter_revert() after sending ABORT
@@ -16,12 +16,13 @@ Reported-by: Ying Xu <yinxu@redhat.com>
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Acked-by: Neil Horman <nhorman@tuxdriver.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sctp/socket.c b/net/sctp/socket.c
-index a78e55a1bb9c..533207dbeae9 100644
+index 96a4bf4dfae8..266c9b573f65 100644
 --- a/net/sctp/socket.c
 +++ b/net/sctp/socket.c
-@@ -1866,6 +1866,7 @@ static int sctp_sendmsg_check_sflags(struct sctp_association *asoc,
+@@ -1878,6 +1878,7 @@ static int sctp_sendmsg_check_sflags(struct sctp_association *asoc,
  
  		pr_debug("%s: aborting association:%p\n", __func__, asoc);
  		sctp_primitive_ABORT(net, asoc, chunk);

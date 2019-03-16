@@ -1,4 +1,4 @@
-From ffeafdd2bf0b280d67ec1a47ea6287910d271f3f Mon Sep 17 00:00:00 2001
+From c767264fad63d4bf3a2874fcc924e617a904c943 Mon Sep 17 00:00:00 2001
 From: John Garry <john.garry@huawei.com>
 Date: Fri, 15 Feb 2019 00:37:57 +0800
 Subject: [PATCH] scsi: libsas: Fix rphy phy_identifier for PHYs with end
@@ -58,12 +58,13 @@ Signed-off-by: John Garry <john.garry@huawei.com>
 Reviewed-by: Jason Yan <yanaijie@huawei.com>
 Tested-by: dann frazier <dann.frazier@canonical.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/libsas/sas_expander.c b/drivers/scsi/libsas/sas_expander.c
-index 17eb4185f29d..f21c93bbb35c 100644
+index fadc99cb60df..a1551ab33616 100644
 --- a/drivers/scsi/libsas/sas_expander.c
 +++ b/drivers/scsi/libsas/sas_expander.c
-@@ -828,6 +828,7 @@ static struct domain_device *sas_ex_discover_end_dev(
+@@ -829,6 +829,7 @@ static struct domain_device *sas_ex_discover_end_dev(
  		rphy = sas_end_device_alloc(phy->port);
  		if (!rphy)
  			goto out_free;
@@ -71,7 +72,7 @@ index 17eb4185f29d..f21c93bbb35c 100644
  
  		child->rphy = rphy;
  		get_device(&rphy->dev);
-@@ -854,6 +855,7 @@ static struct domain_device *sas_ex_discover_end_dev(
+@@ -856,6 +857,7 @@ static struct domain_device *sas_ex_discover_end_dev(
  
  		child->rphy = rphy;
  		get_device(&rphy->dev);

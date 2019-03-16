@@ -1,4 +1,4 @@
-From 9bcf065e28122588a6cbee08cf847826dacbb438 Mon Sep 17 00:00:00 2001
+From 68d9f4a5655f293037e6ad5a32f514883b823b89 Mon Sep 17 00:00:00 2001
 From: Qing Xia <saberlily.xia@hisilicon.com>
 Date: Fri, 1 Feb 2019 14:59:46 +0800
 Subject: [PATCH] staging: android: ion: fix sys heap pool's gfp_flags
@@ -16,12 +16,13 @@ Reviewed-by: Yuming Han <yuming.han@unisoc.com>
 Reviewed-by: Zhaoyang Huang <zhaoyang.huang@unisoc.com>
 Reviewed-by: Orson Zhai <orson.zhai@unisoc.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/android/ion/ion_system_heap.c b/drivers/staging/android/ion/ion_system_heap.c
-index ec526a464db8..aa8d8425be25 100644
+index 701eb9f3b0f1..0a1b1ff1be04 100644
 --- a/drivers/staging/android/ion/ion_system_heap.c
 +++ b/drivers/staging/android/ion/ion_system_heap.c
-@@ -224,10 +224,10 @@ static void ion_system_heap_destroy_pools(struct ion_page_pool **pools)
+@@ -247,10 +247,10 @@ static void ion_system_heap_destroy_pools(struct ion_page_pool **pools)
  static int ion_system_heap_create_pools(struct ion_page_pool **pools)
  {
  	int i;

@@ -1,4 +1,4 @@
-From 5578de4834fe0f2a34fedc7374be691443396d1f Mon Sep 17 00:00:00 2001
+From d94d3334432d0a4c580a5095ba53db5d5246fa3a Mon Sep 17 00:00:00 2001
 From: Paul Moore <paul@paul-moore.com>
 Date: Mon, 25 Feb 2019 19:06:06 -0500
 Subject: [PATCH] netlabel: fix out-of-bounds memory accesses
@@ -19,9 +19,10 @@ Fixes: 446fda4f2682 ("[NetLabel]: CIPSOv4 engine")
 Fixes: 3faa8f982f95 ("netlabel: Move bitmap manipulation functions to the NetLabel core.")
 Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/cipso_ipv4.c b/net/ipv4/cipso_ipv4.c
-index eff86a71c1b0..f0165c5f376b 100644
+index 777fa3b7fb13..f4b83de2263e 100644
 --- a/net/ipv4/cipso_ipv4.c
 +++ b/net/ipv4/cipso_ipv4.c
 @@ -667,7 +667,8 @@ static int cipso_v4_map_lvl_valid(const struct cipso_v4_doi *doi_def, u8 level)

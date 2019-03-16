@@ -1,4 +1,4 @@
-From 625c85a62cb7d3c79f6e16de3cfa972033658250 Mon Sep 17 00:00:00 2001
+From 44601580d6501697bdb9708f01be8bd6b82a5ef8 Mon Sep 17 00:00:00 2001
 From: Viresh Kumar <viresh.kumar@linaro.org>
 Date: Fri, 25 Jan 2019 12:53:07 +0530
 Subject: [PATCH] cpufreq: Use struct kobj_attribute instead of struct
@@ -30,9 +30,10 @@ Reported-by: Donghee Han <dh.han@samsung.com>
 Reported-by: Sangkyu Kim <skwith.kim@samsung.com>
 Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index a8fa684f5f90..3eff158d9750 100644
+index ab307223b037..afc2771f3493 100644
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
 @@ -545,13 +545,13 @@ EXPORT_SYMBOL_GPL(cpufreq_policy_transition_delay_us);
@@ -53,10 +54,10 @@ index a8fa684f5f90..3eff158d9750 100644
  	int ret, enable;
  
 diff --git a/drivers/cpufreq/intel_pstate.c b/drivers/cpufreq/intel_pstate.c
-index dd66decf2087..5ab6a4fe93aa 100644
+index d4ed0022b0dd..1d133df9cb99 100644
 --- a/drivers/cpufreq/intel_pstate.c
 +++ b/drivers/cpufreq/intel_pstate.c
-@@ -895,7 +895,7 @@ static void intel_pstate_update_policies(void)
+@@ -836,7 +836,7 @@ static void intel_pstate_update_policies(void)
  /************************** sysfs begin ************************/
  #define show_one(file_name, object)					\
  	static ssize_t show_##file_name					\
@@ -65,7 +66,7 @@ index dd66decf2087..5ab6a4fe93aa 100644
  	{								\
  		return sprintf(buf, "%u\n", global.object);		\
  	}
-@@ -904,7 +904,7 @@ static ssize_t intel_pstate_show_status(char *buf);
+@@ -845,7 +845,7 @@ static ssize_t intel_pstate_show_status(char *buf);
  static int intel_pstate_update_status(const char *buf, size_t size);
  
  static ssize_t show_status(struct kobject *kobj,
@@ -74,7 +75,7 @@ index dd66decf2087..5ab6a4fe93aa 100644
  {
  	ssize_t ret;
  
-@@ -915,7 +915,7 @@ static ssize_t show_status(struct kobject *kobj,
+@@ -856,7 +856,7 @@ static ssize_t show_status(struct kobject *kobj,
  	return ret;
  }
  
@@ -83,7 +84,7 @@ index dd66decf2087..5ab6a4fe93aa 100644
  			    const char *buf, size_t count)
  {
  	char *p = memchr(buf, '\n', count);
-@@ -929,7 +929,7 @@ static ssize_t store_status(struct kobject *a, struct attribute *b,
+@@ -870,7 +870,7 @@ static ssize_t store_status(struct kobject *a, struct attribute *b,
  }
  
  static ssize_t show_turbo_pct(struct kobject *kobj,
@@ -92,7 +93,7 @@ index dd66decf2087..5ab6a4fe93aa 100644
  {
  	struct cpudata *cpu;
  	int total, no_turbo, turbo_pct;
-@@ -955,7 +955,7 @@ static ssize_t show_turbo_pct(struct kobject *kobj,
+@@ -896,7 +896,7 @@ static ssize_t show_turbo_pct(struct kobject *kobj,
  }
  
  static ssize_t show_num_pstates(struct kobject *kobj,
@@ -101,7 +102,7 @@ index dd66decf2087..5ab6a4fe93aa 100644
  {
  	struct cpudata *cpu;
  	int total;
-@@ -976,7 +976,7 @@ static ssize_t show_num_pstates(struct kobject *kobj,
+@@ -917,7 +917,7 @@ static ssize_t show_num_pstates(struct kobject *kobj,
  }
  
  static ssize_t show_no_turbo(struct kobject *kobj,
@@ -110,7 +111,7 @@ index dd66decf2087..5ab6a4fe93aa 100644
  {
  	ssize_t ret;
  
-@@ -998,7 +998,7 @@ static ssize_t show_no_turbo(struct kobject *kobj,
+@@ -939,7 +939,7 @@ static ssize_t show_no_turbo(struct kobject *kobj,
  	return ret;
  }
  
@@ -119,7 +120,7 @@ index dd66decf2087..5ab6a4fe93aa 100644
  			      const char *buf, size_t count)
  {
  	unsigned int input;
-@@ -1045,7 +1045,7 @@ static ssize_t store_no_turbo(struct kobject *a, struct attribute *b,
+@@ -986,7 +986,7 @@ static ssize_t store_no_turbo(struct kobject *a, struct attribute *b,
  	return count;
  }
  
@@ -128,7 +129,7 @@ index dd66decf2087..5ab6a4fe93aa 100644
  				  const char *buf, size_t count)
  {
  	unsigned int input;
-@@ -1075,7 +1075,7 @@ static ssize_t store_max_perf_pct(struct kobject *a, struct attribute *b,
+@@ -1016,7 +1016,7 @@ static ssize_t store_max_perf_pct(struct kobject *a, struct attribute *b,
  	return count;
  }
  
@@ -137,7 +138,7 @@ index dd66decf2087..5ab6a4fe93aa 100644
  				  const char *buf, size_t count)
  {
  	unsigned int input;
-@@ -1107,12 +1107,13 @@ static ssize_t store_min_perf_pct(struct kobject *a, struct attribute *b,
+@@ -1048,12 +1048,13 @@ static ssize_t store_min_perf_pct(struct kobject *a, struct attribute *b,
  }
  
  static ssize_t show_hwp_dynamic_boost(struct kobject *kobj,
@@ -154,7 +155,7 @@ index dd66decf2087..5ab6a4fe93aa 100644
  {
  	unsigned int input;
 diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-index bd7fbd6a4478..c19142911554 100644
+index 882a9b9e34bc..72f59e8321e7 100644
 --- a/include/linux/cpufreq.h
 +++ b/include/linux/cpufreq.h
 @@ -254,20 +254,12 @@ __ATTR(_name, 0644, show_##_name, store_##_name)

@@ -1,4 +1,4 @@
-From e09e5891dc6c1c3ec6d0ef4e112bc500fe4f5605 Mon Sep 17 00:00:00 2001
+From 8f30e331510cb23da03cb350dda703ed0f52636c Mon Sep 17 00:00:00 2001
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Date: Fri, 22 Feb 2019 20:03:55 +0900
 Subject: [PATCH] staging: android: ashmem: Avoid range_alloc() allocation with
@@ -21,6 +21,7 @@ Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Cc: stable@vger.kernel.org
 Reviewed-by: Joel Fernandes <joel@joelfernandes.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/android/ashmem.c b/drivers/staging/android/ashmem.c
 index 716573c21579..2ea108ee7bfd 100644

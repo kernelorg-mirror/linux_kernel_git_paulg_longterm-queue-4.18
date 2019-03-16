@@ -1,4 +1,4 @@
-From bddda606ec76550dd63592e32a6e87e7d32583f7 Mon Sep 17 00:00:00 2001
+From bad77f9cee2def4b6ac850758e2390938cd4c1f0 Mon Sep 17 00:00:00 2001
 From: Srinivas Ramana <sramana@codeaurora.org>
 Date: Thu, 20 Dec 2018 19:05:57 +0530
 Subject: [PATCH] genirq: Make sure the initial affinity is not empty
@@ -16,9 +16,10 @@ Signed-off-by: Srinivas Ramana <sramana@codeaurora.org>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Cc: linux-arm-msm@vger.kernel.org
 Link: https://lkml.kernel.org/r/1545312957-8504-1-git-send-email-sramana@codeaurora.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
-index a4888ce4667a..84b54a17b95d 100644
+index c4e31f44a0ff..152ae6fb8255 100644
 --- a/kernel/irq/manage.c
 +++ b/kernel/irq/manage.c
 @@ -393,6 +393,9 @@ int irq_setup_affinity(struct irq_desc *desc)

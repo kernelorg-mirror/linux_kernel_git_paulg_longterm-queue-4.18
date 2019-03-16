@@ -1,4 +1,4 @@
-From bb218fbcfaaa3b115d4cd7a43c0ca164f3a96e57 Mon Sep 17 00:00:00 2001
+From ce294c02d6bd4851afc2b76ba293a8d5780edb84 Mon Sep 17 00:00:00 2001
 From: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
 Date: Tue, 22 Jan 2019 10:25:13 +0000
 Subject: [PATCH] svm: Fix AVIC incomplete IPI emulation
@@ -14,12 +14,13 @@ emulate sending the IPI.
 
 Signed-off-by: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/svm.c b/arch/x86/kvm/svm.c
-index 2aff835a65ed..8a0c9a1f6ac8 100644
+index dfa7fd27f3f2..3cbdfc59660b 100644
 --- a/arch/x86/kvm/svm.c
 +++ b/arch/x86/kvm/svm.c
-@@ -4504,25 +4504,14 @@ static int avic_incomplete_ipi_interception(struct vcpu_svm *svm)
+@@ -4487,25 +4487,14 @@ static int avic_incomplete_ipi_interception(struct vcpu_svm *svm)
  		kvm_lapic_reg_write(apic, APIC_ICR, icrl);
  		break;
  	case AVIC_IPI_FAILURE_TARGET_NOT_RUNNING: {

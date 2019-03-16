@@ -1,4 +1,4 @@
-From d1a2930d8a992fb6ac2529449f81a0056e1b98d1 Mon Sep 17 00:00:00 2001
+From 8a3080252b8fa7872f73bdac38960d8ca88dcf0b Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@mips.com>
 Date: Fri, 1 Mar 2019 22:58:09 +0000
 Subject: [PATCH] MIPS: eBPF: Fix icache flush end address
@@ -34,12 +34,13 @@ Cc: bpf@vger.kernel.org
 Cc: linux-mips@vger.kernel.org
 Cc: stable@vger.kernel.org # v4.13+
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/net/ebpf_jit.c b/arch/mips/net/ebpf_jit.c
-index 76e9bf88d3b9..0effd3cba9a7 100644
+index 252c00985c97..9bda82ed75eb 100644
 --- a/arch/mips/net/ebpf_jit.c
 +++ b/arch/mips/net/ebpf_jit.c
-@@ -1819,7 +1819,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_prog *prog)
+@@ -1818,7 +1818,7 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_prog *prog)
  
  	/* Update the icache */
  	flush_icache_range((unsigned long)ctx.target,

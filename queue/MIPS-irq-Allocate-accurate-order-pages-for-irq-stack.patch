@@ -1,4 +1,4 @@
-From 72faa7a773ca59336f3c889e878de81445c5a85c Mon Sep 17 00:00:00 2001
+From dfe0e5f85864184cba6d79531567a15523564f97 Mon Sep 17 00:00:00 2001
 From: Liu Xiang <liu.xiang6@zte.com.cn>
 Date: Sat, 16 Feb 2019 17:12:24 +0800
 Subject: [PATCH] MIPS: irq: Allocate accurate order pages for irq stack
@@ -14,6 +14,7 @@ Signed-off-by: Paul Burton <paul.burton@mips.com>
 Fixes: fe8bd18ffea5 ("MIPS: Introduce irq_stack")
 Cc: linux-mips@vger.kernel.org
 Cc: stable@vger.kernel.org # v4.11+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/irq.c b/arch/mips/kernel/irq.c
 index ba150c755fcc..85b6c60f285d 100644

@@ -1,4 +1,4 @@
-From 6f299184e3b4c9cf45aeec6469d32a336172017b Mon Sep 17 00:00:00 2001
+From 8ae307247268c27c1f6b142c80a180cd27005736 Mon Sep 17 00:00:00 2001
 From: Rajasingh Thavamani <T.Rajasingh@landisgyr.com>
 Date: Wed, 27 Feb 2019 17:43:19 +0530
 Subject: [PATCH] net: phy: Micrel KSZ8061: link failure after cable connect
@@ -63,6 +63,7 @@ Signed-off-by: Alexander Onnasch <alexander.onnasch@landisgyr.com>
 Signed-off-by: Rajasingh Thavamani <T.Rajasingh@landisgyr.com>
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/micrel.c b/drivers/net/phy/micrel.c
 index 3db06b40580d..05a6ae32ff65 100644

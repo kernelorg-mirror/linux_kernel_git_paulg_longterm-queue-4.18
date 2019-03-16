@@ -1,4 +1,4 @@
-From 6d87dc97eb3341de3f7b1efa3156cb0e014f4a96 Mon Sep 17 00:00:00 2001
+From f2dd78970203f75ff8286ce139b0d16be80b4fe8 Mon Sep 17 00:00:00 2001
 From: Kenneth Feng <kenneth.feng@amd.com>
 Date: Fri, 18 Jan 2019 18:08:19 +0800
 Subject: [PATCH] drm/amd/powerplay: OD setting fix on Vega10
@@ -11,9 +11,10 @@ ASICs of Vega10
 Signed-off-by: Kenneth Feng <kenneth.feng@amd.com>
 Reviewed-by: Evan Quan <evan.quan@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/powerplay/hwmgr/vega10_processpptables.c b/drivers/gpu/drm/amd/powerplay/hwmgr/vega10_processpptables.c
-index b8747a5c9204..99d596dc0e89 100644
+index 16b1a9cf6cf0..743d3c983082 100644
 --- a/drivers/gpu/drm/amd/powerplay/hwmgr/vega10_processpptables.c
 +++ b/drivers/gpu/drm/amd/powerplay/hwmgr/vega10_processpptables.c
 @@ -32,6 +32,7 @@

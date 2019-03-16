@@ -1,4 +1,4 @@
-From c568bfb989bc4c682bcc238453d7c106c0638ab5 Mon Sep 17 00:00:00 2001
+From fe319b1ae14ddaff28fc495b3edf8a41ff0ec093 Mon Sep 17 00:00:00 2001
 From: Igor Druzhinin <igor.druzhinin@citrix.com>
 Date: Thu, 28 Feb 2019 14:11:26 +0000
 Subject: [PATCH] xen-netback: don't populate the hash cache on XenBus
@@ -19,6 +19,7 @@ the hash cache as well.
 Signed-off-by: Igor Druzhinin <igor.druzhinin@citrix.com>
 Reviewed-by: Paul Durrant <paul.durrant@citrix.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/xen-netback/hash.c b/drivers/net/xen-netback/hash.c
 index 3b6fb5b3bdb2..6414cc6b9032 100644

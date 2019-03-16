@@ -1,4 +1,4 @@
-From 8b9433eb4de3c26a9226c981c283f9f4896ae030 Mon Sep 17 00:00:00 2001
+From c9b3825ee9b919bfdd850143dd31d5f513650e3c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ernesto=20A=2E=20Fern=C3=A1ndez?=
  <ernesto.mnd.fernandez@gmail.com>
 Date: Mon, 8 Oct 2018 20:58:23 -0300
@@ -23,9 +23,10 @@ Reviewed-by: Jeff Moyer <jmoyer@redhat.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Ernesto A. Fernández <ernesto.mnd.fernandez@gmail.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/direct-io.c b/fs/direct-io.c
-index dbc1a1f080ce..ec2fb6fe6d37 100644
+index 199146036093..1abb7634b2d5 100644
 --- a/fs/direct-io.c
 +++ b/fs/direct-io.c
 @@ -679,6 +679,7 @@ static int get_more_blocks(struct dio *dio, struct dio_submit *sdio,

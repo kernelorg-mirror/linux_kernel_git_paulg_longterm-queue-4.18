@@ -1,4 +1,4 @@
-From 5c27ff5db1491a947264d6d4e4cbe43ae6535bae Mon Sep 17 00:00:00 2001
+From 2932576ed025ca3da2c1a019f80e7e9a5ff7473c Mon Sep 17 00:00:00 2001
 From: Sergei Shtylyov <sergei.shtylyov@cogentembedded.com>
 Date: Mon, 18 Feb 2019 20:45:40 +0300
 Subject: [PATCH] mmc: tmio_mmc_core: don't claim spurious interrupts
@@ -21,12 +21,13 @@ Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Reviewed-by: Simon Horman <horms+renesas@verge.net.au>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/tmio_mmc_core.c b/drivers/mmc/host/tmio_mmc_core.c
-index 085a0fab769c..41d79720e745 100644
+index 308029930304..392b02b7398f 100644
 --- a/drivers/mmc/host/tmio_mmc_core.c
 +++ b/drivers/mmc/host/tmio_mmc_core.c
-@@ -629,7 +629,7 @@ static bool __tmio_mmc_sdcard_irq(struct tmio_mmc_host *host, int ireg,
+@@ -691,7 +691,7 @@ static bool __tmio_mmc_sdcard_irq(struct tmio_mmc_host *host, int ireg,
  	return false;
  }
  
@@ -35,7 +36,7 @@ index 085a0fab769c..41d79720e745 100644
  {
  	struct mmc_host *mmc = host->mmc;
  	struct tmio_mmc_data *pdata = host->pdata;
-@@ -637,7 +637,7 @@ static void __tmio_mmc_sdio_irq(struct tmio_mmc_host *host)
+@@ -699,7 +699,7 @@ static void __tmio_mmc_sdio_irq(struct tmio_mmc_host *host)
  	unsigned int sdio_status;
  
  	if (!(pdata->flags & TMIO_MMC_SDIO_IRQ))
@@ -44,7 +45,7 @@ index 085a0fab769c..41d79720e745 100644
  
  	status = sd_ctrl_read16(host, CTL_SDIO_STATUS);
  	ireg = status & TMIO_SDIO_MASK_ALL & ~host->sdio_irq_mask;
-@@ -650,6 +650,8 @@ static void __tmio_mmc_sdio_irq(struct tmio_mmc_host *host)
+@@ -712,6 +712,8 @@ static void __tmio_mmc_sdio_irq(struct tmio_mmc_host *host)
  
  	if (mmc->caps & MMC_CAP_SDIO_IRQ && ireg & TMIO_SDIO_STAT_IOIRQ)
  		mmc_signal_sdio_irq(mmc);
@@ -53,7 +54,7 @@ index 085a0fab769c..41d79720e745 100644
  }
  
  irqreturn_t tmio_mmc_irq(int irq, void *devid)
-@@ -668,9 +670,10 @@ irqreturn_t tmio_mmc_irq(int irq, void *devid)
+@@ -730,9 +732,10 @@ irqreturn_t tmio_mmc_irq(int irq, void *devid)
  	if (__tmio_mmc_sdcard_irq(host, ireg, status))
  		return IRQ_HANDLED;
  

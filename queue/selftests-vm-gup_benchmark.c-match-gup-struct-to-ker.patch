@@ -1,4 +1,4 @@
-From 91cd63d320f84dcbf21d4327f31f7e1f85adebd0 Mon Sep 17 00:00:00 2001
+From bc1dcb1d91a2e266521ad9c015361cca97b4c1d8 Mon Sep 17 00:00:00 2001
 From: Alison Schofield <alison.schofield@intel.com>
 Date: Fri, 7 Dec 2018 18:06:45 -0800
 Subject: [PATCH] selftests/vm/gup_benchmark.c: match gup struct to kernel
@@ -14,12 +14,13 @@ correctly. Otherwise, it fails with EINVAL.
 Signed-off-by: Alison Schofield <alison.schofield@intel.com>
 Acked-by: Kirill A. Shutemov <kirill.shutemov@linux.intel.com>
 Signed-off-by: Shuah Khan <shuah@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/vm/gup_benchmark.c b/tools/testing/selftests/vm/gup_benchmark.c
-index 880b96fc80d4..c0534e298b51 100644
+index 36df55132036..9601bc24454d 100644
 --- a/tools/testing/selftests/vm/gup_benchmark.c
 +++ b/tools/testing/selftests/vm/gup_benchmark.c
-@@ -25,6 +25,7 @@ struct gup_benchmark {
+@@ -22,6 +22,7 @@ struct gup_benchmark {
  	__u64 size;
  	__u32 nr_pages_per_call;
  	__u32 flags;

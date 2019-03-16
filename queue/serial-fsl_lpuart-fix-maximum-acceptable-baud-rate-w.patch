@@ -1,4 +1,4 @@
-From 815d835b7ba46685c316b000013367dacb2b461b Mon Sep 17 00:00:00 2001
+From d81ef8242dbe4ce24c247c036db5f758e0988e8c Mon Sep 17 00:00:00 2001
 From: Tomonori Sakita <tomonori.sakita@sord.co.jp>
 Date: Mon, 21 Jan 2019 17:34:16 +0900
 Subject: [PATCH] serial: fsl_lpuart: fix maximum acceptable baud rate with
@@ -11,12 +11,13 @@ Using over-sampling ratio, lpuart can accept baud rate upto uartclk / 4.
 Signed-off-by: Tomonori Sakita <tomonori.sakita@sord.co.jp>
 Signed-off-by: Atsushi Nemoto <atsushi.nemoto@sord.co.jp>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/fsl_lpuart.c b/drivers/tty/serial/fsl_lpuart.c
-index 241a48e5052c..debdd1b9e01a 100644
+index 7d030c2e42ff..50b6746a8b5d 100644
 --- a/drivers/tty/serial/fsl_lpuart.c
 +++ b/drivers/tty/serial/fsl_lpuart.c
-@@ -1697,7 +1697,7 @@ lpuart32_set_termios(struct uart_port *port, struct ktermios *termios,
+@@ -1695,7 +1695,7 @@ lpuart32_set_termios(struct uart_port *port, struct ktermios *termios,
  	}
  
  	/* ask the core to calculate the divisor */

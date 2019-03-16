@@ -1,4 +1,4 @@
-From 90490ef7269906423a1c1b917fc24be8b1602658 Mon Sep 17 00:00:00 2001
+From da8999d40dda4cf3e843e648df6db4893b5afe3d Mon Sep 17 00:00:00 2001
 From: Bryan Whitehead <Bryan.Whitehead@microchip.com>
 Date: Tue, 26 Feb 2019 14:06:26 -0500
 Subject: [PATCH] lan743x: Fix TX Stall Issue
@@ -18,12 +18,13 @@ a multi descriptor transmission.
 Fixes: 23f0703c125b ("lan743x: Add main source files for new lan743x driver")
 Signed-off-by: Bryan Whitehead <Bryan.Whitehead@microchip.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/microchip/lan743x_main.c b/drivers/net/ethernet/microchip/lan743x_main.c
-index 310807ef328b..4d1b4a24907f 100644
+index 3874fea8ccf3..69fab2eb6320 100644
 --- a/drivers/net/ethernet/microchip/lan743x_main.c
 +++ b/drivers/net/ethernet/microchip/lan743x_main.c
-@@ -1400,7 +1400,8 @@ static int lan743x_tx_frame_start(struct lan743x_tx *tx,
+@@ -1347,7 +1347,8 @@ static int lan743x_tx_frame_start(struct lan743x_tx *tx,
  }
  
  static void lan743x_tx_frame_add_lso(struct lan743x_tx *tx,
@@ -33,7 +34,7 @@ index 310807ef328b..4d1b4a24907f 100644
  {
  	/* called only from within lan743x_tx_xmit_frame.
  	 * assuming tx->ring_lock has already been acquired.
-@@ -1410,6 +1411,10 @@ static void lan743x_tx_frame_add_lso(struct lan743x_tx *tx,
+@@ -1357,6 +1358,10 @@ static void lan743x_tx_frame_add_lso(struct lan743x_tx *tx,
  
  	/* wrap up previous descriptor */
  	tx->frame_data0 |= TX_DESC_DATA0_EXT_;
@@ -44,7 +45,7 @@ index 310807ef328b..4d1b4a24907f 100644
  	tx_descriptor = &tx->ring_cpu_ptr[tx->frame_tail];
  	tx_descriptor->data0 = tx->frame_data0;
  
-@@ -1514,8 +1519,11 @@ static void lan743x_tx_frame_end(struct lan743x_tx *tx,
+@@ -1460,8 +1465,11 @@ static void lan743x_tx_frame_end(struct lan743x_tx *tx,
  	u32 tx_tail_flags = 0;
  
  	/* wrap up previous descriptor */
@@ -58,7 +59,7 @@ index 310807ef328b..4d1b4a24907f 100644
  
  	tx_descriptor = &tx->ring_cpu_ptr[tx->frame_tail];
  	buffer_info = &tx->buffer_info[tx->frame_tail];
-@@ -1600,7 +1608,7 @@ static netdev_tx_t lan743x_tx_xmit_frame(struct lan743x_tx *tx,
+@@ -1534,7 +1542,7 @@ static netdev_tx_t lan743x_tx_xmit_frame(struct lan743x_tx *tx,
  	}
  
  	if (gso)

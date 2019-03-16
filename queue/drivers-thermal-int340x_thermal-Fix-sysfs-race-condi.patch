@@ -1,4 +1,4 @@
-From 2bd631e2ead1a5569eb8c4619547382a99e6684d Mon Sep 17 00:00:00 2001
+From cc6772f43f409b3dc52572ff28c2133051bacc5b Mon Sep 17 00:00:00 2001
 From: Aaron Hill <aa1ronham@gmail.com>
 Date: Mon, 24 Dec 2018 14:23:36 -0500
 Subject: [PATCH] drivers: thermal: int340x_thermal: Fix sysfs race condition
@@ -29,6 +29,7 @@ leading to a null pointer deference.
 
 Signed-off-by: Aaron Hill <aa1ronham@gmail.com>
 Signed-off-by: Zhang Rui <rui.zhang@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thermal/int340x_thermal/processor_thermal_device.c b/drivers/thermal/int340x_thermal/processor_thermal_device.c
 index 8e0f665cf06f..8e1cf4d789be 100644

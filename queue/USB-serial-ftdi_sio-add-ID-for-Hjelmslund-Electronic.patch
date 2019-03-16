@@ -1,4 +1,4 @@
-From 8d7fa3d4ea3f0ca69554215e87411494e6346fdc Mon Sep 17 00:00:00 2001
+From 022c3f30d6aae0e55c54bfa66e7d052879415a59 Mon Sep 17 00:00:00 2001
 From: Mans Rullgard <mans@mansr.com>
 Date: Thu, 14 Feb 2019 19:45:33 +0000
 Subject: [PATCH] USB: serial: ftdi_sio: add ID for Hjelmslund Electronics
@@ -11,12 +11,13 @@ This adds the USB ID of the Hjelmslund Electronics USB485 Iso stick.
 Signed-off-by: Mans Rullgard <mans@mansr.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/ftdi_sio.c b/drivers/usb/serial/ftdi_sio.c
-index 77ef4c481f3c..8f5b17471759 100644
+index b5cef322826f..1d8077e880a0 100644
 --- a/drivers/usb/serial/ftdi_sio.c
 +++ b/drivers/usb/serial/ftdi_sio.c
-@@ -1025,6 +1025,8 @@ static const struct usb_device_id id_table_combined[] = {
+@@ -1015,6 +1015,8 @@ static const struct usb_device_id id_table_combined[] = {
  	{ USB_DEVICE(CYPRESS_VID, CYPRESS_WICED_BT_USB_PID) },
  	{ USB_DEVICE(CYPRESS_VID, CYPRESS_WICED_WL_USB_PID) },
  	{ USB_DEVICE(AIRBUS_DS_VID, AIRBUS_DS_P8GR) },

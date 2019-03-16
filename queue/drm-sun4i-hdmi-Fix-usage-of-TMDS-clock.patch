@@ -1,4 +1,4 @@
-From 5e1bc251cebc84b41b8eb5d2434e54d939a85430 Mon Sep 17 00:00:00 2001
+From e2ab16101546d307f8e1437ba02019d335836933 Mon Sep 17 00:00:00 2001
 From: Priit Laes <priit.laes@paf.com>
 Date: Tue, 22 Jan 2019 09:32:32 +0200
 Subject: [PATCH] drm/sun4i: hdmi: Fix usage of TMDS clock
@@ -18,9 +18,10 @@ Signed-off-by: Priit Laes <priit.laes@paf.com>
 [Maxime: Moved the TMDS clock enable earlier]
 Signed-off-by: Maxime Ripard <maxime.ripard@bootlin.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190122073232.7240-1-plaes@plaes.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/sun4i/sun4i_hdmi_enc.c b/drivers/gpu/drm/sun4i/sun4i_hdmi_enc.c
-index 061d2e0d9011..416da5376701 100644
+index fa4bcd092eaf..7133f2decde9 100644
 --- a/drivers/gpu/drm/sun4i/sun4i_hdmi_enc.c
 +++ b/drivers/gpu/drm/sun4i/sun4i_hdmi_enc.c
 @@ -92,6 +92,8 @@ static void sun4i_hdmi_disable(struct drm_encoder *encoder)
