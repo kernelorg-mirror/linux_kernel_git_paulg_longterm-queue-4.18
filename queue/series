@@ -123,3 +123,5 @@ selftests-firmware-fix-verify_reqs-return-value.patch
 Bluetooth-Fix-locking-in-bt_accept_enqueue-for-BH-co.patch
 exec-Fix-mem-leak-in-kernel_read_file.patch
 scsi-core-reset-host-byte-in-DID_NEXUS_FAILURE-case.patch
+
+Linux-4.18.31.patch
