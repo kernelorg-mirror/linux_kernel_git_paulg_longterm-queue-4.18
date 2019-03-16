@@ -1,4 +1,4 @@
-From d01b1f96a82e5dd7841a1d39db3abfdaf95f70ab Mon Sep 17 00:00:00 2001
+From 473f22564e9a932637a112dfb934e23607821c33 Mon Sep 17 00:00:00 2001
 From: "Peter Zijlstra (Intel)" <peterz@infradead.org>
 Date: Tue, 5 Mar 2019 22:23:15 +0100
 Subject: [PATCH] perf/x86/intel: Make cpuc allocations consistent
@@ -12,10 +12,10 @@ Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 
 diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
-index b684f0294f35..e2b1447192a8 100644
+index c04a8813cff9..a41554350893 100644
 --- a/arch/x86/events/core.c
 +++ b/arch/x86/events/core.c
-@@ -1995,7 +1995,7 @@ static int x86_pmu_commit_txn(struct pmu *pmu)
+@@ -1970,7 +1970,7 @@ static int x86_pmu_commit_txn(struct pmu *pmu)
   */
  static void free_fake_cpuc(struct cpu_hw_events *cpuc)
  {
@@ -24,7 +24,7 @@ index b684f0294f35..e2b1447192a8 100644
  	kfree(cpuc);
  }
  
-@@ -2007,14 +2007,11 @@ static struct cpu_hw_events *allocate_fake_cpuc(void)
+@@ -1982,14 +1982,11 @@ static struct cpu_hw_events *allocate_fake_cpuc(void)
  	cpuc = kzalloc(sizeof(*cpuc), GFP_KERNEL);
  	if (!cpuc)
  		return ERR_PTR(-ENOMEM);
@@ -44,10 +44,10 @@ index b684f0294f35..e2b1447192a8 100644
  error:
  	free_fake_cpuc(cpuc);
 diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index 730978dff63f..dc39f2482a4f 100644
+index 49543abab34b..1e4632410055 100644
 --- a/arch/x86/events/intel/core.c
 +++ b/arch/x86/events/intel/core.c
-@@ -3398,7 +3398,7 @@ ssize_t intel_event_sysfs_show(char *page, u64 config)
+@@ -3277,7 +3277,7 @@ ssize_t intel_event_sysfs_show(char *page, u64 config)
  	return x86_event_sysfs_show(page, config, event);
  }
  
@@ -56,7 +56,7 @@ index 730978dff63f..dc39f2482a4f 100644
  {
  	struct intel_shared_regs *regs;
  	int i;
-@@ -3430,10 +3430,9 @@ static struct intel_excl_cntrs *allocate_excl_cntrs(int cpu)
+@@ -3309,10 +3309,9 @@ static struct intel_excl_cntrs *allocate_excl_cntrs(int cpu)
  	return c;
  }
  
@@ -69,7 +69,7 @@ index 730978dff63f..dc39f2482a4f 100644
  	if (x86_pmu.extra_regs || x86_pmu.lbr_sel_map) {
  		cpuc->shared_regs = allocate_shared_regs(cpu);
  		if (!cpuc->shared_regs)
-@@ -3443,7 +3442,7 @@ static int intel_pmu_cpu_prepare(int cpu)
+@@ -3322,7 +3321,7 @@ static int intel_pmu_cpu_prepare(int cpu)
  	if (x86_pmu.flags & PMU_FL_EXCL_CNTRS) {
  		size_t sz = X86_PMC_IDX_MAX * sizeof(struct event_constraint);
  
@@ -78,7 +78,7 @@ index 730978dff63f..dc39f2482a4f 100644
  		if (!cpuc->constraint_list)
  			goto err_shared_regs;
  
-@@ -3468,6 +3467,11 @@ static int intel_pmu_cpu_prepare(int cpu)
+@@ -3347,6 +3346,11 @@ static int intel_pmu_cpu_prepare(int cpu)
  	return -ENOMEM;
  }
  
@@ -90,7 +90,7 @@ index 730978dff63f..dc39f2482a4f 100644
  static void flip_smm_bit(void *data)
  {
  	unsigned long set = *(unsigned long *)data;
-@@ -3542,9 +3546,8 @@ static void intel_pmu_cpu_starting(int cpu)
+@@ -3418,9 +3422,8 @@ static void intel_pmu_cpu_starting(int cpu)
  	}
  }
  
@@ -101,8 +101,8 @@ index 730978dff63f..dc39f2482a4f 100644
  	struct intel_excl_cntrs *c;
  
  	c = cpuc->excl_cntrs;
-@@ -3565,9 +3568,8 @@ static void intel_pmu_cpu_dying(int cpu)
- 		disable_counter_freeze();
+@@ -3438,9 +3441,8 @@ static void intel_pmu_cpu_dying(int cpu)
+ 	fini_debug_store_on_cpu(cpu);
  }
  
 -static void intel_pmu_cpu_dead(int cpu)
@@ -112,7 +112,7 @@ index 730978dff63f..dc39f2482a4f 100644
  	struct intel_shared_regs *pc;
  
  	pc = cpuc->shared_regs;
-@@ -3577,7 +3579,12 @@ static void intel_pmu_cpu_dead(int cpu)
+@@ -3450,7 +3452,12 @@ static void intel_pmu_cpu_dead(int cpu)
  		cpuc->shared_regs = NULL;
  	}
  
@@ -126,7 +126,7 @@ index 730978dff63f..dc39f2482a4f 100644
  }
  
  static void intel_pmu_sched_task(struct perf_event_context *ctx,
-@@ -4715,7 +4722,7 @@ static __init int fixup_ht_bug(void)
+@@ -4510,7 +4517,7 @@ static __init int fixup_ht_bug(void)
  	hardlockup_detector_perf_restart();
  
  	for_each_online_cpu(c)
@@ -136,10 +136,10 @@ index 730978dff63f..dc39f2482a4f 100644
  	cpus_read_unlock();
  	pr_info("PMU erratum BJ122, BV98, HSD29 workaround disabled, HT off\n");
 diff --git a/arch/x86/events/perf_event.h b/arch/x86/events/perf_event.h
-index d46fd6754d92..964212b80abb 100644
+index 1f22ffd9a432..d37116fcab6a 100644
 --- a/arch/x86/events/perf_event.h
 +++ b/arch/x86/events/perf_event.h
-@@ -889,7 +889,8 @@ struct event_constraint *
+@@ -882,7 +882,8 @@ struct event_constraint *
  x86_get_event_constraints(struct cpu_hw_events *cpuc, int idx,
  			  struct perf_event *event);
  
@@ -149,7 +149,7 @@ index d46fd6754d92..964212b80abb 100644
  
  int intel_pmu_init(void);
  
-@@ -1025,9 +1026,13 @@ static inline int intel_pmu_init(void)
+@@ -1018,9 +1019,13 @@ static inline int intel_pmu_init(void)
  	return 0;
  }
  
