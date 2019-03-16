@@ -108,7 +108,6 @@ net-avoid-use-IPCB-in-cipso_v4_error.patch
 ipv4-Return-error-for-RTA_VIA-attribute.patch
 ipv6-Return-error-for-RTA_VIA-attribute.patch
 mpls-Return-error-for-RTA_GATEWAY-attribute.patch
-ipv4-Pass-original-device-to-ip_rcv_finish_core.patch
 x86-CPU-AMD-Set-the-CPB-bit-unconditionally-on-F17h.patch
 x86-boot-compressed-64-Do-not-read-legacy-ROM-on-EFI.patch
 tracing-Fix-event-filters-and-triggers-to-handle-neg.patch
