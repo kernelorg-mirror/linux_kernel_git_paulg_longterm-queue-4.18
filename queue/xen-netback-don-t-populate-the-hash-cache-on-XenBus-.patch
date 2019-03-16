@@ -1,4 +1,4 @@
-From a2288d4e355992d369c50c45d017a85f6061ff71 Mon Sep 17 00:00:00 2001
+From c568bfb989bc4c682bcc238453d7c106c0638ab5 Mon Sep 17 00:00:00 2001
 From: Igor Druzhinin <igor.druzhinin@citrix.com>
 Date: Thu, 28 Feb 2019 14:11:26 +0000
 Subject: [PATCH] xen-netback: don't populate the hash cache on XenBus
@@ -21,10 +21,10 @@ Reviewed-by: Paul Durrant <paul.durrant@citrix.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/xen-netback/hash.c b/drivers/net/xen-netback/hash.c
-index 0ccb021f1e78..10d580c3dea3 100644
+index 3b6fb5b3bdb2..6414cc6b9032 100644
 --- a/drivers/net/xen-netback/hash.c
 +++ b/drivers/net/xen-netback/hash.c
-@@ -454,6 +454,8 @@ void xenvif_init_hash(struct xenvif *vif)
+@@ -435,6 +435,8 @@ void xenvif_init_hash(struct xenvif *vif)
  	if (xenvif_hash_cache_size == 0)
  		return;
  
@@ -34,7 +34,7 @@ index 0ccb021f1e78..10d580c3dea3 100644
  	INIT_LIST_HEAD(&vif->hash.cache.list);
  }
 diff --git a/drivers/net/xen-netback/interface.c b/drivers/net/xen-netback/interface.c
-index 182d6770f102..6da12518e693 100644
+index 78ebe494fef0..3a63691deda5 100644
 --- a/drivers/net/xen-netback/interface.c
 +++ b/drivers/net/xen-netback/interface.c
 @@ -153,6 +153,13 @@ static u16 xenvif_select_queue(struct net_device *dev, struct sk_buff *skb,
@@ -50,7 +50,7 @@ index 182d6770f102..6da12518e693 100644
 +		return 0;
  
  	if (vif->hash.alg == XEN_NETIF_CTRL_HASH_ALGORITHM_NONE)
- 		return fallback(dev, skb, NULL) % dev->real_num_tx_queues;
+ 		return fallback(dev, skb) % dev->real_num_tx_queues;
 -- 
 2.7.4
 
