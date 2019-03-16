@@ -12,6 +12,10 @@ thermal-int340x_thermal-Fix-a-NULL-vs-IS_ERR-check.patch
 usb-dwc3-gadget-synchronize_irq-dwc-irq-in-suspend.patch
 usb-dwc3-gadget-Fix-the-uninitialized-link_state-whe.patch
 usb-gadget-Potential-NULL-dereference-on-allocation-.patch
+perf-x86-intel-Make-cpuc-allocations-consistent.patch
+perf-x86-intel-Generalize-dynamic-constraint-creatio.patch
+x86-Add-TSX-Force-Abort-CPUID-MSR.patch
+perf-x86-intel-Implement-support-for-TSX-Force-Abort.patch
 selftests-rtc-rtctest-fix-alarm-tests.patch
 selftests-rtc-rtctest-add-alarm-test-on-minute-bound.patch
 genirq-Make-sure-the-initial-affinity-is-not-empty.patch
