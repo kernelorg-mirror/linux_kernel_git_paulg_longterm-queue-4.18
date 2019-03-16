@@ -119,7 +119,6 @@ usb-xhci-Fix-for-Enabling-USB-ROLE-SWITCH-QUIRK-on-I.patch
 applicom-Fix-potential-Spectre-v1-vulnerabilities.patch
 MIPS-irq-Allocate-accurate-order-pages-for-irq-stack.patch
 xtensa-fix-get_wchan.patch
-USB-serial-cp210x-fix-GPIO-in-autosuspend.patch
 selftests-firmware-fix-verify_reqs-return-value.patch
 Bluetooth-Fix-locking-in-bt_accept_enqueue-for-BH-co.patch
 exec-Fix-mem-leak-in-kernel_read_file.patch
