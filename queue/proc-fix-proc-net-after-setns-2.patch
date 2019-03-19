@@ -1,4 +1,4 @@
-From 1fde6f21d90f8ba5da3cb9c54ca991ed72696c43 Mon Sep 17 00:00:00 2001
+From 009c40afb104f7a8eddb8eace56c8f5661b19d6c Mon Sep 17 00:00:00 2001
 From: Alexey Dobriyan <adobriyan@gmail.com>
 Date: Fri, 1 Feb 2019 14:20:01 -0800
 Subject: [PATCH] proc: fix /proc/net/* after setns(2)
@@ -25,7 +25,7 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/fs/proc/generic.c b/fs/proc/generic.c
-index 8ae109429a88..e39bac94dead 100644
+index bb1c1625b158..5ee78ffa628a 100644
 --- a/fs/proc/generic.c
 +++ b/fs/proc/generic.c
 @@ -256,7 +256,7 @@ struct dentry *proc_lookup_de(struct inode *dir, struct dentry *dentry,
@@ -47,7 +47,7 @@ index 8ae109429a88..e39bac94dead 100644
  	return ent;
  }
 diff --git a/fs/proc/internal.h b/fs/proc/internal.h
-index 5185d7f6a51e..95b14196f284 100644
+index da3dbfa09e79..67f8409bc1c0 100644
 --- a/fs/proc/internal.h
 +++ b/fs/proc/internal.h
 @@ -44,6 +44,7 @@ struct proc_dir_entry {
@@ -118,25 +118,23 @@ index d5e0fcb3439e..a7b12435519e 100644
  	p->single_show = show;
  	p->write = write;
 diff --git a/tools/testing/selftests/proc/.gitignore b/tools/testing/selftests/proc/.gitignore
-index 82121a81681f..29bac5ef9a93 100644
+index 74e5912e9f2e..08b7d46d2276 100644
 --- a/tools/testing/selftests/proc/.gitignore
 +++ b/tools/testing/selftests/proc/.gitignore
-@@ -10,4 +10,5 @@
+@@ -9,3 +9,4 @@
+ /proc-uptime-001
  /proc-uptime-002
  /read
- /self
 +/setns-dcache
- /thread-self
 diff --git a/tools/testing/selftests/proc/Makefile b/tools/testing/selftests/proc/Makefile
-index 1c12c34cf85d..434d033ee067 100644
+index db310eedc268..2a259b7f03eb 100644
 --- a/tools/testing/selftests/proc/Makefile
 +++ b/tools/testing/selftests/proc/Makefile
-@@ -14,6 +14,7 @@ TEST_GEN_PROGS += proc-uptime-001
+@@ -12,5 +12,6 @@ TEST_GEN_PROGS += proc-self-wchan
+ TEST_GEN_PROGS += proc-uptime-001
  TEST_GEN_PROGS += proc-uptime-002
  TEST_GEN_PROGS += read
- TEST_GEN_PROGS += self
 +TEST_GEN_PROGS += setns-dcache
- TEST_GEN_PROGS += thread-self
  
  include ../lib.mk
 diff --git a/tools/testing/selftests/proc/setns-dcache.c b/tools/testing/selftests/proc/setns-dcache.c
