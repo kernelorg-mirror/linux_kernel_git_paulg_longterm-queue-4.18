@@ -14,6 +14,7 @@ clk-ti-Fix-error-handling-in-ti_clk_parse_divider_da.patch
 clk-qcom-gcc-Use-active-only-source-for-CPUSS-clocks.patch
 xtensa-SMP-fix-ccount_timer_shutdown.patch
 riscv-Adjust-mmap-base-address-at-a-third-of-task-si.patch
+RDMA-ipoib-Fix-use-of-sizeof.patch
 IB-ipoib-Fix-for-use-after-free-in-ipoib_cm_tx_start.patch
 selftests-cpu-hotplug-fix-case-where-CPUs-offline-CP.patch
 xtensa-SMP-fix-secondary-CPU-initialization.patch
