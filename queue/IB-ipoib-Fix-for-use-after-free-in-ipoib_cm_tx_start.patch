@@ -1,4 +1,4 @@
-From 6ab4aba00f811a5265acc4d3eb1863bb3ca60562 Mon Sep 17 00:00:00 2001
+From 8c8969deb1d8c76a7002d1120639f7dc1085db1a Mon Sep 17 00:00:00 2001
 From: Feras Daoud <ferasda@mellanox.com>
 Date: Thu, 24 Jan 2019 14:33:19 +0200
 Subject: [PATCH] IB/ipoib: Fix for use-after-free in ipoib_cm_tx_start
@@ -104,22 +104,22 @@ Signed-off-by: Leon Romanovsky <leonro@mellanox.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
 
 diff --git a/drivers/infiniband/ulp/ipoib/ipoib.h b/drivers/infiniband/ulp/ipoib/ipoib.h
-index 1da119d901a9..73e808c1e6ad 100644
+index a50b062ed13e..0ec7d5a3aad1 100644
 --- a/drivers/infiniband/ulp/ipoib/ipoib.h
 +++ b/drivers/infiniband/ulp/ipoib/ipoib.h
-@@ -248,7 +248,6 @@ struct ipoib_cm_tx {
+@@ -250,7 +250,6 @@ struct ipoib_cm_tx {
  	struct list_head     list;
  	struct net_device   *dev;
  	struct ipoib_neigh  *neigh;
 -	struct ipoib_path   *path;
  	struct ipoib_tx_buf *tx_ring;
- 	unsigned int	     tx_head;
- 	unsigned int	     tx_tail;
+ 	unsigned	     tx_head;
+ 	unsigned	     tx_tail;
 diff --git a/drivers/infiniband/ulp/ipoib/ipoib_cm.c b/drivers/infiniband/ulp/ipoib/ipoib_cm.c
-index 0428e01e8f69..aa9dcfc36cd3 100644
+index e9a7a8bf09b2..3c2be3587bba 100644
 --- a/drivers/infiniband/ulp/ipoib/ipoib_cm.c
 +++ b/drivers/infiniband/ulp/ipoib/ipoib_cm.c
-@@ -1312,7 +1312,6 @@ struct ipoib_cm_tx *ipoib_cm_create_tx(struct net_device *dev, struct ipoib_path
+@@ -1313,7 +1313,6 @@ struct ipoib_cm_tx *ipoib_cm_create_tx(struct net_device *dev, struct ipoib_path
  
  	neigh->cm = tx;
  	tx->neigh = neigh;
@@ -127,7 +127,7 @@ index 0428e01e8f69..aa9dcfc36cd3 100644
  	tx->dev = dev;
  	list_add(&tx->list, &priv->cm.start_list);
  	set_bit(IPOIB_FLAG_INITIALIZED, &tx->flags);
-@@ -1371,7 +1370,7 @@ static void ipoib_cm_tx_start(struct work_struct *work)
+@@ -1372,7 +1371,7 @@ static void ipoib_cm_tx_start(struct work_struct *work)
  				neigh->daddr + QPN_AND_OPTIONS_OFFSET);
  			goto free_neigh;
  		}
