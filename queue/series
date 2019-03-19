@@ -129,10 +129,6 @@ staging-erofs-add-error-handling-for-xattr-submodule.patch
 cifs-allow-calling-SMB2_xxx_free-NULL.patch
 ath9k-Avoid-OF-no-EEPROM-quirks-without-qca-no-eepro.patch
 driver-core-Postpone-DMA-tear-down-until-after-devre.patch
-perf-x86-intel-Make-cpuc-allocations-consistent.patch
-perf-x86-intel-Generalize-dynamic-constraint-creatio.patch
-x86-Add-TSX-Force-Abort-CPUID-MSR.patch
-perf-x86-intel-Implement-support-for-TSX-Force-Abort.patch
 connector-fix-unsafe-usage-of-real_parent.patch
 gro_cells-make-sure-device-is-up-in-gro_cells_receiv.patch
 ipv4-route-fail-early-when-inet-dev-is-missing.patch
