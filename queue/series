@@ -106,7 +106,6 @@ fs-ratelimit-__find_get_block_slow-failure-message.patch
 qed-Fix-EQ-full-firmware-assert.patch
 qed-Consider-TX-tcs-while-deriving-the-max-num_queue.patch
 qede-Fix-system-crash-on-configuring-channels.patch
-blk-iolatency-fix-IO-hang-due-to-negative-inflight-c.patch
 Input-wacom_serial4-add-support-for-Wacom-ArtPad-II-.patch
 Input-elan_i2c-add-id-for-touchpad-found-in-Lenovo-s.patch
 iscsi_ibft-Fix-missing-break-in-switch-statement.patch
