@@ -158,7 +158,6 @@ ALSA-bebob-use-more-identical-mod_alias-for-Saffire-.patch
 ALSA-firewire-motu-fix-construction-of-PCM-frame-for.patch
 ALSA-hda-add-more-quirks-for-HP-Z2-G4-and-HP-Z240.patch
 ALSA-hda-realtek-Reduce-click-noise-on-Dell-Precisio.patch
-ALSA-hda-realtek-Enable-headset-MIC-of-Acer-TravelMa.patch
 perf-x86-intel-Fix-memory-corruption.patch
 perf-x86-intel-Make-dev_attr_allow_tsx_force_abort-s.patch
 It-s-wrong-to-add-len-to-sector_nr-in-raid10-reshape.patch
