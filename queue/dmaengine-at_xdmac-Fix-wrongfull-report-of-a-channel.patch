@@ -1,4 +1,4 @@
-From dc3f595b6617ebc0307e0ce151e8f2f2b2489b95 Mon Sep 17 00:00:00 2001
+From e6417c83d12b26d173b997b466a668a00376c4c2 Mon Sep 17 00:00:00 2001
 From: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>
 Date: Wed, 23 Jan 2019 16:33:47 +0000
 Subject: [PATCH] dmaengine: at_xdmac: Fix wrongfull report of a channel as in
@@ -31,7 +31,7 @@ Acked-by: Ludovic Desroches <ludovic.desroches@microchip.com>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 
 diff --git a/drivers/dma/at_xdmac.c b/drivers/dma/at_xdmac.c
-index 4e557684f792..fe69dccfa0c0 100644
+index 4bf72561667c..a75b95fac3bd 100644
 --- a/drivers/dma/at_xdmac.c
 +++ b/drivers/dma/at_xdmac.c
 @@ -203,6 +203,7 @@ struct at_xdmac_chan {
@@ -73,7 +73,7 @@ index 4e557684f792..fe69dccfa0c0 100644
 +		if (atchan->irq_status & AT_XDMAC_CIS_ROIS)
  			dev_err(chan2dev(&atchan->chan), "request overflow error!!!");
  
- 		spin_lock(&atchan->lock);
+ 		spin_lock_bh(&atchan->lock);
 @@ -1652,7 +1653,7 @@ static irqreturn_t at_xdmac_interrupt(int irq, void *dev_id)
  			atchan = &atxdmac->chan[i];
  			chan_imr = at_xdmac_chan_read(atchan, AT_XDMAC_CIM);
