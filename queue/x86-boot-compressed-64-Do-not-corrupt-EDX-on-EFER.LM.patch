@@ -23,6 +23,7 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Wei Huang <wei@redhat.com>
 Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/20190206115253.1907-1-kirill.shutemov@linux.intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/boot/compressed/head_64.S b/arch/x86/boot/compressed/head_64.S
 index f105ae8651c9..f62e347862cc 100644
