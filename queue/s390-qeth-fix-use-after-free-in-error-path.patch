@@ -1,4 +1,4 @@
-From afa0c5904ba16d59b0454f7ee4c807dae350f432 Mon Sep 17 00:00:00 2001
+From 6f81f98327ad986fb35c608238bb3b1e142c9bc5 Mon Sep 17 00:00:00 2001
 From: Julian Wiedmann <jwi@linux.ibm.com>
 Date: Mon, 4 Feb 2019 17:40:07 +0100
 Subject: [PATCH] s390/qeth: fix use-after-free in error path
@@ -18,11 +18,11 @@ Reviewed-by: Alexandra Winter <wintera@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/s390/net/qeth_core_main.c b/drivers/s390/net/qeth_core_main.c
-index ca62e7d3ee93..30679bfc8a1b 100644
+index 4bf76295acef..6b956e24dc37 100644
 --- a/drivers/s390/net/qeth_core_main.c
 +++ b/drivers/s390/net/qeth_core_main.c
-@@ -2395,11 +2395,12 @@ static int qeth_init_qdio_out_buf(struct qeth_qdio_out_q *q, int bidx)
- 	return 0;
+@@ -2508,11 +2508,12 @@ static int qeth_init_qdio_out_buf(struct qeth_qdio_out_q *q, int bidx)
+ 	return rc;
  }
  
 -static void qeth_free_qdio_out_buf(struct qeth_qdio_out_q *q)
@@ -35,7 +35,7 @@ index ca62e7d3ee93..30679bfc8a1b 100644
  	qdio_free_buffers(q->qdio_bufs, QDIO_MAX_BUFFERS_PER_Q);
  	kfree(q);
  }
-@@ -2473,10 +2474,8 @@ out_freeoutqbufs:
+@@ -2586,10 +2587,8 @@ static int qeth_alloc_qdio_buffers(struct qeth_card *card)
  		card->qdio.out_qs[i]->bufs[j] = NULL;
  	}
  out_freeoutq:
@@ -48,7 +48,7 @@ index ca62e7d3ee93..30679bfc8a1b 100644
  	kfree(card->qdio.out_qs);
  	card->qdio.out_qs = NULL;
  out_freepool:
-@@ -2509,10 +2508,8 @@ static void qeth_free_qdio_buffers(struct qeth_card *card)
+@@ -2622,10 +2621,8 @@ static void qeth_free_qdio_buffers(struct qeth_card *card)
  	qeth_free_buffer_pool(card);
  	/* free outbound qdio_qs */
  	if (card->qdio.out_qs) {
