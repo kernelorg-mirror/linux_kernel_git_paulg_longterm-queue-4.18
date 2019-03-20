@@ -1,4 +1,4 @@
-From 35a4f89cd4731ac6ec985cd29ddc1630903006b7 Mon Sep 17 00:00:00 2001
+From 3bc6153ae5af8245d8170d856ada736aa6a5b3a3 Mon Sep 17 00:00:00 2001
 From: Jan Kiszka <jan.kiszka@siemens.com>
 Date: Thu, 24 Jan 2019 09:28:59 +0100
 Subject: [PATCH] arm64: dts: zcu100-revC: Give wifi some time after power-on
@@ -22,11 +22,11 @@ Acked-by: Ulf Hansson <ulf.hansson@linaro.org>
 Signed-off-by: Michal Simek <michal.simek@xilinx.com>
 
 diff --git a/arch/arm64/boot/dts/xilinx/zynqmp-zcu100-revC.dts b/arch/arm64/boot/dts/xilinx/zynqmp-zcu100-revC.dts
-index 13a0a028df98..e5699d0d91e4 100644
+index 3e862a9faf26..243eb30cd788 100644
 --- a/arch/arm64/boot/dts/xilinx/zynqmp-zcu100-revC.dts
 +++ b/arch/arm64/boot/dts/xilinx/zynqmp-zcu100-revC.dts
-@@ -101,6 +101,7 @@
- 	sdio_pwrseq: sdio-pwrseq {
+@@ -109,6 +109,7 @@
+ 	sdio_pwrseq: sdio_pwrseq {
  		compatible = "mmc-pwrseq-simple";
  		reset-gpios = <&gpio 7 GPIO_ACTIVE_LOW>; /* WIFI_EN */
 +		post-power-on-delay-ms = <10>;
