@@ -750,7 +750,7 @@ index 000000000000..8ec76681605c
 +for i in 1 2; do
 +  ip netns exec ns0 ping -c 1 -q 10.0.$i.99 > /dev/null
 +  if [ $? -ne 0 ];then
-+  	echo "ERROR: Could not reach other namespace(s)" 1>&2
++	echo "ERROR: Could not reach other namespace(s)" 1>&2
 +	ret=1
 +  fi
 +
