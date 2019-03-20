@@ -1,4 +1,4 @@
-From c2780c1a3fb724560b1d44f7976e0de17bf153c7 Mon Sep 17 00:00:00 2001
+From cd7fe811a8a783be950b114e300dd308e1720800 Mon Sep 17 00:00:00 2001
 From: Julian Wiedmann <jwi@linux.ibm.com>
 Date: Mon, 4 Feb 2019 17:40:08 +0100
 Subject: [PATCH] s390/qeth: cancel close_dev work before removing a card
@@ -15,7 +15,7 @@ Signed-off-by: Julian Wiedmann <jwi@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/s390/net/qeth_core.h b/drivers/s390/net/qeth_core.h
-index 0ee026947f20..1cf45ace0dd0 100644
+index a246a618f9a4..6af09e9b918f 100644
 --- a/drivers/s390/net/qeth_core.h
 +++ b/drivers/s390/net/qeth_core.h
 @@ -22,6 +22,7 @@
@@ -27,30 +27,29 @@ index 0ee026947f20..1cf45ace0dd0 100644
  #include <net/ipv6.h>
  #include <net/if_inet6.h>
 diff --git a/drivers/s390/net/qeth_l2_main.c b/drivers/s390/net/qeth_l2_main.c
-index f108d4b44605..9fec0117fc00 100644
+index 3bef60ae0480..95d108ee00d0 100644
 --- a/drivers/s390/net/qeth_l2_main.c
 +++ b/drivers/s390/net/qeth_l2_main.c
-@@ -801,6 +801,8 @@ static void qeth_l2_remove_device(struct ccwgroup_device *cgdev)
- 
+@@ -907,6 +907,7 @@ static void qeth_l2_remove_device(struct ccwgroup_device *cgdev)
  	if (cgdev->state == CCWGROUP_ONLINE)
  		qeth_l2_set_offline(cgdev);
-+
+ 
 +	cancel_work_sync(&card->close_dev_work);
- 	if (qeth_netdev_is_registered(card->dev))
+ 	if (card->dev) {
  		unregister_netdev(card->dev);
- }
+ 		free_netdev(card->dev);
 diff --git a/drivers/s390/net/qeth_l3_main.c b/drivers/s390/net/qeth_l3_main.c
-index 42a7cdc59b76..5e810561cb12 100644
+index b1d405aae461..794f72393ee0 100644
 --- a/drivers/s390/net/qeth_l3_main.c
 +++ b/drivers/s390/net/qeth_l3_main.c
-@@ -2338,6 +2338,7 @@ static void qeth_l3_remove_device(struct ccwgroup_device *cgdev)
+@@ -2584,6 +2584,7 @@ static void qeth_l3_remove_device(struct ccwgroup_device *cgdev)
  	if (cgdev->state == CCWGROUP_ONLINE)
  		qeth_l3_set_offline(cgdev);
  
 +	cancel_work_sync(&card->close_dev_work);
- 	if (qeth_netdev_is_registered(card->dev))
+ 	if (card->dev) {
  		unregister_netdev(card->dev);
- 	qeth_l3_clear_ip_htable(card, 0);
+ 		free_netdev(card->dev);
 -- 
 2.7.4
 
