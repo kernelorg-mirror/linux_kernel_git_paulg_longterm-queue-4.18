@@ -162,3 +162,5 @@ perf-x86-intel-Fix-memory-corruption.patch
 perf-x86-intel-Make-dev_attr_allow_tsx_force_abort-s.patch
 It-s-wrong-to-add-len-to-sector_nr-in-raid10-reshape.patch
 i40e-report-correct-statistics-when-XDP-is-enabled.patch
+
+Linux-4.18.32.patch
