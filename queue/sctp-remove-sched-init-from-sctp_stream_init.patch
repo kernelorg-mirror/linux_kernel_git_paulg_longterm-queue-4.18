@@ -1,4 +1,4 @@
-From 2e990dfd13974d9eae493006f42ffb48707970ef Mon Sep 17 00:00:00 2001
+From a201f65012f7944f12699296726b97d8ef38441b Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Fri, 8 Mar 2019 15:49:16 +0800
 Subject: [PATCH] sctp: remove sched init from sctp_stream_init
@@ -28,12 +28,12 @@ Acked-by: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/sctp/stream.c b/net/sctp/stream.c
-index 2936ed17bf9e..3b47457862cc 100644
+index 4d403134db0f..0a140d98ebd3 100644
 --- a/net/sctp/stream.c
 +++ b/net/sctp/stream.c
-@@ -230,8 +230,6 @@ int sctp_stream_init(struct sctp_stream *stream, __u16 outcnt, __u16 incnt,
+@@ -164,8 +164,6 @@ int sctp_stream_init(struct sctp_stream *stream, __u16 outcnt, __u16 incnt,
  	for (i = 0; i < stream->outcnt; i++)
- 		SCTP_SO(stream, i)->state = SCTP_STREAM_OPEN;
+ 		stream->out[i].state = SCTP_STREAM_OPEN;
  
 -	sched->init(stream);
 -
