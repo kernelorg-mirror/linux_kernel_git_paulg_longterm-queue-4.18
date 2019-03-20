@@ -121,7 +121,6 @@ netfilter-xt_TEE-fix-wrong-interface-selection.patch
 netfilter-xt_TEE-add-missing-code-to-get-interface-i.patch
 gfs2-Fix-missed-wakeups-in-find_insert_glock.patch
 ath9k-Avoid-OF-no-EEPROM-quirks-without-qca-no-eepro.patch
-driver-core-Postpone-DMA-tear-down-until-after-devre.patch
 connector-fix-unsafe-usage-of-real_parent.patch
 gro_cells-make-sure-device-is-up-in-gro_cells_receiv.patch
 ipv4-route-fail-early-when-inet-dev-is-missing.patch
