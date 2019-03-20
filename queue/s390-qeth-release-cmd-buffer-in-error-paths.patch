@@ -1,4 +1,4 @@
-From 5065b2dd3e5f9247a6c9d67974bc0472bf561b9d Mon Sep 17 00:00:00 2001
+From feabab968a0e62071d49c2c1f3377ab811684198 Mon Sep 17 00:00:00 2001
 From: Julian Wiedmann <jwi@linux.ibm.com>
 Date: Mon, 4 Feb 2019 17:40:06 +0100
 Subject: [PATCH] s390/qeth: release cmd buffer in error paths
@@ -13,19 +13,19 @@ Signed-off-by: Julian Wiedmann <jwi@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/s390/net/qeth_core_main.c b/drivers/s390/net/qeth_core_main.c
-index e63e03143ca7..ca62e7d3ee93 100644
+index 02e09fde01f0..4bf76295acef 100644
 --- a/drivers/s390/net/qeth_core_main.c
 +++ b/drivers/s390/net/qeth_core_main.c
-@@ -566,6 +566,7 @@ static int __qeth_issue_next_read(struct qeth_card *card)
- 		QETH_DBF_MESSAGE(2, "error %i on device %x when starting next read ccw!\n",
- 				 rc, CARD_DEVID(card));
- 		atomic_set(&channel->irq_pending, 0);
+@@ -559,6 +559,7 @@ static int __qeth_issue_next_read(struct qeth_card *card)
+ 		QETH_DBF_MESSAGE(2, "%s error in starting next read ccw! "
+ 			"rc=%i\n", dev_name(&card->gdev->dev), rc);
+ 		atomic_set(&card->read.irq_pending, 0);
 +		qeth_release_buffer(channel, iob);
  		card->read_or_write_problem = 1;
  		qeth_schedule_recovery(card);
  		wake_up(&card->wait_q);
-@@ -1127,6 +1128,8 @@ static void qeth_irq(struct ccw_device *cdev, unsigned long intparm,
- 		rc = qeth_get_problem(card, cdev, irb);
+@@ -1187,6 +1188,8 @@ static void qeth_irq(struct ccw_device *cdev, unsigned long intparm,
+ 		rc = qeth_get_problem(cdev, irb);
  		if (rc) {
  			card->read_or_write_problem = 1;
 +			if (iob)
@@ -33,7 +33,7 @@ index e63e03143ca7..ca62e7d3ee93 100644
  			qeth_clear_ipacmd_list(card);
  			qeth_schedule_recovery(card);
  			goto out;
-@@ -1809,6 +1812,7 @@ static int qeth_idx_activate_get_answer(struct qeth_card *card,
+@@ -1883,6 +1886,7 @@ static int qeth_idx_activate_get_answer(struct qeth_channel *channel,
  		QETH_DBF_MESSAGE(2, "Error2 in activating channel rc=%d\n", rc);
  		QETH_DBF_TEXT_(SETUP, 2, "2err%d", rc);
  		atomic_set(&channel->irq_pending, 0);
@@ -41,7 +41,7 @@ index e63e03143ca7..ca62e7d3ee93 100644
  		wake_up(&card->wait_q);
  		return rc;
  	}
-@@ -1878,6 +1882,7 @@ static int qeth_idx_activate_channel(struct qeth_card *card,
+@@ -1955,6 +1959,7 @@ static int qeth_idx_activate_channel(struct qeth_channel *channel,
  			rc);
  		QETH_DBF_TEXT_(SETUP, 2, "1err%d", rc);
  		atomic_set(&channel->irq_pending, 0);
@@ -49,7 +49,7 @@ index e63e03143ca7..ca62e7d3ee93 100644
  		wake_up(&card->wait_q);
  		return rc;
  	}
-@@ -2058,6 +2063,7 @@ int qeth_send_control_data(struct qeth_card *card, int len,
+@@ -2141,6 +2146,7 @@ int qeth_send_control_data(struct qeth_card *card, int len,
  	}
  	reply = qeth_alloc_reply(card);
  	if (!reply) {
