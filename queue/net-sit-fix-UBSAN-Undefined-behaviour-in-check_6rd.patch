@@ -1,4 +1,4 @@
-From a843dc4ebaecd15fca1f4d35a97210f72ea1473b Mon Sep 17 00:00:00 2001
+From f8be2355839b1fbfffd3d6e1f2df3879c51dd7bc Mon Sep 17 00:00:00 2001
 From: Miaohe Lin <linmiaohe@huawei.com>
 Date: Mon, 11 Mar 2019 16:29:32 +0800
 Subject: [PATCH] net: sit: fix UBSAN Undefined behaviour in check_6rd
@@ -48,9 +48,10 @@ entry_SYSCALL_64_after_hwframe+0x49/0xbe
 
 Signed-off-by: linmiaohe <linmiaohe@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/sit.c b/net/ipv6/sit.c
-index 09e440e8dfae..07e21a82ce4c 100644
+index 868d7da7a0cb..de9aa5cb295c 100644
 --- a/net/ipv6/sit.c
 +++ b/net/ipv6/sit.c
 @@ -778,8 +778,9 @@ static bool check_6rd(struct ip_tunnel *tunnel, const struct in6_addr *v6dst,

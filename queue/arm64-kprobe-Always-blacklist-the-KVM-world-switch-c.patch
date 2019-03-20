@@ -1,4 +1,4 @@
-From f2b3d8566d81deaca31f4e3163def0bea7746e11 Mon Sep 17 00:00:00 2001
+From 280be45229bb344c2a9a4b55ab08ee5cc24b3557 Mon Sep 17 00:00:00 2001
 From: James Morse <james.morse@arm.com>
 Date: Thu, 24 Jan 2019 16:32:55 +0000
 Subject: [PATCH] arm64: kprobe: Always blacklist the KVM world-switch code
@@ -25,12 +25,13 @@ Reviewed-by: Christoffer Dall <christoffer.dall@arm.com>
 Signed-off-by: James Morse <james.morse@arm.com>
 Acked-by: Masami Hiramatsu <mhiramat@kernel.org>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/probes/kprobes.c b/arch/arm64/kernel/probes/kprobes.c
-index 2a5b338b2542..f17afb99890c 100644
+index 0417c929d21a..7d8c33279e9f 100644
 --- a/arch/arm64/kernel/probes/kprobes.c
 +++ b/arch/arm64/kernel/probes/kprobes.c
-@@ -478,13 +478,13 @@ bool arch_within_kprobe_blacklist(unsigned long addr)
+@@ -554,13 +554,13 @@ bool arch_within_kprobe_blacklist(unsigned long addr)
  	    addr < (unsigned long)__entry_text_end) ||
  	    (addr >= (unsigned long)__idmap_text_start &&
  	    addr < (unsigned long)__idmap_text_end) ||

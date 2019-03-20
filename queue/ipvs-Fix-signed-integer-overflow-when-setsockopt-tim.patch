@@ -1,4 +1,4 @@
-From 53ab60baa1ac4f20b080a22c13b77b6373922fd7 Mon Sep 17 00:00:00 2001
+From 1af06343ab908348f09a547654615399b596bf29 Mon Sep 17 00:00:00 2001
 From: ZhangXiaoxu <zhangxiaoxu5@huawei.com>
 Date: Thu, 10 Jan 2019 16:39:06 +0800
 Subject: [PATCH] ipvs: Fix signed integer overflow when setsockopt timeout
@@ -58,9 +58,10 @@ Return -EINVAL if the timeout value is negative or max than 'INT_MAX / HZ'.
 Signed-off-by: ZhangXiaoxu <zhangxiaoxu5@huawei.com>
 Acked-by: Simon Horman <horms@verge.net.au>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/ipvs/ip_vs_ctl.c b/net/netfilter/ipvs/ip_vs_ctl.c
-index 432141f04af3..7d6318664eb2 100644
+index a7a984d307a1..aa2cbcb94333 100644
 --- a/net/netfilter/ipvs/ip_vs_ctl.c
 +++ b/net/netfilter/ipvs/ip_vs_ctl.c
 @@ -2221,6 +2221,18 @@ static int ip_vs_set_timeout(struct netns_ipvs *ipvs, struct ip_vs_timeout_user

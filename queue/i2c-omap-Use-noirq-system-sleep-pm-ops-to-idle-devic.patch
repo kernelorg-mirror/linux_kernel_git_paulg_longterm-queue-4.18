@@ -1,4 +1,4 @@
-From c6e2bd956936d925748581e4d0294f10f1d92f2c Mon Sep 17 00:00:00 2001
+From f50273c11669ee2d6a2e775fa4f6fd9712650b8d Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Thu, 10 Jan 2019 07:59:16 -0800
 Subject: [PATCH] i2c: omap: Use noirq system sleep pm ops to idle device for
@@ -36,12 +36,13 @@ Reported-by: Keerthy <j-keerthy@ti.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
 Acked-by: Vignesh R <vigneshr@ti.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-index b1086bfb0465..cd9c65f3d404 100644
+index 65d06a819307..2ac86096ddd9 100644
 --- a/drivers/i2c/busses/i2c-omap.c
 +++ b/drivers/i2c/busses/i2c-omap.c
-@@ -1500,8 +1500,7 @@ static int omap_i2c_remove(struct platform_device *pdev)
+@@ -1498,8 +1498,7 @@ static int omap_i2c_remove(struct platform_device *pdev)
  	return 0;
  }
  
@@ -51,7 +52,7 @@ index b1086bfb0465..cd9c65f3d404 100644
  {
  	struct omap_i2c_dev *omap = dev_get_drvdata(dev);
  
-@@ -1527,7 +1526,7 @@ static int omap_i2c_runtime_suspend(struct device *dev)
+@@ -1525,7 +1524,7 @@ static int omap_i2c_runtime_suspend(struct device *dev)
  	return 0;
  }
  
@@ -60,7 +61,7 @@ index b1086bfb0465..cd9c65f3d404 100644
  {
  	struct omap_i2c_dev *omap = dev_get_drvdata(dev);
  
-@@ -1542,20 +1541,18 @@ static int omap_i2c_runtime_resume(struct device *dev)
+@@ -1540,20 +1539,18 @@ static int omap_i2c_runtime_resume(struct device *dev)
  }
  
  static const struct dev_pm_ops omap_i2c_pm_ops = {

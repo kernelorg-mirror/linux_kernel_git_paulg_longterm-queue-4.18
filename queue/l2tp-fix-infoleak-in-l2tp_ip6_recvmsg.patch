@@ -1,4 +1,4 @@
-From 163d1c3d6f17556ed3c340d3789ea93be95d6c28 Mon Sep 17 00:00:00 2001
+From 380b74e32b0ff79eec39e78bb3ed9c1be827a0a1 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Tue, 12 Mar 2019 06:50:11 -0700
 Subject: [PATCH] l2tp: fix infoleak in l2tp_ip6_recvmsg()
@@ -54,12 +54,13 @@ Fixes: a32e0eec7042 ("l2tp: introduce L2TPv3 IP encapsulation support for IPv6")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/l2tp/l2tp_ip6.c b/net/l2tp/l2tp_ip6.c
-index 0ae6899edac0..37a69df17cab 100644
+index 9ce58f67e816..4b16a9276934 100644
 --- a/net/l2tp/l2tp_ip6.c
 +++ b/net/l2tp/l2tp_ip6.c
-@@ -674,9 +674,6 @@ static int l2tp_ip6_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
+@@ -679,9 +679,6 @@ static int l2tp_ip6_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
  	if (flags & MSG_OOB)
  		goto out;
  
@@ -69,7 +70,7 @@ index 0ae6899edac0..37a69df17cab 100644
  	if (flags & MSG_ERRQUEUE)
  		return ipv6_recv_error(sk, msg, len, addr_len);
  
-@@ -706,6 +703,7 @@ static int l2tp_ip6_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
+@@ -711,6 +708,7 @@ static int l2tp_ip6_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
  		lsa->l2tp_conn_id = 0;
  		if (ipv6_addr_type(&lsa->l2tp_addr) & IPV6_ADDR_LINKLOCAL)
  			lsa->l2tp_scope_id = inet6_iif(skb);

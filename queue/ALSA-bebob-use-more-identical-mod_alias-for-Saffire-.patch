@@ -1,4 +1,4 @@
-From 7dc661bd8d3261053b69e4e2d0050cd1ee540fc1 Mon Sep 17 00:00:00 2001
+From ae81cec06937a88bf7c2cdfd8f76dbe23222b5db Mon Sep 17 00:00:00 2001
 From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Date: Tue, 26 Feb 2019 13:38:16 +0900
 Subject: [PATCH] ALSA: bebob: use more identical mod_alias for Saffire Pro 10
@@ -148,12 +148,13 @@ Cc: <stable@vger.kernel.org> # v3.16+
 Fixes: 25784ec2d034 ("ALSA: bebob: Add support for Focusrite Saffire/SaffirePro series")
 Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/firewire/bebob/bebob.c b/sound/firewire/bebob/bebob.c
-index d91874275d2c..5b46e8dcc2dd 100644
+index de4af8a41ff0..5636e89ce5c7 100644
 --- a/sound/firewire/bebob/bebob.c
 +++ b/sound/firewire/bebob/bebob.c
-@@ -448,7 +448,19 @@ static const struct ieee1394_device_id bebob_id_table[] = {
+@@ -474,7 +474,19 @@ static const struct ieee1394_device_id bebob_id_table[] = {
  	/* Focusrite, SaffirePro 26 I/O */
  	SND_BEBOB_DEV_ENTRY(VEN_FOCUSRITE, 0x00000003, &saffirepro_26_spec),
  	/* Focusrite, SaffirePro 10 I/O */

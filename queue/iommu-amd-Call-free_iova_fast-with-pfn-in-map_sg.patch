@@ -1,4 +1,4 @@
-From 51d8838d66d3249508940d8f59b07701f2129723 Mon Sep 17 00:00:00 2001
+From 5e58acd3ebb4dc3694d2608639b69ea9266a0be9 Mon Sep 17 00:00:00 2001
 From: Jerry Snitselaar <jsnitsel@redhat.com>
 Date: Thu, 17 Jan 2019 12:29:02 -0700
 Subject: [PATCH] iommu/amd: Call free_iova_fast with pfn in map_sg
@@ -15,12 +15,13 @@ Cc: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
 Signed-off-by: Jerry Snitselaar <jsnitsel@redhat.com>
 Fixes: 80187fd39dcb ("iommu/amd: Optimize map_sg and unmap_sg")
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/amd_iommu.c b/drivers/iommu/amd_iommu.c
-index 87ba23a75b38..418df8ff3e50 100644
+index a541e4adf8cd..0c045516196e 100644
 --- a/drivers/iommu/amd_iommu.c
 +++ b/drivers/iommu/amd_iommu.c
-@@ -2623,7 +2623,7 @@ out_unmap:
+@@ -2571,7 +2571,7 @@ static int map_sg(struct device *dev, struct scatterlist *sglist,
  	}
  
  out_free_iova:

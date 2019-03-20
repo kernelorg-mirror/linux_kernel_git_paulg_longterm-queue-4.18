@@ -1,4 +1,4 @@
-From c07d27927f2f2e96fcd27bb9fb330c9ea65612d0 Mon Sep 17 00:00:00 2001
+From 788f26e71c119c9d70b3f3a311754e064e9ab729 Mon Sep 17 00:00:00 2001
 From: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Date: Tue, 12 Mar 2019 17:05:48 +0200
 Subject: [PATCH] net/mlx4_core: Fix locking in SRIOV mode when switching
@@ -26,9 +26,10 @@ Fixes: a7e1f04905e5 ("net/mlx4_core: Fix deadlock when switching between polling
 Signed-off-by: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/cmd.c b/drivers/net/ethernet/mellanox/mlx4/cmd.c
-index 44081acd48fb..a5d5d6fc1da0 100644
+index 24143ee05427..857588e2488d 100644
 --- a/drivers/net/ethernet/mellanox/mlx4/cmd.c
 +++ b/drivers/net/ethernet/mellanox/mlx4/cmd.c
 @@ -2645,6 +2645,8 @@ int mlx4_cmd_use_events(struct mlx4_dev *dev)

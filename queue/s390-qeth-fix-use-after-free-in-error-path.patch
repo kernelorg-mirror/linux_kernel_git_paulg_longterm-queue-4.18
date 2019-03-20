@@ -1,4 +1,4 @@
-From 6f81f98327ad986fb35c608238bb3b1e142c9bc5 Mon Sep 17 00:00:00 2001
+From c1c425943d791f85ab53f80fd0fe21e94b58d89d Mon Sep 17 00:00:00 2001
 From: Julian Wiedmann <jwi@linux.ibm.com>
 Date: Mon, 4 Feb 2019 17:40:07 +0100
 Subject: [PATCH] s390/qeth: fix use-after-free in error path
@@ -16,6 +16,7 @@ Fixes: 0da9581ddb0f ("qeth: exploit asynchronous delivery of storage blocks")
 Signed-off-by: Julian Wiedmann <jwi@linux.ibm.com>
 Reviewed-by: Alexandra Winter <wintera@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/net/qeth_core_main.c b/drivers/s390/net/qeth_core_main.c
 index 4bf76295acef..6b956e24dc37 100644

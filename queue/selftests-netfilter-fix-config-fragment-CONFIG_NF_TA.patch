@@ -1,4 +1,4 @@
-From 952b72f89ae23b316da8c1021b18d0c388ad6cc4 Mon Sep 17 00:00:00 2001
+From 9b0463a61f678433c7f2bee8a9d2ba3181afb23a Mon Sep 17 00:00:00 2001
 From: Naresh Kamboju <naresh.kamboju@linaro.org>
 Date: Tue, 29 Jan 2019 06:28:35 +0000
 Subject: [PATCH] selftests: netfilter: fix config fragment
@@ -12,6 +12,7 @@ NF_TABLES_INET=y and this patch correct it as CONFIG_NF_TABLES_INET=y
 Signed-off-by: Naresh Kamboju <naresh.kamboju@linaro.org>
 Acked-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/netfilter/config b/tools/testing/selftests/netfilter/config
 index 1017313e41a8..59caa8f71cd8 100644

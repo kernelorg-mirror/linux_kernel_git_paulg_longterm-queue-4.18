@@ -1,4 +1,4 @@
-From c9e4576743eeda8d24dedc164d65b78877f9a98c Mon Sep 17 00:00:00 2001
+From d82110a90d1889c8d7b26611d8a6b66ed84c94b5 Mon Sep 17 00:00:00 2001
 From: Yafang Shao <laoar.shao@gmail.com>
 Date: Wed, 23 Jan 2019 12:37:19 +0800
 Subject: [PATCH] bpf: sock recvbuff must be limited by rmem_max in
@@ -14,12 +14,13 @@ Signed-off-by: Yafang Shao <laoar.shao@gmail.com>
 Acked-by: Martin KaFai Lau <kafai@fb.com>
 Acked-by: Lawrence Brakmo <brakmo@fb.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/filter.c b/net/core/filter.c
-index 7559d6835ecb..7a54dc11ac2d 100644
+index 0f7d41899230..6ad4d76fd688 100644
 --- a/net/core/filter.c
 +++ b/net/core/filter.c
-@@ -4112,10 +4112,12 @@ BPF_CALL_5(bpf_setsockopt, struct bpf_sock_ops_kern *, bpf_sock,
+@@ -3857,10 +3857,12 @@ BPF_CALL_5(bpf_setsockopt, struct bpf_sock_ops_kern *, bpf_sock,
  		/* Only some socketops are supported */
  		switch (optname) {
  		case SO_RCVBUF:

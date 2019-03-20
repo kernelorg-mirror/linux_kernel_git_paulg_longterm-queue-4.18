@@ -1,4 +1,4 @@
-From 4fe8713b873fc881284722ce4ac47995de7cf62c Mon Sep 17 00:00:00 2001
+From 91f0cb09f8795052e06663ce3bc9e0481bf9401a Mon Sep 17 00:00:00 2001
 From: Max Filippov <jcmvbkbc@gmail.com>
 Date: Mon, 29 Jan 2018 09:09:41 -0800
 Subject: [PATCH] xtensa: SMP: fix ccount_timer_shutdown
@@ -32,6 +32,7 @@ This is safe because the ccount timer IRQ is per-CPU, and once IRQ is
 masked the ISR will not be called.
 
 Signed-off-by: Max Filippov <jcmvbkbc@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/xtensa/kernel/time.c b/arch/xtensa/kernel/time.c
 index fd524a54d2ab..378186b5eb40 100644

@@ -1,4 +1,4 @@
-From dd9ee3444014e8f28c0eefc9fffc9ac9c5248c12 Mon Sep 17 00:00:00 2001
+From 57601ec54944d00b3718baa5c5ccaaa979d30b49 Mon Sep 17 00:00:00 2001
 From: Su Yanjun <suyj.fnst@cn.fujitsu.com>
 Date: Sun, 6 Jan 2019 21:31:20 -0500
 Subject: [PATCH] vti4: Fix a ipip packet processing bug in 'IPCOMP' virtual
@@ -21,12 +21,13 @@ This patch adds compatible support for the ipip process in ipcomp virtual tunnel
 
 Signed-off-by: Su Yanjun <suyj.fnst@cn.fujitsu.com>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_vti.c b/net/ipv4/ip_vti.c
-index d7b43e700023..68a21bf75dd0 100644
+index 7f56944b020f..40a7cd56e008 100644
 --- a/net/ipv4/ip_vti.c
 +++ b/net/ipv4/ip_vti.c
-@@ -74,6 +74,33 @@ drop:
+@@ -74,6 +74,33 @@ static int vti_input(struct sk_buff *skb, int nexthdr, __be32 spi,
  	return 0;
  }
  

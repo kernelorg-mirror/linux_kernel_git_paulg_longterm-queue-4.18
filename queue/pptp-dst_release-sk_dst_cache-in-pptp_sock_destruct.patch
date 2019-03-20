@@ -1,4 +1,4 @@
-From 9417d81f4f8adfe20a12dd1fadf73a618cbd945d Mon Sep 17 00:00:00 2001
+From 558626bbbe7e7cbd3239ad8a75968db308955c18 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Wed, 13 Mar 2019 17:00:48 +0800
 Subject: [PATCH] pptp: dst_release sk_dst_cache in pptp_sock_destruct
@@ -27,12 +27,13 @@ Fixes: 00959ade36ac ("PPTP: PPP over IPv4 (Point-to-Point Tunneling Protocol)")
 Reported-by: Xiumei Mu <xmu@redhat.com>
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ppp/pptp.c b/drivers/net/ppp/pptp.c
-index 8f09edd811e9..50c60550f295 100644
+index 67ffe74747a1..7321a4eca235 100644
 --- a/drivers/net/ppp/pptp.c
 +++ b/drivers/net/ppp/pptp.c
-@@ -532,6 +532,7 @@ static void pptp_sock_destruct(struct sock *sk)
+@@ -537,6 +537,7 @@ static void pptp_sock_destruct(struct sock *sk)
  		pppox_unbind_sock(sk);
  	}
  	skb_queue_purge(&sk->sk_receive_queue);

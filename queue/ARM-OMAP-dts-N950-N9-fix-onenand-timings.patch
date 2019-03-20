@@ -1,4 +1,4 @@
-From 8443e4843e1c2594bf5664e1d993a1be71d1befb Mon Sep 17 00:00:00 2001
+From 48e61bbb5764cb5fc72b4a39eb39c0009c0bf04a Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@iki.fi>
 Date: Sun, 23 Dec 2018 20:24:13 +0200
 Subject: [PATCH] ARM: OMAP: dts: N950/N9: fix onenand timings
@@ -14,6 +14,7 @@ to be working on both Nokia N950 and N9.
 Fixes: a758f50f10cf ("mtd: onenand: omap2: Configure driver from DT")
 Signed-off-by: Aaro Koskinen <aaro.koskinen@iki.fi>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/omap3-n950-n9.dtsi b/arch/arm/boot/dts/omap3-n950-n9.dtsi
 index 0d9b85317529..e142e6c70a59 100644

@@ -1,4 +1,4 @@
-From d58bf90a32a33becec78c3034e781735049fcd25 Mon Sep 17 00:00:00 2001
+From 88c77ec1f9c0372afee8dd9e26edff040b2837c7 Mon Sep 17 00:00:00 2001
 From: Sinan Kaya <okaya@kernel.org>
 Date: Thu, 24 Jan 2019 19:31:00 +0000
 Subject: [PATCH] platform/x86: Fix unmet dependency warning for ACPI_CMPC
@@ -21,12 +21,13 @@ WARNING: unmet direct dependencies detected for BACKLIGHT_CLASS_DEVICE
 Signed-off-by: Sinan Kaya <okaya@kernel.org>
 Acked-by: Andy Shevchenko <andy.shevchenko@gmail.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 5e2109c54c7c..11810591840d 100644
+index ac4d48830415..2ec04c25ca35 100644
 --- a/drivers/platform/x86/Kconfig
 +++ b/drivers/platform/x86/Kconfig
-@@ -905,6 +905,7 @@ config TOSHIBA_WMI
+@@ -856,6 +856,7 @@ config TOSHIBA_WMI
  config ACPI_CMPC
  	tristate "CMPC Laptop Extras"
  	depends on ACPI && INPUT

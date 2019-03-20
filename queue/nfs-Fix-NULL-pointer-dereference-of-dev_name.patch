@@ -1,4 +1,4 @@
-From 80ff00172407e0aad4b10b94ef0816fc3e7813cb Mon Sep 17 00:00:00 2001
+From c1055b41f08c6c5e0db509c54557950cb7900d03 Mon Sep 17 00:00:00 2001
 From: Yao Liu <yotta.liu@ucloud.cn>
 Date: Mon, 28 Jan 2019 19:44:14 +0800
 Subject: [PATCH] nfs: Fix NULL pointer dereference of dev_name
@@ -30,12 +30,13 @@ Fix this by adding a NULL check on dev_name
 
 Signed-off-by: Yao Liu <yotta.liu@ucloud.cn>
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/super.c b/fs/nfs/super.c
-index 22ce3c8a2f46..0570391eaa16 100644
+index deff7ec3951a..058708999ef1 100644
 --- a/fs/nfs/super.c
 +++ b/fs/nfs/super.c
-@@ -1895,6 +1895,11 @@ static int nfs_parse_devname(const char *dev_name,
+@@ -1906,6 +1906,11 @@ static int nfs_parse_devname(const char *dev_name,
  	size_t len;
  	char *end;
  

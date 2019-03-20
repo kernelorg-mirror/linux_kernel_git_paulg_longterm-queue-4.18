@@ -1,4 +1,4 @@
-From 2aa958c99c7fd3162b089a1a56a34a0cdb778de1 Mon Sep 17 00:00:00 2001
+From faf414c216e486c97aec18c4f00ee1168438ca77 Mon Sep 17 00:00:00 2001
 From: Kairui Song <kasong@redhat.com>
 Date: Fri, 18 Jan 2019 19:13:08 +0800
 Subject: [PATCH] x86/kexec: Don't setup EFI info if EFI runtime is not enabled
@@ -46,9 +46,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: x86-ml <x86@kernel.org>
 Cc: Yannik Sembritzki <yannik@sembritzki.me>
 Link: https://lkml.kernel.org/r/20190118111310.29589-2-kasong@redhat.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/kexec-bzimage64.c b/arch/x86/kernel/kexec-bzimage64.c
-index 0d5efa34f359..53917a3ebf94 100644
+index 278cd07228dd..9490a2845f14 100644
 --- a/arch/x86/kernel/kexec-bzimage64.c
 +++ b/arch/x86/kernel/kexec-bzimage64.c
 @@ -167,6 +167,9 @@ setup_efi_state(struct boot_params *params, unsigned long params_load_addr,

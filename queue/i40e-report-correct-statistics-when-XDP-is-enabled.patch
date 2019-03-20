@@ -1,4 +1,4 @@
-From cdec2141c24ef177d929765c5a6f95549c266fb3 Mon Sep 17 00:00:00 2001
+From 9fde91d37a2ee44abe49da586979d32782d2ae19 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn.topel@intel.com>
 Date: Fri, 24 Aug 2018 13:21:59 +0200
 Subject: [PATCH] i40e: report correct statistics when XDP is enabled
@@ -21,12 +21,13 @@ Fixes: 74608d17fe29 ("i40e: add support for XDP_TX action")
 Signed-off-by: Björn Töpel <bjorn.topel@intel.com>
 Tested-by: Andrew Bowers <andrewx.bowers@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
-index 62f2b5bce6bb..6cb4076e8fba 100644
+index 3cb7dc975f81..2fb430f78e9a 100644
 --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
 +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-@@ -420,9 +420,9 @@ static void i40e_get_netdev_stats_struct(struct net_device *netdev,
+@@ -424,9 +424,9 @@ static void i40e_get_netdev_stats_struct(struct net_device *netdev,
  				  struct rtnl_link_stats64 *stats)
  {
  	struct i40e_netdev_priv *np = netdev_priv(netdev);
@@ -37,7 +38,7 @@ index 62f2b5bce6bb..6cb4076e8fba 100644
  	int i;
  
  	if (test_bit(__I40E_VSI_DOWN, vsi->state))
-@@ -436,24 +436,26 @@ static void i40e_get_netdev_stats_struct(struct net_device *netdev,
+@@ -440,24 +440,26 @@ static void i40e_get_netdev_stats_struct(struct net_device *netdev,
  		u64 bytes, packets;
  		unsigned int start;
  

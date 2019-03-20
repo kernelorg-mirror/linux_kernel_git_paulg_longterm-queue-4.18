@@ -1,4 +1,4 @@
-From 327852ec64205bb651be391a069784872098a3b2 Mon Sep 17 00:00:00 2001
+From 0b2d66324fb2e31b183c6bef9b5af70627c3f15a Mon Sep 17 00:00:00 2001
 From: Manish Chopra <manishc@marvell.com>
 Date: Mon, 28 Jan 2019 10:05:06 -0800
 Subject: [PATCH] qed: Fix VF probe failure while FLR
@@ -19,9 +19,10 @@ FLR is completed and can be probed successfully.
 Signed-off-by: Manish Chopra <manishc@marvell.com>
 Signed-off-by: Ariel Elior <aelior@marvell.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_vf.c b/drivers/net/ethernet/qlogic/qed/qed_vf.c
-index b6cccf44bf40..5dda547772c1 100644
+index c4766e4ac485..cf9acf996a8b 100644
 --- a/drivers/net/ethernet/qlogic/qed/qed_vf.c
 +++ b/drivers/net/ethernet/qlogic/qed/qed_vf.c
 @@ -261,6 +261,7 @@ static int qed_vf_pf_acquire(struct qed_hwfn *p_hwfn)

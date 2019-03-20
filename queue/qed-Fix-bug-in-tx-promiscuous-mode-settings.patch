@@ -1,4 +1,4 @@
-From 9e71a15d8b5bbce25c637f7f8833cd3f45b65646 Mon Sep 17 00:00:00 2001
+From b2e680a6b0be67f6a0a2ecb282321e6522fce1dd Mon Sep 17 00:00:00 2001
 From: Manish Chopra <manishc@marvell.com>
 Date: Mon, 28 Jan 2019 10:05:04 -0800
 Subject: [PATCH] qed: Fix bug in tx promiscuous mode settings
@@ -20,9 +20,10 @@ unknown/unmatched unicast macs and works out the scenario.
 Signed-off-by: Manish Chopra <manishc@marvell.com>
 Signed-off-by: Ariel Elior <aelior@marvell.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_l2.c b/drivers/net/ethernet/qlogic/qed/qed_l2.c
-index 67c02ea93906..b8baa6fcef8e 100644
+index 93c652b64f1e..4eb83a03baa4 100644
 --- a/drivers/net/ethernet/qlogic/qed/qed_l2.c
 +++ b/drivers/net/ethernet/qlogic/qed/qed_l2.c
 @@ -609,6 +609,10 @@ qed_sp_update_accept_mode(struct qed_hwfn *p_hwfn,
@@ -36,7 +37,7 @@ index 67c02ea93906..b8baa6fcef8e 100644
  		SET_FIELD(state, ETH_VPORT_TX_MODE_BCAST_ACCEPT_ALL,
  			  !!(accept_filter & QED_ACCEPT_BCAST));
  
-@@ -2688,7 +2692,8 @@ static int qed_configure_filter_rx_mode(struct qed_dev *cdev,
+@@ -2685,7 +2689,8 @@ static int qed_configure_filter_rx_mode(struct qed_dev *cdev,
  	if (type == QED_FILTER_RX_MODE_TYPE_PROMISC) {
  		accept_flags.rx_accept_filter |= QED_ACCEPT_UCAST_UNMATCHED |
  						 QED_ACCEPT_MCAST_UNMATCHED;

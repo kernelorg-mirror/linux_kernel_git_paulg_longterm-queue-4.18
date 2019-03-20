@@ -1,4 +1,4 @@
-From b0ca5ecb8e2279d706261f525f1bd0ba9e3fe800 Mon Sep 17 00:00:00 2001
+From ff1f23d8eceddaf1524cf4388f0a261464420956 Mon Sep 17 00:00:00 2001
 From: Paolo Abeni <pabeni@redhat.com>
 Date: Mon, 21 Jan 2019 12:36:12 +0100
 Subject: [PATCH] bpftool: fix percpu maps updating
@@ -21,12 +21,13 @@ Fixes: 71bb428fe2c1 ("tools: bpf: add bpftool")
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Reviewed-by: Quentin Monnet <quentin.monnet@netronome.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/bpf/bpftool/map.c b/tools/bpf/bpftool/map.c
-index 2037e3dc864b..29a3468c6cf6 100644
+index f74a8bcbda87..cfed2deb8e61 100644
 --- a/tools/bpf/bpftool/map.c
 +++ b/tools/bpf/bpftool/map.c
-@@ -347,6 +347,20 @@ static char **parse_bytes(char **argv, const char *name, unsigned char *val,
+@@ -256,6 +256,20 @@ static char **parse_bytes(char **argv, const char *name, unsigned char *val,
  	return argv + i;
  }
  
@@ -47,7 +48,7 @@ index 2037e3dc864b..29a3468c6cf6 100644
  static int parse_elem(char **argv, struct bpf_map_info *info,
  		      void *key, void *value, __u32 key_size, __u32 value_size,
  		      __u32 *flags, __u32 **value_fd)
-@@ -426,6 +440,8 @@ static int parse_elem(char **argv, struct bpf_map_info *info,
+@@ -335,6 +349,8 @@ static int parse_elem(char **argv, struct bpf_map_info *info,
  			argv = parse_bytes(argv, "value", value, value_size);
  			if (!argv)
  				return -1;

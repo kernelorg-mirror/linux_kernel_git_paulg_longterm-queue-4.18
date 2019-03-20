@@ -1,4 +1,4 @@
-From 797a22bd5298c2674d927893f46cadf619dad11d Mon Sep 17 00:00:00 2001
+From 30039200ad5017d1a24460074fb6d182756f2bad Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sat, 23 Feb 2019 13:24:59 -0800
 Subject: [PATCH] net/x25: fix a race in x25_bind()
@@ -95,9 +95,10 @@ Fixes: 90c27297a9bf ("X.25 remove bkl in bind")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Cc: andrew hendry <andrew.hendry@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-index ec3a828672ef..eff31348e20b 100644
+index fef473c736fa..68fc72914cdf 100644
 --- a/net/x25/af_x25.c
 +++ b/net/x25/af_x25.c
 @@ -679,8 +679,7 @@ static int x25_bind(struct socket *sock, struct sockaddr *uaddr, int addr_len)
@@ -110,7 +111,7 @@ index ec3a828672ef..eff31348e20b 100644
  	    addr->sx25_family != AF_X25) {
  		rc = -EINVAL;
  		goto out;
-@@ -699,9 +698,13 @@ static int x25_bind(struct socket *sock, struct sockaddr *uaddr, int addr_len)
+@@ -695,9 +694,13 @@ static int x25_bind(struct socket *sock, struct sockaddr *uaddr, int addr_len)
  	}
  
  	lock_sock(sk);

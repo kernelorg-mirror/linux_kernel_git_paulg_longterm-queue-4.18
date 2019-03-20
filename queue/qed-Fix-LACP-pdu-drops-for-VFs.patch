@@ -1,4 +1,4 @@
-From ff9296966e5e00b0d0d00477b2365a178f0f06a3 Mon Sep 17 00:00:00 2001
+From 19ee7b8591329a24323d5c8cae961faa684d1e7f Mon Sep 17 00:00:00 2001
 From: Manish Chopra <manishc@marvell.com>
 Date: Mon, 28 Jan 2019 10:05:05 -0800
 Subject: [PATCH] qed: Fix LACP pdu drops for VFs
@@ -17,9 +17,10 @@ pass the control frames such as LACP pdus.
 Signed-off-by: Manish Chopra <manishc@marvell.com>
 Signed-off-by: Ariel Elior <aelior@marvell.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_l2.c b/drivers/net/ethernet/qlogic/qed/qed_l2.c
-index b8baa6fcef8e..e68ca83ae915 100644
+index 4eb83a03baa4..ebd0a0440bbb 100644
 --- a/drivers/net/ethernet/qlogic/qed/qed_l2.c
 +++ b/drivers/net/ethernet/qlogic/qed/qed_l2.c
 @@ -748,6 +748,11 @@ int qed_sp_vport_update(struct qed_hwfn *p_hwfn,
@@ -49,7 +50,7 @@ index 8d80f1095d17..7127d5aaac42 100644
  
  int qed_sp_vport_update(struct qed_hwfn *p_hwfn,
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_sriov.c b/drivers/net/ethernet/qlogic/qed/qed_sriov.c
-index ca6290fa0f30..71a7af134dd8 100644
+index 86581cacc131..6656bc289a91 100644
 --- a/drivers/net/ethernet/qlogic/qed/qed_sriov.c
 +++ b/drivers/net/ethernet/qlogic/qed/qed_sriov.c
 @@ -1969,7 +1969,9 @@ static void qed_iov_vf_mbx_start_vport(struct qed_hwfn *p_hwfn,

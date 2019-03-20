@@ -1,4 +1,4 @@
-From 32a058e9ce21e15a448d10ce1a49eb477217eaa6 Mon Sep 17 00:00:00 2001
+From ba0c736f5352850b505a2a4bf86aeed5e0087463 Mon Sep 17 00:00:00 2001
 From: Alexander Shishkin <alexander.shishkin@linux.intel.com>
 Date: Thu, 7 Feb 2019 15:30:05 +0200
 Subject: [PATCH] x86/PCI: Fixup RTIT_BAR of Intel Denverton Trace Hub
@@ -53,6 +53,7 @@ Signed-off-by: Alexander Shishkin <alexander.shishkin@linux.intel.com>
 [bhelgaas: include erratum text, clarify relationship with 5118ccd34780]
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
 index 13f4485ca388..bd372e896557 100644

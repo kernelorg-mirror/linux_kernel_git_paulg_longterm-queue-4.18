@@ -1,4 +1,4 @@
-From 6d2b0f02f5a07a4bf02e4cbc90d7eaa85cac2986 Mon Sep 17 00:00:00 2001
+From dde46a59886e056e26a96a7c873ab2fc639ad78d Mon Sep 17 00:00:00 2001
 From: Li RongQing <lirongqing@baidu.com>
 Date: Wed, 6 Mar 2019 14:46:27 +0800
 Subject: [PATCH] connector: fix unsafe usage of ->real_parent
@@ -126,6 +126,7 @@ Signed-off-by: Zhang Yu <zhangyu31@baidu.com>
 Signed-off-by: Li RongQing <lirongqing@baidu.com>
 Acked-by: Evgeniy Polyakov <zbr@ioremap.net>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/connector/cn_proc.c b/drivers/connector/cn_proc.c
 index ed5e42461094..ad48fd52cb53 100644

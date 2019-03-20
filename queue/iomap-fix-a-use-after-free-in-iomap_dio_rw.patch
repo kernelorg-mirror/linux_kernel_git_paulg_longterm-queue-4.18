@@ -1,4 +1,4 @@
-From 4ea899ead2786a30aaa8181fefa81a3df4ad28f6 Mon Sep 17 00:00:00 2001
+From fa9f6f1984a1627e588be285318f0fe0d5d0e445 Mon Sep 17 00:00:00 2001
 From: Christoph Hellwig <hch@lst.de>
 Date: Thu, 17 Jan 2019 08:58:58 -0800
 Subject: [PATCH] iomap: fix a use after free in iomap_dio_rw
@@ -20,12 +20,13 @@ Tested-by: Darrick J. Wong <darrick.wong@oracle.com>
 Reviewed-by: Dave Chinner <dchinner@redhat.com>
 Reviewed-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/iomap.c b/fs/iomap.c
-index cb184ff68680..897c60215dd1 100644
+index af6144fd4919..62d0e5399ae4 100644
 --- a/fs/iomap.c
 +++ b/fs/iomap.c
-@@ -1813,6 +1813,7 @@ iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+@@ -1112,6 +1112,7 @@ iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
  	loff_t pos = iocb->ki_pos, start = pos;
  	loff_t end = iocb->ki_pos + count - 1, ret = 0;
  	unsigned int flags = IOMAP_DIRECT;
@@ -33,7 +34,7 @@ index cb184ff68680..897c60215dd1 100644
  	struct blk_plug plug;
  	struct iomap_dio *dio;
  
-@@ -1832,7 +1833,6 @@ iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+@@ -1131,7 +1132,6 @@ iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
  	dio->end_io = end_io;
  	dio->error = 0;
  	dio->flags = 0;
@@ -41,7 +42,7 @@ index cb184ff68680..897c60215dd1 100644
  
  	dio->submit.iter = iter;
  	dio->submit.waiter = current;
-@@ -1887,7 +1887,7 @@ iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+@@ -1186,7 +1186,7 @@ iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
  		dio_warn_stale_pagecache(iocb->ki_filp);
  	ret = 0;
  
@@ -50,7 +51,7 @@ index cb184ff68680..897c60215dd1 100644
  	    !inode->i_sb->s_dio_done_wq) {
  		ret = sb_init_dio_done_wq(inode->i_sb);
  		if (ret < 0)
-@@ -1903,7 +1903,7 @@ iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+@@ -1202,7 +1202,7 @@ iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
  		if (ret <= 0) {
  			/* magic error code to fall back to buffered I/O */
  			if (ret == -ENOTBLK) {
@@ -59,7 +60,7 @@ index cb184ff68680..897c60215dd1 100644
  				ret = 0;
  			}
  			break;
-@@ -1925,8 +1925,24 @@ iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+@@ -1224,8 +1224,24 @@ iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
  	if (dio->flags & IOMAP_DIO_WRITE_FUA)
  		dio->flags &= ~IOMAP_DIO_NEED_SYNC;
  
@@ -85,7 +86,7 @@ index cb184ff68680..897c60215dd1 100644
  			return -EIOCBQUEUED;
  
  		for (;;) {
-@@ -1943,9 +1959,7 @@ iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+@@ -1242,9 +1258,7 @@ iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
  		__set_current_state(TASK_RUNNING);
  	}
  

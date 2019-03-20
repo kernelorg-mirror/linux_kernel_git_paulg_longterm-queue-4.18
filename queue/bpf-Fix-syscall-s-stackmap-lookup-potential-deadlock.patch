@@ -1,4 +1,4 @@
-From 929f4da03c0190ab0e67e1dc1808caef6b3953ec Mon Sep 17 00:00:00 2001
+From 41e357cfdda1ab072a7b3fa7ba8eeacf17221203 Mon Sep 17 00:00:00 2001
 From: Martin KaFai Lau <kafai@fb.com>
 Date: Wed, 30 Jan 2019 18:12:45 -0800
 Subject: [PATCH] bpf: Fix syscall's stackmap lookup potential deadlock
@@ -39,6 +39,7 @@ Acked-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Martin KaFai Lau <kafai@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
 index 57eb9ec581e9..535d5d45fd68 100644

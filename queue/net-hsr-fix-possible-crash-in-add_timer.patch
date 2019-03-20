@@ -1,4 +1,4 @@
-From 1e027960edfaa6a43f9ca31081729b716598112b Mon Sep 17 00:00:00 2001
+From d3fa95ab13928790b423c82701d2c763993b2840 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Thu, 7 Mar 2019 09:36:33 -0800
 Subject: [PATCH] net/hsr: fix possible crash in add_timer()
@@ -82,6 +82,7 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Cc: Arvid Brodin <arvid.brodin@alten.se>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/hsr/hsr_device.c b/net/hsr/hsr_device.c
 index c4676bacb8db..a97bf326b231 100644

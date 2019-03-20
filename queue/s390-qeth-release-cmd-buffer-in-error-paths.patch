@@ -1,4 +1,4 @@
-From feabab968a0e62071d49c2c1f3377ab811684198 Mon Sep 17 00:00:00 2001
+From d3165f48280bcdd5279ff96d8045d5e0d677ab6a Mon Sep 17 00:00:00 2001
 From: Julian Wiedmann <jwi@linux.ibm.com>
 Date: Mon, 4 Feb 2019 17:40:06 +0100
 Subject: [PATCH] s390/qeth: release cmd buffer in error paths
@@ -11,6 +11,7 @@ doesn't even start we obviously won't get an interrupt for it either.
 
 Signed-off-by: Julian Wiedmann <jwi@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/net/qeth_core_main.c b/drivers/s390/net/qeth_core_main.c
 index 02e09fde01f0..4bf76295acef 100644

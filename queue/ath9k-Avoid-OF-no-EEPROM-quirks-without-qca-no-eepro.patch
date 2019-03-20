@@ -1,4 +1,4 @@
-From ce938231bd3b1d7af3cbd8836f084801090470e1 Mon Sep 17 00:00:00 2001
+From d1d80f04fd51d71299e4e3db1b82135da643fdce Mon Sep 17 00:00:00 2001
 From: "Daniel F. Dickinson" <cshored@thecshore.com>
 Date: Sat, 22 Dec 2018 01:09:13 -0500
 Subject: [PATCH] ath9k: Avoid OF no-EEPROM quirks without qca,no-eeprom
@@ -56,6 +56,7 @@ Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Tested-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Signed-off-by: Daniel F. Dickinson <cshored@thecshore.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ath/ath9k/init.c b/drivers/net/wireless/ath/ath9k/init.c
 index c070a9e51ebf..fae572b38416 100644

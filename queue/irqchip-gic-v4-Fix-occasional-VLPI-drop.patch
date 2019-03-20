@@ -1,4 +1,4 @@
-From 85a8f5d581342f5e0df008908bb8a79b6110ffb2 Mon Sep 17 00:00:00 2001
+From 2c9ad8b9b46616183c4b87b7248f72f681ef30cd Mon Sep 17 00:00:00 2001
 From: Heyi Guo <guoheyi@huawei.com>
 Date: Thu, 24 Jan 2019 21:37:08 +0800
 Subject: [PATCH] irqchip/gic-v4: Fix occasional VLPI drop
@@ -34,6 +34,7 @@ Fixes: e643d8034036 ("irqchip/gic-v3-its: Add VPE scheduling")
 Signed-off-by: Heyi Guo <guoheyi@huawei.com>
 Signed-off-by: Heyi Guo <heyi.guo@linaro.org>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
 index 718dcab397b8..9bc5c8cf7a8b 100644

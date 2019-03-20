@@ -1,4 +1,4 @@
-From e501070e4db0b67a4c17a5557d1e9d098f3db310 Mon Sep 17 00:00:00 2001
+From 1b0949a25c5180580af816c7e75aee0b919c3e60 Mon Sep 17 00:00:00 2001
 From: Harini Katakam <harini.katakam@xilinx.com>
 Date: Tue, 29 Jan 2019 15:20:03 +0530
 Subject: [PATCH] net: macb: Apply RXUBR workaround only to versions with
@@ -16,6 +16,7 @@ versions.
 
 Signed-off-by: Harini Katakam <harini.katakam@xilinx.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cadence/macb.h b/drivers/net/ethernet/cadence/macb.h
 index 3d45f4c92cf6..9bbaad9f3d63 100644
@@ -39,10 +40,10 @@ index 3d45f4c92cf6..9bbaad9f3d63 100644
  
  #ifdef CONFIG_MACB_USE_HWSTAMP
 diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-index 66cc7927061a..2b2882615e8b 100644
+index 03a3bf503616..4499aaade2f6 100644
 --- a/drivers/net/ethernet/cadence/macb_main.c
 +++ b/drivers/net/ethernet/cadence/macb_main.c
-@@ -56,8 +56,7 @@
+@@ -55,8 +55,7 @@
  /* level of occupied TX descriptors under which we wake up TX process */
  #define MACB_TX_WAKEUP_THRESH(bp)	(3 * (bp)->tx_ring_size / 4)
  
@@ -108,7 +109,7 @@ index 66cc7927061a..2b2882615e8b 100644
  		 */
  		if (status & MACB_BIT(RXUBR)) {
  			ctrl = macb_readl(bp, NCR);
-@@ -2259,7 +2259,7 @@ static void macb_init_hw(struct macb *bp)
+@@ -2193,7 +2193,7 @@ static void macb_init_hw(struct macb *bp)
  
  		/* Enable interrupts */
  		queue_writel(queue, IER,
@@ -117,7 +118,7 @@ index 66cc7927061a..2b2882615e8b 100644
  			     MACB_TX_INT_FLAGS |
  			     MACB_BIT(HRESP));
  	}
-@@ -3907,6 +3907,7 @@ static const struct macb_config sama5d4_config = {
+@@ -3840,6 +3840,7 @@ static const struct macb_config sama5d4_config = {
  };
  
  static const struct macb_config emac_config = {
@@ -125,7 +126,7 @@ index 66cc7927061a..2b2882615e8b 100644
  	.clk_init = at91ether_clk_init,
  	.init = at91ether_init,
  };
-@@ -3928,7 +3929,8 @@ static const struct macb_config zynqmp_config = {
+@@ -3861,7 +3862,8 @@ static const struct macb_config zynqmp_config = {
  };
  
  static const struct macb_config zynq_config = {
@@ -135,7 +136,7 @@ index 66cc7927061a..2b2882615e8b 100644
  	.dma_burst_length = 16,
  	.clk_init = macb_clk_init,
  	.init = macb_init,
-@@ -4083,6 +4085,10 @@ static int macb_probe(struct platform_device *pdev)
+@@ -4016,6 +4018,10 @@ static int macb_probe(struct platform_device *pdev)
  						macb_dma_desc_get_size(bp);
  	}
  

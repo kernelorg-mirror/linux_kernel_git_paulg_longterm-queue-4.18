@@ -1,4 +1,4 @@
-From 7d652669b61d702c6e62a39579d17f6881670ab6 Mon Sep 17 00:00:00 2001
+From 4fdf736dbc76c3cac65e7a826e3633e151b4526f Mon Sep 17 00:00:00 2001
 From: Felix Fietkau <nbd@nbd.name>
 Date: Fri, 25 Jan 2019 08:21:26 +0100
 Subject: [PATCH] batman-adv: release station info tidstats
@@ -19,6 +19,7 @@ Fixes: 8689c051a201 ("cfg80211: dynamically allocate per-tid stats for station i
 [sven@narfation.org: add commit message]
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/batman-adv/bat_v_elp.c b/net/batman-adv/bat_v_elp.c
 index e8090f099eb8..ef0dec20c7d8 100644

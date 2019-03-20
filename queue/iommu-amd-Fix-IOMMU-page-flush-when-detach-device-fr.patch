@@ -1,4 +1,4 @@
-From 9825bd94e3a2baae1f4874767ae3a7d4c049720e Mon Sep 17 00:00:00 2001
+From 6be160d7fe156272a04c1749e67f5800acc262c0 Mon Sep 17 00:00:00 2001
 From: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
 Date: Thu, 24 Jan 2019 04:16:45 +0000
 Subject: [PATCH] iommu/amd: Fix IOMMU page flush when detach device from a
@@ -32,12 +32,13 @@ Signed-off-by: Brijesh Singh <brijesh.singh@amd.com>
 Signed-off-by: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
 Fixes: 6de8ad9b9ee0 ('x86/amd-iommu: Make iommu_flush_pages aware of multiple IOMMUs')
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/amd_iommu.c b/drivers/iommu/amd_iommu.c
-index 843b825cc1c4..2a7b78bb98b4 100644
+index 2d5e5e793347..4e18e7e85365 100644
 --- a/drivers/iommu/amd_iommu.c
 +++ b/drivers/iommu/amd_iommu.c
-@@ -1991,16 +1991,13 @@ static void do_attach(struct iommu_dev_data *dev_data,
+@@ -1927,16 +1927,13 @@ static void do_attach(struct iommu_dev_data *dev_data,
  
  static void do_detach(struct iommu_dev_data *dev_data)
  {
@@ -55,7 +56,7 @@ index 843b825cc1c4..2a7b78bb98b4 100644
  	/* Update data structures */
  	dev_data->domain = NULL;
  	list_del(&dev_data->list);
-@@ -2010,6 +2007,16 @@ static void do_detach(struct iommu_dev_data *dev_data)
+@@ -1946,6 +1943,16 @@ static void do_detach(struct iommu_dev_data *dev_data)
  
  	/* Flush the DTE entry */
  	device_flush_dte(dev_data);

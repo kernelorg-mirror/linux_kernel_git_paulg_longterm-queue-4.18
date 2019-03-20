@@ -1,4 +1,4 @@
-From f24d2d4f9586985509320f90308723d3d0c4e47f Mon Sep 17 00:00:00 2001
+From bb1ecfddba2063e66358d52a59b867592f1e6d86 Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Sun, 7 Oct 2018 00:09:18 +0900
 Subject: [PATCH] netfilter: xt_TEE: fix wrong interface selection
@@ -22,9 +22,10 @@ After this patch, TEE rule is added to the per-netns list.
 Fixes: 9e2f6c5d78db ("netfilter: Rework xt_TEE netdevice notifier")
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/xt_TEE.c b/net/netfilter/xt_TEE.c
-index 0d0d68c989df..673ad2099f97 100644
+index 475957cfcf50..47bc2163faad 100644
 --- a/net/netfilter/xt_TEE.c
 +++ b/net/netfilter/xt_TEE.c
 @@ -14,6 +14,8 @@

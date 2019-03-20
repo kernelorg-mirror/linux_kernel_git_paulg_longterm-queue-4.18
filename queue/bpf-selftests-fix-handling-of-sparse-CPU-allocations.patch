@@ -1,4 +1,4 @@
-From 1bb54c4071f585ebef56ce8fdfe6026fa2cbcddd Mon Sep 17 00:00:00 2001
+From cd8bc875f1c34b140571fed9177fae5a5f39873b Mon Sep 17 00:00:00 2001
 From: Martynas Pumputis <m@lambda.lt>
 Date: Thu, 31 Jan 2019 10:19:33 +0100
 Subject: [PATCH] bpf, selftests: fix handling of sparse CPU allocations
@@ -19,9 +19,10 @@ elements.
 Signed-off-by: Martynas Pumputis <m@lambda.lt>
 Acked-by: Yonghong Song <yhs@fb.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/bpf/bpf_util.h b/tools/testing/selftests/bpf/bpf_util.h
-index 315a44fa32af..84fd6f1bf33e 100644
+index d0811b3d6a6f..4bf720364934 100644
 --- a/tools/testing/selftests/bpf/bpf_util.h
 +++ b/tools/testing/selftests/bpf/bpf_util.h
 @@ -13,7 +13,7 @@ static inline unsigned int bpf_num_possible_cpus(void)

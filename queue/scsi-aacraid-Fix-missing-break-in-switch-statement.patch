@@ -1,4 +1,4 @@
-From 5e420fe635813e5746b296cfc8fff4853ae205a2 Mon Sep 17 00:00:00 2001
+From 967ff03eacdc5159536498d46f3f710101998bd7 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Fri, 15 Feb 2019 15:42:42 -0600
 Subject: [PATCH] scsi: aacraid: Fix missing break in switch statement
@@ -14,12 +14,13 @@ Fixes: 9cb62fa24e0d ("aacraid: Log firmware AIF messages")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/aacraid/commsup.c b/drivers/scsi/aacraid/commsup.c
-index 0bdc6b0f725f..e67e032936ef 100644
+index d62ddd63f4fe..413d188a7bf8 100644
 --- a/drivers/scsi/aacraid/commsup.c
 +++ b/drivers/scsi/aacraid/commsup.c
-@@ -1303,8 +1303,9 @@ static void aac_handle_aif(struct aac_dev * dev, struct fib * fibptr)
+@@ -1304,8 +1304,9 @@ static void aac_handle_aif(struct aac_dev * dev, struct fib * fibptr)
  				  ADD : DELETE;
  				break;
  			}

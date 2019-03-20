@@ -1,4 +1,4 @@
-From 2b424cfc69728224fcb5fad138ea7260728e0901 Mon Sep 17 00:00:00 2001
+From 841e305123637f22f208175c0ead3cb982096c58 Mon Sep 17 00:00:00 2001
 From: Jun-Ru Chang <jrjang@realtek.com>
 Date: Tue, 29 Jan 2019 11:56:07 +0800
 Subject: [PATCH] MIPS: Remove function size check in get_frame_info()
@@ -28,12 +28,13 @@ Cc: <peterz@infradead.org>
 Cc: <mingo@kernel.org>
 Cc: <linux-mips@vger.kernel.org>
 Cc: <linux-kernel@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/process.c b/arch/mips/kernel/process.c
-index 6829a064aac8..339870ed92f7 100644
+index 1efd1798532b..954ae524670b 100644
 --- a/arch/mips/kernel/process.c
 +++ b/arch/mips/kernel/process.c
-@@ -371,7 +371,7 @@ static inline int is_sp_move_ins(union mips_instruction *ip, int *frame_size)
+@@ -370,7 +370,7 @@ static inline int is_sp_move_ins(union mips_instruction *ip, int *frame_size)
  static int get_frame_info(struct mips_frame_info *info)
  {
  	bool is_mmips = IS_ENABLED(CONFIG_CPU_MICROMIPS);
@@ -42,7 +43,7 @@ index 6829a064aac8..339870ed92f7 100644
  	const unsigned int max_insns = 128;
  	unsigned int last_insn_size = 0;
  	unsigned int i;
-@@ -384,10 +384,9 @@ static int get_frame_info(struct mips_frame_info *info)
+@@ -383,10 +383,9 @@ static int get_frame_info(struct mips_frame_info *info)
  	if (!ip)
  		goto err;
  

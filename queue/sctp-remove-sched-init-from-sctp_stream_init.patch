@@ -1,4 +1,4 @@
-From a201f65012f7944f12699296726b97d8ef38441b Mon Sep 17 00:00:00 2001
+From fab6b764ced48f94f386b2ae106ca201eccdada8 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Fri, 8 Mar 2019 15:49:16 +0800
 Subject: [PATCH] sctp: remove sched init from sctp_stream_init
@@ -26,6 +26,7 @@ Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Acked-by: Neil Horman <nhorman@tuxdriver.com>
 Acked-by: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sctp/stream.c b/net/sctp/stream.c
 index 4d403134db0f..0a140d98ebd3 100644

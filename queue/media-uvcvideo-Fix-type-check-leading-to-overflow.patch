@@ -1,4 +1,4 @@
-From 47bb117911b051bbc90764a8bff96543cbd2005f Mon Sep 17 00:00:00 2001
+From 2a2fa0c2e28bcbb125bdb44995fa0c6d3570073e Mon Sep 17 00:00:00 2001
 From: Alistair Strachan <astrachan@google.com>
 Date: Tue, 18 Dec 2018 20:32:48 -0500
 Subject: [PATCH] media: uvcvideo: Fix 'type' check leading to overflow
@@ -27,12 +27,13 @@ Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: Alistair Strachan <astrachan@google.com>
 Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
-index b62cbd800111..33a22c016456 100644
+index d0ec2343772d..8ad93b79cf05 100644
 --- a/drivers/media/usb/uvc/uvc_driver.c
 +++ b/drivers/media/usb/uvc/uvc_driver.c
-@@ -1106,11 +1106,19 @@ static int uvc_parse_standard_control(struct uvc_device *dev,
+@@ -1060,11 +1060,19 @@ static int uvc_parse_standard_control(struct uvc_device *dev,
  			return -EINVAL;
  		}
  

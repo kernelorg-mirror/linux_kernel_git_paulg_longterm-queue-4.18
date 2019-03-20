@@ -1,4 +1,4 @@
-From 009c40afb104f7a8eddb8eace56c8f5661b19d6c Mon Sep 17 00:00:00 2001
+From 282d499cf4cc0013830eb32a7c3342a181c188a3 Mon Sep 17 00:00:00 2001
 From: Alexey Dobriyan <adobriyan@gmail.com>
 Date: Fri, 1 Feb 2019 14:20:01 -0800
 Subject: [PATCH] proc: fix /proc/net/* after setns(2)
@@ -23,6 +23,7 @@ Reported-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
 Cc: Al Viro <viro@zeniv.linux.org.uk>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/proc/generic.c b/fs/proc/generic.c
 index bb1c1625b158..5ee78ffa628a 100644

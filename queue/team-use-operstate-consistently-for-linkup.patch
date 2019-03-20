@@ -1,4 +1,4 @@
-From 8c7a77267eec81dd81af8412f29e50c0b1082548 Mon Sep 17 00:00:00 2001
+From a953605685234fffb2faa3b59e0762b150b4dbfc Mon Sep 17 00:00:00 2001
 From: George Wilkie <gwilkie@vyatta.att-mail.com>
 Date: Wed, 20 Feb 2019 08:19:11 +0000
 Subject: [PATCH] team: use operstate consistently for linkup
@@ -16,12 +16,13 @@ Fixes: f1d22a1e0595 ("team: account for oper state")
 Signed-off-by: George Wilkie <gwilkie@vyatta.att-mail.com>
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/team/team.c b/drivers/net/team/team.c
-index 958f1cf67282..6ce3f666d142 100644
+index cbcac66eee5d..fee26551499b 100644
 --- a/drivers/net/team/team.c
 +++ b/drivers/net/team/team.c
-@@ -1256,7 +1256,7 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
+@@ -1264,7 +1264,7 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
  	list_add_tail_rcu(&port->list, &team->port_list);
  	team_port_enable(team, port);
  	__team_compute_features(team);
@@ -30,7 +31,7 @@ index 958f1cf67282..6ce3f666d142 100644
  	__team_options_change_check(team);
  
  	netdev_info(dev, "Port device %s added\n", portname);
-@@ -2915,7 +2915,7 @@ static int team_device_event(struct notifier_block *unused,
+@@ -2922,7 +2922,7 @@ static int team_device_event(struct notifier_block *unused,
  
  	switch (event) {
  	case NETDEV_UP:

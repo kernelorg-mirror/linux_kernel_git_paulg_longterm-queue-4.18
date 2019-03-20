@@ -1,4 +1,4 @@
-From 0ee4b5f801b73b83a9fb3921d725f2162fd4a2e5 Mon Sep 17 00:00:00 2001
+From 0bac95087c31f7476f5718e77765e7dbef58ba2d Mon Sep 17 00:00:00 2001
 From: Sinan Kaya <okaya@kernel.org>
 Date: Thu, 24 Jan 2019 19:31:01 +0000
 Subject: [PATCH] platform/x86: Fix unmet dependency warning for SAMSUNG_Q10
@@ -21,12 +21,13 @@ WARNING: unmet direct dependencies detected for BACKLIGHT_CLASS_DEVICE
 Signed-off-by: Sinan Kaya <okaya@kernel.org>
 Acked-by: Andy Shevchenko <andy.shevchenko@gmail.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 11810591840d..b5e9db85e881 100644
+index 2ec04c25ca35..d068ddad2a19 100644
 --- a/drivers/platform/x86/Kconfig
 +++ b/drivers/platform/x86/Kconfig
-@@ -1129,6 +1129,7 @@ config INTEL_OAKTRAIL
+@@ -1078,6 +1078,7 @@ config INTEL_OAKTRAIL
  config SAMSUNG_Q10
  	tristate "Samsung Q10 Extras"
  	depends on ACPI

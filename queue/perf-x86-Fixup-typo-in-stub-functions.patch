@@ -1,4 +1,4 @@
-From f764c58b7faa26f5714e6907f892abc2bc0de4f8 Mon Sep 17 00:00:00 2001
+From cfa66c88a07caf58b38b6e0f82c6f62b5991c9d3 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Fri, 15 Mar 2019 09:14:10 +0100
 Subject: [PATCH] perf/x86: Fixup typo in stub functions
@@ -29,12 +29,13 @@ Cc: stable@vger.kernel.org
 Fixes: d01b1f96a82e ("perf/x86/intel: Make cpuc allocations consistent")
 Link: http://lkml.kernel.org/r/20190315081410.GR5996@hirez.programming.kicks-ass.net
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/perf_event.h b/arch/x86/events/perf_event.h
-index b04ae6c8775e..a75955741c50 100644
+index 31144b194a65..960903721d5a 100644
 --- a/arch/x86/events/perf_event.h
 +++ b/arch/x86/events/perf_event.h
-@@ -1033,12 +1033,12 @@ static inline int intel_pmu_init(void)
+@@ -1025,12 +1025,12 @@ static inline int intel_pmu_init(void)
  	return 0;
  }
  

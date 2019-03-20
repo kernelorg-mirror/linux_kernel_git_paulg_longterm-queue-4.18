@@ -1,4 +1,4 @@
-From d6d478aee003e19ef90321176552a8ad2929a47f Mon Sep 17 00:00:00 2001
+From 89aab88f9532688592ae21ccdd642a9fd4e5a0ec Mon Sep 17 00:00:00 2001
 From: John Johansen <john.johansen@canonical.com>
 Date: Thu, 24 Jan 2019 13:53:05 -0800
 Subject: [PATCH] apparmor: Fix aa_label_build() error handling for failed
@@ -11,12 +11,13 @@ make sure to handle and set the correct error in this case.
 
 Reported-by: Peng Hao <peng.hao2@zte.com.cn>
 Signed-off-by: John Johansen <john.johansen@canonical.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/apparmor/domain.c b/security/apparmor/domain.c
-index 08c88de0ffda..11975ec8d566 100644
+index 098d546d8253..32116b278703 100644
 --- a/security/apparmor/domain.c
 +++ b/security/apparmor/domain.c
-@@ -1444,7 +1444,10 @@ check:
+@@ -1444,7 +1444,10 @@ int aa_change_profile(const char *fqname, int flags)
  			new = aa_label_merge(label, target, GFP_KERNEL);
  		if (IS_ERR_OR_NULL(new)) {
  			info = "failed to build target label";

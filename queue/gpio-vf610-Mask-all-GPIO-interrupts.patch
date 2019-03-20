@@ -1,4 +1,4 @@
-From 7ae710f9f8b2cf95297e7bbfe1c09789a7dc43d4 Mon Sep 17 00:00:00 2001
+From df3fdcc63f625f138c70952d82a23ee3724e315c Mon Sep 17 00:00:00 2001
 From: Andrew Lunn <andrew@lunn.ch>
 Date: Sun, 27 Jan 2019 22:58:00 +0100
 Subject: [PATCH] gpio: vf610: Mask all GPIO interrupts
@@ -19,12 +19,13 @@ Fixes: 7f2691a19627 ("gpio: vf610: add gpiolib/IRQ chip driver for Vybrid")
 Signed-off-by: Andrew Lunn <andrew@lunn.ch>
 Acked-by: Stefan Agner <stefan@agner.ch>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-vf610.c b/drivers/gpio/gpio-vf610.c
-index 1b79ebcfce3e..541fa6ac399d 100644
+index d4ad6d0e02a2..7e09ce75ffb2 100644
 --- a/drivers/gpio/gpio-vf610.c
 +++ b/drivers/gpio/gpio-vf610.c
-@@ -253,6 +253,7 @@ static int vf610_gpio_probe(struct platform_device *pdev)
+@@ -259,6 +259,7 @@ static int vf610_gpio_probe(struct platform_device *pdev)
  	struct vf610_gpio_port *port;
  	struct resource *iores;
  	struct gpio_chip *gc;
@@ -32,7 +33,7 @@ index 1b79ebcfce3e..541fa6ac399d 100644
  	int ret;
  
  	port = devm_kzalloc(&pdev->dev, sizeof(*port), GFP_KERNEL);
-@@ -319,6 +320,10 @@ static int vf610_gpio_probe(struct platform_device *pdev)
+@@ -298,6 +299,10 @@ static int vf610_gpio_probe(struct platform_device *pdev)
  	if (ret < 0)
  		return ret;
  

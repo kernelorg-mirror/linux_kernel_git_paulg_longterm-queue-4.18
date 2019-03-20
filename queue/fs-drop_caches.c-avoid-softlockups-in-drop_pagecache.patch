@@ -1,4 +1,4 @@
-From c27d82f52f75fc9d8d9d40d120d2a96fdeeada5e Mon Sep 17 00:00:00 2001
+From 075a5f1d1b8debe7ce9d3e551b8c8e2b8d127c4e Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Fri, 1 Feb 2019 14:21:23 -0800
 Subject: [PATCH] fs/drop_caches.c: avoid softlockups in drop_pagecache_sb()
@@ -20,6 +20,7 @@ Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Al Viro <viro@ZenIV.linux.org.uk>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/drop_caches.c b/fs/drop_caches.c
 index 82377017130f..d31b6c72b476 100644

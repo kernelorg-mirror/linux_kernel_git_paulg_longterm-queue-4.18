@@ -1,4 +1,4 @@
-From c634dc6bdedeb0b2c750fc611612618a85639ab2 Mon Sep 17 00:00:00 2001
+From 0ca6e1efc589f5b31e6a40c4c296c091e2fcc27a Mon Sep 17 00:00:00 2001
 From: kbuild test robot <lkp@intel.com>
 Date: Thu, 14 Mar 2019 02:42:43 +0800
 Subject: [PATCH] perf/x86/intel: Make dev_attr_allow_tsx_force_abort static
@@ -17,12 +17,13 @@ Cc: Jiri Olsa <jolsa@redhat.com>
 Cc: Andi Kleen <ak@linux.intel.com>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20190313184243.GA10820@lkp-sb-ep06
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index 92dfeb343a6a..8baa441d8000 100644
+index 880632a0f589..7d02a51c9a8f 100644
 --- a/arch/x86/events/intel/core.c
 +++ b/arch/x86/events/intel/core.c
-@@ -4179,7 +4179,7 @@ static struct attribute *intel_pmu_caps_attrs[] = {
+@@ -3984,7 +3984,7 @@ static struct attribute *intel_pmu_caps_attrs[] = {
         NULL
  };
  

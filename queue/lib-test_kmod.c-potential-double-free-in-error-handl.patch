@@ -1,4 +1,4 @@
-From db7ddeab3ce5d64c9696e70d61f45ea9909cd196 Mon Sep 17 00:00:00 2001
+From 4afb8171e98de59c02032ab33404e335509c8c9d Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Fri, 1 Feb 2019 14:20:58 -0800
 Subject: [PATCH] lib/test_kmod.c: potential double free in error handling
@@ -17,6 +17,7 @@ Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Acked-by: Luis Chamberlain <mcgrof@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/test_kmod.c b/lib/test_kmod.c
 index d82d022111e0..9cf77628fc91 100644

@@ -1,4 +1,4 @@
-From 1a51c5da5acc6c188c917ba572eebac5f8793432 Mon Sep 17 00:00:00 2001
+From 4ab03524bead0df4b43b192c70d2c83cf7e32de4 Mon Sep 17 00:00:00 2001
 From: Stephane Eranian <eranian@google.com>
 Date: Thu, 10 Jan 2019 17:17:16 -0800
 Subject: [PATCH] perf core: Fix perf_proc_update_handler() bug
@@ -44,9 +44,10 @@ Cc: Kan Liang <kan.liang@linux.intel.com>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Link: http://lkml.kernel.org/r/1547169436-6266-1-git-send-email-eranian@google.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 3cd13a30f732..e5ede6918050 100644
+index 4cf62d8f421e..add45a609ea1 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
 @@ -436,18 +436,18 @@ int perf_proc_update_handler(struct ctl_table *table, int write,

@@ -1,4 +1,4 @@
-From b677dfae5aa197afc5191755a76a8727ffca538a Mon Sep 17 00:00:00 2001
+From c74cae6172a5e1a967ac72101aac5b8731e730d4 Mon Sep 17 00:00:00 2001
 From: Wei Huang <wei@redhat.com>
 Date: Thu, 3 Jan 2019 23:44:11 -0600
 Subject: [PATCH] x86/boot/compressed/64: Set EFER.LME=1 in 32-bit trampoline
@@ -20,6 +20,7 @@ Acked-by: Kirill A. Shutemov <kirill.shutemov@linux.intel.com>
 Cc: bp@alien8.de
 Cc: hpa@zytor.com
 Link: https://lkml.kernel.org/r/20190104054411.12489-1-wei@redhat.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/boot/compressed/head_64.S b/arch/x86/boot/compressed/head_64.S
 index 64037895b085..f105ae8651c9 100644

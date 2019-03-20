@@ -1,4 +1,4 @@
-From 904bba211acc2112fdf866e5a2bc6cd9ecd0de1b Mon Sep 17 00:00:00 2001
+From 8a84e95780a460b25e51fc259b332a1f564857cf Mon Sep 17 00:00:00 2001
 From: Brian Welty <brian.welty@intel.com>
 Date: Thu, 17 Jan 2019 12:41:32 -0800
 Subject: [PATCH] IB/{hfi1, qib}: Fix WC.byte_len calculation for
@@ -23,12 +23,13 @@ Signed-off-by: Brian Welty <brian.welty@intel.com>
 Signed-off-by: Mike Marciniszyn <mike.marciniszyn@intel.com>
 Signed-off-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/hfi1/ud.c b/drivers/infiniband/hw/hfi1/ud.c
-index 88242fe95eaa..bf96067876c9 100644
+index 70d39fc450a1..54eb69564264 100644
 --- a/drivers/infiniband/hw/hfi1/ud.c
 +++ b/drivers/infiniband/hw/hfi1/ud.c
-@@ -987,7 +987,6 @@ void hfi1_ud_rcv(struct hfi1_packet *packet)
+@@ -980,7 +980,6 @@ void hfi1_ud_rcv(struct hfi1_packet *packet)
  	    opcode == IB_OPCODE_UD_SEND_ONLY_WITH_IMMEDIATE) {
  		wc.ex.imm_data = packet->ohdr->u.ud.imm_data;
  		wc.wc_flags = IB_WC_WITH_IMM;
@@ -37,10 +38,10 @@ index 88242fe95eaa..bf96067876c9 100644
  		wc.ex.imm_data = 0;
  		wc.wc_flags = 0;
 diff --git a/drivers/infiniband/hw/qib/qib_ud.c b/drivers/infiniband/hw/qib/qib_ud.c
-index 868da0ece7ba..445ea19a2ec8 100644
+index f8d029a2390f..bce2b5cd3c7b 100644
 --- a/drivers/infiniband/hw/qib/qib_ud.c
 +++ b/drivers/infiniband/hw/qib/qib_ud.c
-@@ -512,7 +512,6 @@ void qib_ud_rcv(struct qib_ibport *ibp, struct ib_header *hdr,
+@@ -513,7 +513,6 @@ void qib_ud_rcv(struct qib_ibport *ibp, struct ib_header *hdr,
  	    opcode == IB_OPCODE_UD_SEND_ONLY_WITH_IMMEDIATE) {
  		wc.ex.imm_data = ohdr->u.ud.imm_data;
  		wc.wc_flags = IB_WC_WITH_IMM;

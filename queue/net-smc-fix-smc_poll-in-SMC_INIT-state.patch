@@ -1,4 +1,4 @@
-From d7cf4a3bf3a83c977a29055e1c4ffada7697b31f Mon Sep 17 00:00:00 2001
+From 5c8d09004dcd6a9a1864f9e37f30656e438776ed Mon Sep 17 00:00:00 2001
 From: Ursula Braun <ubraun@linux.ibm.com>
 Date: Thu, 21 Feb 2019 12:56:54 +0100
 Subject: [PATCH] net/smc: fix smc_poll in SMC_INIT state
@@ -16,12 +16,13 @@ Reviewed-by: Karsten Graul <kgraul@linux.ibm.com>
 Fixes: de8474eb9d50 ("net/smc: urgent data support")
 Signed-off-by: Ursula Braun <ubraun@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/smc/smc.h b/net/smc/smc.h
-index 5721416d0605..adbdf195eb08 100644
+index cf623f38fabd..9aba358a42aa 100644
 --- a/net/smc/smc.h
 +++ b/net/smc/smc.h
-@@ -113,9 +113,9 @@ struct smc_host_cdc_msg {		/* Connection Data Control message */
+@@ -115,9 +115,9 @@ struct smc_host_cdc_msg {		/* Connection Data Control message */
  } __aligned(8);
  
  enum smc_urg_state {

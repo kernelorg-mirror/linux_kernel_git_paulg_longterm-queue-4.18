@@ -1,4 +1,4 @@
-From 22b5c0b63f32568e130fa2df4ba23efce3eb495b Mon Sep 17 00:00:00 2001
+From d9a5139a906b95091b386ed6489abc117ca71ab9 Mon Sep 17 00:00:00 2001
 From: Stefano Garzarella <sgarzare@redhat.com>
 Date: Fri, 1 Feb 2019 12:42:06 +0100
 Subject: [PATCH] vsock/virtio: fix kernel panic after device hot-unplug
@@ -19,6 +19,7 @@ Reported-by: Yan Fu <yafu@redhat.com>
 Signed-off-by: Stefano Garzarella <sgarzare@redhat.com>
 Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
 index 5d3cce9e8744..9dae54698737 100644

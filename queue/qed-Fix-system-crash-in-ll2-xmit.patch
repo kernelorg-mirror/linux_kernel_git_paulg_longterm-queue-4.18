@@ -1,4 +1,4 @@
-From 7c81626a3c37e4ac320b8ad785694ba498f24794 Mon Sep 17 00:00:00 2001
+From 3e2c453fbb1679a9e20b52f234f66fd9f20cbe08 Mon Sep 17 00:00:00 2001
 From: Manish Chopra <manishc@marvell.com>
 Date: Mon, 28 Jan 2019 10:05:07 -0800
 Subject: [PATCH] qed: Fix system crash in ll2 xmit
@@ -14,12 +14,13 @@ lead to stale access to an already freed skb.
 Signed-off-by: Manish Chopra <manishc@marvell.com>
 Signed-off-by: Ariel Elior <aelior@marvell.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_ll2.c b/drivers/net/ethernet/qlogic/qed/qed_ll2.c
-index d9237c65a838..b5f419b71287 100644
+index 54bf975fe1e1..8d1487f829f9 100644
 --- a/drivers/net/ethernet/qlogic/qed/qed_ll2.c
 +++ b/drivers/net/ethernet/qlogic/qed/qed_ll2.c
-@@ -2451,19 +2451,24 @@ static int qed_ll2_start_xmit(struct qed_dev *cdev, struct sk_buff *skb,
+@@ -2429,19 +2429,24 @@ static int qed_ll2_start_xmit(struct qed_dev *cdev, struct sk_buff *skb,
  {
  	struct qed_ll2_tx_pkt_info pkt;
  	const skb_frag_t *frag;
@@ -47,7 +48,7 @@ index d9237c65a838..b5f419b71287 100644
  		return -EINVAL;
  	}
  
-@@ -2485,7 +2490,7 @@ static int qed_ll2_start_xmit(struct qed_dev *cdev, struct sk_buff *skb,
+@@ -2463,7 +2468,7 @@ static int qed_ll2_start_xmit(struct qed_dev *cdev, struct sk_buff *skb,
  	}
  
  	memset(&pkt, 0, sizeof(pkt));
@@ -56,7 +57,7 @@ index d9237c65a838..b5f419b71287 100644
  	pkt.vlan = vlan;
  	pkt.bd_flags = flags;
  	pkt.tx_dest = QED_LL2_TX_DEST_NW;
-@@ -2496,12 +2501,17 @@ static int qed_ll2_start_xmit(struct qed_dev *cdev, struct sk_buff *skb,
+@@ -2474,12 +2479,17 @@ static int qed_ll2_start_xmit(struct qed_dev *cdev, struct sk_buff *skb,
  	    test_bit(QED_LL2_XMIT_FLAGS_FIP_DISCOVERY, &xmit_flags))
  		pkt.remove_stag = true;
  

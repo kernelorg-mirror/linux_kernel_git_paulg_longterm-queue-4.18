@@ -1,4 +1,4 @@
-From 2035f3ff8eaa29cfb5c8e2160b0f6e85eeb21a95 Mon Sep 17 00:00:00 2001
+From a21a0d42584a3a7944c08b5dae60f345a0ab8e77 Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Mon, 21 Jan 2019 21:54:36 +0100
 Subject: [PATCH] netfilter: ebtables: compat: un-break 32bit setsockopt when
@@ -19,6 +19,7 @@ Fixes: 7d7d7e02111e9 ("netfilter: compat: reject huge allocation requests")
 Reported-by: Francesco Ruggeri <fruggeri@arista.com>
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/bridge/netfilter/ebtables.c b/net/bridge/netfilter/ebtables.c
 index 5e55cef0cec3..6693e209efe8 100644

@@ -1,4 +1,4 @@
-From 2a81efb0de0e33f2d2c83154af0bd3ce389b3269 Mon Sep 17 00:00:00 2001
+From 153c160db69214dc1c0b3c9195001fada811248f Mon Sep 17 00:00:00 2001
 From: Srinivas Kandagatla <srinivas.kandagatla@linaro.org>
 Date: Mon, 10 Dec 2018 13:56:33 +0000
 Subject: [PATCH] arm64: dts: add msm8996 compatible to gicv3
@@ -15,12 +15,13 @@ Without this patch Qualcomm DB820c board reboots on mainline.
 
 Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@linaro.org>
 Signed-off-by: Andy Gross <andy.gross@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/boot/dts/qcom/msm8996.dtsi b/arch/arm64/boot/dts/qcom/msm8996.dtsi
-index 99b7495455a6..838e32cc14c9 100644
+index 8c7f9ca25b53..811f279eeeaa 100644
 --- a/arch/arm64/boot/dts/qcom/msm8996.dtsi
 +++ b/arch/arm64/boot/dts/qcom/msm8996.dtsi
-@@ -404,7 +404,7 @@
+@@ -383,7 +383,7 @@
  		};
  
  		intc: interrupt-controller@9bc0000 {

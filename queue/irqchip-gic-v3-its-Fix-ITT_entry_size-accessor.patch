@@ -1,4 +1,4 @@
-From 56841070ccc87b463ac037d2d1f2beb8e5e35f0c Mon Sep 17 00:00:00 2001
+From 7d1e72523fee5722038bf5637c29804c40ca57ef Mon Sep 17 00:00:00 2001
 From: Zenghui Yu <yuzenghui@huawei.com>
 Date: Thu, 31 Jan 2019 11:19:43 +0000
 Subject: [PATCH] irqchip/gic-v3-its: Fix ITT_entry_size accessor
@@ -14,12 +14,13 @@ Fixes: 3dfa576bfb45 ("irqchip/gic-v3-its: Add probing for VLPI properties")
 Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
 [maz: massaged subject and commit message]
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/irqchip/arm-gic-v3.h b/include/linux/irqchip/arm-gic-v3.h
-index 071b4cbdf010..c848a7cc502e 100644
+index cbb872c1b607..72ed08d9e1b5 100644
 --- a/include/linux/irqchip/arm-gic-v3.h
 +++ b/include/linux/irqchip/arm-gic-v3.h
-@@ -319,7 +319,7 @@
+@@ -308,7 +308,7 @@
  #define GITS_TYPER_PLPIS		(1UL << 0)
  #define GITS_TYPER_VLPIS		(1UL << 1)
  #define GITS_TYPER_ITT_ENTRY_SIZE_SHIFT	4

@@ -1,4 +1,4 @@
-From a66352e005488ecb4b534ba1af58a9f671eba9b8 Mon Sep 17 00:00:00 2001
+From 2f306e8636c53e727e2d14d887bb22001eded3bb Mon Sep 17 00:00:00 2001
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 Date: Fri, 15 Feb 2019 11:36:50 +0100
 Subject: [PATCH] ARM: dts: exynos: Add minimal clkout parameters to Exynos3250
@@ -15,9 +15,10 @@ Fixes: d19bb397e19e ("ARM: dts: exynos: Update PMU node with CLKOUT related data
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/exynos3250.dtsi b/arch/arm/boot/dts/exynos3250.dtsi
-index 608d17454179..5892a9f7622f 100644
+index aff5d66ae058..d9a8f7d7264f 100644
 --- a/arch/arm/boot/dts/exynos3250.dtsi
 +++ b/arch/arm/boot/dts/exynos3250.dtsi
 @@ -168,6 +168,9 @@

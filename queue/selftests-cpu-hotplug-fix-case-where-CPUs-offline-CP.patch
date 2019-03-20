@@ -1,4 +1,4 @@
-From 2b531b6137834a55857a337ac17510d6436b6fbb Mon Sep 17 00:00:00 2001
+From 08db409a585ba9086dc7c4b1077174d3cd4e734a Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Thu, 10 Jan 2019 12:38:02 +0000
 Subject: [PATCH] selftests: cpu-hotplug: fix case where CPUs offline > CPUs
@@ -19,6 +19,7 @@ so fix this by onlining the CPU after the test.
 Fixes: d89dffa976bc ("fault-injection: add selftests for cpu and memory hotplug")
 Signed-off-by: Colin Ian King <colin.king@canonical.com>
 Signed-off-by: Shuah Khan <shuah@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/cpu-hotplug/cpu-on-off-test.sh b/tools/testing/selftests/cpu-hotplug/cpu-on-off-test.sh
 index bab13dd025a6..0d26b5e3f966 100755

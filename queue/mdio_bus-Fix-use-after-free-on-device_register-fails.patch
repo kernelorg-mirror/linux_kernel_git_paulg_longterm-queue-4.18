@@ -1,4 +1,4 @@
-From 6ff7b060535e87c2ae14dd8548512abfdda528fb Mon Sep 17 00:00:00 2001
+From 6d90fe983a5870a9ea83389acd001da8c06754e1 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Thu, 21 Feb 2019 22:42:01 +0800
 Subject: [PATCH] mdio_bus: Fix use-after-free on device_register fails
@@ -106,12 +106,13 @@ Fixes: 0c692d07842a ("drivers/net/phy/mdio_bus.c: call put_device on device_regi
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/mdio_bus.c b/drivers/net/phy/mdio_bus.c
-index 66b9cfe692fc..7368616286ae 100644
+index 15c5586d74ff..c5588d4508f9 100644
 --- a/drivers/net/phy/mdio_bus.c
 +++ b/drivers/net/phy/mdio_bus.c
-@@ -379,7 +379,6 @@ int __mdiobus_register(struct mii_bus *bus, struct module *owner)
+@@ -380,7 +380,6 @@ int __mdiobus_register(struct mii_bus *bus, struct module *owner)
  	err = device_register(&bus->dev);
  	if (err) {
  		pr_err("mii_bus %s failed to register\n", bus->id);

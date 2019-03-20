@@ -1,4 +1,4 @@
-From ef4a55b9197a8f844ea0663138e902dcce3e2f36 Mon Sep 17 00:00:00 2001
+From eeb8a4ead89e9d4fabe77ffc43eb65a58574f02a Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Mon, 7 Jan 2019 09:52:43 -0800
 Subject: [PATCH] ARM: dts: omap4-droid4: Fix typo in cpcap IRQ flags
@@ -15,6 +15,7 @@ Cc: Sebastian Reichel <sre@kernel.org>
 Reported-by: Pavel Machek <pavel@ucw.cz>
 Tested-by: Pavel Machek <pavel@ucw.cz>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/motorola-cpcap-mapphone.dtsi b/arch/arm/boot/dts/motorola-cpcap-mapphone.dtsi
 index ddc7a7bb33c0..f57acf8f66b9 100644

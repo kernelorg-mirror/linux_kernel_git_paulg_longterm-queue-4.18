@@ -1,4 +1,4 @@
-From deb6bfabdbb634e91f36a4e9cb00a7137d72d886 Mon Sep 17 00:00:00 2001
+From 879b3ac38d446b9f1c3cacb52ce40c24c7cdbf59 Mon Sep 17 00:00:00 2001
 From: Bryan Whitehead <Bryan.Whitehead@microchip.com>
 Date: Wed, 13 Mar 2019 15:55:48 -0400
 Subject: [PATCH] lan743x: Fix TX Stall Issue
@@ -33,12 +33,13 @@ the vector auto clear feature to be used.
 Fixes: 23f0703c125b ("lan743x: Add main source files for new lan743x driver")
 Signed-off-by: Bryan Whitehead <Bryan.Whitehead@microchip.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/microchip/lan743x_main.c b/drivers/net/ethernet/microchip/lan743x_main.c
-index 2876bab642e2..13e6bf13ac4d 100644
+index 1a421e46e269..6c6602e74087 100644
 --- a/drivers/net/ethernet/microchip/lan743x_main.c
 +++ b/drivers/net/ethernet/microchip/lan743x_main.c
-@@ -585,8 +585,7 @@ static int lan743x_intr_open(struct lan743x_adapter *adapter)
+@@ -579,8 +579,7 @@ static int lan743x_intr_open(struct lan743x_adapter *adapter)
  
  		if (adapter->csr.flags &
  		   LAN743X_CSR_FLAG_SUPPORTS_INTR_AUTO_SET_CLR) {
@@ -48,7 +49,7 @@ index 2876bab642e2..13e6bf13ac4d 100644
  				LAN743X_VECTOR_FLAG_SOURCE_ENABLE_AUTO_SET |
  				LAN743X_VECTOR_FLAG_SOURCE_ENABLE_AUTO_CLEAR |
  				LAN743X_VECTOR_FLAG_SOURCE_STATUS_AUTO_CLEAR;
-@@ -599,12 +598,6 @@ static int lan743x_intr_open(struct lan743x_adapter *adapter)
+@@ -593,12 +592,6 @@ static int lan743x_intr_open(struct lan743x_adapter *adapter)
  			/* map TX interrupt to vector */
  			int_vec_map1 |= INT_VEC_MAP1_TX_VEC_(index, vector);
  			lan743x_csr_write(adapter, INT_VEC_MAP1, int_vec_map1);

@@ -1,4 +1,4 @@
-From f1724c0883bb0ce93b8dcb94b53dcca3b75ac9a7 Mon Sep 17 00:00:00 2001
+From c86ff90f6229c40acf427864536dfd630d410f55 Mon Sep 17 00:00:00 2001
 From: Jerry Snitselaar <jsnitsel@redhat.com>
 Date: Sat, 19 Jan 2019 10:38:05 -0700
 Subject: [PATCH] iommu/amd: Unmap all mapped pages in error path of map_sg
@@ -17,12 +17,13 @@ Fixes: 80187fd39dcb ("iommu/amd: Optimize map_sg and unmap_sg")
 Cc: Joerg Roedel <joro@8bytes.org>
 Signed-off-by: Jerry Snitselaar <jsnitsel@redhat.com>
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/amd_iommu.c b/drivers/iommu/amd_iommu.c
-index 418df8ff3e50..843b825cc1c4 100644
+index 0c045516196e..2d5e5e793347 100644
 --- a/drivers/iommu/amd_iommu.c
 +++ b/drivers/iommu/amd_iommu.c
-@@ -2617,7 +2617,7 @@ out_unmap:
+@@ -2565,7 +2565,7 @@ static int map_sg(struct device *dev, struct scatterlist *sglist,
  			bus_addr  = address + s->dma_address + (j << PAGE_SHIFT);
  			iommu_unmap_page(domain, bus_addr, PAGE_SIZE);
  

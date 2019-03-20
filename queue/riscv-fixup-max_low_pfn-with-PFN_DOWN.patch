@@ -1,4 +1,4 @@
-From 28198c4639b39899a728ac89aea29d2a7a72562f Mon Sep 17 00:00:00 2001
+From 4ab3c720254dad9e84b33e229064070b4d9eb117 Mon Sep 17 00:00:00 2001
 From: Guo Ren <ren_guo@c-sky.com>
 Date: Sat, 12 Jan 2019 16:16:27 +0800
 Subject: [PATCH] riscv: fixup max_low_pfn with PFN_DOWN.
@@ -10,12 +10,13 @@ max_low_pfn should be pfn_size not byte_size.
 Signed-off-by: Guo Ren <ren_guo@c-sky.com>
 Signed-off-by: Mao Han <mao_han@c-sky.com>
 Signed-off-by: Palmer Dabbelt <palmer@sifive.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/riscv/kernel/setup.c b/arch/riscv/kernel/setup.c
-index 6e079e94b638..77564310235f 100644
+index dcff272aee06..b7394b64c6ae 100644
 --- a/arch/riscv/kernel/setup.c
 +++ b/arch/riscv/kernel/setup.c
-@@ -181,7 +181,7 @@ static void __init setup_bootmem(void)
+@@ -165,7 +165,7 @@ static void __init setup_bootmem(void)
  	BUG_ON(mem_size == 0);
  
  	set_max_mapnr(PFN_DOWN(mem_size));
@@ -25,10 +26,10 @@ index 6e079e94b638..77564310235f 100644
  #ifdef CONFIG_BLK_DEV_INITRD
  	setup_initrd();
 diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
-index 1d9bfaff60bc..658ebf645f42 100644
+index 58a522f9bcc3..200a4b315e15 100644
 --- a/arch/riscv/mm/init.c
 +++ b/arch/riscv/mm/init.c
-@@ -28,7 +28,8 @@ static void __init zone_sizes_init(void)
+@@ -29,7 +29,8 @@ static void __init zone_sizes_init(void)
  	unsigned long max_zone_pfns[MAX_NR_ZONES] = { 0, };
  
  #ifdef CONFIG_ZONE_DMA32

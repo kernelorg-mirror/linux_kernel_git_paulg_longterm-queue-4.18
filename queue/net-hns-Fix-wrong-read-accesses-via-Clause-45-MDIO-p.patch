@@ -1,4 +1,4 @@
-From cec8abba13e6a26729dfed41019720068eeeff2b Mon Sep 17 00:00:00 2001
+From 2936b6143c3bb984ce540558020f7e9a3eb917a7 Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Sat, 26 Jan 2019 17:18:27 +0800
 Subject: [PATCH] net: hns: Fix wrong read accesses via Clause 45 MDIO protocol
@@ -12,6 +12,7 @@ can not read the right value of any phy registers. This patch fixes it.
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: Peng Li <lipeng321@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns_mdio.c b/drivers/net/ethernet/hisilicon/hns_mdio.c
 index 017e08452d8c..baf5cc251f32 100644

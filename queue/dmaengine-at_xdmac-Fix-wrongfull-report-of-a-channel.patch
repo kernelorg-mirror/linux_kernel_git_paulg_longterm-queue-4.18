@@ -1,4 +1,4 @@
-From e6417c83d12b26d173b997b466a668a00376c4c2 Mon Sep 17 00:00:00 2001
+From 1f28ca6eac117f710a3e392438ca2bbb0f74e2a4 Mon Sep 17 00:00:00 2001
 From: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>
 Date: Wed, 23 Jan 2019 16:33:47 +0000
 Subject: [PATCH] dmaengine: at_xdmac: Fix wrongfull report of a channel as in
@@ -29,6 +29,7 @@ Fixes: e1f7c9eee707 ("dmaengine: at_xdmac: creation of the atmel eXtended DMA Co
 Signed-off-by: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>
 Acked-by: Ludovic Desroches <ludovic.desroches@microchip.com>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/at_xdmac.c b/drivers/dma/at_xdmac.c
 index 4bf72561667c..a75b95fac3bd 100644

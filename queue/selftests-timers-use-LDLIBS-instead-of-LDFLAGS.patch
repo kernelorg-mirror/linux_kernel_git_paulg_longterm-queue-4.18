@@ -1,4 +1,4 @@
-From 7d4e591bc051d3382c45caaa2530969fb42ed23d Mon Sep 17 00:00:00 2001
+From 7ceedf5314e494ee0f3916b99cb7dada9117da4c Mon Sep 17 00:00:00 2001
 From: Fathi Boudra <fathi.boudra@linaro.org>
 Date: Wed, 16 Jan 2019 11:43:20 -0600
 Subject: [PATCH] selftests: timers: use LDLIBS instead of LDFLAGS
@@ -56,6 +56,7 @@ libpthread.
 Signed-off-by: Denys Dmytriyenko <denys@ti.com>
 Signed-off-by: Fathi Boudra <fathi.boudra@linaro.org>
 Signed-off-by: Shuah Khan <shuah@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/timers/Makefile b/tools/testing/selftests/timers/Makefile
 index c02683cfb6c9..7656c7ce79d9 100644

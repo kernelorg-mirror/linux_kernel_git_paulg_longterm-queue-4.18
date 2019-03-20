@@ -1,4 +1,4 @@
-From 8bf8c6da53c2265aea365a1de6038f118f522113 Mon Sep 17 00:00:00 2001
+From c9ce9ab0af8d687f29d14dcffdea07fe70beb2a4 Mon Sep 17 00:00:00 2001
 From: Tony Jones <tonyj@suse.de>
 Date: Sun, 20 Jan 2019 11:14:14 -0800
 Subject: [PATCH] perf script: Fix crash when processing recorded stat data
@@ -64,12 +64,13 @@ Cc: Jin Yao <yao.jin@linux.intel.com>
 Fixes: 1fcd03946b52 ("perf stat: Update per-thread shadow stats")
 Link: http://lkml.kernel.org/r/20190120191414.12925-1-tonyj@suse.de
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-index 357906ed1898..ac221f137ed2 100644
+index f7f6e93aa54e..c272d52f90d6 100644
 --- a/tools/perf/builtin-script.c
 +++ b/tools/perf/builtin-script.c
-@@ -1681,13 +1681,8 @@ static void perf_sample__fprint_metric(struct perf_script *script,
+@@ -1589,13 +1589,8 @@ static void perf_sample__fprint_metric(struct perf_script *script,
  		.force_header = false,
  	};
  	struct perf_evsel *ev2;
@@ -83,7 +84,7 @@ index 357906ed1898..ac221f137ed2 100644
  	if (!evsel->stats)
  		perf_evlist__alloc_stats(script->session->evlist, false);
  	if (evsel_script(evsel->leader)->gnum++ == 0)
-@@ -2359,6 +2354,8 @@ static int __cmd_script(struct perf_script *script)
+@@ -2214,6 +2209,8 @@ static int __cmd_script(struct perf_script *script)
  
  	signal(SIGINT, sig_handler);
  

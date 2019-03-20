@@ -1,4 +1,4 @@
-From 8437fcf14deed67e5ad90b5e8abf62fb20f30881 Mon Sep 17 00:00:00 2001
+From 2fa10eda620ceead23ad9a1934596196f636f848 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Thu, 24 Jan 2019 13:33:27 +0300
 Subject: [PATCH] scsi: 53c700: pass correct "dev" to dma_alloc_attrs()
@@ -13,9 +13,10 @@ This bug predates git version control.
 
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/53c700.c b/drivers/scsi/53c700.c
-index 128d658d472a..16957d7ac414 100644
+index 6be77b3aa8a5..ac79f2088b31 100644
 --- a/drivers/scsi/53c700.c
 +++ b/drivers/scsi/53c700.c
 @@ -295,7 +295,7 @@ NCR_700_detect(struct scsi_host_template *tpnt,

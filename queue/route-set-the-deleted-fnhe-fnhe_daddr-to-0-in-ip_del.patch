@@ -1,4 +1,4 @@
-From ee60ad219f5c7c4fb2f047f88037770063ef785f Mon Sep 17 00:00:00 2001
+From 5a99c0cebc7cd3eb6aed9bbfce1e042ae7e90533 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Fri, 8 Mar 2019 14:50:54 +0800
 Subject: [PATCH] route: set the deleted fnhe fnhe_daddr to 0 in ip_del_fnhe to
@@ -34,12 +34,13 @@ Signed-off-by: Jon Maxwell <jmaxwell37@gmail.com>
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Reviewed-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index 8ca3642f0d9b..a5da63e5faa2 100644
+index 71ec7fc18b54..6dd0dfe92711 100644
 --- a/net/ipv4/route.c
 +++ b/net/ipv4/route.c
-@@ -1303,6 +1303,10 @@ static void ip_del_fnhe(struct fib_nh *nh, __be32 daddr)
+@@ -1308,6 +1308,10 @@ static void ip_del_fnhe(struct fib_nh *nh, __be32 daddr)
  		if (fnhe->fnhe_daddr == daddr) {
  			rcu_assign_pointer(*fnhe_p, rcu_dereference_protected(
  				fnhe->fnhe_next, lockdep_is_held(&fnhe_lock)));

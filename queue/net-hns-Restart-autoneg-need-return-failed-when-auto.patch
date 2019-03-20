@@ -1,4 +1,4 @@
-From ed29ca8b9592562559c64d027fb5eb126e463e2c Mon Sep 17 00:00:00 2001
+From 3fe6ca5bc26dce5f15a4a6a9412ad461367f87d6 Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Sat, 26 Jan 2019 17:18:26 +0800
 Subject: [PATCH] net: hns: Restart autoneg need return failed when autoneg off
@@ -12,12 +12,13 @@ do the same.
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: Peng Li <lipeng321@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_ethtool.c b/drivers/net/ethernet/hisilicon/hns/hns_ethtool.c
-index 8e9b95871d30..ce15d2350db9 100644
+index c1e947bb852f..14df03f60e05 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_ethtool.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_ethtool.c
-@@ -1157,16 +1157,18 @@ static int hns_get_regs_len(struct net_device *net_dev)
+@@ -1154,16 +1154,18 @@ static int hns_get_regs_len(struct net_device *net_dev)
   */
  static int hns_nic_nway_reset(struct net_device *netdev)
  {

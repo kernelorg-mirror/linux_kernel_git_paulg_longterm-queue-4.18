@@ -1,4 +1,4 @@
-From 85965487abc540368393a15491e6e7fcd230039d Mon Sep 17 00:00:00 2001
+From b7b24c1386d5de425c0be31f4175102c41eeae19 Mon Sep 17 00:00:00 2001
 From: Stefano Garzarella <sgarzare@redhat.com>
 Date: Fri, 1 Feb 2019 12:42:07 +0100
 Subject: [PATCH] vsock/virtio: reset connected sockets on device removal
@@ -11,6 +11,7 @@ connected sockets in order to inform the users.
 Signed-off-by: Stefano Garzarella <sgarzare@redhat.com>
 Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
 index 9dae54698737..15eb5d3d4750 100644

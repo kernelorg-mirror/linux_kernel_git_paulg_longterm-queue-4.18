@@ -1,4 +1,4 @@
-From 69ffaebb90369ce08657b5aea4896777b9d6e8fc Mon Sep 17 00:00:00 2001
+From 78c54e24558f4f4fefdf4a060cb075fb6ec613e4 Mon Sep 17 00:00:00 2001
 From: David Howells <dhowells@redhat.com>
 Date: Sat, 9 Mar 2019 00:29:58 +0000
 Subject: [PATCH] rxrpc: Fix client call queueing, waiting for channel
@@ -20,12 +20,13 @@ Fixes: 45025bceef17 ("rxrpc: Improve management and caching of client connection
 Signed-off-by: David Howells <dhowells@redhat.com>
 Reviewed-by: Marc Dionne <marc.dionne@auristor.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/rxrpc/conn_client.c b/net/rxrpc/conn_client.c
-index f307a05076e1..83797b3949e2 100644
+index 0be19132202b..867b769800dc 100644
 --- a/net/rxrpc/conn_client.c
 +++ b/net/rxrpc/conn_client.c
-@@ -353,7 +353,7 @@ static int rxrpc_get_client_conn(struct rxrpc_sock *rx,
+@@ -352,7 +352,7 @@ static int rxrpc_get_client_conn(struct rxrpc_call *call,
  	 * normally have to take channel_lock but we do this before anyone else
  	 * can see the connection.
  	 */
@@ -34,7 +35,7 @@ index f307a05076e1..83797b3949e2 100644
  
  	if (cp->exclusive) {
  		call->conn = candidate;
-@@ -432,7 +432,7 @@ found_extant_conn:
+@@ -431,7 +431,7 @@ static int rxrpc_get_client_conn(struct rxrpc_call *call,
  	call->conn = conn;
  	call->security_ix = conn->security_ix;
  	call->service_id = conn->service_id;

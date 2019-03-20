@@ -1,4 +1,4 @@
-From 25384ce5f9530def39421597b1457d9462df6455 Mon Sep 17 00:00:00 2001
+From 2f1185b97497a33b6910c7f341647f0bdd8743b8 Mon Sep 17 00:00:00 2001
 From: Max Filippov <jcmvbkbc@gmail.com>
 Date: Sat, 26 Jan 2019 20:35:18 -0800
 Subject: [PATCH] xtensa: SMP: limit number of possible CPUs by NR_CPUS
@@ -23,6 +23,7 @@ board with more CPU cores than was configured in NR_CPUS:
     _startup+0x107/0x107
 
 Signed-off-by: Max Filippov <jcmvbkbc@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/xtensa/kernel/smp.c b/arch/xtensa/kernel/smp.c
 index 80be6449c497..be1f280c322c 100644

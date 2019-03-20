@@ -1,4 +1,4 @@
-From ae662eec8a515ab550524e04c793b5ddf1aae3a1 Mon Sep 17 00:00:00 2001
+From ac57fe014bc9e0e8350dcaa4982ffe852d1c732d Mon Sep 17 00:00:00 2001
 From: Alexandre Ghiti <aghiti@upmem.com>
 Date: Mon, 10 Dec 2018 06:21:46 +0000
 Subject: [PATCH] riscv: Adjust mmap base address at a third of task size
@@ -13,9 +13,10 @@ the process user address space.
 Signed-off-by: Alexandre Ghiti <aghiti@upmem.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Palmer Dabbelt <palmer@sifive.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/riscv/include/asm/processor.h b/arch/riscv/include/asm/processor.h
-index 0531f49af5c3..ce70bceb8872 100644
+index 3fe4af8147d2..c23578a37b44 100644
 --- a/arch/riscv/include/asm/processor.h
 +++ b/arch/riscv/include/asm/processor.h
 @@ -22,7 +22,7 @@

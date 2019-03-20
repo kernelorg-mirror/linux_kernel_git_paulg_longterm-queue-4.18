@@ -1,4 +1,4 @@
-From 43636c804df0126da669c261fc820fb22f62bfc2 Mon Sep 17 00:00:00 2001
+From a67b8f5bbfca5d9df0565c11ecb848b7102c6469 Mon Sep 17 00:00:00 2001
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Date: Mon, 21 Jan 2019 22:49:37 +0900
 Subject: [PATCH] fs: ratelimit __find_get_block_slow() failure message.
@@ -29,9 +29,10 @@ Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Cc: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/buffer.c b/fs/buffer.c
-index 52d024bfdbc1..48318fb74938 100644
+index cabc045f483d..1fbf5f7071a6 100644
 --- a/fs/buffer.c
 +++ b/fs/buffer.c
 @@ -200,6 +200,7 @@ __find_get_block_slow(struct block_device *bdev, sector_t block)

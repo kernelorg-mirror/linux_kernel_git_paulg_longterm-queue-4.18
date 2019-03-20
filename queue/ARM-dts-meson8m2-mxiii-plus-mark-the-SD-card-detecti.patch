@@ -1,4 +1,4 @@
-From 8615f5596335db0978cea593dcd0070dc5f8b116 Mon Sep 17 00:00:00 2001
+From d9a390af17dcea99b70f0466e559b2c2eaa550d8 Mon Sep 17 00:00:00 2001
 From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Date: Sat, 29 Dec 2018 13:57:11 +0100
 Subject: [PATCH] ARM: dts: meson8m2: mxiii-plus: mark the SD card detection
@@ -22,6 +22,7 @@ Fixes: 35ee52bea66c74 ("ARM: dts: meson8m2: add support for the Tronsmart MXIII 
 Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Reviewed-by: Linus Walleij <linus.walleij@linaro.org>
 Signed-off-by: Kevin Hilman <khilman@baylibre.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/meson8m2-mxiii-plus.dts b/arch/arm/boot/dts/meson8m2-mxiii-plus.dts
 index f5853610b20b..6ac02beb5fa7 100644

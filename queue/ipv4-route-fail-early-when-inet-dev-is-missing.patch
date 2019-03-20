@@ -1,4 +1,4 @@
-From 22c74764aa2943ecdf9f07c900d8a9c8ba6c9265 Mon Sep 17 00:00:00 2001
+From d8da2a1cb576dda6d2af56aad75a75a4d2769b5f Mon Sep 17 00:00:00 2001
 From: Paolo Abeni <pabeni@redhat.com>
 Date: Wed, 6 Mar 2019 10:42:53 +0100
 Subject: [PATCH] ipv4/route: fail early when inet dev is missing
@@ -21,12 +21,13 @@ Fixes: e58e41596811 ("net: Enable support for VRF with ipv4 multicast")
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Reviewed-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index 738ff0a1a048..8ca3642f0d9b 100644
+index 90570af6e206..71ec7fc18b54 100644
 --- a/net/ipv4/route.c
 +++ b/net/ipv4/route.c
-@@ -2149,12 +2149,13 @@ int ip_route_input_rcu(struct sk_buff *skb, __be32 daddr, __be32 saddr,
+@@ -2151,12 +2151,13 @@ int ip_route_input_rcu(struct sk_buff *skb, __be32 daddr, __be32 saddr,
  		int our = 0;
  		int err = -EINVAL;
  

@@ -1,4 +1,4 @@
-From 96167167b6e17b25c0e05ecc31119b73baeab094 Mon Sep 17 00:00:00 2001
+From 260fb88ea2bb1f9215fc0b409460efd98fc06a39 Mon Sep 17 00:00:00 2001
 From: Andi Kleen <ak@linux.intel.com>
 Date: Thu, 17 Jan 2019 11:48:34 -0800
 Subject: [PATCH] perf script: Fix crash with printing mixed trace point and
@@ -60,12 +60,13 @@ Tested-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 Acked-by: Jiri Olsa <jolsa@kernel.org>
 Link: http://lkml.kernel.org/r/20190117194834.21940-1-andi@firstfloor.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-index d079f36d342d..357906ed1898 100644
+index 568ddfac3213..f7f6e93aa54e 100644
 --- a/tools/perf/builtin-script.c
 +++ b/tools/perf/builtin-script.c
-@@ -1794,7 +1794,7 @@ static void process_event(struct perf_script *script,
+@@ -1658,7 +1658,7 @@ static void process_event(struct perf_script *script,
  		return;
  	}
  

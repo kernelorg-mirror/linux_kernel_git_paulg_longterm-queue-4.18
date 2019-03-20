@@ -1,4 +1,4 @@
-From a89fac57b5d080771efd4d71feaae19877cf68f0 Mon Sep 17 00:00:00 2001
+From 1c647f0637c06dbccab405fbce2eedcf44711b70 Mon Sep 17 00:00:00 2001
 From: Alexei Starovoitov <ast@kernel.org>
 Date: Wed, 30 Jan 2019 18:12:43 -0800
 Subject: [PATCH] bpf: fix lockdep false positive in percpu_freelist
@@ -159,12 +159,13 @@ Reported-by: Eric Dumazet <eric.dumazet@gmail.com>
 Acked-by: Martin KaFai Lau <kafai@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
-index 4b7c76765d9d..f9274114c88d 100644
+index 513d9dfcf4ee..7135a7da8155 100644
 --- a/kernel/bpf/hashtab.c
 +++ b/kernel/bpf/hashtab.c
-@@ -686,7 +686,7 @@ static void free_htab_elem(struct bpf_htab *htab, struct htab_elem *l)
+@@ -672,7 +672,7 @@ static void free_htab_elem(struct bpf_htab *htab, struct htab_elem *l)
  	}
  
  	if (htab_is_prealloc(htab)) {
@@ -173,7 +174,7 @@ index 4b7c76765d9d..f9274114c88d 100644
  	} else {
  		atomic_dec(&htab->count);
  		l->htab = htab;
-@@ -748,7 +748,7 @@ static struct htab_elem *alloc_htab_elem(struct bpf_htab *htab, void *key,
+@@ -734,7 +734,7 @@ static struct htab_elem *alloc_htab_elem(struct bpf_htab *htab, void *key,
  		} else {
  			struct pcpu_freelist_node *l;
  
@@ -231,7 +232,7 @@ index 673fa6fe2d73..0c1b4ba9e90e 100644
  		i++;
  		buf += elem_size;
  		if (i == nr_elems)
-@@ -74,14 +84,12 @@ again:
+@@ -74,14 +84,12 @@ void pcpu_freelist_populate(struct pcpu_freelist *s, void *buf, u32 elem_size,
  	local_irq_restore(flags);
  }
  

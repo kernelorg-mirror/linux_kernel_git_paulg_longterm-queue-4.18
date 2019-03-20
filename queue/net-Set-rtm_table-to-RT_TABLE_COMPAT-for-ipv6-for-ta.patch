@@ -1,4 +1,4 @@
-From 97f0082a0592212fc15d4680f5a4d80f79a1687c Mon Sep 17 00:00:00 2001
+From f4753fb8abedbe35c5da97e7bdad24844bff0ee4 Mon Sep 17 00:00:00 2001
 From: Kalash Nainwal <kalash@arista.com>
 Date: Wed, 20 Feb 2019 16:23:04 -0800
 Subject: [PATCH] net: Set rtm_table to RT_TABLE_COMPAT for ipv6 for tables >
@@ -13,12 +13,13 @@ id > 255 for legacy software").
 
 Signed-off-by: Kalash Nainwal <kalash@arista.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 047c47224dba..ce15dc4ccbfa 100644
+index bf1b20945131..dd8c1007cb20 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -4665,7 +4665,7 @@ static int rt6_fill_node(struct net *net, struct sk_buff *skb,
+@@ -4703,7 +4703,7 @@ static int rt6_fill_node(struct net *net, struct sk_buff *skb,
  		table = rt->fib6_table->tb6_id;
  	else
  		table = RT6_TABLE_UNSPEC;

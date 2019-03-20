@@ -1,4 +1,4 @@
-From 24feb47c5fa5b825efb0151f28906dfdad027e61 Mon Sep 17 00:00:00 2001
+From 4eda519130867edb229ecd19e79a1fa96402bbd6 Mon Sep 17 00:00:00 2001
 From: Mikhail Zaslonko <zaslonko@linux.ibm.com>
 Date: Fri, 1 Feb 2019 14:20:38 -0800
 Subject: [PATCH] mm, memory_hotplug: test_pages_in_a_zone do not pass the end
@@ -50,12 +50,13 @@ Cc: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
 Cc: Pavel Tatashin <pasha.tatashin@soleen.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index 91e6fef4cf9f..ecc5ee04e301 100644
+index 66d4da072847..0c03b1f61f7a 100644
 --- a/mm/memory_hotplug.c
 +++ b/mm/memory_hotplug.c
-@@ -1274,6 +1274,9 @@ int test_pages_in_a_zone(unsigned long start_pfn, unsigned long end_pfn,
+@@ -1306,6 +1306,9 @@ int test_pages_in_a_zone(unsigned long start_pfn, unsigned long end_pfn,
  				i++;
  			if (i == MAX_ORDER_NR_PAGES || pfn + i >= end_pfn)
  				continue;

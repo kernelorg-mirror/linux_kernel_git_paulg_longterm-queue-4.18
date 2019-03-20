@@ -1,4 +1,4 @@
-From 7cc9f7003a969d359f608ebb701d42cafe75b84a Mon Sep 17 00:00:00 2001
+From a8fa8a0f669454e76f7d4d0ad1d7e45388bef0c6 Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Wed, 20 Feb 2019 00:15:30 +0100
 Subject: [PATCH] ipvlan: disallow userns cap_net_admin to change global
@@ -101,12 +101,13 @@ then disallowed after the patch.
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Mahesh Bandewar <maheshb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ipvlan/ipvlan_main.c b/drivers/net/ipvlan/ipvlan_main.c
-index 7cdac77d0c68..07e41c42bcf5 100644
+index 5fb541897863..68b8007da82b 100644
 --- a/drivers/net/ipvlan/ipvlan_main.c
 +++ b/drivers/net/ipvlan/ipvlan_main.c
-@@ -499,6 +499,8 @@ static int ipvlan_nl_changelink(struct net_device *dev,
+@@ -494,6 +494,8 @@ static int ipvlan_nl_changelink(struct net_device *dev,
  
  	if (!data)
  		return 0;
@@ -115,7 +116,7 @@ index 7cdac77d0c68..07e41c42bcf5 100644
  
  	if (data[IFLA_IPVLAN_MODE]) {
  		u16 nmode = nla_get_u16(data[IFLA_IPVLAN_MODE]);
-@@ -601,6 +603,8 @@ int ipvlan_link_new(struct net *src_net, struct net_device *dev,
+@@ -596,6 +598,8 @@ int ipvlan_link_new(struct net *src_net, struct net_device *dev,
  		struct ipvl_dev *tmp = netdev_priv(phy_dev);
  
  		phy_dev = tmp->phy_dev;

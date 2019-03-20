@@ -1,4 +1,4 @@
-From 83b944174ad79825ae84a47af1a0354485b24602 Mon Sep 17 00:00:00 2001
+From b82df9befd39b1a4e5fc50943e12f9ff91771844 Mon Sep 17 00:00:00 2001
 From: Jan Kiszka <jan.kiszka@siemens.com>
 Date: Thu, 24 Jan 2019 08:52:33 +0100
 Subject: [PATCH] arm64: dts: hikey: Give wifi some time after power-on
@@ -22,9 +22,10 @@ Cc: <stable@vger.kernel.org> #4.12+
 Signed-off-by: Jan Kiszka <jan.kiszka@siemens.com>
 Acked-by: Ulf Hansson <ulf.hansson@linaro.org>
 Signed-off-by: Wei Xu <xuwei5@hisilicon.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/boot/dts/hisilicon/hi6220-hikey.dts b/arch/arm64/boot/dts/hisilicon/hi6220-hikey.dts
-index 610235028cc7..ba946543dd0a 100644
+index 7f12624f6c8e..e243e684da3d 100644
 --- a/arch/arm64/boot/dts/hisilicon/hi6220-hikey.dts
 +++ b/arch/arm64/boot/dts/hisilicon/hi6220-hikey.dts
 @@ -118,6 +118,7 @@

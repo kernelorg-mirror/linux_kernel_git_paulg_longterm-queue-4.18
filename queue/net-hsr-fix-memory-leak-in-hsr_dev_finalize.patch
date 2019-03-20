@@ -1,4 +1,4 @@
-From 6caabe7f197d3466d238f70915d65301f1716626 Mon Sep 17 00:00:00 2001
+From 5f2c63678c15ab6a8c62d524bda980e0264c2204 Mon Sep 17 00:00:00 2001
 From: Mao Wenan <maowenan@huawei.com>
 Date: Wed, 6 Mar 2019 22:45:01 +0800
 Subject: [PATCH] net: hsr: fix memory leak in hsr_dev_finalize()
@@ -40,6 +40,7 @@ Fixes: c5a759117210 ("net/hsr: Use list_head (and rcu) instead of array for slav
 Reported-by: Hulk Robot <hulkci@huawei.com>
 Signed-off-by: Mao Wenan <maowenan@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/hsr/hsr_device.c b/net/hsr/hsr_device.c
 index b8cd43c9ed5b..c4676bacb8db 100644

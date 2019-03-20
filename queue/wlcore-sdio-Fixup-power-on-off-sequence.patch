@@ -1,4 +1,4 @@
-From 13e62626c578d9889ebbda7c521be5adff9bef8e Mon Sep 17 00:00:00 2001
+From 91cd9c6089705d8a477e8cad29f5bd65c74eaba6 Mon Sep 17 00:00:00 2001
 From: Ulf Hansson <ulf.hansson@linaro.org>
 Date: Wed, 16 Jan 2019 12:37:23 +0100
 Subject: [PATCH] wlcore: sdio: Fixup power on/off sequence
@@ -29,9 +29,10 @@ Tested-by: Tony Lindgren <tony@atomide.com>
 Tested-by: Anders Roxell <anders.roxell@linaro.org>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ti/wlcore/sdio.c b/drivers/net/wireless/ti/wlcore/sdio.c
-index bd10165d7eec..4d4b07701149 100644
+index 750bea3574ee..627df164b7b6 100644
 --- a/drivers/net/wireless/ti/wlcore/sdio.c
 +++ b/drivers/net/wireless/ti/wlcore/sdio.c
 @@ -164,6 +164,12 @@ static int wl12xx_sdio_power_on(struct wl12xx_sdio_glue *glue)

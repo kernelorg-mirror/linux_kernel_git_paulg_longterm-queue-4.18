@@ -1,4 +1,4 @@
-From f97a0944a72b26a2bece72516294e112a890f98a Mon Sep 17 00:00:00 2001
+From 26fe9186da796f2e21491f242e950974d3733609 Mon Sep 17 00:00:00 2001
 From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Date: Tue, 26 Feb 2019 13:38:37 +0900
 Subject: [PATCH] ALSA: firewire-motu: fix construction of PCM frame for
@@ -25,6 +25,7 @@ Cc: <stable@vger.kernel.org> # v4.12+
 Fixes: 4641c9394010 ("ALSA: firewire-motu: add MOTU specific protocol layer")
 Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/firewire/motu/amdtp-motu.c b/sound/firewire/motu/amdtp-motu.c
 index f0555a24d90e..6c9b743ea74b 100644

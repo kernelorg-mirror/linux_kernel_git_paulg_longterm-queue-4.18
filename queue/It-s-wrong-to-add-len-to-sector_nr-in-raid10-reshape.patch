@@ -1,4 +1,4 @@
-From b761dcf1217760a42f7897c31dcb649f59b2333e Mon Sep 17 00:00:00 2001
+From 5922adb3e170bf1c8c5e8db36d6f44dd07ea74db Mon Sep 17 00:00:00 2001
 From: Xiao Ni <xni@redhat.com>
 Date: Fri, 8 Mar 2019 23:52:05 +0800
 Subject: [PATCH] It's wrong to add len to sector_nr in raid10 reshape twice
@@ -13,12 +13,13 @@ corruption.
 Cc: stable@vger.kernel.org # v3.16+
 Signed-off-by: Xiao Ni <xni@redhat.com>
 Signed-off-by: Song Liu <songliubraving@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index abb5d382f64d..ecef42bfe19d 100644
+index cb3e5221956c..a248b8e8f6f3 100644
 --- a/drivers/md/raid10.c
 +++ b/drivers/md/raid10.c
-@@ -4670,7 +4670,6 @@ read_more:
+@@ -4632,7 +4632,6 @@ static sector_t reshape_request(struct mddev *mddev, sector_t sector_nr,
  	atomic_inc(&r10_bio->remaining);
  	read_bio->bi_next = NULL;
  	generic_make_request(read_bio);

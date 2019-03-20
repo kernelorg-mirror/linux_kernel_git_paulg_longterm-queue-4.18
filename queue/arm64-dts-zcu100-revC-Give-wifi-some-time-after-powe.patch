@@ -1,4 +1,4 @@
-From 3bc6153ae5af8245d8170d856ada736aa6a5b3a3 Mon Sep 17 00:00:00 2001
+From 0892334a88b6de17ec5488abd06ab4d2e464da48 Mon Sep 17 00:00:00 2001
 From: Jan Kiszka <jan.kiszka@siemens.com>
 Date: Thu, 24 Jan 2019 09:28:59 +0100
 Subject: [PATCH] arm64: dts: zcu100-revC: Give wifi some time after power-on
@@ -20,6 +20,7 @@ Fixes: 5869ba0653b9 ("arm64: zynqmp: Add support for Xilinx zcu100-revC")
 Signed-off-by: Jan Kiszka <jan.kiszka@siemens.com>
 Acked-by: Ulf Hansson <ulf.hansson@linaro.org>
 Signed-off-by: Michal Simek <michal.simek@xilinx.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/boot/dts/xilinx/zynqmp-zcu100-revC.dts b/arch/arm64/boot/dts/xilinx/zynqmp-zcu100-revC.dts
 index 3e862a9faf26..243eb30cd788 100644

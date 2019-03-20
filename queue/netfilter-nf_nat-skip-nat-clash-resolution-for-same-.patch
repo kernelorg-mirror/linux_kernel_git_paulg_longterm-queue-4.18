@@ -1,4 +1,4 @@
-From 4e35c1cb9460240e983a01745b5f29fe3a4d8e39 Mon Sep 17 00:00:00 2001
+From c27319fbee4c699667eeda724cb3979fcdf6ba63 Mon Sep 17 00:00:00 2001
 From: Martynas Pumputis <martynas@weave.works>
 Date: Tue, 29 Jan 2019 15:51:42 +0100
 Subject: [PATCH] netfilter: nf_nat: skip nat clash resolution for same-origin
@@ -35,12 +35,13 @@ colliding reply tuples if the IP_CT_DIR_ORIGINAL tuples are equal.
 Signed-off-by: Martynas Pumputis <martynas@weave.works>
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_conntrack_core.c b/net/netfilter/nf_conntrack_core.c
-index 741b533148ba..db4d46332e86 100644
+index 2d3723606fb0..6d39c7c6a330 100644
 --- a/net/netfilter/nf_conntrack_core.c
 +++ b/net/netfilter/nf_conntrack_core.c
-@@ -1007,6 +1007,22 @@ nf_conntrack_tuple_taken(const struct nf_conntrack_tuple *tuple,
+@@ -863,6 +863,22 @@ nf_conntrack_tuple_taken(const struct nf_conntrack_tuple *tuple,
  		}
  
  		if (nf_ct_key_equal(h, tuple, zone, net)) {

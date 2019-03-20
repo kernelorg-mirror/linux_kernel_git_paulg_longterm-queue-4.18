@@ -1,4 +1,4 @@
-From 1497e804d1a6e2bd9107ddf64b0310449f4673eb Mon Sep 17 00:00:00 2001
+From 7c0a05998ebe8dc151bcc749058428cdfaaf2241 Mon Sep 17 00:00:00 2001
 From: Stephane Eranian <eranian@google.com>
 Date: Sat, 19 Jan 2019 00:12:39 -0800
 Subject: [PATCH] perf tools: Handle TOPOLOGY headers with no CPU
@@ -27,6 +27,7 @@ Cc: Kan Liang <kan.liang@linux.intel.com>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Link: http://lkml.kernel.org/r/1547885559-1657-1-git-send-email-eranian@google.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/cpumap.c b/tools/perf/util/cpumap.c
 index 1ccbd3342069..383674f448fc 100644

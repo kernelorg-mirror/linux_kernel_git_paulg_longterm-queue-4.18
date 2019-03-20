@@ -1,4 +1,4 @@
-From 98bfc3414bda335dbd7fec58bde6266f991801d7 Mon Sep 17 00:00:00 2001
+From fbeca0ece20de5d206828bd2b61b8fee7ae1683f Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Tue, 29 Jan 2019 15:16:23 +0100
 Subject: [PATCH] selftests: netfilter: add simple masq/redirect test cases
@@ -9,6 +9,7 @@ Check basic nat/redirect/masquerade for ipv4 and ipv6.
 
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/netfilter/Makefile b/tools/testing/selftests/netfilter/Makefile
 index 47ed6cef93fb..c9ff2b47bd1c 100644
@@ -24,7 +25,7 @@ index 47ed6cef93fb..c9ff2b47bd1c 100644
  include ../lib.mk
 diff --git a/tools/testing/selftests/netfilter/nft_nat.sh b/tools/testing/selftests/netfilter/nft_nat.sh
 new file mode 100755
-index 000000000000..8ec76681605c
+index 000000000000..a39433761fed
 --- /dev/null
 +++ b/tools/testing/selftests/netfilter/nft_nat.sh
 @@ -0,0 +1,762 @@

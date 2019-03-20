@@ -1,4 +1,4 @@
-From 59a17706915fe5ea6f711e1f92d4fb706bce07fe Mon Sep 17 00:00:00 2001
+From 095b2cc650e709a9057c8ee917be34827ebbb341 Mon Sep 17 00:00:00 2001
 From: Jiri Olsa <jolsa@redhat.com>
 Date: Mon, 28 Jan 2019 14:35:26 +0100
 Subject: [PATCH] perf symbols: Filter out hidden symbols from labels
@@ -57,12 +57,13 @@ Cc: Nick Clifton <nickc@redhat.com>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Link: http://lkml.kernel.org/r/20190128133526.GD15461@krava
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
-index 695a73940329..dca7dfae69ad 100644
+index 6e70cc00c161..a701a8a48f00 100644
 --- a/tools/perf/util/symbol-elf.c
 +++ b/tools/perf/util/symbol-elf.c
-@@ -101,6 +101,11 @@ static inline uint8_t elf_sym__type(const GElf_Sym *sym)
+@@ -87,6 +87,11 @@ static inline uint8_t elf_sym__type(const GElf_Sym *sym)
  	return GELF_ST_TYPE(sym->st_info);
  }
  
@@ -74,7 +75,7 @@ index 695a73940329..dca7dfae69ad 100644
  #ifndef STT_GNU_IFUNC
  #define STT_GNU_IFUNC 10
  #endif
-@@ -125,7 +130,9 @@ static inline int elf_sym__is_label(const GElf_Sym *sym)
+@@ -111,7 +116,9 @@ static inline int elf_sym__is_label(const GElf_Sym *sym)
  	return elf_sym__type(sym) == STT_NOTYPE &&
  		sym->st_name != 0 &&
  		sym->st_shndx != SHN_UNDEF &&

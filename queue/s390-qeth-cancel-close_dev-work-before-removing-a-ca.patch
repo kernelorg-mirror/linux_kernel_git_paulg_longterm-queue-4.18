@@ -1,4 +1,4 @@
-From cd7fe811a8a783be950b114e300dd308e1720800 Mon Sep 17 00:00:00 2001
+From e3551203082b782d47d61c58905e4c2f355d5fba Mon Sep 17 00:00:00 2001
 From: Julian Wiedmann <jwi@linux.ibm.com>
 Date: Mon, 4 Feb 2019 17:40:08 +0100
 Subject: [PATCH] s390/qeth: cancel close_dev work before removing a card
@@ -13,6 +13,7 @@ So make sure that the work is completed before freeing the card.
 Fixes: 0f54761d167f ("qeth: Support VEPA mode")
 Signed-off-by: Julian Wiedmann <jwi@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/net/qeth_core.h b/drivers/s390/net/qeth_core.h
 index a246a618f9a4..6af09e9b918f 100644

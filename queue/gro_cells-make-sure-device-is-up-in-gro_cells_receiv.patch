@@ -1,4 +1,4 @@
-From 2a5ff07a0eb945f291e361aa6f6becca8340ba46 Mon Sep 17 00:00:00 2001
+From b505078449384fb35bb796e5f8a555b7248ab238 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sun, 10 Mar 2019 10:39:37 -0700
 Subject: [PATCH] gro_cells: make sure device is up in gro_cells_receive()
@@ -78,6 +78,7 @@ Fixes: c9e6bc644e55 ("net: add gro_cells infrastructure")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/gro_cells.c b/net/core/gro_cells.c
 index acf45ddbe924..e095fb871d91 100644

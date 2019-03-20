@@ -1,4 +1,4 @@
-From ffb057f98928aa099b08e419bbe5afc26ec9f448 Mon Sep 17 00:00:00 2001
+From 37482dfa246380b97cc8c3e22ac1aad8107d3e30 Mon Sep 17 00:00:00 2001
 From: Manish Chopra <manishc@marvell.com>
 Date: Mon, 28 Jan 2019 10:05:08 -0800
 Subject: [PATCH] qed: Fix stack out of bounds bug
@@ -71,12 +71,13 @@ due to inappropriate casting of "pq_flags". Fix the type of "pq_flags".
 Signed-off-by: Manish Chopra <manishc@marvell.com>
 Signed-off-by: Ariel Elior <aelior@marvell.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_dev.c b/drivers/net/ethernet/qlogic/qed/qed_dev.c
-index 8f6551421945..2ecaaaa4469a 100644
+index 2832891a8d5d..b0748f454f6b 100644
 --- a/drivers/net/ethernet/qlogic/qed/qed_dev.c
 +++ b/drivers/net/ethernet/qlogic/qed/qed_dev.c
-@@ -795,19 +795,19 @@ static void qed_init_qm_pq(struct qed_hwfn *p_hwfn,
+@@ -436,19 +436,19 @@ static void qed_init_qm_pq(struct qed_hwfn *p_hwfn,
  
  /* get pq index according to PQ_FLAGS */
  static u16 *qed_init_qm_get_idx_from_flags(struct qed_hwfn *p_hwfn,

@@ -1,4 +1,4 @@
-From 4ec5302fa906ec9d86597b236f62315bacdb9622 Mon Sep 17 00:00:00 2001
+From 7c2dec104bd89ac7e9047e864715fd3c9910885d Mon Sep 17 00:00:00 2001
 From: Jose Abreu <jose.abreu@synopsys.com>
 Date: Wed, 30 Jan 2019 15:54:19 +0100
 Subject: [PATCH] net: stmmac: Fallback to Platform Data clock in Watchdog
@@ -17,12 +17,13 @@ Cc: David S. Miller <davem@davemloft.net>
 Cc: Giuseppe Cavallaro <peppe.cavallaro@st.com>
 Cc: Alexandre Torgue <alexandre.torgue@st.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_ethtool.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_ethtool.c
-index d1f61c25d82b..5d85742a2be0 100644
+index 9caf79ba5ef1..4d5fb4b51cc4 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_ethtool.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_ethtool.c
-@@ -721,8 +721,11 @@ static u32 stmmac_usec2riwt(u32 usec, struct stmmac_priv *priv)
+@@ -719,8 +719,11 @@ static u32 stmmac_usec2riwt(u32 usec, struct stmmac_priv *priv)
  {
  	unsigned long clk = clk_get_rate(priv->plat->stmmac_clk);
  
@@ -36,7 +37,7 @@ index d1f61c25d82b..5d85742a2be0 100644
  
  	return (usec * (clk / 1000000)) / 256;
  }
-@@ -731,8 +734,11 @@ static u32 stmmac_riwt2usec(u32 riwt, struct stmmac_priv *priv)
+@@ -729,8 +732,11 @@ static u32 stmmac_riwt2usec(u32 riwt, struct stmmac_priv *priv)
  {
  	unsigned long clk = clk_get_rate(priv->plat->stmmac_clk);
  
@@ -51,7 +52,7 @@ index d1f61c25d82b..5d85742a2be0 100644
  	return (riwt * 256) / (clk / 1000000);
  }
 diff --git a/include/linux/stmmac.h b/include/linux/stmmac.h
-index 7ddfc65586b0..4335bd771ce5 100644
+index f62e7721cd71..559126590d6a 100644
 --- a/include/linux/stmmac.h
 +++ b/include/linux/stmmac.h
 @@ -184,6 +184,7 @@ struct plat_stmmacenet_data {

@@ -1,4 +1,4 @@
-From e35e26b26e955c53e61c154ba26b9bb15da6b858 Mon Sep 17 00:00:00 2001
+From e308d653744265570f427733e5bfe33387b37849 Mon Sep 17 00:00:00 2001
 From: Carlo Caione <ccaione@baylibre.com>
 Date: Fri, 7 Dec 2018 10:52:31 +0000
 Subject: [PATCH] arm: dts: meson: Fix IRQ trigger type for macirq
@@ -26,12 +26,13 @@ Signed-off-by: Carlo Caione <ccaione@baylibre.com>
 Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Tested-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Signed-off-by: Kevin Hilman <khilman@baylibre.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/meson.dtsi b/arch/arm/boot/dts/meson.dtsi
-index e4645f612712..2ab74860d962 100644
+index 0d9faf1a51ea..a86b89086334 100644
 --- a/arch/arm/boot/dts/meson.dtsi
 +++ b/arch/arm/boot/dts/meson.dtsi
-@@ -274,7 +274,7 @@
+@@ -263,7 +263,7 @@
  			compatible = "amlogic,meson6-dwmac", "snps,dwmac";
  			reg = <0xc9410000 0x10000
  			       0xc1108108 0x4>;
@@ -41,10 +42,10 @@ index e4645f612712..2ab74860d962 100644
  			status = "disabled";
  		};
 diff --git a/arch/arm/boot/dts/meson8b-odroidc1.dts b/arch/arm/boot/dts/meson8b-odroidc1.dts
-index 58669abda259..a951a6632d0c 100644
+index ef3177d3da3d..9e48936e2d8d 100644
 --- a/arch/arm/boot/dts/meson8b-odroidc1.dts
 +++ b/arch/arm/boot/dts/meson8b-odroidc1.dts
-@@ -221,7 +221,6 @@
+@@ -125,7 +125,6 @@
  		/* Realtek RTL8211F (0x001cc916) */
  		eth_phy: ethernet-phy@0 {
  			reg = <0>;

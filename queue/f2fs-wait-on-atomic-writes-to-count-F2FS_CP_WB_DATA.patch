@@ -1,4 +1,4 @@
-From b7cc2db99051f0dc8e5097d2aaa40151fde4f0c5 Mon Sep 17 00:00:00 2001
+From 995abd46093f4653d88f496c7f3cca3d47517029 Mon Sep 17 00:00:00 2001
 From: Jaegeuk Kim <jaegeuk@kernel.org>
 Date: Fri, 28 Dec 2018 11:00:38 -0800
 Subject: [PATCH] f2fs: wait on atomic writes to count F2FS_CP_WB_DATA
@@ -25,6 +25,7 @@ Thread A                        Thread B
 Cc: <stable@vger.kernel.org>
 Reviewed-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
 index 25a321b55525..d3a4c114e1d1 100644

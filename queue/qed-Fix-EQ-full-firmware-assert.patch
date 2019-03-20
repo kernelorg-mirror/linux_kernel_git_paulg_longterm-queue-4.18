@@ -1,4 +1,4 @@
-From 660492bcf4a7561b5fdc13be0ae0b0c0a8c120be Mon Sep 17 00:00:00 2001
+From 3c2898eda70d1dc64ca02eb20b2abf2f7946f541 Mon Sep 17 00:00:00 2001
 From: Manish Chopra <manishc@marvell.com>
 Date: Wed, 6 Feb 2019 14:43:42 -0800
 Subject: [PATCH] qed: Fix EQ full firmware assert.
@@ -14,12 +14,13 @@ are indicated to FW.
 Signed-off-by: Manish Chopra <manishc@marvell.com>
 Signed-off-by: Ariel Elior <aelior@marvell.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_sp.h b/drivers/net/ethernet/qlogic/qed/qed_sp.h
-index 4179c9013fc6..96ab77ae6af5 100644
+index 3157c0d99441..dae2896e1d8e 100644
 --- a/drivers/net/ethernet/qlogic/qed/qed_sp.h
 +++ b/drivers/net/ethernet/qlogic/qed/qed_sp.h
-@@ -382,6 +382,7 @@ void qed_consq_setup(struct qed_hwfn *p_hwfn);
+@@ -380,6 +380,7 @@ void qed_consq_setup(struct qed_hwfn *p_hwfn);
   * @param p_hwfn
   */
  void qed_consq_free(struct qed_hwfn *p_hwfn);
@@ -28,10 +29,10 @@ index 4179c9013fc6..96ab77ae6af5 100644
  /**
   * @file
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_spq.c b/drivers/net/ethernet/qlogic/qed/qed_spq.c
-index eb88bbc6b193..ba64ff9bedbd 100644
+index 7106ad17afe2..a0ee847f379b 100644
 --- a/drivers/net/ethernet/qlogic/qed/qed_spq.c
 +++ b/drivers/net/ethernet/qlogic/qed/qed_spq.c
-@@ -397,6 +397,11 @@ int qed_eq_completion(struct qed_hwfn *p_hwfn, void *cookie)
+@@ -402,6 +402,11 @@ int qed_eq_completion(struct qed_hwfn *p_hwfn, void *cookie)
  
  	qed_eq_prod_update(p_hwfn, qed_chain_get_prod_idx(p_chain));
  
@@ -43,7 +44,7 @@ index eb88bbc6b193..ba64ff9bedbd 100644
  	return rc;
  }
  
-@@ -767,7 +772,7 @@ static int qed_spq_post_list(struct qed_hwfn *p_hwfn,
+@@ -745,7 +750,7 @@ static int qed_spq_post_list(struct qed_hwfn *p_hwfn,
  	return 0;
  }
  
@@ -52,7 +53,7 @@ index eb88bbc6b193..ba64ff9bedbd 100644
  {
  	struct qed_spq *p_spq = p_hwfn->p_spq;
  	struct qed_spq_entry *p_ent = NULL;
-@@ -905,7 +910,6 @@ int qed_spq_completion(struct qed_hwfn *p_hwfn,
+@@ -883,7 +888,6 @@ int qed_spq_completion(struct qed_hwfn *p_hwfn,
  	struct qed_spq_entry	*p_ent = NULL;
  	struct qed_spq_entry	*tmp;
  	struct qed_spq_entry	*found = NULL;
@@ -60,7 +61,7 @@ index eb88bbc6b193..ba64ff9bedbd 100644
  
  	if (!p_hwfn)
  		return -EINVAL;
-@@ -963,12 +967,7 @@ int qed_spq_completion(struct qed_hwfn *p_hwfn,
+@@ -941,12 +945,7 @@ int qed_spq_completion(struct qed_hwfn *p_hwfn,
  		 */
  		qed_spq_return_entry(p_hwfn, found);
  

@@ -1,4 +1,4 @@
-From 58d15ed1203f4d858c339ea4d7dafa94bd2a56d3 Mon Sep 17 00:00:00 2001
+From 33f10e41c541453d0e24f509b16968d568f16038 Mon Sep 17 00:00:00 2001
 From: Ronnie Sahlberg <lsahlber@redhat.com>
 Date: Tue, 29 Jan 2019 12:46:16 +1000
 Subject: [PATCH] cifs: fix computation for MAX_SMB2_HDR_SIZE
@@ -10,9 +10,10 @@ The size of the fixed part of the create response is 88 bytes not 56.
 Signed-off-by: Ronnie Sahlberg <lsahlber@redhat.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2pdu.h b/fs/cifs/smb2pdu.h
-index 7a2d0a2255e6..e9cc6775df21 100644
+index c2a4526512b5..1fa4a00964c1 100644
 --- a/fs/cifs/smb2pdu.h
 +++ b/fs/cifs/smb2pdu.h
 @@ -84,8 +84,8 @@

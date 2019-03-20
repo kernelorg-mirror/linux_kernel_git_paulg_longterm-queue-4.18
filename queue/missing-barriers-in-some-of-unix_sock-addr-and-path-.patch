@@ -1,4 +1,4 @@
-From ae3b564179bfd06f32d051b9e5d72ce4b2a07c37 Mon Sep 17 00:00:00 2001
+From 559fb27a5725cbc4e82beb36c4c0b29e45cd799d Mon Sep 17 00:00:00 2001
 From: Al Viro <viro@zeniv.linux.org.uk>
 Date: Fri, 15 Feb 2019 20:09:35 +0000
 Subject: [PATCH] missing barriers in some of unix_sock ->addr and ->path
@@ -50,12 +50,13 @@ is guaranteed to be NULL there.
 earlier-variant-reviewed-by: "Paul E. McKenney" <paulmck@linux.ibm.com>
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/unix/af_unix.c b/net/unix/af_unix.c
-index 74d1eed7cbd4..a95d479caeea 100644
+index e5473c03d667..b70016416f51 100644
 --- a/net/unix/af_unix.c
 +++ b/net/unix/af_unix.c
-@@ -890,7 +890,7 @@ retry:
+@@ -883,7 +883,7 @@ static int unix_autobind(struct socket *sock)
  	addr->hash ^= sk->sk_type;
  
  	__unix_remove_socket(sk);
@@ -64,7 +65,7 @@ index 74d1eed7cbd4..a95d479caeea 100644
  	__unix_insert_socket(&unix_socket_table[addr->hash], sk);
  	spin_unlock(&unix_table_lock);
  	err = 0;
-@@ -1060,7 +1060,7 @@ static int unix_bind(struct socket *sock, struct sockaddr *uaddr, int addr_len)
+@@ -1053,7 +1053,7 @@ static int unix_bind(struct socket *sock, struct sockaddr *uaddr, int addr_len)
  
  	err = 0;
  	__unix_remove_socket(sk);
@@ -73,7 +74,7 @@ index 74d1eed7cbd4..a95d479caeea 100644
  	__unix_insert_socket(list, sk);
  
  out_unlock:
-@@ -1331,15 +1331,29 @@ restart:
+@@ -1324,15 +1324,29 @@ static int unix_stream_connect(struct socket *sock, struct sockaddr *uaddr,
  	RCU_INIT_POINTER(newsk->sk_wq, &newu->peer_wq);
  	otheru = unix_sk(other);
  
@@ -108,7 +109,7 @@ index 74d1eed7cbd4..a95d479caeea 100644
  
  	/* Set credentials */
  	copy_peercred(sk, other);
-@@ -1453,7 +1467,7 @@ out:
+@@ -1446,7 +1460,7 @@ static int unix_accept(struct socket *sock, struct socket *newsock, int flags,
  static int unix_getname(struct socket *sock, struct sockaddr *uaddr, int peer)
  {
  	struct sock *sk = sock->sk;
@@ -117,7 +118,7 @@ index 74d1eed7cbd4..a95d479caeea 100644
  	DECLARE_SOCKADDR(struct sockaddr_un *, sunaddr, uaddr);
  	int err = 0;
  
-@@ -1468,19 +1482,15 @@ static int unix_getname(struct socket *sock, struct sockaddr *uaddr, int peer)
+@@ -1461,19 +1475,15 @@ static int unix_getname(struct socket *sock, struct sockaddr *uaddr, int peer)
  		sock_hold(sk);
  	}
  
@@ -139,7 +140,7 @@ index 74d1eed7cbd4..a95d479caeea 100644
  	sock_put(sk);
  out:
  	return err;
-@@ -2073,11 +2083,11 @@ static int unix_seqpacket_recvmsg(struct socket *sock, struct msghdr *msg,
+@@ -2066,11 +2076,11 @@ static int unix_seqpacket_recvmsg(struct socket *sock, struct msghdr *msg,
  
  static void unix_copy_addr(struct msghdr *msg, struct sock *sk)
  {
@@ -155,7 +156,7 @@ index 74d1eed7cbd4..a95d479caeea 100644
  	}
  }
  
-@@ -2581,15 +2591,14 @@ static int unix_open_file(struct sock *sk)
+@@ -2574,15 +2584,14 @@ static int unix_open_file(struct sock *sk)
  	if (!ns_capable(sock_net(sk)->user_ns, CAP_NET_ADMIN))
  		return -EPERM;
  
@@ -175,7 +176,7 @@ index 74d1eed7cbd4..a95d479caeea 100644
  
  	fd = get_unused_fd_flags(O_CLOEXEC);
  	if (fd < 0)
-@@ -2830,7 +2839,7 @@ static int unix_seq_show(struct seq_file *seq, void *v)
+@@ -2823,7 +2832,7 @@ static int unix_seq_show(struct seq_file *seq, void *v)
  			(s->sk_state == TCP_ESTABLISHED ? SS_CONNECTING : SS_DISCONNECTING),
  			sock_i_ino(s));
  

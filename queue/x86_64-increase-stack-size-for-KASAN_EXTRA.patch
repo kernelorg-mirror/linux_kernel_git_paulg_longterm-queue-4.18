@@ -1,4 +1,4 @@
-From a8e911d13540487942d53137c156bd7707f66e5d Mon Sep 17 00:00:00 2001
+From ea61423336531015280ed0a6545f453803da34ae Mon Sep 17 00:00:00 2001
 From: Qian Cai <cai@lca.pw>
 Date: Fri, 1 Feb 2019 14:20:20 -0800
 Subject: [PATCH] x86_64: increase stack size for KASAN_EXTRA
@@ -56,9 +56,10 @@ Cc: Alexander Potapenko <glider@google.com>
 Cc: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/page_64_types.h b/arch/x86/include/asm/page_64_types.h
-index 8f657286d599..0ce558a8150d 100644
+index b99d497e342d..0b6352aabbd3 100644
 --- a/arch/x86/include/asm/page_64_types.h
 +++ b/arch/x86/include/asm/page_64_types.h
 @@ -7,7 +7,11 @@

@@ -1,4 +1,4 @@
-From e16ec34039c701594d55d08a5aa49ee3e1abc821 Mon Sep 17 00:00:00 2001
+From ebf36d855a73752c285c5eb470e4be7f4dc8a5c5 Mon Sep 17 00:00:00 2001
 From: Alexei Starovoitov <ast@kernel.org>
 Date: Wed, 30 Jan 2019 18:12:44 -0800
 Subject: [PATCH] bpf: fix potential deadlock in bpf_prog_register
@@ -128,12 +128,13 @@ Fixes: c4f6699dfcb8 ("bpf: introduce BPF_RAW_TRACEPOINT")
 Acked-by: Martin KaFai Lau <kafai@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 8b068adb9da1..f1a86a0d881d 100644
+index 2d6223436b97..b8bd06965853 100644
 --- a/kernel/trace/bpf_trace.c
 +++ b/kernel/trace/bpf_trace.c
-@@ -1204,22 +1204,12 @@ static int __bpf_probe_register(struct bpf_raw_event_map *btp, struct bpf_prog *
+@@ -1161,22 +1161,12 @@ static int __bpf_probe_register(struct bpf_raw_event_map *btp, struct bpf_prog *
  
  int bpf_probe_register(struct bpf_raw_event_map *btp, struct bpf_prog *prog)
  {

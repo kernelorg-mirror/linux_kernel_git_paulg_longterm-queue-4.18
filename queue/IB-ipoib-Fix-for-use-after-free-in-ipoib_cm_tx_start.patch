@@ -1,4 +1,4 @@
-From 8c8969deb1d8c76a7002d1120639f7dc1085db1a Mon Sep 17 00:00:00 2001
+From b4f63e8d0869fe56225b0f004b9ffbd00785cb41 Mon Sep 17 00:00:00 2001
 From: Feras Daoud <ferasda@mellanox.com>
 Date: Thu, 24 Jan 2019 14:33:19 +0200
 Subject: [PATCH] IB/ipoib: Fix for use-after-free in ipoib_cm_tx_start
@@ -102,6 +102,7 @@ Signed-off-by: Feras Daoud <ferasda@mellanox.com>
 Reviewed-by: Erez Shitrit <erezsh@mellanox.com>
 Signed-off-by: Leon Romanovsky <leonro@mellanox.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/ipoib/ipoib.h b/drivers/infiniband/ulp/ipoib/ipoib.h
 index a50b062ed13e..0ec7d5a3aad1 100644

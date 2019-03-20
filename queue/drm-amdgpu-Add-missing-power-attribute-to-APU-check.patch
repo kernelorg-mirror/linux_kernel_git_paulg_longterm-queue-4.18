@@ -1,4 +1,4 @@
-From dc14eb12f6bb3e779c5461429c1889a339c67aab Mon Sep 17 00:00:00 2001
+From c57c9d529be3cc5a3d479e0428e67cf7eb5b236b Mon Sep 17 00:00:00 2001
 From: Alex Deucher <alexander.deucher@amd.com>
 Date: Wed, 9 Jan 2019 22:19:28 -0500
 Subject: [PATCH] drm/amdgpu: Add missing power attribute to APU check
@@ -10,12 +10,13 @@ attributes for APUs.  Was missed before.
 
 Reviewed-by: Evan Quan <evan.quan@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_pm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_pm.c
-index 6896dec97fc7..0ed41a9d2d77 100644
+index 2ec20348b983..f96eb3a71330 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_pm.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_pm.c
-@@ -1686,7 +1686,8 @@ static umode_t hwmon_attributes_visible(struct kobject *kobj,
+@@ -1398,7 +1398,8 @@ static umode_t hwmon_attributes_visible(struct kobject *kobj,
  		effective_mode &= ~S_IWUSR;
  
  	if ((adev->flags & AMD_IS_APU) &&

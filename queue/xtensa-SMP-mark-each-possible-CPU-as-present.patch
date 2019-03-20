@@ -1,4 +1,4 @@
-From 8b1c42cdd7181200dc1fff39dcb6ac1a3fac2c25 Mon Sep 17 00:00:00 2001
+From 25f348dba1ceee74b1239af5d877d7b4d58a01cf Mon Sep 17 00:00:00 2001
 From: Max Filippov <jcmvbkbc@gmail.com>
 Date: Sat, 19 Jan 2019 00:26:48 -0800
 Subject: [PATCH] xtensa: SMP: mark each possible CPU as present
@@ -9,6 +9,7 @@ Otherwise it is impossible to enable CPUs after booting with 'maxcpus'
 parameter.
 
 Signed-off-by: Max Filippov <jcmvbkbc@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/xtensa/kernel/smp.c b/arch/xtensa/kernel/smp.c
 index c9fc2c4f71b3..80be6449c497 100644

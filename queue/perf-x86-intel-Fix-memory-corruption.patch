@@ -1,4 +1,4 @@
-From ede271b059463731cbd6dffe55ffd70d7dbe8392 Mon Sep 17 00:00:00 2001
+From 6af0a76c36ba5a0c2c45edf185be28722395e279 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Thu, 14 Mar 2019 14:01:14 +0100
 Subject: [PATCH] perf/x86/intel: Fix memory corruption
@@ -29,12 +29,13 @@ Cc: eranian@google.com
 Cc: jolsa@redhat.com
 Cc: stable@kernel.org
 Link: https://lkml.kernel.org/r/20190314130705.441549378@infradead.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index 35102ecdfc8d..92dfeb343a6a 100644
+index c11b0193d12e..880632a0f589 100644
 --- a/arch/x86/events/intel/core.c
 +++ b/arch/x86/events/intel/core.c
-@@ -3410,7 +3410,7 @@ tfa_get_event_constraints(struct cpu_hw_events *cpuc, int idx,
+@@ -3277,7 +3277,7 @@ tfa_get_event_constraints(struct cpu_hw_events *cpuc, int idx,
  	/*
  	 * Without TFA we must not use PMC3.
  	 */

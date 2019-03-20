@@ -1,4 +1,4 @@
-From 6ab3bc240ade47a0f52bc16d97edd9accbe0024e Mon Sep 17 00:00:00 2001
+From e267e0a2120582c1f581090f680f68f804107b5d Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Tue, 29 Jan 2019 15:12:34 +0100
 Subject: [PATCH] perf trace: Support multiple "vfs_getname" probes
@@ -49,12 +49,13 @@ Cc: Jiri Olsa <jolsa@redhat.com>
 Cc: Namhyung Kim <namhyung@kernel.org>
 Link: https://lkml.kernel.org/n/tip-mv8kolk17xla1smvmp3qabv1@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/builtin-trace.c b/tools/perf/builtin-trace.c
-index ed4583128b9c..b36061cd1ab8 100644
+index 6a748eca2edb..3492d763d536 100644
 --- a/tools/perf/builtin-trace.c
 +++ b/tools/perf/builtin-trace.c
-@@ -2514,19 +2514,30 @@ static size_t trace__fprintf_thread_summary(struct trace *trace, FILE *fp);
+@@ -2170,19 +2170,30 @@ static size_t trace__fprintf_thread_summary(struct trace *trace, FILE *fp);
  
  static bool perf_evlist__add_vfs_getname(struct perf_evlist *evlist)
  {

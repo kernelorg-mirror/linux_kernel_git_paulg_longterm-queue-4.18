@@ -1,4 +1,4 @@
-From e154ab69321ce2c54f19863d75c77b4e2dc9d365 Mon Sep 17 00:00:00 2001
+From 99c53e3c3798b8ad892eb7495b25caa22eaa8139 Mon Sep 17 00:00:00 2001
 From: Vincent Batts <vbatts@hashbangbash.com>
 Date: Sat, 9 Mar 2019 15:48:04 -0800
 Subject: [PATCH] Input: elan_i2c - add id for touchpad found in Lenovo s21e-20
@@ -10,6 +10,7 @@ Lenovo s21e-20 uses ELAN0601 in its ACPI tables for the Elan touchpad.
 Signed-off-by: Vincent Batts <vbatts@hashbangbash.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/elan_i2c_core.c b/drivers/input/mouse/elan_i2c_core.c
 index 225ae6980182..628ef617bb2f 100644

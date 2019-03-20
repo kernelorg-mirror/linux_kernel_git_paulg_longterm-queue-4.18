@@ -1,4 +1,4 @@
-From 605b0487f0bc1ae9963bf52ece0f5c8055186f81 Mon Sep 17 00:00:00 2001
+From 2de41ea58d869edc57514b7b0bfd0266b8c8ed30 Mon Sep 17 00:00:00 2001
 From: Andreas Gruenbacher <agruenba@redhat.com>
 Date: Wed, 6 Mar 2019 15:41:57 +0100
 Subject: [PATCH] gfs2: Fix missed wakeups in find_insert_glock
@@ -17,9 +17,10 @@ the key length.
 Reported-by: Mark Syms <mark.syms@citrix.com>
 Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
 Signed-off-by: Bob Peterson <rpeterso@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/gfs2/glock.c b/fs/gfs2/glock.c
-index f66773c71bcd..d32964cd1117 100644
+index 4614ee25f621..9d566e62684c 100644
 --- a/fs/gfs2/glock.c
 +++ b/fs/gfs2/glock.c
 @@ -107,7 +107,7 @@ static int glock_wake_function(wait_queue_entry_t *wait, unsigned int mode,

@@ -1,4 +1,4 @@
-From ae9819e339b451da7a86ab6fe38ecfcb6814e78a Mon Sep 17 00:00:00 2001
+From c407fbd32f059fc5800c956d6931761427ee94d3 Mon Sep 17 00:00:00 2001
 From: Masaru Nagai <masaru.nagai.vx@renesas.com>
 Date: Thu, 7 Mar 2019 11:24:47 +0100
 Subject: [PATCH] ravb: Decrease TxFIFO depth of Q3 and Q2 to one
@@ -23,12 +23,13 @@ Signed-off-by: Kazuya Mizuguchi <kazuya.mizuguchi.ks@renesas.com>
 [simon: updated changelog]
 Signed-off-by: Simon Horman <horms+renesas@verge.net.au>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-index d28c8f9ca55b..8154b38c08f7 100644
+index a158bfcbffcf..1388d1f85669 100644
 --- a/drivers/net/ethernet/renesas/ravb_main.c
 +++ b/drivers/net/ethernet/renesas/ravb_main.c
-@@ -458,7 +458,7 @@ static int ravb_dmac_init(struct net_device *ndev)
+@@ -462,7 +462,7 @@ static int ravb_dmac_init(struct net_device *ndev)
  		   RCR_EFFS | RCR_ENCF | RCR_ETS0 | RCR_ESF | 0x18000000, RCR);
  
  	/* Set FIFO size */

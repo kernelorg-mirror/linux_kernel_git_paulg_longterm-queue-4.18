@@ -1,4 +1,4 @@
-From 44fc95e218a09d7966a9d448941fdb003f6bb69f Mon Sep 17 00:00:00 2001
+From 02fb7a1a89555a2eaa176da4500c471a5c22880c Mon Sep 17 00:00:00 2001
 From: Jason Gerecke <jason.gerecke@wacom.com>
 Date: Sat, 9 Mar 2019 15:32:13 -0800
 Subject: [PATCH] Input: wacom_serial4 - add support for Wacom ArtPad II tablet
@@ -15,6 +15,7 @@ https://github.com/linuxwacom/xf86-input-wacom/issues/40
 Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/tablet/wacom_serial4.c b/drivers/input/tablet/wacom_serial4.c
 index 38bfaca48eab..150f9eecaca7 100644

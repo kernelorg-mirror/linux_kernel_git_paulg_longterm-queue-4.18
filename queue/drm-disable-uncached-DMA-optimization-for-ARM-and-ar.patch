@@ -1,4 +1,4 @@
-From e02f5c1bb2283cfcee68f2f0feddcc06150f13aa Mon Sep 17 00:00:00 2001
+From f97213c2967eecf428cdb4937d645483284f819a Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Thu, 24 Jan 2019 13:06:58 +0100
 Subject: [PATCH] drm: disable uncached DMA optimization for ARM and arm64
@@ -47,6 +47,7 @@ Reviewed-by: Christian König <christian.koenig@amd.com>
 Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
 Link: https://patchwork.kernel.org/patch/10778815/
 Signed-off-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/drm/drm_cache.h b/include/drm/drm_cache.h
 index bfe1639df02d..97fc498dc767 100644

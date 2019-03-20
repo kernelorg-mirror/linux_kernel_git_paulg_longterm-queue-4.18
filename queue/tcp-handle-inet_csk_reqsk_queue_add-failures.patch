@@ -1,4 +1,4 @@
-From 9d3e1368bb45893a75a5dfb7cd21fdebfa6b47af Mon Sep 17 00:00:00 2001
+From 49d132258560c4e9ec2de423251310ef141df22e Mon Sep 17 00:00:00 2001
 From: Guillaume Nault <gnault@redhat.com>
 Date: Fri, 8 Mar 2019 22:09:47 +0100
 Subject: [PATCH] tcp: handle inet_csk_reqsk_queue_add() failures
@@ -23,9 +23,10 @@ Fixes: 7716682cc58e ("tcp/dccp: fix another race at listener dismantle")
 Signed-off-by: Guillaume Nault <gnault@redhat.com>
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/syncookies.c b/net/ipv4/syncookies.c
-index 606f868d9f3f..e531344611a0 100644
+index c3387dfd725b..f66b2e6d97a7 100644
 --- a/net/ipv4/syncookies.c
 +++ b/net/ipv4/syncookies.c
 @@ -216,7 +216,12 @@ struct sock *tcp_get_cookie_sock(struct sock *sk, struct sk_buff *skb,
@@ -43,10 +44,10 @@ index 606f868d9f3f..e531344611a0 100644
  		reqsk_free(req);
  	}
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 4eb0c8ca3c60..5def3c48870e 100644
+index a10f9b8190a4..e18f9b152b8f 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
-@@ -6498,7 +6498,13 @@ int tcp_conn_request(struct request_sock_ops *rsk_ops,
+@@ -6482,7 +6482,13 @@ int tcp_conn_request(struct request_sock_ops *rsk_ops,
  		af_ops->send_synack(fastopen_sk, dst, &fl, req,
  				    &foc, TCP_SYNACK_FASTOPEN);
  		/* Add the child socket directly into the accept queue */

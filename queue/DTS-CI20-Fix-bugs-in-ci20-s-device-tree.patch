@@ -1,4 +1,4 @@
-From 1ca1c87f91d9dc50d6a38e2177b2032996e7901c Mon Sep 17 00:00:00 2001
+From ac26f52cd3fdf5d60237b504fca5608597a18003 Mon Sep 17 00:00:00 2001
 From: Zhou Yanjie <zhouyanjie@cduestc.edu.cn>
 Date: Fri, 25 Jan 2019 02:22:15 +0800
 Subject: [PATCH] DTS: CI20: Fix bugs in ci20's device tree.
@@ -22,6 +22,7 @@ Cc: ezequiel@collabora.co.uk
 Cc: ulf.hansson@linaro.org
 Cc: syq <syq@debian.org>
 Cc: jiaxun.yang <jiaxun.yang@flygoat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/boot/dts/ingenic/ci20.dts b/arch/mips/boot/dts/ingenic/ci20.dts
 index 50cff3cbcc6d..4f7b1fa31cf5 100644

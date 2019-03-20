@@ -1,4 +1,4 @@
-From 8511a653e9250ef36b95803c375a7be0e2edb628 Mon Sep 17 00:00:00 2001
+From 931875ae0cfa344ba4486aff291174f27679ca21 Mon Sep 17 00:00:00 2001
 From: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Date: Tue, 12 Mar 2019 17:05:49 +0200
 Subject: [PATCH] net/mlx4_core: Fix qp mtt size calculation
@@ -40,9 +40,10 @@ Fixes: c82e9aa0a8bc ("mlx4_core: resource tracking for HCA resources used by gue
 Signed-off-by: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/resource_tracker.c b/drivers/net/ethernet/mellanox/mlx4/resource_tracker.c
-index eb13d3618162..4356f3a58002 100644
+index 31bd56727022..676428a57662 100644
 --- a/drivers/net/ethernet/mellanox/mlx4/resource_tracker.c
 +++ b/drivers/net/ethernet/mellanox/mlx4/resource_tracker.c
 @@ -2719,13 +2719,13 @@ static int qp_get_mtt_size(struct mlx4_qp_context *qpc)

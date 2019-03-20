@@ -1,4 +1,4 @@
-From 752bcf80f5549c9901b2e8bc77b2138de55b1026 Mon Sep 17 00:00:00 2001
+From 78fa1d22190014fe5fee8b9e2e5a9905b6442c84 Mon Sep 17 00:00:00 2001
 From: Jiri Olsa <jolsa@kernel.org>
 Date: Fri, 18 Jan 2019 13:58:17 +0100
 Subject: [PATCH] bpftool: Fix prog dump by tag
@@ -39,12 +39,13 @@ Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 Reviewed-by: Quentin Monnet <quentin.monnet@netronome.com>
 Acked-by: Jakub Kicinski <jakub.kicinski@netronome.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/bpf/bpftool/prog.c b/tools/bpf/bpftool/prog.c
-index 2d1bb7d6ff51..b54ed82b9589 100644
+index 959aa53ab678..f87d188cf04b 100644
 --- a/tools/bpf/bpftool/prog.c
 +++ b/tools/bpf/bpftool/prog.c
-@@ -78,13 +78,14 @@ static void print_boot_time(__u64 nsecs, char *buf, unsigned int size)
+@@ -107,13 +107,14 @@ static void print_boot_time(__u64 nsecs, char *buf, unsigned int size)
  
  static int prog_fd_by_tag(unsigned char *tag)
  {

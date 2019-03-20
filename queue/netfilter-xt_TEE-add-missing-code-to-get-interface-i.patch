@@ -1,4 +1,4 @@
-From 18c0ab87364ac5128a152055fdcb1d27e01caf01 Mon Sep 17 00:00:00 2001
+From bc6532afea332bfee49451b18648adbeb34bc9ec Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Sun, 7 Oct 2018 00:09:32 +0900
 Subject: [PATCH] netfilter: xt_TEE: add missing code to get interface index in
@@ -13,9 +13,10 @@ Hence priv->oif is always -1 until notifier handler is called.
 Fixes: 9e2f6c5d78db ("netfilter: Rework xt_TEE netdevice notifier")
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/xt_TEE.c b/net/netfilter/xt_TEE.c
-index 673ad2099f97..1dae02a97ee3 100644
+index 47bc2163faad..695b24e601cc 100644
 --- a/net/netfilter/xt_TEE.c
 +++ b/net/netfilter/xt_TEE.c
 @@ -104,6 +104,8 @@ static int tee_tg_check(const struct xt_tgchk_param *par)

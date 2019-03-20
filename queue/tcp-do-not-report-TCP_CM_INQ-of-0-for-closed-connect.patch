@@ -1,4 +1,4 @@
-From 6466e715651f9f358e60c5ea4880e4731325827f Mon Sep 17 00:00:00 2001
+From 333c6621b1b6d833781087591799acdd64a8cffc Mon Sep 17 00:00:00 2001
 From: Soheil Hassas Yeganeh <soheil@google.com>
 Date: Wed, 6 Mar 2019 13:01:36 -0500
 Subject: [PATCH] tcp: do not report TCP_CM_INQ of 0 for closed connections
@@ -23,12 +23,13 @@ Acked-by: Neal Cardwell <ncardwell@google.com>
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Acked-by: Yuchung Cheng <ycheng@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index dbb08140cdc9..6baa6dc1b13b 100644
+index f8bcbc489421..24f32576038f 100644
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c
-@@ -1937,6 +1937,11 @@ static int tcp_inq_hint(struct sock *sk)
+@@ -1905,6 +1905,11 @@ static int tcp_inq_hint(struct sock *sk)
  		inq = tp->rcv_nxt - tp->copied_seq;
  		release_sock(sk);
  	}

@@ -1,4 +1,4 @@
-From 32a7726c4f4aadfabdb82440d84f88a5a2c8fe13 Mon Sep 17 00:00:00 2001
+From a461a16d2d543a5d286c24476399c03767e1fedb Mon Sep 17 00:00:00 2001
 From: Max Filippov <jcmvbkbc@gmail.com>
 Date: Fri, 21 Dec 2018 08:26:20 -0800
 Subject: [PATCH] xtensa: SMP: fix secondary CPU initialization
@@ -14,12 +14,13 @@ commit 32a7726c4f4aadfabdb82440d84f88a5a2c8fe13 upstream.
   flush possible previous CPU startup results.
 
 Signed-off-by: Max Filippov <jcmvbkbc@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/xtensa/kernel/head.S b/arch/xtensa/kernel/head.S
-index da08e75100ab..7f009719304e 100644
+index 3ceb76c7a4ae..003aba5a25f5 100644
 --- a/arch/xtensa/kernel/head.S
 +++ b/arch/xtensa/kernel/head.S
-@@ -276,12 +276,13 @@ should_never_return:
+@@ -278,12 +278,13 @@ should_never_return:
  
  	movi	a2, cpu_start_ccount
  1:
@@ -34,7 +35,7 @@ index da08e75100ab..7f009719304e 100644
  	l32i	a3, a2, 0
  	beqi	a3, 0, 1b
  	wsr	a3, ccount
-@@ -317,11 +318,13 @@ ENTRY(cpu_restart)
+@@ -319,11 +320,13 @@ ENTRY(cpu_restart)
  	rsr	a0, prid
  	neg	a2, a0
  	movi	a3, cpu_start_id

@@ -1,4 +1,4 @@
-From cfe418dca8b2822c3699a8ffde6380ca6813a6e6 Mon Sep 17 00:00:00 2001
+From 7a6b565a6c70056bcc823b6db6a6b73eab7bfa45 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Wed, 20 Feb 2019 16:15:45 +0100
 Subject: [PATCH] ALSA: hda/realtek - Reduce click noise on Dell Precision 5820
@@ -23,6 +23,7 @@ future.
 
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
 index c71a8219e516..acd14c8f38ec 100644

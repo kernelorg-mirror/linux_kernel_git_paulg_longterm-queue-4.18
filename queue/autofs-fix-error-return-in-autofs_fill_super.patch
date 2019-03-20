@@ -1,4 +1,4 @@
-From f585b283e3f025754c45bbe7533fc6e5c4643700 Mon Sep 17 00:00:00 2001
+From 12a997a5cc144ea4c9fc7b58f6cc789e35e5fcdb Mon Sep 17 00:00:00 2001
 From: Ian Kent <raven@themaw.net>
 Date: Fri, 1 Feb 2019 14:21:29 -0800
 Subject: [PATCH] autofs: fix error return in autofs_fill_super()
@@ -13,12 +13,13 @@ Link: http://lkml.kernel.org/r/154725123240.11260.796773942606871359.stgit@pluto
 Signed-off-by: Ian Kent <raven@themaw.net>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/autofs/inode.c b/fs/autofs/inode.c
-index 0e8ea2d9a2bb..078992eee299 100644
+index 846c052569dd..3c14a8e45ffb 100644
 --- a/fs/autofs/inode.c
 +++ b/fs/autofs/inode.c
-@@ -266,8 +266,10 @@ int autofs_fill_super(struct super_block *s, void *data, int silent)
+@@ -255,8 +255,10 @@ int autofs_fill_super(struct super_block *s, void *data, int silent)
  	}
  	root_inode = autofs_get_inode(s, S_IFDIR | 0755);
  	root = d_make_root(root_inode);

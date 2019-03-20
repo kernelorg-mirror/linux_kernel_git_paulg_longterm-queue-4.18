@@ -1,4 +1,4 @@
-From 193f3685d0546b0cea20c99894aadb70098e47bf Mon Sep 17 00:00:00 2001
+From ba33298012f2210a1b8309d9f844cba681d4afc2 Mon Sep 17 00:00:00 2001
 From: Paolo Abeni <pabeni@redhat.com>
 Date: Thu, 21 Feb 2019 11:19:41 +0100
 Subject: [PATCH] ipv6: route: enforce RCU protection in
@@ -16,12 +16,13 @@ Fixes: a68886a69180 ("net/ipv6: Make from in rt6_info rcu protected")
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Reviewed-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 964491cf3672..2b1ed8c6fcab 100644
+index c974bfedeb14..4254e5950ed4 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -1599,15 +1599,15 @@ static int rt6_remove_exception_rt(struct rt6_info *rt)
+@@ -1616,15 +1616,15 @@ static int rt6_remove_exception_rt(struct rt6_info *rt)
  static void rt6_update_exception_stamp_rt(struct rt6_info *rt)
  {
  	struct rt6_exception_bucket *bucket;
@@ -42,7 +43,7 @@ index 964491cf3672..2b1ed8c6fcab 100644
  	bucket = rcu_dereference(from->rt6i_exception_bucket);
  
  #ifdef CONFIG_IPV6_SUBTREES
-@@ -1626,6 +1626,7 @@ static void rt6_update_exception_stamp_rt(struct rt6_info *rt)
+@@ -1643,6 +1643,7 @@ static void rt6_update_exception_stamp_rt(struct rt6_info *rt)
  	if (rt6_ex)
  		rt6_ex->stamp = jiffies;
  

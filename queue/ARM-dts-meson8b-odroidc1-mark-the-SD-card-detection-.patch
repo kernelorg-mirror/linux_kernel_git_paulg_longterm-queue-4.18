@@ -1,4 +1,4 @@
-From 3fb348e030319f20ebbde082a449d4bf8a96f2fd Mon Sep 17 00:00:00 2001
+From 21763a773732d372c5d331ed04be35ac1428d558 Mon Sep 17 00:00:00 2001
 From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Date: Sat, 29 Dec 2018 13:57:09 +0100
 Subject: [PATCH] ARM: dts: meson8b: odroidc1: mark the SD card detection GPIO
@@ -23,12 +23,13 @@ Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Reviewed-by: Linus Walleij <linus.walleij@linaro.org>
 Tested-by: Anand Moon <linux.amoon@gmail.com>
 Signed-off-by: Kevin Hilman <khilman@baylibre.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/meson8b-odroidc1.dts b/arch/arm/boot/dts/meson8b-odroidc1.dts
-index a951a6632d0c..0f0a46ddf3ff 100644
+index 9e48936e2d8d..8fdeeffecbdb 100644
 --- a/arch/arm/boot/dts/meson8b-odroidc1.dts
 +++ b/arch/arm/boot/dts/meson8b-odroidc1.dts
-@@ -272,8 +272,7 @@
+@@ -171,8 +171,7 @@
  		cap-sd-highspeed;
  		disable-wp;
  

@@ -1,4 +1,4 @@
-From dd9d9f5907bb475f8b1796c47d4ecc7fb9b72136 Mon Sep 17 00:00:00 2001
+From 332fc117d88f91698057e7de0ade819d80bc536c Mon Sep 17 00:00:00 2001
 From: Bryan Whitehead <Bryan.Whitehead@microchip.com>
 Date: Mon, 11 Mar 2019 13:39:39 -0400
 Subject: [PATCH] lan743x: Fix RX Kernel Panic
@@ -24,12 +24,13 @@ Updates for v2:
 Fixes: 23f0703c125b ("lan743x: Add main source files for new lan743x driver")
 Signed-off-by: Bryan Whitehead <Bryan.Whitehead@microchip.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/microchip/lan743x_main.c b/drivers/net/ethernet/microchip/lan743x_main.c
-index 4d1b4a24907f..2876bab642e2 100644
+index 69fab2eb6320..1a421e46e269 100644
 --- a/drivers/net/ethernet/microchip/lan743x_main.c
 +++ b/drivers/net/ethernet/microchip/lan743x_main.c
-@@ -1902,7 +1902,17 @@ static int lan743x_rx_next_index(struct lan743x_rx *rx, int index)
+@@ -1836,7 +1836,17 @@ static int lan743x_rx_next_index(struct lan743x_rx *rx, int index)
  	return ((++index) % rx->ring_size);
  }
  
@@ -48,7 +49,7 @@ index 4d1b4a24907f..2876bab642e2 100644
  {
  	struct lan743x_rx_buffer_info *buffer_info;
  	struct lan743x_rx_descriptor *descriptor;
-@@ -1911,9 +1921,7 @@ static int lan743x_rx_allocate_ring_element(struct lan743x_rx *rx, int index)
+@@ -1845,9 +1855,7 @@ static int lan743x_rx_allocate_ring_element(struct lan743x_rx *rx, int index)
  	length = (LAN743X_MAX_FRAME_SIZE + ETH_HLEN + 4 + RX_HEAD_PADDING);
  	descriptor = &rx->ring_cpu_ptr[index];
  	buffer_info = &rx->buffer_info[index];
@@ -59,7 +60,7 @@ index 4d1b4a24907f..2876bab642e2 100644
  	if (!(buffer_info->skb))
  		return -ENOMEM;
  	buffer_info->dma_ptr = dma_map_single(&rx->adapter->pdev->dev,
-@@ -2060,8 +2068,19 @@ static int lan743x_rx_process_packet(struct lan743x_rx *rx)
+@@ -1994,8 +2002,19 @@ static int lan743x_rx_process_packet(struct lan743x_rx *rx)
  		/* packet is available */
  		if (first_index == last_index) {
  			/* single buffer packet */
@@ -79,7 +80,7 @@ index 4d1b4a24907f..2876bab642e2 100644
  			buffer_info = &rx->buffer_info[first_index];
  			skb = buffer_info->skb;
  			descriptor = &rx->ring_cpu_ptr[first_index];
-@@ -2081,7 +2100,7 @@ static int lan743x_rx_process_packet(struct lan743x_rx *rx)
+@@ -2015,7 +2034,7 @@ static int lan743x_rx_process_packet(struct lan743x_rx *rx)
  			skb_put(skb, packet_length - 4);
  			skb->protocol = eth_type_trans(skb,
  						       rx->adapter->netdev);
@@ -88,7 +89,7 @@ index 4d1b4a24907f..2876bab642e2 100644
  		} else {
  			int index = first_index;
  
-@@ -2094,26 +2113,23 @@ static int lan743x_rx_process_packet(struct lan743x_rx *rx)
+@@ -2028,26 +2047,23 @@ static int lan743x_rx_process_packet(struct lan743x_rx *rx)
  			if (first_index <= last_index) {
  				while ((index >= first_index) &&
  				       (index <= last_index)) {
@@ -120,7 +121,7 @@ index 4d1b4a24907f..2876bab642e2 100644
  		if (extension_index >= 0) {
  			descriptor = &rx->ring_cpu_ptr[extension_index];
  			buffer_info = &rx->buffer_info[extension_index];
-@@ -2290,7 +2306,9 @@ static int lan743x_rx_ring_init(struct lan743x_rx *rx)
+@@ -2224,7 +2240,9 @@ static int lan743x_rx_ring_init(struct lan743x_rx *rx)
  
  	rx->last_head = 0;
  	for (index = 0; index < rx->ring_size; index++) {
