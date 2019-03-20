@@ -101,7 +101,6 @@ perf-symbols-Filter-out-hidden-symbols-from-labels.patch
 perf-trace-Support-multiple-vfs_getname-probes.patch
 MIPS-Remove-function-size-check-in-get_frame_info.patch
 i2c-omap-Use-noirq-system-sleep-pm-ops-to-idle-devic.patch
-drm-amdgpu-use-spin_lock_irqsave-to-protect-vm_manag.patch
 nvme-lock-NS-list-changes-while-handling-command-eff.patch
 fs-ratelimit-__find_get_block_slow-failure-message.patch
 qed-Fix-EQ-full-firmware-assert.patch
