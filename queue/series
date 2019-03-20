@@ -45,6 +45,7 @@ platform-x86-Fix-unmet-dependency-warning-for-ACPI_C.patch
 platform-x86-Fix-unmet-dependency-warning-for-SAMSUN.patch
 net-macb-Apply-RXUBR-workaround-only-to-versions-wit.patch
 x86-boot-compressed-64-Set-EFER.LME-1-in-32-bit-tram.patch
+x86-boot-compressed-64-Do-not-corrupt-EDX-on-EFER.LM.patch
 cifs-fix-computation-for-MAX_SMB2_HDR_SIZE.patch
 x86-microcode-amd-Don-t-falsely-trick-the-late-loadi.patch
 arm64-kprobe-Always-blacklist-the-KVM-world-switch-c.patch
@@ -91,6 +92,7 @@ drm-sun4i-tcon-Prepare-and-enable-TCON-channel-0-clo.patch
 dmaengine-at_xdmac-Fix-wrongfull-report-of-a-channel.patch
 vsock-virtio-fix-kernel-panic-after-device-hot-unplu.patch
 vsock-virtio-reset-connected-sockets-on-device-remov.patch
+vsock-virtio-fix-kernel-panic-from-virtio_transport_.patch
 selftests-netfilter-fix-config-fragment-CONFIG_NF_TA.patch
 selftests-netfilter-add-simple-masq-redirect-test-ca.patch
 netfilter-nf_nat-skip-nat-clash-resolution-for-same-.patch
