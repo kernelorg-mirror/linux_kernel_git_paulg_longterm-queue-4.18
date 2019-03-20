@@ -79,8 +79,6 @@ usb-phy-fix-link-errors.patch
 irqchip-gic-v4-Fix-occasional-VLPI-drop.patch
 irqchip-mmp-Only-touch-the-PJ4-IRQ-FIQ-bits-on-enabl.patch
 drm-amdgpu-Add-missing-power-attribute-to-APU-check.patch
-drm-radeon-check-if-device-is-root-before-getting-pc.patch
-drm-amdgpu-Transfer-fences-to-dmabuf-importer.patch
 net-stmmac-Fallback-to-Platform-Data-clock-in-Watchd.patch
 net-stmmac-Send-TSO-packets-always-from-Queue-0.patch
 net-stmmac-Disable-EEE-mode-earlier-in-XMIT-callback.patch
