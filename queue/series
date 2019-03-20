@@ -91,7 +91,6 @@ drm-sun4i-tcon-Prepare-and-enable-TCON-channel-0-clo.patch
 dmaengine-at_xdmac-Fix-wrongfull-report-of-a-channel.patch
 vsock-virtio-fix-kernel-panic-after-device-hot-unplu.patch
 vsock-virtio-reset-connected-sockets-on-device-remov.patch
-dmaengine-dmatest-Abort-test-in-case-of-mapping-erro.patch
 selftests-netfilter-fix-config-fragment-CONFIG_NF_TA.patch
 selftests-netfilter-add-simple-masq-redirect-test-ca.patch
 netfilter-nf_nat-skip-nat-clash-resolution-for-same-.patch
