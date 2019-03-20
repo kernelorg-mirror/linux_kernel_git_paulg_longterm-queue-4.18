@@ -100,7 +100,6 @@ s390-qeth-cancel-close_dev-work-before-removing-a-ca.patch
 perf-symbols-Filter-out-hidden-symbols-from-labels.patch
 perf-trace-Support-multiple-vfs_getname-probes.patch
 MIPS-Remove-function-size-check-in-get_frame_info.patch
-Revert-scsi-libfc-Add-WARN_ON-when-deleting-rports.patch
 i2c-omap-Use-noirq-system-sleep-pm-ops-to-idle-devic.patch
 drm-amdgpu-use-spin_lock_irqsave-to-protect-vm_manag.patch
 nvme-lock-NS-list-changes-while-handling-command-eff.patch
