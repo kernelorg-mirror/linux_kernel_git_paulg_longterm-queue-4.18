@@ -1,4 +1,4 @@
-From 6479450f72c1391c03f08affe0d0110f41ae7ca0 Mon Sep 17 00:00:00 2001
+From 85a8f5d581342f5e0df008908bb8a79b6110ffb2 Mon Sep 17 00:00:00 2001
 From: Heyi Guo <guoheyi@huawei.com>
 Date: Thu, 24 Jan 2019 21:37:08 +0800
 Subject: [PATCH] irqchip/gic-v4: Fix occasional VLPI drop
@@ -36,11 +36,11 @@ Signed-off-by: Heyi Guo <heyi.guo@linaro.org>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
 
 diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
-index 7f2a45445b00..36181197d5e0 100644
+index 718dcab397b8..9bc5c8cf7a8b 100644
 --- a/drivers/irqchip/irq-gic-v3-its.c
 +++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -2059,6 +2059,29 @@ static int __init allocate_lpi_tables(void)
- 	return 0;
+@@ -1883,6 +1883,29 @@ static void its_free_pending_table(struct page *pt)
+ 		   get_order(max_t(u32, LPI_PENDBASE_SZ, SZ_64K)));
  }
  
 +static u64 its_clear_vpend_valid(void __iomem *vlpi_base)
@@ -69,7 +69,7 @@ index 7f2a45445b00..36181197d5e0 100644
  static void its_cpu_init_lpis(void)
  {
  	void __iomem *rbase = gic_data_rdist_rd_base();
-@@ -2144,6 +2167,30 @@ static void its_cpu_init_lpis(void)
+@@ -1956,6 +1979,30 @@ static void its_cpu_init_lpis(void)
  	val |= GICR_CTLR_ENABLE_LPIS;
  	writel_relaxed(val, rbase + GICR_CTLR);
  
@@ -99,8 +99,8 @@ index 7f2a45445b00..36181197d5e0 100644
 +
  	/* Make sure the GIC has seen the above */
  	dsb(sy);
- out:
-@@ -2755,26 +2802,11 @@ static void its_vpe_schedule(struct its_vpe *vpe)
+ }
+@@ -2573,26 +2620,11 @@ static void its_vpe_schedule(struct its_vpe *vpe)
  static void its_vpe_deschedule(struct its_vpe *vpe)
  {
  	void __iomem *vlpi_base = gic_data_rdist_vlpi_base();
