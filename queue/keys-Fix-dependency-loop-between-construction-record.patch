@@ -1,4 +1,4 @@
-From 822ad64d7e46a8e2c8b8a796738d7b657cbb146d Mon Sep 17 00:00:00 2001
+From c2c47bfcd3a8ef4e06f2020f74609aee61564498 Mon Sep 17 00:00:00 2001
 From: David Howells <dhowells@redhat.com>
 Date: Thu, 14 Feb 2019 16:20:25 +0000
 Subject: [PATCH] keys: Fix dependency loop between construction record and
@@ -29,7 +29,7 @@ Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: James Morris <james.morris@microsoft.com>
 
 diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
-index 3f23b6840547..bf34ddaa2ad7 100644
+index b6f9d84ba19b..ae2d6f220627 100644
 --- a/fs/nfs/nfs4idmap.c
 +++ b/fs/nfs/nfs4idmap.c
 @@ -44,6 +44,7 @@
@@ -58,7 +58,7 @@ index 3f23b6840547..bf34ddaa2ad7 100644
  static ssize_t idmap_pipe_downcall(struct file *, const char __user *,
  				   size_t);
  static void idmap_release_pipe(struct inode *);
-@@ -549,11 +550,12 @@ nfs_idmap_prepare_pipe_upcall(struct idmap *idmap,
+@@ -545,11 +546,12 @@ nfs_idmap_prepare_pipe_upcall(struct idmap *idmap,
  static void
  nfs_idmap_complete_pipe_upcall_locked(struct idmap *idmap, int ret)
  {
@@ -73,7 +73,7 @@ index 3f23b6840547..bf34ddaa2ad7 100644
  }
  
  static void
-@@ -563,15 +565,14 @@ nfs_idmap_abort_pipe_upcall(struct idmap *idmap, int ret)
+@@ -559,15 +561,14 @@ nfs_idmap_abort_pipe_upcall(struct idmap *idmap, int ret)
  		nfs_idmap_complete_pipe_upcall_locked(idmap, ret);
  }
  
@@ -92,7 +92,7 @@ index 3f23b6840547..bf34ddaa2ad7 100644
  	int ret = -ENOKEY;
  
  	if (!aux)
-@@ -586,7 +587,7 @@ static int nfs_idmap_legacy_upcall(struct key_construction *cons,
+@@ -582,7 +583,7 @@ static int nfs_idmap_legacy_upcall(struct key_construction *cons,
  	msg = &data->pipe_msg;
  	im = &data->idmap_msg;
  	data->idmap = idmap;
@@ -101,7 +101,7 @@ index 3f23b6840547..bf34ddaa2ad7 100644
  
  	ret = nfs_idmap_prepare_message(key->description, idmap, im, msg);
  	if (ret < 0)
-@@ -604,7 +605,7 @@ static int nfs_idmap_legacy_upcall(struct key_construction *cons,
+@@ -600,7 +601,7 @@ static int nfs_idmap_legacy_upcall(struct key_construction *cons,
  out2:
  	kfree(data);
  out1:
@@ -110,7 +110,7 @@ index 3f23b6840547..bf34ddaa2ad7 100644
  	return ret;
  }
  
-@@ -651,9 +652,10 @@ out:
+@@ -647,9 +648,10 @@ static int nfs_idmap_read_and_verify_message(struct idmap_msg *im,
  static ssize_t
  idmap_pipe_downcall(struct file *filp, const char __user *src, size_t mlen)
  {
@@ -122,7 +122,7 @@ index 3f23b6840547..bf34ddaa2ad7 100644
  	struct idmap_msg im;
  	size_t namelen_in;
  	int ret = -ENOKEY;
-@@ -665,7 +667,8 @@ idmap_pipe_downcall(struct file *filp, const char __user *src, size_t mlen)
+@@ -661,7 +663,8 @@ idmap_pipe_downcall(struct file *filp, const char __user *src, size_t mlen)
  	if (idmap->idmap_upcall_data == NULL)
  		goto out_noupcall;
  
@@ -132,7 +132,7 @@ index 3f23b6840547..bf34ddaa2ad7 100644
  
  	if (mlen != sizeof(im)) {
  		ret = -ENOSPC;
-@@ -690,9 +693,9 @@ idmap_pipe_downcall(struct file *filp, const char __user *src, size_t mlen)
+@@ -686,9 +689,9 @@ idmap_pipe_downcall(struct file *filp, const char __user *src, size_t mlen)
  
  	ret = nfs_idmap_read_and_verify_message(&im,
  			&idmap->idmap_upcall_data->idmap_msg,
@@ -187,11 +187,11 @@ index 000000000000..a726dd3f1dc6
 +
 +#endif /* _KEYS_REQUEST_KEY_AUTH_TYPE_H */
 diff --git a/include/linux/key-type.h b/include/linux/key-type.h
-index bc9af551fc83..e49d1de0614e 100644
+index 05d8fb5a06c4..d3c5ae8ad498 100644
 --- a/include/linux/key-type.h
 +++ b/include/linux/key-type.h
-@@ -21,15 +21,6 @@ struct kernel_pkey_query;
- struct kernel_pkey_params;
+@@ -18,15 +18,6 @@
+ #ifdef CONFIG_KEYS
  
  /*
 - * key under-construction record
@@ -206,7 +206,7 @@ index bc9af551fc83..e49d1de0614e 100644
   * Pre-parsed payload, used by key add, update and instantiate.
   *
   * This struct will be cleared and data and datalen will be set with the data
-@@ -50,8 +41,7 @@ struct key_preparsed_payload {
+@@ -47,8 +38,7 @@ struct key_preparsed_payload {
  	time64_t	expiry;		/* Expiry time of key */
  } __randomize_layout;
  
@@ -216,7 +216,7 @@ index bc9af551fc83..e49d1de0614e 100644
  
  /*
   * Preparsed matching criterion.
-@@ -181,20 +171,20 @@ extern int key_instantiate_and_link(struct key *key,
+@@ -170,20 +160,20 @@ extern int key_instantiate_and_link(struct key *key,
  				    const void *data,
  				    size_t datalen,
  				    struct key *keyring,
@@ -243,10 +243,10 @@ index bc9af551fc83..e49d1de0614e 100644
  
  extern int generic_key_instantiate(struct key *key, struct key_preparsed_payload *prep);
 diff --git a/security/keys/internal.h b/security/keys/internal.h
-index 479909b858c7..8f533c81aa8d 100644
+index 9f8208dc0e55..a02742621c8d 100644
 --- a/security/keys/internal.h
 +++ b/security/keys/internal.h
-@@ -186,20 +186,9 @@ static inline int key_permission(const key_ref_t key_ref, unsigned perm)
+@@ -188,20 +188,9 @@ static inline int key_permission(const key_ref_t key_ref, unsigned perm)
  	return key_task_permission(key_ref, current_cred(), perm);
  }
  
@@ -269,10 +269,10 @@ index 479909b858c7..8f533c81aa8d 100644
  					size_t callout_len,
  					struct key *dest_keyring);
 diff --git a/security/keys/keyctl.c b/security/keys/keyctl.c
-index e8093d025966..7bbe03593e58 100644
+index 1ffe60bb2845..ca31af186abd 100644
 --- a/security/keys/keyctl.c
 +++ b/security/keys/keyctl.c
-@@ -25,6 +25,7 @@
+@@ -26,6 +26,7 @@
  #include <linux/security.h>
  #include <linux/uio.h>
  #include <linux/uaccess.h>
@@ -281,10 +281,10 @@ index e8093d025966..7bbe03593e58 100644
  
  #define KEY_MAX_DESC_SIZE 4096
 diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
-index 02c77e928f68..0e0b9ccad2f8 100644
+index d5b25e535d3a..d776d2114651 100644
 --- a/security/keys/process_keys.c
 +++ b/security/keys/process_keys.c
-@@ -19,6 +19,7 @@
+@@ -20,6 +20,7 @@
  #include <linux/security.h>
  #include <linux/user_namespace.h>
  #include <linux/uaccess.h>
@@ -293,7 +293,7 @@ index 02c77e928f68..0e0b9ccad2f8 100644
  
  /* Session keyring create vs join semaphore */
 diff --git a/security/keys/request_key.c b/security/keys/request_key.c
-index 301f0e300dbd..3f56a312dd35 100644
+index 738553698649..1a547cec8385 100644
 --- a/security/keys/request_key.c
 +++ b/security/keys/request_key.c
 @@ -18,31 +18,30 @@
@@ -372,7 +372,7 @@ index 301f0e300dbd..3f56a312dd35 100644
  	argv[i++] = key_str;
  	argv[i++] = uid_str;
  	argv[i++] = gid_str;
-@@ -191,7 +188,7 @@ error_link:
+@@ -191,7 +188,7 @@ static int call_sbin_request_key(struct key_construction *cons,
  	key_put(keyring);
  
  error_alloc:
@@ -447,10 +447,10 @@ index 301f0e300dbd..3f56a312dd35 100644
  					      &authkey->flags))
  					dest_keyring =
 diff --git a/security/keys/request_key_auth.c b/security/keys/request_key_auth.c
-index 87ea2f54dedc..afc304e8b61e 100644
+index 6797843154f0..5e515791ccd1 100644
 --- a/security/keys/request_key_auth.c
 +++ b/security/keys/request_key_auth.c
-@@ -17,7 +17,7 @@
+@@ -18,7 +18,7 @@
  #include <linux/slab.h>
  #include <linux/uaccess.h>
  #include "internal.h"
@@ -459,7 +459,7 @@ index 87ea2f54dedc..afc304e8b61e 100644
  
  static int request_key_auth_preparse(struct key_preparsed_payload *);
  static void request_key_auth_free_preparse(struct key_preparsed_payload *);
-@@ -68,7 +68,7 @@ static int request_key_auth_instantiate(struct key *key,
+@@ -69,7 +69,7 @@ static int request_key_auth_instantiate(struct key *key,
  static void request_key_auth_describe(const struct key *key,
  				      struct seq_file *m)
  {
@@ -468,7 +468,7 @@ index 87ea2f54dedc..afc304e8b61e 100644
  
  	seq_puts(m, "key:");
  	seq_puts(m, key->description);
-@@ -83,7 +83,7 @@ static void request_key_auth_describe(const struct key *key,
+@@ -84,7 +84,7 @@ static void request_key_auth_describe(const struct key *key,
  static long request_key_auth_read(const struct key *key,
  				  char __user *buffer, size_t buflen)
  {
@@ -477,7 +477,7 @@ index 87ea2f54dedc..afc304e8b61e 100644
  	size_t datalen;
  	long ret;
  
-@@ -109,7 +109,7 @@ static long request_key_auth_read(const struct key *key,
+@@ -110,7 +110,7 @@ static long request_key_auth_read(const struct key *key,
   */
  static void request_key_auth_revoke(struct key *key)
  {
@@ -486,7 +486,7 @@ index 87ea2f54dedc..afc304e8b61e 100644
  
  	kenter("{%d}", key->serial);
  
-@@ -136,7 +136,7 @@ static void free_request_key_auth(struct request_key_auth *rka)
+@@ -137,7 +137,7 @@ static void free_request_key_auth(struct request_key_auth *rka)
   */
  static void request_key_auth_destroy(struct key *key)
  {
@@ -495,7 +495,7 @@ index 87ea2f54dedc..afc304e8b61e 100644
  
  	kenter("{%d}", key->serial);
  
-@@ -147,8 +147,9 @@ static void request_key_auth_destroy(struct key *key)
+@@ -148,8 +148,9 @@ static void request_key_auth_destroy(struct key *key)
   * Create an authorisation token for /sbin/request-key or whoever to gain
   * access to the caller's security data.
   */
@@ -507,7 +507,7 @@ index 87ea2f54dedc..afc304e8b61e 100644
  {
  	struct request_key_auth *rka, *irka;
  	const struct cred *cred = current->cred;
-@@ -166,6 +167,7 @@ struct key *request_key_auth_new(struct key *target, const void *callout_info,
+@@ -167,6 +168,7 @@ struct key *request_key_auth_new(struct key *target, const void *callout_info,
  	if (!rka->callout_info)
  		goto error_free_rka;
  	rka->callout_len = callout_len;
