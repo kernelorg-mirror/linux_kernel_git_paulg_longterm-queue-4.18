@@ -6,13 +6,10 @@ ASoC-fsl_esai-fix-register-setting-issue-in-RIGHT_J-.patch
 ASoC-codecs-pcm186x-fix-wrong-usage-of-DECLARE_TLV_D.patch
 ASoC-codecs-pcm186x-Fix-energysense-SLEEP-bit.patch
 iio-adc-exynos-adc-Fix-NULL-pointer-exception-on-unb.patch
-mei-hbm-clean-the-feature-flags-on-link-reset.patch
 mei-bus-move-hw-module-get-put-to-probe-release.patch
 stm-class-Fix-an-endless-loop-in-channel-allocation.patch
-crypto-caam-fix-hash-context-DMA-unmap-size.patch
 crypto-ccree-fix-missing-break-in-switch-statement.patch
 crypto-caam-fixed-handling-of-sg-list.patch
-crypto-caam-fix-DMA-mapping-of-stack-memory.patch
 crypto-ccree-fix-free-of-unallocated-mlli-buffer.patch
 crypto-ccree-don-t-copy-zero-size-ciphertext.patch
 crypto-cfb-add-missing-chunksize-property.patch
@@ -129,7 +126,6 @@ crypto-x86-morus-fix-handling-chunked-inputs-and-MAY.patch
 crypto-arm64-aes-ccm-fix-logical-bug-in-AAD-MAC-hand.patch
 crypto-arm64-aes-ccm-fix-bugs-in-non-NEON-fallback-r.patch
 CIFS-Do-not-reset-lease-state-to-NONE-on-lease-break.patch
-CIFS-Do-not-skip-SMB2-message-IDs-on-send-failures.patch
 CIFS-Fix-read-after-write-for-files-with-read-cachin.patch
 tracing-Use-strncpy-instead-of-memcpy-for-string-key.patch
 tracing-Do-not-free-iter-trace-in-fail-path-of-traci.patch
@@ -172,7 +168,6 @@ ext4-update-quota-information-while-swapping-boot-lo.patch
 ext4-add-mask-of-ext4-flags-to-swap.patch
 ext4-fix-crash-during-online-resizing.patch
 PCI-ASPM-Use-LTR-if-already-enabled-by-platform.patch
-PCI-DPC-Fix-print-AER-status-in-DPC-event-handling.patch
 PCI-dwc-skip-MSI-init-if-MSIs-have-been-explicitly-d.patch
 IB-hfi1-Close-race-condition-on-user-context-disable.patch
 cxl-Wrap-iterations-over-afu-slices-inside-afu_list_.patch
@@ -250,7 +245,6 @@ rcu-Do-RCU-GP-kthread-self-wakeup-from-softirq-and-i.patch
 media-imx-prpencvf-Stop-upstream-before-disabling-ID.patch
 media-lgdt330x-fix-lock-status-reporting.patch
 media-uvcvideo-Avoid-NULL-pointer-dereference-at-the.patch
-media-vimc-Add-vimc-streamer-for-stream-control.patch
 media-imx-csi-Disable-CSI-immediately-after-last-EOF.patch
 media-imx-csi-Stop-upstream-before-disabling-IDMA-ch.patch
 drm-radeon-evergreen_cs-fix-missing-break-in-switch-.patch
