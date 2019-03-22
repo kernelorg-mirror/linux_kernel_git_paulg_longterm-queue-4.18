@@ -1,4 +1,4 @@
-From 2b5ac17463dcb2411fed506edcf259a89bb538ba Mon Sep 17 00:00:00 2001
+From bfa4cc01c293d8a53a5622c676895fe6fa7b61c4 Mon Sep 17 00:00:00 2001
 From: Gilad Ben-Yossef <gilad@benyossef.com>
 Date: Tue, 15 Jan 2019 15:43:17 +0200
 Subject: [PATCH] crypto: ccree - don't copy zero size ciphertext
@@ -17,12 +17,12 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 
 diff --git a/drivers/crypto/ccree/cc_cipher.c b/drivers/crypto/ccree/cc_cipher.c
-index 98ea53524250..e202d7c7ea00 100644
+index d48712fbac6c..ff3418a742e8 100644
 --- a/drivers/crypto/ccree/cc_cipher.c
 +++ b/drivers/crypto/ccree/cc_cipher.c
-@@ -800,7 +800,8 @@ static int cc_cipher_decrypt(struct skcipher_request *req)
- 
- 	memset(req_ctx, 0, sizeof(*req_ctx));
+@@ -808,7 +808,8 @@ static int cc_cipher_decrypt(struct skcipher_request *req)
+ 	gfp_t flags = cc_gfp_flags(&req->base);
+ 	unsigned int len;
  
 -	if (ctx_p->cipher_mode == DRV_CIPHER_CBC) {
 +	if ((ctx_p->cipher_mode == DRV_CIPHER_CBC) &&
