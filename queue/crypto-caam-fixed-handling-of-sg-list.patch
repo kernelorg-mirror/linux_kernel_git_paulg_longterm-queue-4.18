@@ -1,4 +1,4 @@
-From 42e95d1f10dcf8b18b1d7f52f7068985b3dc5b79 Mon Sep 17 00:00:00 2001
+From 0a831cec86d8ceb6e9dc4dea20b276a3acba6984 Mon Sep 17 00:00:00 2001
 From: Pankaj Gupta <pankaj.gupta@nxp.com>
 Date: Fri, 1 Feb 2019 07:18:20 +0000
 Subject: [PATCH] crypto: caam - fixed handling of sg list
@@ -17,12 +17,12 @@ Reviewed-by: Horia Geanta <horia.geanta@nxp.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 
 diff --git a/drivers/crypto/caam/caamalg.c b/drivers/crypto/caam/caamalg.c
-index 0a4469fcd192..a9ff2e19f9d5 100644
+index ec40f991e6c6..9bc54c3c2cb9 100644
 --- a/drivers/crypto/caam/caamalg.c
 +++ b/drivers/crypto/caam/caamalg.c
-@@ -1043,6 +1043,7 @@ static void init_aead_job(struct aead_request *req,
- 			dst_dma = 0;
- 		} else if (edesc->dst_nents == 1) {
+@@ -1005,6 +1005,7 @@ static void init_aead_job(struct aead_request *req,
+ 	if (unlikely(req->src != req->dst)) {
+ 		if (edesc->dst_nents == 1) {
  			dst_dma = sg_dma_address(req->dst);
 +			out_options = 0;
  		} else {
