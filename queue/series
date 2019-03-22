@@ -22,6 +22,7 @@ gpu-ipu-v3-Fix-i.MX51-CSI-control-registers-offset.patch
 drm-imx-imx-ldb-add-missing-of_node_puts.patch
 gpu-ipu-v3-Fix-CSI-offsets-for-imx53.patch
 KVM-arm-arm64-vgic-Make-vgic_dist-lpi_list_lock-a-ra.patch
+arm64-dts-rockchip-add-Google-Bob.patch
 arm64-dts-rockchip-fix-graph_port-warning-on-rk3399-.patch
 s390-dasd-fix-using-offset-into-zero-size-array-erro.patch
 Input-pwm-vibra-prevent-unbalanced-regulator.patch
