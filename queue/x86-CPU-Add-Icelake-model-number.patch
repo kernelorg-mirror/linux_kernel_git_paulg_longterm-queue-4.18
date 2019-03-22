@@ -1,4 +1,4 @@
-From 8cd8f0ce0d6aafe661cb3d6781c8b82bc696c04d Mon Sep 17 00:00:00 2001
+From df71e36c012c2c13f1c47618765c08238da75f13 Mon Sep 17 00:00:00 2001
 From: Rajneesh Bhardwaj <rajneesh.bhardwaj@linux.intel.com>
 Date: Thu, 14 Feb 2019 17:27:08 +0530
 Subject: [PATCH] x86/CPU: Add Icelake model number
@@ -26,10 +26,10 @@ Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/20190214115712.19642-2-rajneesh.bhardwaj@linux.intel.com
 
 diff --git a/arch/x86/include/asm/intel-family.h b/arch/x86/include/asm/intel-family.h
-index d9a9993af882..9f15384c504a 100644
+index cf090e584202..b3d0cbc9c097 100644
 --- a/arch/x86/include/asm/intel-family.h
 +++ b/arch/x86/include/asm/intel-family.h
-@@ -52,6 +52,8 @@
+@@ -55,6 +55,8 @@
  
  #define INTEL_FAM6_CANNONLAKE_MOBILE	0x66
  
@@ -37,7 +37,7 @@ index d9a9993af882..9f15384c504a 100644
 +
  /* "Small Core" Processors (Atom) */
  
- #define INTEL_FAM6_ATOM_BONNELL		0x1C /* Diamondville, Pineview */
+ #define INTEL_FAM6_ATOM_PINEVIEW	0x1C
 -- 
 2.7.4
 
