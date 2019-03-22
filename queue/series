@@ -32,7 +32,6 @@ ASoC-dapm-fix-out-of-bounds-accesses-to-DAPM-lookup-.patch
 KVM-arm-arm64-Reset-the-VCPU-without-preemption-and-.patch
 arm-arm64-KVM-Allow-a-VCPU-to-fully-reset-itself.patch
 arm-arm64-KVM-Don-t-panic-on-failure-to-properly-res.patch
-KVM-arm-arm64-vgic-Always-initialize-the-group-of-pr.patch
 KVM-arm64-Forbid-kprobing-of-the-VHE-world-switch-co.patch
 ASoC-samsung-Prevent-clk_get_rate-calls-in-atomic-co.patch
 ARM-OMAP2-fix-lack-of-timer-interrupts-on-CPU1-after.patch
