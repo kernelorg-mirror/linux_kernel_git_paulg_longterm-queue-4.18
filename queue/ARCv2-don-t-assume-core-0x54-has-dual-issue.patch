@@ -1,4 +1,4 @@
-From 7b2e932f633bcb7b190fc7031ce6dac75f8c3472 Mon Sep 17 00:00:00 2001
+From 3bfca1f5d41edb9f2c22b137c53a94f2104f2031 Mon Sep 17 00:00:00 2001
 From: Vineet Gupta <vgupta@synopsys.com>
 Date: Thu, 21 Feb 2019 13:44:49 -0800
 Subject: [PATCH] ARCv2: don't assume core 0x54 has dual issue
@@ -15,7 +15,7 @@ leads to illegal instruction exceptions
 Signed-off-by: Vineet Gupta <vgupta@synopsys.com>
 
 diff --git a/arch/arc/include/asm/arcregs.h b/arch/arc/include/asm/arcregs.h
-index f1b86cef0905..a27eafdc8260 100644
+index 49bfbd879caa..bdbdaef902eb 100644
 --- a/arch/arc/include/asm/arcregs.h
 +++ b/arch/arc/include/asm/arcregs.h
 @@ -151,6 +151,14 @@ struct bcr_isa_arcv2 {
@@ -34,11 +34,11 @@ index f1b86cef0905..a27eafdc8260 100644
  #ifdef CONFIG_CPU_BIG_ENDIAN
  	unsigned int pad:8, x1616:8, dsp:4, cycles:2, type:2, ver:8;
 diff --git a/arch/arc/kernel/setup.c b/arch/arc/kernel/setup.c
-index 93d4d6639873..7b2340996cf8 100644
+index 62a30e58441c..3320ca2fe20f 100644
 --- a/arch/arc/kernel/setup.c
 +++ b/arch/arc/kernel/setup.c
-@@ -199,13 +199,29 @@ static void read_arc_build_cfg_regs(void)
- 		cpu->bpu.ret_stk = 4 << bpu.rse;
+@@ -196,13 +196,29 @@ static void read_arc_build_cfg_regs(void)
+ 		cpu->bpu.num_pred = 2048 << bpu.pte;
  
  		if (cpu->core.family >= 0x54) {
 -			unsigned int exec_ctrl;
