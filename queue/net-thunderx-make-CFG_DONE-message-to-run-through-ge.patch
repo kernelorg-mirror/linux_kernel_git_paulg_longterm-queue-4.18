@@ -1,4 +1,4 @@
-From 0dd563b9a62c4cbabf5d4fd6596440c2491e72b1 Mon Sep 17 00:00:00 2001
+From 8a5eda4974923ad08678751de97e7bc472797ec7 Mon Sep 17 00:00:00 2001
 From: Vadim Lomovtsev <vlomovtsev@marvell.com>
 Date: Wed, 20 Feb 2019 11:02:43 +0000
 Subject: [PATCH] net: thunderx: make CFG_DONE message to run through generic
@@ -29,10 +29,10 @@ index 6c8dcb65ff03..90497a27df18 100644
  		/* First msg in VF teardown sequence */
  		if (vf >= nic->num_vf_en)
 diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_main.c b/drivers/net/ethernet/cavium/thunder/nicvf_main.c
-index abf24e7dff2d..19b58fc3ca41 100644
+index 7be359a76b1f..6164990b55d1 100644
 --- a/drivers/net/ethernet/cavium/thunder/nicvf_main.c
 +++ b/drivers/net/ethernet/cavium/thunder/nicvf_main.c
-@@ -169,6 +169,17 @@ static int nicvf_check_pf_ready(struct nicvf *nic)
+@@ -172,6 +172,17 @@ static int nicvf_check_pf_ready(struct nicvf *nic)
  	return 1;
  }
  
@@ -56,9 +56,9 @@ index abf24e7dff2d..19b58fc3ca41 100644
  	struct nicvf_cq_poll *cq_poll = NULL;
 -	union nic_mbx mbx = {};
  
- 	/* wait till all queued set_rx_mode tasks completes if any */
- 	drain_workqueue(nic->nicvf_rx_mode_wq);
-@@ -1515,8 +1525,7 @@ int nicvf_open(struct net_device *netdev)
+ 	netif_carrier_off(netdev);
+ 
+@@ -1512,8 +1522,7 @@ int nicvf_open(struct net_device *netdev)
  		nicvf_enable_intr(nic, NICVF_INTR_RBDR, qidx);
  
  	/* Send VF config done msg to PF */
