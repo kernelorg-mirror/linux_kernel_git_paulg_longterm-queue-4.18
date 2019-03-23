@@ -1,4 +1,4 @@
-From bf7cbaae0831252b416f375ca9b1027ecd4642dd Mon Sep 17 00:00:00 2001
+From 8ad0cbccf3dbface8506153093f51ddd7ff0d957 Mon Sep 17 00:00:00 2001
 From: Alexander Shishkin <alexander.shishkin@linux.intel.com>
 Date: Thu, 21 Feb 2019 14:19:17 +0200
 Subject: [PATCH] stm class: Prevent division by zero
@@ -16,19 +16,19 @@ Fixes: 7bd1d4093c2f ("stm class: Introduce an abstraction for System Trace Modul
 CC: stable@vger.kernel.org # v4.4+
 
 diff --git a/drivers/hwtracing/stm/core.c b/drivers/hwtracing/stm/core.c
-index c80b064224f6..c7ba8acfd4d5 100644
+index 1d1a05689053..9d55e104400c 100644
 --- a/drivers/hwtracing/stm/core.c
 +++ b/drivers/hwtracing/stm/core.c
-@@ -735,7 +735,7 @@ static int stm_char_policy_set_ioctl(struct stm_file *stmf, void __user *arg)
+@@ -553,7 +553,7 @@ static int stm_char_policy_set_ioctl(struct stm_file *stmf, void __user *arg)
+ {
  	struct stm_device *stm = stmf->stm;
  	struct stp_policy_id *id;
- 	char *ids[] = { NULL, NULL };
 -	int ret = -EINVAL;
 +	int ret = -EINVAL, wlimit = 1;
  	u32 size;
  
  	if (stmf->output.nr_chans)
-@@ -763,8 +763,10 @@ static int stm_char_policy_set_ioctl(struct stm_file *stmf, void __user *arg)
+@@ -581,8 +581,10 @@ static int stm_char_policy_set_ioctl(struct stm_file *stmf, void __user *arg)
  	if (id->__reserved_0 || id->__reserved_1)
  		goto err_free;
  
@@ -40,7 +40,7 @@ index c80b064224f6..c7ba8acfd4d5 100644
 +	if (id->width < 1 || id->width > wlimit)
  		goto err_free;
  
- 	ids[0] = id->id;
+ 	ret = stm_file_assign(stmf, id->id, id->width);
 -- 
 2.7.4
 
