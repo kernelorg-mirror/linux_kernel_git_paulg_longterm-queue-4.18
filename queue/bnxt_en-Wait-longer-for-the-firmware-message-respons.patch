@@ -1,4 +1,4 @@
-From 0000b81a063b5f3ab82fa18041c28327ce72c312 Mon Sep 17 00:00:00 2001
+From 0db1ab095d2c97baf300f294870386843d1ae964 Mon Sep 17 00:00:00 2001
 From: Michael Chan <michael.chan@broadcom.com>
 Date: Wed, 20 Feb 2019 19:07:32 -0500
 Subject: [PATCH] bnxt_en: Wait longer for the firmware message response to
@@ -16,10 +16,10 @@ Signed-off-by: Michael Chan <michael.chan@broadcom.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 1ddd6721d7cd..d95730c6e0f2 100644
+index 9c9fbe36f499..eb024fbe962b 100644
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -3926,7 +3926,7 @@ static int bnxt_hwrm_do_send_msg(struct bnxt *bp, void *msg, u32 msg_len,
+@@ -3576,7 +3576,7 @@ static int bnxt_hwrm_do_send_msg(struct bnxt *bp, void *msg, u32 msg_len,
  			dma_rmb();
  			if (*valid)
  				break;
@@ -29,18 +29,18 @@ index 1ddd6721d7cd..d95730c6e0f2 100644
  
  		if (j >= HWRM_VALID_BIT_DELAY_USEC) {
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-index a451796deefe..2fb653e0048d 100644
+index ea1246a94b38..10872f3e9814 100644
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-@@ -582,7 +582,7 @@ struct nqe_cn {
+@@ -544,7 +544,7 @@ struct rx_tpa_end_cmp_ext {
  	(HWRM_SHORT_TIMEOUT_COUNTER * HWRM_SHORT_MIN_TIMEOUT +		\
  	 ((n) - HWRM_SHORT_TIMEOUT_COUNTER) * HWRM_MIN_TIMEOUT))
  
 -#define HWRM_VALID_BIT_DELAY_USEC	20
 +#define HWRM_VALID_BIT_DELAY_USEC	150
  
- #define BNXT_HWRM_CHNL_CHIMP	0
- #define BNXT_HWRM_CHNL_KONG	1
+ #define BNXT_RX_EVENT	1
+ #define BNXT_AGG_EVENT	2
 -- 
 2.7.4
 
