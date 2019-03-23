@@ -1,4 +1,4 @@
-From e494239a007e601448110ac304fe055951f9de3b Mon Sep 17 00:00:00 2001
+From 1c4f2227338a76f920d57c0cc605e6592a1c378c Mon Sep 17 00:00:00 2001
 From: Vineet Gupta <vgupta@synopsys.com>
 Date: Wed, 6 Jun 2018 10:20:37 -0700
 Subject: [PATCH] ARCv2: support manual regfile save on interrupts
@@ -12,10 +12,10 @@ to inhibit autosave.
 Signed-off-by: Vineet Gupta <vgupta@synopsys.com>
 
 diff --git a/arch/arc/Kconfig b/arch/arc/Kconfig
-index 376366a7db81..7215f52b3413 100644
+index 223040dea59f..9ec6a84ad53e 100644
 --- a/arch/arc/Kconfig
 +++ b/arch/arc/Kconfig
-@@ -407,6 +407,14 @@ config ARC_HAS_ACCL_REGS
+@@ -423,6 +423,14 @@ config ARC_HAS_ACCL_REGS
  	  (also referred to as r58:r59). These can also be used by gcc as GPR so
  	  kernel needs to save/restore per process
  
@@ -136,7 +136,7 @@ index 067ea362fb3e..cf18b3e5a934 100644
  	WRITE_AUX(AUX_IRQ_CTRL, ictrl);
  
 diff --git a/arch/arc/plat-hsdk/Kconfig b/arch/arc/plat-hsdk/Kconfig
-index f25c085b9874..23e00216e5a5 100644
+index 9356753c2ed8..c285a83cbf08 100644
 --- a/arch/arc/plat-hsdk/Kconfig
 +++ b/arch/arc/plat-hsdk/Kconfig
 @@ -9,6 +9,7 @@ menuconfig ARC_SOC_HSDK
@@ -146,7 +146,7 @@ index f25c085b9874..23e00216e5a5 100644
 +	select ARC_IRQ_NO_AUTOSAVE
  	select CLK_HSDK
  	select RESET_HSDK
- 	select HAVE_PCI
+ 	select MIGHT_HAVE_PCI
 -- 
 2.7.4
 
