@@ -1,4 +1,4 @@
-From c950ca8c35eeb32224a63adc47e12f9e226da241 Mon Sep 17 00:00:00 2001
+From 023be98ba9bd878397ed7e35db83bccd1b7b7d8d Mon Sep 17 00:00:00 2001
 From: Samuel Holland <samuel@sholland.org>
 Date: Sat, 12 Jan 2019 20:17:18 -0600
 Subject: [PATCH] clocksource/drivers/arch_timer: Workaround for Allwinner A64
@@ -139,7 +139,7 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Daniel Lezcano <daniel.lezcano@linaro.org>
 
 diff --git a/Documentation/arm64/silicon-errata.txt b/Documentation/arm64/silicon-errata.txt
-index 1f09d043d086..ddb8ce5333ba 100644
+index 3b2f2dd82225..3c6fc2e08d04 100644
 --- a/Documentation/arm64/silicon-errata.txt
 +++ b/Documentation/arm64/silicon-errata.txt
 @@ -44,6 +44,8 @@ stable kernels.
@@ -152,10 +152,10 @@ index 1f09d043d086..ddb8ce5333ba 100644
  | ARM            | Cortex-A53      | #827319         | ARM64_ERRATUM_827319        |
  | ARM            | Cortex-A53      | #824069         | ARM64_ERRATUM_824069        |
 diff --git a/drivers/clocksource/Kconfig b/drivers/clocksource/Kconfig
-index a9e26f6a81a1..8dfd3bc448d0 100644
+index 3268dad4effe..f8d0dc399b56 100644
 --- a/drivers/clocksource/Kconfig
 +++ b/drivers/clocksource/Kconfig
-@@ -360,6 +360,16 @@ config ARM64_ERRATUM_858921
+@@ -365,6 +365,16 @@ config ARM64_ERRATUM_858921
  	  The workaround will be dynamically enabled when an affected
  	  core is detected.
  
@@ -173,10 +173,10 @@ index a9e26f6a81a1..8dfd3bc448d0 100644
  	bool "Support for the ARM global timer" if COMPILE_TEST
  	select TIMER_OF if OF
 diff --git a/drivers/clocksource/arm_arch_timer.c b/drivers/clocksource/arm_arch_timer.c
-index 9a7d4dc00b6e..a8b20b65bd4b 100644
+index d8c7f5750cdb..0445ad7e559e 100644
 --- a/drivers/clocksource/arm_arch_timer.c
 +++ b/drivers/clocksource/arm_arch_timer.c
-@@ -326,6 +326,48 @@ static u64 notrace arm64_1188873_read_cntvct_el0(void)
+@@ -319,6 +319,48 @@ static u64 notrace arm64_858921_read_cntvct_el0(void)
  }
  #endif
  
@@ -225,8 +225,8 @@ index 9a7d4dc00b6e..a8b20b65bd4b 100644
  #ifdef CONFIG_ARM_ARCH_TIMER_OOL_WORKAROUND
  DEFINE_PER_CPU(const struct arch_timer_erratum_workaround *, timer_unstable_counter_workaround);
  EXPORT_SYMBOL_GPL(timer_unstable_counter_workaround);
-@@ -423,6 +465,19 @@ static const struct arch_timer_erratum_workaround ool_workarounds[] = {
- 		.read_cntvct_el0 = arm64_1188873_read_cntvct_el0,
+@@ -408,6 +450,19 @@ static const struct arch_timer_erratum_workaround ool_workarounds[] = {
+ 		.read_cntvct_el0 = arm64_858921_read_cntvct_el0,
  	},
  #endif
 +#ifdef CONFIG_SUN50I_ERRATUM_UNKNOWN1
