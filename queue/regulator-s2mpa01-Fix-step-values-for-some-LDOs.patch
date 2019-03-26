@@ -1,4 +1,4 @@
-From 28c4f730d2a44f2591cb104091da29a38dac49fe Mon Sep 17 00:00:00 2001
+From e00c9562f433a676d7421e3bf5ca40eeed487b85 Mon Sep 17 00:00:00 2001
 From: Stuart Menefy <stuart.menefy@mathembedded.com>
 Date: Tue, 12 Feb 2019 21:51:18 +0000
 Subject: [PATCH] regulator: s2mpa01: Fix step values for some LDOs
@@ -13,12 +13,13 @@ Signed-off-by: Stuart Menefy <stuart.menefy@mathembedded.com>
 Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/regulator/s2mpa01.c b/drivers/regulator/s2mpa01.c
-index 095d25f3d2ea..58a1fe583a6c 100644
+index 48f0ca90743c..076735a3c85a 100644
 --- a/drivers/regulator/s2mpa01.c
 +++ b/drivers/regulator/s2mpa01.c
-@@ -298,13 +298,13 @@ static const struct regulator_desc regulators[] = {
+@@ -304,13 +304,13 @@ static const struct regulator_desc regulators[] = {
  	regulator_desc_ldo(2, STEP_50_MV),
  	regulator_desc_ldo(3, STEP_50_MV),
  	regulator_desc_ldo(4, STEP_50_MV),
@@ -34,7 +35,7 @@ index 095d25f3d2ea..58a1fe583a6c 100644
  	regulator_desc_ldo(12, STEP_50_MV),
  	regulator_desc_ldo(13, STEP_50_MV),
  	regulator_desc_ldo(14, STEP_50_MV),
-@@ -315,11 +315,11 @@ static const struct regulator_desc regulators[] = {
+@@ -321,11 +321,11 @@ static const struct regulator_desc regulators[] = {
  	regulator_desc_ldo(19, STEP_50_MV),
  	regulator_desc_ldo(20, STEP_50_MV),
  	regulator_desc_ldo(21, STEP_50_MV),

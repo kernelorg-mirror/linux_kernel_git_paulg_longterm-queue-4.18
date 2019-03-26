@@ -1,4 +1,4 @@
-From ebe9f6f19d80d8978d16078dff3d5bd93ad8d102 Mon Sep 17 00:00:00 2001
+From 70de80eba9dd4fa3166322e26ac4cf86d905e9a2 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Thu, 7 Feb 2019 14:56:50 -0800
 Subject: [PATCH] acpi/nfit: Fix bus command validation
@@ -30,12 +30,13 @@ Reviewed-by: Vishal Verma <vishal.l.verma@intel.com>
 Reported-by: Grzegorz Burzynski <grzegorz.burzynski@intel.com>
 Tested-by: Jeff Moyer <jmoyer@redhat.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
-index e18ade5d74e9..c34c595d6bb0 100644
+index 223e385b5a33..f2d8cbb4eac3 100644
 --- a/drivers/acpi/nfit/core.c
 +++ b/drivers/acpi/nfit/core.c
-@@ -415,7 +415,7 @@ static int cmd_to_func(struct nfit_mem *nfit_mem, unsigned int cmd,
+@@ -397,7 +397,7 @@ static int cmd_to_func(struct nfit_mem *nfit_mem, unsigned int cmd,
  	if (call_pkg) {
  		int i;
  
@@ -44,7 +45,7 @@ index e18ade5d74e9..c34c595d6bb0 100644
  			return -ENOTTY;
  
  		for (i = 0; i < ARRAY_SIZE(call_pkg->nd_reserved2); i++)
-@@ -424,6 +424,10 @@ static int cmd_to_func(struct nfit_mem *nfit_mem, unsigned int cmd,
+@@ -406,6 +406,10 @@ static int cmd_to_func(struct nfit_mem *nfit_mem, unsigned int cmd,
  		return call_pkg->nd_command;
  	}
  
@@ -55,7 +56,7 @@ index e18ade5d74e9..c34c595d6bb0 100644
  	/* Linux ND commands == NVDIMM_FAMILY_INTEL function numbers */
  	if (nfit_mem->family == NVDIMM_FAMILY_INTEL)
  		return cmd;
-@@ -454,17 +458,18 @@ int acpi_nfit_ctl(struct nvdimm_bus_descriptor *nd_desc, struct nvdimm *nvdimm,
+@@ -436,17 +440,18 @@ int acpi_nfit_ctl(struct nvdimm_bus_descriptor *nd_desc, struct nvdimm *nvdimm,
  	if (cmd_rc)
  		*cmd_rc = -EINVAL;
  
@@ -79,7 +80,7 @@ index e18ade5d74e9..c34c595d6bb0 100644
  		dimm_name = nvdimm_name(nvdimm);
  		cmd_name = nvdimm_cmd_name(cmd);
  		cmd_mask = nvdimm_cmd_mask(nvdimm);
-@@ -475,12 +480,9 @@ int acpi_nfit_ctl(struct nvdimm_bus_descriptor *nd_desc, struct nvdimm *nvdimm,
+@@ -457,12 +462,9 @@ int acpi_nfit_ctl(struct nvdimm_bus_descriptor *nd_desc, struct nvdimm *nvdimm,
  	} else {
  		struct acpi_device *adev = to_acpi_dev(acpi_desc);
  

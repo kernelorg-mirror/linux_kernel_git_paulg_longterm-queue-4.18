@@ -1,4 +1,4 @@
-From 414fd080d125408cb15d04ff4907e1dd8145c8c7 Mon Sep 17 00:00:00 2001
+From 32aaedb4f41980ea8aab061deb95f7bd916399b2 Mon Sep 17 00:00:00 2001
 From: Yu Zhao <yuzhao@google.com>
 Date: Tue, 12 Feb 2019 15:35:58 -0800
 Subject: [PATCH] mm/gup: fix gup_pmd_range() for dax
@@ -24,12 +24,13 @@ Cc: Andrea Arcangeli <aarcange@redhat.com>
 Cc: "Kirill A . Shutemov" <kirill.shutemov@linux.intel.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/gup.c b/mm/gup.c
-index 05acd7e2eb22..75029649baca 100644
+index fc5f98069f4e..031b244ee4c8 100644
 --- a/mm/gup.c
 +++ b/mm/gup.c
-@@ -1674,7 +1674,8 @@ static int gup_pmd_range(pud_t pud, unsigned long addr, unsigned long end,
+@@ -1649,7 +1649,8 @@ static int gup_pmd_range(pud_t pud, unsigned long addr, unsigned long end,
  		if (!pmd_present(pmd))
  			return 0;
  

@@ -1,4 +1,4 @@
-From 8cf7630b29701d364f8df4a50e4f1f5e752b2778 Mon Sep 17 00:00:00 2001
+From a171c9c8f9b281578c9e54afff357d270090c395 Mon Sep 17 00:00:00 2001
 From: Zev Weiss <zev@bewilderbeest.net>
 Date: Mon, 11 Mar 2019 23:28:02 -0700
 Subject: [PATCH] kernel/sysctl.c: add missing range check in
@@ -23,12 +23,13 @@ Cc: Luis Chamberlain <mcgrof@kernel.org>
 Cc: <stable@vger.kernel.org>	[2.6.2+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sysctl.c b/kernel/sysctl.c
-index 7bb3988425ee..0854197e0e67 100644
+index 03e9c66491e5..5e857da2660e 100644
 --- a/kernel/sysctl.c
 +++ b/kernel/sysctl.c
-@@ -2645,7 +2645,16 @@ static int do_proc_dointvec_minmax_conv(bool *negp, unsigned long *lvalp,
+@@ -2531,7 +2531,16 @@ static int do_proc_dointvec_minmax_conv(bool *negp, unsigned long *lvalp,
  {
  	struct do_proc_dointvec_minmax_conv_param *param = data;
  	if (write) {

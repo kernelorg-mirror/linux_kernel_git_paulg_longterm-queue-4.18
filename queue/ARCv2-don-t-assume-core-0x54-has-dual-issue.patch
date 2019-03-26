@@ -1,4 +1,4 @@
-From 3bfca1f5d41edb9f2c22b137c53a94f2104f2031 Mon Sep 17 00:00:00 2001
+From e18126080321e5f947025f896a7fb041ee2dfbd5 Mon Sep 17 00:00:00 2001
 From: Vineet Gupta <vgupta@synopsys.com>
 Date: Thu, 21 Feb 2019 13:44:49 -0800
 Subject: [PATCH] ARCv2: don't assume core 0x54 has dual issue
@@ -13,6 +13,7 @@ Prevent accessing a HS4x only aux register in HS3x, which otherwise
 leads to illegal instruction exceptions
 
 Signed-off-by: Vineet Gupta <vgupta@synopsys.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arc/include/asm/arcregs.h b/arch/arc/include/asm/arcregs.h
 index 49bfbd879caa..bdbdaef902eb 100644

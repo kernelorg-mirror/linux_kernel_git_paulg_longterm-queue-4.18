@@ -1,4 +1,4 @@
-From 4d91969ed4dbcefd0e78f77494f0cb8fada9048a Mon Sep 17 00:00:00 2001
+From 39e41f5593501f2e07916c2327b1b1182a721139 Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trond.myklebust@hammerspace.com>
 Date: Fri, 15 Feb 2019 14:59:52 -0500
 Subject: [PATCH] NFS: Fix an I/O request leakage in nfs_do_recoalesce
@@ -11,9 +11,10 @@ must not lost track of the request which failed to get recoalesced.
 Fixes: 03d5eb65b538 ("NFS: Fix a memory leak in nfs_do_recoalesce")
 Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
 Cc: stable@vger.kernel.org # v4.0+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/pagelist.c b/fs/nfs/pagelist.c
-index 301880a3ad8e..03bde9a41451 100644
+index 0912c8e4a242..f2b49a62589f 100644
 --- a/fs/nfs/pagelist.c
 +++ b/fs/nfs/pagelist.c
 @@ -1092,7 +1092,6 @@ static int nfs_do_recoalesce(struct nfs_pageio_descriptor *desc)

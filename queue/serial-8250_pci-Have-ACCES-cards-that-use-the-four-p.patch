@@ -1,4 +1,4 @@
-From 78d3820b9bd39028727c6aab7297b63c093db343 Mon Sep 17 00:00:00 2001
+From 0359efeabc28e0b0a73763c4ce3f3ac89e87e2c9 Mon Sep 17 00:00:00 2001
 From: Jay Dolan <jay.dolan@accesio.com>
 Date: Tue, 12 Feb 2019 21:43:12 -0800
 Subject: [PATCH] serial: 8250_pci: Have ACCES cards that use the four port
@@ -13,9 +13,10 @@ Fixes: c8d192428f52 ("serial: 8250: added acces i/o products quad and octal seri
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Jay Dolan <jay.dolan@accesio.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/8250/8250_pci.c b/drivers/tty/serial/8250/8250_pci.c
-index fb162fd0fa9f..df41397de478 100644
+index 77197548b298..bbe5cba21522 100644
 --- a/drivers/tty/serial/8250/8250_pci.c
 +++ b/drivers/tty/serial/8250/8250_pci.c
 @@ -2027,6 +2027,111 @@ static struct pci_serial_quirk pci_serial_quirks[] __refdata = {

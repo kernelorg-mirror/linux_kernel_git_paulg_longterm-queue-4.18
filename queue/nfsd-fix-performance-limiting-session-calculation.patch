@@ -1,4 +1,4 @@
-From c54f24e338ed2a35218f117a4a1afb5f9e2b4e64 Mon Sep 17 00:00:00 2001
+From 8eac5cdd3cb2ff66c963b53e211b90b3fe8297ed Mon Sep 17 00:00:00 2001
 From: "J. Bruce Fields" <bfields@redhat.com>
 Date: Thu, 21 Feb 2019 10:47:00 -0500
 Subject: [PATCH] nfsd: fix performance-limiting session calculation
@@ -20,12 +20,13 @@ Reported-by: Chris Tracy <ctracy@engr.scu.edu>
 Cc: stable@vger.kernel.org
 Fixes: de766e570413 "nfsd: give out fewer session slots as limit approaches"
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index fb3c9844c82a..6a45fb00c5fc 100644
+index 18fa7fd3bae9..b05741a1b1d8 100644
 --- a/fs/nfsd/nfs4state.c
 +++ b/fs/nfsd/nfs4state.c
-@@ -1544,16 +1544,16 @@ static u32 nfsd4_get_drc_mem(struct nfsd4_channel_attrs *ca)
+@@ -1514,16 +1514,16 @@ static u32 nfsd4_get_drc_mem(struct nfsd4_channel_attrs *ca)
  {
  	u32 slotsize = slot_bytes(ca);
  	u32 num = ca->maxreqs;

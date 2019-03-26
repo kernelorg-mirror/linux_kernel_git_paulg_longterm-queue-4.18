@@ -1,4 +1,4 @@
-From a49411959ea6d4915a9fd2a7eb5ba220e6284e9a Mon Sep 17 00:00:00 2001
+From 52752071c00cf767453dd6dd71cad272bdb8b29e Mon Sep 17 00:00:00 2001
 From: Hadar Gat <hadar.gat@arm.com>
 Date: Tue, 15 Jan 2019 15:43:13 +0200
 Subject: [PATCH] crypto: ccree - fix free of unallocated mlli buffer
@@ -14,12 +14,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Hadar Gat <hadar.gat@arm.com>
 Signed-off-by: Gilad Ben-Yossef <gilad@benyossef.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ccree/cc_buffer_mgr.c b/drivers/crypto/ccree/cc_buffer_mgr.c
-index 237a87a57830..0ee1c52da0a4 100644
+index b32577477b4c..b97926b88d3b 100644
 --- a/drivers/crypto/ccree/cc_buffer_mgr.c
 +++ b/drivers/crypto/ccree/cc_buffer_mgr.c
-@@ -614,10 +614,10 @@ void cc_unmap_aead_request(struct device *dev, struct aead_request *req)
+@@ -618,10 +618,10 @@ void cc_unmap_aead_request(struct device *dev, struct aead_request *req)
  				 hw_iv_size, DMA_BIDIRECTIONAL);
  	}
  

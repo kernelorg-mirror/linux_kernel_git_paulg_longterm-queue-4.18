@@ -1,4 +1,4 @@
-From eaaa56b99df37969564ad4576c0d3ae7900b447b Mon Sep 17 00:00:00 2001
+From 9bd9862f41fc2fab227cb3006a560a11cb69c7c7 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Wed, 23 Jan 2019 14:39:24 -0800
 Subject: [PATCH] KVM: nVMX: Apply addr size mask to effective address for VMX
@@ -16,6 +16,7 @@ Fixes: 064aea774768 ("KVM: nVMX: Decoding memory operands of VMX instructions")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
 index c1cac304121b..31ff122d98af 100644

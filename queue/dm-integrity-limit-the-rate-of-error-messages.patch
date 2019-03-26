@@ -1,4 +1,4 @@
-From 225557446856448039a9e495da37b72c20071ef2 Mon Sep 17 00:00:00 2001
+From f95d1e84ec949a1376dfcc34b3f68dca6fc9f74c Mon Sep 17 00:00:00 2001
 From: Mikulas Patocka <mpatocka@redhat.com>
 Date: Wed, 6 Mar 2019 08:29:34 -0500
 Subject: [PATCH] dm integrity: limit the rate of error messages
@@ -17,12 +17,13 @@ Fixes: 7eada909bfd7a ("dm: add integrity target")
 Cc: stable@vger.kernel.org # v4.12+
 Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-integrity.c b/drivers/md/dm-integrity.c
-index f1ab81b19de9..d57d997a52c8 100644
+index 0a8a4c2aa3ea..26f5d43f153d 100644
 --- a/drivers/md/dm-integrity.c
 +++ b/drivers/md/dm-integrity.c
-@@ -1368,8 +1368,8 @@ again:
+@@ -1277,8 +1277,8 @@ static void integrity_metadata(struct work_struct *w)
  						checksums_ptr - checksums, !dio->write ? TAG_CMP : TAG_WRITE);
  			if (unlikely(r)) {
  				if (r > 0) {
@@ -33,7 +34,7 @@ index f1ab81b19de9..d57d997a52c8 100644
  					r = -EILSEQ;
  					atomic64_inc(&ic->number_of_mismatches);
  				}
-@@ -1561,8 +1561,8 @@ retry_kmap:
+@@ -1470,8 +1470,8 @@ static bool __journal_read_write(struct dm_integrity_io *dio, struct bio *bio,
  
  					integrity_sector_checksum(ic, logical_sector, mem + bv.bv_offset, checksums_onstack);
  					if (unlikely(memcmp(checksums_onstack, journal_entry_tag(ic, je), ic->tag_size))) {

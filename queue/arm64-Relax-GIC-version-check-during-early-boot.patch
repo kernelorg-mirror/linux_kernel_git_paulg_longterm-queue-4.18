@@ -1,4 +1,4 @@
-From 74698f6971f25d045301139413578865fc2bd8f9 Mon Sep 17 00:00:00 2001
+From 373f549b93b8251d972291a4822a578c51408d60 Mon Sep 17 00:00:00 2001
 From: Vladimir Murzin <vladimir.murzin@arm.com>
 Date: Wed, 20 Feb 2019 11:43:05 +0000
 Subject: [PATCH] arm64: Relax GIC version check during early boot
@@ -16,12 +16,13 @@ Reported-by: Chase Conklin <Chase.Conklin@arm.com>
 Reviewed-by: Marc Zyngier <marc.zyngier@arm.com>
 Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/head.S b/arch/arm64/kernel/head.S
-index 15d79a8e5e5e..eecf7927dab0 100644
+index 651a06b1980f..77ca59598c8b 100644
 --- a/arch/arm64/kernel/head.S
 +++ b/arch/arm64/kernel/head.S
-@@ -539,8 +539,7 @@ set_hcr:
+@@ -522,8 +522,7 @@ set_hcr:
  	/* GICv3 system register access */
  	mrs	x0, id_aa64pfr0_el1
  	ubfx	x0, x0, #24, #4

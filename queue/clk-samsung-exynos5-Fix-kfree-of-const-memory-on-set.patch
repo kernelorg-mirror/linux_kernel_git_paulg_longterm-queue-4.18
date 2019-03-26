@@ -1,4 +1,4 @@
-From 785c9f411eb2d9a6076d3511c631587d5e676bf3 Mon Sep 17 00:00:00 2001
+From 5ec41ced2666f4d56ae8b3e9d74205c33341c61e Mon Sep 17 00:00:00 2001
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Date: Thu, 21 Feb 2019 12:45:52 +0100
 Subject: [PATCH] clk: samsung: exynos5: Fix kfree() of const memory on setting
@@ -34,6 +34,7 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/samsung/clk-exynos5-subcmu.c b/drivers/clk/samsung/clk-exynos5-subcmu.c
 index d07ef26bd052..8ae44b5db4c2 100644

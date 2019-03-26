@@ -1,4 +1,4 @@
-From a1d75dad3a2c689e70a1c4e0214cca9de741d0aa Mon Sep 17 00:00:00 2001
+From 523ff396ec4d50f63f353903c90c94f2105a8320 Mon Sep 17 00:00:00 2001
 From: Zhi Jin <zhi.jin@intel.com>
 Date: Thu, 6 Sep 2018 15:22:10 +0800
 Subject: [PATCH] stm class: Fix an endless loop in channel allocation
@@ -19,9 +19,10 @@ Signed-off-by: Zhi Jin <zhi.jin@intel.com>
 Signed-off-by: Alexander Shishkin <alexander.shishkin@linux.intel.com>
 Fixes: 7bd1d4093c2f ("stm class: Introduce an abstraction for System Trace Module devices")
 CC: stable@vger.kernel.org # v4.4+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwtracing/stm/core.c b/drivers/hwtracing/stm/core.c
-index 93ce3aa740a9..c80b064224f6 100644
+index 10bcb5d73f90..1d1a05689053 100644
 --- a/drivers/hwtracing/stm/core.c
 +++ b/drivers/hwtracing/stm/core.c
 @@ -244,6 +244,9 @@ static int find_free_channels(unsigned long *bitmap, unsigned int start,

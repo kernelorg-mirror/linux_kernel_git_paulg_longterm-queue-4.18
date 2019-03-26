@@ -1,4 +1,4 @@
-From 21698fd57984cd28207d841dbdaa026d6061bceb Mon Sep 17 00:00:00 2001
+From c26c28688c81a17476ecacf8a7e46e8f52052537 Mon Sep 17 00:00:00 2001
 From: QiaoChong <qiaochong@loongson.cn>
 Date: Sat, 9 Feb 2019 20:59:07 +0000
 Subject: [PATCH] parport_pc: fix find_superio io compare code, should use
@@ -21,9 +21,10 @@ Signed-off-by: QiaoChong <qiaochong@loongson.cn>
 [rewrite the commit message]
 Signed-off-by: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/parport/parport_pc.c b/drivers/parport/parport_pc.c
-index 9c8249f74479..6296dbb83d47 100644
+index 380916bff9e0..dee5b9e35ffd 100644
 --- a/drivers/parport/parport_pc.c
 +++ b/drivers/parport/parport_pc.c
 @@ -1377,7 +1377,7 @@ static struct superio_struct *find_superio(struct parport *p)

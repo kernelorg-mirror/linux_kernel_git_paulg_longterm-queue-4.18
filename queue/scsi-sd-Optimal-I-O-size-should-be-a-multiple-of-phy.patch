@@ -1,4 +1,4 @@
-From a83da8a4509d3ebfe03bb7fffce022e4d5d4764f Mon Sep 17 00:00:00 2001
+From b100ebb8fa85961b768057c132d96763b7c6ecd8 Mon Sep 17 00:00:00 2001
 From: "Martin K. Petersen" <martin.petersen@oracle.com>
 Date: Tue, 12 Feb 2019 16:21:05 -0500
 Subject: [PATCH] scsi: sd: Optimal I/O size should be a multiple of physical
@@ -22,12 +22,13 @@ Bugzilla: https://bugzilla.kernel.org/show_bug.cgi?id=199759
 Reported-by: Christoph Anton Mitterer <calestyo@scientia.net>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index cc175b78b366..f3e5e6b6404c 100644
+index ce58127519cf..14239cb32fe5 100644
 --- a/drivers/scsi/sd.c
 +++ b/drivers/scsi/sd.c
-@@ -3061,6 +3061,55 @@ static void sd_read_security(struct scsi_disk *sdkp, unsigned char *buffer)
+@@ -3066,6 +3066,55 @@ static void sd_read_security(struct scsi_disk *sdkp, unsigned char *buffer)
  		sdkp->security = 1;
  }
  
@@ -83,7 +84,7 @@ index cc175b78b366..f3e5e6b6404c 100644
  /**
   *	sd_revalidate_disk - called the first time a new disk is seen,
   *	performs disk spin up, read_capacity, etc.
-@@ -3130,15 +3179,7 @@ static int sd_revalidate_disk(struct gendisk *disk)
+@@ -3135,15 +3184,7 @@ static int sd_revalidate_disk(struct gendisk *disk)
  	dev_max = min_not_zero(dev_max, sdkp->max_xfer_blocks);
  	q->limits.max_dev_sectors = logical_to_sectors(sdp, dev_max);
  

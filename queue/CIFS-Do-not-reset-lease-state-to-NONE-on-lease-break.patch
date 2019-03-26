@@ -1,4 +1,4 @@
-From 7757f996c2422324b4f5278476b6f80427d918d5 Mon Sep 17 00:00:00 2001
+From c0028ce2bd8d62038eb2ec9250a6f7eb063d104b Mon Sep 17 00:00:00 2001
 From: Pavel Shilovsky <piastryyy@gmail.com>
 Date: Wed, 13 Feb 2019 15:43:08 -0800
 Subject: [PATCH] CIFS: Do not reset lease state to NONE on lease break
@@ -20,6 +20,7 @@ lease breaks.
 Signed-off-by: Pavel Shilovsky <pshilov@microsoft.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 CC: Stable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2misc.c b/fs/cifs/smb2misc.c
 index 970e2d76c082..a2658954d0c8 100644

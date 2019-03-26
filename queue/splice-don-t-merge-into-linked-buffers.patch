@@ -1,4 +1,4 @@
-From a0ce2f0aa6ad97c3d4927bf2ca54bcebdf062d55 Mon Sep 17 00:00:00 2001
+From 625c0d387aed662a4615dd7ea36d70b54bace82b Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Wed, 23 Jan 2019 15:19:17 +0100
 Subject: [PATCH] splice: don't merge into linked buffers
@@ -41,9 +41,10 @@ Fixes: 70524490ee2e ("[PATCH] splice: add support for sys_tee()")
 Suggested-by: Al Viro <viro@zeniv.linux.org.uk>
 Signed-off-by: Jann Horn <jannh@google.com>
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index bdc5d3c0977d..c51750ed4011 100644
+index 39d6f431da83..8541a5be0210 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
 @@ -234,6 +234,14 @@ static const struct pipe_buf_operations anon_pipe_buf_ops = {
@@ -75,10 +76,10 @@ index bdc5d3c0977d..c51750ed4011 100644
  pipe_read(struct kiocb *iocb, struct iov_iter *to)
  {
 diff --git a/fs/splice.c b/fs/splice.c
-index de2ede048473..90c29675d573 100644
+index b3daa971f597..29e92b506394 100644
 --- a/fs/splice.c
 +++ b/fs/splice.c
-@@ -1597,6 +1597,8 @@ retry:
+@@ -1593,6 +1593,8 @@ static int splice_pipe_to_pipe(struct pipe_inode_info *ipipe,
  			 */
  			obuf->flags &= ~PIPE_BUF_FLAG_GIFT;
  
@@ -87,7 +88,7 @@ index de2ede048473..90c29675d573 100644
  			obuf->len = len;
  			opipe->nrbufs++;
  			ibuf->offset += obuf->len;
-@@ -1671,6 +1673,8 @@ static int link_pipe(struct pipe_inode_info *ipipe,
+@@ -1667,6 +1669,8 @@ static int link_pipe(struct pipe_inode_info *ipipe,
  		 */
  		obuf->flags &= ~PIPE_BUF_FLAG_GIFT;
  

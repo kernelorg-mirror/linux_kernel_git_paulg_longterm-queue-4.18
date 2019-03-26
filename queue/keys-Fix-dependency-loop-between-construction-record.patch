@@ -1,4 +1,4 @@
-From c2c47bfcd3a8ef4e06f2020f74609aee61564498 Mon Sep 17 00:00:00 2001
+From 4b6156ad3a3e7b3cba688a4c438ca6badf43e6c7 Mon Sep 17 00:00:00 2001
 From: David Howells <dhowells@redhat.com>
 Date: Thu, 14 Feb 2019 16:20:25 +0000
 Subject: [PATCH] keys: Fix dependency loop between construction record and
@@ -27,6 +27,7 @@ keyring it is in is destroyed or cleared or the auth key is unlinked.
 Fixes: 7ee02a316600 ("keys: Fix dependency loop between construction record and auth key")
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: James Morris <james.morris@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
 index b6f9d84ba19b..ae2d6f220627 100644

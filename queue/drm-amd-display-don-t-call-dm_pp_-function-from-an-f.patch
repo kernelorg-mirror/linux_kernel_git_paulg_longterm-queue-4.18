@@ -1,4 +1,4 @@
-From 59d3191f14dc18881fec1172c7096b7863622803 Mon Sep 17 00:00:00 2001
+From 183e2375c1f8b5c6fb427e530aacc11ddf365414 Mon Sep 17 00:00:00 2001
 From: Harry Wentland <harry.wentland@amd.com>
 Date: Wed, 30 Jan 2019 15:45:18 -0500
 Subject: [PATCH] drm/amd/display: don't call dm_pp_ function from an fpu block
@@ -16,12 +16,13 @@ Cc: stable@vger.kernel.org
 Acked-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Harry Wentland <harry.wentland@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/dc/calcs/dcn_calcs.c b/drivers/gpu/drm/amd/display/dc/calcs/dcn_calcs.c
-index 12d1842079ae..eb62d10bb65c 100644
+index 49a4ea45466d..f55ab630c295 100644
 --- a/drivers/gpu/drm/amd/display/dc/calcs/dcn_calcs.c
 +++ b/drivers/gpu/drm/amd/display/dc/calcs/dcn_calcs.c
-@@ -1348,12 +1348,12 @@ void dcn_bw_update_from_pplib(struct dc *dc)
+@@ -1286,12 +1286,12 @@ void dcn_bw_update_from_pplib(struct dc *dc)
  	struct dm_pp_clock_levels_with_voltage fclks = {0}, dcfclks = {0};
  	bool res;
  
@@ -36,7 +37,7 @@ index 12d1842079ae..eb62d10bb65c 100644
  	if (res)
  		res = verify_clock_values(&fclks);
  
-@@ -1372,9 +1372,13 @@ void dcn_bw_update_from_pplib(struct dc *dc)
+@@ -1310,9 +1310,13 @@ void dcn_bw_update_from_pplib(struct dc *dc)
  	} else
  		BREAK_TO_DEBUGGER();
  

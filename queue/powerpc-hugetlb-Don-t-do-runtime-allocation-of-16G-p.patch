@@ -1,4 +1,4 @@
-From 35f2806b481f5b9207f25e1886cba5d1c4d12cc7 Mon Sep 17 00:00:00 2001
+From a4feff3612a8b068694be5cfab9ba1fe61afe2a8 Mon Sep 17 00:00:00 2001
 From: "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>
 Date: Fri, 22 Feb 2019 22:55:31 +0530
 Subject: [PATCH] powerpc/hugetlb: Don't do runtime allocation of 16G pages in
@@ -48,12 +48,13 @@ Fixes: 4ae279c2c96a ("powerpc/mm/hugetlb: Allow runtime allocation of 16G.")
 Cc: stable@vger.kernel.org # v4.14+
 Signed-off-by: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/book3s/64/hugetlb.h b/arch/powerpc/include/asm/book3s/64/hugetlb.h
-index 5b0177733994..46130ef4941c 100644
+index c459f937d484..8438df443540 100644
 --- a/arch/powerpc/include/asm/book3s/64/hugetlb.h
 +++ b/arch/powerpc/include/asm/book3s/64/hugetlb.h
-@@ -35,6 +35,14 @@ static inline int hstate_get_psize(struct hstate *hstate)
+@@ -55,6 +55,14 @@ static inline pte_t arch_make_huge_pte(pte_t entry, struct vm_area_struct *vma,
  #ifdef CONFIG_ARCH_HAS_GIGANTIC_PAGE
  static inline bool gigantic_page_supported(void)
  {

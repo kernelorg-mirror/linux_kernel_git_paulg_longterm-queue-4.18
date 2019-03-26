@@ -1,4 +1,4 @@
-From 4926b51bfaa6d36bd6f398fb7698679d3962e19d Mon Sep 17 00:00:00 2001
+From 0dea1314010c563afd63f58e39466fbaa93b71fd Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Wed, 6 Feb 2019 13:17:12 +0200
 Subject: [PATCH] mac80211: call drv_ibss_join() on restart
@@ -12,9 +12,10 @@ before any stations are added. Do that.
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/util.c b/net/mac80211/util.c
-index d0eb38b890aa..ba950ae974fc 100644
+index 93b5bb849ad7..c38a31672f1a 100644
 --- a/net/mac80211/util.c
 +++ b/net/mac80211/util.c
 @@ -5,7 +5,7 @@
@@ -26,7 +27,7 @@ index d0eb38b890aa..ba950ae974fc 100644
   *
   * This program is free software; you can redistribute it and/or modify
   * it under the terms of the GNU General Public License version 2 as
-@@ -2146,6 +2146,10 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+@@ -1991,6 +1991,10 @@ int ieee80211_reconfig(struct ieee80211_local *local)
  		case NL80211_IFTYPE_AP_VLAN:
  		case NL80211_IFTYPE_MONITOR:
  			break;

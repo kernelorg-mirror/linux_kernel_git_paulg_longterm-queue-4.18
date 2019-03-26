@@ -1,4 +1,4 @@
-From 69ef9bc54715fb1cb7786ada15774e469e822209 Mon Sep 17 00:00:00 2001
+From ab0dfe4d790be65c799b8ee7457ffc0fe3820b3a Mon Sep 17 00:00:00 2001
 From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
 Date: Sat, 9 Feb 2019 00:38:45 +0100
 Subject: [PATCH] auxdisplay: ht16k33: fix potential user-after-free on module
@@ -22,6 +22,7 @@ Reviewed-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Reviewed-by: Sven Van Asbroeck <TheSven73@gmail.com>
 Acked-by: Robin van der Gracht <robin@protonic.nl>
 Signed-off-by: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/auxdisplay/ht16k33.c b/drivers/auxdisplay/ht16k33.c
 index a43276c76fc6..21393ec3b9a4 100644

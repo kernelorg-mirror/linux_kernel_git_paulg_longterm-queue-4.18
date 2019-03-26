@@ -1,4 +1,4 @@
-From 528871b456026e6127d95b1b2bd8e3a003dc1614 Mon Sep 17 00:00:00 2001
+From 6f58b2d4f1f27cccb67b1a7fa42fe27ae39296c8 Mon Sep 17 00:00:00 2001
 From: Ingo Molnar <mingo@kernel.org>
 Date: Wed, 13 Feb 2019 07:57:02 +0100
 Subject: [PATCH] perf/core: Fix impossible ring-buffer sizes warning
@@ -43,12 +43,13 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: <stable@vger.kernel.org>
 Fixes: 9dff0aa95a32 ("perf/core: Don't WARN() for impossible ring-buffer sizes")
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
-index 309ef5a64af5..5ab4fe3b1dcc 100644
+index 51386d9105fa..5631af940316 100644
 --- a/kernel/events/ring_buffer.c
 +++ b/kernel/events/ring_buffer.c
-@@ -734,7 +734,7 @@ struct ring_buffer *rb_alloc(int nr_pages, long watermark, int cpu, int flags)
+@@ -724,7 +724,7 @@ struct ring_buffer *rb_alloc(int nr_pages, long watermark, int cpu, int flags)
  	size = sizeof(struct ring_buffer);
  	size += nr_pages * sizeof(void *);
  

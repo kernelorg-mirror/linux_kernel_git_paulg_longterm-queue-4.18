@@ -1,4 +1,4 @@
-From 098e13f5b21d3398065fce8780f07a3ef62f4812 Mon Sep 17 00:00:00 2001
+From 026f5d7e1c2c727f509c1fa1a6cb61ff79213b74 Mon Sep 17 00:00:00 2001
 From: Andrea Claudi <aclaudi@redhat.com>
 Date: Mon, 11 Feb 2019 16:14:39 +0100
 Subject: [PATCH] ipvs: fix dependency on nf_defrag_ipv6
@@ -20,9 +20,10 @@ Signed-off-by: Andrea Claudi <aclaudi@redhat.com>
 Acked-by: Julian Anastasov <ja@ssi.bg>
 Acked-by: Simon Horman <horms@verge.net.au>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/ipvs/Kconfig b/net/netfilter/ipvs/Kconfig
-index cad48d07c818..8401cefd9f65 100644
+index 05dc1b77e466..fd0e9904a389 100644
 --- a/net/netfilter/ipvs/Kconfig
 +++ b/net/netfilter/ipvs/Kconfig
 @@ -29,6 +29,7 @@ config	IP_VS_IPV6
@@ -34,7 +35,7 @@ index cad48d07c818..8401cefd9f65 100644
  	  Add IPv6 support to IPVS.
  
 diff --git a/net/netfilter/ipvs/ip_vs_core.c b/net/netfilter/ipvs/ip_vs_core.c
-index fe9abf3cc10a..235205c93e14 100644
+index 7ca926a03b81..3f963ea22277 100644
 --- a/net/netfilter/ipvs/ip_vs_core.c
 +++ b/net/netfilter/ipvs/ip_vs_core.c
 @@ -1536,14 +1536,12 @@ ip_vs_try_to_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
@@ -57,7 +58,7 @@ index fe9abf3cc10a..235205c93e14 100644
  		return 0;
  	}
 diff --git a/net/netfilter/ipvs/ip_vs_ctl.c b/net/netfilter/ipvs/ip_vs_ctl.c
-index 7d6318664eb2..86afacb07e5f 100644
+index aa2cbcb94333..7dc34961921f 100644
 --- a/net/netfilter/ipvs/ip_vs_ctl.c
 +++ b/net/netfilter/ipvs/ip_vs_ctl.c
 @@ -43,6 +43,7 @@

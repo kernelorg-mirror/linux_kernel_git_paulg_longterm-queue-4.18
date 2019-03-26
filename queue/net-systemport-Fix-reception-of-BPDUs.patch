@@ -1,4 +1,4 @@
-From a40061ea2e39494104602b3048751341bda374a1 Mon Sep 17 00:00:00 2001
+From 582fa2689fd5dac528f057b1c0951682d54fe4b2 Mon Sep 17 00:00:00 2001
 From: Florian Fainelli <f.fainelli@gmail.com>
 Date: Fri, 15 Feb 2019 12:16:51 -0800
 Subject: [PATCH] net: systemport: Fix reception of BPDUs
@@ -13,12 +13,13 @@ like LLC/SNAP packets with a non-IPv4 or non-IPv6 Ethernet Type.
 Fixes: 4e8aedfe78c7 ("net: systemport: Turn on offloads by default")
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/broadcom/bcmsysport.c b/drivers/net/ethernet/broadcom/bcmsysport.c
-index 28c9b0bdf2f6..bc3ac369cbe3 100644
+index d9b37b9e461f..0dfc8de4fd78 100644
 --- a/drivers/net/ethernet/broadcom/bcmsysport.c
 +++ b/drivers/net/ethernet/broadcom/bcmsysport.c
-@@ -134,6 +134,10 @@ static void bcm_sysport_set_rx_csum(struct net_device *dev,
+@@ -134,6 +134,10 @@ static int bcm_sysport_set_rx_csum(struct net_device *dev,
  
  	priv->rx_chk_en = !!(wanted & NETIF_F_RXCSUM);
  	reg = rxchk_readl(priv, RXCHK_CONTROL);

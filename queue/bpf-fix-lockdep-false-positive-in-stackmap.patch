@@ -1,4 +1,4 @@
-From 3defaf2f15b2bfd86c6664181ac009e91985f8ac Mon Sep 17 00:00:00 2001
+From 081b6823b5de757f7b1a52e44c3f29cb0cb9c82f Mon Sep 17 00:00:00 2001
 From: Alexei Starovoitov <ast@kernel.org>
 Date: Sun, 10 Feb 2019 12:52:35 -0800
 Subject: [PATCH] bpf: fix lockdep false positive in stackmap
@@ -28,9 +28,10 @@ Fix the warning with up_read_non_owner() and rwsem_release() annotation.
 Fixes: bae77c5eb5b2 ("bpf: enable stackmap with build_id in nmi context")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/stackmap.c b/kernel/bpf/stackmap.c
-index d43b14535827..950ab2f28922 100644
+index c50debe74189..b450200ac7f3 100644
 --- a/kernel/bpf/stackmap.c
 +++ b/kernel/bpf/stackmap.c
 @@ -44,7 +44,7 @@ static void do_up_read(struct irq_work *entry)

@@ -1,4 +1,4 @@
-From 1c2d14212b15a60300a2d4f6364753e87394c521 Mon Sep 17 00:00:00 2001
+From 01086a877ae9820b88c7147db48c089205731df4 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Tue, 29 Jan 2019 17:17:24 +0100
 Subject: [PATCH] ext2: Fix underflow in ext2_max_size()
@@ -27,12 +27,13 @@ bits file_size
 CC: stable@vger.kernel.org
 Reported-by: yangerkun <yangerkun@huawei.com>
 Signed-off-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext2/super.c b/fs/ext2/super.c
-index 133012e46155..0128010a0874 100644
+index 732af26eb212..041f8fd7f887 100644
 --- a/fs/ext2/super.c
 +++ b/fs/ext2/super.c
-@@ -757,7 +757,8 @@ static loff_t ext2_max_size(int bits)
+@@ -760,7 +760,8 @@ static loff_t ext2_max_size(int bits)
  {
  	loff_t res = EXT2_NDIR_BLOCKS;
  	int meta_blocks;
@@ -42,7 +43,7 @@ index 133012e46155..0128010a0874 100644
  
  	/* This is calculated to be the largest file size for a
  	 * dense, file such that the total number of
-@@ -771,24 +772,34 @@ static loff_t ext2_max_size(int bits)
+@@ -774,24 +775,34 @@ static loff_t ext2_max_size(int bits)
  	/* total blocks in file system block size */
  	upper_limit >>= (bits - 9);
  

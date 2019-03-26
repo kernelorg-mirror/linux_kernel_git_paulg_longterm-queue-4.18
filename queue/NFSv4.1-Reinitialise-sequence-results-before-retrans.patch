@@ -1,4 +1,4 @@
-From c1dffe0bf7f9c3d57d9f237a7cb2a81e62babd2b Mon Sep 17 00:00:00 2001
+From 3fd2ce58016ca88d2580983f6c458597e1a01c01 Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trond.myklebust@hammerspace.com>
 Date: Fri, 1 Mar 2019 12:13:34 -0500
 Subject: [PATCH] NFSv4.1: Reinitialise sequence results before retransmitting
@@ -12,12 +12,13 @@ we need to treat the request as if it had not been sent.
 
 Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 77c6e2d3f3fc..5f8517d1a0a5 100644
+index f688338b0482..1689087d4cb2 100644
 --- a/fs/nfs/nfs4proc.c
 +++ b/fs/nfs/nfs4proc.c
-@@ -945,6 +945,13 @@ EXPORT_SYMBOL_GPL(nfs4_sequence_done);
+@@ -944,6 +944,13 @@ nfs4_sequence_process_interrupted(struct nfs_client *client,
  
  #endif	/* !CONFIG_NFS_V4_1 */
  
@@ -31,7 +32,7 @@ index 77c6e2d3f3fc..5f8517d1a0a5 100644
  static
  void nfs4_sequence_attach_slot(struct nfs4_sequence_args *args,
  		struct nfs4_sequence_res *res,
-@@ -956,10 +963,6 @@ void nfs4_sequence_attach_slot(struct nfs4_sequence_args *args,
+@@ -955,10 +962,6 @@ void nfs4_sequence_attach_slot(struct nfs4_sequence_args *args,
  	args->sa_slot = slot;
  
  	res->sr_slot = slot;
@@ -42,7 +43,7 @@ index 77c6e2d3f3fc..5f8517d1a0a5 100644
  }
  
  int nfs4_setup_sequence(struct nfs_client *client,
-@@ -998,6 +1001,7 @@ int nfs4_setup_sequence(struct nfs_client *client,
+@@ -1004,6 +1007,7 @@ int nfs4_setup_sequence(struct nfs_client *client,
  
  	trace_nfs4_setup_sequence(session, args);
  out_start:

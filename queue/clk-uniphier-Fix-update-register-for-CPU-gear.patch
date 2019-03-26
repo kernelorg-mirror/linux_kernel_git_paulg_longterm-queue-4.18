@@ -1,4 +1,4 @@
-From 521282237b9d78b9bff423ec818becd4c95841c2 Mon Sep 17 00:00:00 2001
+From f4d024c8b4c00f92328c5a2878989f112210af2b Mon Sep 17 00:00:00 2001
 From: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
 Date: Fri, 8 Feb 2019 11:25:23 +0900
 Subject: [PATCH] clk: uniphier: Fix update register for CPU-gear
@@ -13,6 +13,7 @@ Cc: linux-stable@vger.kernel.org
 Signed-off-by: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
 Acked-by: Masahiro Yamada <yamada.masahiro@socionext.com>
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/uniphier/clk-uniphier-cpugear.c b/drivers/clk/uniphier/clk-uniphier-cpugear.c
 index ec11f55594ad..5d2d42b7e182 100644

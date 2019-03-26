@@ -1,4 +1,4 @@
-From 5f0b6216ea381b43c0dff88702d6cc5673d63922 Mon Sep 17 00:00:00 2001
+From bb7e14855ef5bb5ee6002864c2eb4116a082e7f5 Mon Sep 17 00:00:00 2001
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Date: Thu, 21 Feb 2019 12:45:51 +0100
 Subject: [PATCH] clk: samsung: exynos5: Fix possible NULL pointer exception on
@@ -17,6 +17,7 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/samsung/clk-exynos5-subcmu.c b/drivers/clk/samsung/clk-exynos5-subcmu.c
 index 93306283d764..d07ef26bd052 100644

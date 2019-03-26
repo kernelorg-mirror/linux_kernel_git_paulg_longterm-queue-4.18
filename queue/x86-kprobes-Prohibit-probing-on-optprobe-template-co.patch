@@ -1,4 +1,4 @@
-From 0192e6535ebe9af68614198ced4fd6d37b778ebf Mon Sep 17 00:00:00 2001
+From 61cedc6b13bf3d6ec375a2daf02abfd16b66d6ff Mon Sep 17 00:00:00 2001
 From: Masami Hiramatsu <mhiramat@kernel.org>
 Date: Wed, 13 Feb 2019 01:11:19 +0900
 Subject: [PATCH] x86/kprobes: Prohibit probing on optprobe template code
@@ -23,9 +23,10 @@ Cc: stable@vger.kernel.org
 Fixes: 9326638cbee2 ("kprobes, x86: Use NOKPROBE_SYMBOL() instead of __kprobes annotation")
 Link: http://lkml.kernel.org/r/154998787911.31052.15274376330136234452.stgit@devbox
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/kprobes/opt.c b/arch/x86/kernel/kprobes/opt.c
-index 6adf6e6c2933..544bd41a514c 100644
+index 72e1286a4df3..393d7515f34c 100644
 --- a/arch/x86/kernel/kprobes/opt.c
 +++ b/arch/x86/kernel/kprobes/opt.c
 @@ -141,6 +141,11 @@ asm (

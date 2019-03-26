@@ -1,4 +1,4 @@
-From 251b7aea34ba3c4d4fdfa9447695642eb8b8b098 Mon Sep 17 00:00:00 2001
+From c45c348a09eead8b3b321c2f6e36d77bc9881497 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 3 Jan 2019 20:16:13 -0800
 Subject: [PATCH] crypto: pcbc - remove bogus memcpy()s with src == dest
@@ -18,6 +18,7 @@ Cc: <stable@vger.kernel.org> # v2.6.21+
 Cc: David Howells <dhowells@redhat.com>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/pcbc.c b/crypto/pcbc.c
 index 8aa10144407c..1b182dfedc94 100644

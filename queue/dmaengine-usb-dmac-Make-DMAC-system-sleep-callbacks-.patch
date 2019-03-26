@@ -1,4 +1,4 @@
-From d9140a0da4a230a03426d175145989667758aa6a Mon Sep 17 00:00:00 2001
+From 773a5aaefca1fc0042ae0823bdb0659f97ab3792 Mon Sep 17 00:00:00 2001
 From: Phuong Nguyen <phuong.nguyen.xw@renesas.com>
 Date: Thu, 17 Jan 2019 17:44:17 +0900
 Subject: [PATCH] dmaengine: usb-dmac: Make DMAC system sleep callbacks
@@ -40,12 +40,13 @@ Cc: <stable@vger.kernel.org> # v4.16+
 [shimoda: revise the commit log and add Cc tag]
 Signed-off-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/sh/usb-dmac.c b/drivers/dma/sh/usb-dmac.c
-index 7f7184c3cf95..59403f6d008a 100644
+index 1bb1a8e09025..6c94ed750049 100644
 --- a/drivers/dma/sh/usb-dmac.c
 +++ b/drivers/dma/sh/usb-dmac.c
-@@ -694,6 +694,8 @@ static int usb_dmac_runtime_resume(struct device *dev)
+@@ -697,6 +697,8 @@ static int usb_dmac_runtime_resume(struct device *dev)
  #endif /* CONFIG_PM */
  
  static const struct dev_pm_ops usb_dmac_pm = {

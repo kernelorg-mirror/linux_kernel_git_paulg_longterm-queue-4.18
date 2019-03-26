@@ -1,4 +1,4 @@
-From 7b62f9bd2246b7d3d086e571397c14ba52645ef1 Mon Sep 17 00:00:00 2001
+From 0241bd290d5c8de49b6fe366d434208d0d3db58d Mon Sep 17 00:00:00 2001
 From: Jordan Niethe <jniethe5@gmail.com>
 Date: Wed, 27 Feb 2019 14:02:29 +1100
 Subject: [PATCH] powerpc/powernv: Make opal log only readable by root
@@ -16,6 +16,7 @@ Signed-off-by: Jordan Niethe <jniethe5@gmail.com>
 Reviewed-by: Stewart Smith <stewart@linux.ibm.com>
 Reviewed-by: Andrew Donnellan <andrew.donnellan@au1.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/platforms/powernv/opal-msglog.c b/arch/powerpc/platforms/powernv/opal-msglog.c
 index acd3206dfae3..06628c71cef6 100644

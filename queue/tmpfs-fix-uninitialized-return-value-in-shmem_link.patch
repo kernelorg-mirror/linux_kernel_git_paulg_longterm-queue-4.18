@@ -1,4 +1,4 @@
-From 29b00e609960ae0fcff382f4c7079dd0874a5311 Mon Sep 17 00:00:00 2001
+From aee07f7b57945d222ffd915db75192fa8f92b6c1 Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Fri, 22 Feb 2019 22:35:32 -0800
 Subject: [PATCH] tmpfs: fix uninitialized return value in shmem_link
@@ -17,12 +17,13 @@ Cc: Matej Kupljen <matej.kupljen@gmail.com>
 Cc: Al Viro <viro@zeniv.linux.org.uk>
 Cc: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/shmem.c b/mm/shmem.c
-index 0905215fb016..2c012eee133d 100644
+index d2dd86b60cb9..416b0037df44 100644
 --- a/mm/shmem.c
 +++ b/mm/shmem.c
-@@ -2848,7 +2848,7 @@ static int shmem_create(struct inode *dir, struct dentry *dentry, umode_t mode,
+@@ -2894,7 +2894,7 @@ static int shmem_create(struct inode *dir, struct dentry *dentry, umode_t mode,
  static int shmem_link(struct dentry *old_dentry, struct inode *dir, struct dentry *dentry)
  {
  	struct inode *inode = d_inode(old_dentry);

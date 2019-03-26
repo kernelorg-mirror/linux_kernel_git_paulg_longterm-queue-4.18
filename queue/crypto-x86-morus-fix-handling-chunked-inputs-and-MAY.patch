@@ -1,4 +1,4 @@
-From 2060e284e9595fc3baed6e035903c05b93266555 Mon Sep 17 00:00:00 2001
+From 7406457b1cdf404e30fcbbbf5c4f1b66478d3e19 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 31 Jan 2019 23:51:39 -0800
 Subject: [PATCH] crypto: x86/morus - fix handling chunked inputs and MAY_SLEEP
@@ -23,6 +23,7 @@ Cc: Ondrej Mosnacek <omosnace@redhat.com>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Reviewed-by: Ondrej Mosnacek <omosnace@redhat.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/crypto/morus1280_glue.c b/arch/x86/crypto/morus1280_glue.c
 index 0dccdda1eb3a..7e600f8bcdad 100644

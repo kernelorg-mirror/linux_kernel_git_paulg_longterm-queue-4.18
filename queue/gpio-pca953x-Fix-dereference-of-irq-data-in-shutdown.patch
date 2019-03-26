@@ -1,4 +1,4 @@
-From c378b3aa015931a46c91d6ccc2fe04d97801d060 Mon Sep 17 00:00:00 2001
+From fefabff6e48b0edf1afa8ae04e64f9f947cfa94d Mon Sep 17 00:00:00 2001
 From: Mark Walton <mark.walton@serialtek.com>
 Date: Thu, 28 Feb 2019 15:46:36 +0000
 Subject: [PATCH] gpio: pca953x: Fix dereference of irq data in shutdown
@@ -24,12 +24,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Mark Walton <mark.walton@serialtek.com>
 Reviewed-by: Bartosz Golaszewski <bgolaszewski@baylibre.com>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
-index caf7dd1d5e16..6bd55a49585b 100644
+index c55ad157e820..f018aa8aedc6 100644
 --- a/drivers/gpio/gpio-pca953x.c
 +++ b/drivers/gpio/gpio-pca953x.c
-@@ -659,7 +659,8 @@ static int pca953x_irq_set_type(struct irq_data *d, unsigned int type)
+@@ -543,7 +543,8 @@ static int pca953x_irq_set_type(struct irq_data *d, unsigned int type)
  
  static void pca953x_irq_shutdown(struct irq_data *d)
  {

@@ -1,4 +1,4 @@
-From bb06c388fa20ae24cfe80c52488de718a7e3a53f Mon Sep 17 00:00:00 2001
+From 4d93dbe58aaa894922e24b7766a3abed1408326c Mon Sep 17 00:00:00 2001
 From: zhengbin <zhengbin13@huawei.com>
 Date: Wed, 13 Mar 2019 16:01:37 +0800
 Subject: [PATCH] 9p/net: fix memory leak in p9_client_create
@@ -14,12 +14,13 @@ Fixes: 574d356b7a02 ("9p/net: put a lower bound on msize")
 Reported-by: Hulk Robot <hulkci@huawei.com>
 Signed-off-by: zhengbin <zhengbin13@huawei.com>
 Signed-off-by: Dominique Martinet <dominique.martinet@cea.fr>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/9p/client.c b/net/9p/client.c
-index 357214a51f13..b85d51f4b8eb 100644
+index 65512fc4add4..4d160bd6df0c 100644
 --- a/net/9p/client.c
 +++ b/net/9p/client.c
-@@ -1061,7 +1061,7 @@ struct p9_client *p9_client_create(const char *dev_name, char *options)
+@@ -1085,7 +1085,7 @@ struct p9_client *p9_client_create(const char *dev_name, char *options)
  		p9_debug(P9_DEBUG_ERROR,
  			 "Please specify a msize of at least 4k\n");
  		err = -EINVAL;

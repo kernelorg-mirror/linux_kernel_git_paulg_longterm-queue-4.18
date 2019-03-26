@@ -1,4 +1,4 @@
-From 401e7e88d4ef80188ffa07095ac00456f901b8c4 Mon Sep 17 00:00:00 2001
+From 7cd63d88dab0dd981af08c72aadd67b2e8b492fe Mon Sep 17 00:00:00 2001
 From: Yang Yingliang <yangyingliang@huawei.com>
 Date: Mon, 28 Jan 2019 11:08:54 +0800
 Subject: [PATCH] ipmi_si: fix use-after-free of resource->name
@@ -86,9 +86,10 @@ Reported-by: NuoHan Qiao <qiaonuohan@huawei.com>
 Suggested-by: Corey Minyard <cminyard@mvista.com>
 Signed-off-by: Yang Yingliang <yangyingliang@huawei.com>
 Signed-off-by: Corey Minyard <cminyard@mvista.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/ipmi/ipmi_si_intf.c b/drivers/char/ipmi/ipmi_si_intf.c
-index dc8603d34320..f1b9fda6b9df 100644
+index 5faa917df1b6..82d831b103f9 100644
 --- a/drivers/char/ipmi/ipmi_si_intf.c
 +++ b/drivers/char/ipmi/ipmi_si_intf.c
 @@ -2085,6 +2085,11 @@ static int try_smi_init(struct smi_info *new_smi)
@@ -104,7 +105,7 @@ index dc8603d34320..f1b9fda6b9df 100644
  	return rv;
  }
 diff --git a/drivers/char/ipmi/ipmi_si_mem_io.c b/drivers/char/ipmi/ipmi_si_mem_io.c
-index fd0ec8d6bf0e..75583612ab10 100644
+index 1b869d530884..638f4ab88f44 100644
 --- a/drivers/char/ipmi/ipmi_si_mem_io.c
 +++ b/drivers/char/ipmi/ipmi_si_mem_io.c
 @@ -81,8 +81,6 @@ int ipmi_si_mem_setup(struct si_sm_io *io)

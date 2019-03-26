@@ -1,4 +1,4 @@
-From 2439d37e1bf8a34d437573c086572abe0f3f1b15 Mon Sep 17 00:00:00 2001
+From b2d4ef49208e3c2f48d3656b21700c376a65e614 Mon Sep 17 00:00:00 2001
 From: Gabriel Fernandez <gabriel.fernandez@st.com>
 Date: Sat, 16 Feb 2019 21:10:16 -0800
 Subject: [PATCH] Input: st-keyscan - fix potential zalloc NULL dereference
@@ -13,6 +13,7 @@ error: potential zalloc NULL dereference: 'keypad_data->input_dev'
 Reported-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Gabriel Fernandez <gabriel.fernandez@st.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/keyboard/st-keyscan.c b/drivers/input/keyboard/st-keyscan.c
 index babcfb165e4f..3b85631fde91 100644

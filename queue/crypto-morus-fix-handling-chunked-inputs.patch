@@ -1,4 +1,4 @@
-From d644f1c8746ed24f81075480f9e9cb3777ae8d65 Mon Sep 17 00:00:00 2001
+From 0d1aa9a6bcaddf7e323373b140b3c54fe040507e Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 31 Jan 2019 23:51:37 -0800
 Subject: [PATCH] crypto: morus - fix handling chunked inputs
@@ -17,12 +17,13 @@ Cc: Ondrej Mosnacek <omosnace@redhat.com>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Reviewed-by: Ondrej Mosnacek <omosnace@redhat.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/morus1280.c b/crypto/morus1280.c
-index 78ba09db7328..0747732d5b78 100644
+index 8f1952d96ebd..837750011a7c 100644
 --- a/crypto/morus1280.c
 +++ b/crypto/morus1280.c
-@@ -362,18 +362,19 @@ static void crypto_morus1280_process_crypt(struct morus1280_state *state,
+@@ -366,18 +366,19 @@ static void crypto_morus1280_process_crypt(struct morus1280_state *state,
  					   const struct morus1280_ops *ops)
  {
  	struct skcipher_walk walk;
@@ -49,10 +50,10 @@ index 78ba09db7328..0747732d5b78 100644
  }
  
 diff --git a/crypto/morus640.c b/crypto/morus640.c
-index 5cf530139b27..1617a1eb8be1 100644
+index 6ccb901934c3..a351c334a47b 100644
 --- a/crypto/morus640.c
 +++ b/crypto/morus640.c
-@@ -361,18 +361,19 @@ static void crypto_morus640_process_crypt(struct morus640_state *state,
+@@ -365,18 +365,19 @@ static void crypto_morus640_process_crypt(struct morus640_state *state,
  					  const struct morus640_ops *ops)
  {
  	struct skcipher_walk walk;

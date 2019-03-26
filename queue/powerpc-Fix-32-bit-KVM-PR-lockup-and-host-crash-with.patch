@@ -1,4 +1,4 @@
-From fe1ef6bcdb4fca33434256a802a3ed6aacf0bd2f Mon Sep 17 00:00:00 2001
+From f4727f62110ff07f7df564b19faccc326cbe5400 Mon Sep 17 00:00:00 2001
 From: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
 Date: Fri, 8 Feb 2019 14:33:19 +0000
 Subject: [PATCH] powerpc: Fix 32-bit KVM-PR lockup and host crash with MacOS
@@ -28,12 +28,13 @@ Fixes: 8792468da5e1 ("powerpc: Add the ability to save FPU without giving it up"
 Cc: stable@vger.kernel.org # v4.6+
 Signed-off-by: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/process.c b/arch/powerpc/kernel/process.c
-index ce393df243aa..71bad4b6f80d 100644
+index 991d09774108..43b7b2ab5eed 100644
 --- a/arch/powerpc/kernel/process.c
 +++ b/arch/powerpc/kernel/process.c
-@@ -176,7 +176,7 @@ static void __giveup_fpu(struct task_struct *tsk)
+@@ -180,7 +180,7 @@ static void __giveup_fpu(struct task_struct *tsk)
  
  	save_fpu(tsk);
  	msr = tsk->thread.regs->msr;

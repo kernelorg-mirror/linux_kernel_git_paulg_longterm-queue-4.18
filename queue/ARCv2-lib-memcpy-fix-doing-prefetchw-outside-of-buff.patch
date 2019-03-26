@@ -1,4 +1,4 @@
-From f8a15f97664178f27dfbf86a38f780a532cb6df0 Mon Sep 17 00:00:00 2001
+From e9b3cbff6f2465673df1024e4ebce25f79b3dde8 Mon Sep 17 00:00:00 2001
 From: Eugeniy Paltsev <eugeniy.paltsev@synopsys.com>
 Date: Wed, 30 Jan 2019 19:32:40 +0300
 Subject: [PATCH] ARCv2: lib: memcpy: fix doing prefetchw outside of buffer
@@ -24,6 +24,7 @@ here:
 
 Signed-off-by: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>
 Signed-off-by: Vineet Gupta <vgupta@synopsys.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arc/lib/memcpy-archs.S b/arch/arc/lib/memcpy-archs.S
 index d61044dd8b58..ea14b0bf3116 100644

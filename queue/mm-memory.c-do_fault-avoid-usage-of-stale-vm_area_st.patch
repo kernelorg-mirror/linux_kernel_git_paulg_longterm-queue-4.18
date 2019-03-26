@@ -1,4 +1,4 @@
-From 8a24d84028def48be83c018be3b7936a2ac508c1 Mon Sep 17 00:00:00 2001
+From 3997dc1662e94c766428af58447eef59a429b169 Mon Sep 17 00:00:00 2001
 From: Jan Stancek <jstancek@redhat.com>
 Date: Tue, 5 Mar 2019 15:50:08 -0800
 Subject: [PATCH] mm/memory.c: do_fault: avoid usage of stale vm_area_struct
@@ -83,6 +83,7 @@ Cc: Mel Gorman <mgorman@techsingularity.net>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/memory.c b/mm/memory.c
 index adcc6b9f64b8..0049bf4f5128 100644

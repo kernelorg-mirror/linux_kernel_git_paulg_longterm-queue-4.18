@@ -1,4 +1,4 @@
-From 73052b0daee0b750b39af18460dfec683e4f5887 Mon Sep 17 00:00:00 2001
+From a3d145209b38f6b1aa77db732694502532ae4fff Mon Sep 17 00:00:00 2001
 From: Varad Gautam <vrd@amazon.de>
 Date: Thu, 24 Jan 2019 14:03:06 +0100
 Subject: [PATCH] fs/devpts: always delete dcache dentry-s in dput()
@@ -60,12 +60,13 @@ CC: Matthew Wilcox <willy@infradead.org>
 CC: Eric Biggers <ebiggers@google.com>
 CC: <stable@vger.kernel.org> # 4.9+
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/devpts/inode.c b/fs/devpts/inode.c
-index c53814539070..553a3f3300ae 100644
+index e072e955ce33..c38ddf60cab5 100644
 --- a/fs/devpts/inode.c
 +++ b/fs/devpts/inode.c
-@@ -455,6 +455,7 @@ devpts_fill_super(struct super_block *s, void *data, int silent)
+@@ -457,6 +457,7 @@ devpts_fill_super(struct super_block *s, void *data, int silent)
  	s->s_blocksize_bits = 10;
  	s->s_magic = DEVPTS_SUPER_MAGIC;
  	s->s_op = &devpts_sops;

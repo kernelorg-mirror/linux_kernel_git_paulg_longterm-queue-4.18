@@ -1,4 +1,4 @@
-From 904cdbd41d749a476863a0ca41f6f396774f26e4 Mon Sep 17 00:00:00 2001
+From ca41be967947d41203bab1bb027b08691168b100 Mon Sep 17 00:00:00 2001
 From: "zhangyi (F)" <yi.zhang@huawei.com>
 Date: Sun, 10 Feb 2019 23:23:04 -0500
 Subject: [PATCH] jbd2: clear dirty flag when revoking a buffer from an older
@@ -42,12 +42,13 @@ Signed-off-by: zhangyi (F) <yi.zhang@huawei.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
-index cc35537232f2..6f4dff182c91 100644
+index c0b66a7a795b..acb052c62c24 100644
 --- a/fs/jbd2/transaction.c
 +++ b/fs/jbd2/transaction.c
-@@ -1609,14 +1609,21 @@ int jbd2_journal_forget (handle_t *handle, struct buffer_head *bh)
+@@ -1576,14 +1576,21 @@ int jbd2_journal_forget (handle_t *handle, struct buffer_head *bh)
  		/* However, if the buffer is still owned by a prior
  		 * (committing) transaction, we can't drop it yet... */
  		JBUFFER_TRACE(jh, "belongs to older transaction");

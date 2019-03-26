@@ -1,4 +1,4 @@
-From b1f6b4bf416b49f00f3abc49c639371cdecaaad1 Mon Sep 17 00:00:00 2001
+From 77e8a686a7ea07d80a550b7c785e3e23cfa40699 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sun, 6 Jan 2019 18:47:43 -0800
 Subject: [PATCH] crypto: skcipher - set CRYPTO_TFM_NEED_KEY if ->setkey()
@@ -30,12 +30,13 @@ Fixes: f8d33fac8480 ("crypto: skcipher - prevent using skciphers without setting
 Cc: <stable@vger.kernel.org> # v4.16+
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/skcipher.c b/crypto/skcipher.c
-index 040ae6377b32..bcf13d95f54a 100644
+index 5dc8407bdaa9..791767267878 100644
 --- a/crypto/skcipher.c
 +++ b/crypto/skcipher.c
-@@ -585,6 +585,12 @@ static unsigned int crypto_skcipher_extsize(struct crypto_alg *alg)
+@@ -586,6 +586,12 @@ static unsigned int crypto_skcipher_extsize(struct crypto_alg *alg)
  	return crypto_alg_extsize(alg);
  }
  
@@ -48,7 +49,7 @@ index 040ae6377b32..bcf13d95f54a 100644
  static int skcipher_setkey_blkcipher(struct crypto_skcipher *tfm,
  				     const u8 *key, unsigned int keylen)
  {
-@@ -598,8 +604,10 @@ static int skcipher_setkey_blkcipher(struct crypto_skcipher *tfm,
+@@ -599,8 +605,10 @@ static int skcipher_setkey_blkcipher(struct crypto_skcipher *tfm,
  	err = crypto_blkcipher_setkey(blkcipher, key, keylen);
  	crypto_skcipher_set_flags(tfm, crypto_blkcipher_get_flags(blkcipher) &
  				       CRYPTO_TFM_RES_MASK);
@@ -60,7 +61,7 @@ index 040ae6377b32..bcf13d95f54a 100644
  
  	crypto_skcipher_clear_flags(tfm, CRYPTO_TFM_NEED_KEY);
  	return 0;
-@@ -677,8 +685,7 @@ static int crypto_init_skcipher_ops_blkcipher(struct crypto_tfm *tfm)
+@@ -678,8 +686,7 @@ static int crypto_init_skcipher_ops_blkcipher(struct crypto_tfm *tfm)
  	skcipher->ivsize = crypto_blkcipher_ivsize(blkcipher);
  	skcipher->keysize = calg->cra_blkcipher.max_keysize;
  
@@ -70,7 +71,7 @@ index 040ae6377b32..bcf13d95f54a 100644
  
  	return 0;
  }
-@@ -698,8 +705,10 @@ static int skcipher_setkey_ablkcipher(struct crypto_skcipher *tfm,
+@@ -699,8 +706,10 @@ static int skcipher_setkey_ablkcipher(struct crypto_skcipher *tfm,
  	crypto_skcipher_set_flags(tfm,
  				  crypto_ablkcipher_get_flags(ablkcipher) &
  				  CRYPTO_TFM_RES_MASK);
@@ -82,7 +83,7 @@ index 040ae6377b32..bcf13d95f54a 100644
  
  	crypto_skcipher_clear_flags(tfm, CRYPTO_TFM_NEED_KEY);
  	return 0;
-@@ -776,8 +785,7 @@ static int crypto_init_skcipher_ops_ablkcipher(struct crypto_tfm *tfm)
+@@ -777,8 +786,7 @@ static int crypto_init_skcipher_ops_ablkcipher(struct crypto_tfm *tfm)
  			    sizeof(struct ablkcipher_request);
  	skcipher->keysize = calg->cra_ablkcipher.max_keysize;
  
@@ -92,7 +93,7 @@ index 040ae6377b32..bcf13d95f54a 100644
  
  	return 0;
  }
-@@ -820,8 +828,10 @@ static int skcipher_setkey(struct crypto_skcipher *tfm, const u8 *key,
+@@ -821,8 +829,10 @@ static int skcipher_setkey(struct crypto_skcipher *tfm, const u8 *key,
  	else
  		err = cipher->setkey(tfm, key, keylen);
  
@@ -104,7 +105,7 @@ index 040ae6377b32..bcf13d95f54a 100644
  
  	crypto_skcipher_clear_flags(tfm, CRYPTO_TFM_NEED_KEY);
  	return 0;
-@@ -852,8 +862,7 @@ static int crypto_skcipher_init_tfm(struct crypto_tfm *tfm)
+@@ -854,8 +864,7 @@ static int crypto_skcipher_init_tfm(struct crypto_tfm *tfm)
  	skcipher->ivsize = alg->ivsize;
  	skcipher->keysize = alg->max_keysize;
  

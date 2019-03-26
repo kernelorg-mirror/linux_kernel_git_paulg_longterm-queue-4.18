@@ -1,4 +1,4 @@
-From 7c0cdf0b3940f63d9777c3fcf250a2f83859ca54 Mon Sep 17 00:00:00 2001
+From 06979c6df694d854dc953a9f9c4c5c903616f7de Mon Sep 17 00:00:00 2001
 From: Alban Crequy <alban@kinvolk.io>
 Date: Fri, 22 Feb 2019 14:19:08 +0100
 Subject: [PATCH] bpf, lpm: fix lookup bug in map_delete_elem
@@ -36,12 +36,13 @@ Cc: Craig Gallek <kraig@google.com>
 Signed-off-by: Alban Crequy <alban@kinvolk.io>
 Acked-by: Craig Gallek <kraig@google.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/lpm_trie.c b/kernel/bpf/lpm_trie.c
-index abf1002080df..93a5cbbde421 100644
+index 1603492c9cc7..8dc23fb9ee32 100644
 --- a/kernel/bpf/lpm_trie.c
 +++ b/kernel/bpf/lpm_trie.c
-@@ -471,6 +471,7 @@ static int trie_delete_elem(struct bpf_map *map, void *_key)
+@@ -430,6 +430,7 @@ static int trie_delete_elem(struct bpf_map *map, void *_key)
  	}
  
  	if (!node || node->prefixlen != key->prefixlen ||

@@ -1,4 +1,4 @@
-From 6bd288569b50bc89fa5513031086746968f585cb Mon Sep 17 00:00:00 2001
+From 85946d53c17bd7013ab28c86afa6caf4b9259838 Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Fri, 1 Mar 2019 13:28:01 +0000
 Subject: [PATCH] arm64: debug: Ensure debug handlers check triggering
@@ -21,9 +21,10 @@ Cc: <stable@vger.kernel.org>
 Reviewed-by: Mark Rutland <mark.rutland@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/kgdb.c b/arch/arm64/kernel/kgdb.c
-index ce46c4cdf368..691854b77c7f 100644
+index a20de58061a8..35f184a8fd85 100644
 --- a/arch/arm64/kernel/kgdb.c
 +++ b/arch/arm64/kernel/kgdb.c
 @@ -244,27 +244,33 @@ int kgdb_arch_handle_exception(int exception_vector, int signo,
@@ -65,10 +66,10 @@ index ce46c4cdf368..691854b77c7f 100644
  NOKPROBE_SYMBOL(kgdb_step_brk_fn);
  
 diff --git a/arch/arm64/kernel/probes/kprobes.c b/arch/arm64/kernel/probes/kprobes.c
-index 2a5b338b2542..ea32379de331 100644
+index 7d8c33279e9f..6a6d661f38fb 100644
 --- a/arch/arm64/kernel/probes/kprobes.c
 +++ b/arch/arm64/kernel/probes/kprobes.c
-@@ -450,6 +450,9 @@ kprobe_single_step_handler(struct pt_regs *regs, unsigned int esr)
+@@ -458,6 +458,9 @@ kprobe_single_step_handler(struct pt_regs *regs, unsigned int esr)
  	struct kprobe_ctlblk *kcb = get_kprobe_ctlblk();
  	int retval;
  
@@ -78,7 +79,7 @@ index 2a5b338b2542..ea32379de331 100644
  	/* return error if this is not our step */
  	retval = kprobe_ss_hit(kcb, instruction_pointer(regs));
  
-@@ -466,6 +469,9 @@ kprobe_single_step_handler(struct pt_regs *regs, unsigned int esr)
+@@ -474,6 +477,9 @@ kprobe_single_step_handler(struct pt_regs *regs, unsigned int esr)
  int __kprobes
  kprobe_breakpoint_handler(struct pt_regs *regs, unsigned int esr)
  {

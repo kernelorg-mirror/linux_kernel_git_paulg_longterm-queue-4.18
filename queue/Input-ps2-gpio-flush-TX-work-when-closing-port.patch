@@ -1,4 +1,4 @@
-From 33a841ce5cef4ca6c18ad333248b6d273f54c839 Mon Sep 17 00:00:00 2001
+From 2b6a57d18759ed1c16cea79793919604531fd478 Mon Sep 17 00:00:00 2001
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Date: Thu, 7 Feb 2019 14:22:42 -0800
 Subject: [PATCH] Input: ps2-gpio - flush TX work when closing port
@@ -12,6 +12,7 @@ Reported-by: Sven Van Asbroeck <thesven73@gmail.com>
 Acked-by: Danilo Krummrich <danilokrummrich@dk-develop.de>
 Reviewed-by: Sven Van Asbroeck <TheSven73@gmail.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/serio/ps2-gpio.c b/drivers/input/serio/ps2-gpio.c
 index c62cceb97bb1..5e8d8384aa2a 100644

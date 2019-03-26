@@ -1,4 +1,4 @@
-From a342083abe576db43594a32d458a61fa81f7cb32 Mon Sep 17 00:00:00 2001
+From e475606ed4631fb63d86f115f9d4f58f2e1e4126 Mon Sep 17 00:00:00 2001
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Date: Thu, 7 Feb 2019 14:39:40 -0800
 Subject: [PATCH] Input: matrix_keypad - use flush_delayed_work()
@@ -11,6 +11,7 @@ scheduled but not yet put in the workqueue (i.e. its delay timer has not
 expired yet).
 
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/keyboard/matrix_keypad.c b/drivers/input/keyboard/matrix_keypad.c
 index 403452ef00e6..3d1cb7bf5e35 100644

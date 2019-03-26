@@ -1,4 +1,4 @@
-From bb2ba2d75a2d673e76ddaf13a9bd30d6a8b1bb08 Mon Sep 17 00:00:00 2001
+From 07d9afb194d37c28a4fb235fb16b1b168cf44fcf Mon Sep 17 00:00:00 2001
 From: David Howells <dhowells@redhat.com>
 Date: Thu, 14 Feb 2019 16:20:15 +0000
 Subject: [PATCH] assoc_array: Fix shortcut creation
@@ -28,12 +28,13 @@ index_key, incorrectly clearing the entire last word.
 Fixes: 3cb989501c26 ("Add a generic associative array implementation.")
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: James Morris <james.morris@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/assoc_array.c b/lib/assoc_array.c
 index c6659cb37033..59875eb278ea 100644
 --- a/lib/assoc_array.c
 +++ b/lib/assoc_array.c
-@@ -768,9 +768,11 @@ all_leaves_cluster_together:
+@@ -768,9 +768,11 @@ static bool assoc_array_insert_into_terminal_node(struct assoc_array_edit *edit,
  		new_s0->index_key[i] =
  			ops->get_key_chunk(index_key, i * ASSOC_ARRAY_KEY_CHUNK_SIZE);
  

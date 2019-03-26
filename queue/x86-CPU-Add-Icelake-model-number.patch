@@ -1,4 +1,4 @@
-From df71e36c012c2c13f1c47618765c08238da75f13 Mon Sep 17 00:00:00 2001
+From 1aa35cffab6bb25aa5a23bd109d836169ec3ea0c Mon Sep 17 00:00:00 2001
 From: Rajneesh Bhardwaj <rajneesh.bhardwaj@linux.intel.com>
 Date: Thu, 14 Feb 2019 17:27:08 +0530
 Subject: [PATCH] x86/CPU: Add Icelake model number
@@ -24,6 +24,7 @@ Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/20190214115712.19642-2-rajneesh.bhardwaj@linux.intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/intel-family.h b/arch/x86/include/asm/intel-family.h
 index cf090e584202..b3d0cbc9c097 100644

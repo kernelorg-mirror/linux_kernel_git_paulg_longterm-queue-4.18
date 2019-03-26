@@ -1,4 +1,4 @@
-From fcf4daabf08079e6d09958a2992e7446ef8d0438 Mon Sep 17 00:00:00 2001
+From d4463a440999e4fc73fff9e905438570360e48b8 Mon Sep 17 00:00:00 2001
 From: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>
 Date: Tue, 19 Feb 2019 16:29:12 +0000
 Subject: [PATCH] ASoC: codecs: pcm186x: fix wrong usage of
@@ -13,9 +13,10 @@ Signed-off-by: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>
 Acked-by: Andrew F. Davis <afd@ti.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/pcm186x.c b/sound/soc/codecs/pcm186x.c
-index 809b7e9f03ca..c36a391fec8a 100644
+index 88fde70b1e9e..170e3c8e0aab 100644
 --- a/sound/soc/codecs/pcm186x.c
 +++ b/sound/soc/codecs/pcm186x.c
 @@ -42,7 +42,7 @@ struct pcm186x_priv {

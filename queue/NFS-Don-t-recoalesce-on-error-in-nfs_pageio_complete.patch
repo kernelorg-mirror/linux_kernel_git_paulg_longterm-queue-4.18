@@ -1,4 +1,4 @@
-From 8127d82705998568b52ac724e28e00941538083d Mon Sep 17 00:00:00 2001
+From 6e5148e15502a4d3ac5ceff592c9f2a02ffae646 Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trond.myklebust@hammerspace.com>
 Date: Fri, 15 Feb 2019 16:08:25 -0500
 Subject: [PATCH] NFS: Don't recoalesce on error in
@@ -12,12 +12,13 @@ exit nfs_pageio_complete_mirror() rather than try to recoalesce.
 Fixes: a7d42ddb3099 ("nfs: add mirroring support to pgio layer")
 Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
 Cc: stable@vger.kernel.org # v4.0+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/pagelist.c b/fs/nfs/pagelist.c
-index 03bde9a41451..a8951f1f7b4e 100644
+index f2b49a62589f..dbdffaf3b80b 100644
 --- a/fs/nfs/pagelist.c
 +++ b/fs/nfs/pagelist.c
-@@ -1209,7 +1209,7 @@ static void nfs_pageio_complete_mirror(struct nfs_pageio_descriptor *desc,
+@@ -1213,7 +1213,7 @@ static void nfs_pageio_complete_mirror(struct nfs_pageio_descriptor *desc,
  		desc->pg_mirror_idx = mirror_idx;
  	for (;;) {
  		nfs_pageio_doio(desc);

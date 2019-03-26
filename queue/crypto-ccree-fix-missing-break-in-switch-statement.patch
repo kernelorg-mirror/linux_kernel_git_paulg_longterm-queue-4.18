@@ -1,4 +1,4 @@
-From b5be853181a8d4a6e20f2073ccd273d6280cad88 Mon Sep 17 00:00:00 2001
+From a626b8b047c9733a892f0ba92425352485dd8398 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Mon, 11 Feb 2019 12:31:31 -0600
 Subject: [PATCH] crypto: ccree - fix missing break in switch statement
@@ -15,12 +15,13 @@ Fixes: 63ee04c8b491 ("crypto: ccree - add skcipher support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ccree/cc_cipher.c b/drivers/crypto/ccree/cc_cipher.c
-index 5e3361a363b5..d9c17078517b 100644
+index 958ced3ca485..d48712fbac6c 100644
 --- a/drivers/crypto/ccree/cc_cipher.c
 +++ b/drivers/crypto/ccree/cc_cipher.c
-@@ -80,6 +80,7 @@ static int validate_keys_sizes(struct cc_cipher_ctx *ctx_p, u32 size)
+@@ -81,6 +81,7 @@ static int validate_keys_sizes(struct cc_cipher_ctx *ctx_p, u32 size)
  		default:
  			break;
  		}

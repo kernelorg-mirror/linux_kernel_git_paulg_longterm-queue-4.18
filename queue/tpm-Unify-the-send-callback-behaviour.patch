@@ -1,4 +1,4 @@
-From f5595f5baa30e009bf54d0d7653a9a0cc465be60 Mon Sep 17 00:00:00 2001
+From 9b4c34718c1ae5ef5fa0261ab092b4f6d7cc50d8 Mon Sep 17 00:00:00 2001
 From: Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
 Date: Fri, 8 Feb 2019 18:30:58 +0200
 Subject: [PATCH] tpm: Unify the send callback behaviour
@@ -16,9 +16,10 @@ Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
 Reviewed-by: Stefan Berger <stefanb@linux.ibm.com>
 Reviewed-by: Jerry Snitselaar <jsnitsel@redhat.com>
 Tested-by: Alexander Steffen <Alexander.Steffen@infineon.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/tpm/st33zp24/st33zp24.c b/drivers/char/tpm/st33zp24/st33zp24.c
-index 64dc560859f2..13dc614b7ebc 100644
+index abd675bec88c..694fc58888c1 100644
 --- a/drivers/char/tpm/st33zp24/st33zp24.c
 +++ b/drivers/char/tpm/st33zp24/st33zp24.c
 @@ -436,7 +436,7 @@ static int st33zp24_send(struct tpm_chip *chip, unsigned char *buf,
@@ -31,10 +32,10 @@ index 64dc560859f2..13dc614b7ebc 100644
  	st33zp24_cancel(chip);
  	release_locality(chip);
 diff --git a/drivers/char/tpm/tpm-interface.c b/drivers/char/tpm/tpm-interface.c
-index d9439f9abe78..88d2e01a651d 100644
+index e8822b3d10e1..c96e389319d6 100644
 --- a/drivers/char/tpm/tpm-interface.c
 +++ b/drivers/char/tpm/tpm-interface.c
-@@ -230,10 +230,19 @@ static ssize_t tpm_try_transmit(struct tpm_chip *chip,
+@@ -494,10 +494,19 @@ static ssize_t tpm_try_transmit(struct tpm_chip *chip,
  	if (rc < 0) {
  		if (rc != -EPIPE)
  			dev_err(&chip->dev,
@@ -86,10 +87,10 @@ index 95ce2e9ccdc6..32a8e27c5382 100644
  
  static int i2c_atmel_recv(struct tpm_chip *chip, u8 *buf, size_t count)
 diff --git a/drivers/char/tpm/tpm_i2c_infineon.c b/drivers/char/tpm/tpm_i2c_infineon.c
-index 3b490d9d90e7..3b4e9672ff6c 100644
+index 9086edc9066b..977fd42daa1b 100644
 --- a/drivers/char/tpm/tpm_i2c_infineon.c
 +++ b/drivers/char/tpm/tpm_i2c_infineon.c
-@@ -588,7 +588,7 @@ static int tpm_tis_i2c_send(struct tpm_chip *chip, u8 *buf, size_t len)
+@@ -587,7 +587,7 @@ static int tpm_tis_i2c_send(struct tpm_chip *chip, u8 *buf, size_t len)
  	/* go and do it */
  	iic_tpm_write(TPM_STS(tpm_dev.locality), &sts, 1);
  
@@ -99,10 +100,10 @@ index 3b490d9d90e7..3b4e9672ff6c 100644
  	tpm_tis_i2c_ready(chip);
  	/* The TPM needs some time to clean up here,
 diff --git a/drivers/char/tpm/tpm_i2c_nuvoton.c b/drivers/char/tpm/tpm_i2c_nuvoton.c
-index 5700cc2ddee1..315a3b4548f7 100644
+index f74f451baf6a..b8defdfdf2dc 100644
 --- a/drivers/char/tpm/tpm_i2c_nuvoton.c
 +++ b/drivers/char/tpm/tpm_i2c_nuvoton.c
-@@ -465,7 +465,7 @@ static int i2c_nuvoton_send(struct tpm_chip *chip, u8 *buf, size_t len)
+@@ -469,7 +469,7 @@ static int i2c_nuvoton_send(struct tpm_chip *chip, u8 *buf, size_t len)
  	}
  
  	dev_dbg(dev, "%s() -> %zd\n", __func__, len);
@@ -112,10 +113,10 @@ index 5700cc2ddee1..315a3b4548f7 100644
  
  static bool i2c_nuvoton_req_canceled(struct tpm_chip *chip, u8 status)
 diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
-index 07b5a487d0c8..757ca45b39b8 100644
+index 25f6e2665385..77e47dc5aacc 100644
 --- a/drivers/char/tpm/tpm_ibmvtpm.c
 +++ b/drivers/char/tpm/tpm_ibmvtpm.c
-@@ -139,14 +139,14 @@ static int tpm_ibmvtpm_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+@@ -141,14 +141,14 @@ static int tpm_ibmvtpm_recv(struct tpm_chip *chip, u8 *buf, size_t count)
  }
  
  /**
@@ -133,7 +134,7 @@ index 07b5a487d0c8..757ca45b39b8 100644
   */
  static int tpm_ibmvtpm_send(struct tpm_chip *chip, u8 *buf, size_t count)
  {
-@@ -192,7 +192,7 @@ static int tpm_ibmvtpm_send(struct tpm_chip *chip, u8 *buf, size_t count)
+@@ -194,7 +194,7 @@ static int tpm_ibmvtpm_send(struct tpm_chip *chip, u8 *buf, size_t count)
  		rc = 0;
  		ibmvtpm->tpm_processing_cmd = false;
  	} else
@@ -169,10 +170,10 @@ index 5d6cce74cd3f..9bee3c5eb4bf 100644
  
  static void tpm_nsc_cancel(struct tpm_chip *chip)
 diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
-index bf7e49cfa643..bb0c2e160562 100644
+index 8b46aaa9e049..cda9798a01b8 100644
 --- a/drivers/char/tpm/tpm_tis_core.c
 +++ b/drivers/char/tpm/tpm_tis_core.c
-@@ -481,7 +481,7 @@ static int tpm_tis_send_main(struct tpm_chip *chip, const u8 *buf, size_t len)
+@@ -485,7 +485,7 @@ static int tpm_tis_send_main(struct tpm_chip *chip, const u8 *buf, size_t len)
  			goto out_err;
  		}
  	}
@@ -182,7 +183,7 @@ index bf7e49cfa643..bb0c2e160562 100644
  	tpm_tis_ready(chip);
  	return rc;
 diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index 87a0ce47f201..ecbb63f8d231 100644
+index e4f79f920450..6709725ad3d7 100644
 --- a/drivers/char/tpm/tpm_vtpm_proxy.c
 +++ b/drivers/char/tpm/tpm_vtpm_proxy.c
 @@ -335,7 +335,6 @@ static int vtpm_proxy_is_driver_command(struct tpm_chip *chip,

@@ -1,4 +1,4 @@
-From 628442880af8c201d307a45f3862a7a17df8a189 Mon Sep 17 00:00:00 2001
+From 820718789abfd0952e7cb00f26986f735d21a29c Mon Sep 17 00:00:00 2001
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Date: Tue, 5 Feb 2019 13:52:26 -0800
 Subject: [PATCH] Input: cap11xx - switch to using set_brightness_blocking()
@@ -18,6 +18,7 @@ Reported-by: Sven Van Asbroeck <thesven73@gmail.com>
 Reviewed-by: Sven Van Asbroeck <TheSven73@googlemail.com>
 Acked-by: Jacek Anaszewski <jacek.anaszewski@gmail.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/keyboard/cap11xx.c b/drivers/input/keyboard/cap11xx.c
 index 312916f99597..73686c2460ce 100644

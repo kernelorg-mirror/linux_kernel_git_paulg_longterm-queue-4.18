@@ -1,4 +1,4 @@
-From b7fbd147de6d3904b32f9262a6dfcac26a7f14f1 Mon Sep 17 00:00:00 2001
+From 33628e0f5bac43438f458e76552c0e91d2717bdd Mon Sep 17 00:00:00 2001
 From: Daniel Axtens <dja@axtens.net>
 Date: Sat, 9 Feb 2019 12:52:53 +0800
 Subject: [PATCH] bcache: never writeback a discard operation
@@ -111,6 +111,7 @@ Fixes: 72c270612bd3 ("bcache: Write out full stripes")
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 Signed-off-by: Coly Li <colyli@suse.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/writeback.h b/drivers/md/bcache/writeback.h
 index 610fb01de629..c902b0c8cd53 100644

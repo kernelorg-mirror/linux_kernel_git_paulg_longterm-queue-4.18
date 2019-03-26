@@ -1,4 +1,4 @@
-From 4bc1ab41eee9d02ad2483bf8f51a7b72e3504eba Mon Sep 17 00:00:00 2001
+From 6bad2d137fac0bf05073b0969ace700ee75c8ff4 Mon Sep 17 00:00:00 2001
 From: Steve Longerbeam <slongerbeam@gmail.com>
 Date: Mon, 21 Jan 2019 21:35:51 -0200
 Subject: [PATCH] media: imx: csi: Stop upstream before disabling IDMA channel
@@ -17,12 +17,13 @@ Signed-off-by: Steve Longerbeam <slongerbeam@gmail.com>
 Cc: stable@vger.kernel.org	# for 4.13 and up
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/media/imx/imx-media-csi.c b/drivers/staging/media/imx/imx-media-csi.c
-index 920e38885292..d851ca2497b4 100644
+index ca6cf4c1dfe8..129d88a40b1d 100644
 --- a/drivers/staging/media/imx/imx-media-csi.c
 +++ b/drivers/staging/media/imx/imx-media-csi.c
-@@ -753,10 +753,16 @@ static int csi_start(struct csi_priv *priv)
+@@ -679,10 +679,16 @@ static int csi_start(struct csi_priv *priv)
  
  	output_fi = &priv->frame_interval[priv->active_output_pad];
  
@@ -40,7 +41,7 @@ index 920e38885292..d851ca2497b4 100644
  	}
  
  	ret = csi_setup(priv);
-@@ -784,6 +790,8 @@ fim_off:
+@@ -710,6 +716,8 @@ static int csi_start(struct csi_priv *priv)
  idmac_stop:
  	if (priv->dest == IPU_CSI_DEST_IDMAC)
  		csi_idmac_stop(priv);
@@ -49,7 +50,7 @@ index 920e38885292..d851ca2497b4 100644
  	return ret;
  }
  
-@@ -799,6 +807,9 @@ static void csi_stop(struct csi_priv *priv)
+@@ -725,6 +733,9 @@ static void csi_stop(struct csi_priv *priv)
  	 */
  	ipu_csi_disable(priv->csi);
  
@@ -59,7 +60,7 @@ index 920e38885292..d851ca2497b4 100644
  	if (priv->dest == IPU_CSI_DEST_IDMAC) {
  		csi_idmac_stop(priv);
  
-@@ -966,23 +977,13 @@ static int csi_s_stream(struct v4l2_subdev *sd, int enable)
+@@ -892,23 +903,13 @@ static int csi_s_stream(struct v4l2_subdev *sd, int enable)
  		goto update_count;
  
  	if (enable) {

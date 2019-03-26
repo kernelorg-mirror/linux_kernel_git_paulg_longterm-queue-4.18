@@ -1,4 +1,4 @@
-From 8041ffd36f42d8521d66dd1e236feb58cecd68bc Mon Sep 17 00:00:00 2001
+From 08f8a68dd5eb3fc04300924b64ce7e5a67e1f738 Mon Sep 17 00:00:00 2001
 From: Kan Liang <kan.liang@linux.intel.com>
 Date: Wed, 27 Feb 2019 08:57:29 -0800
 Subject: [PATCH] perf/x86/intel/uncore: Fix client IMC events return huge
@@ -63,12 +63,13 @@ Cc: stable@kernel.org # v4.18+
 Fixes: 9aae1780e7e8 ("perf/x86/intel/uncore: Clean up client IMC uncore")
 Link: https://lkml.kernel.org/r/20190227165729.1861-1-kan.liang@linux.intel.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/uncore.c b/arch/x86/events/intel/uncore.c
-index d516161c00c4..9fe64c01a2e5 100644
+index 27a461414b30..2690135bf83f 100644
 --- a/arch/x86/events/intel/uncore.c
 +++ b/arch/x86/events/intel/uncore.c
-@@ -732,6 +732,7 @@ static int uncore_pmu_event_init(struct perf_event *event)
+@@ -740,6 +740,7 @@ static int uncore_pmu_event_init(struct perf_event *event)
  		/* fixed counters have event field hardcoded to zero */
  		hwc->config = 0ULL;
  	} else if (is_freerunning_event(event)) {
@@ -77,10 +78,10 @@ index d516161c00c4..9fe64c01a2e5 100644
  			return -EINVAL;
  		event->hw.idx = UNCORE_PMC_IDX_FREERUNNING;
 diff --git a/arch/x86/events/intel/uncore.h b/arch/x86/events/intel/uncore.h
-index cb46d602a6b8..853a49a8ccf6 100644
+index e17ab885b1e9..cc6dd4f78158 100644
 --- a/arch/x86/events/intel/uncore.h
 +++ b/arch/x86/events/intel/uncore.h
-@@ -292,8 +292,8 @@ static inline
+@@ -285,8 +285,8 @@ static inline
  unsigned int uncore_freerunning_counter(struct intel_uncore_box *box,
  					struct perf_event *event)
  {
@@ -91,7 +92,7 @@ index cb46d602a6b8..853a49a8ccf6 100644
  	struct intel_uncore_pmu *pmu = box->pmu;
  
  	return pmu->type->freerunning[type].counter_base +
-@@ -377,7 +377,7 @@ static inline
+@@ -360,7 +360,7 @@ static inline
  unsigned int uncore_freerunning_bits(struct intel_uncore_box *box,
  				     struct perf_event *event)
  {
@@ -100,7 +101,7 @@ index cb46d602a6b8..853a49a8ccf6 100644
  
  	return box->pmu->type->freerunning[type].bits;
  }
-@@ -385,7 +385,7 @@ unsigned int uncore_freerunning_bits(struct intel_uncore_box *box,
+@@ -368,7 +368,7 @@ unsigned int uncore_freerunning_bits(struct intel_uncore_box *box,
  static inline int uncore_num_freerunning(struct intel_uncore_box *box,
  					 struct perf_event *event)
  {
@@ -109,7 +110,7 @@ index cb46d602a6b8..853a49a8ccf6 100644
  
  	return box->pmu->type->freerunning[type].num_counters;
  }
-@@ -399,8 +399,8 @@ static inline int uncore_num_freerunning_types(struct intel_uncore_box *box,
+@@ -382,8 +382,8 @@ static inline int uncore_num_freerunning_types(struct intel_uncore_box *box,
  static inline bool check_valid_freerunning_event(struct intel_uncore_box *box,
  						 struct perf_event *event)
  {
@@ -121,10 +122,10 @@ index cb46d602a6b8..853a49a8ccf6 100644
  	return (type < uncore_num_freerunning_types(box, event)) &&
  	       (idx < uncore_num_freerunning(box, event));
 diff --git a/arch/x86/events/intel/uncore_snb.c b/arch/x86/events/intel/uncore_snb.c
-index b12517fae77a..13493f43b247 100644
+index bfa25814fe5f..2d328386f83a 100644
 --- a/arch/x86/events/intel/uncore_snb.c
 +++ b/arch/x86/events/intel/uncore_snb.c
-@@ -442,9 +442,11 @@ static int snb_uncore_imc_event_init(struct perf_event *event)
+@@ -444,9 +444,11 @@ static int snb_uncore_imc_event_init(struct perf_event *event)
  
  	/* must be done before validate_group */
  	event->hw.event_base = base;

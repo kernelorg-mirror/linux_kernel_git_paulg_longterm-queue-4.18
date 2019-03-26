@@ -1,4 +1,4 @@
-From 9bf3d3c4e4fd82c7174f4856df372ab2a71005b9 Mon Sep 17 00:00:00 2001
+From e3d8c2391912aa57f03564af789e33d9168f1809 Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Tue, 29 Jan 2019 16:37:55 +0000
 Subject: [PATCH] powerpc/traps: Fix the message printed when stack overflows
@@ -18,12 +18,13 @@ Cc: stable@vger.kernel.org # v4.15+
 Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 [mpe: Use task_pid_nr()]
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/traps.c b/arch/powerpc/kernel/traps.c
-index 5e917a84f949..040b60293613 100644
+index 6bfcb5a506af..bff947360f16 100644
 --- a/arch/powerpc/kernel/traps.c
 +++ b/arch/powerpc/kernel/traps.c
-@@ -1535,8 +1535,8 @@ bail:
+@@ -1514,8 +1514,8 @@ void alignment_exception(struct pt_regs *regs)
  
  void StackOverflow(struct pt_regs *regs)
  {

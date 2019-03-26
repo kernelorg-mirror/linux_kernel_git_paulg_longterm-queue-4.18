@@ -1,4 +1,4 @@
-From 01215d3edb0f384ddeaa5e4a22c1ae5ff634149f Mon Sep 17 00:00:00 2001
+From a9c74e010e9d8a67b285dfe8ce4e1f1ffcb13002 Mon Sep 17 00:00:00 2001
 From: "zhangyi (F)" <yi.zhang@huawei.com>
 Date: Thu, 21 Feb 2019 11:24:09 -0500
 Subject: [PATCH] jbd2: fix compile warning when using JBUFFER_TRACE
@@ -32,12 +32,13 @@ Signed-off-by: zhangyi (F) <yi.zhang@huawei.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@vger.kernel.org
 Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
-index 135f0a10f557..a43b63051355 100644
+index acb052c62c24..914e725c82c4 100644
 --- a/fs/jbd2/transaction.c
 +++ b/fs/jbd2/transaction.c
-@@ -1252,11 +1252,12 @@ int jbd2_journal_get_undo_access(handle_t *handle, struct buffer_head *bh)
+@@ -1219,11 +1219,12 @@ int jbd2_journal_get_undo_access(handle_t *handle, struct buffer_head *bh)
  	struct journal_head *jh;
  	char *committed_data = NULL;
  
@@ -51,7 +52,7 @@ index 135f0a10f557..a43b63051355 100644
  	/*
  	 * Do this first --- it can drop the journal lock, so we want to
  	 * make sure that obtaining the committed_data is done
-@@ -1367,15 +1368,17 @@ int jbd2_journal_dirty_metadata(handle_t *handle, struct buffer_head *bh)
+@@ -1334,15 +1335,17 @@ int jbd2_journal_dirty_metadata(handle_t *handle, struct buffer_head *bh)
  
  	if (is_handle_aborted(handle))
  		return -EROFS;
@@ -73,7 +74,7 @@ index 135f0a10f557..a43b63051355 100644
  	/*
  	 * This and the following assertions are unreliable since we may see jh
  	 * in inconsistent state unless we grab bh_state lock. But this is
-@@ -1409,9 +1412,6 @@ int jbd2_journal_dirty_metadata(handle_t *handle, struct buffer_head *bh)
+@@ -1376,9 +1379,6 @@ int jbd2_journal_dirty_metadata(handle_t *handle, struct buffer_head *bh)
  	}
  
  	journal = transaction->t_journal;

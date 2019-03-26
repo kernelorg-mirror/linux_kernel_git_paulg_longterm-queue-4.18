@@ -1,4 +1,4 @@
-From 1fad17fb1bbcd73159c2b992668a6957ecc5af8a Mon Sep 17 00:00:00 2001
+From 94c54b32e75a63f5a861f22a2ca6e1eb581579b2 Mon Sep 17 00:00:00 2001
 From: Viresh Kumar <viresh.kumar@linaro.org>
 Date: Fri, 8 Mar 2019 15:23:11 +0530
 Subject: [PATCH] PM / wakeup: Rework wakeup source timer cancellation
@@ -21,9 +21,10 @@ Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
 Cc: 4.4+ <stable@vger.kernel.org> # 4.4+
 [ rjw: Subject, changelog, merged two patches together ]
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/base/power/wakeup.c b/drivers/base/power/wakeup.c
-index f1fee72ed970..a25d2d82f44d 100644
+index 5fa1898755a3..7c84f64c74f7 100644
 --- a/drivers/base/power/wakeup.c
 +++ b/drivers/base/power/wakeup.c
 @@ -118,7 +118,6 @@ void wakeup_source_drop(struct wakeup_source *ws)

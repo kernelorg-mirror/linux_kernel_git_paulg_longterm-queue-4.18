@@ -1,4 +1,4 @@
-From 12455e320e19e9cc7ad97f4ab89c280fe297387c Mon Sep 17 00:00:00 2001
+From bfe8d3745a339667a36e1d32c891b853b753e9dc Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 31 Jan 2019 23:51:42 -0800
 Subject: [PATCH] crypto: arm64/aes-neonbs - fix returning final keystream
@@ -20,6 +20,7 @@ Cc: <stable@vger.kernel.org> # v4.11+
 Reviewed-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/crypto/aes-neonbs-core.S b/arch/arm64/crypto/aes-neonbs-core.S
 index e613a87f8b53..8432c8d0dea6 100644

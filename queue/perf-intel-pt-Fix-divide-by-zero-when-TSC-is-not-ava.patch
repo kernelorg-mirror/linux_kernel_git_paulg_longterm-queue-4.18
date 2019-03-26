@@ -1,4 +1,4 @@
-From 076333870c2f5bdd9b6d31e7ca1909cf0c84cbfa Mon Sep 17 00:00:00 2001
+From a18b600203fca499b631445bee99a907a0ff779b Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Fri, 1 Mar 2019 12:35:36 +0200
 Subject: [PATCH] perf intel-pt: Fix divide by zero when TSC is not available
@@ -15,12 +15,13 @@ Cc: Jiri Olsa <jolsa@redhat.com>
 Cc: stable@vger.kernel.org # v4.9+
 Link: https://lkml.kernel.org/n/tip-1i4j0wqoc8vlbkcizqqxpsf4@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/intel-pt.c b/tools/perf/util/intel-pt.c
-index 3b497bab4324..6d288237887b 100644
+index aec68908d604..868bfb342bd5 100644
 --- a/tools/perf/util/intel-pt.c
 +++ b/tools/perf/util/intel-pt.c
-@@ -2531,6 +2531,8 @@ int intel_pt_process_auxtrace_info(union perf_event *event,
+@@ -2501,6 +2501,8 @@ int intel_pt_process_auxtrace_info(union perf_event *event,
  	}
  
  	pt->timeless_decoding = intel_pt_timeless_decoding(pt);

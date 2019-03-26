@@ -1,4 +1,4 @@
-From 07464e88365e9236febaca9ed1a2e2006d8bc952 Mon Sep 17 00:00:00 2001
+From 9c80d187d6a17303886687327740aef92bb85e51 Mon Sep 17 00:00:00 2001
 From: Oliver O'Halloran <oohall@gmail.com>
 Date: Wed, 6 Feb 2019 13:04:53 +1100
 Subject: [PATCH] libnvdimm: Fix altmap reservation size calculation
@@ -38,12 +38,13 @@ Fixes: ac515c084be9 ("libnvdimm, pmem, pfn: move pfn setup to the core")
 Signed-off-by: Oliver O'Halloran <oohall@gmail.com>
 Reviewed-by: Vishal Verma <vishal.l.verma@intel.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvdimm/pfn_devs.c b/drivers/nvdimm/pfn_devs.c
-index 040bbd9c367e..7760c1b91853 100644
+index 46a6d1c83f7d..3ee995a3bfc9 100644
 --- a/drivers/nvdimm/pfn_devs.c
 +++ b/drivers/nvdimm/pfn_devs.c
-@@ -593,7 +593,7 @@ static unsigned long init_altmap_base(resource_size_t base)
+@@ -534,7 +534,7 @@ static unsigned long init_altmap_base(resource_size_t base)
  
  static unsigned long init_altmap_reserve(resource_size_t base)
  {

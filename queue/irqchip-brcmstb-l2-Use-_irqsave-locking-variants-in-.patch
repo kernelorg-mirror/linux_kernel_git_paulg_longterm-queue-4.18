@@ -1,4 +1,4 @@
-From 33517881ede742107f416533b8c3e4abc56763da Mon Sep 17 00:00:00 2001
+From d9e5e1d49aac61a4d29142b9133c80500cea09ed Mon Sep 17 00:00:00 2001
 From: Doug Berger <opendmb@gmail.com>
 Date: Wed, 20 Feb 2019 14:15:28 -0800
 Subject: [PATCH] irqchip/brcmstb-l2: Use _irqsave locking variants in
@@ -17,6 +17,7 @@ Signed-off-by: Doug Berger <opendmb@gmail.com>
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 [maz: tidied up $SUBJECT]
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/irqchip/irq-brcmstb-l2.c b/drivers/irqchip/irq-brcmstb-l2.c
 index 0e65f609352e..83364fedbf0a 100644

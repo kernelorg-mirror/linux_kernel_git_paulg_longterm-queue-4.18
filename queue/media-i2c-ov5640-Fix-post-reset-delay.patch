@@ -1,4 +1,4 @@
-From 1d4c41f3d887bcd66e82cb2fda124533dad8808a Mon Sep 17 00:00:00 2001
+From f7dbf74cf793e894d695c230a5643938cca72a66 Mon Sep 17 00:00:00 2001
 From: Loic Poulain <loic.poulain@linaro.org>
 Date: Wed, 30 Jan 2019 11:48:07 -0500
 Subject: [PATCH] media: i2c: ov5640: Fix post-reset delay
@@ -13,12 +13,13 @@ errors.
 Signed-off-by: Loic Poulain <loic.poulain@linaro.org>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/ov5640.c b/drivers/media/i2c/ov5640.c
-index 2387c29b7fb0..5278c8723fdd 100644
+index 43a59bad5699..4e4f73469914 100644
 --- a/drivers/media/i2c/ov5640.c
 +++ b/drivers/media/i2c/ov5640.c
-@@ -1939,7 +1939,7 @@ static void ov5640_reset(struct ov5640_dev *sensor)
+@@ -1736,7 +1736,7 @@ static void ov5640_reset(struct ov5640_dev *sensor)
  	usleep_range(1000, 2000);
  
  	gpiod_set_value_cansleep(sensor->reset_gpio, 0);

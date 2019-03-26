@@ -1,4 +1,4 @@
-From 9dd0627d8d62a7ddb001a75f63942d92b5336561 Mon Sep 17 00:00:00 2001
+From 2e40f0a8911b2809a8410edb7593edcdb55cf632 Mon Sep 17 00:00:00 2001
 From: Sakari Ailus <sakari.ailus@linux.intel.com>
 Date: Wed, 30 Jan 2019 05:09:41 -0500
 Subject: [PATCH] media: uvcvideo: Avoid NULL pointer dereference at the end of
@@ -32,12 +32,13 @@ Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/uvc/uvc_video.c b/drivers/media/usb/uvc/uvc_video.c
-index 84525ff04745..e314657a1843 100644
+index a88b2e51a666..a1608f1e91eb 100644
 --- a/drivers/media/usb/uvc/uvc_video.c
 +++ b/drivers/media/usb/uvc/uvc_video.c
-@@ -676,6 +676,14 @@ void uvc_video_clock_update(struct uvc_streaming *stream,
+@@ -636,6 +636,14 @@ void uvc_video_clock_update(struct uvc_streaming *stream,
  	if (!uvc_hw_timestamps_param)
  		return;
  

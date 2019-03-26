@@ -1,4 +1,4 @@
-From 3722e6a52174d7c3a00e6f5efd006ca093f346c1 Mon Sep 17 00:00:00 2001
+From 7d4d64b524befb2cb44e73703128a0bdc9a2c2e0 Mon Sep 17 00:00:00 2001
 From: Felipe Franciosi <felipe@nutanix.com>
 Date: Wed, 27 Feb 2019 16:10:34 +0000
 Subject: [PATCH] scsi: virtio_scsi: don't send sc payload with tmfs
@@ -35,12 +35,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Felipe Franciosi <felipe@nutanix.com>
 Reviewed-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/virtio_scsi.c b/drivers/scsi/virtio_scsi.c
-index 1a6f150cd2d8..8af01777d09c 100644
+index 6dc8891ccb74..64fe063cdeb2 100644
 --- a/drivers/scsi/virtio_scsi.c
 +++ b/drivers/scsi/virtio_scsi.c
-@@ -586,7 +586,6 @@ static int virtscsi_device_reset(struct scsi_cmnd *sc)
+@@ -621,7 +621,6 @@ static int virtscsi_device_reset(struct scsi_cmnd *sc)
  		return FAILED;
  
  	memset(cmd, 0, sizeof(*cmd));
@@ -48,7 +49,7 @@ index 1a6f150cd2d8..8af01777d09c 100644
  	cmd->req.tmf = (struct virtio_scsi_ctrl_tmf_req){
  		.type = VIRTIO_SCSI_T_TMF,
  		.subtype = cpu_to_virtio32(vscsi->vdev,
-@@ -645,7 +644,6 @@ static int virtscsi_abort(struct scsi_cmnd *sc)
+@@ -680,7 +679,6 @@ static int virtscsi_abort(struct scsi_cmnd *sc)
  		return FAILED;
  
  	memset(cmd, 0, sizeof(*cmd));

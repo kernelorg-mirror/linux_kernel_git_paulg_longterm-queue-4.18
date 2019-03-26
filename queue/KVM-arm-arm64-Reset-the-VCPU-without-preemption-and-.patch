@@ -1,4 +1,4 @@
-From d6a79c31829aef9656b59e3861a810b5b869ad8a Mon Sep 17 00:00:00 2001
+From 8d7f2483d44a006098472bcdab050e2e95c3480b Mon Sep 17 00:00:00 2001
 From: Christoffer Dall <christoffer.dall@arm.com>
 Date: Thu, 20 Dec 2018 12:44:05 +0100
 Subject: [PATCH] KVM: arm/arm64: Reset the VCPU without preemption and vcpu
@@ -26,6 +26,7 @@ around the reset logic.
 Reviewed-by: Andrew Jones <drjones@redhat.com>
 Signed-off-by: Christoffer Dall <christoffer.dall@arm.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kvm/reset.c b/arch/arm64/kvm/reset.c
 index a74311beda35..c1c5a57249d2 100644

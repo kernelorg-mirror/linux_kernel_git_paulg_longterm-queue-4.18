@@ -1,4 +1,4 @@
-From 3d7a850fdc1a2e4d2adbc95cc0fc962974725e88 Mon Sep 17 00:00:00 2001
+From bc13d990a4d0694151e9d6f15622fc6e8e23ec65 Mon Sep 17 00:00:00 2001
 From: Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
 Date: Mon, 4 Feb 2019 15:59:43 +0200
 Subject: [PATCH] tpm/tpm_crb: Avoid unaligned reads in crb_recv()
@@ -27,6 +27,7 @@ Fixes: 30fc8d138e91 ("tpm: TPM 2.0 CRB Interface")
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
 Reviewed-by: Jerry Snitselaar <jsnitsel@redhat.com>
 Acked-by: Tomas Winkler <tomas.winkler@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/tpm/tpm_crb.c b/drivers/char/tpm/tpm_crb.c
 index 36952ef98f90..763fc7e6c005 100644

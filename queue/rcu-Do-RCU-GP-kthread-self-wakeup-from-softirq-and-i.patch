@@ -1,4 +1,4 @@
-From 37fedd96cb83e36625f7f9252c3c9122acd55bd3 Mon Sep 17 00:00:00 2001
+From ea8ae8f6436a05a64302747b8b2eb011ddd93550 Mon Sep 17 00:00:00 2001
 From: "Zhang, Jun" <jun.zhang@intel.com>
 Date: Tue, 18 Dec 2018 06:55:01 -0800
 Subject: [PATCH] rcu: Do RCU GP kthread self-wakeup from softirq and interrupt
@@ -43,6 +43,7 @@ Signed-off-by: "Zhang, Jun" <jun.zhang@intel.com>
   actually occurred in testing. ]
 Signed-off-by: Paul E. McKenney <paulmck@linux.ibm.com>
 Link: https://lkml.kernel.org/r/CD6925E8781EFD4D8E11882D20FC406D52A11F61@SHSMSX104.ccr.corp.intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
 index f4271b8747d5..1d6bdfb10dbd 100644

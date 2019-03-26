@@ -1,4 +1,4 @@
-From 7d82602909ed9c73b34ad26f05d10db4850a4f8c Mon Sep 17 00:00:00 2001
+From dd8014dbf7e4c3d3f58d90f58ef9b53f80fda7a8 Mon Sep 17 00:00:00 2001
 From: James Morse <james.morse@arm.com>
 Date: Thu, 24 Jan 2019 16:32:54 +0000
 Subject: [PATCH] KVM: arm64: Forbid kprobing of the VHE world-switch code
@@ -64,9 +64,10 @@ Signed-off-by: James Morse <james.morse@arm.com>
 Fixes: 3f5c90b890ac ("KVM: arm64: Introduce VHE-specific kvm_vcpu_run")
 Acked-by: Masami Hiramatsu <mhiramat@kernel.org>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kvm/hyp/switch.c b/arch/arm64/kvm/hyp/switch.c
-index b0b1478094b4..421ebf6f7086 100644
+index a1c32c1f2267..6290a4e81d57 100644
 --- a/arch/arm64/kvm/hyp/switch.c
 +++ b/arch/arm64/kvm/hyp/switch.c
 @@ -23,6 +23,7 @@
@@ -85,7 +86,7 @@ index b0b1478094b4..421ebf6f7086 100644
  
  static void __hyp_text __activate_traps_nvhe(struct kvm_vcpu *vcpu)
  {
-@@ -154,6 +156,7 @@ static void deactivate_traps_vhe(void)
+@@ -146,6 +148,7 @@ static void deactivate_traps_vhe(void)
  	write_sysreg(CPACR_EL1_DEFAULT, cpacr_el1);
  	write_sysreg(vectors, vbar_el1);
  }
@@ -93,7 +94,7 @@ index b0b1478094b4..421ebf6f7086 100644
  
  static void __hyp_text __deactivate_traps_nvhe(void)
  {
-@@ -513,6 +516,7 @@ int kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
+@@ -529,6 +532,7 @@ int kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
  
  	return exit_code;
  }
@@ -101,7 +102,7 @@ index b0b1478094b4..421ebf6f7086 100644
  
  /* Switch to the guest for legacy non-VHE systems */
  int __hyp_text __kvm_vcpu_run_nvhe(struct kvm_vcpu *vcpu)
-@@ -620,6 +624,7 @@ static void __hyp_call_panic_vhe(u64 spsr, u64 elr, u64 par,
+@@ -636,6 +640,7 @@ static void __hyp_call_panic_vhe(u64 spsr, u64 elr, u64 par,
  	      read_sysreg_el2(esr),   read_sysreg_el2(far),
  	      read_sysreg(hpfar_el2), par, vcpu);
  }
@@ -110,7 +111,7 @@ index b0b1478094b4..421ebf6f7086 100644
  void __hyp_text __noreturn hyp_panic(struct kvm_cpu_context *host_ctxt)
  {
 diff --git a/arch/arm64/kvm/hyp/sysreg-sr.c b/arch/arm64/kvm/hyp/sysreg-sr.c
-index 68d6f7c3b237..b426e2cf973c 100644
+index 35bc16832efe..76b0f76e7ae2 100644
 --- a/arch/arm64/kvm/hyp/sysreg-sr.c
 +++ b/arch/arm64/kvm/hyp/sysreg-sr.c
 @@ -18,6 +18,7 @@
@@ -136,7 +137,7 @@ index 68d6f7c3b237..b426e2cf973c 100644
  
  static void __hyp_text __sysreg_restore_common_state(struct kvm_cpu_context *ctxt)
  {
-@@ -188,12 +191,14 @@ void sysreg_restore_host_state_vhe(struct kvm_cpu_context *ctxt)
+@@ -171,12 +174,14 @@ void sysreg_restore_host_state_vhe(struct kvm_cpu_context *ctxt)
  {
  	__sysreg_restore_common_state(ctxt);
  }

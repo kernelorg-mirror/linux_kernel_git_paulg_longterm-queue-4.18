@@ -1,4 +1,4 @@
-From c969c6e7ab8cb42b5c787c567615474fdbad9d6a Mon Sep 17 00:00:00 2001
+From 5b36ab2e12dd5b8f3db3b5a71a797fd26ec50d67 Mon Sep 17 00:00:00 2001
 From: Huang Zijiang <huang.zijiang@zte.com.cn>
 Date: Thu, 14 Feb 2019 14:41:45 +0800
 Subject: [PATCH] net: hns: Fix object reference leaks in hns_dsaf_roce_reset()
@@ -10,12 +10,13 @@ structure, we should release that reference.
 
 Signed-off-by: Huang Zijiang <huang.zijiang@zte.com.cn>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
-index 3b9e74be5fbd..b8155f5e71b4 100644
+index 4bd4e457bf32..ec97b18f13fc 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
-@@ -3081,6 +3081,7 @@ int hns_dsaf_roce_reset(struct fwnode_handle *dsaf_fwnode, bool dereset)
+@@ -3087,6 +3087,7 @@ int hns_dsaf_roce_reset(struct fwnode_handle *dsaf_fwnode, bool dereset)
  	dsaf_dev = dev_get_drvdata(&pdev->dev);
  	if (!dsaf_dev) {
  		dev_err(&pdev->dev, "dsaf_dev is NULL\n");
@@ -23,7 +24,7 @@ index 3b9e74be5fbd..b8155f5e71b4 100644
  		return -ENODEV;
  	}
  
-@@ -3088,6 +3089,7 @@ int hns_dsaf_roce_reset(struct fwnode_handle *dsaf_fwnode, bool dereset)
+@@ -3094,6 +3095,7 @@ int hns_dsaf_roce_reset(struct fwnode_handle *dsaf_fwnode, bool dereset)
  	if (AE_IS_VER1(dsaf_dev->dsaf_ver)) {
  		dev_err(dsaf_dev->dev, "%s v1 chip doesn't support RoCE!\n",
  			dsaf_dev->ae_dev.name);

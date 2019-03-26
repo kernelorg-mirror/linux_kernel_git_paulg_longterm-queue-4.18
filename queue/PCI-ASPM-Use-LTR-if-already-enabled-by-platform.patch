@@ -1,4 +1,4 @@
-From 10ecc818ea7319b5d0d2b4e1aa6a77323e776f76 Mon Sep 17 00:00:00 2001
+From 296eda1dfbef5a478b34cbd325974aa6cdcc0e1f Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Fri, 4 Jan 2019 17:59:07 -0600
 Subject: [PATCH] PCI/ASPM: Use LTR if already enabled by platform
@@ -29,12 +29,13 @@ Reported-by: RussianNeuroMancer <russianneuromancer@ya.ru>
 Reported-by: David Ward <david.ward@ll.mit.edu>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 CC: stable@vger.kernel.org	# v4.18+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index 257b9f6f2ebb..c46a3fcb341e 100644
+index a1a243ee36bb..d5c152b8e3c2 100644
 --- a/drivers/pci/probe.c
 +++ b/drivers/pci/probe.c
-@@ -2071,11 +2071,8 @@ static void pci_configure_ltr(struct pci_dev *dev)
+@@ -2022,11 +2022,8 @@ static void pci_configure_ltr(struct pci_dev *dev)
  {
  #ifdef CONFIG_PCIEASPM
  	struct pci_host_bridge *host = pci_find_host_bridge(dev->bus);
@@ -47,7 +48,7 @@ index 257b9f6f2ebb..c46a3fcb341e 100644
  
  	if (!pci_is_pcie(dev))
  		return;
-@@ -2084,22 +2081,35 @@ static void pci_configure_ltr(struct pci_dev *dev)
+@@ -2035,22 +2032,35 @@ static void pci_configure_ltr(struct pci_dev *dev)
  	if (!(cap & PCI_EXP_DEVCAP2_LTR))
  		return;
  

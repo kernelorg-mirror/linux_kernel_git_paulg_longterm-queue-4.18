@@ -1,4 +1,4 @@
-From 394a9e044702e6a8958a5e89d2a291605a587a2a Mon Sep 17 00:00:00 2001
+From 38f854fc9ae150979a010892627579a51acc5747 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 3 Jan 2019 20:16:10 -0800
 Subject: [PATCH] crypto: cfb - add missing 'chunksize' property
@@ -21,6 +21,7 @@ Cc: <stable@vger.kernel.org> # v4.17+
 Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/cfb.c b/crypto/cfb.c
 index e81e45673498..183e8a9c3312 100644
@@ -40,10 +41,10 @@ index e81e45673498..183e8a9c3312 100644
  	inst->alg.min_keysize = alg->cra_cipher.cia_min_keysize;
  	inst->alg.max_keysize = alg->cra_cipher.cia_max_keysize;
 diff --git a/crypto/testmgr.h b/crypto/testmgr.h
-index e8f47d7b92cd..7f4dae7a57a1 100644
+index 4b0f75b6597e..0bf6c6fffe84 100644
 --- a/crypto/testmgr.h
 +++ b/crypto/testmgr.h
-@@ -12870,6 +12870,31 @@ static const struct cipher_testvec aes_cfb_tv_template[] = {
+@@ -11359,6 +11359,31 @@ static const struct cipher_testvec aes_cfb_tv_template[] = {
  			  "\x75\xa3\x85\x74\x1a\xb9\xce\xf8"
  			  "\x20\x31\x62\x3d\x55\xb1\xe4\x71",
  		.len	= 64,

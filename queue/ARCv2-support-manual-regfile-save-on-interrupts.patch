@@ -1,4 +1,4 @@
-From 1c4f2227338a76f920d57c0cc605e6592a1c378c Mon Sep 17 00:00:00 2001
+From 343f0818348098c304ad83e9d64f45446a7b27cd Mon Sep 17 00:00:00 2001
 From: Vineet Gupta <vgupta@synopsys.com>
 Date: Wed, 6 Jun 2018 10:20:37 -0700
 Subject: [PATCH] ARCv2: support manual regfile save on interrupts
@@ -10,6 +10,7 @@ micro-ops for auto-saving regfile on taken interrupt. The workaround is
 to inhibit autosave.
 
 Signed-off-by: Vineet Gupta <vgupta@synopsys.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arc/Kconfig b/arch/arc/Kconfig
 index 223040dea59f..9ec6a84ad53e 100644

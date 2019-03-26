@@ -1,4 +1,4 @@
-From c16e12010060c6c7a31f08b4a99513064cb53b7d Mon Sep 17 00:00:00 2001
+From a3671a286068dd9ce8849ebe881cf8f4b88f7a60 Mon Sep 17 00:00:00 2001
 From: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Date: Tue, 5 Feb 2019 10:22:27 -0600
 Subject: [PATCH] ASoC: dapm: fix out-of-bounds accesses to DAPM lookup tables
@@ -24,12 +24,13 @@ their values defaulted to zero, assign them explicitly
 Fixes: 8a70b4544ef4 ('ASoC: dapm: Add new widget type for constructing DAPM graphs on DSPs.').
 Signed-off-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/soc-dapm.c b/sound/soc/soc-dapm.c
-index 2c4c13419539..20bad755888b 100644
+index 0c63a6fe41c9..6e9993e818f3 100644
 --- a/sound/soc/soc-dapm.c
 +++ b/sound/soc/soc-dapm.c
-@@ -70,12 +70,16 @@ static int dapm_up_seq[] = {
+@@ -77,12 +77,16 @@ static int dapm_up_seq[] = {
  	[snd_soc_dapm_clock_supply] = 1,
  	[snd_soc_dapm_supply] = 2,
  	[snd_soc_dapm_micbias] = 3,
@@ -46,7 +47,7 @@ index 2c4c13419539..20bad755888b 100644
  	[snd_soc_dapm_mux] = 6,
  	[snd_soc_dapm_demux] = 6,
  	[snd_soc_dapm_dac] = 7,
-@@ -83,11 +87,19 @@ static int dapm_up_seq[] = {
+@@ -90,11 +94,19 @@ static int dapm_up_seq[] = {
  	[snd_soc_dapm_mixer] = 8,
  	[snd_soc_dapm_mixer_named_ctl] = 8,
  	[snd_soc_dapm_pga] = 9,
@@ -66,7 +67,7 @@ index 2c4c13419539..20bad755888b 100644
  	[snd_soc_dapm_kcontrol] = 12,
  	[snd_soc_dapm_post] = 13,
  };
-@@ -100,13 +112,25 @@ static int dapm_down_seq[] = {
+@@ -107,13 +119,25 @@ static int dapm_down_seq[] = {
  	[snd_soc_dapm_spk] = 3,
  	[snd_soc_dapm_line] = 3,
  	[snd_soc_dapm_out_drv] = 3,

@@ -1,4 +1,4 @@
-From 2e0fe66e0a136252f4d89dbbccdcb26deb867eb8 Mon Sep 17 00:00:00 2001
+From e575442e749fd0f3c7c7ce7d4242a41cc5de6b48 Mon Sep 17 00:00:00 2001
 From: Steve Longerbeam <slongerbeam@gmail.com>
 Date: Mon, 21 Jan 2019 21:35:50 -0200
 Subject: [PATCH] media: imx: csi: Disable CSI immediately after last EOF
@@ -32,12 +32,13 @@ Signed-off-by: Steve Longerbeam <slongerbeam@gmail.com>
 Cc: stable@vger.kernel.org	# for 4.13 and up
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/media/imx/imx-media-csi.c b/drivers/staging/media/imx/imx-media-csi.c
-index 7abfe0aa1418..920e38885292 100644
+index 0e963c24af37..ca6cf4c1dfe8 100644
 --- a/drivers/staging/media/imx/imx-media-csi.c
 +++ b/drivers/staging/media/imx/imx-media-csi.c
-@@ -662,7 +662,7 @@ out_put_ipu:
+@@ -596,7 +596,7 @@ static int csi_idmac_start(struct csi_priv *priv)
  	return ret;
  }
  
@@ -46,7 +47,7 @@ index 7abfe0aa1418..920e38885292 100644
  {
  	unsigned long flags;
  	int ret;
-@@ -679,7 +679,10 @@ static void csi_idmac_stop(struct csi_priv *priv)
+@@ -613,7 +613,10 @@ static void csi_idmac_stop(struct csi_priv *priv)
  		&priv->last_eof_comp, msecs_to_jiffies(IMX_MEDIA_EOF_TIMEOUT));
  	if (ret == 0)
  		v4l2_warn(&priv->sd, "wait last EOF timeout\n");
@@ -57,7 +58,7 @@ index 7abfe0aa1418..920e38885292 100644
  	devm_free_irq(priv->dev, priv->eof_irq, priv);
  	devm_free_irq(priv->dev, priv->nfb4eof_irq, priv);
  
-@@ -786,6 +789,16 @@ idmac_stop:
+@@ -712,6 +715,16 @@ static int csi_start(struct csi_priv *priv)
  
  static void csi_stop(struct csi_priv *priv)
  {
@@ -74,7 +75,7 @@ index 7abfe0aa1418..920e38885292 100644
  	if (priv->dest == IPU_CSI_DEST_IDMAC) {
  		csi_idmac_stop(priv);
  
-@@ -793,8 +806,6 @@ static void csi_stop(struct csi_priv *priv)
+@@ -719,8 +732,6 @@ static void csi_stop(struct csi_priv *priv)
  		if (priv->fim)
  			imx_media_fim_set_stream(priv->fim, NULL, false);
  	}

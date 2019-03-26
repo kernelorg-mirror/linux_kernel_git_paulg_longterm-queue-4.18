@@ -1,4 +1,4 @@
-From 2c2ade81741c66082f8211f0b96cf509cc4c0218 Mon Sep 17 00:00:00 2001
+From 4145fc1efc364a068110baa06f49f80b76305542 Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Wed, 13 Feb 2019 22:45:59 +0100
 Subject: [PATCH] mm: page_alloc: fix ref bias in page_frag_alloc() for 1-byte
@@ -32,12 +32,13 @@ with a vector consisting of 15 elements containing 1 byte each.
 
 Signed-off-by: Jann Horn <jannh@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 35fdde041f5c..46285d28e43b 100644
+index ed4e7d87948c..df6bb7ce4211 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -4675,11 +4675,11 @@ refill:
+@@ -4535,11 +4535,11 @@ void *page_frag_alloc(struct page_frag_cache *nc,
  		/* Even if we own the page, we do not use atomic_set().
  		 * This would break get_page_unless_zero() users.
  		 */
@@ -51,7 +52,7 @@ index 35fdde041f5c..46285d28e43b 100644
  		nc->offset = size;
  	}
  
-@@ -4695,10 +4695,10 @@ refill:
+@@ -4555,10 +4555,10 @@ void *page_frag_alloc(struct page_frag_cache *nc,
  		size = nc->size;
  #endif
  		/* OK, page count is 0, we can safely set it */

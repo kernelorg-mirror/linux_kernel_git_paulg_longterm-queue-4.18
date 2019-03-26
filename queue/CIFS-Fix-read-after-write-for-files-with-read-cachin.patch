@@ -1,4 +1,4 @@
-From 6dfbd84684700cb58b34e8602c01c12f3d2595c8 Mon Sep 17 00:00:00 2001
+From ab6c646cf6d77961a449896abbba5bd5d06b702a Mon Sep 17 00:00:00 2001
 From: Pavel Shilovsky <piastryyy@gmail.com>
 Date: Mon, 4 Mar 2019 17:48:01 -0800
 Subject: [PATCH] CIFS: Fix read after write for files with read caching
@@ -20,12 +20,13 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Pavel Shilovsky <pshilov@microsoft.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 Reviewed-by: Ronnie Sahlberg <lsahlber@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/file.c b/fs/cifs/file.c
-index 9b53f33137b3..4c144c1f50eb 100644
+index 23db881daab5..08761a6a039d 100644
 --- a/fs/cifs/file.c
 +++ b/fs/cifs/file.c
-@@ -3096,14 +3096,16 @@ cifs_strict_writev(struct kiocb *iocb, struct iov_iter *from)
+@@ -2871,14 +2871,16 @@ cifs_strict_writev(struct kiocb *iocb, struct iov_iter *from)
  	 * these pages but not on the region from pos to ppos+len-1.
  	 */
  	written = cifs_user_writev(iocb, from);

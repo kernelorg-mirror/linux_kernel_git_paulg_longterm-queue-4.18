@@ -1,4 +1,4 @@
-From 75b337f2073d6efb3ddfd1581136aa0f7311f2f0 Mon Sep 17 00:00:00 2001
+From 923ade57a17dd170ab247fbc242bc06fb5c2a791 Mon Sep 17 00:00:00 2001
 From: Qian Cai <cai@lca.pw>
 Date: Tue, 12 Feb 2019 15:36:03 -0800
 Subject: [PATCH] Revert "mm: use early_pfn_to_nid in page_ext_init"
@@ -67,6 +67,7 @@ Cc: Yang Shi <yang.shi@linaro.org>
 Cc: Joonsoo Kim <iamjoonsoo.kim@lge.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/init/main.c b/init/main.c
 index 5e13c544bbf4..be0b5f208467 100644

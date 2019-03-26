@@ -1,4 +1,4 @@
-From 3a359222567dd2f116096eebccce708fb6bb7bd3 Mon Sep 17 00:00:00 2001
+From 9ff6af6bcb4fdb1c04c704973921f77932e29e72 Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Date: Tue, 22 Jan 2019 19:46:32 +0100
 Subject: [PATCH] stable-kernel-rules.rst: add link to networking patch queue
@@ -13,6 +13,7 @@ people's time.
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Acked-by: David S. Miller <davem@davemloft.net>
 Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/process/stable-kernel-rules.rst b/Documentation/process/stable-kernel-rules.rst
 index 36a2dded525b..5a8f4c1eb900 100644

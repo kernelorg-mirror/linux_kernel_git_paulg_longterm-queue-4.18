@@ -1,4 +1,4 @@
-From eb5e6730db98fcc4b51148b4a819fa4bf864ae54 Mon Sep 17 00:00:00 2001
+From 8e0dbb8b8ad982b2f5f025db9168170b62e51a73 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Wed, 23 Jan 2019 20:57:35 -0800
 Subject: [PATCH] crypto: testmgr - skip crc32c context test for ahash
@@ -25,12 +25,13 @@ Fixes: 8e3ee85e68c5 ("crypto: crc32c - Test descriptor context format")
 Cc: stable@vger.kernel.org
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/testmgr.c b/crypto/testmgr.c
-index 4ac3d22256c3..a73455b543ad 100644
+index aa3d9fb17fea..d0142ef090b4 100644
 --- a/crypto/testmgr.c
 +++ b/crypto/testmgr.c
-@@ -1909,14 +1909,21 @@ static int alg_test_crc32c(const struct alg_test_desc *desc,
+@@ -1857,14 +1857,21 @@ static int alg_test_crc32c(const struct alg_test_desc *desc,
  
  	err = alg_test_hash(desc, driver, type, mask);
  	if (err)
@@ -55,7 +56,7 @@ index 4ac3d22256c3..a73455b543ad 100644
  	}
  
  	do {
-@@ -1943,7 +1950,6 @@ static int alg_test_crc32c(const struct alg_test_desc *desc,
+@@ -1891,7 +1898,6 @@ static int alg_test_crc32c(const struct alg_test_desc *desc,
  
  	crypto_free_shash(tfm);
  

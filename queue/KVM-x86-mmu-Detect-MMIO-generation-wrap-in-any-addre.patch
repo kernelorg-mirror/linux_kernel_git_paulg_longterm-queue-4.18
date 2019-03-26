@@ -1,4 +1,4 @@
-From e1359e2beb8b0a1188abc997273acbaedc8ee791 Mon Sep 17 00:00:00 2001
+From 6e981e21692add986e18dfbda19ad8124b87c87c Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Tue, 5 Feb 2019 13:01:12 -0800
 Subject: [PATCH] KVM: x86/mmu: Detect MMIO generation wrap in any address
@@ -18,12 +18,13 @@ Fixes: 4bd518f1598d ("KVM: use separate generations for each address space")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/mmu.c b/arch/x86/kvm/mmu.c
-index a53a0e7ad9e6..c2f2c9de63ed 100644
+index c6cd1cf4f330..ad5d0ace08b9 100644
 --- a/arch/x86/kvm/mmu.c
 +++ b/arch/x86/kvm/mmu.c
-@@ -5895,11 +5895,28 @@ static bool kvm_has_zapped_obsolete_pages(struct kvm *kvm)
+@@ -5456,11 +5456,28 @@ static bool kvm_has_zapped_obsolete_pages(struct kvm *kvm)
  
  void kvm_mmu_invalidate_mmio_sptes(struct kvm *kvm, u64 gen)
  {

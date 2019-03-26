@@ -1,4 +1,4 @@
-From d72b9d4acd548251f55b16843fc7a05dc5c80de8 Mon Sep 17 00:00:00 2001
+From 54046cf9a1ee419ad1234936db8984919ed76f62 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Sun, 27 Jan 2019 10:16:53 +0100
 Subject: [PATCH] crypto: arm64/crct10dif - revert to C code for short inputs
@@ -26,12 +26,13 @@ Fixes: 6ef5737f3931 ("crypto: arm64/crct10dif - port x86 SSE implementation to a
 Cc: <stable@vger.kernel.org> # v4.10+
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/crypto/crct10dif-ce-glue.c b/arch/arm64/crypto/crct10dif-ce-glue.c
-index b461d62023f2..567c24f3d224 100644
+index 96f0cae4a022..617bcfc1b080 100644
 --- a/arch/arm64/crypto/crct10dif-ce-glue.c
 +++ b/arch/arm64/crypto/crct10dif-ce-glue.c
-@@ -39,26 +39,13 @@ static int crct10dif_update(struct shash_desc *desc, const u8 *data,
+@@ -36,26 +36,13 @@ static int crct10dif_update(struct shash_desc *desc, const u8 *data,
  			    unsigned int length)
  {
  	u16 *crc = shash_desc_ctx(desc);

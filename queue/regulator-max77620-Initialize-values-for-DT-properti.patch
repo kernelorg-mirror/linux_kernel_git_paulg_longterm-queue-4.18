@@ -1,4 +1,4 @@
-From 0ab66b3c326ef8f77dae9f528118966365757c0c Mon Sep 17 00:00:00 2001
+From 08126bf3257e8e2276fc006c9a566c23af70016c Mon Sep 17 00:00:00 2001
 From: Mark Zhang <markz@nvidia.com>
 Date: Thu, 10 Jan 2019 12:11:16 +0800
 Subject: [PATCH] regulator: max77620: Initialize values for DT properties
@@ -14,6 +14,7 @@ Signed-off-by: Jinyoung Park <jinyoungp@nvidia.com>
 Signed-off-by: Mark Zhang <markz@nvidia.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/regulator/max77620-regulator.c b/drivers/regulator/max77620-regulator.c
 index b94e3a721721..cd93cf53e23c 100644

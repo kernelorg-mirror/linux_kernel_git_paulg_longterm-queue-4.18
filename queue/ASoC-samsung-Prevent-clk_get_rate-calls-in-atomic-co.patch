@@ -1,4 +1,4 @@
-From 860b454c2c0cbda6892954f5cdbbb48931b3c8db Mon Sep 17 00:00:00 2001
+From 3ada77893eb37db5710d9820a34d004ac8933098 Mon Sep 17 00:00:00 2001
 From: Sylwester Nawrocki <s.nawrocki@samsung.com>
 Date: Thu, 7 Feb 2019 15:20:41 +0100
 Subject: [PATCH] ASoC: samsung: Prevent clk_get_rate() calls in atomic context
@@ -117,9 +117,10 @@ Fixes: 647d04f8e07a ("ASoC: samsung: i2s: Ensure the RCLK rate is properly deter
 Reported-by: Krzysztof Kozłowski <krzk@kernel.org>
 Signed-off-by: Sylwester Nawrocki <s.nawrocki@samsung.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/samsung/i2s.c b/sound/soc/samsung/i2s.c
-index d6c62aa13041..ce00fe2f6aae 100644
+index f914ed45db7d..582b980f35cc 100644
 --- a/sound/soc/samsung/i2s.c
 +++ b/sound/soc/samsung/i2s.c
 @@ -700,6 +700,7 @@ static int i2s_hw_params(struct snd_pcm_substream *substream,
@@ -130,7 +131,7 @@ index d6c62aa13041..ce00fe2f6aae 100644
  	unsigned long flags;
  
  	WARN_ON(!pm_runtime_active(dai->dev));
-@@ -782,6 +783,10 @@ static int i2s_hw_params(struct snd_pcm_substream *substream,
+@@ -781,6 +782,10 @@ static int i2s_hw_params(struct snd_pcm_substream *substream,
  
  	i2s->frmclk = params_rate(params);
  
@@ -141,7 +142,7 @@ index d6c62aa13041..ce00fe2f6aae 100644
  	return 0;
  }
  
-@@ -886,11 +891,6 @@ static int config_setup(struct i2s_dai *i2s)
+@@ -885,11 +890,6 @@ static int config_setup(struct i2s_dai *i2s)
  		return 0;
  
  	if (!(i2s->quirks & QUIRK_NO_MUXPSR)) {

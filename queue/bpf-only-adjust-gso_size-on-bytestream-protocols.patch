@@ -1,4 +1,4 @@
-From b90efd2258749e04e1b3f71ef0d716f2ac2337e0 Mon Sep 17 00:00:00 2001
+From cd960358b2b90c199ca117efcf707b25df5fe4d1 Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Thu, 7 Feb 2019 14:54:16 -0500
 Subject: [PATCH] bpf: only adjust gso_size on bytestream protocols
@@ -21,12 +21,13 @@ additional such new GSO types, e.g., for fraglist based GRO.
 Fixes: bec1f6f69736 ("udp: generate gso with UDP_SEGMENT")
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index 95d25b010a25..5a7a8b93a5ab 100644
+index 20b36e44f4d0..5b7eceff53f6 100644
 --- a/include/linux/skbuff.h
 +++ b/include/linux/skbuff.h
-@@ -4212,6 +4212,12 @@ static inline bool skb_is_gso_sctp(const struct sk_buff *skb)
+@@ -4066,6 +4066,12 @@ static inline bool skb_is_gso_sctp(const struct sk_buff *skb)
  	return skb_shinfo(skb)->gso_type & SKB_GSO_SCTP;
  }
  
@@ -40,10 +41,10 @@ index 95d25b010a25..5a7a8b93a5ab 100644
  {
  	skb_shinfo(skb)->gso_size = 0;
 diff --git a/net/core/filter.c b/net/core/filter.c
-index 7a54dc11ac2d..f7d0004fc160 100644
+index 6ad4d76fd688..8913500519bb 100644
 --- a/net/core/filter.c
 +++ b/net/core/filter.c
-@@ -2789,8 +2789,7 @@ static int bpf_skb_proto_4_to_6(struct sk_buff *skb)
+@@ -2604,8 +2604,7 @@ static int bpf_skb_proto_4_to_6(struct sk_buff *skb)
  	u32 off = skb_mac_header_len(skb);
  	int ret;
  
@@ -53,7 +54,7 @@ index 7a54dc11ac2d..f7d0004fc160 100644
  		return -ENOTSUPP;
  
  	ret = skb_cow(skb, len_diff);
-@@ -2831,8 +2830,7 @@ static int bpf_skb_proto_6_to_4(struct sk_buff *skb)
+@@ -2646,8 +2645,7 @@ static int bpf_skb_proto_6_to_4(struct sk_buff *skb)
  	u32 off = skb_mac_header_len(skb);
  	int ret;
  
@@ -63,7 +64,7 @@ index 7a54dc11ac2d..f7d0004fc160 100644
  		return -ENOTSUPP;
  
  	ret = skb_unclone(skb, GFP_ATOMIC);
-@@ -2957,8 +2955,7 @@ static int bpf_skb_net_grow(struct sk_buff *skb, u32 len_diff)
+@@ -2772,8 +2770,7 @@ static int bpf_skb_net_grow(struct sk_buff *skb, u32 len_diff)
  	u32 off = skb_mac_header_len(skb) + bpf_skb_net_base_len(skb);
  	int ret;
  
@@ -73,7 +74,7 @@ index 7a54dc11ac2d..f7d0004fc160 100644
  		return -ENOTSUPP;
  
  	ret = skb_cow(skb, len_diff);
-@@ -2987,8 +2984,7 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 len_diff)
+@@ -2802,8 +2799,7 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 len_diff)
  	u32 off = skb_mac_header_len(skb) + bpf_skb_net_base_len(skb);
  	int ret;
  

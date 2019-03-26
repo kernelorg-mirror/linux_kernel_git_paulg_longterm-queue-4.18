@@ -1,4 +1,4 @@
-From d8f178a958a6b76b6ee90c27fbe7a0b27f0634a6 Mon Sep 17 00:00:00 2001
+From 37d6596d5faddc6dcf518da06bdcc6b1a47f2e04 Mon Sep 17 00:00:00 2001
 From: Johannes Thumshirn <jthumshirn@suse.de>
 Date: Mon, 18 Feb 2019 11:28:37 +0100
 Subject: [PATCH] btrfs: ensure that a DUP or RAID1 block group has exactly two
@@ -31,6 +31,7 @@ Reviewed-by: Nikolay Borisov <nborisov@suse.com>
 Signed-off-by: Johannes Thumshirn <jthumshirn@suse.de>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
 index ea481854f517..a8542ceb58b7 100644

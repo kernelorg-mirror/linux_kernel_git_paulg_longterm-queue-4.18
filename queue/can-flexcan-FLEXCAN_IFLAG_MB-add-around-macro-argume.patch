@@ -1,4 +1,4 @@
-From 22233f7bf2c99ef52ec19d30876a12d2f725972e Mon Sep 17 00:00:00 2001
+From 4358a72d0f2c1276a132acb75c53d370c49a849b Mon Sep 17 00:00:00 2001
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 Date: Wed, 28 Nov 2018 15:31:37 +0100
 Subject: [PATCH] can: flexcan: FLEXCAN_IFLAG_MB: add () around macro argument
@@ -11,12 +11,13 @@ This patch fixes the following checkpatch warning:
 
 Fixes: cbffaf7aa09e ("can: flexcan: Always use last mailbox for TX")
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/can/flexcan.c b/drivers/net/can/flexcan.c
-index 9dc14bc37b40..7085eb329cf8 100644
+index e5ee07bf9bc2..074b49efed77 100644
 --- a/drivers/net/can/flexcan.c
 +++ b/drivers/net/can/flexcan.c
-@@ -140,7 +140,7 @@
+@@ -151,7 +151,7 @@
  #define FLEXCAN_TX_MB				63
  #define FLEXCAN_RX_MB_OFF_TIMESTAMP_FIRST	(FLEXCAN_TX_MB_RESERVED_OFF_TIMESTAMP + 1)
  #define FLEXCAN_RX_MB_OFF_TIMESTAMP_LAST	(FLEXCAN_TX_MB - 1)

@@ -1,4 +1,4 @@
-From 6ea183d60c469560e7b08a83c9804299e84ec9eb Mon Sep 17 00:00:00 2001
+From 199a2c85fbff0a2518d668541b8214843f903704 Mon Sep 17 00:00:00 2001
 From: Michal Hocko <mhocko@suse.com>
 Date: Wed, 20 Feb 2019 22:19:54 -0800
 Subject: [PATCH] mm: handle lru_add_drain_all for UP properly
@@ -27,12 +27,13 @@ Debugged-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Cc: Tejun Heo <tj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/swap.c b/mm/swap.c
-index 4929bc1be60e..4d7d37eb3c40 100644
+index 26fc9b5f1b6c..a3fc028e338e 100644
 --- a/mm/swap.c
 +++ b/mm/swap.c
-@@ -320,11 +320,6 @@ static inline void activate_page_drain(int cpu)
+@@ -321,11 +321,6 @@ static inline void activate_page_drain(int cpu)
  {
  }
  
@@ -44,7 +45,7 @@ index 4929bc1be60e..4d7d37eb3c40 100644
  void activate_page(struct page *page)
  {
  	struct zone *zone = page_zone(page);
-@@ -653,13 +648,15 @@ void lru_add_drain(void)
+@@ -654,13 +649,15 @@ void lru_add_drain(void)
  	put_cpu();
  }
  
@@ -62,7 +63,7 @@ index 4929bc1be60e..4d7d37eb3c40 100644
  /*
   * Doesn't need any cpu hotplug locking because we do rely on per-cpu
   * kworkers being shut down before our page_alloc_cpu_dead callback is
-@@ -702,6 +699,12 @@ void lru_add_drain_all(void)
+@@ -703,6 +700,12 @@ void lru_add_drain_all(void)
  
  	mutex_unlock(&lock);
  }

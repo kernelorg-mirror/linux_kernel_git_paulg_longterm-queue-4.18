@@ -1,4 +1,4 @@
-From 607076a904c435f2677fadaadd4af546279db68b Mon Sep 17 00:00:00 2001
+From e6ad31d026f9b425382a2e4dc2d3919f1fab9dab Mon Sep 17 00:00:00 2001
 From: Lubomir Rintel <lkundrak@v3.sk>
 Date: Sun, 10 Feb 2019 20:47:49 +0100
 Subject: [PATCH] libertas_tf: don't set URB_ZERO_PACKET on IN USB transfer
@@ -15,9 +15,10 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Lubomir Rintel <lkundrak@v3.sk>
 Reviewed-by: Steve deRosier <derosier@cal-sierra.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/marvell/libertas_tf/if_usb.c b/drivers/net/wireless/marvell/libertas_tf/if_usb.c
-index 789337ea676a..6ede6168bd85 100644
+index 5153922e7ce1..3b9742372c01 100644
 --- a/drivers/net/wireless/marvell/libertas_tf/if_usb.c
 +++ b/drivers/net/wireless/marvell/libertas_tf/if_usb.c
 @@ -433,8 +433,6 @@ static int __if_usb_submit_rx_urb(struct if_usb_card *cardp,

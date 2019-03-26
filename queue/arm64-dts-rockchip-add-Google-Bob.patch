@@ -1,4 +1,4 @@
-From 8559bbeeb849283003138648ada9098a7eb63632 Mon Sep 17 00:00:00 2001
+From 7963ee4835aa6eb8baac8424fa0ae9f4f77898f4 Mon Sep 17 00:00:00 2001
 From: Heiko Stuebner <heiko@sntech.de>
 Date: Sat, 2 Jun 2018 18:11:46 +0200
 Subject: [PATCH] arm64: dts: rockchip: add Google Bob
@@ -12,6 +12,7 @@ is quite similar to Minnie from the Veyron series.
 Add the devicetree file and binding update for it.
 
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/devicetree/bindings/arm/rockchip.txt b/Documentation/devicetree/bindings/arm/rockchip.txt
 index 1c1d62d03c4f..145ab0b0a030 100644

@@ -1,4 +1,4 @@
-From 44c1bc037727d86d6568140412ae887440f03af1 Mon Sep 17 00:00:00 2001
+From 084fb556bc6719517da91ffb9938ac04f3651e0e Mon Sep 17 00:00:00 2001
 From: Sowjanya Komatineni <skomatineni@nvidia.com>
 Date: Tue, 12 Feb 2019 11:06:44 -0800
 Subject: [PATCH] i2c: tegra: fix maximum transfer size
@@ -16,6 +16,7 @@ Cc: stable@vger.kernel.org # 4.4+
 Reviewed-by: Dmitry Osipenko <digetx@gmail.com>
 Signed-off-by: Sowjanya Komatineni <skomatineni@nvidia.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-tegra.c b/drivers/i2c/busses/i2c-tegra.c
 index 797def5319f1..4d6ab6d28c4e 100644

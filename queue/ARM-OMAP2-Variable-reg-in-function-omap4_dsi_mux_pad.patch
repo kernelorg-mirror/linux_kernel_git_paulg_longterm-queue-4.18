@@ -1,4 +1,4 @@
-From dc30e70391376ba3987aeb856ae6d9c0706534f1 Mon Sep 17 00:00:00 2001
+From 3542c9a5f65600430d69d7add990ff81870596fd Mon Sep 17 00:00:00 2001
 From: Yizhuo <yzhai003@ucr.edu>
 Date: Fri, 25 Jan 2019 22:32:20 -0800
 Subject: [PATCH] ARM: OMAP2+: Variable "reg" in function omap4_dsi_mux_pads()
@@ -13,9 +13,10 @@ is potentially unsafe.
 
 Signed-off-by: Yizhuo <yzhai003@ucr.edu>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-omap2/display.c b/arch/arm/mach-omap2/display.c
-index f86b72d1d59e..1444b4b4bd9f 100644
+index 9500b6e27380..5d73f2c0b117 100644
 --- a/arch/arm/mach-omap2/display.c
 +++ b/arch/arm/mach-omap2/display.c
 @@ -83,6 +83,7 @@ static int omap4_dsi_mux_pads(int dsi_id, unsigned lanes)

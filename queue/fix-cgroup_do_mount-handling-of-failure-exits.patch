@@ -1,4 +1,4 @@
-From 399504e21a10be16dd1408ba0147367d9d82a10c Mon Sep 17 00:00:00 2001
+From 2ec4056d38b4f0cadd442367a82cf80753016335 Mon Sep 17 00:00:00 2001
 From: Al Viro <viro@zeniv.linux.org.uk>
 Date: Sun, 6 Jan 2019 11:41:29 -0500
 Subject: [PATCH] fix cgroup_do_mount() handling of failure exits
@@ -22,9 +22,10 @@ at that point *does* trigger it).
 
 Cc: stable@kernel.org
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/kernfs/mount.c b/fs/kernfs/mount.c
-index fdf527b6d79c..d71c9405874a 100644
+index ff2716f9322e..0b22c39dad47 100644
 --- a/fs/kernfs/mount.c
 +++ b/fs/kernfs/mount.c
 @@ -196,8 +196,10 @@ struct dentry *kernfs_node_dentry(struct kernfs_node *kn,
@@ -52,10 +53,10 @@ index fdf527b6d79c..d71c9405874a 100644
  					       strlen(kntmp->name));
  		dput(dentry);
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index f31bd61c9466..503bba3c4bae 100644
+index ac9a546b0d3f..99ddac6d4c6b 100644
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -2033,7 +2033,7 @@ struct dentry *cgroup_do_mount(struct file_system_type *fs_type, int flags,
+@@ -1995,7 +1995,7 @@ struct dentry *cgroup_do_mount(struct file_system_type *fs_type, int flags,
  			       struct cgroup_namespace *ns)
  {
  	struct dentry *dentry;
@@ -64,7 +65,7 @@ index f31bd61c9466..503bba3c4bae 100644
  
  	dentry = kernfs_mount(fs_type, flags, root->kf_root, magic, &new_sb);
  
-@@ -2043,6 +2043,7 @@ struct dentry *cgroup_do_mount(struct file_system_type *fs_type, int flags,
+@@ -2005,6 +2005,7 @@ struct dentry *cgroup_do_mount(struct file_system_type *fs_type, int flags,
  	 */
  	if (!IS_ERR(dentry) && ns != &init_cgroup_ns) {
  		struct dentry *nsdentry;
@@ -72,7 +73,7 @@ index f31bd61c9466..503bba3c4bae 100644
  		struct cgroup *cgrp;
  
  		mutex_lock(&cgroup_mutex);
-@@ -2053,12 +2054,14 @@ struct dentry *cgroup_do_mount(struct file_system_type *fs_type, int flags,
+@@ -2015,12 +2016,14 @@ struct dentry *cgroup_do_mount(struct file_system_type *fs_type, int flags,
  		spin_unlock_irq(&css_set_lock);
  		mutex_unlock(&cgroup_mutex);
  

@@ -1,4 +1,4 @@
-From 0f533e67d26f228ea5dfdacc8a4bdeb487af5208 Mon Sep 17 00:00:00 2001
+From ce3f6a80d81ea4c9492faf5595b11e61b553e401 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 31 Jan 2019 23:51:36 -0800
 Subject: [PATCH] crypto: aegis - fix handling chunked inputs
@@ -17,12 +17,13 @@ Cc: Ondrej Mosnacek <omosnace@redhat.com>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Reviewed-by: Ondrej Mosnacek <omosnace@redhat.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/aegis128.c b/crypto/aegis128.c
-index 96e078a8a00a..3718a8341303 100644
+index 38271303ce16..1307df182acb 100644
 --- a/crypto/aegis128.c
 +++ b/crypto/aegis128.c
-@@ -286,19 +286,19 @@ static void crypto_aegis128_process_crypt(struct aegis_state *state,
+@@ -290,19 +290,19 @@ static void crypto_aegis128_process_crypt(struct aegis_state *state,
  					  const struct aegis128_ops *ops)
  {
  	struct skcipher_walk walk;
@@ -50,10 +51,10 @@ index 96e078a8a00a..3718a8341303 100644
  }
  
 diff --git a/crypto/aegis128l.c b/crypto/aegis128l.c
-index a210e779b911..275a8616d71b 100644
+index 0cc1a7525c85..7bbc2d165ddb 100644
 --- a/crypto/aegis128l.c
 +++ b/crypto/aegis128l.c
-@@ -349,19 +349,19 @@ static void crypto_aegis128l_process_crypt(struct aegis_state *state,
+@@ -353,19 +353,19 @@ static void crypto_aegis128l_process_crypt(struct aegis_state *state,
  					   const struct aegis128l_ops *ops)
  {
  	struct skcipher_walk walk;
@@ -81,10 +82,10 @@ index a210e779b911..275a8616d71b 100644
  }
  
 diff --git a/crypto/aegis256.c b/crypto/aegis256.c
-index 49882a28e93e..ecd6b7f34a2d 100644
+index a489d741d33a..e5b7e93b57c6 100644
 --- a/crypto/aegis256.c
 +++ b/crypto/aegis256.c
-@@ -299,19 +299,19 @@ static void crypto_aegis256_process_crypt(struct aegis_state *state,
+@@ -303,19 +303,19 @@ static void crypto_aegis256_process_crypt(struct aegis_state *state,
  					  const struct aegis256_ops *ops)
  {
  	struct skcipher_walk walk;

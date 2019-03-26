@@ -1,4 +1,4 @@
-From 2b6e492467c78183bb629bb0a100ea3509b615a5 Mon Sep 17 00:00:00 2001
+From b3e052b1e6562a59e8c0cda65438953ba21ecf80 Mon Sep 17 00:00:00 2001
 From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Date: Wed, 23 Jan 2019 17:44:16 +0300
 Subject: [PATCH] device property: Fix the length used in
@@ -21,9 +21,10 @@ Cc: 4.5+ <stable@vger.kernel.org> # 4.5+
 Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/property.h b/include/linux/property.h
-index 3789ec755fb6..65d3420dd5d1 100644
+index ac8a1ebc4c1b..1a12364050d8 100644
 --- a/include/linux/property.h
 +++ b/include/linux/property.h
 @@ -258,7 +258,7 @@ struct property_entry {

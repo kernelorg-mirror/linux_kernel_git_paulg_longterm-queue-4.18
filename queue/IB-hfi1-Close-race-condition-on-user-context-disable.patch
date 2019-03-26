@@ -1,4 +1,4 @@
-From bc5add09764c123f58942a37c8335247e683d234 Mon Sep 17 00:00:00 2001
+From 07c53ea8ce8c2d1cb9d7ed1cdfe46001481e8b45 Mon Sep 17 00:00:00 2001
 From: "Michael J. Ruhl" <michael.j.ruhl@intel.com>
 Date: Tue, 26 Feb 2019 08:45:35 -0800
 Subject: [PATCH] IB/hfi1: Close race condition on user context disable and
@@ -78,12 +78,13 @@ Reviewed-by: Mike Marciniszyn <mike.marciniszyn@intel.com>
 Signed-off-by: Michael J. Ruhl <michael.j.ruhl@intel.com>
 Signed-off-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/hfi1/hfi.h b/drivers/infiniband/hw/hfi1/hfi.h
-index 6582184cc985..048b5d73ba39 100644
+index 0c7614d5b228..f23963f5e236 100644
 --- a/drivers/infiniband/hw/hfi1/hfi.h
 +++ b/drivers/infiniband/hw/hfi1/hfi.h
-@@ -1455,7 +1455,7 @@ void hfi1_init_pportdata(struct pci_dev *pdev, struct hfi1_pportdata *ppd,
+@@ -1444,7 +1444,7 @@ void hfi1_init_pportdata(struct pci_dev *pdev, struct hfi1_pportdata *ppd,
  			 struct hfi1_devdata *dd, u8 hw_pidx, u8 port);
  void hfi1_free_ctxtdata(struct hfi1_devdata *dd, struct hfi1_ctxtdata *rcd);
  int hfi1_rcd_put(struct hfi1_ctxtdata *rcd);
@@ -93,10 +94,10 @@ index 6582184cc985..048b5d73ba39 100644
  						 u16 ctxt);
  struct hfi1_ctxtdata *hfi1_rcd_get_by_index(struct hfi1_devdata *dd, u16 ctxt);
 diff --git a/drivers/infiniband/hw/hfi1/init.c b/drivers/infiniband/hw/hfi1/init.c
-index 7841a0ad7cb6..2cc516439fde 100644
+index f110842b91f5..e4d9e4505f04 100644
 --- a/drivers/infiniband/hw/hfi1/init.c
 +++ b/drivers/infiniband/hw/hfi1/init.c
-@@ -214,12 +214,12 @@ static void hfi1_rcd_free(struct kref *kref)
+@@ -213,12 +213,12 @@ static void hfi1_rcd_free(struct kref *kref)
  	struct hfi1_ctxtdata *rcd =
  		container_of(kref, struct hfi1_ctxtdata, kref);
  
@@ -111,7 +112,7 @@ index 7841a0ad7cb6..2cc516439fde 100644
  	kfree(rcd);
  }
  
-@@ -242,10 +242,13 @@ int hfi1_rcd_put(struct hfi1_ctxtdata *rcd)
+@@ -241,10 +241,13 @@ int hfi1_rcd_put(struct hfi1_ctxtdata *rcd)
   * @rcd: pointer to an initialized rcd data structure
   *
   * Use this to get a reference after the init.
@@ -127,7 +128,7 @@ index 7841a0ad7cb6..2cc516439fde 100644
  }
  
  /**
-@@ -325,7 +328,8 @@ struct hfi1_ctxtdata *hfi1_rcd_get_by_index(struct hfi1_devdata *dd, u16 ctxt)
+@@ -324,7 +327,8 @@ struct hfi1_ctxtdata *hfi1_rcd_get_by_index(struct hfi1_devdata *dd, u16 ctxt)
  	spin_lock_irqsave(&dd->uctxt_lock, flags);
  	if (dd->rcd[ctxt]) {
  		rcd = dd->rcd[ctxt];

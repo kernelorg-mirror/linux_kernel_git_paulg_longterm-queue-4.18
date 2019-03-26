@@ -1,4 +1,4 @@
-From 77568e535af7c4f97eaef1e555bf0af83772456c Mon Sep 17 00:00:00 2001
+From a3b38f123fe4d1cb4dbcd0e8656af7c010a2ed81 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 31 Jan 2019 23:51:41 -0800
 Subject: [PATCH] crypto: ahash - fix another early termination in hash walk
@@ -18,9 +18,10 @@ Fixes: 900a081f6912 ("crypto: ahash - Fix early termination in hash walk")
 Cc: stable@vger.kernel.org
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/ahash.c b/crypto/ahash.c
-index ca0d3e281fef..81e2767e2164 100644
+index a64c143165b1..fc8402093525 100644
 --- a/crypto/ahash.c
 +++ b/crypto/ahash.c
 @@ -86,17 +86,17 @@ static int hash_walk_new_entry(struct crypto_hash_walk *walk)

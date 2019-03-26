@@ -1,4 +1,4 @@
-From 6db2983cd8064808141ccefd75218f5b4345ffae Mon Sep 17 00:00:00 2001
+From 27e8a208ccb176a7ff723bb659490624e00cfb6b Mon Sep 17 00:00:00 2001
 From: Eugene Loh <eugene.loh@oracle.com>
 Date: Thu, 17 Jan 2019 14:46:00 -0800
 Subject: [PATCH] kallsyms: Handle too long symbols in kallsyms.c
@@ -12,12 +12,13 @@ Fixes: f3462aa952cf ("Kbuild: Handle longer symbols in kallsyms.c")
 Signed-off-by: Eugene Loh <eugene.loh@oracle.com>
 Acked-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/kallsyms.c b/scripts/kallsyms.c
-index 77cebad0474e..f75e7bda4889 100644
+index a9186a98a37d..0c9c54b57515 100644
 --- a/scripts/kallsyms.c
 +++ b/scripts/kallsyms.c
-@@ -118,8 +118,8 @@ static int read_symbol(FILE *in, struct sym_entry *s)
+@@ -120,8 +120,8 @@ static int read_symbol(FILE *in, struct sym_entry *s)
  			fprintf(stderr, "Read error or end of file.\n");
  		return -1;
  	}

@@ -1,4 +1,4 @@
-From 156a67a9065e3339be85f811d1b13b920e50d73b Mon Sep 17 00:00:00 2001
+From 0721d2a573a2e8739e4ab736becd2f5059bfbc11 Mon Sep 17 00:00:00 2001
 From: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
 Date: Mon, 28 Jan 2019 09:45:01 -0800
 Subject: [PATCH] ixgbe: fix older devices that do not support
@@ -14,12 +14,13 @@ only X550 devices.
 
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
 Tested-by: Andrew Bowers <andrewx.bowers@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-index daff8183534b..3cbb7e0324fd 100644
+index 56b31e903cc1..505a4c938a45 100644
 --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
 +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
-@@ -3953,8 +3953,11 @@ static void ixgbe_setup_mrqc(struct ixgbe_adapter *adapter)
+@@ -3924,8 +3924,11 @@ static void ixgbe_setup_mrqc(struct ixgbe_adapter *adapter)
  			else
  				mrqc = IXGBE_MRQC_VMDQRSS64EN;
  

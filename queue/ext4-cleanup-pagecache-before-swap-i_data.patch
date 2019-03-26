@@ -1,4 +1,4 @@
-From a46c68a318b08f819047843abf349aeee5d10ac2 Mon Sep 17 00:00:00 2001
+From e2b5ce5e6a8f189a8f66090f3286c0f2ac7224d4 Mon Sep 17 00:00:00 2001
 From: yangerkun <yangerkun@huawei.com>
 Date: Mon, 11 Feb 2019 00:05:24 -0500
 Subject: [PATCH] ext4: cleanup pagecache before swap i_data
@@ -15,6 +15,7 @@ space protected by inode lock to avoid new pagecache from buffer read/write.
 Signed-off-by: yangerkun <yangerkun@huawei.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
 index 597e8b617f92..ea05e8d641e9 100644

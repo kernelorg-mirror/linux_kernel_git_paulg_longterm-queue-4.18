@@ -1,4 +1,4 @@
-From fc2d5cfdcfe2ab76b263d91429caa22451123085 Mon Sep 17 00:00:00 2001
+From 906bf0c779a817f8ed3d65cba82d0d43785dc091 Mon Sep 17 00:00:00 2001
 From: Sean Tranchetti <stranche@codeaurora.org>
 Date: Thu, 7 Feb 2019 13:33:21 -0700
 Subject: [PATCH] af_key: unconditionally clone on broadcast
@@ -36,9 +36,10 @@ Kernel panic - not syncing: Fatal exception
 Suggested-by: Eric Dumazet <eric.dumazet@gmail.com>
 Signed-off-by: Sean Tranchetti <stranche@codeaurora.org>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/key/af_key.c b/net/key/af_key.c
-index 637030f43b67..5651c29cb5bd 100644
+index 5e1d2946ffbf..b78260ef0036 100644
 --- a/net/key/af_key.c
 +++ b/net/key/af_key.c
 @@ -196,30 +196,22 @@ static int pfkey_release(struct socket *sock)

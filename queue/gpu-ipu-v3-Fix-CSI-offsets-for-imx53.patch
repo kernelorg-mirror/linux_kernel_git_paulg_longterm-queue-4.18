@@ -1,4 +1,4 @@
-From bb867d219fda7fbaabea3314702474c4eac2b91d Mon Sep 17 00:00:00 2001
+From 08ab29f08d77cdfc3a8fcdcbc3c9d68e7f033f19 Mon Sep 17 00:00:00 2001
 From: Steve Longerbeam <slongerbeam@gmail.com>
 Date: Tue, 16 Oct 2018 17:31:40 -0700
 Subject: [PATCH] gpu: ipu-v3: Fix CSI offsets for imx53
@@ -12,12 +12,13 @@ Fixes: 2ffd48f2e7 ("gpu: ipu-v3: Add Camera Sensor Interface unit")
 
 Signed-off-by: Steve Longerbeam <slongerbeam@gmail.com>
 Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/ipu-v3/ipu-common.c b/drivers/gpu/ipu-v3/ipu-common.c
-index 5b7cdbfe062f..0a7d4395d427 100644
+index a69c6e74f5bc..50c2b75d0874 100644
 --- a/drivers/gpu/ipu-v3/ipu-common.c
 +++ b/drivers/gpu/ipu-v3/ipu-common.c
-@@ -914,8 +914,8 @@ static struct ipu_devtype ipu_type_imx53 = {
+@@ -910,8 +910,8 @@ static struct ipu_devtype ipu_type_imx53 = {
  	.cpmem_ofs = 0x07000000,
  	.srm_ofs = 0x07040000,
  	.tpm_ofs = 0x07060000,

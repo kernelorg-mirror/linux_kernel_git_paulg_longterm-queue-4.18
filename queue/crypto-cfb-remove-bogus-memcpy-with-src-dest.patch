@@ -1,4 +1,4 @@
-From 6c2e322b3621dc8be72e5c86d4fdb587434ba625 Mon Sep 17 00:00:00 2001
+From 6557f28465bc1fb886f46453fa01891ff8a2cf68 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 3 Jan 2019 20:16:11 -0800
 Subject: [PATCH] crypto: cfb - remove bogus memcpy() with src == dest
@@ -22,6 +22,7 @@ Cc: <stable@vger.kernel.org> # v4.17+
 Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/cfb.c b/crypto/cfb.c
 index 183e8a9c3312..4abfe32ff845 100644

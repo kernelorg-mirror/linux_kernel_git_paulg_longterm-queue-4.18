@@ -1,4 +1,4 @@
-From 401592d2e095947344e10ec0623adbcd58934dd4 Mon Sep 17 00:00:00 2001
+From 37672f628c362b91e35817e417b1caec784a571d Mon Sep 17 00:00:00 2001
 From: Roman Penyaev <rpenyaev@suse.de>
 Date: Tue, 5 Mar 2019 15:43:20 -0800
 Subject: [PATCH] mm/vmalloc: fix size check for remap_vmalloc_range_partial()
@@ -65,12 +65,13 @@ Cc: "Luis R. Rodriguez" <mcgrof@kernel.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index cb827624c006..421ae07ffb37 100644
+index cfea25be7754..0a4276cfc277 100644
 --- a/mm/vmalloc.c
 +++ b/mm/vmalloc.c
-@@ -2249,7 +2249,7 @@ int remap_vmalloc_range_partial(struct vm_area_struct *vma, unsigned long uaddr,
+@@ -2248,7 +2248,7 @@ int remap_vmalloc_range_partial(struct vm_area_struct *vma, unsigned long uaddr,
  	if (!(area->flags & VM_USERMAP))
  		return -EINVAL;
  

@@ -1,4 +1,4 @@
-From 43f89877f26671c6309cd87d7364b1a3e66e71cf Mon Sep 17 00:00:00 2001
+From 7c015c79d7458dfea7db8c8432f25183069a921f Mon Sep 17 00:00:00 2001
 From: Dexuan Cui <decui@microsoft.com>
 Date: Wed, 30 Jan 2019 01:23:01 +0000
 Subject: [PATCH] nfit: acpi_nfit_ctl(): Check out_obj->type in the right place
@@ -14,12 +14,13 @@ Fixes: 31eca76ba2fc ("nfit, libnvdimm: limited/whitelisted dimm command marshali
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Dexuan Cui <decui@microsoft.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
-index 95db6a2d0d6b..1598e3a121a6 100644
+index 8ec7c19fe6bb..223e385b5a33 100644
 --- a/drivers/acpi/nfit/core.c
 +++ b/drivers/acpi/nfit/core.c
-@@ -535,6 +535,13 @@ int acpi_nfit_ctl(struct nvdimm_bus_descriptor *nd_desc, struct nvdimm *nvdimm,
+@@ -533,6 +533,13 @@ int acpi_nfit_ctl(struct nvdimm_bus_descriptor *nd_desc, struct nvdimm *nvdimm,
  		return -EINVAL;
  	}
  
@@ -33,7 +34,7 @@ index 95db6a2d0d6b..1598e3a121a6 100644
  	if (call_pkg) {
  		call_pkg->nd_fw_size = out_obj->buffer.length;
  		memcpy(call_pkg->nd_payload + call_pkg->nd_size_in,
-@@ -553,13 +560,6 @@ int acpi_nfit_ctl(struct nvdimm_bus_descriptor *nd_desc, struct nvdimm *nvdimm,
+@@ -551,13 +558,6 @@ int acpi_nfit_ctl(struct nvdimm_bus_descriptor *nd_desc, struct nvdimm *nvdimm,
  		return 0;
  	}
  

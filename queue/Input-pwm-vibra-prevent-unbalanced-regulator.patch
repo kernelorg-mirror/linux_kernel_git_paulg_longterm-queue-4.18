@@ -1,4 +1,4 @@
-From 3ca232df9921f083c3b37ba5fbc76f4d9046268b Mon Sep 17 00:00:00 2001
+From c36c049ef0b0afd548eeed60870fd7a5ff11d3dd Mon Sep 17 00:00:00 2001
 From: Jonathan Bakker <xc-racer2@live.ca>
 Date: Mon, 28 Jan 2019 11:13:01 -0800
 Subject: [PATCH] Input: pwm-vibra - prevent unbalanced regulator
@@ -15,6 +15,7 @@ by using regulator_is_enabled check when starting and stopping device.
 Signed-off-by: Jonathan Bakker <xc-racer2@live.ca>
 Signed-off-by: Paweł Chmiel <pawel.mikolaj.chmiel@gmail.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/misc/pwm-vibra.c b/drivers/input/misc/pwm-vibra.c
 index 55da191ae550..9df87431d7d4 100644

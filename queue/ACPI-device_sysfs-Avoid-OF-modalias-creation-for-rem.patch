@@ -1,4 +1,4 @@
-From f16eb8a4b096514ac06fb25bf599dcc792899b3d Mon Sep 17 00:00:00 2001
+From 386c5e5aa31fafd7445722f003795b8f5971e64c Mon Sep 17 00:00:00 2001
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Date: Mon, 11 Mar 2019 18:41:03 +0200
 Subject: [PATCH] ACPI / device_sysfs: Avoid OF modalias creation for removed
@@ -47,6 +47,7 @@ Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Reviewed-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Cc: 4.1+ <stable@vger.kernel.org> # 4.1+
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/device_sysfs.c b/drivers/acpi/device_sysfs.c
 index 545e91420cde..8940054d6250 100644

@@ -1,4 +1,4 @@
-From 2ea8bab4dd2a9014e723b28091831fa850b82d83 Mon Sep 17 00:00:00 2001
+From 893c34730a9310b8c0a0238a3bc9cb7dee999010 Mon Sep 17 00:00:00 2001
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Date: Sat, 9 Feb 2019 00:39:27 +0100
 Subject: [PATCH] iio: adc: exynos-adc: Fix NULL pointer exception on unbind
@@ -27,12 +27,13 @@ Fixes: 2bb8ad9b44c5 ("iio: exynos-adc: add experimental touchscreen support")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/adc/exynos_adc.c b/drivers/iio/adc/exynos_adc.c
-index fa2d2b5767f3..41da522fc673 100644
+index f10443f92e4c..4be29ed44755 100644
 --- a/drivers/iio/adc/exynos_adc.c
 +++ b/drivers/iio/adc/exynos_adc.c
-@@ -929,7 +929,7 @@ static int exynos_adc_remove(struct platform_device *pdev)
+@@ -915,7 +915,7 @@ static int exynos_adc_remove(struct platform_device *pdev)
  	struct iio_dev *indio_dev = platform_get_drvdata(pdev);
  	struct exynos_adc *info = iio_priv(indio_dev);
  

@@ -1,4 +1,4 @@
-From 36da5ff0bea2dc67298150ead8d8471575c54c7d Mon Sep 17 00:00:00 2001
+From ede4b5bce582f547fa416b17a69129b41f050439 Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Fri, 25 Jan 2019 12:03:55 +0000
 Subject: [PATCH] powerpc/83xx: Also save/restore SPRG4-7 during suspend
@@ -12,6 +12,7 @@ Fixes: 2319f1239592 ("powerpc/mm: e300c2/c3/c4 TLB errata workaround")
 Cc: stable@vger.kernel.org
 Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/platforms/83xx/suspend-asm.S b/arch/powerpc/platforms/83xx/suspend-asm.S
 index 3d1ecd211776..8137f77abad5 100644

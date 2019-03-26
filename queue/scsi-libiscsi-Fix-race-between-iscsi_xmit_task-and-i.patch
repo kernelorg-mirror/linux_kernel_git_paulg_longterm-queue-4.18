@@ -1,4 +1,4 @@
-From 79edd00dc6a96644d76b4a1cb97d94d49e026768 Mon Sep 17 00:00:00 2001
+From b302759001f1db823be31852efd120fd69fb2c5e Mon Sep 17 00:00:00 2001
 From: Anoob Soman <anoob.soman@citrix.com>
 Date: Wed, 13 Feb 2019 13:21:39 +0800
 Subject: [PATCH] scsi: libiscsi: Fix race between iscsi_xmit_task and
@@ -82,12 +82,13 @@ Signed-off-by: Anoob Soman <anoob.soman@citrix.com>
 Signed-off-by: Bob Liu <bob.liu@oracle.com>
 Acked-by: Lee Duncan <lduncan@suse.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/libiscsi.c b/drivers/scsi/libiscsi.c
-index b8d325ce8754..120fc520f27a 100644
+index e0011e3a6c1e..1dd22b9ad9a7 100644
 --- a/drivers/scsi/libiscsi.c
 +++ b/drivers/scsi/libiscsi.c
-@@ -1459,7 +1459,13 @@ static int iscsi_xmit_task(struct iscsi_conn *conn)
+@@ -1449,7 +1449,13 @@ static int iscsi_xmit_task(struct iscsi_conn *conn)
  	if (test_bit(ISCSI_SUSPEND_BIT, &conn->suspend_tx))
  		return -ENODATA;
  

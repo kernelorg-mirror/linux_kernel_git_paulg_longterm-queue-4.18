@@ -1,4 +1,4 @@
-From 09db51241118aeb06e1c8cd393b45879ce099b36 Mon Sep 17 00:00:00 2001
+From 763c297319fa28ee86523487e1bcd607150d96aa Mon Sep 17 00:00:00 2001
 From: Martin Willi <martin@strongswan.org>
 Date: Mon, 28 Jan 2019 09:35:35 +0100
 Subject: [PATCH] esp: Skip TX bytes accounting when sending from a request
@@ -39,12 +39,13 @@ Fixes: cac2661c53f3 ("esp4: Avoid skb_cow_data whenever possible")
 Fixes: 03e2a30f6a27 ("esp6: Avoid skb_cow_data whenever possible")
 Signed-off-by: Martin Willi <martin@strongswan.org>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
-index 5459f41fc26f..10e809b296ec 100644
+index 97689012b357..12a43a5369a5 100644
 --- a/net/ipv4/esp4.c
 +++ b/net/ipv4/esp4.c
-@@ -328,7 +328,7 @@ int esp_output_head(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *
+@@ -325,7 +325,7 @@ int esp_output_head(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *
  			skb->len += tailen;
  			skb->data_len += tailen;
  			skb->truesize += tailen;
@@ -54,10 +55,10 @@ index 5459f41fc26f..10e809b296ec 100644
  
  			goto out;
 diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
-index 5afe9f83374d..239d4a65ad6e 100644
+index 88a7579c23bd..a7d996148eed 100644
 --- a/net/ipv6/esp6.c
 +++ b/net/ipv6/esp6.c
-@@ -296,7 +296,7 @@ int esp6_output_head(struct xfrm_state *x, struct sk_buff *skb, struct esp_info
+@@ -293,7 +293,7 @@ int esp6_output_head(struct xfrm_state *x, struct sk_buff *skb, struct esp_info
  			skb->len += tailen;
  			skb->data_len += tailen;
  			skb->truesize += tailen;

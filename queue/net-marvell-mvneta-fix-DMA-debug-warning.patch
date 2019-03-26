@@ -1,4 +1,4 @@
-From a8fef9ba58c9966ddb1fec916d8d8137c9d8bc89 Mon Sep 17 00:00:00 2001
+From b7c159b6b93adee09800cf1a4511667f67768a9f Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Fri, 15 Feb 2019 13:55:47 +0000
 Subject: [PATCH] net: marvell: mvneta: fix DMA debug warning
@@ -35,12 +35,13 @@ buffer.  Fix this.
 
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/marvell/mvneta.c b/drivers/net/ethernet/marvell/mvneta.c
-index 9d4568eb2297..8433fb9c3eee 100644
+index b4253d0e056b..aa3a765a494b 100644
 --- a/drivers/net/ethernet/marvell/mvneta.c
 +++ b/drivers/net/ethernet/marvell/mvneta.c
-@@ -2146,7 +2146,7 @@ err_drop_frame:
+@@ -2075,7 +2075,7 @@ static int mvneta_rx_hwbm(struct napi_struct *napi,
  			if (unlikely(!skb))
  				goto err_drop_frame_ret_pool;
  

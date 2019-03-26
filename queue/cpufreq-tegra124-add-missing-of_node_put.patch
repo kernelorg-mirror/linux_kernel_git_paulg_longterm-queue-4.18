@@ -1,4 +1,4 @@
-From 446fae2bb5395f3028d8e3aae1508737e5a72ea1 Mon Sep 17 00:00:00 2001
+From 8f59bcd038f89b6cd07e515a7aa90cee4d961ce3 Mon Sep 17 00:00:00 2001
 From: Yangtao Li <tiny.windzz@gmail.com>
 Date: Mon, 4 Feb 2019 02:48:54 -0500
 Subject: [PATCH] cpufreq: tegra124: add missing of_node_put()
@@ -14,6 +14,7 @@ Cc: <stable@vger.kernel.org> # 4.4+
 Signed-off-by: Yangtao Li <tiny.windzz@gmail.com>
 Acked-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/cpufreq/tegra124-cpufreq.c b/drivers/cpufreq/tegra124-cpufreq.c
 index 43530254201a..4bb154f6c54c 100644

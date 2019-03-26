@@ -1,4 +1,4 @@
-From 7abab1605139bc41442864c18f9573440f7ca105 Mon Sep 17 00:00:00 2001
+From 23e5edc378d6d1c11f7afbdf21587bbe58acb8a8 Mon Sep 17 00:00:00 2001
 From: Anssi Hannula <anssi.hannula@bitwise.fi>
 Date: Fri, 15 Feb 2019 18:45:08 +0200
 Subject: [PATCH] serial: uartps: Fix stuck ISR if RX disabled with non-empty
@@ -31,12 +31,13 @@ Fixes: 61ec9016988f ("tty/serial: add support for Xilinx PS UART")
 Signed-off-by: Anssi Hannula <anssi.hannula@bitwise.fi>
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/xilinx_uartps.c b/drivers/tty/serial/xilinx_uartps.c
-index 094f2958cb2b..ee9f18c52d29 100644
+index c5dca2a39767..4e7f6f8daa2a 100644
 --- a/drivers/tty/serial/xilinx_uartps.c
 +++ b/drivers/tty/serial/xilinx_uartps.c
-@@ -364,7 +364,13 @@ static irqreturn_t cdns_uart_isr(int irq, void *dev_id)
+@@ -361,7 +361,13 @@ static irqreturn_t cdns_uart_isr(int irq, void *dev_id)
  		cdns_uart_handle_tx(dev_id);
  		isrstatus &= ~CDNS_UART_IXR_TXEMPTY;
  	}

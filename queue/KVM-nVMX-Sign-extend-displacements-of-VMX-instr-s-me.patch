@@ -1,4 +1,4 @@
-From de1878940684c292b3837edd3ff7e13159d4c2e6 Mon Sep 17 00:00:00 2001
+From 6570956bb4f851a2b29d06e1f4454ea01df6f8fe Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Wed, 23 Jan 2019 14:39:23 -0800
 Subject: [PATCH] KVM: nVMX: Sign extend displacements of VMX instr's mem
@@ -49,6 +49,7 @@ Fixes: f9eb4af67c9d ("KVM: nVMX: VMX instructions: add checks for #GP/#SS except
 Cc: stable@vger.kernel.org
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
 index b25538e333da..c1cac304121b 100644

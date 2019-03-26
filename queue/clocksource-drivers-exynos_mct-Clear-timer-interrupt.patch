@@ -1,4 +1,4 @@
-From d2f276c8d3c224d5b493c42b6cf006ae4e64fb1c Mon Sep 17 00:00:00 2001
+From 866e09d172b8c5f202684c5da5cf913f13b79536 Mon Sep 17 00:00:00 2001
 From: Stuart Menefy <stuart.menefy@mathembedded.com>
 Date: Sun, 10 Feb 2019 22:51:14 +0000
 Subject: [PATCH] clocksource/drivers/exynos_mct: Clear timer interrupt when
@@ -17,6 +17,7 @@ Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
 Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Cc: <stable@vger.kernel.org> # v4.3+
 Signed-off-by: Daniel Lezcano <daniel.lezcano@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clocksource/exynos_mct.c b/drivers/clocksource/exynos_mct.c
 index 1e325f89d408..d55c30f6981d 100644

@@ -1,4 +1,4 @@
-From eaf46edf6ea89675bd36245369c8de5063a0272c Mon Sep 17 00:00:00 2001
+From 7b72956344ca3823e742dc5f578b188fb7a3a768 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Thu, 24 Jan 2019 17:33:45 +0100
 Subject: [PATCH] crypto: arm64/aes-ccm - fix logical bug in AAD MAC handling
@@ -19,6 +19,7 @@ Fixes: a3fd82105b9d1 ("arm64/crypto: AES in CCM mode using ARMv8 Crypto ...")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/crypto/aes-ce-ccm-core.S b/arch/arm64/crypto/aes-ce-ccm-core.S
 index e3a375c4cb83..1b151442dac1 100644

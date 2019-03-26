@@ -1,4 +1,4 @@
-From 48c7390b2f66701e0f02e5e21ff39a1757443a14 Mon Sep 17 00:00:00 2001
+From 0fa02b0962fac1583c91a8b68cf24741ffc29ef8 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Wed, 23 Jan 2019 14:39:25 -0800
 Subject: [PATCH] KVM: nVMX: Ignore limit checks on VMX instructions using flat
@@ -24,6 +24,7 @@ Fixes: f9eb4af67c9d ("KVM: nVMX: VMX instructions: add checks for #GP/#SS except
 Cc: stable@vger.kernel.org
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
 index 31ff122d98af..188b925d57fd 100644

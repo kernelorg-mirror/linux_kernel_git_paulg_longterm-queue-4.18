@@ -1,4 +1,4 @@
-From 5a99d99e3310a565b0cf63f785b347be9ee0da45 Mon Sep 17 00:00:00 2001
+From f0207a43da1c3e4db249a65565845685610db30a Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Wed, 6 Feb 2019 12:39:44 +0200
 Subject: [PATCH] perf intel-pt: Fix overlap calculation for padding
@@ -13,9 +13,10 @@ Cc: Jiri Olsa <jolsa@redhat.com>
 Cc: stable@vger.kernel.org
 Link: http://lkml.kernel.org/r/20190206103947.15750-3-adrian.hunter@intel.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c b/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c
-index 4503f3ca45ab..ecd25cdc1d3e 100644
+index 2a385cf68b73..f3db68abbd9a 100644
 --- a/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c
 +++ b/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c
 @@ -26,6 +26,7 @@
@@ -26,7 +27,7 @@ index 4503f3ca45ab..ecd25cdc1d3e 100644
  
  #include "intel-pt-insn-decoder.h"
  #include "intel-pt-pkt-decoder.h"
-@@ -2575,6 +2576,34 @@ static int intel_pt_tsc_cmp(uint64_t tsc1, uint64_t tsc2)
+@@ -2558,6 +2559,34 @@ static int intel_pt_tsc_cmp(uint64_t tsc1, uint64_t tsc2)
  	}
  }
  
@@ -61,7 +62,7 @@ index 4503f3ca45ab..ecd25cdc1d3e 100644
  /**
   * intel_pt_find_overlap_tsc - determine start of non-overlapped trace data
   *                             using TSC.
-@@ -2625,8 +2654,11 @@ static unsigned char *intel_pt_find_overlap_tsc(unsigned char *buf_a,
+@@ -2608,8 +2637,11 @@ static unsigned char *intel_pt_find_overlap_tsc(unsigned char *buf_a,
  
  			/* Same TSC, so buffers are consecutive */
  			if (!cmp && rem_b >= rem_a) {
@@ -74,7 +75,7 @@ index 4503f3ca45ab..ecd25cdc1d3e 100644
  			}
  			if (cmp < 0)
  				return buf_b; /* tsc_a < tsc_b => no overlap */
-@@ -2689,7 +2721,7 @@ unsigned char *intel_pt_find_overlap(unsigned char *buf_a, size_t len_a,
+@@ -2672,7 +2704,7 @@ unsigned char *intel_pt_find_overlap(unsigned char *buf_a, size_t len_a,
  		found = memmem(buf_a, len_a, buf_b, len_a);
  		if (found) {
  			*consecutive = true;

@@ -1,4 +1,4 @@
-From 6614d7c9cf4175733f47ba52d8a1569dfcf2a035 Mon Sep 17 00:00:00 2001
+From 41d7b5d1dde1da4c6899ea6025c2fafd2095caf1 Mon Sep 17 00:00:00 2001
 From: zhongjiang <zhongjiang@huawei.com>
 Date: Tue, 5 Mar 2019 15:41:16 -0800
 Subject: [PATCH] mm: hwpoison: fix thp split handing in
@@ -39,6 +39,7 @@ Cc: Andrea Arcangeli <aarcange@redhat.com>
 Cc: <stable@vger.kernel.org>	[4.5+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/memory-failure.c b/mm/memory-failure.c
 index 03763b2fb1d9..74350ff33e8b 100644

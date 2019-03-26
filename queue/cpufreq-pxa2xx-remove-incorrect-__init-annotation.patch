@@ -1,4 +1,4 @@
-From 9505b98ccddc454008ca7efff90044e3e857c827 Mon Sep 17 00:00:00 2001
+From f6041b9c0a90459f2fed3cd02d37ec84b7036712 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Thu, 7 Mar 2019 11:22:41 +0100
 Subject: [PATCH] cpufreq: pxa2xx: remove incorrect __init annotation
@@ -23,6 +23,7 @@ Reviewed-by: Nathan Chancellor <natechancellor@gmail.com>
 Acked-by: Robert Jarzmik <robert.jarzmik@free.fr>
 Cc: All applicable <stable@vger.kernel.org>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/cpufreq/pxa2xx-cpufreq.c b/drivers/cpufreq/pxa2xx-cpufreq.c
 index 46254e583982..74e0e0c20c46 100644

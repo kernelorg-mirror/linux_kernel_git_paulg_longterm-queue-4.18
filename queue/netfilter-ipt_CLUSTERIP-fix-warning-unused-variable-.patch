@@ -1,4 +1,4 @@
-From 206b8cc514d7ff2b79dd2d5ad939adc7c493f07a Mon Sep 17 00:00:00 2001
+From 007eb2c0db316f155af596685042dd6822d85c9d Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Wed, 23 Jan 2019 12:48:11 +0100
 Subject: [PATCH] netfilter: ipt_CLUSTERIP: fix warning unused variable cn
@@ -20,9 +20,10 @@ Rework so the variable 'cn' is declared inside "#ifdef CONFIG_PROC_FS".
 Fixes: b12f7bad5ad3 ("netfilter: ipt_CLUSTERIP: remove wrong WARN_ON_ONCE in netns exit routine")
 Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/netfilter/ipt_CLUSTERIP.c b/net/ipv4/netfilter/ipt_CLUSTERIP.c
-index b61977db9b7f..2a909e5f9ba0 100644
+index 3cd237b42f44..2fa196325988 100644
 --- a/net/ipv4/netfilter/ipt_CLUSTERIP.c
 +++ b/net/ipv4/netfilter/ipt_CLUSTERIP.c
 @@ -846,9 +846,9 @@ static int clusterip_net_init(struct net *net)

@@ -1,4 +1,4 @@
-From 0a831cec86d8ceb6e9dc4dea20b276a3acba6984 Mon Sep 17 00:00:00 2001
+From d64d08de471e12d35de12cccff36c263708a189b Mon Sep 17 00:00:00 2001
 From: Pankaj Gupta <pankaj.gupta@nxp.com>
 Date: Fri, 1 Feb 2019 07:18:20 +0000
 Subject: [PATCH] crypto: caam - fixed handling of sg list
@@ -15,6 +15,7 @@ Signed-off-by: Pankaj Gupta <pankaj.gupta@nxp.com>
 Signed-off-by: Arun Pathak <arun.pathak@nxp.com>
 Reviewed-by: Horia Geanta <horia.geanta@nxp.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/caam/caamalg.c b/drivers/crypto/caam/caamalg.c
 index ec40f991e6c6..9bc54c3c2cb9 100644

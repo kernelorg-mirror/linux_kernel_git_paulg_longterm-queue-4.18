@@ -1,4 +1,4 @@
-From ca22f32a6296cbfa29de56328c8505560a18cfa8 Mon Sep 17 00:00:00 2001
+From 25545f8ef76e1f35ca72be0124d97dfaed2fc5e9 Mon Sep 17 00:00:00 2001
 From: Tvrtko Ursulin <tvrtko.ursulin@intel.com>
 Date: Tue, 5 Mar 2019 11:04:08 +0000
 Subject: [PATCH] drm/i915: Relax mmap VMA check
@@ -26,12 +26,13 @@ Reviewed-by: Chris Wilson <chris@chris-wilson.co.uk>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190305110409.28633-1-tvrtko.ursulin@linux.intel.com
 (cherry picked from commit a90e1948efb648f567444f87f3c19b2a0787affd)
 Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/i915_gem.c b/drivers/gpu/drm/i915/i915_gem.c
-index 6728ea5c71d4..30d516e975c6 100644
+index 05f292f9e402..c91c162714cc 100644
 --- a/drivers/gpu/drm/i915/i915_gem.c
 +++ b/drivers/gpu/drm/i915/i915_gem.c
-@@ -1688,7 +1688,8 @@ __vma_matches(struct vm_area_struct *vma, struct file *filp,
+@@ -1814,7 +1814,8 @@ __vma_matches(struct vm_area_struct *vma, struct file *filp,
  	if (vma->vm_file != filp)
  		return false;
  

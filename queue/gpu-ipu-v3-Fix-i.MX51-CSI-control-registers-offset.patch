@@ -1,4 +1,4 @@
-From 2c0408dd0d8906b26fe8023889af7adf5e68b2c2 Mon Sep 17 00:00:00 2001
+From 5cb69a3d9090ba481f51e4982d315d508627e602 Mon Sep 17 00:00:00 2001
 From: Alexander Shiyan <shc_work@mail.ru>
 Date: Thu, 20 Dec 2018 11:06:38 +0300
 Subject: [PATCH] gpu: ipu-v3: Fix i.MX51 CSI control registers offset
@@ -13,12 +13,13 @@ Fixes: 2ffd48f2e7 ("gpu: ipu-v3: Add Camera Sensor Interface unit")
 
 Signed-off-by: Alexander Shiyan <shc_work@mail.ru>
 Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/ipu-v3/ipu-common.c b/drivers/gpu/ipu-v3/ipu-common.c
-index 474b00e19697..5b7cdbfe062f 100644
+index c73bd003f845..a69c6e74f5bc 100644
 --- a/drivers/gpu/ipu-v3/ipu-common.c
 +++ b/drivers/gpu/ipu-v3/ipu-common.c
-@@ -898,8 +898,8 @@ static struct ipu_devtype ipu_type_imx51 = {
+@@ -894,8 +894,8 @@ static struct ipu_devtype ipu_type_imx51 = {
  	.cpmem_ofs = 0x1f000000,
  	.srm_ofs = 0x1f040000,
  	.tpm_ofs = 0x1f060000,

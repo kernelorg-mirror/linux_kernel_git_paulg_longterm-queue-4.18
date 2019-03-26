@@ -1,4 +1,4 @@
-From 6321aa197547da397753757bd84c6ce64b3e3d89 Mon Sep 17 00:00:00 2001
+From 22d08673ded2b47947be9b4fdc96f9efca2b0c49 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Tue, 19 Feb 2019 22:53:50 +0100
 Subject: [PATCH] phonet: fix building with clang
@@ -24,6 +24,7 @@ makes it a little uglier.
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Acked-by: Rémi Denis-Courmont <remi@remlab.net>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/phonet/pep.h b/include/net/phonet/pep.h
 index b669fe6dbc3b..98f31c7ea23d 100644

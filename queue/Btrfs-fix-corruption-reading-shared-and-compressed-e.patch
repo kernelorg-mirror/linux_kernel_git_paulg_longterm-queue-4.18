@@ -1,4 +1,4 @@
-From 8e928218780e2f1cf2f5891c7575e8f0b284fcce Mon Sep 17 00:00:00 2001
+From 884b755f96b40ffff54824492f70d429892ab8f0 Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Thu, 14 Feb 2019 15:17:20 +0000
 Subject: [PATCH] Btrfs: fix corruption reading shared and compressed extents
@@ -93,12 +93,13 @@ Cc: stable@vger.kernel.org # 4.3+
 Tested-by: Zygo Blaxell <ce3g8jdj@umail.furryterror.org>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-index ca259c75bbcd..b20700ad8752 100644
+index aab9816989e5..2ba79350d7bd 100644
 --- a/fs/btrfs/extent_io.c
 +++ b/fs/btrfs/extent_io.c
-@@ -2992,11 +2992,11 @@ static int __do_readpage(struct extent_io_tree *tree,
+@@ -3016,11 +3016,11 @@ static int __do_readpage(struct extent_io_tree *tree,
  		 */
  		if (test_bit(EXTENT_FLAG_COMPRESSED, &em->flags) &&
  		    prev_em_start && *prev_em_start != (u64)-1 &&

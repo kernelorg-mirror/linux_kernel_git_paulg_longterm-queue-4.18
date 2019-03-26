@@ -1,4 +1,4 @@
-From 28713169d879b67be2ef2f84dcf54905de238294 Mon Sep 17 00:00:00 2001
+From a648928eca5594a45bc6c4732da60c02d6d0b928 Mon Sep 17 00:00:00 2001
 From: Finn Thain <fthain@telegraphics.com.au>
 Date: Wed, 16 Jan 2019 16:23:24 +1100
 Subject: [PATCH] m68k: Add -ffreestanding to CFLAGS
@@ -31,9 +31,10 @@ Cc: stable@vger.kernel.org
 Reference: https://marc.info/?l=linux-m68k&m=154514816222244&w=2
 Signed-off-by: Finn Thain <fthain@telegraphics.com.au>
 Signed-off-by: Geert Uytterhoeven <geert@linux-m68k.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/m68k/Makefile b/arch/m68k/Makefile
-index f00ca53f8c14..482513b9af2c 100644
+index f0dd9fc84002..a229d28e14cc 100644
 --- a/arch/m68k/Makefile
 +++ b/arch/m68k/Makefile
 @@ -58,7 +58,10 @@ cpuflags-$(CONFIG_M5206e)	:= $(call cc-option,-mcpu=5206e,-m5200)

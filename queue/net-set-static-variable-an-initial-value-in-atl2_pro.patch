@@ -1,4 +1,4 @@
-From 4593403fa516a5a4cffe6883c5062d60932cbfbe Mon Sep 17 00:00:00 2001
+From 1542540025b41ab717d9ad117c887cfaddd13348 Mon Sep 17 00:00:00 2001
 From: Mao Wenan <maowenan@huawei.com>
 Date: Fri, 22 Feb 2019 14:57:23 +0800
 Subject: [PATCH] net: set static variable an initial value in atl2_probe()
@@ -11,6 +11,7 @@ so next behavior is not our expect.
 
 Signed-off-by: Mao Wenan <maowenan@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/atheros/atlx/atl2.c b/drivers/net/ethernet/atheros/atlx/atl2.c
 index bb41becb6609..31ff1e0d1baa 100644

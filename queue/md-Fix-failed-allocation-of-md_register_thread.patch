@@ -1,4 +1,4 @@
-From e406f12dde1a8375d77ea02d91f313fb1a9c6aec Mon Sep 17 00:00:00 2001
+From 490bc226a08c47b36654e9a9742da8526d1fb525 Mon Sep 17 00:00:00 2001
 From: Aditya Pakki <pakki001@umn.edu>
 Date: Mon, 4 Mar 2019 16:48:54 -0600
 Subject: [PATCH] md: Fix failed allocation of md_register_thread
@@ -16,12 +16,13 @@ Cc: stable@vger.kernel.org # v3.16+
 Acked-by: Guoqing Jiang <gqjiang@suse.com>
 Signed-off-by: Aditya Pakki <pakki001@umn.edu>
 Signed-off-by: Song Liu <songliubraving@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index ecef42bfe19d..3b6880dd648d 100644
+index a248b8e8f6f3..ef4028fe7ef4 100644
 --- a/drivers/md/raid10.c
 +++ b/drivers/md/raid10.c
-@@ -3939,6 +3939,8 @@ static int raid10_run(struct mddev *mddev)
+@@ -3960,6 +3960,8 @@ static int raid10_run(struct mddev *mddev)
  		set_bit(MD_RECOVERY_RUNNING, &mddev->recovery);
  		mddev->sync_thread = md_register_thread(md_do_sync, mddev,
  							"reshape");
@@ -31,10 +32,10 @@ index ecef42bfe19d..3b6880dd648d 100644
  
  	return 0;
 diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 09562d7cc080..992fd08437d8 100644
+index b448244623d8..4bb2fc1a0f25 100644
 --- a/drivers/md/raid5.c
 +++ b/drivers/md/raid5.c
-@@ -7403,6 +7403,8 @@ static int raid5_run(struct mddev *mddev)
+@@ -7392,6 +7392,8 @@ static int raid5_run(struct mddev *mddev)
  		set_bit(MD_RECOVERY_RUNNING, &mddev->recovery);
  		mddev->sync_thread = md_register_thread(md_do_sync, mddev,
  							"reshape");

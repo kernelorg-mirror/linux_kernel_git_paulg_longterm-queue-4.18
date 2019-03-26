@@ -1,4 +1,4 @@
-From 94803aef3533676194c772383472636c453e3147 Mon Sep 17 00:00:00 2001
+From f7ee1fc6ed0a487a39c8e85ed281ec102b898e92 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Pawe=C5=82=20Chmiel?= <pawel.mikolaj.chmiel@gmail.com>
 Date: Mon, 28 Jan 2019 11:13:34 -0800
 Subject: [PATCH] Input: pwm-vibra - stop regulator after disabling pwm, not
@@ -17,6 +17,7 @@ Previously order was the same as in start.
 
 Signed-off-by: Paweł Chmiel <pawel.mikolaj.chmiel@gmail.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/misc/pwm-vibra.c b/drivers/input/misc/pwm-vibra.c
 index 9df87431d7d4..dbb6d9e1b947 100644

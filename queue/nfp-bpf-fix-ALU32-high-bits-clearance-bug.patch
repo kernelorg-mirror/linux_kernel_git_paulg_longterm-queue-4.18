@@ -1,4 +1,4 @@
-From ed0fd599e0e6fdcdd82abaa852d9011842492e71 Mon Sep 17 00:00:00 2001
+From 601f26084b9d7247ea94c458a5229fad0c7a03b7 Mon Sep 17 00:00:00 2001
 From: Jiong Wang <jiong.wang@netronome.com>
 Date: Fri, 22 Feb 2019 22:36:04 +0000
 Subject: [PATCH] nfp: bpf: fix ALU32 high bits clearance bug
@@ -20,6 +20,7 @@ Fixes: cd7df56ed3e6 ("nfp: add BPF to NFP code translator")
 Reviewed-by: Jakub Kicinski <jakub.kicinski@netronome.com>
 Signed-off-by: Jiong Wang <jiong.wang@netronome.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/netronome/nfp/bpf/jit.c b/drivers/net/ethernet/netronome/nfp/bpf/jit.c
 index cbb43aa570fd..6857a8c566ac 100644

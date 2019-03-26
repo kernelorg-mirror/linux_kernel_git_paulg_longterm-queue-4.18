@@ -1,4 +1,4 @@
-From fa3ed4d981b1fc19acdd07fcb152a4bd3706892b Mon Sep 17 00:00:00 2001
+From ff0af3ab75190cd73aa9e6e447fe5582941baa08 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Wed, 13 Feb 2019 09:01:13 -0800
 Subject: [PATCH] nfit/ars: Attempt short-ARS even in the no_init_ars case
@@ -13,12 +13,13 @@ Cc: <stable@vger.kernel.org>
 Reported-by: Erwin Tsaur <erwin.tsaur@oracle.com>
 Reviewed-by: Toshi Kani <toshi.kani@hpe.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
-index 3d681a92ff7f..934be96dc149 100644
+index 1a43c77ecfd7..e206e262bef4 100644
 --- a/drivers/acpi/nfit/core.c
 +++ b/drivers/acpi/nfit/core.c
-@@ -3004,11 +3004,12 @@ static int ars_register(struct acpi_nfit_desc *acpi_desc,
+@@ -2882,11 +2882,12 @@ static int ars_register(struct acpi_nfit_desc *acpi_desc,
  {
  	int rc;
  

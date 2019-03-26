@@ -1,4 +1,4 @@
-From 86a86804e4f18fc3880541b3d5a07f4df0fe29cb Mon Sep 17 00:00:00 2001
+From a9907c8452255000ffe7130b6c5f7ac614c12488 Mon Sep 17 00:00:00 2001
 From: Martin Schwidefsky <schwidefsky@de.ibm.com>
 Date: Mon, 18 Feb 2019 18:10:08 +0100
 Subject: [PATCH] s390/setup: fix boot crash for machine without EDAT-1
@@ -18,12 +18,13 @@ Reported-by: Guenter Roeck <linux@roeck-us.net>
 Tested-by: Cornelia Huck <cohuck@redhat.com>
 Fixes: 94f85ed3e2f8 ("s390/setup: fix early warning messages")
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kernel/setup.c b/arch/s390/kernel/setup.c
-index e89659f46401..4e91dc172024 100644
+index c3c559156c0b..84e7e65465a1 100644
 --- a/arch/s390/kernel/setup.c
 +++ b/arch/s390/kernel/setup.c
-@@ -451,13 +451,12 @@ static void __init setup_lowcore_dat_off(void)
+@@ -387,13 +387,12 @@ static void __init setup_lowcore_dat_off(void)
  
  static void __init setup_lowcore_dat_on(void)
  {

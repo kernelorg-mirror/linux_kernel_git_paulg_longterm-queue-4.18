@@ -1,4 +1,4 @@
-From 3815a245b50124f0865415dcb606a034e97494d4 Mon Sep 17 00:00:00 2001
+From e306b3663203ec6c11caa1ccb3124aed72d3f466 Mon Sep 17 00:00:00 2001
 From: "J. Bruce Fields" <bfields@redhat.com>
 Date: Tue, 5 Mar 2019 16:17:58 -0500
 Subject: [PATCH] security/selinux: fix SECURITY_LSM_NATIVE_LABELS on reused
@@ -23,12 +23,13 @@ Fixes: 0b4d3452b8b4 "security/selinux: allow security_sb_clone_mnt_opts..."
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
 Acked-by: Stephen Smalley <sds@tycho.nsa.gov>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 3745922c7132..0fe5ed8c33a0 100644
+index 9601f23b0789..b468b98af96d 100644
 --- a/security/selinux/hooks.c
 +++ b/security/selinux/hooks.c
-@@ -981,8 +981,11 @@ static int selinux_sb_clone_mnt_opts(const struct super_block *oldsb,
+@@ -1035,8 +1035,11 @@ static int selinux_sb_clone_mnt_opts(const struct super_block *oldsb,
  	BUG_ON(!(oldsbsec->flags & SE_SBINITIALIZED));
  
  	/* if fs is reusing a sb, make sure that the contexts match */

@@ -1,4 +1,4 @@
-From a19c22677377b87e4354f7306f46ad99bc982a9f Mon Sep 17 00:00:00 2001
+From 33c856349f02fb7e3ebe533aaaf1b6e434c07a16 Mon Sep 17 00:00:00 2001
 From: Steve Longerbeam <slongerbeam@gmail.com>
 Date: Mon, 21 Jan 2019 21:35:52 -0200
 Subject: [PATCH] media: imx: prpencvf: Stop upstream before disabling IDMA
@@ -36,12 +36,13 @@ Signed-off-by: Steve Longerbeam <slongerbeam@gmail.com>
 Cc: stable@vger.kernel.org	# for 4.13 and up
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/media/imx/imx-ic-prpencvf.c b/drivers/staging/media/imx/imx-ic-prpencvf.c
-index 053a911d477a..3637693c2bc8 100644
+index ffeb017c73b2..2628f37ba5ca 100644
 --- a/drivers/staging/media/imx/imx-ic-prpencvf.c
 +++ b/drivers/staging/media/imx/imx-ic-prpencvf.c
-@@ -706,12 +706,23 @@ static int prp_start(struct prp_priv *priv)
+@@ -676,12 +676,23 @@ static int prp_start(struct prp_priv *priv)
  		goto out_free_nfb4eof_irq;
  	}
  
@@ -65,7 +66,7 @@ index 053a911d477a..3637693c2bc8 100644
  out_free_nfb4eof_irq:
  	devm_free_irq(ic_priv->dev, priv->nfb4eof_irq, priv);
  out_unsetup:
-@@ -743,6 +754,12 @@ static void prp_stop(struct prp_priv *priv)
+@@ -713,6 +724,12 @@ static void prp_stop(struct prp_priv *priv)
  	if (ret == 0)
  		v4l2_warn(&ic_priv->sd, "wait last EOF timeout\n");
  
@@ -78,7 +79,7 @@ index 053a911d477a..3637693c2bc8 100644
  	devm_free_irq(ic_priv->dev, priv->eof_irq, priv);
  	devm_free_irq(ic_priv->dev, priv->nfb4eof_irq, priv);
  
-@@ -1173,15 +1190,6 @@ static int prp_s_stream(struct v4l2_subdev *sd, int enable)
+@@ -1144,15 +1161,6 @@ static int prp_s_stream(struct v4l2_subdev *sd, int enable)
  	if (ret)
  		goto out;
  

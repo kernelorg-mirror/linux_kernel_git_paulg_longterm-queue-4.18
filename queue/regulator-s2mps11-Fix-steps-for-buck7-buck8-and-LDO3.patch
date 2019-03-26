@@ -1,4 +1,4 @@
-From 56b5d4ea778c1b0989c5cdb5406d4a488144c416 Mon Sep 17 00:00:00 2001
+From bce8aa40bab10a5ceba0ddbc8eca948caac89a84 Mon Sep 17 00:00:00 2001
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Date: Sat, 9 Feb 2019 18:14:14 +0100
 Subject: [PATCH] regulator: s2mps11: Fix steps for buck7, buck8 and LDO35
@@ -14,12 +14,13 @@ Cc: <stable@vger.kernel.org>
 Fixes: cb74685ecb39 ("regulator: s2mps11: Add samsung s2mps11 regulator driver")
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/regulator/s2mps11.c b/drivers/regulator/s2mps11.c
-index ee4a23ab0663..134c62db36c5 100644
+index d1207ec683db..303cfda4721f 100644
 --- a/drivers/regulator/s2mps11.c
 +++ b/drivers/regulator/s2mps11.c
-@@ -362,7 +362,7 @@ static const struct regulator_desc s2mps11_regulators[] = {
+@@ -376,7 +376,7 @@ static const struct regulator_desc s2mps11_regulators[] = {
  	regulator_desc_s2mps11_ldo(32, STEP_50_MV),
  	regulator_desc_s2mps11_ldo(33, STEP_50_MV),
  	regulator_desc_s2mps11_ldo(34, STEP_50_MV),
@@ -28,7 +29,7 @@ index ee4a23ab0663..134c62db36c5 100644
  	regulator_desc_s2mps11_ldo(36, STEP_50_MV),
  	regulator_desc_s2mps11_ldo(37, STEP_50_MV),
  	regulator_desc_s2mps11_ldo(38, STEP_50_MV),
-@@ -372,8 +372,8 @@ static const struct regulator_desc s2mps11_regulators[] = {
+@@ -386,8 +386,8 @@ static const struct regulator_desc s2mps11_regulators[] = {
  	regulator_desc_s2mps11_buck1_4(4),
  	regulator_desc_s2mps11_buck5,
  	regulator_desc_s2mps11_buck67810(6, MIN_600_MV, STEP_6_25_MV),

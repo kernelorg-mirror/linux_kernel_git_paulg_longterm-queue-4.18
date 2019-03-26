@@ -1,4 +1,4 @@
-From aef1897cd36dcf5e296f1d2bae7e0d268561b685 Mon Sep 17 00:00:00 2001
+From c9a0448f7dc59e91c129183f7738844c29bedfb8 Mon Sep 17 00:00:00 2001
 From: Jianchao Wang <jianchao.w.wang@oracle.com>
 Date: Tue, 12 Feb 2019 09:56:25 +0800
 Subject: [PATCH] blk-mq: insert rq with DONTPREP to hctx dispatch list when
@@ -31,12 +31,13 @@ However, the requeue of (32776 + 8) is not expected.
 Suggested-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Jianchao Wang <jianchao.w.wang@oracle.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/blk-mq.c b/block/blk-mq.c
-index 8f5b533764ca..9437a5eb07cf 100644
+index 90e8058ae557..44f1a13957c2 100644
 --- a/block/blk-mq.c
 +++ b/block/blk-mq.c
-@@ -737,12 +737,20 @@ static void blk_mq_requeue_work(struct work_struct *work)
+@@ -701,12 +701,20 @@ static void blk_mq_requeue_work(struct work_struct *work)
  	spin_unlock_irq(&q->requeue_lock);
  
  	list_for_each_entry_safe(rq, next, &rq_list, queuelist) {

@@ -1,4 +1,4 @@
-From aa507b5faf38784defe49f5e64605ac3c4425e26 Mon Sep 17 00:00:00 2001
+From 9d819acd30c80d5741c9b04a6c62db8aa0df611f Mon Sep 17 00:00:00 2001
 From: yangerkun <yangerkun@huawei.com>
 Date: Mon, 11 Feb 2019 00:14:02 -0500
 Subject: [PATCH] ext4: update quota information while swapping boot loader
@@ -13,6 +13,7 @@ somtimes, so update the quota while all operations has been finished.
 Signed-off-by: yangerkun <yangerkun@huawei.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
 index ea05e8d641e9..eff68358fae7 100644

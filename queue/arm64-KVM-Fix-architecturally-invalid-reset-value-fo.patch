@@ -1,4 +1,4 @@
-From c88b093693ccbe41991ef2e9b1d251945e6e54ed Mon Sep 17 00:00:00 2001
+From e80cff9e415eaa05880364470925c391a16d3a62 Mon Sep 17 00:00:00 2001
 From: Dave Martin <Dave.Martin@arm.com>
 Date: Thu, 21 Feb 2019 11:42:32 +0000
 Subject: [PATCH] arm64: KVM: Fix architecturally invalid reset value for
@@ -24,12 +24,13 @@ Cc: Christoffer Dall <christoffer.dall@arm.com>
 Fixes: 62a89c44954f ("arm64: KVM: 32bit handling of coprocessor traps")
 Signed-off-by: Dave Martin <Dave.Martin@arm.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 81a342679e60..a398d04274b7 100644
+index 6ac1b8573e16..54adcc401a8b 100644
 --- a/arch/arm64/kvm/sys_regs.c
 +++ b/arch/arm64/kvm/sys_regs.c
-@@ -1523,7 +1523,7 @@ static const struct sys_reg_desc sys_reg_descs[] = {
+@@ -1412,7 +1412,7 @@ static const struct sys_reg_desc sys_reg_descs[] = {
  
  	{ SYS_DESC(SYS_DACR32_EL2), NULL, reset_unknown, DACR32_EL2 },
  	{ SYS_DESC(SYS_IFSR32_EL2), NULL, reset_unknown, IFSR32_EL2 },

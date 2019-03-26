@@ -1,4 +1,4 @@
-From 50d6b3cf9403879911e06d69c7ef41e43f8f7b4b Mon Sep 17 00:00:00 2001
+From c1a5091fd886620c7de161744dbc1086f6b1bb03 Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Wed, 12 Dec 2018 11:49:47 +0000
 Subject: [PATCH] ARM: OMAP2+: fix lack of timer interrupts on CPU1 after
@@ -30,6 +30,7 @@ hand only deals with periodic local timers.  So, we need to call both.
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 [tony@atomide.com: just standardized the subject line]
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-omap2/cpuidle44xx.c b/arch/arm/mach-omap2/cpuidle44xx.c
 index a8b291f00109..dae514c8276a 100644
@@ -46,7 +47,7 @@ index a8b291f00109..dae514c8276a 100644
  	tick_broadcast_enter();
  
  	/*
-@@ -218,15 +222,6 @@ fail:
+@@ -218,15 +222,6 @@ static int omap_enter_idle_coupled(struct cpuidle_device *dev,
  	return index;
  }
  

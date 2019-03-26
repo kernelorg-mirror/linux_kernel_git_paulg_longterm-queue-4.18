@@ -1,4 +1,4 @@
-From 6fc979179c98d2591784937d5618edc3e5cd31c1 Mon Sep 17 00:00:00 2001
+From 0ecc9ab2d666c11bf9ec378e16a5fb211257cdc5 Mon Sep 17 00:00:00 2001
 From: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Date: Fri, 15 Feb 2019 16:30:42 +0100
 Subject: [PATCH] ARM: dts: armada-xp: fix Armada XP boards NAND description
@@ -20,6 +20,7 @@ Fixes: 3b79919946cd2 ("ARM: dts: armada-370-xp: update NAND node with new bindin
 Cc: Miquel Raynal <miquel.raynal@bootlin.com>
 Signed-off-by: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
 Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/armada-xp-db.dts b/arch/arm/boot/dts/armada-xp-db.dts
 index f3ac7483afed..5d04dc68cf57 100644

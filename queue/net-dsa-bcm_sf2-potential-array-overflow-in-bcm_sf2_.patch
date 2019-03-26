@@ -1,4 +1,4 @@
-From 8d6ea932856c7087ce8c3d0e79494b7d5386f962 Mon Sep 17 00:00:00 2001
+From b603952e236b86ff8997158de137a35b8d42d3a8 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Wed, 13 Feb 2019 11:23:04 +0300
 Subject: [PATCH] net: dsa: bcm_sf2: potential array overflow in
@@ -17,12 +17,13 @@ Fixes: 8cfa94984c9c ("net: dsa: bcm_sf2: add suspend/resume callbacks")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Reviewed-by: Vivien Didelot <vivien.didelot@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/bcm_sf2.c b/drivers/net/dsa/bcm_sf2.c
-index 361fbde76654..17ec32b0a1cc 100644
+index d73204767cbe..8a8d47f73ba5 100644
 --- a/drivers/net/dsa/bcm_sf2.c
 +++ b/drivers/net/dsa/bcm_sf2.c
-@@ -690,7 +690,7 @@ static int bcm_sf2_sw_suspend(struct dsa_switch *ds)
+@@ -687,7 +687,7 @@ static int bcm_sf2_sw_suspend(struct dsa_switch *ds)
  	 * port, the other ones have already been disabled during
  	 * bcm_sf2_sw_setup
  	 */

@@ -1,4 +1,4 @@
-From 19f8a5b5be2898573a5e1dc1db93e8d40117606a Mon Sep 17 00:00:00 2001
+From 965a2b1f086a52f90d404f79ee9d39b6f606c7e3 Mon Sep 17 00:00:00 2001
 From: Paul Mackerras <paulus@ozlabs.org>
 Date: Tue, 12 Feb 2019 11:58:29 +1100
 Subject: [PATCH] powerpc/powernv: Don't reprogram SLW image on every KVM guest
@@ -30,9 +30,10 @@ Fixes: 24be85a23d1f ("powerpc/powernv: Clear PECE1 in LPCR via stop-api only on 
 Cc: stable@vger.kernel.org # v4.14+
 Signed-off-by: Paul Mackerras <paulus@ozlabs.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/powernv.h b/arch/powerpc/include/asm/powernv.h
-index 362ea12a4501..05b552418519 100644
+index 2f3ff7a27881..d85fcfea32ca 100644
 --- a/arch/powerpc/include/asm/powernv.h
 +++ b/arch/powerpc/include/asm/powernv.h
 @@ -23,6 +23,8 @@ extern int pnv_npu2_handle_fault(struct npu_context *context, uintptr_t *ea,
@@ -45,10 +46,10 @@ index 362ea12a4501..05b552418519 100644
  #else
  static inline void powernv_set_nmmu_ptcr(unsigned long ptcr) { }
 diff --git a/arch/powerpc/platforms/powernv/idle.c b/arch/powerpc/platforms/powernv/idle.c
-index 35f699ebb662..e52f9b06dd9c 100644
+index 1c5d0675b43c..a0adb547ad37 100644
 --- a/arch/powerpc/platforms/powernv/idle.c
 +++ b/arch/powerpc/platforms/powernv/idle.c
-@@ -458,7 +458,8 @@ EXPORT_SYMBOL_GPL(pnv_power9_force_smt4_release);
+@@ -461,7 +461,8 @@ EXPORT_SYMBOL_GPL(pnv_power9_force_smt4_release);
  #endif /* CONFIG_KVM_BOOK3S_HV_POSSIBLE */
  
  #ifdef CONFIG_HOTPLUG_CPU
@@ -58,7 +59,7 @@ index 35f699ebb662..e52f9b06dd9c 100644
  {
  	u64 pir = get_hard_smp_processor_id(cpu);
  
-@@ -481,20 +482,6 @@ unsigned long pnv_cpu_offline(unsigned int cpu)
+@@ -484,20 +485,6 @@ unsigned long pnv_cpu_offline(unsigned int cpu)
  {
  	unsigned long srr1;
  	u32 idle_states = pnv_get_supported_cpuidle_states();
@@ -79,7 +80,7 @@ index 35f699ebb662..e52f9b06dd9c 100644
  
  	__ppc64_runlatch_off();
  
-@@ -526,16 +513,6 @@ unsigned long pnv_cpu_offline(unsigned int cpu)
+@@ -529,16 +516,6 @@ unsigned long pnv_cpu_offline(unsigned int cpu)
  
  	__ppc64_runlatch_on();
  
@@ -97,7 +98,7 @@ index 35f699ebb662..e52f9b06dd9c 100644
  }
  #endif
 diff --git a/arch/powerpc/platforms/powernv/smp.c b/arch/powerpc/platforms/powernv/smp.c
-index 0d354e19ef92..db09c7022635 100644
+index b80909957792..571088d2c178 100644
 --- a/arch/powerpc/platforms/powernv/smp.c
 +++ b/arch/powerpc/platforms/powernv/smp.c
 @@ -39,6 +39,7 @@

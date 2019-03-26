@@ -1,4 +1,4 @@
-From 8be3dadf04050c2907760ec1955ca1c8fbc25585 Mon Sep 17 00:00:00 2001
+From 4b741ef2a52bf448eabdabcd4fad46090096e9a5 Mon Sep 17 00:00:00 2001
 From: Michal Kalderon <michal.kalderon@marvell.com>
 Date: Mon, 18 Feb 2019 15:24:03 +0200
 Subject: [PATCH] qed: Fix iWARP syn packet mac address validation.
@@ -12,12 +12,13 @@ the packet if it isn't intended for the device.
 Signed-off-by: Ariel Elior <ariel.elior@marvell.com>
 Signed-off-by: Michal Kalderon <michal.kalderon@marvell.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/qed/qed_iwarp.c b/drivers/net/ethernet/qlogic/qed/qed_iwarp.c
-index e84fb01b91fd..ded556b7bab5 100644
+index e3cd3d0e116b..74f4175c74e4 100644
 --- a/drivers/net/ethernet/qlogic/qed/qed_iwarp.c
 +++ b/drivers/net/ethernet/qlogic/qed/qed_iwarp.c
-@@ -1688,6 +1688,15 @@ qed_iwarp_parse_rx_pkt(struct qed_hwfn *p_hwfn,
+@@ -1689,6 +1689,15 @@ qed_iwarp_parse_rx_pkt(struct qed_hwfn *p_hwfn,
  
  	eth_hlen = ETH_HLEN + (vlan_valid ? sizeof(u32) : 0);
  

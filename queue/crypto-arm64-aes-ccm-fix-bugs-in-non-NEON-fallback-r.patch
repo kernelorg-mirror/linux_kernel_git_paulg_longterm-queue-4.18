@@ -1,4 +1,4 @@
-From 969e2f59d589c15f6aaf306e590dde16f12ea4b3 Mon Sep 17 00:00:00 2001
+From 6e482bfba45a8c19de6df71a1c881f839f49b2a7 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Thu, 24 Jan 2019 17:33:46 +0100
 Subject: [PATCH] crypto: arm64/aes-ccm - fix bugs in non-NEON fallback routine
@@ -18,6 +18,7 @@ Fixes: 5092fcf34908 ("crypto: arm64/aes-ce-ccm: add non-SIMD generic fallback")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/crypto/aes-ce-ccm-glue.c b/arch/arm64/crypto/aes-ce-ccm-glue.c
 index 68b11aa690e4..986191e8c058 100644

@@ -1,4 +1,4 @@
-From 0334906c06967142c8805fbe88acf787f65d3d26 Mon Sep 17 00:00:00 2001
+From f251ecffea1b1a0f6086118da5072a9d769f5bad Mon Sep 17 00:00:00 2001
 From: Viresh Kumar <viresh.kumar@linaro.org>
 Date: Wed, 20 Feb 2019 16:41:18 +0530
 Subject: [PATCH] cpufreq: kryo: Release OPP tables on module removal
@@ -22,9 +22,10 @@ Cc: 4.18+ <stable@vger.kernel.org> # v4.18+
 Fixes: 5ad7346b4ae2 ("cpufreq: kryo: Add module remove and exit")
 Reviewed-by: Georgi Djakov <georgi.djakov@linaro.org>
 Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/cpufreq/qcom-cpufreq-kryo.c b/drivers/cpufreq/qcom-cpufreq-kryo.c
-index 2a3675c24032..a472b814058f 100644
+index 35e81d7dd929..9414ee91694a 100644
 --- a/drivers/cpufreq/qcom-cpufreq-kryo.c
 +++ b/drivers/cpufreq/qcom-cpufreq-kryo.c
 @@ -75,7 +75,7 @@ static enum _msm8996_version qcom_cpufreq_kryo_get_msm_id(void)
@@ -36,7 +37,7 @@ index 2a3675c24032..a472b814058f 100644
  	enum _msm8996_version msm8996_version;
  	struct nvmem_cell *speedbin_nvmem;
  	struct device_node *np;
-@@ -133,6 +133,10 @@ static int qcom_cpufreq_kryo_probe(struct platform_device *pdev)
+@@ -132,6 +132,10 @@ static int qcom_cpufreq_kryo_probe(struct platform_device *pdev)
  	}
  	kfree(speedbin);
  
@@ -47,7 +48,7 @@ index 2a3675c24032..a472b814058f 100644
  	for_each_possible_cpu(cpu) {
  		cpu_dev = get_cpu_device(cpu);
  		if (NULL == cpu_dev) {
-@@ -151,8 +155,10 @@ static int qcom_cpufreq_kryo_probe(struct platform_device *pdev)
+@@ -150,8 +154,10 @@ static int qcom_cpufreq_kryo_probe(struct platform_device *pdev)
  
  	cpufreq_dt_pdev = platform_device_register_simple("cpufreq-dt", -1,
  							  NULL, 0);
@@ -59,7 +60,7 @@ index 2a3675c24032..a472b814058f 100644
  
  	ret = PTR_ERR(cpufreq_dt_pdev);
  	dev_err(cpu_dev, "Failed to register platform device\n");
-@@ -163,13 +169,23 @@ free_opp:
+@@ -162,13 +168,23 @@ static int qcom_cpufreq_kryo_probe(struct platform_device *pdev)
  			break;
  		dev_pm_opp_put_supported_hw(opp_tables[cpu]);
  	}

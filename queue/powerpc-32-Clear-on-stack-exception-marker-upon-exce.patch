@@ -1,4 +1,4 @@
-From 9580b71b5a7863c24a9bd18bcd2ad759b86b1eff Mon Sep 17 00:00:00 2001
+From c1e8be4ca945c42690760ed75a131188115a254c Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Wed, 27 Feb 2019 11:45:30 +0000
 Subject: [PATCH] powerpc/32: Clear on-stack exception marker upon exception
@@ -40,12 +40,13 @@ With this patch the trace becomes:
 Cc: stable@vger.kernel.org
 Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/entry_32.S b/arch/powerpc/kernel/entry_32.S
-index 96dce6a4b61e..b61cfd29c76f 100644
+index 973577f2141c..7c1f4e3d2d7f 100644
 --- a/arch/powerpc/kernel/entry_32.S
 +++ b/arch/powerpc/kernel/entry_32.S
-@@ -730,6 +730,9 @@ fast_exception_return:
+@@ -733,6 +733,9 @@ fast_exception_return:
  	mtcr	r10
  	lwz	r10,_LINK(r11)
  	mtlr	r10
@@ -55,7 +56,7 @@ index 96dce6a4b61e..b61cfd29c76f 100644
  	REST_GPR(10, r11)
  #if defined(CONFIG_PPC_8xx) && defined(CONFIG_PERF_EVENTS)
  	mtspr	SPRN_NRI, r0
-@@ -961,6 +964,9 @@ END_FTR_SECTION_IFSET(CPU_FTR_NEED_PAIRED_STWCX)
+@@ -970,6 +973,9 @@ END_FTR_SECTION_IFSET(CPU_FTR_NEED_PAIRED_STWCX)
  	mtcrf	0xFF,r10
  	mtlr	r11
  
@@ -65,7 +66,7 @@ index 96dce6a4b61e..b61cfd29c76f 100644
  	/*
  	 * Once we put values in SRR0 and SRR1, we are in a state
  	 * where exceptions are not recoverable, since taking an
-@@ -997,6 +1003,9 @@ exc_exit_restart_end:
+@@ -1009,6 +1015,9 @@ exc_exit_restart_end:
  	mtlr	r11
  	lwz	r10,_CCR(r1)
  	mtcrf	0xff,r10

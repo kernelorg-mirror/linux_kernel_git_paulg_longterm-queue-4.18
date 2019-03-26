@@ -1,4 +1,4 @@
-From b5958faa34e2f99f3475ad89c52d98dfea079d33 Mon Sep 17 00:00:00 2001
+From bb29e2e4dfebc43ca5d99f76493eba5114122a92 Mon Sep 17 00:00:00 2001
 From: Alexander Usyskin <alexander.usyskin@intel.com>
 Date: Mon, 25 Feb 2019 11:09:28 +0200
 Subject: [PATCH] mei: bus: move hw module get/put to probe/release
@@ -18,12 +18,13 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Alexander Usyskin <alexander.usyskin@intel.com>
 Signed-off-by: Tomas Winkler <tomas.winkler@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/mei/bus.c b/drivers/misc/mei/bus.c
-index e5456faf00e6..65bec998eb6e 100644
+index 692b2f9a18cb..c59651b3fbdf 100644
 --- a/drivers/misc/mei/bus.c
 +++ b/drivers/misc/mei/bus.c
-@@ -540,17 +540,9 @@ int mei_cldev_enable(struct mei_cl_device *cldev)
+@@ -525,17 +525,9 @@ int mei_cldev_enable(struct mei_cl_device *cldev)
  		goto out;
  	}
  
@@ -42,7 +43,7 @@ index e5456faf00e6..65bec998eb6e 100644
  
  out:
  	mutex_unlock(&bus->device_lock);
-@@ -613,7 +605,6 @@ int mei_cldev_disable(struct mei_cl_device *cldev)
+@@ -598,7 +590,6 @@ int mei_cldev_disable(struct mei_cl_device *cldev)
  	if (err < 0)
  		dev_err(bus->dev, "Could not disconnect from the ME client\n");
  
@@ -50,7 +51,7 @@ index e5456faf00e6..65bec998eb6e 100644
  out:
  	/* Flush queues and remove any pending read */
  	mei_cl_flush_queues(cl, NULL);
-@@ -724,9 +715,16 @@ static int mei_cl_device_probe(struct device *dev)
+@@ -709,9 +700,16 @@ static int mei_cl_device_probe(struct device *dev)
  	if (!id)
  		return -ENODEV;
  
@@ -68,7 +69,7 @@ index e5456faf00e6..65bec998eb6e 100644
  
  	__module_get(THIS_MODULE);
  	return 0;
-@@ -754,6 +752,7 @@ static int mei_cl_device_remove(struct device *dev)
+@@ -739,6 +737,7 @@ static int mei_cl_device_remove(struct device *dev)
  
  	mei_cldev_unregister_callbacks(cldev);
  

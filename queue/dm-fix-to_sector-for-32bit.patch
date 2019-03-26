@@ -1,4 +1,4 @@
-From 0bdb50c531f7377a9da80d3ce2d61f389c84cb30 Mon Sep 17 00:00:00 2001
+From 97fe1b9835f8a99f6f4b0f9d3ed8e8e39d9af889 Mon Sep 17 00:00:00 2001
 From: NeilBrown <neil@brown.name>
 Date: Sun, 6 Jan 2019 21:06:25 +1100
 Subject: [PATCH] dm: fix to_sector() for 32bit
@@ -22,12 +22,13 @@ cc: stable@vger.kernel.org (v4.2+)
 Reported-and-tested-by: Guillaume Perréal <gperreal@free.fr>
 Signed-off-by: NeilBrown <neil@brown.name>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/device-mapper.h b/include/linux/device-mapper.h
-index 0f5b3d7c6cb3..52e8709c6df0 100644
+index 6fb0808e87c8..bef2e36c01b4 100644
 --- a/include/linux/device-mapper.h
 +++ b/include/linux/device-mapper.h
-@@ -603,7 +603,7 @@ do {									\
+@@ -601,7 +601,7 @@ do {									\
   */
  #define dm_target_offset(ti, sector) ((sector) - (ti)->begin)
  

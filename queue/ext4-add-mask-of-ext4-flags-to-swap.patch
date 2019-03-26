@@ -1,4 +1,4 @@
-From abdc644e8cbac2e9b19763680e5a7cf9bab2bee7 Mon Sep 17 00:00:00 2001
+From bb772263bf761c42e035effaaccd3237690baa0f Mon Sep 17 00:00:00 2001
 From: yangerkun <yangerkun@huawei.com>
 Date: Mon, 11 Feb 2019 00:35:06 -0500
 Subject: [PATCH] ext4: add mask of ext4 flags to swap
@@ -14,12 +14,13 @@ swapped.
 Signed-off-by: yangerkun <yangerkun@huawei.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index 185a05d3257e..508a37ec9271 100644
+index d9111a49543e..d20fe18d9411 100644
 --- a/fs/ext4/ext4.h
 +++ b/fs/ext4/ext4.h
-@@ -426,6 +426,9 @@ struct flex_groups {
+@@ -424,6 +424,9 @@ struct flex_groups {
  /* Flags that are appropriate for non-directories/regular files. */
  #define EXT4_OTHER_FLMASK (EXT4_NODUMP_FL | EXT4_NOATIME_FL)
  

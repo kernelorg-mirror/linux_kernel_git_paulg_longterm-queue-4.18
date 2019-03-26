@@ -1,4 +1,4 @@
-From 5f0a05cb21d68b2d297687b79a21c907e10ba1dd Mon Sep 17 00:00:00 2001
+From d354e04c36a2565fd7eb93d8944b6f1e0951bf77 Mon Sep 17 00:00:00 2001
 From: Nicolas Pitre <nicolas.pitre@linaro.org>
 Date: Mon, 11 Feb 2019 19:36:41 -0500
 Subject: [PATCH] vt: perform safe console erase in the right order
@@ -19,6 +19,7 @@ Tested-by: Matthew Whitehead <tedheadster@gmail.com>
 Fixes: 4b4ecd9cb853 ("vt: Perform safe console erase only once")
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
 index 733aaaff525e..ae03a2704911 100644

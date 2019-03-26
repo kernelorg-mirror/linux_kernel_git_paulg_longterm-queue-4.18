@@ -1,4 +1,4 @@
-From d358def706880defa4c9e87381c5bf086a97d5f9 Mon Sep 17 00:00:00 2001
+From cbd80141b14bc9b063256e704d1baaec0dbbed84 Mon Sep 17 00:00:00 2001
 From: Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>
 Date: Tue, 5 Feb 2019 16:42:53 +0530
 Subject: [PATCH] i2c: cadence: Fix the hold bit setting
@@ -17,6 +17,7 @@ Acked-by: Michal Simek <michal.simek@xilinx.com>
 Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>
 Tested-by: Kyle Roeschley <kyle.roeschley@ni.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-cadence.c b/drivers/i2c/busses/i2c-cadence.c
 index b13605718291..d917cefc5a19 100644

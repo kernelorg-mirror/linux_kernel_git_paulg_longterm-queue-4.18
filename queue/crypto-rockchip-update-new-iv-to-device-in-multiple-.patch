@@ -1,4 +1,4 @@
-From c1c214adcb56d36433480c8fedf772498e7e539c Mon Sep 17 00:00:00 2001
+From d9ec9b4ac6cddc1a54b0d8a2174e6a3136771b70 Mon Sep 17 00:00:00 2001
 From: Zhang Zhijie <zhangzj@rock-chips.com>
 Date: Wed, 13 Feb 2019 16:24:39 +0800
 Subject: [PATCH] crypto: rockchip - update new iv to device in multiple
@@ -15,6 +15,7 @@ Fixes: 433cd2c617bf ("crypto: rockchip - add crypto driver for rk3288")
 Cc: <stable@vger.kernel.org> # v4.5+
 Signed-off-by: Zhang Zhijie <zhangzj@rock-chips.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/rockchip/rk3288_crypto.h b/drivers/crypto/rockchip/rk3288_crypto.h
 index 417c445d8dea..54ee5b3ed9db 100644
@@ -29,7 +30,7 @@ index 417c445d8dea..54ee5b3ed9db 100644
  
  enum alg_type {
 diff --git a/drivers/crypto/rockchip/rk3288_crypto_ablkcipher.c b/drivers/crypto/rockchip/rk3288_crypto_ablkcipher.c
-index fe2fc6c7b51b..02dac6ae7e53 100644
+index ea5a6da05496..23305f22072f 100644
 --- a/drivers/crypto/rockchip/rk3288_crypto_ablkcipher.c
 +++ b/drivers/crypto/rockchip/rk3288_crypto_ablkcipher.c
 @@ -242,6 +242,17 @@ static void crypto_dma_start(struct rk_crypto_info *dev)

@@ -1,4 +1,4 @@
-From cc29ea007347f39f4c5a4d27b0b555955a0277f9 Mon Sep 17 00:00:00 2001
+From ac8987d4e5b2f2ba6f9938ee7ea74d1e8812b19f Mon Sep 17 00:00:00 2001
 From: "S.j. Wang" <shengjiu.wang@nxp.com>
 Date: Mon, 18 Feb 2019 08:29:11 +0000
 Subject: [PATCH] ASoC: fsl_esai: fix register setting issue in RIGHT_J mode
@@ -14,12 +14,13 @@ Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
 Reviewed-by: Fabio Estevam <festevam@gmail.com>
 Ackedy-by: Nicolin Chen <nicoleotsuka@gmail.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/fsl/fsl_esai.c b/sound/soc/fsl/fsl_esai.c
-index 57b484768a58..afe67c865330 100644
+index 8f43110373b8..e7f276116cdb 100644
 --- a/sound/soc/fsl/fsl_esai.c
 +++ b/sound/soc/fsl/fsl_esai.c
-@@ -398,7 +398,8 @@ static int fsl_esai_set_dai_fmt(struct snd_soc_dai *dai, unsigned int fmt)
+@@ -397,7 +397,8 @@ static int fsl_esai_set_dai_fmt(struct snd_soc_dai *dai, unsigned int fmt)
  		break;
  	case SND_SOC_DAIFMT_RIGHT_J:
  		/* Data on rising edge of bclk, frame high, right aligned */
@@ -29,7 +30,7 @@ index 57b484768a58..afe67c865330 100644
  		break;
  	case SND_SOC_DAIFMT_DSP_A:
  		/* Data on rising edge of bclk, frame high, 1clk before data */
-@@ -455,12 +456,12 @@ static int fsl_esai_set_dai_fmt(struct snd_soc_dai *dai, unsigned int fmt)
+@@ -454,12 +455,12 @@ static int fsl_esai_set_dai_fmt(struct snd_soc_dai *dai, unsigned int fmt)
  		return -EINVAL;
  	}
  

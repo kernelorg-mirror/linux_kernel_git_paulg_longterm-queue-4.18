@@ -1,4 +1,4 @@
-From b602345da6cbb135ba68cf042df8ec9a73da7981 Mon Sep 17 00:00:00 2001
+From 2aff7273e8dc71fbdcac788775b7cb360e848ca3 Mon Sep 17 00:00:00 2001
 From: NeilBrown <neilb@suse.com>
 Date: Mon, 4 Mar 2019 14:08:22 +1100
 Subject: [PATCH] nfsd: fix memory corruption caused by readdir
@@ -45,12 +45,13 @@ Fixes-URL: https://git.kernel.org/pub/scm/linux/kernel/git/history/history.git/c
 Cc: stable@vger.kernel.org (v2.6.12+)
 Signed-off-by: NeilBrown <neilb@suse.com>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfsd/nfs3proc.c b/fs/nfsd/nfs3proc.c
-index 9eb8086ea841..c9cf46e0c040 100644
+index 6259a4b8579f..1e1cfbafc7cf 100644
 --- a/fs/nfsd/nfs3proc.c
 +++ b/fs/nfsd/nfs3proc.c
-@@ -463,8 +463,19 @@ nfsd3_proc_readdir(struct svc_rqst *rqstp)
+@@ -460,8 +460,19 @@ nfsd3_proc_readdir(struct svc_rqst *rqstp)
  					&resp->common, nfs3svc_encode_entry);
  	memcpy(resp->verf, argp->verf, 8);
  	resp->count = resp->buffer - argp->buffer;
@@ -72,7 +73,7 @@ index 9eb8086ea841..c9cf46e0c040 100644
  
  	RETURN_STATUS(nfserr);
  }
-@@ -533,6 +544,7 @@ nfsd3_proc_readdirplus(struct svc_rqst *rqstp)
+@@ -530,6 +541,7 @@ nfsd3_proc_readdirplus(struct svc_rqst *rqstp)
  		} else {
  			xdr_encode_hyper(resp->offset, offset);
  		}

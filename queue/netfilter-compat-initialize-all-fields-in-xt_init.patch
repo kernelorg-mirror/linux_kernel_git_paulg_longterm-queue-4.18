@@ -1,4 +1,4 @@
-From 8d29d16d21342a0c86405d46de0c4ac5daf1760f Mon Sep 17 00:00:00 2001
+From 9a100d0c1b1698a873fdbf92ddc8bfa07ad4b81d Mon Sep 17 00:00:00 2001
 From: Francesco Ruggeri <fruggeri@arista.com>
 Date: Sun, 10 Feb 2019 11:58:29 -0800
 Subject: [PATCH] netfilter: compat: initialize all fields in xt_init
@@ -46,6 +46,7 @@ kmalloc_array with kcalloc when allocating xt.
 Signed-off-by: Francesco Ruggeri <fruggeri@arista.com>
 Acked-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/x_tables.c b/net/netfilter/x_tables.c
 index aecadd471e1d..13e1ac333fa4 100644

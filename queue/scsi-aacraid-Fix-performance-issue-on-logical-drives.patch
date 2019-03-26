@@ -1,4 +1,4 @@
-From 0015437cc046e5ec2b57b00ff8312b8d432eac7c Mon Sep 17 00:00:00 2001
+From 2e36e2b8e5ee64b7df85bb08687c3cf6a2afb5b2 Mon Sep 17 00:00:00 2001
 From: Sagar Biradar <sagar.biradar@microchip.com>
 Date: Thu, 7 Mar 2019 23:26:41 -0800
 Subject: [PATCH] scsi: aacraid: Fix performance issue on logical drives
@@ -13,9 +13,10 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Sagar Biradar <Sagar.Biradar@microchip.com>
 Reviewed-by: Dave Carroll <david.carroll@microsemi.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/aacraid/linit.c b/drivers/scsi/aacraid/linit.c
-index 22ecacffeca6..598d6efae53e 100644
+index 04443577d48b..1046947064a0 100644
 --- a/drivers/scsi/aacraid/linit.c
 +++ b/drivers/scsi/aacraid/linit.c
 @@ -413,13 +413,16 @@ static int aac_slave_configure(struct scsi_device *sdev)

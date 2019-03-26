@@ -1,4 +1,4 @@
-From f5742ec36422a39b57f0256e4847f61b3c432f8c Mon Sep 17 00:00:00 2001
+From bc0fbcb1d2ca94c372dc6116d9c0ffe689772fab Mon Sep 17 00:00:00 2001
 From: Evan Quan <evan.quan@amd.com>
 Date: Mon, 25 Feb 2019 16:44:36 +0800
 Subject: [PATCH] drm/amd/powerplay: correct power reading on fiji
@@ -13,12 +13,13 @@ Signed-off-by: Evan Quan <evan.quan@amd.com>
 Reviewed-by: Feifei Xu <Feifei.Xu@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/powerplay/hwmgr/smu7_hwmgr.c b/drivers/gpu/drm/amd/powerplay/hwmgr/smu7_hwmgr.c
-index 48187acac59e..83d3d935f3ac 100644
+index f8e866ceda02..aefd9adbd397 100644
 --- a/drivers/gpu/drm/amd/powerplay/hwmgr/smu7_hwmgr.c
 +++ b/drivers/gpu/drm/amd/powerplay/hwmgr/smu7_hwmgr.c
-@@ -3491,14 +3491,14 @@ static int smu7_get_gpu_power(struct pp_hwmgr *hwmgr, u32 *query)
+@@ -3428,14 +3428,14 @@ static int smu7_get_gpu_power(struct pp_hwmgr *hwmgr, u32 *query)
  
  	smum_send_msg_to_smc(hwmgr, PPSMC_MSG_PmStatusLogStart);
  	cgs_write_ind_register(hwmgr->device, CGS_IND_REG__SMC,

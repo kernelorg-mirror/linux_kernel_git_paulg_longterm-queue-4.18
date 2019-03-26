@@ -1,4 +1,4 @@
-From 292c997a1970f8d1e1dfa354ed770a22f7b5a434 Mon Sep 17 00:00:00 2001
+From 0dbe9653abb02ed52e3ddac14e32eba121383c8e Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Sat, 9 Mar 2019 00:07:34 +0800
 Subject: [PATCH] selinux: add the missing walk_size + len check in
@@ -30,12 +30,13 @@ Reported-by: Chunyu Hu <chuhu@redhat.com>
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Reviewed-by: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 81e012c66d95..3745922c7132 100644
+index ba56af01f4b8..9601f23b0789 100644
 --- a/security/selinux/hooks.c
 +++ b/security/selinux/hooks.c
-@@ -5147,6 +5147,9 @@ static int selinux_sctp_bind_connect(struct sock *sk, int optname,
+@@ -5322,6 +5322,9 @@ static int selinux_sctp_bind_connect(struct sock *sk, int optname,
  			return -EINVAL;
  		}
  

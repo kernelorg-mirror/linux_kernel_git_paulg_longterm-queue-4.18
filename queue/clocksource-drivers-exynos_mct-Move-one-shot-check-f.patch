@@ -1,4 +1,4 @@
-From a5719a40aef956ba704f2aa1c7b977224d60fa96 Mon Sep 17 00:00:00 2001
+From a5d12acfe6be7b2ae6ee26dbc9fbe15c0945968b Mon Sep 17 00:00:00 2001
 From: Stuart Menefy <stuart.menefy@mathembedded.com>
 Date: Sun, 10 Feb 2019 22:51:13 +0000
 Subject: [PATCH] clocksource/drivers/exynos_mct: Move one-shot check from tick
@@ -18,6 +18,7 @@ Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
 Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Cc: stable@vger.kernel.org # v4.3+
 Signed-off-by: Daniel Lezcano <daniel.lezcano@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clocksource/exynos_mct.c b/drivers/clocksource/exynos_mct.c
 index 7a244b681876..1e325f89d408 100644

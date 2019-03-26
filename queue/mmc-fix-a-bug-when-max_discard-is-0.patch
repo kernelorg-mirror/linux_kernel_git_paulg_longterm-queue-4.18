@@ -1,4 +1,4 @@
-From d4721339dcca7def04909a8e60da43c19a24d8bf Mon Sep 17 00:00:00 2001
+From 3501aef4fd9dfe008fb33db209616bab726c702f Mon Sep 17 00:00:00 2001
 From: Jiong Wu <lohengrin1024@gmail.com>
 Date: Fri, 1 Mar 2019 00:18:33 +0800
 Subject: [PATCH] mmc:fix a bug when max_discard is 0
@@ -25,12 +25,13 @@ Signed-off-by: Jiong Wu <Lohengrin1024@gmail.com>
 Fixes: b305882fbc87 (mmc: core: optimize mmc_calc_max_discard)
 Cc: stable@vger.kernel.org # v4.17+
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/core/core.c b/drivers/mmc/core/core.c
-index ebf1a08cd359..6db36dc870b5 100644
+index e6c3d465b630..1061ec010f92 100644
 --- a/drivers/mmc/core/core.c
 +++ b/drivers/mmc/core/core.c
-@@ -2071,9 +2071,9 @@ unsigned int mmc_calc_max_discard(struct mmc_card *card)
+@@ -2378,9 +2378,9 @@ unsigned int mmc_calc_max_discard(struct mmc_card *card)
  		return card->pref_erase;
  
  	max_discard = mmc_do_calc_max_discard(card, MMC_ERASE_ARG);

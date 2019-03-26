@@ -1,4 +1,4 @@
-From c6c5df293bf1b488cf8459aac658aecfdccb13a9 Mon Sep 17 00:00:00 2001
+From 2d3df7bf2109cbd1b4f6351f98526d1d71ef13d6 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Wed, 13 Feb 2019 08:58:40 -0800
 Subject: [PATCH] nfit/ars: Attempt a short-ARS whenever the ARS state is idle
@@ -15,12 +15,13 @@ Cc: <stable@vger.kernel.org>
 Reported-by: Krzysztof Rusocki <krzysztof.rusocki@intel.com>
 Reviewed-by: Toshi Kani <toshi.kani@hpe.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
-index e18ade5d74e9..3d681a92ff7f 100644
+index f2d8cbb4eac3..1a43c77ecfd7 100644
 --- a/drivers/acpi/nfit/core.c
 +++ b/drivers/acpi/nfit/core.c
-@@ -3012,6 +3012,7 @@ static int ars_register(struct acpi_nfit_desc *acpi_desc,
+@@ -2890,6 +2890,7 @@ static int ars_register(struct acpi_nfit_desc *acpi_desc,
  
  	switch (acpi_nfit_query_poison(acpi_desc)) {
  	case 0:
@@ -28,7 +29,7 @@ index e18ade5d74e9..3d681a92ff7f 100644
  	case -EAGAIN:
  		rc = ars_start(acpi_desc, nfit_spa, ARS_REQ_SHORT);
  		/* shouldn't happen, try again later */
-@@ -3036,7 +3037,6 @@ static int ars_register(struct acpi_nfit_desc *acpi_desc,
+@@ -2914,7 +2915,6 @@ static int ars_register(struct acpi_nfit_desc *acpi_desc,
  		break;
  	case -EBUSY:
  	case -ENOMEM:

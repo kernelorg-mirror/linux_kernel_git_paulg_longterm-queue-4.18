@@ -1,4 +1,4 @@
-From bd412fbf6317681fd633f66a69f709026aeb0791 Mon Sep 17 00:00:00 2001
+From 27a7f8bb5946318a9e96a28ddc12b6608ee40afe Mon Sep 17 00:00:00 2001
 From: Julien Thierry <julien.thierry@arm.com>
 Date: Mon, 7 Jan 2019 15:06:16 +0000
 Subject: [PATCH] KVM: arm/arm64: vgic: Make vgic_dist->lpi_list_lock a
@@ -16,6 +16,7 @@ Signed-off-by: Julien Thierry <julien.thierry@arm.com>
 Acked-by: Christoffer Dall <christoffer.dall@arm.com>
 Acked-by: Marc Zyngier <marc.zyngier@arm.com>
 Signed-off-by: Christoffer Dall <christoffer.dall@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/kvm/arm_vgic.h b/include/kvm/arm_vgic.h
 index cfdd2484cc42..3a2613df2457 100644

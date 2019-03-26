@@ -1,4 +1,4 @@
-From 5c59801f7018acba11b12de59017a3fcdcf7421d Mon Sep 17 00:00:00 2001
+From ead1de524432a9dbb3d0adb8c2700b5e3f822851 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Date: Tue, 22 Jan 2019 09:16:19 +0100
 Subject: [PATCH] clk: sunxi-ng: v3s: Fix TCON reset de-assert bit
@@ -12,6 +12,7 @@ Fix it in the V3s CCU driver.
 
 Signed-off-by: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Signed-off-by: Maxime Ripard <maxime.ripard@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/sunxi-ng/ccu-sun8i-v3s.c b/drivers/clk/sunxi-ng/ccu-sun8i-v3s.c
 index 621b1cd996db..ac12f261f8ca 100644

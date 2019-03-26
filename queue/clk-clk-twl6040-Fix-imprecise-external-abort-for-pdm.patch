@@ -1,4 +1,4 @@
-From 5ae51d67aec95f6f9386aa8dd5db424964895575 Mon Sep 17 00:00:00 2001
+From afe7ce280c99e25c62a6bc164c98f9540353b8d8 Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Mon, 11 Feb 2019 14:59:07 -0800
 Subject: [PATCH] clk: clk-twl6040: Fix imprecise external abort for pdmclk
@@ -38,9 +38,10 @@ Signed-off-by: Tony Lindgren <tony@atomide.com>
 Acked-by: Peter Ujfalusi <peter.ujfalusi@ti.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/clk-twl6040.c b/drivers/clk/clk-twl6040.c
-index ea846f77750b..0cad5748bf0e 100644
+index 25dfe050ae9f..4bd1b32a4f93 100644
 --- a/drivers/clk/clk-twl6040.c
 +++ b/drivers/clk/clk-twl6040.c
 @@ -41,6 +41,43 @@ static int twl6040_pdmclk_is_prepared(struct clk_hw *hw)

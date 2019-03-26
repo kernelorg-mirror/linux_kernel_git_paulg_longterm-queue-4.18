@@ -1,4 +1,4 @@
-From 0db1ab095d2c97baf300f294870386843d1ae964 Mon Sep 17 00:00:00 2001
+From 832702e0545f53e51bd4f8a34a9983f0021c41be Mon Sep 17 00:00:00 2001
 From: Michael Chan <michael.chan@broadcom.com>
 Date: Wed, 20 Feb 2019 19:07:32 -0500
 Subject: [PATCH] bnxt_en: Wait longer for the firmware message response to
@@ -14,6 +14,7 @@ Extend it to 150 usec and use usleep_range() instead of udelay().
 Fixes: 9751e8e71487 ("bnxt_en: reduce timeout on initial HWRM calls")
 Signed-off-by: Michael Chan <michael.chan@broadcom.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 index 9c9fbe36f499..eb024fbe962b 100644

@@ -1,4 +1,4 @@
-From c3fcadf0bb765faf45d6d562246e1d08885466df Mon Sep 17 00:00:00 2001
+From e3baaa0c2db20682273760c19850c507dc723160 Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Wed, 6 Feb 2019 12:39:43 +0200
 Subject: [PATCH] perf auxtrace: Define auxtrace record alignment
@@ -15,12 +15,13 @@ Cc: Jiri Olsa <jolsa@redhat.com>
 Cc: stable@vger.kernel.org
 Link: http://lkml.kernel.org/r/20190206103947.15750-2-adrian.hunter@intel.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/auxtrace.c b/tools/perf/util/auxtrace.c
-index 94a22cc8004c..ad186d3255d1 100644
+index eeb6d1f7cfb3..a6cbef23ab84 100644
 --- a/tools/perf/util/auxtrace.c
 +++ b/tools/perf/util/auxtrace.c
-@@ -1279,9 +1279,9 @@ static int __auxtrace_mmap__read(struct perf_mmap *map,
+@@ -1270,9 +1270,9 @@ static int __auxtrace_mmap__read(struct auxtrace_mmap *mm,
  	}
  
  	/* padding must be written by fn() e.g. record__process_auxtrace() */
@@ -33,10 +34,10 @@ index 94a22cc8004c..ad186d3255d1 100644
  	memset(&ev, 0, sizeof(ev));
  	ev.auxtrace.header.type = PERF_RECORD_AUXTRACE;
 diff --git a/tools/perf/util/auxtrace.h b/tools/perf/util/auxtrace.h
-index 8e50f96d4b23..fac32482db61 100644
+index e731f55da072..37329fd942e6 100644
 --- a/tools/perf/util/auxtrace.h
 +++ b/tools/perf/util/auxtrace.h
-@@ -40,6 +40,9 @@ struct record_opts;
+@@ -38,6 +38,9 @@ struct record_opts;
  struct auxtrace_info_event;
  struct events_stats;
  

@@ -1,4 +1,4 @@
-From 673c865efbdc5fec3cc525c46d71844d42c60072 Mon Sep 17 00:00:00 2001
+From 59df7435e244110fd167a2dd62d4d9f321207d5e Mon Sep 17 00:00:00 2001
 From: Vignesh R <vigneshr@ti.com>
 Date: Tue, 29 Jan 2019 13:14:22 +0530
 Subject: [PATCH] spi: ti-qspi: Fix mmap read when more than one CS in use
@@ -16,6 +16,7 @@ Fixes: 4dea6c9b0b64 ("spi: spi-ti-qspi: add mmap mode read support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Vignesh R <vigneshr@ti.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/spi/spi-ti-qspi.c b/drivers/spi/spi-ti-qspi.c
 index 5f19016bbf10..b9fb6493cd6b 100644

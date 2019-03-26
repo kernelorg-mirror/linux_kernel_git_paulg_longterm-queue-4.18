@@ -1,4 +1,4 @@
-From f4817843e39ce78aace0195a57d4e8500a65a898 Mon Sep 17 00:00:00 2001
+From 05eb8c258e3718dedcb7a036cfbb98c31e5cfc1a Mon Sep 17 00:00:00 2001
 From: Lubomir Rintel <lkundrak@v3.sk>
 Date: Sun, 24 Feb 2019 13:00:53 +0100
 Subject: [PATCH] serial: 8250_of: assume reg-shift of 2 for mrvl,mmp-uart
@@ -15,9 +15,10 @@ the same as the older deprecated driver.
 Signed-off-by: Lubomir Rintel <lkundrak@v3.sk>
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/8250/8250_of.c b/drivers/tty/serial/8250/8250_of.c
-index 17da8af36aa1..0277479c87e9 100644
+index 863e86b9a424..00cf9e4cb4a6 100644
 --- a/drivers/tty/serial/8250/8250_of.c
 +++ b/drivers/tty/serial/8250/8250_of.c
 @@ -130,6 +130,10 @@ static int of_platform_serial_setup(struct platform_device *ofdev,

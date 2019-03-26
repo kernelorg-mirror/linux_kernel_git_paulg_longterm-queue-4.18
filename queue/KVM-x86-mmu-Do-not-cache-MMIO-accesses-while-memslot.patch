@@ -1,4 +1,4 @@
-From ddfd1730fd829743e41213e32ccc8b4aa6dc8325 Mon Sep 17 00:00:00 2001
+From 45819b359310214dbccf180c9b9417692e8b58d9 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Tue, 5 Feb 2019 13:01:13 -0800
 Subject: [PATCH] KVM: x86/mmu: Do not cache MMIO accesses while memslots are
@@ -32,9 +32,10 @@ Fixes: 56f17dd3fbc4 ("kvm: x86: fix stale mmio cache bug")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/x86.h b/arch/x86/kvm/x86.h
-index 224cd0a47568..20ede17202bf 100644
+index 257f27620bc2..77b5fd584cd9 100644
 --- a/arch/x86/kvm/x86.h
 +++ b/arch/x86/kvm/x86.h
 @@ -181,6 +181,11 @@ static inline bool emul_is_noncanonical_address(u64 la,

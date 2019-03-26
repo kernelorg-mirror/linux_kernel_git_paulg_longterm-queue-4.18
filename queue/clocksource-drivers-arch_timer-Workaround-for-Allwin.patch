@@ -1,4 +1,4 @@
-From 023be98ba9bd878397ed7e35db83bccd1b7b7d8d Mon Sep 17 00:00:00 2001
+From bccfed4cec7049f58e9bf82df46bcddc4f29fae5 Mon Sep 17 00:00:00 2001
 From: Samuel Holland <samuel@sholland.org>
 Date: Sat, 12 Jan 2019 20:17:18 -0600
 Subject: [PATCH] clocksource/drivers/arch_timer: Workaround for Allwinner A64
@@ -137,6 +137,7 @@ Tested-by: Andre Przywara <andre.przywara@arm.com>
 Signed-off-by: Samuel Holland <samuel@sholland.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: Daniel Lezcano <daniel.lezcano@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/arm64/silicon-errata.txt b/Documentation/arm64/silicon-errata.txt
 index 3b2f2dd82225..3c6fc2e08d04 100644

@@ -1,4 +1,4 @@
-From 26cd8657c7e745686a4c54a5cccf721ede208a25 Mon Sep 17 00:00:00 2001
+From 097e68d4b599ea12ef1ba06f5e6c9c0bf2a04074 Mon Sep 17 00:00:00 2001
 From: Enric Balletbo i Serra <enric.balletbo@collabora.com>
 Date: Sat, 26 Jan 2019 11:37:28 +0100
 Subject: [PATCH] arm64: dts: rockchip: fix graph_port warning on rk3399 bob
@@ -18,6 +18,7 @@ arch/arm64/boot/dts/rockchip/rk3399-sapphire-excavator.dts:94.9-98.5: Warning (g
 
 Signed-off-by: Enric Balletbo i Serra <enric.balletbo@collabora.com>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dts b/arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dts
 index 1ee0dc0d9f10..d1cf404b8708 100644
@@ -33,10 +34,10 @@ index 1ee0dc0d9f10..d1cf404b8708 100644
  				remote-endpoint = <&edp_out_panel>;
  			};
 diff --git a/arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dts b/arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dts
-index 81e73103fa78..15e254a77391 100644
+index 82179125bfb7..1fe7bcd6329d 100644
 --- a/arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dts
 +++ b/arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dts
-@@ -43,7 +43,7 @@
+@@ -98,7 +98,7 @@
  		backlight = <&backlight>;
  		power-supply = <&pp3300_disp>;
  
@@ -46,10 +47,10 @@ index 81e73103fa78..15e254a77391 100644
  				remote-endpoint = <&edp_out_panel>;
  			};
 diff --git a/arch/arm64/boot/dts/rockchip/rk3399-sapphire-excavator.dts b/arch/arm64/boot/dts/rockchip/rk3399-sapphire-excavator.dts
-index 0b8f1edbd746..b48a63c3efc3 100644
+index ad7548d3b93d..aff23a08d011 100644
 --- a/arch/arm64/boot/dts/rockchip/rk3399-sapphire-excavator.dts
 +++ b/arch/arm64/boot/dts/rockchip/rk3399-sapphire-excavator.dts
-@@ -91,7 +91,7 @@
+@@ -87,7 +87,7 @@
  		pinctrl-0 = <&lcd_panel_reset>;
  		power-supply = <&vcc3v3_s0>;
  

@@ -1,4 +1,4 @@
-From 67a11611e1a5211f6569044fbf8150875764d1d0 Mon Sep 17 00:00:00 2001
+From 5ed9bbfdec06a7bdb77a1550a236960b677b557c Mon Sep 17 00:00:00 2001
 From: yangerkun <yangerkun@huawei.com>
 Date: Mon, 11 Feb 2019 00:02:05 -0500
 Subject: [PATCH] ext4: fix check of inode in swap_inode_boot_loader
@@ -15,6 +15,7 @@ lock.
 Signed-off-by: yangerkun <yangerkun@huawei.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
 index d37dafa1d133..597e8b617f92 100644

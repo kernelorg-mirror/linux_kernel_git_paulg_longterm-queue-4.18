@@ -1,4 +1,4 @@
-From 3af349639597fea582a93604734d717e59a0e223 Mon Sep 17 00:00:00 2001
+From b47bca02b72a3b162acc81a72e18fbcb4d1853c3 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 31 Jan 2019 23:51:40 -0800
 Subject: [PATCH] crypto: x86/aesni-gcm - fix crash on empty plaintext
@@ -20,12 +20,13 @@ Cc: <stable@vger.kernel.org> # v4.17+
 Cc: Dave Watson <davejwatson@fb.com>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/crypto/aesni-intel_glue.c b/arch/x86/crypto/aesni-intel_glue.c
-index 9b5ccde3ef31..1e3d2102033a 100644
+index e4b78f962874..917f25e4d0a8 100644
 --- a/arch/x86/crypto/aesni-intel_glue.c
 +++ b/arch/x86/crypto/aesni-intel_glue.c
-@@ -813,11 +813,14 @@ static int gcmaes_crypt_by_sg(bool enc, struct aead_request *req,
+@@ -830,11 +830,14 @@ static int gcmaes_crypt_by_sg(bool enc, struct aead_request *req,
  		scatterwalk_map_and_copy(assoc, req->src, 0, assoclen, 0);
  	}
  

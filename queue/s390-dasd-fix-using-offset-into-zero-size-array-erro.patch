@@ -1,4 +1,4 @@
-From 4a8ef6999bce998fa5813023a9a6b56eea329dba Mon Sep 17 00:00:00 2001
+From 88d0058afd47bfc9419fe4ce7527dbaf216f59c0 Mon Sep 17 00:00:00 2001
 From: Stefan Haberland <sth@linux.ibm.com>
 Date: Wed, 21 Nov 2018 12:39:47 +0100
 Subject: [PATCH] s390/dasd: fix using offset into zero size array error
@@ -67,9 +67,10 @@ Fixes: 52898025cf7d ("[S390] dasd: security and PSF update patch for EMC CKD ioc
 Reported-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Stefan Haberland <sth@linux.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/block/dasd_eckd.c b/drivers/s390/block/dasd_eckd.c
-index 4e7b55a14b1a..6e294b4d3635 100644
+index 43e3398c9268..a718bcbf90b5 100644
 --- a/drivers/s390/block/dasd_eckd.c
 +++ b/drivers/s390/block/dasd_eckd.c
 @@ -4469,6 +4469,14 @@ static int dasd_symm_io(struct dasd_device *device, void __user *argp)

@@ -1,4 +1,4 @@
-From f275a4659484716259cc46268d9043424e51cf0f Mon Sep 17 00:00:00 2001
+From 2544f1cddea90dbe791871f2d62c913f51e910b4 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Date: Thu, 27 Dec 2018 16:42:25 +0100
 Subject: [PATCH] i2c: bcm2835: Clear current buffer pointers and counts after
@@ -30,12 +30,13 @@ Fixes: e2474541032d ("i2c: bcm2835: Fix hang for writing messages larger than 16
 Signed-off-by: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Acked-by: Stefan Wahren <stefan.wahren@i2se.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-bcm2835.c b/drivers/i2c/busses/i2c-bcm2835.c
-index ec6e69aa3a8e..d2fbb4bb4a43 100644
+index 44deae78913e..4d19254f78c8 100644
 --- a/drivers/i2c/busses/i2c-bcm2835.c
 +++ b/drivers/i2c/busses/i2c-bcm2835.c
-@@ -183,6 +183,15 @@ static void bcm2835_i2c_start_transfer(struct bcm2835_i2c_dev *i2c_dev)
+@@ -191,6 +191,15 @@ static void bcm2835_i2c_start_transfer(struct bcm2835_i2c_dev *i2c_dev)
  	bcm2835_i2c_writel(i2c_dev, BCM2835_I2C_C, c);
  }
  
@@ -51,7 +52,7 @@ index ec6e69aa3a8e..d2fbb4bb4a43 100644
  /*
   * Note about I2C_C_CLEAR on error:
   * The I2C_C_CLEAR on errors will take some time to resolve -- if you were in
-@@ -283,6 +292,9 @@ static int bcm2835_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+@@ -291,6 +300,9 @@ static int bcm2835_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
  
  	time_left = wait_for_completion_timeout(&i2c_dev->completion,
  						adap->timeout);

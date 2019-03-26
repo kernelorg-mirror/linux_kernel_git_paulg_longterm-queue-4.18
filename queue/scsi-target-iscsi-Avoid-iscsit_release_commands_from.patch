@@ -1,4 +1,4 @@
-From 32e36bfbcf31452a854263e7c7f32fbefc4b44d8 Mon Sep 17 00:00:00 2001
+From e1ea4ca5cc1c171c67394814753b0853c39d0f02 Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bvanassche@acm.org>
 Date: Fri, 25 Jan 2019 10:34:56 -0800
 Subject: [PATCH] scsi: target/iscsi: Avoid iscsit_release_commands_from_conn()
@@ -103,12 +103,13 @@ Cc: Hannes Reinecke <hare@suse.de>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
-index 7059ffdb0c20..408d77eb717c 100644
+index 8e1c3cff567a..1738e62571c0 100644
 --- a/drivers/target/iscsi/iscsi_target.c
 +++ b/drivers/target/iscsi/iscsi_target.c
-@@ -4038,9 +4038,9 @@ static void iscsit_release_commands_from_conn(struct iscsi_conn *conn)
+@@ -4048,9 +4048,9 @@ static void iscsit_release_commands_from_conn(struct iscsi_conn *conn)
  		struct se_cmd *se_cmd = &cmd->se_cmd;
  
  		if (se_cmd->se_tfo != NULL) {

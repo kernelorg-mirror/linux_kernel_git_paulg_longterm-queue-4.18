@@ -1,4 +1,4 @@
-From 8a5eda4974923ad08678751de97e7bc472797ec7 Mon Sep 17 00:00:00 2001
+From 1703be5e5025a5bcf7068aff5711b8c69da6c3ce Mon Sep 17 00:00:00 2001
 From: Vadim Lomovtsev <vlomovtsev@marvell.com>
 Date: Wed, 20 Feb 2019 11:02:43 +0000
 Subject: [PATCH] net: thunderx: make CFG_DONE message to run through generic
@@ -14,6 +14,7 @@ nicvf_send_msg_to_pf() routine.
 
 Signed-off-by: Vadim Lomovtsev <vlomovtsev@marvell.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cavium/thunder/nic_main.c b/drivers/net/ethernet/cavium/thunder/nic_main.c
 index 6c8dcb65ff03..90497a27df18 100644

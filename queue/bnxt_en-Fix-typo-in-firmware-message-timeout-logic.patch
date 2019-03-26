@@ -1,4 +1,4 @@
-From 67681d02aaa1db9044a16df4ca9c77cde1221a3e Mon Sep 17 00:00:00 2001
+From e085c541345c8010c04650a8037e536107be1322 Mon Sep 17 00:00:00 2001
 From: Michael Chan <michael.chan@broadcom.com>
 Date: Wed, 20 Feb 2019 19:07:31 -0500
 Subject: [PATCH] bnxt_en: Fix typo in firmware message timeout logic.
@@ -14,12 +14,13 @@ firmware messages than intended.  Fix it by using the proper counter.
 Fixes: 9751e8e71487 ("bnxt_en: reduce timeout on initial HWRM calls")
 Signed-off-by: Michael Chan <michael.chan@broadcom.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 8bc7e495b027..1ddd6721d7cd 100644
+index 106ebc80d4be..9c9fbe36f499 100644
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -3903,7 +3903,7 @@ static int bnxt_hwrm_do_send_msg(struct bnxt *bp, void *msg, u32 msg_len,
+@@ -3553,7 +3553,7 @@ static int bnxt_hwrm_do_send_msg(struct bnxt *bp, void *msg, u32 msg_len,
  			if (len)
  				break;
  			/* on first few passes, just barely sleep */

@@ -1,4 +1,4 @@
-From 6d183ca8baec983dc4208ca45ece3c36763df912 Mon Sep 17 00:00:00 2001
+From f0a4c9cb881a0528f5fb4cfbae6207b248765b46 Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Thu, 21 Feb 2019 19:08:37 +0000
 Subject: [PATCH] powerpc/wii: properly disable use of BATs when requested.
@@ -16,12 +16,13 @@ Cc: stable@vger.kernel.org
 Reviewed-by: Jonathan Neuschafer <j.neuschaefer@gmx.net>
 Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/platforms/embedded6xx/wii.c b/arch/powerpc/platforms/embedded6xx/wii.c
-index ecf703ee3a76..ac4ee88efc80 100644
+index 8bb46dcbebd8..95876adbd497 100644
 --- a/arch/powerpc/platforms/embedded6xx/wii.c
 +++ b/arch/powerpc/platforms/embedded6xx/wii.c
-@@ -83,6 +83,10 @@ unsigned long __init wii_mmu_mapin_mem2(unsigned long top)
+@@ -93,6 +93,10 @@ unsigned long __init wii_mmu_mapin_mem2(unsigned long top)
  	/* MEM2 64MB@0x10000000 */
  	delta = wii_hole_start + wii_hole_size;
  	size = top - delta;

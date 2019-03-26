@@ -1,4 +1,4 @@
-From 83540fbc8812a580b6ad8f93f4c29e62e417687e Mon Sep 17 00:00:00 2001
+From b0df2011d725f79bf158c56b13edfef0ba1e9cb4 Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Wed, 20 Feb 2019 17:54:43 +0100
 Subject: [PATCH] tracing/perf: Use strndup_user() instead of buggy open-coded
@@ -20,12 +20,13 @@ Reviewed-by: Masami Hiramatsu <mhiramat@kernel.org>
 Acked-by: Song Liu <songliubraving@fb.com>
 Signed-off-by: Jann Horn <jannh@google.com>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/trace_event_perf.c b/kernel/trace/trace_event_perf.c
-index 76217bbef815..4629a6104474 100644
+index c79193e598f5..56fa294919b5 100644
 --- a/kernel/trace/trace_event_perf.c
 +++ b/kernel/trace/trace_event_perf.c
-@@ -299,15 +299,13 @@ int perf_uprobe_init(struct perf_event *p_event,
+@@ -297,15 +297,13 @@ int perf_uprobe_init(struct perf_event *p_event, bool is_retprobe)
  
  	if (!p_event->attr.uprobe_path)
  		return -EINVAL;

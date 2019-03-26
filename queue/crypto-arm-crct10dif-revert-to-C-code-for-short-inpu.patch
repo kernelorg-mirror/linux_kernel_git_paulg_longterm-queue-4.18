@@ -1,4 +1,4 @@
-From 62fecf295e3c48be1b5f17c440b93875b9adb4d6 Mon Sep 17 00:00:00 2001
+From 4637e272853ca65bd8f2e79f8cfa2cf0ef5b81d2 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Sun, 27 Jan 2019 10:16:52 +0100
 Subject: [PATCH] crypto: arm/crct10dif - revert to C code for short inputs
@@ -25,6 +25,7 @@ Fixes: 1d481f1cd892 ("crypto: arm/crct10dif - port x86 SSE implementation to ARM
 Cc: <stable@vger.kernel.org> # v4.10+
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/crypto/crct10dif-ce-core.S b/arch/arm/crypto/crct10dif-ce-core.S
 index ce45ba0c0687..16019b5961e7 100644

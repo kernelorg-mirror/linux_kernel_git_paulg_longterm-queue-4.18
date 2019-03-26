@@ -1,4 +1,4 @@
-From 966d23a006ca7b44ac8cf4d0c96b19785e0c3da0 Mon Sep 17 00:00:00 2001
+From bcc62d61d0fcc82c91e4ca0fa1e4c375293d393c Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Tue, 15 Jan 2019 10:47:00 -0800
 Subject: [PATCH] libnvdimm/label: Clear 'updating' flag after label-set update
@@ -29,12 +29,13 @@ Fixes: f524bf271a5c ("libnvdimm: write pmem label set")
 Cc: <stable@vger.kernel.org>
 Cc: Kelly Couch <kelly.j.couch@intel.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvdimm/label.c b/drivers/nvdimm/label.c
-index a11bf4e6b451..6d6e9a12150b 100644
+index 1d28cd656536..1eeb7be6aa34 100644
 --- a/drivers/nvdimm/label.c
 +++ b/drivers/nvdimm/label.c
-@@ -755,7 +755,7 @@ static const guid_t *to_abstraction_guid(enum nvdimm_claim_class claim_class,
+@@ -625,7 +625,7 @@ static const guid_t *to_abstraction_guid(enum nvdimm_claim_class claim_class,
  
  static int __pmem_label_update(struct nd_region *nd_region,
  		struct nd_mapping *nd_mapping, struct nd_namespace_pmem *nspm,
@@ -43,7 +44,7 @@ index a11bf4e6b451..6d6e9a12150b 100644
  {
  	struct nd_namespace_common *ndns = &nspm->nsio.common;
  	struct nd_interleave_set *nd_set = nd_region->nd_set;
-@@ -796,7 +796,7 @@ static int __pmem_label_update(struct nd_region *nd_region,
+@@ -666,7 +666,7 @@ static int __pmem_label_update(struct nd_region *nd_region,
  	memcpy(nd_label->uuid, nspm->uuid, NSLABEL_UUID_LEN);
  	if (nspm->alt_name)
  		memcpy(nd_label->name, nspm->alt_name, NSLABEL_NAME_LEN);
@@ -52,7 +53,7 @@ index a11bf4e6b451..6d6e9a12150b 100644
  	nd_label->nlabel = __cpu_to_le16(nd_region->ndr_mappings);
  	nd_label->position = __cpu_to_le16(pos);
  	nd_label->isetcookie = __cpu_to_le64(cookie);
-@@ -1249,13 +1249,13 @@ static int del_labels(struct nd_mapping *nd_mapping, u8 *uuid)
+@@ -1120,13 +1120,13 @@ static int del_labels(struct nd_mapping *nd_mapping, u8 *uuid)
  int nd_pmem_namespace_label_update(struct nd_region *nd_region,
  		struct nd_namespace_pmem *nspm, resource_size_t size)
  {
@@ -68,7 +69,7 @@ index a11bf4e6b451..6d6e9a12150b 100644
  
  		if (size == 0) {
  			rc = del_labels(nd_mapping, nspm->uuid);
-@@ -1273,7 +1273,20 @@ int nd_pmem_namespace_label_update(struct nd_region *nd_region,
+@@ -1144,7 +1144,20 @@ int nd_pmem_namespace_label_update(struct nd_region *nd_region,
  		if (rc < 0)
  			return rc;
  

@@ -1,4 +1,4 @@
-From ba7d7433a0e998c902132bd47330e355a1eaa894 Mon Sep 17 00:00:00 2001
+From 9807f1127de4e6bfc9a7c99d057ae7016a653281 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sun, 6 Jan 2019 18:47:42 -0800
 Subject: [PATCH] crypto: hash - set CRYPTO_TFM_NEED_KEY if ->setkey() fails
@@ -30,9 +30,10 @@ Fixes: 9fa68f620041 ("crypto: hash - prevent using keyed hashes without setting 
 Cc: stable@vger.kernel.org
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/ahash.c b/crypto/ahash.c
-index 5d320a811f75..ca0d3e281fef 100644
+index fc8402093525..158e716f21a1 100644
 --- a/crypto/ahash.c
 +++ b/crypto/ahash.c
 @@ -190,6 +190,21 @@ static int ahash_setkey_unaligned(struct crypto_ahash *tfm, const u8 *key,
@@ -81,7 +82,7 @@ index 5d320a811f75..ca0d3e281fef 100644
  static inline unsigned int ahash_align_buffer_size(unsigned len,
  						   unsigned long mask)
  {
-@@ -489,8 +500,7 @@ static int crypto_ahash_init_tfm(struct crypto_tfm *tfm)
+@@ -467,8 +478,7 @@ static int crypto_ahash_init_tfm(struct crypto_tfm *tfm)
  
  	if (alg->setkey) {
  		hash->setkey = alg->setkey;
@@ -92,7 +93,7 @@ index 5d320a811f75..ca0d3e281fef 100644
  
  	return 0;
 diff --git a/crypto/shash.c b/crypto/shash.c
-index 44d297b82a8f..40311ccad3fa 100644
+index 5d732c6bb4b2..a04145e5306a 100644
 --- a/crypto/shash.c
 +++ b/crypto/shash.c
 @@ -53,6 +53,13 @@ static int shash_setkey_unaligned(struct crypto_shash *tfm, const u8 *key,
@@ -121,7 +122,7 @@ index 44d297b82a8f..40311ccad3fa 100644
  
  	crypto_shash_clear_flags(tfm, CRYPTO_TFM_NEED_KEY);
  	return 0;
-@@ -373,7 +382,8 @@ int crypto_init_shash_ops_async(struct crypto_tfm *tfm)
+@@ -368,7 +377,8 @@ int crypto_init_shash_ops_async(struct crypto_tfm *tfm)
  	crt->final = shash_async_final;
  	crt->finup = shash_async_finup;
  	crt->digest = shash_async_digest;
@@ -131,7 +132,7 @@ index 44d297b82a8f..40311ccad3fa 100644
  
  	crypto_ahash_set_flags(crt, crypto_shash_get_flags(shash) &
  				    CRYPTO_TFM_NEED_KEY);
-@@ -395,9 +405,7 @@ static int crypto_shash_init_tfm(struct crypto_tfm *tfm)
+@@ -390,9 +400,7 @@ static int crypto_shash_init_tfm(struct crypto_tfm *tfm)
  
  	hash->descsize = alg->descsize;
  
