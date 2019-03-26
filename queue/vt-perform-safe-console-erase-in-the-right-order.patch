@@ -1,4 +1,4 @@
-From a6dbe442755999960ca54a9b8ecfd9606be0ea75 Mon Sep 17 00:00:00 2001
+From 5f0a05cb21d68b2d297687b79a21c907e10ba1dd Mon Sep 17 00:00:00 2001
 From: Nicolas Pitre <nicolas.pitre@linaro.org>
 Date: Mon, 11 Feb 2019 19:36:41 -0500
 Subject: [PATCH] vt: perform safe console erase in the right order
@@ -21,10 +21,10 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
-index cbf6cb139dcb..d34984aa646d 100644
+index 733aaaff525e..ae03a2704911 100644
 --- a/drivers/tty/vt/vt.c
 +++ b/drivers/tty/vt/vt.c
-@@ -935,8 +935,11 @@ static void flush_scrollback(struct vc_data *vc)
+@@ -631,8 +631,11 @@ static void flush_scrollback(struct vc_data *vc)
  {
  	WARN_CONSOLE_UNLOCKED();
  
@@ -36,7 +36,7 @@ index cbf6cb139dcb..d34984aa646d 100644
  }
  
  /*
-@@ -1505,8 +1508,10 @@ static void csi_J(struct vc_data *vc, int vpar)
+@@ -1179,8 +1182,10 @@ static void csi_J(struct vc_data *vc, int vpar)
  			count = ((vc->vc_pos - vc->vc_origin) >> 1) + 1;
  			start = (unsigned short *)vc->vc_origin;
  			break;
@@ -45,10 +45,10 @@ index cbf6cb139dcb..d34984aa646d 100644
 +			/* fallthrough */
  		case 2: /* erase whole display */
 -		case 3: /* (and scrollback buffer later) */
- 			vc_uniscr_clear_lines(vc, 0, vc->vc_rows);
  			count = vc->vc_cols * vc->vc_rows;
  			start = (unsigned short *)vc->vc_origin;
-@@ -1515,13 +1520,7 @@ static void csi_J(struct vc_data *vc, int vpar)
+ 			break;
+@@ -1188,13 +1193,7 @@ static void csi_J(struct vc_data *vc, int vpar)
  			return;
  	}
  	scr_memsetw(start, vc->vc_video_erase_char, 2 * count);
