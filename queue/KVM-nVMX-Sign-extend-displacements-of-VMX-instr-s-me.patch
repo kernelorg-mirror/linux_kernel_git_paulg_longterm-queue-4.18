@@ -1,4 +1,4 @@
-From 946c522b603f281195af1df91837a1d4d1eb3bc9 Mon Sep 17 00:00:00 2001
+From de1878940684c292b3837edd3ff7e13159d4c2e6 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Wed, 23 Jan 2019 14:39:23 -0800
 Subject: [PATCH] KVM: nVMX: Sign extend displacements of VMX instr's mem
@@ -50,11 +50,11 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index 0e67649e39ce..d531f4c91a34 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -4020,6 +4020,10 @@ int get_vmx_mem_address(struct kvm_vcpu *vcpu, unsigned long exit_qualification,
+diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
+index b25538e333da..c1cac304121b 100644
+--- a/arch/x86/kvm/vmx.c
++++ b/arch/x86/kvm/vmx.c
+@@ -7976,6 +7976,10 @@ static int get_vmx_mem_address(struct kvm_vcpu *vcpu,
  	/* Addr = segment_base + offset */
  	/* offset = base + [index * scale] + displacement */
  	off = exit_qualification; /* holds the displacement */
