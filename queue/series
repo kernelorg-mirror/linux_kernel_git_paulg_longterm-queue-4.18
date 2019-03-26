@@ -255,5 +255,4 @@ KVM-x86-mmu-Do-not-cache-MMIO-accesses-while-memslot.patch
 KVM-nVMX-Sign-extend-displacements-of-VMX-instr-s-me.patch
 KVM-nVMX-Apply-addr-size-mask-to-effective-address-f.patch
 KVM-nVMX-Ignore-limit-checks-on-VMX-instructions-usi.patch
-bcache-use-REQ_META-REQ_PRIO-to-indicate-bio-for-met.patch
 s390-setup-fix-boot-crash-for-machine-without-EDAT-1.patch
