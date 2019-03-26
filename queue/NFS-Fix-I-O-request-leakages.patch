@@ -1,4 +1,4 @@
-From f57dcf4c72113c745d83f1c65f7291299f65c14f Mon Sep 17 00:00:00 2001
+From a098694c8f5a837f788fa7b122a434e56e2851f5 Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trond.myklebust@hammerspace.com>
 Date: Wed, 13 Feb 2019 09:21:38 -0500
 Subject: [PATCH] NFS: Fix I/O request leakages
@@ -21,7 +21,7 @@ Cc: stable@vger.kernel.org # v4.0: d600ad1f2bdb: NFS41: pop some layoutget
 Cc: stable@vger.kernel.org # v4.0+
 
 diff --git a/fs/nfs/pagelist.c b/fs/nfs/pagelist.c
-index e54d899c1848..301880a3ad8e 100644
+index 7e6425791388..0912c8e4a242 100644
 --- a/fs/nfs/pagelist.c
 +++ b/fs/nfs/pagelist.c
 @@ -988,6 +988,17 @@ static void nfs_pageio_doio(struct nfs_pageio_descriptor *desc)
@@ -55,7 +55,7 @@ index e54d899c1848..301880a3ad8e 100644
  			/* retry add_request for this subreq */
  			nfs_page_group_lock(req);
  			continue;
-@@ -1061,6 +1070,10 @@ err_ptr:
+@@ -1061,6 +1070,10 @@ static int __nfs_pageio_add_request(struct nfs_pageio_descriptor *desc,
  	desc->pg_error = PTR_ERR(subreq);
  	nfs_page_group_unlock(req);
  	return 0;
@@ -80,8 +80,8 @@ index e54d899c1848..301880a3ad8e 100644
 +	if (req != dupreq)
 +		nfs_pageio_cleanup_request(desc, dupreq);
  out_failed:
- 	nfs_pageio_error_cleanup(desc);
- 	return 0;
+ 	/* remember fatal errors */
+ 	if (nfs_error_is_fatal(desc->pg_error))
 -- 
 2.7.4
 
