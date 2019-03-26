@@ -1,4 +1,4 @@
-From 9951379b0ca88c95876ad9778b9099e19a95d566 Mon Sep 17 00:00:00 2001
+From b7fbd147de6d3904b32f9262a6dfcac26a7f14f1 Mon Sep 17 00:00:00 2001
 From: Daniel Axtens <dja@axtens.net>
 Date: Sat, 9 Feb 2019 12:52:53 +0800
 Subject: [PATCH] bcache: never writeback a discard operation
@@ -113,11 +113,11 @@ Signed-off-by: Coly Li <colyli@suse.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 
 diff --git a/drivers/md/bcache/writeback.h b/drivers/md/bcache/writeback.h
-index 6a743d3bb338..4e4c6810dc3c 100644
+index 610fb01de629..c902b0c8cd53 100644
 --- a/drivers/md/bcache/writeback.h
 +++ b/drivers/md/bcache/writeback.h
-@@ -71,6 +71,9 @@ static inline bool should_writeback(struct cached_dev *dc, struct bio *bio,
- 	    in_use > bch_cutoff_writeback_sync)
+@@ -82,6 +82,9 @@ static inline bool should_writeback(struct cached_dev *dc, struct bio *bio,
+ 	    in_use > CUTOFF_WRITEBACK_SYNC)
  		return false;
  
 +	if (bio_op(bio) == REQ_OP_DISCARD)

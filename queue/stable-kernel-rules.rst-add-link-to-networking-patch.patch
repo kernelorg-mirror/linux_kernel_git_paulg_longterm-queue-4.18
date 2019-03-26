@@ -1,4 +1,4 @@
-From a41e8f25fa8f8f67360d88eb0eebbabe95a64bdf Mon Sep 17 00:00:00 2001
+From 3a359222567dd2f116096eebccce708fb6bb7bd3 Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Date: Tue, 22 Jan 2019 19:46:32 +0100
 Subject: [PATCH] stable-kernel-rules.rst: add link to networking patch queue
@@ -15,13 +15,13 @@ Acked-by: David S. Miller <davem@davemloft.net>
 Signed-off-by: Jonathan Corbet <corbet@lwn.net>
 
 diff --git a/Documentation/process/stable-kernel-rules.rst b/Documentation/process/stable-kernel-rules.rst
-index 070e3f04d183..06f743b612c4 100644
+index 36a2dded525b..5a8f4c1eb900 100644
 --- a/Documentation/process/stable-kernel-rules.rst
 +++ b/Documentation/process/stable-kernel-rules.rst
 @@ -38,6 +38,9 @@ Procedure for submitting patches to the -stable tree
   - If the patch covers files in net/ or drivers/net please follow netdev stable
     submission guidelines as described in
-    :ref:`Documentation/networking/netdev-FAQ.rst <netdev-FAQ>`
+    Documentation/networking/netdev-FAQ.txt
 +   after first checking the stable networking queue at
 +   https://patchwork.ozlabs.org/bundle/davem/stable/?series=&submitter=&state=*&q=&archive=
 +   to ensure the requested patch is not already queued up.
