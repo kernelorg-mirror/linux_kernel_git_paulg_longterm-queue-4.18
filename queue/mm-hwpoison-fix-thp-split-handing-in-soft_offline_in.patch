@@ -1,4 +1,4 @@
-From 46612b751c4941c5c0472ddf04027e877ae5990f Mon Sep 17 00:00:00 2001
+From 6614d7c9cf4175733f47ba52d8a1569dfcf2a035 Mon Sep 17 00:00:00 2001
 From: zhongjiang <zhongjiang@huawei.com>
 Date: Tue, 5 Mar 2019 15:41:16 -0800
 Subject: [PATCH] mm: hwpoison: fix thp split handing in
@@ -41,10 +41,10 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/mm/memory-failure.c b/mm/memory-failure.c
-index 831be5ff5f4d..fc8b51744579 100644
+index 03763b2fb1d9..74350ff33e8b 100644
 --- a/mm/memory-failure.c
 +++ b/mm/memory-failure.c
-@@ -1825,19 +1825,17 @@ static int soft_offline_in_use_page(struct page *page, int flags)
+@@ -1691,19 +1691,17 @@ static int soft_offline_in_use_page(struct page *page, int flags)
  	struct page *hpage = compound_head(page);
  
  	if (!PageHuge(page) && PageTransHuge(hpage)) {
@@ -69,7 +69,7 @@ index 831be5ff5f4d..fc8b51744579 100644
 +		unlock_page(page);
  	}
  
- 	/*
+ 	if (PageHuge(page))
 -- 
 2.7.4
 
