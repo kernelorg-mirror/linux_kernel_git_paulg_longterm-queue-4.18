@@ -1,4 +1,4 @@
-From f4e3f4ae1d9c9330de355f432b69952e8cef650c Mon Sep 17 00:00:00 2001
+From 44c1bc037727d86d6568140412ae887440f03af1 Mon Sep 17 00:00:00 2001
 From: Sowjanya Komatineni <skomatineni@nvidia.com>
 Date: Tue, 12 Feb 2019 11:06:44 -0800
 Subject: [PATCH] i2c: tegra: fix maximum transfer size
@@ -18,18 +18,18 @@ Signed-off-by: Sowjanya Komatineni <skomatineni@nvidia.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
 
 diff --git a/drivers/i2c/busses/i2c-tegra.c b/drivers/i2c/busses/i2c-tegra.c
-index a46446dbc48a..036cab795426 100644
+index 797def5319f1..4d6ab6d28c4e 100644
 --- a/drivers/i2c/busses/i2c-tegra.c
 +++ b/drivers/i2c/busses/i2c-tegra.c
-@@ -901,7 +901,7 @@ static const struct i2c_algorithm tegra_i2c_algo = {
+@@ -789,7 +789,7 @@ static const struct i2c_algorithm tegra_i2c_algo = {
+ /* payload size is only 12 bit */
  static const struct i2c_adapter_quirks tegra_i2c_quirks = {
- 	.flags = I2C_AQ_NO_ZERO_LEN,
  	.max_read_len = 4096,
 -	.max_write_len = 4096,
 +	.max_write_len = 4096 - 12,
  };
  
- static const struct i2c_adapter_quirks tegra194_i2c_quirks = {
+ static const struct tegra_i2c_hw_feature tegra20_i2c_hw = {
 -- 
 2.7.4
 
