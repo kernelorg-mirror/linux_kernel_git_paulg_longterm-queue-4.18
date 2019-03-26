@@ -1,4 +1,4 @@
-From 349ae63f40638a28c6fce52e8447c2d14b84cc0c Mon Sep 17 00:00:00 2001
+From d8f178a958a6b76b6ee90c27fbe7a0b27f0634a6 Mon Sep 17 00:00:00 2001
 From: Johannes Thumshirn <jthumshirn@suse.de>
 Date: Mon, 18 Feb 2019 11:28:37 +0100
 Subject: [PATCH] btrfs: ensure that a DUP or RAID1 block group has exactly two
@@ -33,12 +33,12 @@ Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 
 diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 03f223aa7194..9024eee889b9 100644
+index ea481854f517..a8542ceb58b7 100644
 --- a/fs/btrfs/volumes.c
 +++ b/fs/btrfs/volumes.c
-@@ -6791,10 +6791,10 @@ static int btrfs_check_chunk_valid(struct btrfs_fs_info *fs_info,
+@@ -6501,10 +6501,10 @@ static int btrfs_check_chunk_valid(struct btrfs_fs_info *fs_info,
+ 		return -EIO;
  	}
- 
  	if ((type & BTRFS_BLOCK_GROUP_RAID10 && sub_stripes != 2) ||
 -	    (type & BTRFS_BLOCK_GROUP_RAID1 && num_stripes < 1) ||
 +	    (type & BTRFS_BLOCK_GROUP_RAID1 && num_stripes != 2) ||
