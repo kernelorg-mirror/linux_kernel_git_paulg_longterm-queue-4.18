@@ -178,7 +178,6 @@ clk-samsung-exynos5-Fix-kfree-of-const-memory-on-set.patch
 clk-ingenic-Fix-round_rate-misbehaving-with-non-inte.patch
 clk-ingenic-Fix-doc-of-ingenic_cgu_div_info.patch
 usb-chipidea-tegra-Fix-missed-ci_hdrc_remove_device.patch
-usb-typec-tps6598x-handle-block-writes-separately-wi.patch
 dmaengine-usb-dmac-Make-DMAC-system-sleep-callbacks-.patch
 mm-hwpoison-fix-thp-split-handing-in-soft_offline_in.patch
 mm-vmalloc-fix-size-check-for-remap_vmalloc_range_pa.patch
