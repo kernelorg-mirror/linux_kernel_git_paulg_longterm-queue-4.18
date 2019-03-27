@@ -1,4 +1,4 @@
-From 4d96e13ee9cd1f7f801e8c7f4b12f09d1da4a5d8 Mon Sep 17 00:00:00 2001
+From 7ed4977adc5c6edfa8dc2eaa124d2d80218103c8 Mon Sep 17 00:00:00 2001
 From: Salil Mehta <salil.mehta@huawei.com>
 Date: Mon, 18 Feb 2019 17:40:32 +0000
 Subject: [PATCH] net: hns: Fixes the missing put_device in positive leg for
@@ -13,12 +13,13 @@ Fixes: c969c6e7ab8c ("net: hns: Fix object reference leaks in hns_dsaf_roce_rese
 Reported-by: John Garry <john.garry@huawei.com>
 Signed-off-by: Salil Mehta <salil.mehta@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
-index b8155f5e71b4..ac55db065f16 100644
+index ec97b18f13fc..e6af72842f7c 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
-@@ -3128,6 +3128,9 @@ int hns_dsaf_roce_reset(struct fwnode_handle *dsaf_fwnode, bool dereset)
+@@ -3134,6 +3134,9 @@ int hns_dsaf_roce_reset(struct fwnode_handle *dsaf_fwnode, bool dereset)
  		dsaf_set_bit(credit, DSAF_SBM_ROCEE_CFG_CRD_EN_B, 1);
  		dsaf_write_dev(dsaf_dev, DSAF_SBM_ROCEE_CFG_REG_REG, credit);
  	}

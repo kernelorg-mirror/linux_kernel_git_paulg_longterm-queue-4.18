@@ -1,4 +1,4 @@
-From 91d3f8a629849968dc91d6ce54f2d46abf4feb7f Mon Sep 17 00:00:00 2001
+From c6ca9a4cd9f2ec96a7514056ef9b6f4fe7d6d261 Mon Sep 17 00:00:00 2001
 From: Alexander Shishkin <alexander.shishkin@linux.intel.com>
 Date: Fri, 1 Mar 2019 10:09:55 +0200
 Subject: [PATCH] intel_th: gth: Fix an off-by-one in output unassigning
@@ -14,6 +14,7 @@ Fix the off-by-one.
 Signed-off-by: Alexander Shishkin <alexander.shishkin@linux.intel.com>
 Fixes: 9ed3f22223c3 ("intel_th: Don't reference unassigned outputs")
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwtracing/intel_th/gth.c b/drivers/hwtracing/intel_th/gth.c
 index cc287cf6eb29..edc52d75e6bd 100644

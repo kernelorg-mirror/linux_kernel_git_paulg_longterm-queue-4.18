@@ -1,4 +1,4 @@
-From c93a49b9769e435990c82297aa0baa31e1538790 Mon Sep 17 00:00:00 2001
+From 9289e4e97b8a62398e16b60988af27c0858a83ca Mon Sep 17 00:00:00 2001
 From: Andrea Claudi <aclaudi@redhat.com>
 Date: Fri, 15 Feb 2019 17:51:48 +0100
 Subject: [PATCH] ipvs: fix warning on unused variable
@@ -24,9 +24,10 @@ Reported-by: Stefano Brivio <sbrivio@redhat.com>
 Signed-off-by: Andrea Claudi <aclaudi@redhat.com>
 Reviewed-by: Stefano Brivio <sbrivio@redhat.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/ipvs/ip_vs_ctl.c b/net/netfilter/ipvs/ip_vs_ctl.c
-index 86afacb07e5f..ac8d848d7624 100644
+index 7dc34961921f..887c5abf662b 100644
 --- a/net/netfilter/ipvs/ip_vs_ctl.c
 +++ b/net/netfilter/ipvs/ip_vs_ctl.c
 @@ -896,12 +896,13 @@ ip_vs_new_dest(struct ip_vs_service *svc, struct ip_vs_dest_user_kern *udest,

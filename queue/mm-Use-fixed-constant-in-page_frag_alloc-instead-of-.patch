@@ -1,4 +1,4 @@
-From 8644772637deb121f7ac2df690cbf83fa63d3b70 Mon Sep 17 00:00:00 2001
+From 9ab2b05322ec6faec6523f8d47cfc5507385f520 Mon Sep 17 00:00:00 2001
 From: Alexander Duyck <alexander.h.duyck@linux.intel.com>
 Date: Fri, 15 Feb 2019 14:44:12 -0800
 Subject: [PATCH] mm: Use fixed constant in page_frag_alloc instead of size + 1
@@ -17,12 +17,13 @@ maximum value into the operation itself.
 Fixes: 2c2ade81741c ("mm: page_alloc: fix ref bias in page_frag_alloc() for 1-byte allocs")
 Signed-off-by: Alexander Duyck <alexander.h.duyck@linux.intel.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 46285d28e43b..7f79b78bc829 100644
+index df6bb7ce4211..0f1f45a14d27 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -4675,11 +4675,11 @@ void *page_frag_alloc(struct page_frag_cache *nc,
+@@ -4535,11 +4535,11 @@ void *page_frag_alloc(struct page_frag_cache *nc,
  		/* Even if we own the page, we do not use atomic_set().
  		 * This would break get_page_unless_zero() users.
  		 */
@@ -36,7 +37,7 @@ index 46285d28e43b..7f79b78bc829 100644
  		nc->offset = size;
  	}
  
-@@ -4695,10 +4695,10 @@ void *page_frag_alloc(struct page_frag_cache *nc,
+@@ -4555,10 +4555,10 @@ void *page_frag_alloc(struct page_frag_cache *nc,
  		size = nc->size;
  #endif
  		/* OK, page count is 0, we can safely set it */
