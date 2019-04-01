@@ -1,10 +1,7 @@
 ALSA-hda-add-Lenovo-IdeaCentre-B550-to-the-power_sav.patch
-ALSA-firewire-motu-use-version-field-of-unit-directo.patch
 mmc-pxamci-fix-enum-type-confusion.patch
 mmc-mxcmmc-Revert-mmc-mxcmmc-handle-highmem-pages.patch
-mmc-renesas_sdhi-limit-block-count-to-16-bit-for-old.patch
 drm-vmwgfx-Don-t-double-free-the-mode-stored-in-par-.patch
-drm-vmwgfx-Return-0-when-gmrid-get_node-runs-out-of-.patch
 iommu-amd-fix-sg-dma_address-for-sg-offset-bigger-th.patch
 libceph-wait-for-latest-osdmap-in-ceph_monc_blacklis.patch
 udf-Fix-crash-on-IO-error-during-truncate.patch
@@ -16,13 +13,9 @@ scsi-ibmvscsi-Protect-ibmvscsi_head-from-concurrent-.patch
 scsi-ibmvscsi-Fix-empty-event-pool-access-during-hos.patch
 futex-Ensure-that-futex-address-is-aligned-in-handle.patch
 cifs-allow-guest-mounts-to-work-for-smb3.11.patch
-perf-probe-Fix-getting-the-kernel-map.patch
 objtool-Move-objtool_file-struct-off-the-stack.patch
-irqchip-gic-v3-its-Fix-comparison-logic-in-lpi_range.patch
 SMB3-Fix-SMB3.1.1-guest-mounts-to-Samba.patch
 ALSA-x86-Fix-runtime-PM-for-hdmi-lpe-audio.patch
-ALSA-hda-ca0132-make-pci_iounmap-call-conditional.patch
-ALSA-ac97-Fix-of-node-refcount-unbalance.patch
 ext4-fix-NULL-pointer-dereference-while-journal-is-a.patch
 ext4-fix-data-corruption-caused-by-unaligned-direct-.patch
 ext4-brelse-all-indirect-buffer-in-ext4_ind_remove_s.patch
@@ -68,8 +61,6 @@ tipc-fix-cancellation-of-topology-subscriptions.patch
 tun-properly-test-for-IFF_UP.patch
 vrf-prevent-adding-upper-devices.patch
 vxlan-Don-t-call-gro_cells_destroy-before-device-is-.patch
-ila-Fix-rhashtable-walker-list-corruption.patch
-net-sched-fix-cleanup-NULL-pointer-exception-in-act_.patch
 thunderx-enable-page-recycling-for-non-XDP-case.patch
 thunderx-eliminate-extra-calls-to-put_page-for-pages.patch
 tun-add-a-missing-rcu_read_unlock-in-error-path.patch
@@ -83,8 +74,6 @@ powerpc-fsl-Flush-branch-predictor-when-entering-KVM.patch
 powerpc-fsl-Enable-runtime-patching-if-nospectre_v2-.patch
 powerpc-fsl-Update-Spectre-v2-reporting.patch
 powerpc-fsl-Fixed-warning-orphan-section-__btb_flush.patch
-powerpc-fsl-Fix-the-flush-of-branch-predictor.patch
-powerpc-security-Fix-spectre_v2-reporting.patch
 Btrfs-fix-incorrect-file-size-after-shrinking-trunca.patch
 btrfs-remove-WARN_ON-in-log_dir_items.patch
 btrfs-don-t-report-readahead-errors-and-don-t-update.patch
@@ -103,7 +92,6 @@ ALSA-pcm-Fix-possible-OOB-access-in-PCM-oss-plugins.patch
 ALSA-pcm-Don-t-suspend-stream-in-unrecoverable-PCM-s.patch
 ALSA-hda-realtek-Add-support-headset-mode-for-DELL-W.patch
 ALSA-hda-realtek-Add-support-headset-mode-for-New-DE.patch
-ALSA-hda-realtek-Enable-headset-MIC-of-Acer-AIO-with.patch
 ALSA-hda-realtek-Enable-headset-MIC-of-Acer-Aspire-Z.patch
 ALSA-hda-realtek-Add-support-for-Acer-Aspire-E5-523G.patch
 ALSA-hda-realtek-Enable-ASUS-X441MB-and-X705FD-heads.patch
@@ -125,7 +113,6 @@ staging-comedi-ni_mio_common-Fix-divide-by-zero-for-.patch
 staging-speakup_soft-Fix-alternate-speech-with-other.patch
 staging-vt6655-Remove-vif-check-from-vnt_interrupt.patch
 staging-vt6655-Fix-interrupt-race-condition-on-devic.patch
-staging-erofs-fix-to-handle-error-path-of-erofs_vmap.patch
 serial-max310x-Fix-to-avoid-potential-NULL-pointer-d.patch
 serial-mvebu-uart-Fix-to-avoid-a-potential-NULL-poin.patch
 serial-sh-sci-Fix-setting-SCSCR_TIE-while-transferri.patch
@@ -135,10 +122,8 @@ USB-serial-mos7720-fix-mos_parport-refcount-imbalanc.patch
 USB-serial-option-set-driver_info-for-SIM5218-and-co.patch
 USB-serial-option-add-support-for-Quectel-EM12.patch
 USB-serial-option-add-Olicard-600.patch
-Disable-kgdboc-failed-by-echo-space-to-sys-module-kg.patch
 fs-proc-proc_sysctl.c-fix-NULL-pointer-dereference-i.patch
 drm-vgem-fix-use-after-free-when-drm_gem_handle_crea.patch
-drm-vkms-fix-use-after-free-when-drm_gem_handle_crea.patch
 drm-i915-gvt-Fix-MI_FLUSH_DW-parsing-with-correct-in.patch
 gpio-exar-add-a-check-for-the-return-value-of-ida_si.patch
 gpio-adnp-Fix-testing-wrong-value-in-adnp_gpio_direc.patch
