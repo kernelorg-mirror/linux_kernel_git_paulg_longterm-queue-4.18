@@ -1,4 +1,4 @@
-From 48432984d718c95cf13e26d487c2d1b697c3c01f Mon Sep 17 00:00:00 2001
+From 9c2ce57ef157ed4bb23a85792a2b8313db164fe9 Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Mon, 25 Feb 2019 17:11:03 +0800
 Subject: [PATCH] f2fs: fix to avoid deadlock of atomic file operations
@@ -144,10 +144,10 @@ Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
 
 diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
-index d74359325da6..e730c334abba 100644
+index 43fecd5eb252..b73a0b6eea07 100644
 --- a/fs/f2fs/segment.c
 +++ b/fs/f2fs/segment.c
-@@ -215,7 +215,8 @@ void f2fs_register_inmem_page(struct inode *inode, struct page *page)
+@@ -216,7 +216,8 @@ void f2fs_register_inmem_page(struct inode *inode, struct page *page)
  }
  
  static int __revoke_inmem_pages(struct inode *inode,
@@ -157,7 +157,7 @@ index d74359325da6..e730c334abba 100644
  {
  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
  	struct inmem_pages *cur, *tmp;
-@@ -227,7 +228,16 @@ static int __revoke_inmem_pages(struct inode *inode,
+@@ -228,7 +229,16 @@ static int __revoke_inmem_pages(struct inode *inode,
  		if (drop)
  			trace_f2fs_commit_inmem_page(page, INMEM_DROP);
  
@@ -173,9 +173,9 @@ index d74359325da6..e730c334abba 100644
 +			lock_page(page);
 +		}
  
- 		f2fs_wait_on_page_writeback(page, DATA, true, true);
+ 		f2fs_wait_on_page_writeback(page, DATA, true);
  
-@@ -318,13 +328,19 @@ void f2fs_drop_inmem_pages(struct inode *inode)
+@@ -311,13 +321,19 @@ void f2fs_drop_inmem_pages(struct inode *inode)
  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
  	struct f2fs_inode_info *fi = F2FS_I(inode);
  
@@ -202,7 +202,7 @@ index d74359325da6..e730c334abba 100644
  
  	clear_inode_flag(inode, FI_ATOMIC_FILE);
  	fi->i_gc_failures[GC_FAILURE_ATOMIC] = 0;
-@@ -429,12 +445,15 @@ retry:
+@@ -421,12 +437,15 @@ static int __f2fs_commit_inmem_pages(struct inode *inode)
  		 * recovery or rewrite & commit last transaction. For other
  		 * error number, revoking was done by filesystem itself.
  		 */
