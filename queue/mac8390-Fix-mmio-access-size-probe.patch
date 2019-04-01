@@ -1,4 +1,4 @@
-From bb9e5c5bcd76f4474eac3baf643d7a39f7bac7bb Mon Sep 17 00:00:00 2001
+From 0b0c307aa59aa084091e2a28be4fe2f0e9d51492 Mon Sep 17 00:00:00 2001
 From: Finn Thain <fthain@telegraphics.com.au>
 Date: Sat, 16 Mar 2019 14:21:19 +1100
 Subject: [PATCH] mac8390: Fix mmio access size probe
@@ -24,19 +24,19 @@ Signed-off-by: Finn Thain <fthain@telegraphics.com.au>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/8390/mac8390.c b/drivers/net/ethernet/8390/mac8390.c
-index 342ae08ec3c2..d60a86aa8aa8 100644
+index b6d735bf8011..c95c22dd19ac 100644
 --- a/drivers/net/ethernet/8390/mac8390.c
 +++ b/drivers/net/ethernet/8390/mac8390.c
-@@ -153,8 +153,6 @@ static void dayna_block_input(struct net_device *dev, int count,
- static void dayna_block_output(struct net_device *dev, int count,
- 			       const unsigned char *buf, int start_page);
+@@ -156,8 +156,6 @@ static void dayna_block_output(struct net_device *dev, int count,
+ #define memcpy_fromio(a, b, c)	memcpy((a), (void *)(b), (c))
+ #define memcpy_toio(a, b, c)	memcpy((void *)(a), (b), (c))
  
 -#define memcmp_withio(a, b, c)	memcmp((a), (void *)(b), (c))
 -
  /* Slow Sane (16-bit chunk memory read/write) Cabletron uses this */
  static void slow_sane_get_8390_hdr(struct net_device *dev,
  				   struct e8390_pkt_hdr *hdr, int ring_page);
-@@ -233,19 +231,26 @@ static enum mac8390_type mac8390_ident(struct nubus_rsrc *fres)
+@@ -236,19 +234,26 @@ static enum mac8390_type mac8390_ident(struct nubus_rsrc *fres)
  
  static enum mac8390_access mac8390_testio(unsigned long membase)
  {
@@ -46,7 +46,7 @@ index 342ae08ec3c2..d60a86aa8aa8 100644
 +	u32 indata = 0;
 +
  	/* Try writing 32 bits */
--	memcpy_toio((void __iomem *)membase, &outdata, 4);
+-	memcpy_toio(membase, &outdata, 4);
 -	/* Now compare them */
 -	if (memcmp_withio(&outdata, membase, 4) == 0)
 +	nubus_writel(outdata, membase);
