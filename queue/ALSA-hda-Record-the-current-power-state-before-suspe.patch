@@ -1,4 +1,4 @@
-From 98081ca62cbac31fb0f7efaf90b2e7384ce22257 Mon Sep 17 00:00:00 2001
+From dd9f3c979e578bf3b5e5cb503e80566601c00ad3 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Tue, 29 Jan 2019 14:03:33 +0100
 Subject: [PATCH] ALSA: hda - Record the current power state before
@@ -20,18 +20,18 @@ it's being called.
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 
 diff --git a/sound/pci/hda/hda_codec.c b/sound/pci/hda/hda_codec.c
-index 9f8d59e7e89f..dbc9eaa81358 100644
+index 16849969c138..d3ed532dc5e9 100644
 --- a/sound/pci/hda/hda_codec.c
 +++ b/sound/pci/hda/hda_codec.c
-@@ -2917,6 +2917,7 @@ static void hda_call_codec_resume(struct hda_codec *codec)
+@@ -2886,6 +2886,7 @@ static void hda_call_codec_resume(struct hda_codec *codec)
  		hda_jackpoll_work(&codec->jackpoll_work.work);
  	else
  		snd_hda_jack_report_sync(codec);
 +	codec->core.dev.power.power_state = PMSG_ON;
- 	snd_hdac_leave_pm(&codec->core);
+ 	atomic_dec(&codec->core.in_pm);
  }
  
-@@ -2950,10 +2951,48 @@ static int hda_codec_runtime_resume(struct device *dev)
+@@ -2919,10 +2920,48 @@ static int hda_codec_runtime_resume(struct device *dev)
  }
  #endif /* CONFIG_PM */
  
