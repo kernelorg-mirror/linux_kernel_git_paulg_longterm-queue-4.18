@@ -64,16 +64,58 @@ vxlan-Don-t-call-gro_cells_destroy-before-device-is-.patch
 thunderx-enable-page-recycling-for-non-XDP-case.patch
 thunderx-eliminate-extra-calls-to-put_page-for-pages.patch
 tun-add-a-missing-rcu_read_unlock-in-error-path.patch
+# v4.19-rc1~24^2~174
+powerpc64s-Show-ori31-availability-in-spectre_v1-sys.patch
+# v4.19-rc1~24^2~78
+powerpc-64-Disable-the-speculation-barrier-from-the-.patch
+# v4.19-rc1~24^2~77
+powerpc-64-Make-stf-barrier-PPC_BOOK3S_64-specific.patch
+# v4.19-rc1~24^2~76
+powerpc-64-Add-CONFIG_PPC_BARRIER_NOSPEC.patch
+# v4.19-rc1~24^2~75
+powerpc-64-Call-setup_barrier_nospec-from-setup_arch.patch
+# v4.19-rc1~24^2~74
+powerpc-64-Make-meltdown-reporting-Book3S-64-specifi.patch
+# v4.19-rc1~24^2~73
+powerpc-fsl-Add-barrier_nospec-implementation-for-NX.patch
+# v4.19-rc1~24^2~72
+powerpc-fsl-Sanitize-the-syscall-table-for-NXP-Power.patch
+# v4.19-rc1~24^2~70
+powerpc-asm-Add-a-patch_site-macro-helpers-for-patch.patch
+# v4.19-rc1~24^2~69
+powerpc-64s-Add-new-security-feature-flags-for-count.patch
+# v4.19-rc1~24^2~68
+powerpc-64s-Add-support-for-software-count-cache-flu.patch
+# v4.19-rc1~24^2~67
+powerpc-pseries-Query-hypervisor-for-count-cache-flu.patch
+# v4.19-rc1~24^2~66
+powerpc-powernv-Query-firmware-for-count-cache-flush.patch
+# v5.0-rc1~137^2~71
 powerpc-fsl-Add-infrastructure-to-fixup-branch-predi.patch
+# v5.0-rc1~137^2~70
 powerpc-fsl-Add-macro-to-flush-the-branch-predictor.patch
+# v5.0-rc1~137^2~69
+powerpc-fsl-Fix-spectre_v2-mitigations-reporting.patch
+# v5.0-rc1~137^2~68
 powerpc-fsl-Emulate-SPRN_BUCSR-register.patch
+# v5.0-rc1~137^2~67
 powerpc-fsl-Add-nospectre_v2-command-line-argument.patch
+# v5.0-rc1~137^2~66
 powerpc-fsl-Flush-the-branch-predictor-at-each-kerne.patch
+# v5.0-rc1~137^2~65
 powerpc-fsl-Flush-the-branch-predictor-at-each-kerne.patch
+# v5.0-rc1~137^2~64
 powerpc-fsl-Flush-branch-predictor-when-entering-KVM.patch
+# v5.0-rc1~137^2~63
 powerpc-fsl-Enable-runtime-patching-if-nospectre_v2-.patch
+# v5.0-rc1~137^2~62
 powerpc-fsl-Update-Spectre-v2-reporting.patch
+# v5.0-rc1~31^2~6
 powerpc-fsl-Fixed-warning-orphan-section-__btb_flush.patch
+# v5.1-rc1~11^2~15
+powerpc-fsl-Fix-the-flush-of-branch-predictor.patch
+# v5.1-rc2~16^2
+powerpc-security-Fix-spectre_v2-reporting.patch
 Btrfs-fix-incorrect-file-size-after-shrinking-trunca.patch
 btrfs-remove-WARN_ON-in-log_dir_items.patch
 btrfs-don-t-report-readahead-errors-and-don-t-update.patch
