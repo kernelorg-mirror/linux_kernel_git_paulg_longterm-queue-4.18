@@ -1,4 +1,4 @@
-From c28218d4abbf4f2035495334d8bfcba64bda4787 Mon Sep 17 00:00:00 2001
+From 1619f0058fa8c52ee6142cc65d23ad8af8073b4d Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Sat, 28 Jul 2018 09:06:38 +1000
 Subject: [PATCH] powerpc/fsl: Sanitize the syscall table for NXP PowerPC 32
@@ -12,18 +12,18 @@ Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
 
 diff --git a/arch/powerpc/kernel/entry_32.S b/arch/powerpc/kernel/entry_32.S
-index 3bd097be90d9..e58c3f467db5 100644
+index 7c1f4e3d2d7f..5e7a46f25b00 100644
 --- a/arch/powerpc/kernel/entry_32.S
 +++ b/arch/powerpc/kernel/entry_32.S
-@@ -35,6 +35,7 @@
+@@ -33,6 +33,7 @@
+ #include <asm/unistd.h>
+ #include <asm/ptrace.h>
  #include <asm/export.h>
- #include <asm/asm-405.h>
- #include <asm/feature-fixups.h>
 +#include <asm/barrier.h>
  
  /*
   * MSR_KERNEL is > 0x10000 on 4xx/Book-E since it include MSR_CE.
-@@ -360,6 +361,15 @@ syscall_dotrace_cont:
+@@ -358,6 +359,15 @@ syscall_dotrace_cont:
  	ori	r10,r10,sys_call_table@l
  	slwi	r0,r0,2
  	bge-	66f
