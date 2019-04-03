@@ -1,4 +1,4 @@
-From 0ccc3876e4b2a1559a4dbe3126dda4459d38a83b Mon Sep 17 00:00:00 2001
+From 19a44496dcefdce1d27e783690fe972ecbe115fa Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Tue, 19 Mar 2019 17:18:13 +0000
 Subject: [PATCH] Btrfs: fix assertion failure on fsync with NO_HOLES enabled
@@ -85,17 +85,21 @@ therefore just remove the assertion.
 CC: stable@vger.kernel.org # 4.4+
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+[PG: removed assert block is slightly different in 4.18.x code base]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index 960ea49a7a0f..561884f60d35 100644
+index 3a62bf4768cc..d5a37a34fec4 100644
 --- a/fs/btrfs/tree-log.c
 +++ b/fs/btrfs/tree-log.c
-@@ -4725,15 +4725,8 @@ static int btrfs_log_trailing_hole(struct btrfs_trans_handle *trans,
+@@ -4814,17 +4814,8 @@ static int btrfs_log_trailing_hole(struct btrfs_trans_handle *trans,
  					struct btrfs_file_extent_item);
  
  		if (btrfs_file_extent_type(leaf, extent) ==
 -		    BTRFS_FILE_EXTENT_INLINE) {
--			len = btrfs_file_extent_ram_bytes(leaf, extent);
+-			len = btrfs_file_extent_inline_len(leaf,
+-							   path->slots[0],
+-							   extent);
 -			ASSERT(len == i_size ||
 -			       (len == fs_info->sectorsize &&
 -				btrfs_file_extent_compression(leaf, extent) !=
