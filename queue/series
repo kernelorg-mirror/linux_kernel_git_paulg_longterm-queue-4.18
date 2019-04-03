@@ -64,8 +64,6 @@ vxlan-Don-t-call-gro_cells_destroy-before-device-is-.patch
 thunderx-enable-page-recycling-for-non-XDP-case.patch
 thunderx-eliminate-extra-calls-to-put_page-for-pages.patch
 tun-add-a-missing-rcu_read_unlock-in-error-path.patch
-# v4.19-rc1~24^2~174
-powerpc64s-Show-ori31-availability-in-spectre_v1-sys.patch
 # v4.19-rc1~24^2~78
 powerpc-64-Disable-the-speculation-barrier-from-the-.patch
 # v4.19-rc1~24^2~77
