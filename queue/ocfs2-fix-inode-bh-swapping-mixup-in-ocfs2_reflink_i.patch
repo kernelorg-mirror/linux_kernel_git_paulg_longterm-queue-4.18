@@ -1,4 +1,4 @@
-From e6a9467ea14bae8691b0f72c500510c42ea8edb8 Mon Sep 17 00:00:00 2001
+From 10c9e4cec1fbcc0eec765c3b85513ad5fa1cdfbe Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Thu, 28 Mar 2019 20:43:38 -0700
 Subject: [PATCH] ocfs2: fix inode bh swapping mixup in
@@ -33,18 +33,18 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-index a35259eebc56..1dc9a08e8bdc 100644
+index 7a5ee145c733..fc197e599e8c 100644
 --- a/fs/ocfs2/refcounttree.c
 +++ b/fs/ocfs2/refcounttree.c
-@@ -4719,22 +4719,23 @@ loff_t ocfs2_reflink_remap_blocks(struct inode *s_inode,
+@@ -4716,22 +4716,23 @@ static int ocfs2_reflink_remap_blocks(struct inode *s_inode,
  
  /* Lock an inode and grab a bh pointing to the inode. */
- int ocfs2_reflink_inodes_lock(struct inode *s_inode,
--			      struct buffer_head **bh1,
-+			      struct buffer_head **bh_s,
- 			      struct inode *t_inode,
--			      struct buffer_head **bh2)
-+			      struct buffer_head **bh_t)
+ static int ocfs2_reflink_inodes_lock(struct inode *s_inode,
+-				     struct buffer_head **bh1,
++				     struct buffer_head **bh_s,
+ 				     struct inode *t_inode,
+-				     struct buffer_head **bh2)
++				     struct buffer_head **bh_t)
  {
 -	struct inode *inode1;
 -	struct inode *inode2;
@@ -67,7 +67,7 @@ index a35259eebc56..1dc9a08e8bdc 100644
  		swap(inode1, inode2);
  
  	status = ocfs2_rw_lock(inode1, 1);
-@@ -4757,17 +4758,13 @@ int ocfs2_reflink_inodes_lock(struct inode *s_inode,
+@@ -4754,17 +4755,13 @@ static int ocfs2_reflink_inodes_lock(struct inode *s_inode,
  	trace_ocfs2_double_lock((unsigned long long)oi1->ip_blkno,
  				(unsigned long long)oi2->ip_blkno);
  
@@ -87,7 +87,7 @@ index a35259eebc56..1dc9a08e8bdc 100644
  	if (status < 0) {
  		if (status != -ENOENT)
  			mlog_errno(status);
-@@ -4776,15 +4773,25 @@ int ocfs2_reflink_inodes_lock(struct inode *s_inode,
+@@ -4773,15 +4770,25 @@ static int ocfs2_reflink_inodes_lock(struct inode *s_inode,
  
  	/* lock id2 */
  	if (!same_inode) {
@@ -116,7 +116,7 @@ index a35259eebc56..1dc9a08e8bdc 100644
  
  	trace_ocfs2_double_lock_end(
  			(unsigned long long)oi1->ip_blkno,
-@@ -4794,8 +4801,7 @@ int ocfs2_reflink_inodes_lock(struct inode *s_inode,
+@@ -4791,8 +4798,7 @@ static int ocfs2_reflink_inodes_lock(struct inode *s_inode,
  
  out_cl1:
  	ocfs2_inode_unlock(inode1, 1);
