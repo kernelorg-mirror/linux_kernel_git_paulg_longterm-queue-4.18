@@ -99,7 +99,7 @@ powerpc-fsl-Emulate-SPRN_BUCSR-register.patch
 # v5.0-rc1~137^2~67
 powerpc-fsl-Add-nospectre_v2-command-line-argument.patch
 # v5.0-rc1~137^2~66
-powerpc-fsl-Flush-the-branch-predictor-at-each-kerne.patch
+powerpc-fsl-Flush-the-branch-predictor-at-each-kerne-6.patch
 # v5.0-rc1~137^2~65
 powerpc-fsl-Flush-the-branch-predictor-at-each-kerne.patch
 # v5.0-rc1~137^2~64
