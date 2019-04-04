@@ -184,7 +184,6 @@ cpu-hotplug-Prevent-crash-when-CPU-bringup-fails-on-.patch
 x86-smp-Enforce-CONFIG_HOTPLUG_CPU-when-SMP-y.patch
 KVM-Reject-device-ioctls-from-processes-other-than-t.patch
 KVM-x86-update-rip-after-emulating-IO.patch
-bpf-do-not-restore-dst_reg-when-cur_state-is-freed.patch
 drivers-base-Helpers-for-adding-device-connection-de.patch
 platform-x86-intel_cht_int33fe-Register-all-connecti.patch
 platform-x86-intel_cht_int33fe-Add-connection-for-th.patch
