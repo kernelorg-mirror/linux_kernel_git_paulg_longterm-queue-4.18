@@ -1,4 +1,4 @@
-From ddba91801aeb5c160b660caed1800eb3aef403f8 Mon Sep 17 00:00:00 2001
+From 79dd8cb13596b66dd8478ca64f5deb8c3bb0da49 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Fri, 15 Feb 2019 12:48:39 -0800
 Subject: [PATCH] KVM: Reject device ioctls from processes other than the VM's
@@ -19,21 +19,21 @@ Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 
 diff --git a/Documentation/virtual/kvm/api.txt b/Documentation/virtual/kvm/api.txt
-index 158805532083..88ecbc7645db 100644
+index d10944e619d3..1c3cddf195ae 100644
 --- a/Documentation/virtual/kvm/api.txt
 +++ b/Documentation/virtual/kvm/api.txt
-@@ -13,7 +13,7 @@ of a virtual machine.  The ioctls belong to three classes:
+@@ -13,7 +13,7 @@ of a virtual machine.  The ioctls belong to three classes
  
   - VM ioctls: These query and set attributes that affect an entire virtual
     machine, for example memory layout.  In addition a VM ioctl is used to
 -   create virtual cpus (vcpus).
 +   create virtual cpus (vcpus) and devices.
  
-    VM ioctls must be issued from the same process (address space) that was
-    used to create the VM.
-@@ -26,6 +26,11 @@ of a virtual machine.  The ioctls belong to three classes:
-    the documentation.  Otherwise, the first ioctl after switching threads
-    could see a performance impact.
+    Only run VM ioctls from the same process (address space) that was used
+    to create the VM.
+@@ -24,6 +24,11 @@ of a virtual machine.  The ioctls belong to three classes
+    Only run vcpu ioctls from the same thread that was used to create the
+    vcpu.
  
 + - device ioctls: These query and set attributes that control the operation
 +   of a single device.
@@ -43,7 +43,7 @@ index 158805532083..88ecbc7645db 100644
  
  2. File descriptors
  -------------------
-@@ -34,10 +39,11 @@ The kvm API is centered around file descriptors.  An initial
+@@ -32,10 +37,11 @@ The kvm API is centered around file descriptors.  An initial
  open("/dev/kvm") obtains a handle to the kvm subsystem; this handle
  can be used to issue system ioctls.  A KVM_CREATE_VM ioctl on this
  handle will create a VM file descriptor which can be used to issue VM
@@ -60,10 +60,10 @@ index 158805532083..88ecbc7645db 100644
  In general file descriptors can be migrated among processes by means
  of fork() and the SCM_RIGHTS facility of unix domain socket.  These
 diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index f25aa98a94df..55fe8e20d8fd 100644
+index db7425f60142..377f42d807ad 100644
 --- a/virt/kvm/kvm_main.c
 +++ b/virt/kvm/kvm_main.c
-@@ -2905,6 +2905,9 @@ static long kvm_device_ioctl(struct file *filp, unsigned int ioctl,
+@@ -2805,6 +2805,9 @@ static long kvm_device_ioctl(struct file *filp, unsigned int ioctl,
  {
  	struct kvm_device *dev = filp->private_data;
  
