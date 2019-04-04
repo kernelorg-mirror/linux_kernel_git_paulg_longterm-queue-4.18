@@ -1,4 +1,4 @@
-From bafd9c64056cd034a1174dcadb65cd3b294ff8f6 Mon Sep 17 00:00:00 2001
+From dd1bf8c19e7f612d491b8a13d44f0b6fa381b4f6 Mon Sep 17 00:00:00 2001
 From: Ian Abbott <abbotti@mev.co.uk>
 Date: Mon, 4 Mar 2019 14:33:54 +0000
 Subject: [PATCH] staging: comedi: ni_mio_common: Fix divide-by-zero for DIO
@@ -48,10 +48,10 @@ Signed-off-by: Ian Abbott <abbotti@mev.co.uk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/staging/comedi/comedidev.h b/drivers/staging/comedi/comedidev.h
-index a7d569cfca5d..0dff1ac057cd 100644
+index c54ac94d89d2..0cf8f1c6e3d3 100644
 --- a/drivers/staging/comedi/comedidev.h
 +++ b/drivers/staging/comedi/comedidev.h
-@@ -1001,6 +1001,8 @@ int comedi_dio_insn_config(struct comedi_device *dev,
+@@ -987,6 +987,8 @@ int comedi_dio_insn_config(struct comedi_device *dev,
  			   unsigned int mask);
  unsigned int comedi_dio_update_state(struct comedi_subdevice *s,
  				     unsigned int *data);
@@ -61,10 +61,10 @@ index a7d569cfca5d..0dff1ac057cd 100644
  unsigned int comedi_nscans_left(struct comedi_subdevice *s,
  				unsigned int nscans);
 diff --git a/drivers/staging/comedi/drivers.c b/drivers/staging/comedi/drivers.c
-index eefa62f42c0f..5a32b8fc000e 100644
+index 9d733471ca2e..9ec6766133d5 100644
 --- a/drivers/staging/comedi/drivers.c
 +++ b/drivers/staging/comedi/drivers.c
-@@ -394,11 +394,13 @@ unsigned int comedi_dio_update_state(struct comedi_subdevice *s,
+@@ -381,11 +381,13 @@ unsigned int comedi_dio_update_state(struct comedi_subdevice *s,
  EXPORT_SYMBOL_GPL(comedi_dio_update_state);
  
  /**
@@ -80,7 +80,7 @@ index eefa62f42c0f..5a32b8fc000e 100644
   *
   * For digital input, output or input/output subdevices, samples for
   * multiple channels are assumed to be packed into one or more unsigned
-@@ -408,9 +410,9 @@ EXPORT_SYMBOL_GPL(comedi_dio_update_state);
+@@ -395,9 +397,9 @@ EXPORT_SYMBOL_GPL(comedi_dio_update_state);
   *
   * Returns the overall scan length in bytes.
   */
@@ -92,7 +92,7 @@ index eefa62f42c0f..5a32b8fc000e 100644
  	unsigned int num_samples;
  	unsigned int bits_per_sample;
  
-@@ -427,6 +429,29 @@ unsigned int comedi_bytes_per_scan(struct comedi_subdevice *s)
+@@ -414,6 +416,29 @@ unsigned int comedi_bytes_per_scan(struct comedi_subdevice *s)
  	}
  	return comedi_samples_to_bytes(s, num_samples);
  }
@@ -123,18 +123,18 @@ index eefa62f42c0f..5a32b8fc000e 100644
  
  static unsigned int __comedi_nscans_left(struct comedi_subdevice *s,
 diff --git a/drivers/staging/comedi/drivers/ni_mio_common.c b/drivers/staging/comedi/drivers/ni_mio_common.c
-index 5edf59ac6706..b04dad8c7092 100644
+index d3da39a9f567..804d7d1a9b36 100644
 --- a/drivers/staging/comedi/drivers/ni_mio_common.c
 +++ b/drivers/staging/comedi/drivers/ni_mio_common.c
-@@ -3545,6 +3545,7 @@ static int ni_cdio_cmdtest(struct comedi_device *dev,
- 			   struct comedi_subdevice *s, struct comedi_cmd *cmd)
+@@ -3280,6 +3280,7 @@ static int ni_ao_cmdtest(struct comedi_device *dev, struct comedi_subdevice *s,
  {
+ 	const struct ni_board_struct *board = dev->board_ptr;
  	struct ni_private *devpriv = dev->private;
 +	unsigned int bytes_per_scan;
  	int err = 0;
+ 	unsigned int tmp;
  
- 	/* Step 1 : check if triggers are trivially valid */
-@@ -3579,9 +3580,12 @@ static int ni_cdio_cmdtest(struct comedi_device *dev,
+@@ -3545,9 +3546,12 @@ static int ni_cdio_cmdtest(struct comedi_device *dev,
  	err |= comedi_check_trigger_arg_is(&cmd->convert_arg, 0);
  	err |= comedi_check_trigger_arg_is(&cmd->scan_end_arg,
  					   cmd->chanlist_len);
