@@ -1,4 +1,4 @@
-From 242ec1455151267fe35a0834aa9038e4c4670884 Mon Sep 17 00:00:00 2001
+From c5d16af180a7cf5710c55d9d78d9c12c4227bb0f Mon Sep 17 00:00:00 2001
 From: Steffen Maier <maier@linux.ibm.com>
 Date: Tue, 26 Mar 2019 14:36:59 +0100
 Subject: [PATCH] scsi: zfcp: fix scsi_eh host reset with port_forced ERP for
@@ -38,10 +38,10 @@ Reviewed-by: Benjamin Block <bblock@linux.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
 
 diff --git a/drivers/s390/scsi/zfcp_erp.c b/drivers/s390/scsi/zfcp_erp.c
-index c0b2348d7ce6..e8fc28dba8df 100644
+index ed55a6020bce..ebdbc457003f 100644
 --- a/drivers/s390/scsi/zfcp_erp.c
 +++ b/drivers/s390/scsi/zfcp_erp.c
-@@ -624,6 +624,20 @@ static void zfcp_erp_strategy_memwait(struct zfcp_erp_action *erp_action)
+@@ -643,6 +643,20 @@ static void zfcp_erp_strategy_memwait(struct zfcp_erp_action *erp_action)
  	add_timer(&erp_action->timer);
  }
  
@@ -60,14 +60,14 @@ index c0b2348d7ce6..e8fc28dba8df 100644
 +}
 +
  static void _zfcp_erp_port_reopen_all(struct zfcp_adapter *adapter,
- 				      int clear, char *dbftag)
+ 				      int clear, char *id)
  {
 diff --git a/drivers/s390/scsi/zfcp_ext.h b/drivers/s390/scsi/zfcp_ext.h
-index 3fce47b0b21b..c6acca521ffe 100644
+index bd0c5a9f04cb..1b4d6a3afb8f 100644
 --- a/drivers/s390/scsi/zfcp_ext.h
 +++ b/drivers/s390/scsi/zfcp_ext.h
-@@ -70,6 +70,8 @@ extern void zfcp_erp_port_reopen(struct zfcp_port *port, int clear,
- 				 char *dbftag);
+@@ -69,6 +69,8 @@ extern void zfcp_erp_clear_port_status(struct zfcp_port *, u32);
+ extern void zfcp_erp_port_reopen(struct zfcp_port *port, int clear, char *id);
  extern void zfcp_erp_port_shutdown(struct zfcp_port *, int, char *);
  extern void zfcp_erp_port_forced_reopen(struct zfcp_port *, int, char *);
 +extern void zfcp_erp_port_forced_reopen_all(struct zfcp_adapter *adapter,
@@ -76,10 +76,10 @@ index 3fce47b0b21b..c6acca521ffe 100644
  extern void zfcp_erp_clear_lun_status(struct scsi_device *, u32);
  extern void zfcp_erp_lun_reopen(struct scsi_device *, int, char *);
 diff --git a/drivers/s390/scsi/zfcp_scsi.c b/drivers/s390/scsi/zfcp_scsi.c
-index f4f6a07c5222..221d0dfb8493 100644
+index a8efcb330bc1..a4bbfa4ef653 100644
 --- a/drivers/s390/scsi/zfcp_scsi.c
 +++ b/drivers/s390/scsi/zfcp_scsi.c
-@@ -368,6 +368,10 @@ static int zfcp_scsi_eh_host_reset_handler(struct scsi_cmnd *scpnt)
+@@ -362,6 +362,10 @@ static int zfcp_scsi_eh_host_reset_handler(struct scsi_cmnd *scpnt)
  	struct zfcp_adapter *adapter = zfcp_sdev->port->adapter;
  	int ret = SUCCESS, fc_ret;
  
