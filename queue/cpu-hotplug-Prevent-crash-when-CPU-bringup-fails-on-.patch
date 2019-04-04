@@ -1,4 +1,4 @@
-From 206b92353c839c0b27a0b9bec24195f93fd6cf7a Mon Sep 17 00:00:00 2001
+From b40c5a61d737f6ec149ebaa9d09b966f75ffb616 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 26 Mar 2019 17:36:05 +0100
 Subject: [PATCH] cpu/hotplug: Prevent crash when CPU bringup fails on
@@ -99,11 +99,11 @@ Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20190326163811.503390616@linutronix.de
 
 diff --git a/kernel/cpu.c b/kernel/cpu.c
-index 025f419d16f6..6754f3ecfd94 100644
+index b8094cf9d96e..579ac0c2ca41 100644
 --- a/kernel/cpu.c
 +++ b/kernel/cpu.c
-@@ -564,6 +564,20 @@ static void undo_cpu_up(unsigned int cpu, struct cpuhp_cpu_state *st)
- 		cpuhp_invoke_callback(cpu, st->state, false, NULL, NULL);
+@@ -559,6 +559,20 @@ static void undo_cpu_up(unsigned int cpu, struct cpuhp_cpu_state *st)
+ 	}
  }
  
 +static inline bool can_rollback_cpu(struct cpuhp_cpu_state *st)
@@ -123,7 +123,7 @@ index 025f419d16f6..6754f3ecfd94 100644
  static int cpuhp_up_callbacks(unsigned int cpu, struct cpuhp_cpu_state *st,
  			      enum cpuhp_state target)
  {
-@@ -574,8 +588,10 @@ static int cpuhp_up_callbacks(unsigned int cpu, struct cpuhp_cpu_state *st,
+@@ -569,8 +583,10 @@ static int cpuhp_up_callbacks(unsigned int cpu, struct cpuhp_cpu_state *st,
  		st->state++;
  		ret = cpuhp_invoke_callback(cpu, st->state, true, NULL, NULL);
  		if (ret) {
