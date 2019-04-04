@@ -180,15 +180,11 @@ perf-pmu-Fix-parser-error-for-uncore-event-alias.patch
 perf-intel-pt-Fix-TSC-slip.patch
 objtool-Query-pkg-config-for-libelf-location.patch
 powerpc-pseries-energy-Use-OF-accessor-functions-to-.patch
-powerpc-64-Fix-memcmp-reading-past-the-end-of-src-de.patch
-watchdog-Respect-watchdog-cpumask-on-CPU-hotplug.patch
 cpu-hotplug-Prevent-crash-when-CPU-bringup-fails-on-.patch
 x86-smp-Enforce-CONFIG_HOTPLUG_CPU-when-SMP-y.patch
 KVM-Reject-device-ioctls-from-processes-other-than-t.patch
 KVM-x86-update-rip-after-emulating-IO.patch
 KVM-x86-Emulate-MSR_IA32_ARCH_CAPABILITIES-on-AMD-ho.patch
-staging-erofs-fix-error-handling-when-failed-to-read.patch
-staging-erofs-keep-corrupted-fs-from-crashing-kernel.patch
 bpf-do-not-restore-dst_reg-when-cur_state-is-freed.patch
 drivers-base-Helpers-for-adding-device-connection-de.patch
 platform-x86-intel_cht_int33fe-Register-all-connecti.patch
