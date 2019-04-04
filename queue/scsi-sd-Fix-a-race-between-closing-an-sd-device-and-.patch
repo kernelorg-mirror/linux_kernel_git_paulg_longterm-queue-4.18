@@ -1,4 +1,4 @@
-From c14a57264399efd39514a2329c591a4b954246d8 Mon Sep 17 00:00:00 2001
+From ce30bca68752228ac794a71941b36feafc222947 Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bvanassche@acm.org>
 Date: Mon, 25 Mar 2019 10:01:46 -0700
 Subject: [PATCH] scsi: sd: Fix a race between closing an sd device and sd I/O
@@ -34,10 +34,10 @@ Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
 
 diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index 251db30d0882..3ffa34dc2fd5 100644
+index 14239cb32fe5..4488de17ab82 100644
 --- a/drivers/scsi/sd.c
 +++ b/drivers/scsi/sd.c
-@@ -1415,11 +1415,6 @@ static void sd_release(struct gendisk *disk, fmode_t mode)
+@@ -1409,11 +1409,6 @@ static void sd_release(struct gendisk *disk, fmode_t mode)
  			scsi_set_medium_removal(sdev, SCSI_REMOVAL_ALLOW);
  	}
  
@@ -49,14 +49,16 @@ index 251db30d0882..3ffa34dc2fd5 100644
  	scsi_disk_put(sdkp);
  }
  
-@@ -3505,9 +3500,21 @@ static void scsi_disk_release(struct device *dev)
+@@ -3510,11 +3505,23 @@ static void scsi_disk_release(struct device *dev)
  {
  	struct scsi_disk *sdkp = to_scsi_disk(dev);
  	struct gendisk *disk = sdkp->disk;
 -	
 +	struct request_queue *q = disk->queue;
 +
- 	ida_free(&sd_index_ida, sdkp->index);
+ 	spin_lock(&sd_index_lock);
+ 	ida_remove(&sd_index_ida, sdkp->index);
+ 	spin_unlock(&sd_index_lock);
  
 +	/*
 +	 * Wait until all requests that are in progress have completed.
