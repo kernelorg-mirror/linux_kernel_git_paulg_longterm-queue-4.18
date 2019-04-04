@@ -1,4 +1,4 @@
-From 3b9c2f2e0e99bb67c96abcb659b3465efe3bee1f Mon Sep 17 00:00:00 2001
+From df85d9b03ead9096cb39d0bbc8d8a948505fb511 Mon Sep 17 00:00:00 2001
 From: Malcolm Priestley <tvboxspy@gmail.com>
 Date: Sun, 24 Mar 2019 18:53:49 +0000
 Subject: [PATCH] staging: vt6655: Fix interrupt race condition on device start
@@ -21,10 +21,10 @@ CC: stable@vger.kernel.org # v4.2+
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/staging/vt6655/device_main.c b/drivers/staging/vt6655/device_main.c
-index b370985b58a1..83f1a1cf9182 100644
+index e49aeecb3adf..607804aa560d 100644
 --- a/drivers/staging/vt6655/device_main.c
 +++ b/drivers/staging/vt6655/device_main.c
-@@ -1033,8 +1033,6 @@ static void vnt_interrupt_process(struct vnt_private *priv)
+@@ -1040,8 +1040,6 @@ static void vnt_interrupt_process(struct vnt_private *priv)
  		return;
  	}
  
@@ -33,7 +33,7 @@ index b370985b58a1..83f1a1cf9182 100644
  	spin_lock_irqsave(&priv->lock, flags);
  
  	/* Read low level stats */
-@@ -1122,8 +1120,6 @@ static void vnt_interrupt_process(struct vnt_private *priv)
+@@ -1129,8 +1127,6 @@ static void vnt_interrupt_process(struct vnt_private *priv)
  	}
  
  	spin_unlock_irqrestore(&priv->lock, flags);
@@ -42,7 +42,7 @@ index b370985b58a1..83f1a1cf9182 100644
  }
  
  static void vnt_interrupt_work(struct work_struct *work)
-@@ -1133,6 +1129,8 @@ static void vnt_interrupt_work(struct work_struct *work)
+@@ -1140,6 +1136,8 @@ static void vnt_interrupt_work(struct work_struct *work)
  
  	if (priv->vif)
  		vnt_interrupt_process(priv);
@@ -51,9 +51,9 @@ index b370985b58a1..83f1a1cf9182 100644
  }
  
  static irqreturn_t vnt_interrupt(int irq,  void *arg)
-@@ -1142,6 +1140,8 @@ static irqreturn_t vnt_interrupt(int irq,  void *arg)
- 	if (priv->vif)
- 		schedule_work(&priv->interrupt_work);
+@@ -1148,6 +1146,8 @@ static irqreturn_t vnt_interrupt(int irq,  void *arg)
+ 
+ 	schedule_work(&priv->interrupt_work);
  
 +	MACvIntDisable(priv->PortOffset);
 +
