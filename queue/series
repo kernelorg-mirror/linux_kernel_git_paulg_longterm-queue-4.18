@@ -130,8 +130,6 @@ ALSA-rawmidi-Fix-potential-Spectre-v1-vulnerability.patch
 ALSA-seq-oss-Fix-Spectre-v1-vulnerability.patch
 ALSA-pcm-Fix-possible-OOB-access-in-PCM-oss-plugins.patch
 ALSA-pcm-Don-t-suspend-stream-in-unrecoverable-PCM-s.patch
-ALSA-hda-realtek-Enable-headset-MIC-of-Acer-Aspire-Z.patch
-ALSA-hda-realtek-Add-support-for-Acer-Aspire-E5-523G.patch
 ALSA-hda-realtek-Enable-headset-mic-of-ASUS-P5440FF-.patch
 ALSA-hda-realtek-Enable-headset-MIC-of-ASUS-X430UN-a.patch
 ALSA-hda-realtek-Fix-speakers-on-Acer-Predator-Helio.patch
