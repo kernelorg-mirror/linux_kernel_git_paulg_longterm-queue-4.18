@@ -1,4 +1,4 @@
-From 45def77ebf79e2e8942b89ed79294d97ce914fa0 Mon Sep 17 00:00:00 2001
+From 8731f9e571d6f6bacee449dadc8b6f2a22edc6f9 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Mon, 11 Mar 2019 20:01:05 -0700
 Subject: [PATCH] KVM: x86: update %rip after emulating IO
@@ -55,10 +55,10 @@ Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 
 diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
-index 264814f26ce0..159b5988292f 100644
+index d5fabad4ccaa..e73b530d73d8 100644
 --- a/arch/x86/include/asm/kvm_host.h
 +++ b/arch/x86/include/asm/kvm_host.h
-@@ -350,6 +350,7 @@ struct kvm_mmu_page {
+@@ -314,6 +314,7 @@ struct kvm_mmu_page {
  };
  
  struct kvm_pio_request {
@@ -67,12 +67,12 @@ index 264814f26ce0..159b5988292f 100644
  	int in;
  	int port;
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 9f279bb145e5..099b851dabaf 100644
+index 51b50d84cfed..ff532dbd440d 100644
 --- a/arch/x86/kvm/x86.c
 +++ b/arch/x86/kvm/x86.c
-@@ -6535,14 +6535,27 @@ int kvm_emulate_instruction_from_buffer(struct kvm_vcpu *vcpu,
+@@ -6232,14 +6232,27 @@ int x86_emulate_instruction(struct kvm_vcpu *vcpu,
  }
- EXPORT_SYMBOL_GPL(kvm_emulate_instruction_from_buffer);
+ EXPORT_SYMBOL_GPL(x86_emulate_instruction);
  
 +static int complete_fast_pio_out(struct kvm_vcpu *vcpu)
 +{
@@ -100,7 +100,7 @@ index 9f279bb145e5..099b851dabaf 100644
  	return ret;
  }
  
-@@ -6553,6 +6566,11 @@ static int complete_fast_pio_in(struct kvm_vcpu *vcpu)
+@@ -6250,6 +6263,11 @@ static int complete_fast_pio_in(struct kvm_vcpu *vcpu)
  	/* We should only ever be called with arch.pio.count equal to 1 */
  	BUG_ON(vcpu->arch.pio.count != 1);
  
@@ -112,7 +112,7 @@ index 9f279bb145e5..099b851dabaf 100644
  	/* For size less than 4 we merge, else we zero extend */
  	val = (vcpu->arch.pio.size < 4) ? kvm_register_read(vcpu, VCPU_REGS_RAX)
  					: 0;
-@@ -6565,7 +6583,7 @@ static int complete_fast_pio_in(struct kvm_vcpu *vcpu)
+@@ -6262,7 +6280,7 @@ static int complete_fast_pio_in(struct kvm_vcpu *vcpu)
  				 vcpu->arch.pio.port, &val, 1);
  	kvm_register_write(vcpu, VCPU_REGS_RAX, val);
  
@@ -121,7 +121,7 @@ index 9f279bb145e5..099b851dabaf 100644
  }
  
  static int kvm_fast_pio_in(struct kvm_vcpu *vcpu, int size,
-@@ -6584,6 +6602,7 @@ static int kvm_fast_pio_in(struct kvm_vcpu *vcpu, int size,
+@@ -6281,6 +6299,7 @@ static int kvm_fast_pio_in(struct kvm_vcpu *vcpu, int size,
  		return ret;
  	}
  
@@ -129,7 +129,7 @@ index 9f279bb145e5..099b851dabaf 100644
  	vcpu->arch.complete_userspace_io = complete_fast_pio_in;
  
  	return 0;
-@@ -6591,16 +6610,13 @@ static int kvm_fast_pio_in(struct kvm_vcpu *vcpu, int size,
+@@ -6288,16 +6307,13 @@ static int kvm_fast_pio_in(struct kvm_vcpu *vcpu, int size,
  
  int kvm_fast_pio(struct kvm_vcpu *vcpu, int size, unsigned short port, int in)
  {
