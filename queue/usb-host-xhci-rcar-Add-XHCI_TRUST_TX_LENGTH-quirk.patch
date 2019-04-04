@@ -1,4 +1,4 @@
-From 40fc165304f0faaae78b761f8ee30b5d216b1850 Mon Sep 17 00:00:00 2001
+From a9edc9b996e95193ae917e09ea64ad8f5a6ee0a0 Mon Sep 17 00:00:00 2001
 From: Yasushi Asano <yasano@jp.adit-jv.com>
 Date: Mon, 18 Feb 2019 11:26:34 +0100
 Subject: [PATCH] usb: host: xhci-rcar: Add XHCI_TRUST_TX_LENGTH quirk
@@ -21,12 +21,12 @@ Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/usb/host/xhci-rcar.c b/drivers/usb/host/xhci-rcar.c
-index a6e463715779..671bce18782c 100644
+index f33ffc2bc4ed..16ca1ea6a66e 100644
 --- a/drivers/usb/host/xhci-rcar.c
 +++ b/drivers/usb/host/xhci-rcar.c
-@@ -246,6 +246,7 @@ int xhci_rcar_init_quirk(struct usb_hcd *hcd)
- 	if (!xhci_rcar_wait_for_pll_active(hcd))
- 		return -ETIMEDOUT;
+@@ -233,6 +233,7 @@ int xhci_rcar_init_quirk(struct usb_hcd *hcd)
+ 			xhci_rcar_is_gen3(hcd->self.controller))
+ 		xhci->quirks |= XHCI_NO_64BIT_SUPPORT;
  
 +	xhci->quirks |= XHCI_TRUST_TX_LENGTH;
  	return xhci_rcar_download_firmware(hcd);
