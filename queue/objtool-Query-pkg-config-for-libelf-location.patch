@@ -1,4 +1,4 @@
-From 056d28d135bca0b1d0908990338e00e9dadaf057 Mon Sep 17 00:00:00 2001
+From ab6d9ce7bfc96dae5ae681eb1bc15057af93888b Mon Sep 17 00:00:00 2001
 From: Rolf Eike Beer <eb@emlix.com>
 Date: Tue, 26 Mar 2019 12:48:39 -0500
 Subject: [PATCH] objtool: Query pkg-config for libelf location
@@ -14,10 +14,10 @@ Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/91a25e992566a7968fedc89ec80e7f4c83ad0548.1553622500.git.jpoimboe@redhat.com
 
 diff --git a/Makefile b/Makefile
-index c0a34064c574..eef3d3f87c3b 100644
+index 25d554dafa76..7908afc0145d 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -950,9 +950,11 @@ mod_sign_cmd = true
+@@ -931,9 +931,11 @@ mod_sign_cmd = true
  endif
  export mod_sign_cmd
  
@@ -31,7 +31,7 @@ index c0a34064c574..eef3d3f87c3b 100644
      objtool_target := tools/objtool FORCE
    else
 diff --git a/tools/objtool/Makefile b/tools/objtool/Makefile
-index c9d038f91af6..53f8be0f4a1f 100644
+index f76d9914686a..fa6d3db7a7e8 100644
 --- a/tools/objtool/Makefile
 +++ b/tools/objtool/Makefile
 @@ -25,14 +25,17 @@ LIBSUBCMD		= $(LIBSUBCMD_OUTPUT)libsubcmd.a
@@ -47,10 +47,10 @@ index c9d038f91af6..53f8be0f4a1f 100644
  	    -I$(srctree)/tools/arch/$(HOSTARCH)/include/uapi \
  	    -I$(srctree)/tools/objtool/arch/$(ARCH)/include
  WARNINGS := $(EXTRA_WARNINGS) -Wno-switch-default -Wno-switch-enum -Wno-packed
--CFLAGS   += -Werror $(WARNINGS) $(KBUILD_HOSTCFLAGS) -g $(INCLUDES)
--LDFLAGS  += -lelf $(LIBSUBCMD) $(KBUILD_HOSTLDFLAGS)
-+CFLAGS   += -Werror $(WARNINGS) $(KBUILD_HOSTCFLAGS) -g $(INCLUDES) $(LIBELF_FLAGS)
-+LDFLAGS  += $(LIBELF_LIBS) $(LIBSUBCMD) $(KBUILD_HOSTLDFLAGS)
+-CFLAGS   += -Werror $(WARNINGS) $(HOSTCFLAGS) -g $(INCLUDES)
+-LDFLAGS  += -lelf $(LIBSUBCMD) $(HOSTLDFLAGS)
++CFLAGS   += -Werror $(WARNINGS) $(HOSTCFLAGS) -g $(INCLUDES) $(LIBELF_FLAGS)
++LDFLAGS  += $(LIBELF_LIBS) $(LIBSUBCMD) $(HOSTLDFLAGS)
  
  # Allow old libelf to be used:
  elfshdr := $(shell echo '$(pound)include <libelf.h>' | $(CC) $(CFLAGS) -x c -E - | grep elf_getshdr)
