@@ -188,7 +188,6 @@ drivers-base-Helpers-for-adding-device-connection-de.patch
 platform-x86-intel_cht_int33fe-Register-all-connecti.patch
 platform-x86-intel_cht_int33fe-Add-connection-for-th.patch
 platform-x86-intel_cht_int33fe-Add-connections-for-t.patch
-usb-typec-class-Don-t-use-port-parent-for-getting-mu.patch
 platform-x86-intel_cht_int33fe-Remove-the-old-connec.patch
 
 Linux-4.18.34.patch
