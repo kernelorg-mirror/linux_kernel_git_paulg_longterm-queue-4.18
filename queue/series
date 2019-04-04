@@ -171,7 +171,6 @@ usb-common-Consider-only-available-nodes-for-dr_mode.patch
 usb-host-xhci-rcar-Add-XHCI_TRUST_TX_LENGTH-quirk.patch
 xhci-Fix-port-resume-done-detection-for-SS-ports-wit.patch
 usb-xhci-dbc-Don-t-free-all-memory-with-spinlock-hel.patch
-xhci-Don-t-let-USB3-ports-stuck-in-polling-state-pre.patch
 usb-cdc-acm-fix-race-during-wakeup-blocking-TX-traff.patch
 mm-add-support-for-kmem-caches-in-DMA32-zone.patch
 iommu-io-pgtable-arm-v7s-request-DMA32-memory-and-im.patch
