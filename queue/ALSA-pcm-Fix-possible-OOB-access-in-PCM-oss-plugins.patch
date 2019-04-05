@@ -1,4 +1,4 @@
-From ca0214ee2802dd47239a4e39fb21c5b00ef61b22 Mon Sep 17 00:00:00 2001
+From e2a581e3c089fcfdef5a242c6067332e9e9d6362 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Fri, 22 Mar 2019 16:00:54 +0100
 Subject: [PATCH] ALSA: pcm: Fix possible OOB access in PCM oss plugins
@@ -35,9 +35,10 @@ hw_params call.
 Reported-by: syzbot+d4503ae45b65c5bc1194@syzkaller.appspotmail.com
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-index d5b0d7ba83c4..f6ae68017608 100644
+index 6826da5bc931..a17169681e7b 100644
 --- a/sound/core/oss/pcm_oss.c
 +++ b/sound/core/oss/pcm_oss.c
 @@ -940,6 +940,28 @@ static int snd_pcm_oss_change_params_locked(struct snd_pcm_substream *substream)

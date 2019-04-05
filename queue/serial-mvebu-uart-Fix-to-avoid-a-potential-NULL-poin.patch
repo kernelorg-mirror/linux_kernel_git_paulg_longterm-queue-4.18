@@ -1,4 +1,4 @@
-From 32f47179833b63de72427131169809065db6745e Mon Sep 17 00:00:00 2001
+From e9a91c4c8e023c18adb3ea5e46cfec52c581247e Mon Sep 17 00:00:00 2001
 From: Aditya Pakki <pakki001@umn.edu>
 Date: Mon, 18 Mar 2019 18:50:56 -0500
 Subject: [PATCH] serial: mvebu-uart: Fix to avoid a potential NULL pointer
@@ -12,12 +12,13 @@ pointer. The patch checks for such a scenrio and passes the error upstream.
 Signed-off-by: Aditya Pakki <pakki001@umn.edu>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/mvebu-uart.c b/drivers/tty/serial/mvebu-uart.c
-index 231f751d1ef4..7e7b1559fa36 100644
+index 170e446a2f62..7d26c9b57d8e 100644
 --- a/drivers/tty/serial/mvebu-uart.c
 +++ b/drivers/tty/serial/mvebu-uart.c
-@@ -810,6 +810,9 @@ static int mvebu_uart_probe(struct platform_device *pdev)
+@@ -799,6 +799,9 @@ static int mvebu_uart_probe(struct platform_device *pdev)
  		return -EINVAL;
  	}
  

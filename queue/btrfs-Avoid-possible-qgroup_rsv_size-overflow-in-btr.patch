@@ -1,4 +1,4 @@
-From 139a56170de67101791d6e6c8e940c6328393fe9 Mon Sep 17 00:00:00 2001
+From 9da43cb190dc79ffee3ee3b6d240ebcdbee0a2e5 Mon Sep 17 00:00:00 2001
 From: Nikolay Borisov <nborisov@suse.com>
 Date: Mon, 18 Mar 2019 17:45:20 +0200
 Subject: [PATCH] btrfs: Avoid possible qgroup_rsv_size overflow in
@@ -23,12 +23,13 @@ Reviewed-by: Qu Wenruo <wqu@suse.com>
 Signed-off-by: Nikolay Borisov <nborisov@suse.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/extent-tree.c b/fs/btrfs/extent-tree.c
-index 1d49694e6ae3..c5880329ae37 100644
+index 5f4d1e6b05b0..1afd2f623ec2 100644
 --- a/fs/btrfs/extent-tree.c
 +++ b/fs/btrfs/extent-tree.c
-@@ -6174,7 +6174,7 @@ static void btrfs_calculate_inode_block_rsv_size(struct btrfs_fs_info *fs_info,
+@@ -6007,7 +6007,7 @@ static void btrfs_calculate_inode_block_rsv_size(struct btrfs_fs_info *fs_info,
  	 *
  	 * This is overestimating in most cases.
  	 */

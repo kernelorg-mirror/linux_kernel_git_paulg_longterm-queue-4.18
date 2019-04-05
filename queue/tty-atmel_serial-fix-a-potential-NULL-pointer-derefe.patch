@@ -1,4 +1,4 @@
-From c85be041065c0be8bc48eda4c45e0319caf1d0e5 Mon Sep 17 00:00:00 2001
+From e7594d7617a9cc6f876419682511c7f624f60a2b Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Fri, 15 Mar 2019 12:16:06 -0500
 Subject: [PATCH] tty: atmel_serial: fix a potential NULL pointer dereference
@@ -13,12 +13,13 @@ Fixes: 34df42f59a60 ("serial: at91: add rx dma support")
 Acked-by: Richard Genoud <richard.genoud@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel_serial.c
-index 05147fe24343..41b728d223d1 100644
+index 8e4428725848..bfdd5ad4116f 100644
 --- a/drivers/tty/serial/atmel_serial.c
 +++ b/drivers/tty/serial/atmel_serial.c
-@@ -1288,6 +1288,10 @@ static int atmel_prepare_rx_dma(struct uart_port *port)
+@@ -1156,6 +1156,10 @@ static int atmel_prepare_rx_dma(struct uart_port *port)
  					 sg_dma_len(&atmel_port->sg_rx)/2,
  					 DMA_DEV_TO_MEM,
  					 DMA_PREP_INTERRUPT);

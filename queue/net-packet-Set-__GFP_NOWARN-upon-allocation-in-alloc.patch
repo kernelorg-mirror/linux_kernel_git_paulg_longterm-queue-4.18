@@ -1,4 +1,4 @@
-From 398f0132c14754fcd03c1c4f8e7176d001ce8ea1 Mon Sep 17 00:00:00 2001
+From 3da3b3bf5c13fe17516c159262be4977c462fdcb Mon Sep 17 00:00:00 2001
 From: Christoph Paasch <cpaasch@apple.com>
 Date: Mon, 18 Mar 2019 23:14:52 -0700
 Subject: [PATCH] net/packet: Set __GFP_NOWARN upon allocation in alloc_pg_vec
@@ -61,12 +61,13 @@ Cc: Andrey Konovalov <andreyknvl@google.com>
 Fixes: fc62814d690c ("net/packet: fix 4gb buffer limit due to overflow check")
 Signed-off-by: Christoph Paasch <cpaasch@apple.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 323655a25674..9419c5cf4de5 100644
+index d73d6d49850d..95990b45eff3 100644
 --- a/net/packet/af_packet.c
 +++ b/net/packet/af_packet.c
-@@ -4210,7 +4210,7 @@ static struct pgv *alloc_pg_vec(struct tpacket_req *req, int order)
+@@ -4185,7 +4185,7 @@ static struct pgv *alloc_pg_vec(struct tpacket_req *req, int order)
  	struct pgv *pg_vec;
  	int i;
  

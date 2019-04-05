@@ -1,4 +1,4 @@
-From 495965a1002a0b301bf4fbfd1aed3233f3e7db1b Mon Sep 17 00:00:00 2001
+From bcd3ae0a801a957afaf7b52def351695095c7672 Mon Sep 17 00:00:00 2001
 From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Date: Thu, 20 Sep 2018 14:23:43 +0300
 Subject: [PATCH] platform: x86: intel_cht_int33fe: Add connections for the USB
@@ -20,6 +20,7 @@ Acked-by: Hans de Goede <hdegoede@redhat.com>
 Tested-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/intel_cht_int33fe.c b/drivers/platform/x86/intel_cht_int33fe.c
 index 424064187124..419ce8c8ffb5 100644

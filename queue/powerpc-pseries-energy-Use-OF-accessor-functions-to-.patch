@@ -1,4 +1,4 @@
-From ce9afe08e71e3f7d64f337a6e932e50849230fc2 Mon Sep 17 00:00:00 2001
+From a5d0e66a57e98a3e0c598b181a0f08bf73f76dc8 Mon Sep 17 00:00:00 2001
 From: "Gautham R. Shenoy" <ego@linux.vnet.ibm.com>
 Date: Fri, 8 Mar 2019 21:03:24 +0530
 Subject: [PATCH] powerpc/pseries/energy: Use OF accessor functions to read
@@ -22,6 +22,7 @@ Signed-off-by: Gautham R. Shenoy <ego@linux.vnet.ibm.com>
 Reviewed-by: Vaidyanathan Srinivasan <svaidy@linux.vnet.ibm.com>
 [mpe: Make the WARN_ON a WARN_ON_ONCE so it's not retriggerable]
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/platforms/pseries/pseries_energy.c b/arch/powerpc/platforms/pseries/pseries_energy.c
 index 6ed22127391b..921f12182f3e 100644

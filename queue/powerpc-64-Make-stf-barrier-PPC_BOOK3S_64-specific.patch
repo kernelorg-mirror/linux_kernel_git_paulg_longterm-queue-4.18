@@ -1,4 +1,4 @@
-From 6453b532f2c8856a80381e6b9a1f5ea2f12294df Mon Sep 17 00:00:00 2001
+From aff2fcc0992db2bb6c86d67b2fde0c772c128107 Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Sat, 28 Jul 2018 09:06:33 +1000
 Subject: [PATCH] powerpc/64: Make stf barrier PPC_BOOK3S_64 specific.
@@ -10,6 +10,7 @@ bypass, so make the mitigations PPC_BOOK3S_64 specific.
 
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/security.c b/arch/powerpc/kernel/security.c
 index 79f9397998ed..8ee1ade845c6 100644

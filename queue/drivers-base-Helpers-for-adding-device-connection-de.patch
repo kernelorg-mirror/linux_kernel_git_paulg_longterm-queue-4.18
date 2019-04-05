@@ -1,4 +1,4 @@
-From cd7753d371388e712e3ee52b693459f9b71aaac2 Mon Sep 17 00:00:00 2001
+From 76520696726d1de03b6f83b4deb3749cf6c85fd2 Mon Sep 17 00:00:00 2001
 From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Date: Thu, 20 Sep 2018 14:23:40 +0300
 Subject: [PATCH] drivers: base: Helpers for adding device connection
@@ -13,12 +13,13 @@ Acked-by: Hans de Goede <hdegoede@redhat.com>
 Tested-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/device.h b/include/linux/device.h
-index 8f882549edee..3f1066a9e1c3 100644
+index 96a15a80d956..009409f3f186 100644
 --- a/include/linux/device.h
 +++ b/include/linux/device.h
-@@ -774,6 +774,30 @@ void device_connection_add(struct device_connection *con);
+@@ -763,6 +763,30 @@ void device_connection_add(struct device_connection *con);
  void device_connection_remove(struct device_connection *con);
  
  /**

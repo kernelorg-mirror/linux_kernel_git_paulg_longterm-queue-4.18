@@ -1,4 +1,4 @@
-From 10c9e4cec1fbcc0eec765c3b85513ad5fa1cdfbe Mon Sep 17 00:00:00 2001
+From 9ef527747f0eaabc832a6a8a60475b00415d6c81 Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Thu, 28 Mar 2019 20:43:38 -0700
 Subject: [PATCH] ocfs2: fix inode bh swapping mixup in
@@ -31,6 +31,7 @@ Cc: Joseph Qi <joseph.qi@huawei.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
 index 7a5ee145c733..fc197e599e8c 100644

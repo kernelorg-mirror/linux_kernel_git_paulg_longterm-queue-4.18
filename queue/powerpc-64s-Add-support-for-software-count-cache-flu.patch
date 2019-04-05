@@ -1,4 +1,4 @@
-From ee13cb249fabdff8b90aaff61add347749280087 Mon Sep 17 00:00:00 2001
+From 460452fbb345f7043c9ef70a5d11a69e33705478 Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Tue, 24 Jul 2018 01:07:54 +1000
 Subject: [PATCH] powerpc/64s: Add support for software count cache flush
@@ -23,9 +23,10 @@ And modify the spectre_v2 sysfs file to report the state of the
 software flush.
 
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/asm-prototypes.h b/arch/powerpc/include/asm/asm-prototypes.h
-index 769567b66c0c..70fdc5b9b9fb 100644
+index 7841b8a60657..dcef57ebe509 100644
 --- a/arch/powerpc/include/asm/asm-prototypes.h
 +++ b/arch/powerpc/include/asm/asm-prototypes.h
 @@ -143,4 +143,10 @@ struct kvm_vcpu;
@@ -52,7 +53,7 @@ index a0d47bc18a5c..759597bf0fd8 100644
  static inline void security_ftr_set(unsigned long feature)
  {
 diff --git a/arch/powerpc/kernel/entry_64.S b/arch/powerpc/kernel/entry_64.S
-index a9e74ecdab0b..2206912ea4f0 100644
+index 729e9ef4d3bb..ffb267143c33 100644
 --- a/arch/powerpc/kernel/entry_64.S
 +++ b/arch/powerpc/kernel/entry_64.S
 @@ -25,6 +25,7 @@
@@ -63,7 +64,7 @@ index a9e74ecdab0b..2206912ea4f0 100644
  #include <asm/ppc_asm.h>
  #include <asm/asm-offsets.h>
  #include <asm/cputable.h>
-@@ -506,6 +507,57 @@ _GLOBAL(ret_from_kernel_thread)
+@@ -504,6 +505,57 @@ _GLOBAL(ret_from_kernel_thread)
  	li	r3,0
  	b	.Lsyscall_exit
  
@@ -121,7 +122,7 @@ index a9e74ecdab0b..2206912ea4f0 100644
  /*
   * This routine switches between two different tasks.  The process
   * state of one is saved on its kernel stack.  Then the state
-@@ -537,6 +589,8 @@ _GLOBAL(_switch)
+@@ -535,6 +587,8 @@ _GLOBAL(_switch)
  	std	r23,_CCR(r1)
  	std	r1,KSP(r3)	/* Set old stack pointer */
  

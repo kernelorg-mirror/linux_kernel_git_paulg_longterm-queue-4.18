@@ -1,4 +1,4 @@
-From a9edc9b996e95193ae917e09ea64ad8f5a6ee0a0 Mon Sep 17 00:00:00 2001
+From 1d74cb1b44608a93ce2e1577cd04519ded40e49a Mon Sep 17 00:00:00 2001
 From: Yasushi Asano <yasano@jp.adit-jv.com>
 Date: Mon, 18 Feb 2019 11:26:34 +0100
 Subject: [PATCH] usb: host: xhci-rcar: Add XHCI_TRUST_TX_LENGTH quirk
@@ -19,6 +19,7 @@ Signed-off-by: Spyridon Papageorgiou <spapageorgiou@de.adit-jv.com>
 Acked-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-rcar.c b/drivers/usb/host/xhci-rcar.c
 index f33ffc2bc4ed..16ca1ea6a66e 100644

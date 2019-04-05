@@ -1,4 +1,4 @@
-From fe67888fc007a76b81e37da23ce5bd8fb95890b0 Mon Sep 17 00:00:00 2001
+From 8e2f50c70c32488a298c9a36c4412822ee3f0fb1 Mon Sep 17 00:00:00 2001
 From: Steffen Maier <maier@linux.ibm.com>
 Date: Tue, 26 Mar 2019 14:36:58 +0100
 Subject: [PATCH] scsi: zfcp: fix rport unblock if deleted SCSI devices on
@@ -62,12 +62,13 @@ Cc: <stable@vger.kernel.org> #2.6.32+
 Reviewed-by: Jens Remus <jremus@linux.ibm.com>
 Reviewed-by: Benjamin Block <bblock@linux.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/scsi/zfcp_erp.c b/drivers/s390/scsi/zfcp_erp.c
-index 744a64680d5b..c0b2348d7ce6 100644
+index e7e6b63905e2..ed55a6020bce 100644
 --- a/drivers/s390/scsi/zfcp_erp.c
 +++ b/drivers/s390/scsi/zfcp_erp.c
-@@ -1341,6 +1341,9 @@ static void zfcp_erp_try_rport_unblock(struct zfcp_port *port)
+@@ -1297,6 +1297,9 @@ static void zfcp_erp_try_rport_unblock(struct zfcp_port *port)
  		struct zfcp_scsi_dev *zsdev = sdev_to_zfcp(sdev);
  		int lun_status;
  

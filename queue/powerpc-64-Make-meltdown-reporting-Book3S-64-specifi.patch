@@ -1,4 +1,4 @@
-From 406d2b6ae3420f5bb2b3db6986dc6f0b6dbb637b Mon Sep 17 00:00:00 2001
+From b87c01b644e6a355726104daf7c852819d661e94 Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Sat, 28 Jul 2018 09:06:36 +1000
 Subject: [PATCH] powerpc/64: Make meltdown reporting Book3S 64 specific
@@ -12,6 +12,7 @@ Meltdown vulnerability reporting PPC_BOOK3S_64 specific.
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 [mpe: Split out of larger patch]
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/security.c b/arch/powerpc/kernel/security.c
 index 8ee1ade845c6..206488603b66 100644

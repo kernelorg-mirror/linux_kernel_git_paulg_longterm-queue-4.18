@@ -1,4 +1,4 @@
-From 93e1c8a638308980309e009cc40b5a57ef87caf1 Mon Sep 17 00:00:00 2001
+From 7af9ba36eadf41a45d4e39206373976bd7ff91a4 Mon Sep 17 00:00:00 2001
 From: Romain Izard <romain.izard.pro@gmail.com>
 Date: Fri, 22 Mar 2019 16:53:02 +0100
 Subject: [PATCH] usb: cdc-acm: fix race during wakeup blocking TX traffic
@@ -23,12 +23,13 @@ Signed-off-by: Romain Izard <romain.izard.pro@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Acked-by: Oliver Neukum <oneukum@suse.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
-index 739f8960811a..ec666eb4b7b4 100644
+index 8723f5e0ffde..04410c0301f4 100644
 --- a/drivers/usb/class/cdc-acm.c
 +++ b/drivers/usb/class/cdc-acm.c
-@@ -558,10 +558,8 @@ static void acm_softint(struct work_struct *work)
+@@ -557,10 +557,8 @@ static void acm_softint(struct work_struct *work)
  		clear_bit(EVENT_RX_STALL, &acm->flags);
  	}
  

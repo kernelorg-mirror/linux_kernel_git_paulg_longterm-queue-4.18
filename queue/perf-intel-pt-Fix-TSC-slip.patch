@@ -1,4 +1,4 @@
-From f3b4e06b3bda759afd042d3d5fa86bea8f1fe278 Mon Sep 17 00:00:00 2001
+From a87a93653a843a12d1bcf05c2b576d8d7ec85bb3 Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Mon, 25 Mar 2019 15:51:35 +0200
 Subject: [PATCH] perf intel-pt: Fix TSC slip
@@ -16,9 +16,10 @@ Cc: stable@vger.kernel.org
 Fixes: 79b58424b821c ("perf tools: Add Intel PT support for decoding MTC packets")
 Link: http://lkml.kernel.org/r/20190325135135.18348-1-adrian.hunter@intel.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c b/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c
-index 6e03db142091..872fab163585 100644
+index f3db68abbd9a..0bc3e6e93c31 100644
 --- a/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c
 +++ b/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c
 @@ -251,19 +251,15 @@ struct intel_pt_decoder *intel_pt_decoder_new(struct intel_pt_params *params)

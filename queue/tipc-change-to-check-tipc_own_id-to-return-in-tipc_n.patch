@@ -1,4 +1,4 @@
-From 9926cb5f8b0f0aea535735185600d74db7608550 Mon Sep 17 00:00:00 2001
+From 75012267bf458b178fd9ea72662182c6b08859a6 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Sun, 24 Mar 2019 00:48:22 +0800
 Subject: [PATCH] tipc: change to check tipc_own_id to return in tipc_net_stop
@@ -38,6 +38,7 @@ Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Acked-by: Ying Xue <ying.xue@windriver.com>
 Acked-by: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/net.c b/net/tipc/net.c
 index f076edb74338..7ce1e86b024f 100644

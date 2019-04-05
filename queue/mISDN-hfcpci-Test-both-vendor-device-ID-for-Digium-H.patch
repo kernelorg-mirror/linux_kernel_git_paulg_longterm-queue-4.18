@@ -1,4 +1,4 @@
-From fae846e2b7124d4b076ef17791c73addf3b26350 Mon Sep 17 00:00:00 2001
+From ebe26225b343551463e977b139ffa5cd63b0bd6f Mon Sep 17 00:00:00 2001
 From: Bjorn Helgaas <bhelgaas@google.com>
 Date: Mon, 18 Mar 2019 08:51:06 -0500
 Subject: [PATCH] mISDN: hfcpci: Test both vendor & device ID for Digium HFC4S
@@ -15,6 +15,7 @@ No functional change intended.
 
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/isdn/hardware/mISDN/hfcmulti.c b/drivers/isdn/hardware/mISDN/hfcmulti.c
 index 4d85645c87f7..0928fd1f0e0c 100644

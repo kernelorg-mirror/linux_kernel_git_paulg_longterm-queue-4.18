@@ -1,4 +1,4 @@
-From cf175dc315f90185128fb061dc05b6fbb211aa2f Mon Sep 17 00:00:00 2001
+From 78be680ab74e13fba4fa1c373c8d75d6645850b2 Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Sat, 28 Jul 2018 09:06:32 +1000
 Subject: [PATCH] powerpc/64: Disable the speculation barrier from the command
@@ -11,6 +11,7 @@ with the parameter: "nospectre_v1".
 
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/security.c b/arch/powerpc/kernel/security.c
 index 4cb8f1f7b593..79f9397998ed 100644

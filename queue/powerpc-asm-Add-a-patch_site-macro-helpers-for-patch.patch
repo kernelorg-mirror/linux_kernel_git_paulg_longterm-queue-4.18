@@ -1,4 +1,4 @@
-From 06d0bbc6d0f56dacac3a79900e9a9a0d5972d818 Mon Sep 17 00:00:00 2001
+From 13c3031d928a0b1cf5dc974200cb42d75d3bb6f0 Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Tue, 24 Jul 2018 01:07:52 +1000
 Subject: [PATCH] powerpc/asm: Add a patch_site macro & helpers for patching
@@ -22,6 +22,7 @@ not automatically patched based on CPU/MMU features, rather they are
 designed to be manually patched by C code at some arbitrary point.
 
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/code-patching-asm.h b/arch/powerpc/include/asm/code-patching-asm.h
 new file mode 100644
@@ -48,10 +49,10 @@ index 000000000000..ed7b1448493a
 +
 +#endif /* _ASM_POWERPC_CODE_PATCHING_ASM_H */
 diff --git a/arch/powerpc/include/asm/code-patching.h b/arch/powerpc/include/asm/code-patching.h
-index 9ecc7bfc8ae7..31733a95bbd0 100644
+index 812535f40124..b2051234ada8 100644
 --- a/arch/powerpc/include/asm/code-patching.h
 +++ b/arch/powerpc/include/asm/code-patching.h
-@@ -33,6 +33,8 @@ unsigned int create_cond_branch(const unsigned int *addr,
+@@ -32,6 +32,8 @@ unsigned int create_cond_branch(const unsigned int *addr,
  int patch_branch(unsigned int *addr, unsigned long target, int flags);
  int patch_instruction(unsigned int *addr, unsigned int instr);
  int raw_patch_instruction(unsigned int *addr, unsigned int instr);
@@ -61,10 +62,10 @@ index 9ecc7bfc8ae7..31733a95bbd0 100644
  int instr_is_relative_branch(unsigned int instr);
  int instr_is_relative_link_branch(unsigned int instr);
 diff --git a/arch/powerpc/lib/code-patching.c b/arch/powerpc/lib/code-patching.c
-index e0d881ab304e..850f3b8f4da5 100644
+index 30cbcadb54d5..5ffee298745f 100644
 --- a/arch/powerpc/lib/code-patching.c
 +++ b/arch/powerpc/lib/code-patching.c
-@@ -195,6 +195,22 @@ int patch_branch(unsigned int *addr, unsigned long target, int flags)
+@@ -205,6 +205,22 @@ int patch_branch(unsigned int *addr, unsigned long target, int flags)
  	return patch_instruction(addr, create_branch(addr, target, flags));
  }
  

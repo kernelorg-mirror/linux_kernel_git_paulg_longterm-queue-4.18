@@ -1,4 +1,4 @@
-From 039daac5526932ec731e4499613018d263af8b3e Mon Sep 17 00:00:00 2001
+From 967b33ff2c594d3e274cbedda43625689c125431 Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Sun, 23 Dec 2018 22:34:25 +0200
 Subject: [PATCH] powerpc/fsl: Fixed warning: orphan section
@@ -13,6 +13,7 @@ powerpc-linux-gnu-ld: warning: orphan section `__btb_flush_fixup' from
 
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/head_booke.h b/arch/powerpc/kernel/head_booke.h
 index 15ac51072eb3..306e26c073a0 100644

@@ -1,4 +1,4 @@
-From 179ab1cbf883575c3a585bcfc0f2160f1d22a149 Mon Sep 17 00:00:00 2001
+From f52936a76a5b24a7bc8a4dc1015bedb7656a4ab5 Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Sat, 28 Jul 2018 09:06:34 +1000
 Subject: [PATCH] powerpc/64: Add CONFIG_PPC_BARRIER_NOSPEC
@@ -11,9 +11,10 @@ but we will add Book3E in a future patch.
 
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-index ee38fce075ee..846c89ed7fa3 100644
+index 9f2b75fe2c2d..effe1952e9c4 100644
 --- a/arch/powerpc/Kconfig
 +++ b/arch/powerpc/Kconfig
 @@ -165,7 +165,7 @@ config PPC
@@ -25,7 +26,7 @@ index ee38fce075ee..846c89ed7fa3 100644
  	select GENERIC_IRQ_SHOW
  	select GENERIC_IRQ_SHOW_LEVEL
  	select GENERIC_SMP_IDLE_THREAD
-@@ -242,6 +242,11 @@ config PPC
+@@ -240,6 +240,11 @@ config PPC
  	# Please keep this list sorted alphabetically.
  	#
  
@@ -38,10 +39,10 @@ index ee38fce075ee..846c89ed7fa3 100644
  	def_bool n
  
 diff --git a/arch/powerpc/include/asm/barrier.h b/arch/powerpc/include/asm/barrier.h
-index de1316874e45..cdc6960506e2 100644
+index f67b3f6e36be..ec43375463ba 100644
 --- a/arch/powerpc/include/asm/barrier.h
 +++ b/arch/powerpc/include/asm/barrier.h
-@@ -78,7 +78,7 @@ do {									\
+@@ -76,7 +76,7 @@ do {									\
  	___p1;								\
  })
  
@@ -50,7 +51,7 @@ index de1316874e45..cdc6960506e2 100644
  /*
   * Prevent execution of subsequent instructions until preceding branches have
   * been fully resolved and are no longer executing speculatively.
-@@ -88,10 +88,10 @@ do {									\
+@@ -86,10 +86,10 @@ do {									\
  // This also acts as a compiler barrier due to the memory clobber.
  #define barrier_nospec() asm (stringify_in_c(barrier_nospec_asm) ::: "memory")
  
@@ -64,10 +65,10 @@ index de1316874e45..cdc6960506e2 100644
  #include <asm-generic/barrier.h>
  
 diff --git a/arch/powerpc/include/asm/setup.h b/arch/powerpc/include/asm/setup.h
-index 8721fd004291..8205f9fdfd67 100644
+index e1a1518a1ec7..c2295d73ded1 100644
 --- a/arch/powerpc/include/asm/setup.h
 +++ b/arch/powerpc/include/asm/setup.h
-@@ -56,7 +56,7 @@ void setup_barrier_nospec(void);
+@@ -57,7 +57,7 @@ void setup_barrier_nospec(void);
  void do_barrier_nospec_fixups(bool enable);
  extern bool barrier_nospec_enabled;
  
@@ -77,10 +78,10 @@ index 8721fd004291..8205f9fdfd67 100644
  #else
  static inline void do_barrier_nospec_fixups_range(bool enable, void *start, void *end) { };
 diff --git a/arch/powerpc/kernel/Makefile b/arch/powerpc/kernel/Makefile
-index 2b4c40b255e4..dbe2cf04b406 100644
+index e4ba9c944b44..a181ee2fdc18 100644
 --- a/arch/powerpc/kernel/Makefile
 +++ b/arch/powerpc/kernel/Makefile
-@@ -42,9 +42,10 @@ obj-$(CONFIG_VDSO32)		+= vdso32/
+@@ -45,9 +45,10 @@ obj-$(CONFIG_VDSO32)		+= vdso32/
  obj-$(CONFIG_PPC_WATCHDOG)	+= watchdog.o
  obj-$(CONFIG_HAVE_HW_BREAKPOINT)	+= hw_breakpoint.o
  obj-$(CONFIG_PPC_BOOK3S_64)	+= cpu_setup_ppc970.o cpu_setup_pa6t.o
@@ -114,7 +115,7 @@ index 1b3c6835e730..77371c9ef3d8 100644
  	sect = find_section(hdr, sechdrs, "__lwsync_fixup");
  	if (sect != NULL)
 diff --git a/arch/powerpc/kernel/vmlinux.lds.S b/arch/powerpc/kernel/vmlinux.lds.S
-index 5baac79df97e..07ae018e550e 100644
+index 4052f88589e8..53016c753f3c 100644
 --- a/arch/powerpc/kernel/vmlinux.lds.S
 +++ b/arch/powerpc/kernel/vmlinux.lds.S
 @@ -153,14 +153,16 @@ SECTIONS

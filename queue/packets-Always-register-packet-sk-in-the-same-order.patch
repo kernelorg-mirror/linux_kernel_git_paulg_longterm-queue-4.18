@@ -1,4 +1,4 @@
-From a4dc6a49156b1f8d6e17251ffda17c9e6a5db78a Mon Sep 17 00:00:00 2001
+From 00696def72349278de1d5c56fce4cfbbe417c7c5 Mon Sep 17 00:00:00 2001
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Date: Sat, 16 Mar 2019 14:41:30 +0100
 Subject: [PATCH] packets: Always register packet sk in the same order
@@ -35,12 +35,13 @@ Fixes: dc99f600698d ("packet: Add fanout support")
 Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Acked-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/sock.h b/include/net/sock.h
-index 328cb7cb7b0b..8de5ee258b93 100644
+index 22048563b084..30e3d0acf813 100644
 --- a/include/net/sock.h
 +++ b/include/net/sock.h
-@@ -710,6 +710,12 @@ static inline void sk_add_node_rcu(struct sock *sk, struct hlist_head *list)
+@@ -694,6 +694,12 @@ static inline void sk_add_node_rcu(struct sock *sk, struct hlist_head *list)
  		hlist_add_head_rcu(&sk->sk_node, list);
  }
  
@@ -54,10 +55,10 @@ index 328cb7cb7b0b..8de5ee258b93 100644
  {
  	hlist_nulls_add_head_rcu(&sk->sk_nulls_node, list);
 diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 8376bc1c1508..8754d7c93b84 100644
+index 95990b45eff3..6b48b6eec4c8 100644
 --- a/net/packet/af_packet.c
 +++ b/net/packet/af_packet.c
-@@ -3243,7 +3243,7 @@ static int packet_create(struct net *net, struct socket *sock, int protocol,
+@@ -3236,7 +3236,7 @@ static int packet_create(struct net *net, struct socket *sock, int protocol,
  	}
  
  	mutex_lock(&net->packet.sklist_lock);

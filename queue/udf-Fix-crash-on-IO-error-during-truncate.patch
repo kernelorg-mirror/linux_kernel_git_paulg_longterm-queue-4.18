@@ -1,4 +1,4 @@
-From d3ca4651d05c0ff7259d087d8c949bcf3e14fb46 Mon Sep 17 00:00:00 2001
+From 52d28ad92ca24f62849194d7516f3ad3aa02b1d7 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Mon, 11 Mar 2019 15:04:18 +0100
 Subject: [PATCH] udf: Fix crash on IO error during truncate
@@ -16,6 +16,7 @@ Fix the problem by bailing out cleanly in case of IO error.
 CC: stable@vger.kernel.org
 Reported-by: jean-luc malet <jeanluc.malet@gmail.com>
 Signed-off-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/udf/truncate.c b/fs/udf/truncate.c
 index b647f0bd150c..94220ba85628 100644

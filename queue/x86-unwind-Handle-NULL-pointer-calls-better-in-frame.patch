@@ -1,4 +1,4 @@
-From f4f34e1b82eb4219d8eaa1c7e2e17ca219a6a2b5 Mon Sep 17 00:00:00 2001
+From 7ff72f6e9ef8b36a8579b08b80689d52fed1590c Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Fri, 1 Mar 2019 04:12:00 +0100
 Subject: [PATCH] x86/unwind: Handle NULL pointer calls better in frame
@@ -48,6 +48,7 @@ Cc: Masahiro Yamada <yamada.masahiro@socionext.com>
 Cc: Michal Marek <michal.lkml@markovi.net>
 Cc: linux-kbuild@vger.kernel.org
 Link: https://lkml.kernel.org/r/20190301031201.7416-1-jannh@google.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/unwind.h b/arch/x86/include/asm/unwind.h
 index 1f86e1b0a5cd..499578f7e6d7 100644

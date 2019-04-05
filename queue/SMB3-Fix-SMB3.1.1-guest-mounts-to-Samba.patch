@@ -1,4 +1,4 @@
-From 8c11a607d1d9cd6e7f01fd6b03923597fb0ef95a Mon Sep 17 00:00:00 2001
+From 213d66e7715fb75317b47af348f77ba4a6691ee3 Mon Sep 17 00:00:00 2001
 From: Steve French <stfrench@microsoft.com>
 Date: Fri, 22 Mar 2019 22:31:17 -0500
 Subject: [PATCH] SMB3: Fix SMB3.1.1 guest mounts to Samba
@@ -29,12 +29,13 @@ Reviewed-by: Ronnie Sahlberg <lsahlber@redhat.com>
 Reviewed-by: Paulo Alcantara <palcantara@suse.de>
 CC: Stable <stable@vger.kernel.org>
 Signed-off-by: Steve French <stfrench@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2pdu.c b/fs/cifs/smb2pdu.c
-index 8e4a1da95418..21ac19ff19cb 100644
+index 70d6ba279a9f..e23697251aaf 100644
 --- a/fs/cifs/smb2pdu.c
 +++ b/fs/cifs/smb2pdu.c
-@@ -1631,10 +1631,13 @@ SMB2_tcon(const unsigned int xid, struct cifs_ses *ses, const char *tree,
+@@ -1522,10 +1522,13 @@ SMB2_tcon(const unsigned int xid, struct cifs_ses *ses, const char *tree,
  	/*
  	 * 3.11 tcon req must be signed if not encrypted. See MS-SMB2 3.2.4.1.1
  	 * unless it is guest or anonymous user. See MS-SMB2 3.2.5.3.1

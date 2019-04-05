@@ -1,4 +1,4 @@
-From 9c2ce57ef157ed4bb23a85792a2b8313db164fe9 Mon Sep 17 00:00:00 2001
+From b239b7c0cc77a2291b47db79a9acdf75947d24a2 Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Mon, 25 Feb 2019 17:11:03 +0800
 Subject: [PATCH] f2fs: fix to avoid deadlock of atomic file operations
@@ -142,6 +142,7 @@ for fix.
 
 Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
 index 43fecd5eb252..b73a0b6eea07 100644

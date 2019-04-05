@@ -1,4 +1,4 @@
-From 1eec7151ae0e134bd42e3f128066b2ff8da21393 Mon Sep 17 00:00:00 2001
+From f24d6e341136389a46ed99bdbd4dfcfc5dd73ab6 Mon Sep 17 00:00:00 2001
 From: Christian Lamparter <chunkeey@gmail.com>
 Date: Fri, 22 Mar 2019 01:05:02 +0100
 Subject: [PATCH] net: dsa: qca8k: remove leftover phy accessors
@@ -20,12 +20,13 @@ Cc: stable@vger.kernel.org
 Fixes: 6b93fb46480a ("net-next: dsa: add new driver for qca8xxx family")
 Signed-off-by: Christian Lamparter <chunkeey@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/qca8k.c b/drivers/net/dsa/qca8k.c
-index 576b37d12a63..14ad78225f07 100644
+index cdcde7f8e0b2..bdd8f2df6630 100644
 --- a/drivers/net/dsa/qca8k.c
 +++ b/drivers/net/dsa/qca8k.c
-@@ -624,22 +624,6 @@ qca8k_adjust_link(struct dsa_switch *ds, int port, struct phy_device *phy)
+@@ -620,22 +620,6 @@ qca8k_adjust_link(struct dsa_switch *ds, int port, struct phy_device *phy)
  	qca8k_port_set_status(priv, port, 1);
  }
  
@@ -48,7 +49,7 @@ index 576b37d12a63..14ad78225f07 100644
  static void
  qca8k_get_strings(struct dsa_switch *ds, int port, u32 stringset, uint8_t *data)
  {
-@@ -879,8 +863,6 @@ static const struct dsa_switch_ops qca8k_switch_ops = {
+@@ -876,8 +860,6 @@ static const struct dsa_switch_ops qca8k_switch_ops = {
  	.setup			= qca8k_setup,
  	.adjust_link            = qca8k_adjust_link,
  	.get_strings		= qca8k_get_strings,

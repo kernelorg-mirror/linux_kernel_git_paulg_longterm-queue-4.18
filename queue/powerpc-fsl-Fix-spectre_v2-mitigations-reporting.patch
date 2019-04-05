@@ -1,4 +1,4 @@
-From 7d8bad99ba5a22892f0cad6881289fdc3875a930 Mon Sep 17 00:00:00 2001
+From 4635a61f93302aed4f2d023c982ba945a86503d7 Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Wed, 12 Dec 2018 16:03:02 +0200
 Subject: [PATCH] powerpc/fsl: Fix spectre_v2 mitigations reporting
@@ -16,12 +16,13 @@ Fixes: ee13cb249fab ("powerpc/64s: Add support for software count cache flush")
 Cc: stable@vger.kernel.org # v4.19+
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/security.c b/arch/powerpc/kernel/security.c
-index 9703dce36307..9e5f949a7ed8 100644
+index f6f469fc4073..1b395b85132b 100644
 --- a/arch/powerpc/kernel/security.c
 +++ b/arch/powerpc/kernel/security.c
-@@ -23,7 +23,7 @@ enum count_cache_flush_type {
+@@ -22,7 +22,7 @@ enum count_cache_flush_type {
  	COUNT_CACHE_FLUSH_SW	= 0x2,
  	COUNT_CACHE_FLUSH_HW	= 0x4,
  };

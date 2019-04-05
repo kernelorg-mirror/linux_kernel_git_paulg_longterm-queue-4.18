@@ -1,4 +1,4 @@
-From 674a2b27234d1b7afcb0a9162e81b2e53aeef217 Mon Sep 17 00:00:00 2001
+From 4f26488ae6315195af1065b457f516554a49e9b6 Mon Sep 17 00:00:00 2001
 From: "zhangyi (F)" <yi.zhang@huawei.com>
 Date: Sat, 23 Mar 2019 11:43:05 -0400
 Subject: [PATCH] ext4: brelse all indirect buffer in ext4_ind_remove_space()
@@ -39,12 +39,13 @@ Signed-off-by: zhangyi (F) <yi.zhang@huawei.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/indirect.c b/fs/ext4/indirect.c
-index c2225f0d31b5..02c39524bda2 100644
+index bf7fa1507e81..9e96a0bd08d9 100644
 --- a/fs/ext4/indirect.c
 +++ b/fs/ext4/indirect.c
-@@ -1390,10 +1390,14 @@ end_range:
+@@ -1387,10 +1387,14 @@ int ext4_ind_remove_space(handle_t *handle, struct inode *inode,
  					   partial->p + 1,
  					   partial2->p,
  					   (chain+n-1) - partial);

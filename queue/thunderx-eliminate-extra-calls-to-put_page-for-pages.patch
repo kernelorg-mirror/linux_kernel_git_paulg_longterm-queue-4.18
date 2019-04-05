@@ -1,4 +1,4 @@
-From cd35ef91490ad8049dd180bb060aff7ee192eda9 Mon Sep 17 00:00:00 2001
+From 71f3ff3c76077e5805f61f5bd255ddcff334b2d0 Mon Sep 17 00:00:00 2001
 From: Dean Nelson <dnelson@redhat.com>
 Date: Tue, 26 Mar 2019 11:53:26 -0400
 Subject: [PATCH] thunderx: eliminate extra calls to put_page() for pages held
@@ -33,9 +33,10 @@ held for recycling (in the non-XDP case).
 Fixes: 773225388dae ("net: thunderx: Optimize page recycling for XDP")
 Signed-off-by: Dean Nelson <dnelson@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
-index 55dbf02c42af..e246f9733bb8 100644
+index ade1ff355836..9a4cfa61ed93 100644
 --- a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
 +++ b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
 @@ -364,11 +364,10 @@ static void nicvf_free_rbdr(struct nicvf *nic, struct rbdr *rbdr)

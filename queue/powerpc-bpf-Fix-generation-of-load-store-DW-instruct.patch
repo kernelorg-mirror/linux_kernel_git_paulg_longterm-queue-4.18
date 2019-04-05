@@ -1,4 +1,4 @@
-From 86be36f6502c52ddb4b85938145324fd07332da1 Mon Sep 17 00:00:00 2001
+From 11e387a042d87482dcb39f0f99b24f64704d9aa5 Mon Sep 17 00:00:00 2001
 From: "Naveen N. Rao" <naveen.n.rao@linux.vnet.ibm.com>
 Date: Fri, 15 Mar 2019 20:21:19 +0530
 Subject: [PATCH] powerpc: bpf: Fix generation of load/store DW instructions
@@ -30,12 +30,13 @@ Cc: stable@vger.kernel.org # v4.9+
 Reported-by: Yauheni Kaliuta <yauheni.kaliuta@redhat.com>
 Signed-off-by: Naveen N. Rao <naveen.n.rao@linux.vnet.ibm.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/ppc-opcode.h b/arch/powerpc/include/asm/ppc-opcode.h
-index f9513ad38fa6..e6c9ad088f45 100644
+index 4436887bc415..d523fd6129dc 100644
 --- a/arch/powerpc/include/asm/ppc-opcode.h
 +++ b/arch/powerpc/include/asm/ppc-opcode.h
-@@ -302,6 +302,7 @@
+@@ -301,6 +301,7 @@
  /* Misc instructions for BPF compiler */
  #define PPC_INST_LBZ			0x88000000
  #define PPC_INST_LD			0xe8000000
@@ -43,7 +44,7 @@ index f9513ad38fa6..e6c9ad088f45 100644
  #define PPC_INST_LHZ			0xa0000000
  #define PPC_INST_LWZ			0x80000000
  #define PPC_INST_LHBRX			0x7c00062c
-@@ -309,6 +310,7 @@
+@@ -308,6 +309,7 @@
  #define PPC_INST_STB			0x98000000
  #define PPC_INST_STH			0xb0000000
  #define PPC_INST_STD			0xf8000000
@@ -52,7 +53,7 @@ index f9513ad38fa6..e6c9ad088f45 100644
  #define PPC_INST_STW			0x90000000
  #define PPC_INST_STWU			0x94000000
 diff --git a/arch/powerpc/net/bpf_jit.h b/arch/powerpc/net/bpf_jit.h
-index 549e9490ff2a..dcac37745b05 100644
+index 47fc6660845d..68dece206048 100644
 --- a/arch/powerpc/net/bpf_jit.h
 +++ b/arch/powerpc/net/bpf_jit.h
 @@ -51,6 +51,8 @@
@@ -94,10 +95,10 @@ index 549e9490ff2a..dcac37745b05 100644
  #define PPC_CMPDI(a, i)		EMIT(PPC_INST_CMPDI | ___PPC_RA(a) | IMM_L(i))
  #define PPC_CMPW(a, b)		EMIT(PPC_INST_CMPW | ___PPC_RA(a) |	      \
 diff --git a/arch/powerpc/net/bpf_jit32.h b/arch/powerpc/net/bpf_jit32.h
-index 6f4daacad296..ade04547703f 100644
+index a8cd7e289ecd..81a9045d8410 100644
 --- a/arch/powerpc/net/bpf_jit32.h
 +++ b/arch/powerpc/net/bpf_jit32.h
-@@ -123,6 +123,10 @@ DECLARE_LOAD_FUNC(sk_load_byte_msh);
+@@ -122,6 +122,10 @@ DECLARE_LOAD_FUNC(sk_load_byte_msh);
  #define PPC_NTOHS_OFFS(r, base, i)	PPC_LHZ_OFFS(r, base, i)
  #endif
  
@@ -140,10 +141,10 @@ index 3609be4692b3..47f441f351a6 100644
  #define SEEN_STACK	0x2000 /* uses BPF stack */
  #define SEEN_TAILCALL	0x4000 /* uses tail calls */
 diff --git a/arch/powerpc/net/bpf_jit_comp64.c b/arch/powerpc/net/bpf_jit_comp64.c
-index 4194d3cfb60c..21a1dcd4b156 100644
+index c0a9bcd28356..f662f11b3755 100644
 --- a/arch/powerpc/net/bpf_jit_comp64.c
 +++ b/arch/powerpc/net/bpf_jit_comp64.c
-@@ -252,7 +252,7 @@ static void bpf_jit_emit_tail_call(u32 *image, struct codegen_context *ctx, u32
+@@ -225,7 +225,7 @@ static void bpf_jit_emit_tail_call(u32 *image, struct codegen_context *ctx, u32
  	 * if (tail_call_cnt > MAX_TAIL_CALL_CNT)
  	 *   goto out;
  	 */
@@ -152,7 +153,7 @@ index 4194d3cfb60c..21a1dcd4b156 100644
  	PPC_CMPLWI(b2p[TMP_REG_1], MAX_TAIL_CALL_CNT);
  	PPC_BCC(COND_GT, out);
  
-@@ -265,7 +265,7 @@ static void bpf_jit_emit_tail_call(u32 *image, struct codegen_context *ctx, u32
+@@ -238,7 +238,7 @@ static void bpf_jit_emit_tail_call(u32 *image, struct codegen_context *ctx, u32
  	/* prog = array->ptrs[index]; */
  	PPC_MULI(b2p[TMP_REG_1], b2p_index, 8);
  	PPC_ADD(b2p[TMP_REG_1], b2p[TMP_REG_1], b2p_bpf_array);
@@ -161,7 +162,7 @@ index 4194d3cfb60c..21a1dcd4b156 100644
  
  	/*
  	 * if (prog == NULL)
-@@ -275,7 +275,7 @@ static void bpf_jit_emit_tail_call(u32 *image, struct codegen_context *ctx, u32
+@@ -248,7 +248,7 @@ static void bpf_jit_emit_tail_call(u32 *image, struct codegen_context *ctx, u32
  	PPC_BCC(COND_EQ, out);
  
  	/* goto *(prog->bpf_func + prologue_size); */
@@ -170,7 +171,7 @@ index 4194d3cfb60c..21a1dcd4b156 100644
  #ifdef PPC64_ELF_ABI_v1
  	/* skip past the function descriptor */
  	PPC_ADDI(b2p[TMP_REG_1], b2p[TMP_REG_1],
-@@ -606,7 +606,7 @@ static int bpf_jit_build_body(struct bpf_prog *fp, u32 *image,
+@@ -572,7 +572,7 @@ static int bpf_jit_build_body(struct bpf_prog *fp, u32 *image,
  				 * the instructions generated will remain the
  				 * same across all passes
  				 */
@@ -179,7 +180,7 @@ index 4194d3cfb60c..21a1dcd4b156 100644
  				PPC_ADDI(b2p[TMP_REG_1], 1, bpf_jit_stack_local(ctx));
  				PPC_LDBRX(dst_reg, 0, b2p[TMP_REG_1]);
  				break;
-@@ -662,7 +662,7 @@ static int bpf_jit_build_body(struct bpf_prog *fp, u32 *image,
+@@ -628,7 +628,7 @@ static int bpf_jit_build_body(struct bpf_prog *fp, u32 *image,
  				PPC_LI32(b2p[TMP_REG_1], imm);
  				src_reg = b2p[TMP_REG_1];
  			}
@@ -188,7 +189,7 @@ index 4194d3cfb60c..21a1dcd4b156 100644
  			break;
  
  		/*
-@@ -709,7 +709,7 @@ static int bpf_jit_build_body(struct bpf_prog *fp, u32 *image,
+@@ -675,7 +675,7 @@ static int bpf_jit_build_body(struct bpf_prog *fp, u32 *image,
  			break;
  		/* dst = *(u64 *)(ul) (src + off) */
  		case BPF_LDX | BPF_MEM | BPF_DW:

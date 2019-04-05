@@ -1,4 +1,4 @@
-From df85d9b03ead9096cb39d0bbc8d8a948505fb511 Mon Sep 17 00:00:00 2001
+From 90a61ef04c2c4ce7413aca52f3f00b376da1d260 Mon Sep 17 00:00:00 2001
 From: Malcolm Priestley <tvboxspy@gmail.com>
 Date: Sun, 24 Mar 2019 18:53:49 +0000
 Subject: [PATCH] staging: vt6655: Fix interrupt race condition on device start
@@ -19,6 +19,7 @@ while the workqueue is being processed.
 Signed-off-by: Malcolm Priestley <tvboxspy@gmail.com>
 CC: stable@vger.kernel.org # v4.2+
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/vt6655/device_main.c b/drivers/staging/vt6655/device_main.c
 index e49aeecb3adf..607804aa560d 100644

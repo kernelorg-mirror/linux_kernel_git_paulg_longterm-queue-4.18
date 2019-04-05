@@ -1,4 +1,4 @@
-From 0c671812f152b628bd87c0af49da032cc2a2c319 Mon Sep 17 00:00:00 2001
+From 41a71f28f0eab3a3611263bed6113880c5448bc4 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Mon, 18 Mar 2019 19:09:38 -0500
 Subject: [PATCH] objtool: Move objtool_file struct off the stack
@@ -18,12 +18,13 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/df92dcbc4b84b02ffa252f46876df125fb56e2d7.1552954176.git.jpoimboe@redhat.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/objtool/check.c b/tools/objtool/check.c
-index 0414a0d52262..5dde107083c6 100644
+index f4a25bd1871f..f3a37c28d422 100644
 --- a/tools/objtool/check.c
 +++ b/tools/objtool/check.c
-@@ -2184,9 +2184,10 @@ static void cleanup(struct objtool_file *file)
+@@ -2156,9 +2156,10 @@ static void cleanup(struct objtool_file *file)
  	elf_close(file->elf);
  }
  

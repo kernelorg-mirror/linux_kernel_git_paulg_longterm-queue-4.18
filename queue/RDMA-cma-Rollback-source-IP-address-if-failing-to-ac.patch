@@ -1,4 +1,4 @@
-From 67469412d25422557b9fba500b01ead8fe1d6159 Mon Sep 17 00:00:00 2001
+From 9ed10e92756a99f89b69b2105e080909d2e73fda Mon Sep 17 00:00:00 2001
 From: Myungho Jung <mhjungk@gmail.com>
 Date: Wed, 9 Jan 2019 22:27:31 -0800
 Subject: [PATCH] RDMA/cma: Rollback source IP address if failing to acquire
@@ -17,6 +17,7 @@ Reported-by: syzbot+f3ce716af730c8f96637@syzkaller.appspotmail.com
 Signed-off-by: Myungho Jung <mhjungk@gmail.com>
 Reviewed-by: Parav Pandit <parav@mellanox.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
 index 2702ead01a03..23338307faf8 100644

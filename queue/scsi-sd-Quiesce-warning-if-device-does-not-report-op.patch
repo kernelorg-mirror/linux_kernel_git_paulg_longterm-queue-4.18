@@ -1,4 +1,4 @@
-From 1d5de5bd311be7cd54f02f7cd164f0349a75c876 Mon Sep 17 00:00:00 2001
+From ae7341f06c3a9a96a5f9cb3006497c7f01334e29 Mon Sep 17 00:00:00 2001
 From: "Martin K. Petersen" <martin.petersen@oracle.com>
 Date: Wed, 27 Mar 2019 12:11:52 -0400
 Subject: [PATCH] scsi: sd: Quiesce warning if device does not report optimal
@@ -23,12 +23,13 @@ Reported-by: Hussam Al-Tayeb <ht990332@gmx.com>
 Tested-by: Hussam Al-Tayeb <ht990332@gmx.com>
 Reviewed-by: Bart Van Assche <bvanassche@acm.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
-index 3ffa34dc2fd5..2b2bc4b49d78 100644
+index 4488de17ab82..f712ecbf1296 100644
 --- a/drivers/scsi/sd.c
 +++ b/drivers/scsi/sd.c
-@@ -3071,6 +3071,9 @@ static bool sd_validate_opt_xfer_size(struct scsi_disk *sdkp,
+@@ -3073,6 +3073,9 @@ static bool sd_validate_opt_xfer_size(struct scsi_disk *sdkp,
  	unsigned int opt_xfer_bytes =
  		logical_to_bytes(sdp, sdkp->opt_xfer_blocks);
  

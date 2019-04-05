@@ -1,4 +1,4 @@
-From 56897b217a1d0a91c9920cb418d6b3fe922f590a Mon Sep 17 00:00:00 2001
+From 7fcf12870f26a953ca9d370b84e6692d19e6dc28 Mon Sep 17 00:00:00 2001
 From: Kefeng Wang <wangkefeng.wang@huawei.com>
 Date: Sat, 23 Feb 2019 12:33:27 +0800
 Subject: [PATCH] Bluetooth: hci_ldisc: Postpone HCI_UART_PROTO_READY bit set
@@ -30,9 +30,10 @@ Reported-by: syzbot+899a33dc0fa0dbaf06a6@syzkaller.appspotmail.com
 Signed-off-by: Kefeng Wang <wangkefeng.wang@huawei.com>
 Reviewed-by: Jeremy Cline <jcline@redhat.com>
 Signed-off-by: Marcel Holtmann <marcel@holtmann.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/bluetooth/hci_ldisc.c b/drivers/bluetooth/hci_ldisc.c
-index 4918fefc4a6f..9562e72c1ae5 100644
+index 8776906cafca..c915daf01a89 100644
 --- a/drivers/bluetooth/hci_ldisc.c
 +++ b/drivers/bluetooth/hci_ldisc.c
 @@ -696,14 +696,13 @@ static int hci_uart_set_proto(struct hci_uart *hu, int id)

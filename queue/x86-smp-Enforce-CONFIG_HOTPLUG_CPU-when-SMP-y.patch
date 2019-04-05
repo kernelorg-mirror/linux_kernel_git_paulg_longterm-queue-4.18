@@ -1,4 +1,4 @@
-From bebd024e4815b1a170fcd21ead9c2222b23ce9e6 Mon Sep 17 00:00:00 2001
+From 875c192932fd12b24b6943ffa8c4cfe2b5083502 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 26 Mar 2019 17:36:06 +0100
 Subject: [PATCH] x86/smp: Enforce CONFIG_HOTPLUG_CPU when SMP=y
@@ -34,12 +34,13 @@ Cc: Borislav Petkov <bp@alien8.de>
 Cc: K. Y. Srinivasan <kys@microsoft.com>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20190326163811.598166056@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
-index c1f9b3cf437c..5ad92419be19 100644
+index 3e792b8991c5..9558de7c0aaf 100644
 --- a/arch/x86/Kconfig
 +++ b/arch/x86/Kconfig
-@@ -2217,14 +2217,8 @@ config RANDOMIZE_MEMORY_PHYSICAL_PADDING
+@@ -2205,14 +2205,8 @@ config RANDOMIZE_MEMORY_PHYSICAL_PADDING
  	   If unsure, leave at the default value.
  
  config HOTPLUG_CPU

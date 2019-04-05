@@ -1,4 +1,4 @@
-From e94d6b7f615e6dfbaf9fba7db6011db561461d0c Mon Sep 17 00:00:00 2001
+From c5e8deffa4e437e9d80a828f710a4d69c464cc69 Mon Sep 17 00:00:00 2001
 From: Kan Liang <kan.liang@linux.intel.com>
 Date: Fri, 15 Mar 2019 11:00:14 -0700
 Subject: [PATCH] perf pmu: Fix parser error for uncore event alias
@@ -50,12 +50,13 @@ Cc: stable@vger.kernel.org
 Fixes: ea1fa48c055f ("perf stat: Handle different PMU names with common prefix")
 Link: http://lkml.kernel.org/r/1552672814-156173-1-git-send-email-kan.liang@linux.intel.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
-index 6199a3174ab9..e0429f4ef335 100644
+index 1366c1af4105..981dcfb98c28 100644
 --- a/tools/perf/util/pmu.c
 +++ b/tools/perf/util/pmu.c
-@@ -732,10 +732,20 @@ static void pmu_add_cpu_aliases(struct list_head *head, struct perf_pmu *pmu)
+@@ -779,10 +779,20 @@ static void pmu_add_cpu_aliases(struct list_head *head, struct perf_pmu *pmu)
  
  		if (!is_arm_pmu_core(name)) {
  			pname = pe->pmu ? pe->pmu : "cpu";

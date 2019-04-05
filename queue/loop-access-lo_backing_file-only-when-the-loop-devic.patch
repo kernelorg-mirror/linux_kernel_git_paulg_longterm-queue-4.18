@@ -1,4 +1,4 @@
-From f7c8a4120eedf24c36090b7542b179ff7a649219 Mon Sep 17 00:00:00 2001
+From 304ed9b773e6a88c111e58072e9f673fd87157df Mon Sep 17 00:00:00 2001
 From: Dongli Zhang <dongli.zhang@oracle.com>
 Date: Mon, 18 Mar 2019 20:23:17 +0800
 Subject: [PATCH] loop: access lo_backing_file only when the loop device is
@@ -43,12 +43,13 @@ Reported-by: syzbot+9bdc1adc1c55e7fe765b@syzkaller.appspotmail.com
 Signed-off-by: Dongli Zhang <dongli.zhang@oracle.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index 1e6edd568214..bf1c61cab8eb 100644
+index 8ba6f8041a6e..5d65ad0e7ad6 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -656,7 +656,7 @@ static int loop_validate_file(struct file *file, struct block_device *bdev)
+@@ -657,7 +657,7 @@ static int loop_validate_file(struct file *file, struct block_device *bdev)
  			return -EBADF;
  
  		l = f->f_mapping->host->i_bdev->bd_disk->private_data;

@@ -1,4 +1,4 @@
-From bf504110bc8aa05df48b0e5f0aa84bfb81e0574b Mon Sep 17 00:00:00 2001
+From fc4f084e09c252b4989d7f89c71e7f0fc3e4669b Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Mon, 4 Mar 2019 14:06:12 +0000
 Subject: [PATCH] Btrfs: fix incorrect file size after shrinking truncate and
@@ -67,12 +67,13 @@ CC: stable@vger.kernel.org # 4.4+
 Reported-by: Seulbae Kim <seulbae@gatech.edu>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index f06454a55e00..5256cddf3a43 100644
+index 2ebfd61fec79..28de99573155 100644
 --- a/fs/btrfs/tree-log.c
 +++ b/fs/btrfs/tree-log.c
-@@ -4544,6 +4544,19 @@ static int logged_inode_size(struct btrfs_root *log, struct btrfs_inode *inode,
+@@ -4633,6 +4633,19 @@ static int logged_inode_size(struct btrfs_root *log, struct btrfs_inode *inode,
  		item = btrfs_item_ptr(path->nodes[0], path->slots[0],
  				      struct btrfs_inode_item);
  		*size_ret = btrfs_inode_size(path->nodes[0], item);

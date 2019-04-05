@@ -1,4 +1,4 @@
-From 408f13ef358aa5ad56dc6230c2c7deb92cf462b1 Mon Sep 17 00:00:00 2001
+From ce953aeafd66f6a5b9064f671127403ce472374a Mon Sep 17 00:00:00 2001
 From: Herbert Xu <herbert@gondor.apana.org.au>
 Date: Thu, 21 Mar 2019 09:39:52 +0800
 Subject: [PATCH] rhashtable: Still do rehash when we get EEXIST
@@ -22,12 +22,13 @@ Reported-by: Josh Elsasser <jelsasser@appneta.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Tested-by: Josh Elsasser <jelsasser@appneta.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/rhashtable.c b/lib/rhashtable.c
-index 0a105d4af166..97f59abc3e92 100644
+index e5c8586cf717..b74982e5d8f2 100644
 --- a/lib/rhashtable.c
 +++ b/lib/rhashtable.c
-@@ -416,8 +416,12 @@ static void rht_deferred_worker(struct work_struct *work)
+@@ -428,8 +428,12 @@ static void rht_deferred_worker(struct work_struct *work)
  	else if (tbl->nest)
  		err = rhashtable_rehash_alloc(ht, tbl, tbl->size);
  

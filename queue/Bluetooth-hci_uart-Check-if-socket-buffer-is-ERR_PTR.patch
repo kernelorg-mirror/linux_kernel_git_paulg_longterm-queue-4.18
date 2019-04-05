@@ -1,4 +1,4 @@
-From 1dc2d785156cbdc80806c32e8d2c7c735d0b4721 Mon Sep 17 00:00:00 2001
+From 9db387028f8a43122f96a306dc4d0a1bb476d84a Mon Sep 17 00:00:00 2001
 From: Myungho Jung <mhjungk@gmail.com>
 Date: Tue, 22 Jan 2019 00:33:26 -0800
 Subject: [PATCH] Bluetooth: hci_uart: Check if socket buffer is ERR_PTR in
@@ -15,6 +15,7 @@ skb is ERR_PTR in h4_recv_buf().
 Reported-by: syzbot+017a32f149406df32703@syzkaller.appspotmail.com
 Signed-off-by: Myungho Jung <mhjungk@gmail.com>
 Signed-off-by: Marcel Holtmann <marcel@holtmann.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/bluetooth/h4_recv.h b/drivers/bluetooth/h4_recv.h
 index b432651f8236..307d82166f48 100644

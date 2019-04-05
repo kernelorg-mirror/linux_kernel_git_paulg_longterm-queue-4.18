@@ -1,4 +1,4 @@
-From 0a352554da69b02f75ca3389c885c741f1f63235 Mon Sep 17 00:00:00 2001
+From 216e52ecb409c07b990dddac331f005fc840f9c6 Mon Sep 17 00:00:00 2001
 From: Nicolas Boichat <drinkcat@chromium.org>
 Date: Thu, 28 Mar 2019 20:43:46 -0700
 Subject: [PATCH] iommu/io-pgtable-arm-v7s: request DMA32 memory, and improve
@@ -47,12 +47,13 @@ Cc: Yong Wu <yong.wu@mediatek.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/io-pgtable-arm-v7s.c b/drivers/iommu/io-pgtable-arm-v7s.c
-index f101afc315ab..9a8a8870e267 100644
+index b5948ba6b3b3..fde728ea2900 100644
 --- a/drivers/iommu/io-pgtable-arm-v7s.c
 +++ b/drivers/iommu/io-pgtable-arm-v7s.c
-@@ -160,6 +160,14 @@
+@@ -161,6 +161,14 @@
  
  #define ARM_V7S_TCR_PD1			BIT(5)
  
@@ -67,7 +68,7 @@ index f101afc315ab..9a8a8870e267 100644
  typedef u32 arm_v7s_iopte;
  
  static bool selftest_running;
-@@ -197,13 +205,16 @@ static void *__arm_v7s_alloc_table(int lvl, gfp_t gfp,
+@@ -198,13 +206,16 @@ static void *__arm_v7s_alloc_table(int lvl, gfp_t gfp,
  	void *table = NULL;
  
  	if (lvl == 1)
@@ -87,7 +88,7 @@ index f101afc315ab..9a8a8870e267 100644
  	if (table && !(cfg->quirks & IO_PGTABLE_QUIRK_NO_DMA)) {
  		dma = dma_map_single(dev, table, size, DMA_TO_DEVICE);
  		if (dma_mapping_error(dev, dma))
-@@ -733,7 +744,7 @@ static struct io_pgtable *arm_v7s_alloc_pgtable(struct io_pgtable_cfg *cfg,
+@@ -728,7 +739,7 @@ static struct io_pgtable *arm_v7s_alloc_pgtable(struct io_pgtable_cfg *cfg,
  	data->l2_tables = kmem_cache_create("io-pgtable_armv7s_l2",
  					    ARM_V7S_TABLE_SIZE(2),
  					    ARM_V7S_TABLE_SIZE(2),

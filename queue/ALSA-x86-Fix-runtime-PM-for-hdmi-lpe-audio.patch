@@ -1,4 +1,4 @@
-From 8dfb839cfe737a17def8e5f88ee13c295230364a Mon Sep 17 00:00:00 2001
+From a13f81441a605028b86287612fedda3c389e26da Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>
 Date: Wed, 24 Oct 2018 18:48:24 +0300
 Subject: [PATCH] ALSA: x86: Fix runtime PM for hdmi-lpe-audio
@@ -23,12 +23,13 @@ Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181024154825.18185-1-ville.syrjala@linux.intel.com
 Reviewed-by: Chris Wilson <chris@chris-wilson.co.uk>
 Acked-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/x86/intel_hdmi_audio.c b/sound/x86/intel_hdmi_audio.c
-index fa7dca5a68c8..ec50d1d0b5fe 100644
+index 4ed9d0c41843..b39db1c395ff 100644
 --- a/sound/x86/intel_hdmi_audio.c
 +++ b/sound/x86/intel_hdmi_audio.c
-@@ -1900,7 +1900,6 @@ static int hdmi_lpe_audio_probe(struct platform_device *pdev)
+@@ -1902,7 +1902,6 @@ static int hdmi_lpe_audio_probe(struct platform_device *pdev)
  
  	pm_runtime_use_autosuspend(&pdev->dev);
  	pm_runtime_mark_last_busy(&pdev->dev);

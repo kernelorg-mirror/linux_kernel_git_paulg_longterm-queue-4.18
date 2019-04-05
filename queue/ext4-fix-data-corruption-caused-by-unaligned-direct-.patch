@@ -1,4 +1,4 @@
-From 372a03e01853f860560eade508794dd274e9b390 Mon Sep 17 00:00:00 2001
+From bd6d6c5997fce60e3929cc57924c7c0bb5dce56e Mon Sep 17 00:00:00 2001
 From: Lukas Czerner <lczerner@redhat.com>
 Date: Thu, 14 Mar 2019 23:20:25 -0400
 Subject: [PATCH] ext4: fix data corruption caused by unaligned direct AIO
@@ -58,9 +58,10 @@ Signed-off-by: Lukas Czerner <lczerner@redhat.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Fixes: e9e3bcecf44c ("ext4: serialize unaligned asynchronous DIO")
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index 69d65d49837b..98ec11f69cd4 100644
+index 7f8023340eb8..123e0facf8b2 100644
 --- a/fs/ext4/file.c
 +++ b/fs/ext4/file.c
 @@ -125,7 +125,7 @@ ext4_unaligned_aio(struct inode *inode, struct iov_iter *from, loff_t pos)

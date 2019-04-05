@@ -1,4 +1,4 @@
-From 3bc8ea8603ae4c1e09aca8de229ad38b8091fcb3 Mon Sep 17 00:00:00 2001
+From b136586668d03666d1b2324fa6b207a082aacb20 Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Wed, 12 Dec 2018 16:03:08 +0200
 Subject: [PATCH] powerpc/fsl: Enable runtime patching if nospectre_v2 boot arg
@@ -11,12 +11,13 @@ the code sequence with nops.
 
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/setup-common.c b/arch/powerpc/kernel/setup-common.c
-index 4fe7740917a7..ca00fbb97cf8 100644
+index 93fa0c99681e..508244bcf19c 100644
 --- a/arch/powerpc/kernel/setup-common.c
 +++ b/arch/powerpc/kernel/setup-common.c
-@@ -974,6 +974,7 @@ void __init setup_arch(char **cmdline_p)
+@@ -973,6 +973,7 @@ void __init setup_arch(char **cmdline_p)
  		ppc_md.setup_arch();
  
  	setup_barrier_nospec();

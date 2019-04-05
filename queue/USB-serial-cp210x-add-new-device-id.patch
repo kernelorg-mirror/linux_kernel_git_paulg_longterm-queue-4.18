@@ -1,4 +1,4 @@
-From a595ecdd5f60b2d93863cebb07eec7f935839b54 Mon Sep 17 00:00:00 2001
+From 52f5010ba1a596af0ca10a7e3f31aad5691c7d3c Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Date: Wed, 27 Mar 2019 10:11:14 +0900
 Subject: [PATCH] USB: serial: cp210x: add new device id
@@ -13,9 +13,10 @@ Reported-by: Uli <t9cpu@web.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/cp210x.c b/drivers/usb/serial/cp210x.c
-index fffe23ab0189..979bef9bfb6b 100644
+index bb167632a089..a061acc9258f 100644
 --- a/drivers/usb/serial/cp210x.c
 +++ b/drivers/usb/serial/cp210x.c
 @@ -80,6 +80,7 @@ static const struct usb_device_id id_table[] = {

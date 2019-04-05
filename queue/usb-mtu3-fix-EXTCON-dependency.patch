@@ -1,4 +1,4 @@
-From 3d54d10c6afed34fd45b852bf76f55e8da31d8ef Mon Sep 17 00:00:00 2001
+From 6e7f4bf348573fa3848116eb79842137d11ec5b8 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 25 Mar 2019 14:54:30 +0100
 Subject: [PATCH] usb: mtu3: fix EXTCON dependency
@@ -17,12 +17,13 @@ Fixes: d0ed062a8b75 ("usb: mtu3: dual-role mode support")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/mtu3/Kconfig b/drivers/usb/mtu3/Kconfig
-index bcc23486c4ed..928c2cd6fc00 100644
+index 40bbf1f53337..fe58904f350b 100644
 --- a/drivers/usb/mtu3/Kconfig
 +++ b/drivers/usb/mtu3/Kconfig
-@@ -6,6 +6,7 @@ config USB_MTU3
+@@ -4,6 +4,7 @@ config USB_MTU3
  	tristate "MediaTek USB3 Dual Role controller"
  	depends on USB || USB_GADGET
  	depends on ARCH_MEDIATEK || COMPILE_TEST

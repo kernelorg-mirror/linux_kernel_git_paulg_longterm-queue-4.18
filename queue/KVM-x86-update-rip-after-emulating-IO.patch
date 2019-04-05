@@ -1,4 +1,4 @@
-From 8731f9e571d6f6bacee449dadc8b6f2a22edc6f9 Mon Sep 17 00:00:00 2001
+From 83718a23d1e557a52aec71a356028eeb34911441 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Mon, 11 Mar 2019 20:01:05 -0700
 Subject: [PATCH] KVM: x86: update %rip after emulating IO
@@ -53,6 +53,7 @@ Cc: <stable@vger.kernel.org>
 Reported-by: Jim Mattson <jmattson@google.com>
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
 index d5fabad4ccaa..e73b530d73d8 100644

@@ -1,4 +1,4 @@
-From 227ad6d957898a88b1746e30234ece64d305f066 Mon Sep 17 00:00:00 2001
+From 81b9fca4ca172371f2a4178614c50956997bff86 Mon Sep 17 00:00:00 2001
 From: Chris Wilson <chris@chris-wilson.co.uk>
 Date: Sun, 30 Dec 2018 12:28:42 +0000
 Subject: [PATCH] drm: Reorder set_property_atomic to avoid returning with an
@@ -28,9 +28,10 @@ Cc: David Airlie <airlied@linux.ie>
 Cc: <stable@vger.kernel.org> # v4.14+
 Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181230122842.21917-1-chris@chris-wilson.co.uk
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_mode_object.c b/drivers/gpu/drm/drm_mode_object.c
-index bb1dd46496cd..a9005c1c2384 100644
+index ce4d2fb32810..0b2404c68a01 100644
 --- a/drivers/gpu/drm/drm_mode_object.c
 +++ b/drivers/gpu/drm/drm_mode_object.c
 @@ -459,12 +459,13 @@ static int set_property_atomic(struct drm_mode_object *obj,

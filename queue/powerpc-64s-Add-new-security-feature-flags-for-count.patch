@@ -1,4 +1,4 @@
-From dc8c6cce9a26a51fc19961accb978217a3ba8c75 Mon Sep 17 00:00:00 2001
+From 47af9ee276933cfada9c077fa2e82db0655431f8 Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Tue, 24 Jul 2018 01:07:53 +1000
 Subject: [PATCH] powerpc/64s: Add new security feature flags for count cache
@@ -11,6 +11,7 @@ the count cache on context switch, and for the presence of a hardware
 assisted count cache flush.
 
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/security_features.h b/arch/powerpc/include/asm/security_features.h
 index 44989b22383c..a0d47bc18a5c 100644

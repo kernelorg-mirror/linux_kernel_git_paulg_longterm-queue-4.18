@@ -1,4 +1,4 @@
-From 98518c4d8728656db349f875fcbbc7c126d4c973 Mon Sep 17 00:00:00 2001
+From b2614528a1d9358c1ce4bb550b359a8a0567c8b4 Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Wed, 12 Dec 2018 16:03:03 +0200
 Subject: [PATCH] powerpc/fsl: Emulate SPRN_BUCSR register
@@ -14,6 +14,7 @@ to guest.
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 [mpe: Tweak comment formatting]
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kvm/e500_emulate.c b/arch/powerpc/kvm/e500_emulate.c
 index 3f8189eb56ed..fde1de08b4d7 100644

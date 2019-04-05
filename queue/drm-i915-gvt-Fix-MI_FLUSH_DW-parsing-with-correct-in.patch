@@ -1,4 +1,4 @@
-From 13bcb80b7ee79431fce361e060611134cb19e209 Mon Sep 17 00:00:00 2001
+From 57eaa0f60c62c07e6451a1c94ab614919c021dbb Mon Sep 17 00:00:00 2001
 From: Zhenyu Wang <zhenyuw@linux.intel.com>
 Date: Wed, 20 Feb 2019 16:25:04 +0800
 Subject: [PATCH] drm/i915/gvt: Fix MI_FLUSH_DW parsing with correct index
@@ -21,12 +21,13 @@ Cc: stable@vger.kernel.org # v4.10+
 Cc: "Zhao, Yan Y" <yan.y.zhao@intel.com>
 Reviewed-by: Yan Zhao <yan.y.zhao@intel.com>
 Signed-off-by: Zhenyu Wang <zhenyuw@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/gvt/cmd_parser.c b/drivers/gpu/drm/i915/gvt/cmd_parser.c
-index 77ae634eb11c..bd95fd6b4ac8 100644
+index 7f562410f9cf..0dc55290a451 100644
 --- a/drivers/gpu/drm/i915/gvt/cmd_parser.c
 +++ b/drivers/gpu/drm/i915/gvt/cmd_parser.c
-@@ -1446,7 +1446,7 @@ static inline int cmd_address_audit(struct parser_exec_state *s,
+@@ -1451,7 +1451,7 @@ static inline int cmd_address_audit(struct parser_exec_state *s,
  	}
  
  	if (index_mode)	{

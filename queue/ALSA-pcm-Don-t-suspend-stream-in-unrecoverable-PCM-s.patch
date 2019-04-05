@@ -1,4 +1,4 @@
-From 113ce08109f8e3b091399e7cc32486df1cff48e7 Mon Sep 17 00:00:00 2001
+From f815fa60546aeda730a8aeb65edc138b1e8da008 Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Mon, 25 Mar 2019 10:38:58 +0100
 Subject: [PATCH] ALSA: pcm: Don't suspend stream in unrecoverable PCM state
@@ -41,12 +41,13 @@ runtime PM problem, too.
 Reported-and-tested-by: Jon Hunter <jonathanh@nvidia.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index f731f904e8cc..1d8452912b14 100644
+index 681ad3ee00fb..cbe41d2e11de 100644
 --- a/sound/core/pcm_native.c
 +++ b/sound/core/pcm_native.c
-@@ -1445,8 +1445,15 @@ static int snd_pcm_pause(struct snd_pcm_substream *substream, int push)
+@@ -1427,8 +1427,15 @@ static int snd_pcm_pause(struct snd_pcm_substream *substream, int push)
  static int snd_pcm_pre_suspend(struct snd_pcm_substream *substream, int state)
  {
  	struct snd_pcm_runtime *runtime = substream->runtime;

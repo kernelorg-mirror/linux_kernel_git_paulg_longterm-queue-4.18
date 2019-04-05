@@ -1,4 +1,4 @@
-From 47c25036b60f27b86ab44b66a8861bcf81cde39b Mon Sep 17 00:00:00 2001
+From a84bef8c5c9bef5c765544238835f096f0cb814e Mon Sep 17 00:00:00 2001
 From: Archer Yan <ayan@wavecomp.com>
 Date: Fri, 8 Mar 2019 03:29:19 +0000
 Subject: [PATCH] MIPS: Fix kernel crash for R6 in jump label branch function
@@ -19,6 +19,7 @@ Reviewed-by: Paul Burton <paul.burton@mips.com>
 Signed-off-by: Paul Burton <paul.burton@mips.com>
 Cc: linux-mips@vger.kernel.org
 Cc: stable@vger.kernel.org # v4.0+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/include/asm/jump_label.h b/arch/mips/include/asm/jump_label.h
 index e77672539e8e..e4456e450f94 100644

@@ -1,4 +1,4 @@
-From 5f5f67da9781770df0403269bc57d7aae608fecd Mon Sep 17 00:00:00 2001
+From 6c8e76c466d2dc4ef39ae7a70fd0de11312fb6ba Mon Sep 17 00:00:00 2001
 From: Yifeng Li <tomli@tomli.me>
 Date: Tue, 5 Mar 2019 06:00:22 +0800
 Subject: [PATCH] mips: loongson64: lemote-2f: Add IRQF_NO_SUSPEND to "cascade"
@@ -29,6 +29,7 @@ Cc: Ralf Baechle <ralf@linux-mips.org>
 Cc: James Hogan <jhogan@kernel.org>
 Cc: linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org # v3.19+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/loongson64/lemote-2f/irq.c b/arch/mips/loongson64/lemote-2f/irq.c
 index 9e33e45aa17c..b213cecb8e3a 100644

@@ -1,4 +1,4 @@
-From 99d54754d3d5f896a8f616b0b6520662bc99d66b Mon Sep 17 00:00:00 2001
+From dd2ac3fdfdef77f382ce6e47e9f681a1846bfbc2 Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Tue, 24 Jul 2018 01:07:56 +1000
 Subject: [PATCH] powerpc/powernv: Query firmware for count cache flush
@@ -11,9 +11,10 @@ for the count cache flush, and then call the generic powerpc code to
 set it up based on the security feature flags.
 
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/platforms/powernv/setup.c b/arch/powerpc/platforms/powernv/setup.c
-index 3fc25304af38..adddde023622 100644
+index 1ab6dc70b5a4..79082534de71 100644
 --- a/arch/powerpc/platforms/powernv/setup.c
 +++ b/arch/powerpc/platforms/powernv/setup.c
 @@ -78,6 +78,12 @@ static void init_fw_feat_flags(struct device_node *np)

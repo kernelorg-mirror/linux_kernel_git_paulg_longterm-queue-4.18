@@ -1,4 +1,4 @@
-From 4a9be28c45bf02fa0436808bb6c0baeba30e120e Mon Sep 17 00:00:00 2001
+From 0e64b7989bedc1cdac9172f2649ece649151c979 Mon Sep 17 00:00:00 2001
 From: NeilBrown <neilb@suse.com>
 Date: Tue, 19 Mar 2019 11:33:24 +1100
 Subject: [PATCH] NFS: fix mount/umount race in nlmclnt.
@@ -22,6 +22,7 @@ Fixes: 8ea6ecc8b075 ("lockd: Create client-side nlm_host cache")
 Cc: stable@vger.kernel.org (v2.6.38+)
 Signed-off-by: NeilBrown <neilb@suse.com>
 Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/lockd/host.c b/fs/lockd/host.c
 index 93fb7cf0b92b..f0b5c987d6ae 100644

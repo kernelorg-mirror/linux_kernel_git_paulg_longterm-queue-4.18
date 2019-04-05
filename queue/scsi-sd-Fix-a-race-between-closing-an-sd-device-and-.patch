@@ -1,4 +1,4 @@
-From ce30bca68752228ac794a71941b36feafc222947 Mon Sep 17 00:00:00 2001
+From d53e0e20f21a0036cc7b438d81cc24e84bdd1ff3 Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bvanassche@acm.org>
 Date: Mon, 25 Mar 2019 10:01:46 -0700
 Subject: [PATCH] scsi: sd: Fix a race between closing an sd device and sd I/O
@@ -32,6 +32,7 @@ Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 Reported-by: Jason Yan <yanaijie@huawei.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
 index 14239cb32fe5..4488de17ab82 100644

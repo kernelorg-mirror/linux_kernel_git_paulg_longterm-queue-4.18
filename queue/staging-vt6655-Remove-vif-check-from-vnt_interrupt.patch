@@ -1,4 +1,4 @@
-From 9745b575f9b551fd4a68f948d214fc298a628ada Mon Sep 17 00:00:00 2001
+From 93a0b76bb06efc12e49facd643e48353847b141a Mon Sep 17 00:00:00 2001
 From: Malcolm Priestley <tvboxspy@gmail.com>
 Date: Wed, 27 Mar 2019 18:45:26 +0000
 Subject: [PATCH] staging: vt6655: Remove vif check from vnt_interrupt
@@ -13,6 +13,7 @@ is NULL and the work hasn't been scheduled.
 Signed-off-by: Malcolm Priestley <tvboxspy@gmail.com>
 CC: stable@vger.kernel.org # v4.2+
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/vt6655/device_main.c b/drivers/staging/vt6655/device_main.c
 index 1ab0e8562d40..e49aeecb3adf 100644

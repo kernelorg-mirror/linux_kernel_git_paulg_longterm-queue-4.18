@@ -1,4 +1,4 @@
-From 8867ea262196a6945c24a0fb739575af646ec0e9 Mon Sep 17 00:00:00 2001
+From c532eb9a08f05a43cbb674919d1d04353670292a Mon Sep 17 00:00:00 2001
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 Date: Fri, 22 Mar 2019 17:50:16 +0200
 Subject: [PATCH] usb: xhci: dbc: Don't free all memory with spinlock held
@@ -14,9 +14,10 @@ move the memory cleanup outside the spinlock
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-dbgcap.c b/drivers/usb/host/xhci-dbgcap.c
-index c78be578abb0..d932cc31711e 100644
+index 387f124a8334..cfb4a751c82e 100644
 --- a/drivers/usb/host/xhci-dbgcap.c
 +++ b/drivers/usb/host/xhci-dbgcap.c
 @@ -516,7 +516,6 @@ static int xhci_do_dbc_stop(struct xhci_hcd *xhci)

@@ -1,4 +1,4 @@
-From 7fef436295bf6c05effe682c8797dfcb0deb112a Mon Sep 17 00:00:00 2001
+From a17925c5be62a96fbb411baa00b27f1615857060 Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Wed, 12 Dec 2018 16:03:06 +0200
 Subject: [PATCH] powerpc/fsl: Flush the branch predictor at each kernel entry
@@ -16,6 +16,7 @@ is entered), the branch predictor state is flushed.
 
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/head_booke.h b/arch/powerpc/kernel/head_booke.h
 index d0862a100d29..15ac51072eb3 100644
@@ -42,10 +43,10 @@ index d0862a100d29..15ac51072eb3 100644
  	mfspr	r11,SPRN_SPRG_THREAD;	/* if from user, start at top of   */\
  	lwz	r11,THREAD_INFO-THREAD(r11); /* this thread's kernel stack */\
 diff --git a/arch/powerpc/kernel/head_fsl_booke.S b/arch/powerpc/kernel/head_fsl_booke.S
-index e2750b856c8f..2386ce2a9c6e 100644
+index bf4c6021515f..60a0aeefc4a7 100644
 --- a/arch/powerpc/kernel/head_fsl_booke.S
 +++ b/arch/powerpc/kernel/head_fsl_booke.S
-@@ -453,6 +453,13 @@ END_FTR_SECTION_IFSET(CPU_FTR_EMB_HV)
+@@ -452,6 +452,13 @@ END_FTR_SECTION_IFSET(CPU_FTR_EMB_HV)
  	mfcr	r13
  	stw	r13, THREAD_NORMSAVE(3)(r10)
  	DO_KVM	BOOKE_INTERRUPT_DTLB_MISS SPRN_SRR1
@@ -59,7 +60,7 @@ index e2750b856c8f..2386ce2a9c6e 100644
  	mfspr	r10, SPRN_DEAR		/* Get faulting address */
  
  	/* If we are faulting a kernel address, we have to use the
-@@ -547,6 +554,14 @@ END_FTR_SECTION_IFSET(CPU_FTR_EMB_HV)
+@@ -546,6 +553,14 @@ END_FTR_SECTION_IFSET(CPU_FTR_EMB_HV)
  	mfcr	r13
  	stw	r13, THREAD_NORMSAVE(3)(r10)
  	DO_KVM	BOOKE_INTERRUPT_ITLB_MISS SPRN_SRR1

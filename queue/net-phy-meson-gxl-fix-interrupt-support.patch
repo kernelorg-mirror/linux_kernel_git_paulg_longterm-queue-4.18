@@ -1,4 +1,4 @@
-From daa5c4d0167a308306525fd5ab9a5e18e21f4f74 Mon Sep 17 00:00:00 2001
+From abc80fcbfe9693bdd8d7917eca877cc80c14e254 Mon Sep 17 00:00:00 2001
 From: Jerome Brunet <jbrunet@baylibre.com>
 Date: Thu, 14 Mar 2019 14:49:45 +0100
 Subject: [PATCH] net: phy: meson-gxl: fix interrupt support
@@ -14,12 +14,13 @@ up the irq mask.
 Fixes: cf127ff20af1 ("net: phy: meson-gxl: add interrupt support")
 Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/meson-gxl.c b/drivers/net/phy/meson-gxl.c
-index a238388eb1a5..0eec2913c289 100644
+index ddc2c5ea3787..7ceebbc4bcc2 100644
 --- a/drivers/net/phy/meson-gxl.c
 +++ b/drivers/net/phy/meson-gxl.c
-@@ -201,6 +201,7 @@ static int meson_gxl_ack_interrupt(struct phy_device *phydev)
+@@ -211,6 +211,7 @@ static int meson_gxl_ack_interrupt(struct phy_device *phydev)
  static int meson_gxl_config_intr(struct phy_device *phydev)
  {
  	u16 val;
@@ -27,7 +28,7 @@ index a238388eb1a5..0eec2913c289 100644
  
  	if (phydev->interrupts == PHY_INTERRUPT_ENABLED) {
  		val = INTSRC_ANEG_PR
-@@ -213,6 +214,11 @@ static int meson_gxl_config_intr(struct phy_device *phydev)
+@@ -223,6 +224,11 @@ static int meson_gxl_config_intr(struct phy_device *phydev)
  		val = 0;
  	}
  

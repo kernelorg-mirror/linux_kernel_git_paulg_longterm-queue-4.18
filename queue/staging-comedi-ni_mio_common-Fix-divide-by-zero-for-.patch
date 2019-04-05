@@ -1,4 +1,4 @@
-From ac891eb8aa7931e7778de775621d36feab047862 Mon Sep 17 00:00:00 2001
+From d224431f3ca58005e58ba94d11cd5da8869b0c4b Mon Sep 17 00:00:00 2001
 From: Ian Abbott <abbotti@mev.co.uk>
 Date: Mon, 4 Mar 2019 14:33:54 +0000
 Subject: [PATCH] staging: comedi: ni_mio_common: Fix divide-by-zero for DIO
@@ -46,6 +46,7 @@ Cc: <stable@vger.kernel.org> # 4.6+
 Cc: Spencer E. Olson <olsonse@umich.edu>
 Signed-off-by: Ian Abbott <abbotti@mev.co.uk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/comedi/comedidev.h b/drivers/staging/comedi/comedidev.h
 index c54ac94d89d2..0cf8f1c6e3d3 100644

@@ -1,4 +1,4 @@
-From 3f0a53bc6482fb09770982a8447981260ea258dc Mon Sep 17 00:00:00 2001
+From 9f959b2d2e4a1d333ac9467e49e7351feeedbfb4 Mon Sep 17 00:00:00 2001
 From: Yasha Cherikovsky <yasha.che3@gmail.com>
 Date: Fri, 8 Mar 2019 14:58:51 +0200
 Subject: [PATCH] MIPS: Ensure ELF appended dtb is relocated
@@ -23,9 +23,10 @@ Cc: James Hogan <jhogan@kernel.org>
 Cc: linux-mips@linux-mips.org
 Cc: linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org # v4.7+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/vmlinux.lds.S b/arch/mips/kernel/vmlinux.lds.S
-index cb7e9ed7a453..33ee0d18fb0a 100644
+index 971a504001c2..36f2e860ba3e 100644
 --- a/arch/mips/kernel/vmlinux.lds.S
 +++ b/arch/mips/kernel/vmlinux.lds.S
 @@ -140,6 +140,13 @@ SECTIONS

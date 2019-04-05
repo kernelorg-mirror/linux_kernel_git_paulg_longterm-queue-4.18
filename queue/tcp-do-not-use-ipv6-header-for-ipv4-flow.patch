@@ -1,4 +1,4 @@
-From 89e4130939a20304f4059ab72179da81f5347528 Mon Sep 17 00:00:00 2001
+From dd68472578ffac601295ce0a335acee3f3e1fa7c Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Tue, 19 Mar 2019 05:45:35 -0700
 Subject: [PATCH] tcp: do not use ipv6 header for ipv4 flow
@@ -13,12 +13,13 @@ Fixes: df3687ffc665 ("ipv6: add the IPV6_FL_F_REFLECT flag to IPV6_FL_A_GET")
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 57ef69a10889..44d431849d39 100644
+index 03e6b7a2bc53..e7cdfa92c382 100644
 --- a/net/ipv6/tcp_ipv6.c
 +++ b/net/ipv6/tcp_ipv6.c
-@@ -1110,11 +1110,11 @@ static struct sock *tcp_v6_syn_recv_sock(const struct sock *sk, struct sk_buff *
+@@ -1108,11 +1108,11 @@ static struct sock *tcp_v6_syn_recv_sock(const struct sock *sk, struct sk_buff *
  		newnp->ipv6_fl_list = NULL;
  		newnp->pktoptions  = NULL;
  		newnp->opt	   = NULL;

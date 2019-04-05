@@ -1,4 +1,4 @@
-From ceabee6c59943bdd5e1da1a6a20dc7ee5f8113a2 Mon Sep 17 00:00:00 2001
+From db353ef8a10d393498294aa926dc7fc0af8f7f6b Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Thu, 21 Mar 2019 15:02:50 +0800
 Subject: [PATCH] genetlink: Fix a memory leak on error path
@@ -14,6 +14,7 @@ Fixes: 2ae0f17df1cd ("genetlink: use idr to track families")
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Reviewed-by: Kirill Tkhai <ktkhai@virtuozzo.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netlink/genetlink.c b/net/netlink/genetlink.c
 index 25eeb6d2a75a..f0ec068e1d02 100644

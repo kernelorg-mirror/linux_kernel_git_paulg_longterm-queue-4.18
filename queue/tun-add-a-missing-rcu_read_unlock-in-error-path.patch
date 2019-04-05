@@ -1,4 +1,4 @@
-From 9180bb4f046064dfa4541488102703b402bb04e1 Mon Sep 17 00:00:00 2001
+From b73aa536771908d93c9c25918e59d04399134296 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sat, 16 Mar 2019 13:09:53 -0700
 Subject: [PATCH] tun: add a missing rcu_read_unlock() in error path
@@ -12,12 +12,13 @@ Fixes: 4477138fa0ae ("tun: properly test for IFF_UP")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index 0d343359f647..e9ca1c088d0b 100644
+index b6eeaf621879..df304e9118b7 100644
 --- a/drivers/net/tun.c
 +++ b/drivers/net/tun.c
-@@ -1960,6 +1960,7 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+@@ -1956,6 +1956,7 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
  	rcu_read_lock();
  	if (unlikely(!(tun->dev->flags & IFF_UP))) {
  		err = -EIO;

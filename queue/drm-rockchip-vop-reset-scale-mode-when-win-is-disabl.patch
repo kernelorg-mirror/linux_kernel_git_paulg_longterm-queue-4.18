@@ -1,4 +1,4 @@
-From e9abc611a941d4051cde1d94b2ab7473fdb50102 Mon Sep 17 00:00:00 2001
+From fd64dc374635aaf514c86dab0e3f5ad859baf4f5 Mon Sep 17 00:00:00 2001
 From: Jonas Karlman <jonas@kwiboo.se>
 Date: Wed, 20 Feb 2019 22:40:06 +0000
 Subject: [PATCH] drm/rockchip: vop: reset scale mode when win is disabled
@@ -26,12 +26,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
 Link: https://patchwork.freedesktop.org/patch/msgid/AM3PR03MB0966DE3E19BACE07328CD637AC7D0@AM3PR03MB0966.eurprd03.prod.outlook.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
-index c7d4c6073ea5..0d4ade9d4722 100644
+index 78ce3d232c4d..9cfdeb12bf47 100644
 --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
 +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
-@@ -541,6 +541,18 @@ static void vop_core_clks_disable(struct vop *vop)
+@@ -511,6 +511,18 @@ static void vop_core_clks_disable(struct vop *vop)
  	clk_disable(vop->hclk);
  }
  
@@ -50,7 +51,7 @@ index c7d4c6073ea5..0d4ade9d4722 100644
  static int vop_enable(struct drm_crtc *crtc)
  {
  	struct vop *vop = to_vop(crtc);
-@@ -586,7 +598,7 @@ static int vop_enable(struct drm_crtc *crtc)
+@@ -556,7 +568,7 @@ static int vop_enable(struct drm_crtc *crtc)
  		struct vop_win *vop_win = &vop->win[i];
  		const struct vop_win_data *win = vop_win->data;
  
@@ -59,7 +60,7 @@ index c7d4c6073ea5..0d4ade9d4722 100644
  	}
  	spin_unlock(&vop->reg_lock);
  
-@@ -735,7 +747,7 @@ static void vop_plane_atomic_disable(struct drm_plane *plane,
+@@ -700,7 +712,7 @@ static void vop_plane_atomic_disable(struct drm_plane *plane,
  
  	spin_lock(&vop->reg_lock);
  
@@ -68,7 +69,7 @@ index c7d4c6073ea5..0d4ade9d4722 100644
  
  	spin_unlock(&vop->reg_lock);
  }
-@@ -1622,7 +1634,7 @@ static int vop_initial(struct vop *vop)
+@@ -1455,7 +1467,7 @@ static int vop_initial(struct vop *vop)
  		int channel = i * 2 + 1;
  
  		VOP_WIN_SET(vop, win, channel, (channel + 1) << 4 | channel);

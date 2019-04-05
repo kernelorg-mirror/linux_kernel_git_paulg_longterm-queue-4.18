@@ -1,4 +1,4 @@
-From 73601ea5b7b18eb234219ae2adf77530f389da79 Mon Sep 17 00:00:00 2001
+From d057e53cb6aaafd786c1f3cf9e45ffe44fb27979 Mon Sep 17 00:00:00 2001
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Date: Thu, 28 Mar 2019 20:43:30 -0700
 Subject: [PATCH] fs/open.c: allow opening only regular files during execve()
@@ -35,12 +35,13 @@ Cc: Dmitry Vyukov <dvyukov@google.com>
 Cc: <stable@vger.kernel.org>	[4.9+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/open.c b/fs/open.c
-index 0285ce7dbd51..f1c2f855fd43 100644
+index d0e955b558ad..2161a1c962d5 100644
 --- a/fs/open.c
 +++ b/fs/open.c
-@@ -733,6 +733,12 @@ static int do_dentry_open(struct file *f,
+@@ -758,6 +758,12 @@ static int do_dentry_open(struct file *f,
  		return 0;
  	}
  

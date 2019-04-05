@@ -1,4 +1,4 @@
-From 1619f0058fa8c52ee6142cc65d23ad8af8073b4d Mon Sep 17 00:00:00 2001
+From 68ac900dfad5dc0ccc32b9b9c31760027561cda1 Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Sat, 28 Jul 2018 09:06:38 +1000
 Subject: [PATCH] powerpc/fsl: Sanitize the syscall table for NXP PowerPC 32
@@ -10,6 +10,7 @@ Used barrier_nospec to sanitize the syscall table.
 
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/entry_32.S b/arch/powerpc/kernel/entry_32.S
 index 7c1f4e3d2d7f..5e7a46f25b00 100644

@@ -1,4 +1,4 @@
-From b40c5a61d737f6ec149ebaa9d09b966f75ffb616 Mon Sep 17 00:00:00 2001
+From 7148060e850ebce4ddcd8b9a672abe81faf3e0db Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Tue, 26 Mar 2019 17:36:05 +0100
 Subject: [PATCH] cpu/hotplug: Prevent crash when CPU bringup fails on
@@ -97,6 +97,7 @@ Cc: Borislav Petkov <bp@alien8.de>
 Cc: K. Y. Srinivasan <kys@microsoft.com>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20190326163811.503390616@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/cpu.c b/kernel/cpu.c
 index b8094cf9d96e..579ac0c2ca41 100644

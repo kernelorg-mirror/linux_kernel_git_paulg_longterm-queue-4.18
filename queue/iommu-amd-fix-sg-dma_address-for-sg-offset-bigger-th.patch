@@ -1,4 +1,4 @@
-From 4e50ce03976fbc8ae995a000c4b10c737467beaa Mon Sep 17 00:00:00 2001
+From 4407755af2b50c6d959b12c2e82ec9591cbd8d88 Mon Sep 17 00:00:00 2001
 From: Stanislaw Gruszka <sgruszka@redhat.com>
 Date: Wed, 13 Mar 2019 10:03:17 +0100
 Subject: [PATCH] iommu/amd: fix sg->dma_address for sg->offset bigger than
@@ -53,12 +53,13 @@ Reviewed-by: Alexander Duyck <alexander.h.duyck@linux.intel.com>
 Signed-off-by: Stanislaw Gruszka <sgruszka@redhat.com>
 Fixes: 80187fd39dcb ('iommu/amd: Optimize map_sg and unmap_sg')
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/amd_iommu.c b/drivers/iommu/amd_iommu.c
-index b319e51c379b..21cb088d6687 100644
+index 4e18e7e85365..960ccf387ad7 100644
 --- a/drivers/iommu/amd_iommu.c
 +++ b/drivers/iommu/amd_iommu.c
-@@ -2608,7 +2608,12 @@ static int map_sg(struct device *dev, struct scatterlist *sglist,
+@@ -2553,7 +2553,12 @@ static int map_sg(struct device *dev, struct scatterlist *sglist,
  
  	/* Everything is mapped - write the right values into s->dma_address */
  	for_each_sg(sglist, s, nelems, i) {

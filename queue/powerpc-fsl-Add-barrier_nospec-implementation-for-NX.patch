@@ -1,4 +1,4 @@
-From ebcd1bfc33c7a90df941df68a6e5d4018c022fba Mon Sep 17 00:00:00 2001
+From 493e6ab22d5e6da60eadf161201648bedd5a3fc6 Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Sat, 28 Jul 2018 09:06:37 +1000
 Subject: [PATCH] powerpc/fsl: Add barrier_nospec implementation for NXP
@@ -12,12 +12,13 @@ The implementation uses the infrastructure built for BOOK3S 64.
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 [mpe: Split out of larger patch]
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-index 846c89ed7fa3..8b6cd6780d8f 100644
+index effe1952e9c4..709a0fb05536 100644
 --- a/arch/powerpc/Kconfig
 +++ b/arch/powerpc/Kconfig
-@@ -245,7 +245,7 @@ config PPC
+@@ -243,7 +243,7 @@ config PPC
  config PPC_BARRIER_NOSPEC
      bool
      default y
@@ -27,10 +28,10 @@ index 846c89ed7fa3..8b6cd6780d8f 100644
  config GENERIC_CSUM
  	def_bool n
 diff --git a/arch/powerpc/include/asm/barrier.h b/arch/powerpc/include/asm/barrier.h
-index cdc6960506e2..fbe8df433019 100644
+index ec43375463ba..449474f667c4 100644
 --- a/arch/powerpc/include/asm/barrier.h
 +++ b/arch/powerpc/include/asm/barrier.h
-@@ -78,12 +78,18 @@ do {									\
+@@ -76,12 +76,18 @@ do {									\
  	___p1;								\
  })
  

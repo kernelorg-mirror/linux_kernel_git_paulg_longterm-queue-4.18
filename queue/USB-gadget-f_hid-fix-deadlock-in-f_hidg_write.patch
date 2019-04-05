@@ -1,4 +1,4 @@
-From 072684e8c58d17e853f8e8b9f6d9ce2e58d2b036 Mon Sep 17 00:00:00 2001
+From 535e86d6b610739f527830b2c728693ba718512b Mon Sep 17 00:00:00 2001
 From: Radoslav Gerganov <rgerganov@vmware.com>
 Date: Tue, 5 Mar 2019 10:10:34 +0000
 Subject: [PATCH] USB: gadget: f_hid: fix deadlock in f_hidg_write()
@@ -28,9 +28,10 @@ Cc: stable@vger.kernel.org # 4.11+
 Fixes: 749494b6bdbb ("usb: gadget: f_hid: fix: Move IN request allocation to set_alt()")
 Signed-off-by: Radoslav Gerganov <rgerganov@vmware.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
-index 75b113a5b25c..f3816a5c861e 100644
+index 54e859dcb25c..492bb44153b3 100644
 --- a/drivers/usb/gadget/function/f_hid.c
 +++ b/drivers/usb/gadget/function/f_hid.c
 @@ -391,20 +391,20 @@ static ssize_t f_hidg_write(struct file *file, const char __user *buffer,

@@ -1,4 +1,4 @@
-From 2cc8334270e281815c3850c3adea363c51f21e0d Mon Sep 17 00:00:00 2001
+From f514a10d5f575f105a8adef424f7edb0ba835b33 Mon Sep 17 00:00:00 2001
 From: Josef Bacik <josef@toxicpanda.com>
 Date: Wed, 6 Mar 2019 17:13:04 -0500
 Subject: [PATCH] btrfs: remove WARN_ON in log_dir_items
@@ -19,12 +19,13 @@ CC: stable@vger.kernel.org # 4.4+
 Reviewed-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index 5256cddf3a43..960ea49a7a0f 100644
+index 28de99573155..3a62bf4768cc 100644
 --- a/fs/btrfs/tree-log.c
 +++ b/fs/btrfs/tree-log.c
-@@ -3578,9 +3578,16 @@ static noinline int log_dir_items(struct btrfs_trans_handle *trans,
+@@ -3553,9 +3553,16 @@ static noinline int log_dir_items(struct btrfs_trans_handle *trans,
  	}
  	btrfs_release_path(path);
  

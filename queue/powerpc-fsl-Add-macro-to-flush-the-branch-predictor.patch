@@ -1,4 +1,4 @@
-From 1cbf8990d79ff69da8ad09e8a3df014e1494462b Mon Sep 17 00:00:00 2001
+From d95ee6facfd8f388628f6f65f9f7baba078fc23d Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Wed, 12 Dec 2018 16:03:01 +0200
 Subject: [PATCH] powerpc/fsl: Add macro to flush the branch predictor
@@ -10,12 +10,13 @@ branch prediction mechanisms.
 
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/ppc_asm.h b/arch/powerpc/include/asm/ppc_asm.h
-index 378432995eb7..e0637730a8e7 100644
+index 75ece56dcd62..479833267fd3 100644
 --- a/arch/powerpc/include/asm/ppc_asm.h
 +++ b/arch/powerpc/include/asm/ppc_asm.h
-@@ -806,4 +806,14 @@ END_FTR_SECTION_IFCLR(CPU_FTR_601)
+@@ -820,4 +820,14 @@ END_FTR_SECTION_IFCLR(CPU_FTR_601)
  	stringify_in_c(.long (_target) - . ;)	\
  	stringify_in_c(.previous)
  

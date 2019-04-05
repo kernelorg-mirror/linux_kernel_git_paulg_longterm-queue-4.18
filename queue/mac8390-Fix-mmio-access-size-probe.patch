@@ -1,4 +1,4 @@
-From 0b0c307aa59aa084091e2a28be4fe2f0e9d51492 Mon Sep 17 00:00:00 2001
+From e0b258743c6ead537341433c72a0bfeebcc0e4fa Mon Sep 17 00:00:00 2001
 From: Finn Thain <fthain@telegraphics.com.au>
 Date: Sat, 16 Mar 2019 14:21:19 +1100
 Subject: [PATCH] mac8390: Fix mmio access size probe
@@ -22,6 +22,7 @@ Reported-and-tested-by: Stan Johnson <userm57@yahoo.com>
 Fixes: 2964db0f5904 ("m68k: Mac DP8390 update")
 Signed-off-by: Finn Thain <fthain@telegraphics.com.au>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/8390/mac8390.c b/drivers/net/ethernet/8390/mac8390.c
 index b6d735bf8011..c95c22dd19ac 100644

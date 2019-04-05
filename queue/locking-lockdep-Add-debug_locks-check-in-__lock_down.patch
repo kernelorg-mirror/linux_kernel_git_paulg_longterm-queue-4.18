@@ -1,4 +1,4 @@
-From 71492580571467fb7177aade19c18ce7486267f5 Mon Sep 17 00:00:00 2001
+From c0d29c59ce7c405b00a6729d62c1d678af3fa87c Mon Sep 17 00:00:00 2001
 From: Waiman Long <longman@redhat.com>
 Date: Wed, 9 Jan 2019 23:03:25 -0500
 Subject: [PATCH] locking/lockdep: Add debug_locks check in __lock_downgrade()
@@ -26,12 +26,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Will Deacon <will.deacon@arm.com>
 Link: https://lkml.kernel.org/r/1547093005-26085-1-git-send-email-longman@redhat.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/locking/lockdep.c b/kernel/locking/lockdep.c
-index 95932333a48b..e805fe3bf87f 100644
+index aa6ebb799f16..795e79265698 100644
 --- a/kernel/locking/lockdep.c
 +++ b/kernel/locking/lockdep.c
-@@ -3535,6 +3535,9 @@ static int __lock_downgrade(struct lockdep_map *lock, unsigned long ip)
+@@ -3591,6 +3591,9 @@ __lock_set_class(struct lockdep_map *lock, const char *name,
  	unsigned int depth;
  	int i;
  

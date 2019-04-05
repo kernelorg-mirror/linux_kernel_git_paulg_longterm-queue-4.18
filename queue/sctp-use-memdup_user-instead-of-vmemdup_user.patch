@@ -1,4 +1,4 @@
-From ef82bcfa671b9a635bab5fa669005663d8b177c5 Mon Sep 17 00:00:00 2001
+From 3cd33408dadfb3471f9407d3d76cdb4e8a1843c7 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Wed, 20 Mar 2019 14:49:38 +0800
 Subject: [PATCH] sctp: use memdup_user instead of vmemdup_user
@@ -27,12 +27,13 @@ Fixes: c981f254cc82 ("sctp: use vmemdup_user() rather than badly open-coding mem
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Acked-by: Neil Horman <nhorman@tuxdriver.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sctp/socket.c b/net/sctp/socket.c
-index 011c349d877a..9874e60c9b0d 100644
+index 266c9b573f65..56d7e81d273c 100644
 --- a/net/sctp/socket.c
 +++ b/net/sctp/socket.c
-@@ -999,7 +999,7 @@ static int sctp_setsockopt_bindx(struct sock *sk,
+@@ -1016,7 +1016,7 @@ static int sctp_setsockopt_bindx(struct sock *sk,
  	if (unlikely(addrs_size <= 0))
  		return -EINVAL;
  
@@ -41,7 +42,7 @@ index 011c349d877a..9874e60c9b0d 100644
  	if (unlikely(IS_ERR(kaddrs)))
  		return PTR_ERR(kaddrs);
  
-@@ -1007,7 +1007,7 @@ static int sctp_setsockopt_bindx(struct sock *sk,
+@@ -1024,7 +1024,7 @@ static int sctp_setsockopt_bindx(struct sock *sk,
  	addr_buf = kaddrs;
  	while (walk_size < addrs_size) {
  		if (walk_size + sizeof(sa_family_t) > addrs_size) {
@@ -50,7 +51,7 @@ index 011c349d877a..9874e60c9b0d 100644
  			return -EINVAL;
  		}
  
-@@ -1018,7 +1018,7 @@ static int sctp_setsockopt_bindx(struct sock *sk,
+@@ -1035,7 +1035,7 @@ static int sctp_setsockopt_bindx(struct sock *sk,
  		 * causes the address buffer to overflow return EINVAL.
  		 */
  		if (!af || (walk_size + af->sockaddr_len) > addrs_size) {
@@ -59,7 +60,7 @@ index 011c349d877a..9874e60c9b0d 100644
  			return -EINVAL;
  		}
  		addrcnt++;
-@@ -1054,7 +1054,7 @@ static int sctp_setsockopt_bindx(struct sock *sk,
+@@ -1071,7 +1071,7 @@ static int sctp_setsockopt_bindx(struct sock *sk,
  	}
  
  out:
@@ -68,7 +69,7 @@ index 011c349d877a..9874e60c9b0d 100644
  
  	return err;
  }
-@@ -1329,7 +1329,7 @@ static int __sctp_setsockopt_connectx(struct sock *sk,
+@@ -1346,7 +1346,7 @@ static int __sctp_setsockopt_connectx(struct sock *sk,
  	if (unlikely(addrs_size <= 0))
  		return -EINVAL;
  
@@ -77,7 +78,7 @@ index 011c349d877a..9874e60c9b0d 100644
  	if (unlikely(IS_ERR(kaddrs)))
  		return PTR_ERR(kaddrs);
  
-@@ -1349,7 +1349,7 @@ static int __sctp_setsockopt_connectx(struct sock *sk,
+@@ -1366,7 +1366,7 @@ static int __sctp_setsockopt_connectx(struct sock *sk,
  	err = __sctp_connect(sk, kaddrs, addrs_size, flags, assoc_id);
  
  out_free:

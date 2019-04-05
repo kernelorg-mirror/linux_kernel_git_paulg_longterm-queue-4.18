@@ -1,4 +1,4 @@
-From 3897b6f0a859288c22fb793fad11ec2327e60fcd Mon Sep 17 00:00:00 2001
+From a718b2668bf30dba51a9ef8c3e4143a27b9ac25a Mon Sep 17 00:00:00 2001
 From: Andrea Righi <andrea.righi@canonical.com>
 Date: Thu, 14 Mar 2019 08:56:28 +0100
 Subject: [PATCH] btrfs: raid56: properly unmap parity page in
@@ -35,12 +35,13 @@ Reviewed-by: Johannes Thumshirn <jthumshirn@suse.de>
 Signed-off-by: Andrea Righi <andrea.righi@canonical.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/raid56.c b/fs/btrfs/raid56.c
-index e74455eb42f9..6976e2280771 100644
+index 5e4ad134b9ad..c21fc4601562 100644
 --- a/fs/btrfs/raid56.c
 +++ b/fs/btrfs/raid56.c
-@@ -2429,8 +2429,9 @@ static noinline void finish_parity_scrub(struct btrfs_raid_bio *rbio,
+@@ -2462,8 +2462,9 @@ static noinline void finish_parity_scrub(struct btrfs_raid_bio *rbio,
  			bitmap_clear(rbio->dbitmap, pagenr, 1);
  		kunmap(p);
  

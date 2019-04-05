@@ -1,4 +1,4 @@
-From ab6d9ce7bfc96dae5ae681eb1bc15057af93888b Mon Sep 17 00:00:00 2001
+From 42f097db0362151b4cb8e0da76bd2ce145936afd Mon Sep 17 00:00:00 2001
 From: Rolf Eike Beer <eb@emlix.com>
 Date: Tue, 26 Mar 2019 12:48:39 -0500
 Subject: [PATCH] objtool: Query pkg-config for libelf location
@@ -12,6 +12,7 @@ Signed-off-by: Josh Poimboeuf <jpoimboe@redhat.com>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/91a25e992566a7968fedc89ec80e7f4c83ad0548.1553622500.git.jpoimboe@redhat.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Makefile b/Makefile
 index 25d554dafa76..7908afc0145d 100644

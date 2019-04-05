@@ -1,4 +1,4 @@
-From ac5ceccce5501e43d217c596e4ee859f2a3fef79 Mon Sep 17 00:00:00 2001
+From 213013d90a98f9891af2e92dc3ac12e242ff8fa1 Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Fri, 1 Mar 2019 04:12:01 +0100
 Subject: [PATCH] x86/unwind: Add hardcoded ORC entry for NULL
@@ -48,9 +48,10 @@ Cc: Masahiro Yamada <yamada.masahiro@socionext.com>
 Cc: Michal Marek <michal.lkml@markovi.net>
 Cc: linux-kbuild@vger.kernel.org
 Link: https://lkml.kernel.org/r/20190301031201.7416-2-jannh@google.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/unwind_orc.c b/arch/x86/kernel/unwind_orc.c
-index 26038eacf74a..89be1be1790c 100644
+index feb28fee6cea..4c9ed845e090 100644
 --- a/arch/x86/kernel/unwind_orc.c
 +++ b/arch/x86/kernel/unwind_orc.c
 @@ -113,6 +113,20 @@ static struct orc_entry *orc_ftrace_find(unsigned long ip)

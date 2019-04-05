@@ -1,4 +1,4 @@
-From af3d5d1c87664a4f150fcf3534c6567cb19909b0 Mon Sep 17 00:00:00 2001
+From 14818fee82cd7ed9af42f680a7d8ec72bebc72d8 Mon Sep 17 00:00:00 2001
 From: Marcel Holtmann <marcel@holtmann.org>
 Date: Fri, 18 Jan 2019 12:56:20 +0100
 Subject: [PATCH] Bluetooth: Check L2CAP option sizes returned from
@@ -26,12 +26,13 @@ cosmetic changes were also required.
 Signed-off-by: Marcel Holtmann <marcel@holtmann.org>
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Johan Hedberg <johan.hedberg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 2a7fb517d460..77799e7d5a34 100644
+index d17a4736e47c..c192ec471c6d 100644
 --- a/net/bluetooth/l2cap_core.c
 +++ b/net/bluetooth/l2cap_core.c
-@@ -3343,10 +3343,14 @@ static int l2cap_parse_conf_req(struct l2cap_chan *chan, void *data, size_t data
+@@ -3342,10 +3342,14 @@ static int l2cap_parse_conf_req(struct l2cap_chan *chan, void *data, size_t data
  
  		switch (type) {
  		case L2CAP_CONF_MTU:
@@ -46,7 +47,7 @@ index 2a7fb517d460..77799e7d5a34 100644
  			chan->flush_to = val;
  			break;
  
-@@ -3354,26 +3358,30 @@ static int l2cap_parse_conf_req(struct l2cap_chan *chan, void *data, size_t data
+@@ -3353,26 +3357,30 @@ static int l2cap_parse_conf_req(struct l2cap_chan *chan, void *data, size_t data
  			break;
  
  		case L2CAP_CONF_RFC:
@@ -84,7 +85,7 @@ index 2a7fb517d460..77799e7d5a34 100644
  			set_bit(FLAG_EXT_CTRL, &chan->flags);
  			set_bit(CONF_EWS_RECV, &chan->conf_state);
  			chan->tx_win_max = L2CAP_DEFAULT_EXT_WINDOW;
-@@ -3383,7 +3391,6 @@ static int l2cap_parse_conf_req(struct l2cap_chan *chan, void *data, size_t data
+@@ -3382,7 +3390,6 @@ static int l2cap_parse_conf_req(struct l2cap_chan *chan, void *data, size_t data
  		default:
  			if (hint)
  				break;
@@ -92,7 +93,7 @@ index 2a7fb517d460..77799e7d5a34 100644
  			result = L2CAP_CONF_UNKNOWN;
  			*((u8 *) ptr++) = type;
  			break;
-@@ -3551,55 +3558,60 @@ static int l2cap_parse_conf_rsp(struct l2cap_chan *chan, void *rsp, int len,
+@@ -3550,55 +3557,60 @@ static int l2cap_parse_conf_rsp(struct l2cap_chan *chan, void *rsp, int len,
  
  		switch (type) {
  		case L2CAP_CONF_MTU:
@@ -174,7 +175,7 @@ index 2a7fb517d460..77799e7d5a34 100644
  			if (*result == L2CAP_CONF_PENDING)
  				if (val == L2CAP_FCS_NONE)
  					set_bit(CONF_RECV_NO_FCS,
-@@ -3731,10 +3743,13 @@ static void l2cap_conf_rfc_get(struct l2cap_chan *chan, void *rsp, int len)
+@@ -3730,10 +3742,13 @@ static void l2cap_conf_rfc_get(struct l2cap_chan *chan, void *rsp, int len)
  
  		switch (type) {
  		case L2CAP_CONF_RFC:

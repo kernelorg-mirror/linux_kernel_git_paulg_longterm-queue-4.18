@@ -1,4 +1,4 @@
-From f633a8ad636efb5d4bba1a047d4a0f1ef719aa06 Mon Sep 17 00:00:00 2001
+From e878291351a0bf8e2d60a93beb0202caa924d2e9 Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Wed, 12 Dec 2018 16:03:04 +0200
 Subject: [PATCH] powerpc/fsl: Add nospectre_v2 command line argument
@@ -10,6 +10,7 @@ mitigations are disabled.
 
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/setup.h b/arch/powerpc/include/asm/setup.h
 index c941c8c6bfb3..65676e2325b8 100644
@@ -28,10 +29,10 @@ index c941c8c6bfb3..65676e2325b8 100644
  
  #endif /* !__ASSEMBLY__ */
 diff --git a/arch/powerpc/kernel/security.c b/arch/powerpc/kernel/security.c
-index 9e5f949a7ed8..9ab771b1aebb 100644
+index 1b395b85132b..4393a3834ec7 100644
 --- a/arch/powerpc/kernel/security.c
 +++ b/arch/powerpc/kernel/security.c
-@@ -27,6 +27,10 @@ static enum count_cache_flush_type count_cache_flush_type = COUNT_CACHE_FLUSH_NO
+@@ -26,6 +26,10 @@ static enum count_cache_flush_type count_cache_flush_type = COUNT_CACHE_FLUSH_NO
  
  bool barrier_nospec_enabled;
  static bool no_nospec;
@@ -42,7 +43,7 @@ index 9e5f949a7ed8..9ab771b1aebb 100644
  
  static void enable_barrier_nospec(bool enable)
  {
-@@ -102,6 +106,23 @@ static __init int barrier_nospec_debugfs_init(void)
+@@ -101,6 +105,23 @@ static __init int barrier_nospec_debugfs_init(void)
  device_initcall(barrier_nospec_debugfs_init);
  #endif /* CONFIG_DEBUG_FS */
  

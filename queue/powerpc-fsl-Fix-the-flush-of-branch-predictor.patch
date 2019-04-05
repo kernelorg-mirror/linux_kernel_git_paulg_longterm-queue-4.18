@@ -1,4 +1,4 @@
-From 27da80719ef132cf8c80eb406d5aeb37dddf78cc Mon Sep 17 00:00:00 2001
+From 3a81913e9995598530f9a3178a7e9d3cd651edc7 Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Tue, 26 Feb 2019 18:18:48 +0000
 Subject: [PATCH] powerpc/fsl: Fix the flush of branch predictor.
@@ -23,12 +23,13 @@ Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Reviewed-by: Daniel Axtens <dja@axtens.net>
 Reviewed-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/exceptions-64e.S b/arch/powerpc/kernel/exceptions-64e.S
-index 4549ce8d4637..49381f32b374 100644
+index 27d03c609245..e0be14fea51b 100644
 --- a/arch/powerpc/kernel/exceptions-64e.S
 +++ b/arch/powerpc/kernel/exceptions-64e.S
-@@ -338,6 +338,7 @@ ret_from_mc_except:
+@@ -348,6 +348,7 @@ ret_from_mc_except:
  #define GEN_BTB_FLUSH
  #define CRIT_BTB_FLUSH
  #define DBG_BTB_FLUSH

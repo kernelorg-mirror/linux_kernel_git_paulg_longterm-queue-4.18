@@ -1,4 +1,4 @@
-From 7ecced0934e574b528a1ba6c237731e682216a74 Mon Sep 17 00:00:00 2001
+From d21fd9b9ef114221eb16130430d9b2fe52d2113a Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Fri, 8 Mar 2019 22:07:57 -0600
 Subject: [PATCH] gpio: exar: add a check for the return value of
@@ -12,6 +12,7 @@ The fix checks its return value; if it fails, go to err_destroy.
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Signed-off-by: Bartosz Golaszewski <bgolaszewski@baylibre.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-exar.c b/drivers/gpio/gpio-exar.c
 index 0ecd2369c2ca..a09d2f9ebacc 100644

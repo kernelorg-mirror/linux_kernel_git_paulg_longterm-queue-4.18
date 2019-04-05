@@ -1,4 +1,4 @@
-From 79dd8cb13596b66dd8478ca64f5deb8c3bb0da49 Mon Sep 17 00:00:00 2001
+From e9bba65985dae37f6328087bc50cede09140f64e Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Fri, 15 Feb 2019 12:48:39 -0800
 Subject: [PATCH] KVM: Reject device ioctls from processes other than the VM's
@@ -17,6 +17,7 @@ Fixes: 852b6d57dc7f ("kvm: add device control API")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/virtual/kvm/api.txt b/Documentation/virtual/kvm/api.txt
 index d10944e619d3..1c3cddf195ae 100644

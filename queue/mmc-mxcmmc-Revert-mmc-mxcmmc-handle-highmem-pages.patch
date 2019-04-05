@@ -1,4 +1,4 @@
-From 2b77158ffa92b820a0c5da9a3c6ead7aa069c71c Mon Sep 17 00:00:00 2001
+From 5d8f784e12c7172152e0b5d0d3d71ac4fd8b360e Mon Sep 17 00:00:00 2001
 From: Alexander Shiyan <shc_work@mail.ru>
 Date: Sun, 17 Mar 2019 12:58:25 +0300
 Subject: [PATCH] mmc: mxcmmc: "Revert mmc: mxcmmc: handle highmem pages"
@@ -49,12 +49,13 @@ Signed-off-by: Alexander Shiyan <shc_work@mail.ru>
 Fixes: b189e7589f6d ("mmc: mxcmmc: handle highmem pages")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/mxcmmc.c b/drivers/mmc/host/mxcmmc.c
-index d54612257b06..45f7b9b53d48 100644
+index de4e6e5bf304..2f604b312767 100644
 --- a/drivers/mmc/host/mxcmmc.c
 +++ b/drivers/mmc/host/mxcmmc.c
-@@ -290,11 +290,8 @@ static void mxcmci_swap_buffers(struct mmc_data *data)
+@@ -292,11 +292,8 @@ static void mxcmci_swap_buffers(struct mmc_data *data)
  	struct scatterlist *sg;
  	int i;
  
@@ -68,7 +69,7 @@ index d54612257b06..45f7b9b53d48 100644
  }
  #else
  static inline void mxcmci_swap_buffers(struct mmc_data *data) {}
-@@ -611,7 +608,6 @@ static int mxcmci_transfer_data(struct mxcmci_host *host)
+@@ -613,7 +610,6 @@ static int mxcmci_transfer_data(struct mxcmci_host *host)
  {
  	struct mmc_data *data = host->req->data;
  	struct scatterlist *sg;
@@ -76,7 +77,7 @@ index d54612257b06..45f7b9b53d48 100644
  	int stat, i;
  
  	host->data = data;
-@@ -619,18 +615,14 @@ static int mxcmci_transfer_data(struct mxcmci_host *host)
+@@ -621,18 +617,14 @@ static int mxcmci_transfer_data(struct mxcmci_host *host)
  
  	if (data->flags & MMC_DATA_READ) {
  		for_each_sg(data->sg, sg, data->sg_len, i) {

@@ -1,4 +1,4 @@
-From 6cbcf596934c8e16d6288c7cc62dfb7ad8eadf15 Mon Sep 17 00:00:00 2001
+From 3708ff84720f3fcc5d5f6b1b8ef44355470462e5 Mon Sep 17 00:00:00 2001
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 Date: Fri, 22 Mar 2019 17:50:15 +0200
 Subject: [PATCH] xhci: Fix port resume done detection for SS ports with LPM
@@ -20,12 +20,13 @@ port resume.
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index 40fa25c4d041..9215a28dad40 100644
+index 9ae17a666bdb..f054464347c9 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
-@@ -1647,10 +1647,13 @@ static void handle_port_status(struct xhci_hcd *xhci,
+@@ -1643,10 +1643,13 @@ static void handle_port_status(struct xhci_hcd *xhci,
  		}
  	}
  

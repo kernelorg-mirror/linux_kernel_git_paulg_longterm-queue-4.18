@@ -1,4 +1,4 @@
-From 5a07168d8d89b00fe1760120714378175b3ef992 Mon Sep 17 00:00:00 2001
+From 910b8c9e8a458d93ecb51b08145ebcd74f1ebff8 Mon Sep 17 00:00:00 2001
 From: Chen Jie <chenjie6@huawei.com>
 Date: Fri, 15 Mar 2019 03:44:38 +0000
 Subject: [PATCH] futex: Ensure that futex address is aligned in
@@ -25,12 +25,13 @@ Cc: <peterz@infradead.org>
 Cc: <zengweilin@huawei.com>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/1552621478-119787-1-git-send-email-chenjie6@huawei.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/futex.c b/kernel/futex.c
-index c3b73b0311bc..9e40cf7be606 100644
+index dfea1e76cd79..f9209c8b0416 100644
 --- a/kernel/futex.c
 +++ b/kernel/futex.c
-@@ -3436,6 +3436,10 @@ static int handle_futex_death(u32 __user *uaddr, struct task_struct *curr, int p
+@@ -3432,6 +3432,10 @@ int handle_futex_death(u32 __user *uaddr, struct task_struct *curr, int pi)
  {
  	u32 uval, uninitialized_var(nval), mval;
  

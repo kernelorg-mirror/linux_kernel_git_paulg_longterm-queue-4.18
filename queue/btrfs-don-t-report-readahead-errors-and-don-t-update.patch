@@ -1,4 +1,4 @@
-From 0cc068e6ee59c1fffbfa977d8bf868b7551d80ac Mon Sep 17 00:00:00 2001
+From a2d99f4d090104890172bc1b06bc7ea0eb836d41 Mon Sep 17 00:00:00 2001
 From: David Sterba <dsterba@suse.com>
 Date: Thu, 7 Mar 2019 15:40:50 +0100
 Subject: [PATCH] btrfs: don't report readahead errors and don't update
@@ -20,12 +20,13 @@ Reported-by: LimeTech <tomm@lime-technology.com>
 Fixes: 5e9d398240b2 ("btrfs: readpages() should submit IO as read-ahead")
 CC: stable@vger.kernel.org # 4.19+
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 9024eee889b9..db934ceae9c1 100644
+index a8542ceb58b7..17ea5cdec57a 100644
 --- a/fs/btrfs/volumes.c
 +++ b/fs/btrfs/volumes.c
-@@ -6407,7 +6407,7 @@ static void btrfs_end_bio(struct bio *bio)
+@@ -6145,7 +6145,7 @@ static void btrfs_end_bio(struct bio *bio)
  				if (bio_op(bio) == REQ_OP_WRITE)
  					btrfs_dev_stat_inc_and_print(dev,
  						BTRFS_DEV_STAT_WRITE_ERRS);

@@ -1,4 +1,4 @@
-From c5bc6e526d3f217ed2cc3681d256dc4a2af4cc2b Mon Sep 17 00:00:00 2001
+From 4c745d7f6a9e22d6b2ac6f056de197d0c8d76c1e Mon Sep 17 00:00:00 2001
 From: Axel Lin <axel.lin@ingics.com>
 Date: Mon, 11 Mar 2019 21:29:37 +0800
 Subject: [PATCH] gpio: adnp: Fix testing wrong value in
@@ -16,6 +16,7 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Axel Lin <axel.lin@ingics.com>
 Reviewed-by: Thierry Reding <thierry.reding@gmail.com>
 Signed-off-by: Bartosz Golaszewski <bgolaszewski@baylibre.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-adnp.c b/drivers/gpio/gpio-adnp.c
 index 91b90c0cea73..12acdac85820 100644

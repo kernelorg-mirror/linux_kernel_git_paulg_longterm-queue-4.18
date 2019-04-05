@@ -1,4 +1,4 @@
-From a7faaa0c5dc7d091cc9f72b870d7edcdd6f43f12 Mon Sep 17 00:00:00 2001
+From 1bfa1cc930a9a0e000a1123cbc5dd52d6f80007e Mon Sep 17 00:00:00 2001
 From: Dmitry Bogdanov <dmitry.bogdanov@aquantia.com>
 Date: Sat, 16 Mar 2019 08:28:18 +0000
 Subject: [PATCH] net: aquantia: fix rx checksum offload for UDP/TCP over IPv6
@@ -15,9 +15,10 @@ Signed-off-by: Igor Russkikh <igor.russkikh@aquantia.com>
 Signed-off-by: Nikita Danilov <nikita.danilov@aquantia.com>
 Signed-off-by: Dmitry Bogdanov <dmitry.bogdanov@aquantia.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
-index 74550ccc7a20..e2ffb159cbe2 100644
+index 7134d0d4cdf7..6f3312350cac 100644
 --- a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
 +++ b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
 @@ -186,11 +186,12 @@ static void aq_rx_checksum(struct aq_ring_s *self,

@@ -1,4 +1,4 @@
-From 33872d79f5d1cbedaaab79669cc38f16097a9450 Mon Sep 17 00:00:00 2001
+From 4dd679c1e15e2c42a60e722126bbf99064874f25 Mon Sep 17 00:00:00 2001
 From: Erik Hugne <erik.hugne@gmail.com>
 Date: Thu, 21 Mar 2019 09:11:59 +0100
 Subject: [PATCH] tipc: fix cancellation of topology subscriptions
@@ -14,12 +14,13 @@ Fixes: 8985ecc7c1e0 ("tipc: simplify endianness handling in topology subscriber"
 Signed-off-by: Erik Hugne <erik.hugne@gmail.com>
 Signed-off-by: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/topsrv.c b/net/tipc/topsrv.c
-index 4a708a4e8583..b45932d78004 100644
+index 4aea94c6f848..b0da5a0b7e07 100644
 --- a/net/tipc/topsrv.c
 +++ b/net/tipc/topsrv.c
-@@ -363,6 +363,7 @@ static int tipc_conn_rcv_sub(struct tipc_topsrv *srv,
+@@ -371,6 +371,7 @@ static int tipc_conn_rcv_sub(struct tipc_topsrv *srv,
  	struct tipc_subscription *sub;
  
  	if (tipc_sub_read(s, filter) & TIPC_SUB_CANCEL) {

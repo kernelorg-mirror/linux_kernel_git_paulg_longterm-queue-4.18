@@ -1,4 +1,4 @@
-From 223a960c01227e4dbcb6f9fa06b47d73bda21274 Mon Sep 17 00:00:00 2001
+From d2bf796c709404eda5327fb41f0bd3e963cd0bdd Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@nokia.com>
 Date: Mon, 18 Mar 2019 23:36:08 +0200
 Subject: [PATCH] net: stmmac: fix memory corruption with large MTUs
@@ -39,12 +39,13 @@ Fixes: 54139cf3bb33 ("net: stmmac: adding multiple buffers for rx")
 Signed-off-by: Aaro Koskinen <aaro.koskinen@nokia.com>
 Acked-by: Jose Abreu <joabreu@synopsys.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/ring_mode.c b/drivers/net/ethernet/stmicro/stmmac/ring_mode.c
-index f936166d8910..4d9bcb4d0378 100644
+index bc83ced94e1b..afed0f0f4027 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/ring_mode.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/ring_mode.c
-@@ -113,10 +113,11 @@ static unsigned int is_jumbo_frm(int len, int enh_desc)
+@@ -111,10 +111,11 @@ static unsigned int is_jumbo_frm(int len, int enh_desc)
  
  static void refill_desc3(void *priv_ptr, struct dma_desc *p)
  {

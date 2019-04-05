@@ -1,4 +1,4 @@
-From d2b2c6dd227ba5b8a802858748ec9a780cb75b47 Mon Sep 17 00:00:00 2001
+From 424b7fc94f3b62b52d02995e5d328e2f079c3d09 Mon Sep 17 00:00:00 2001
 From: Lars Persson <lars.persson@axis.com>
 Date: Thu, 28 Mar 2019 20:44:28 -0700
 Subject: [PATCH] mm/migrate.c: add missing flush_dcache_page for non-mapped
@@ -40,9 +40,10 @@ Cc: Ralf Baechle <ralf@linux-mips.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/migrate.c b/mm/migrate.c
-index ac6f4939bb59..663a5449367a 100644
+index 304f0afe9afb..507072f64e92 100644
 --- a/mm/migrate.c
 +++ b/mm/migrate.c
 @@ -248,10 +248,8 @@ static bool remove_migration_pte(struct page *page, struct vm_area_struct *vma,
@@ -57,7 +58,7 @@ index ac6f4939bb59..663a5449367a 100644
  
  #ifdef CONFIG_HUGETLB_PAGE
  		if (PageHuge(new)) {
-@@ -995,6 +993,13 @@ static int move_to_new_page(struct page *newpage, struct page *page,
+@@ -983,6 +981,13 @@ static int move_to_new_page(struct page *newpage, struct page *page,
  		 */
  		if (!PageMappingFlags(page))
  			page->mapping = NULL;

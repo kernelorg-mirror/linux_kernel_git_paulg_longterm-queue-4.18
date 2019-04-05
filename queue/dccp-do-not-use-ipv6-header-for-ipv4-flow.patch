@@ -1,4 +1,4 @@
-From e0aa67709f89d08c8d8e5bdd9e0b649df61d0090 Mon Sep 17 00:00:00 2001
+From 94ad03f4036917b4775c5fee43cfafed981bb8ee Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Tue, 19 Mar 2019 05:46:18 -0700
 Subject: [PATCH] dccp: do not use ipv6 header for ipv4 flow
@@ -12,12 +12,13 @@ inet6_iif() helper.
 Fixes: 3df80d9320bc ("[DCCP]: Introduce DCCPv6")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/dccp/ipv6.c b/net/dccp/ipv6.c
-index d5740bad5b18..57d84e9b7b6f 100644
+index 6344f1b18a6a..58a401e9cf09 100644
 --- a/net/dccp/ipv6.c
 +++ b/net/dccp/ipv6.c
-@@ -436,8 +436,8 @@ static struct sock *dccp_v6_request_recv_sock(const struct sock *sk,
+@@ -433,8 +433,8 @@ static struct sock *dccp_v6_request_recv_sock(const struct sock *sk,
  		newnp->ipv6_mc_list = NULL;
  		newnp->ipv6_ac_list = NULL;
  		newnp->ipv6_fl_list = NULL;

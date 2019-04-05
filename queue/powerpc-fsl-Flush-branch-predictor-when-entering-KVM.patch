@@ -1,4 +1,4 @@
-From e7aa61f47b23afbec41031bc47ca8d6cb6516abc Mon Sep 17 00:00:00 2001
+From 87b6799c64a3293cd443d3eee267fcec86912641 Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Wed, 12 Dec 2018 16:03:07 +0200
 Subject: [PATCH] powerpc/fsl: Flush branch predictor when entering KVM
@@ -11,9 +11,10 @@ Flush the branch predictor when entering KVM.
 
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kvm/bookehv_interrupts.S b/arch/powerpc/kvm/bookehv_interrupts.S
-index 051af7d97327..4e5081e58409 100644
+index 81bd8a07aa51..612b7f6a887f 100644
 --- a/arch/powerpc/kvm/bookehv_interrupts.S
 +++ b/arch/powerpc/kvm/bookehv_interrupts.S
 @@ -75,6 +75,10 @@

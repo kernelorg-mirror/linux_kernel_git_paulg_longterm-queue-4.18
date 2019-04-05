@@ -1,4 +1,4 @@
-From 91740fc8242b4f260cfa4d4536d8551804777fae Mon Sep 17 00:00:00 2001
+From 1804f3300892fc643c58ac98a22b68daa2f83b8b Mon Sep 17 00:00:00 2001
 From: Kohji Okuno <okuno.kohji@jp.panasonic.com>
 Date: Tue, 26 Feb 2019 11:34:13 +0900
 Subject: [PATCH] ARM: imx6q: cpuidle: fix bug that CPU might not wake up at
@@ -24,6 +24,7 @@ Signed-off-by: Kohji Okuno <okuno.kohji@jp.panasonic.com>
 Fixes: e5f9dec8ff5f ("ARM: imx6q: support WAIT mode using cpuidle")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-imx/cpuidle-imx6q.c b/arch/arm/mach-imx/cpuidle-imx6q.c
 index bfeb25aaf9a2..326e870d7123 100644

@@ -1,4 +1,4 @@
-From fa30dde38aa8628c73a6dded7cb0bba38c27b576 Mon Sep 17 00:00:00 2001
+From f981875e669c493dcd1a3635494d219daf4a4099 Mon Sep 17 00:00:00 2001
 From: Jiufei Xue <jiufei.xue@linux.alibaba.com>
 Date: Thu, 14 Mar 2019 23:19:22 -0400
 Subject: [PATCH] ext4: fix NULL pointer dereference while journal is aborted
@@ -38,6 +38,7 @@ Signed-off-by: Jiufei Xue <jiufei.xue@linux.alibaba.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/ext4_jbd2.h b/fs/ext4/ext4_jbd2.h
 index 15b6dd733780..df908ef79cce 100644

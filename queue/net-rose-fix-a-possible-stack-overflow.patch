@@ -1,4 +1,4 @@
-From e5dcc0c3223c45c94100f05f28d8ef814db3d82c Mon Sep 17 00:00:00 2001
+From de8b960f0e0a6a9819b83d6cf0a15186aa55b0e9 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 15 Mar 2019 10:41:14 -0700
 Subject: [PATCH] net: rose: fix a possible stack overflow
@@ -67,6 +67,7 @@ Memory state around the buggy address:
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/rose/rose_subr.c b/net/rose/rose_subr.c
 index 7ca57741b2fb..7849f286bb93 100644

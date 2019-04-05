@@ -1,4 +1,4 @@
-From b5b4453e7912f056da1ca7572574cada32ecb60c Mon Sep 17 00:00:00 2001
+From 3ed61cc690a6b9a0c0644add9612484a2f42086b Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Thu, 14 Mar 2019 00:14:38 +1100
 Subject: [PATCH] powerpc/vdso64: Fix CLOCK_MONOTONIC inconsistencies across
@@ -82,6 +82,7 @@ Cc: stable@vger.kernel.org # v2.6.15+
 Link: http://lkml.kernel.org/r/HaC.ZfES.62bwlnvAvMP.1STMMj@seznam.cz
 Reported-by: Jakub Drnec <jaydee@email.cz>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/vdso_datapage.h b/arch/powerpc/include/asm/vdso_datapage.h
 index 1afe90ade595..bbc06bd72b1f 100644
@@ -103,7 +104,7 @@ index 1afe90ade595..bbc06bd72b1f 100644
     	__u32 syscall_map_32[SYSCALL_MAP_SIZE]; /* map of syscalls */
  };
 diff --git a/arch/powerpc/kernel/vdso64/gettimeofday.S b/arch/powerpc/kernel/vdso64/gettimeofday.S
-index a4ed9edfd5f0..1f324c28705b 100644
+index c002adcc694c..afbad2ac3147 100644
 --- a/arch/powerpc/kernel/vdso64/gettimeofday.S
 +++ b/arch/powerpc/kernel/vdso64/gettimeofday.S
 @@ -92,7 +92,7 @@ V_FUNCTION_BEGIN(__kernel_clock_gettime)

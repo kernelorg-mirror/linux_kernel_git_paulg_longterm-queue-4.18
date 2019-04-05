@@ -1,4 +1,4 @@
-From b3e208069477588c06f4d5d986164b435bb06e6d Mon Sep 17 00:00:00 2001
+From 036fe1b28fc74c4773d73d41f02357df70a62e4f Mon Sep 17 00:00:00 2001
 From: Dean Nelson <dnelson@redhat.com>
 Date: Tue, 26 Mar 2019 11:53:19 -0400
 Subject: [PATCH] thunderx: enable page recycling for non-XDP case
@@ -16,9 +16,10 @@ for recycling.
 Fixes: 773225388dae ("net: thunderx: Optimize page recycling for XDP")
 Signed-off-by: Dean Nelson <dnelson@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
-index 5b4d3badcb73..55dbf02c42af 100644
+index fcaf18fa3904..ade1ff355836 100644
 --- a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
 +++ b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
 @@ -105,20 +105,19 @@ static inline struct pgcache *nicvf_alloc_page(struct nicvf *nic,

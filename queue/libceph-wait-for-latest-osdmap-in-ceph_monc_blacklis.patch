@@ -1,4 +1,4 @@
-From bb229bbb3bf63d23128e851a1f3b85c083178fa1 Mon Sep 17 00:00:00 2001
+From 01752265d791fe23b62240afb4b537e3659009c4 Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Wed, 20 Mar 2019 09:46:58 +0100
 Subject: [PATCH] libceph: wait for latest osdmap in ceph_monc_blacklist_add()
@@ -20,12 +20,13 @@ Cc: stable@vger.kernel.org
 Fixes: 6305a3b41515 ("libceph: support for blacklisting clients")
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Reviewed-by: Jason Dillaman <dillaman@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/ceph/libceph.h b/include/linux/ceph/libceph.h
-index a420c07904bc..337d5049ff93 100644
+index 68bb09c29ce8..0b589e684554 100644
 --- a/include/linux/ceph/libceph.h
 +++ b/include/linux/ceph/libceph.h
-@@ -294,6 +294,8 @@ extern void ceph_destroy_client(struct ceph_client *client);
+@@ -292,6 +292,8 @@ extern void ceph_destroy_client(struct ceph_client *client);
  extern int __ceph_open_session(struct ceph_client *client,
  			       unsigned long started);
  extern int ceph_open_session(struct ceph_client *client);
@@ -35,10 +36,10 @@ index a420c07904bc..337d5049ff93 100644
  /* pagevec.c */
  extern void ceph_release_page_vector(struct page **pages, int num_pages);
 diff --git a/net/ceph/ceph_common.c b/net/ceph/ceph_common.c
-index 9cab80207ced..79eac465ec65 100644
+index 584fdbef2088..ab4f7a02cad4 100644
 --- a/net/ceph/ceph_common.c
 +++ b/net/ceph/ceph_common.c
-@@ -738,7 +738,6 @@ int __ceph_open_session(struct ceph_client *client, unsigned long started)
+@@ -730,7 +730,6 @@ int __ceph_open_session(struct ceph_client *client, unsigned long started)
  }
  EXPORT_SYMBOL(__ceph_open_session);
  
@@ -46,7 +47,7 @@ index 9cab80207ced..79eac465ec65 100644
  int ceph_open_session(struct ceph_client *client)
  {
  	int ret;
-@@ -754,6 +753,23 @@ int ceph_open_session(struct ceph_client *client)
+@@ -746,6 +745,23 @@ int ceph_open_session(struct ceph_client *client)
  }
  EXPORT_SYMBOL(ceph_open_session);
  
@@ -71,7 +72,7 @@ index 9cab80207ced..79eac465ec65 100644
  static int __init init_ceph_lib(void)
  {
 diff --git a/net/ceph/mon_client.c b/net/ceph/mon_client.c
-index 18deb3d889c4..a53e4fbb6319 100644
+index d7a7a2330ef7..bf4a2244864d 100644
 --- a/net/ceph/mon_client.c
 +++ b/net/ceph/mon_client.c
 @@ -922,6 +922,15 @@ int ceph_monc_blacklist_add(struct ceph_mon_client *monc,

@@ -1,4 +1,4 @@
-From 54a7151b1496cddbb7a83546b7998103e98edc88 Mon Sep 17 00:00:00 2001
+From bcce6761aa9ff198c3ae953d57dc2086659558c1 Mon Sep 17 00:00:00 2001
 From: Fredrik Noring <noring@nocrew.org>
 Date: Wed, 27 Mar 2019 19:12:50 +0100
 Subject: [PATCH] kbuild: modversions: Fix relative CRC byte order
@@ -29,12 +29,13 @@ Fixes: 56067812d5b0 ("kbuild: modversions: add infrastructure for emitting relat
 Signed-off-by: Fredrik Noring <noring@nocrew.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
-index 0b0d1080b1c5..f277e116e0eb 100644
+index ae524b050c0b..5069674d0286 100644
 --- a/scripts/mod/modpost.c
 +++ b/scripts/mod/modpost.c
-@@ -639,7 +639,7 @@ static void handle_modversions(struct module *mod, struct elf_info *info,
+@@ -640,7 +640,7 @@ static void handle_modversions(struct module *mod, struct elf_info *info,
  			       info->sechdrs[sym->st_shndx].sh_offset -
  			       (info->hdr->e_type != ET_REL ?
  				info->sechdrs[sym->st_shndx].sh_addr : 0);

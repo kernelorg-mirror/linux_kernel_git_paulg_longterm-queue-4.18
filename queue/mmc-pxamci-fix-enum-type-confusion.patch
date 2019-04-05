@@ -1,4 +1,4 @@
-From e60a582bcde01158a64ff948fb799f21f5d31a11 Mon Sep 17 00:00:00 2001
+From 01f123a06e9e6e30bd0d49598b6fc7569666dc94 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Thu, 7 Mar 2019 11:09:19 +0100
 Subject: [PATCH] mmc: pxamci: fix enum type confusion
@@ -26,12 +26,13 @@ Reviewed-by: Nathan Chancellor <natechancellor@gmail.com>
 Acked-by: Robert Jarzmik <robert.jarzmik@free.fr>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/pxamci.c b/drivers/mmc/host/pxamci.c
-index c907bf502a12..c1d3f0e38921 100644
+index c763b404510f..3e139692fe8f 100644
 --- a/drivers/mmc/host/pxamci.c
 +++ b/drivers/mmc/host/pxamci.c
-@@ -162,7 +162,7 @@ static void pxamci_dma_irq(void *param);
+@@ -181,7 +181,7 @@ static void pxamci_dma_irq(void *param);
  static void pxamci_setup_data(struct pxamci_host *host, struct mmc_data *data)
  {
  	struct dma_async_tx_descriptor *tx;

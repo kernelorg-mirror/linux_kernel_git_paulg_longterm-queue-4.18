@@ -1,4 +1,4 @@
-From d824548dae220820bdf69b2d1561b7c4b072783f Mon Sep 17 00:00:00 2001
+From 17e07d611bb002855c88db233588227adb9c2691 Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Tue, 19 Feb 2019 00:37:21 +0100
 Subject: [PATCH] netfilter: ebtables: remove BUGPRINT messages
@@ -12,6 +12,7 @@ value in making them pr_debug (or ratelimited).
 
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/bridge/netfilter/ebtables.c b/net/bridge/netfilter/ebtables.c
 index 6693e209efe8..f77888ec93f1 100644

@@ -1,4 +1,4 @@
-From 7f5203c13ba8a7b7f9f6ecfe5a4d5567188d7835 Mon Sep 17 00:00:00 2001
+From e42c6427c629a479f87ec5f14838ec272667ab2c Mon Sep 17 00:00:00 2001
 From: Tyrel Datwyler <tyreld@linux.vnet.ibm.com>
 Date: Wed, 20 Mar 2019 13:41:51 -0500
 Subject: [PATCH] scsi: ibmvscsi: Fix empty event pool access during host
@@ -48,12 +48,13 @@ debugging purposes during teardown.
 Cc: <stable@vger.kernel.org> # v2.6.12+
 Signed-off-by: Tyrel Datwyler <tyreld@linux.vnet.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ibmvscsi/ibmvscsi.c b/drivers/scsi/ibmvscsi/ibmvscsi.c
-index 2b22969f3f63..8cec5230fe31 100644
+index 8f852638a3ab..ff7ec5ee5c0e 100644
 --- a/drivers/scsi/ibmvscsi/ibmvscsi.c
 +++ b/drivers/scsi/ibmvscsi/ibmvscsi.c
-@@ -2295,17 +2295,27 @@ static int ibmvscsi_probe(struct vio_dev *vdev, const struct vio_device_id *id)
+@@ -2298,17 +2298,27 @@ static int ibmvscsi_probe(struct vio_dev *vdev, const struct vio_device_id *id)
  static int ibmvscsi_remove(struct vio_dev *vdev)
  {
  	struct ibmvscsi_host_data *hostdata = dev_get_drvdata(&vdev->dev);

@@ -1,4 +1,4 @@
-From 6ac371aa1a74240fb910c98aa3484d5ece8473d3 Mon Sep 17 00:00:00 2001
+From 95fb7876d70ea90794569660cec0841cadd23eee Mon Sep 17 00:00:00 2001
 From: Jian-Hong Pan <jian-hong@endlessm.com>
 Date: Fri, 22 Mar 2019 11:37:22 +0800
 Subject: [PATCH] ALSA: hda/realtek: Enable headset MIC of ASUS X430UN and
@@ -13,12 +13,13 @@ Signed-off-by: Jian-Hong Pan <jian-hong@endlessm.com>
 Signed-off-by: Daniel Drake <drake@endlessm.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index 8ec0cd95341a..01c71467600b 100644
+index 59b91524b718..519fed06ab40 100644
 --- a/sound/pci/hda/patch_realtek.c
 +++ b/sound/pci/hda/patch_realtek.c
-@@ -7349,6 +7349,10 @@ static const struct snd_hda_pin_quirk alc269_pin_fixup_tbl[] = {
+@@ -6832,6 +6832,10 @@ static const struct snd_hda_pin_quirk alc269_pin_fixup_tbl[] = {
  		{0x14, 0x90170110},
  		{0x21, 0x03211020}),
  	SND_HDA_PIN_QUIRK(0x10ec0256, 0x1043, "ASUS", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE,

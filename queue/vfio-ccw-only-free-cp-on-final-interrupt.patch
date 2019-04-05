@@ -1,4 +1,4 @@
-From fdd9ee1cd811649d330281111707ed8b635733a0 Mon Sep 17 00:00:00 2001
+From 2ceb5b8067ecd99d063a045e4976f84a5ce5ebc7 Mon Sep 17 00:00:00 2001
 From: Cornelia Huck <cohuck@redhat.com>
 Date: Mon, 11 Mar 2019 10:59:53 +0100
 Subject: [PATCH] vfio: ccw: only free cp on final interrupt
@@ -19,6 +19,7 @@ Fixes: e5f84dbaea59 ("vfio: ccw: return I/O results asynchronously")
 Cc: stable@vger.kernel.org # v4.12+
 Reviewed-by: Eric Farman <farman@linux.ibm.com>
 Signed-off-by: Cornelia Huck <cohuck@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/cio/vfio_ccw_drv.c b/drivers/s390/cio/vfio_ccw_drv.c
 index 770fa9cfc310..423f2c1320cd 100644

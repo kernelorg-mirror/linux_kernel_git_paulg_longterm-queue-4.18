@@ -1,4 +1,4 @@
-From 32a7b4cbe93b0a0ef7e63d31ca69ce54736c4412 Mon Sep 17 00:00:00 2001
+From 514e2794a64491fe8ae1d40179a2eca2e11b5f30 Mon Sep 17 00:00:00 2001
 From: Jeremy Cline <jcline@redhat.com>
 Date: Wed, 6 Feb 2019 12:54:16 -0500
 Subject: [PATCH] Bluetooth: hci_ldisc: Initialize hci_dev before open()
@@ -20,9 +20,10 @@ open() until after calling a protocol's close().
 Reported-by: syzbot+257790c15bcdef6fe00c@syzkaller.appspotmail.com
 Signed-off-by: Jeremy Cline <jcline@redhat.com>
 Signed-off-by: Marcel Holtmann <marcel@holtmann.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/bluetooth/hci_ldisc.c b/drivers/bluetooth/hci_ldisc.c
-index fbf7b4df23ab..4918fefc4a6f 100644
+index ea6238ed5c0e..8776906cafca 100644
 --- a/drivers/bluetooth/hci_ldisc.c
 +++ b/drivers/bluetooth/hci_ldisc.c
 @@ -207,11 +207,11 @@ void hci_uart_init_work(struct work_struct *work)

@@ -1,4 +1,4 @@
-From 238e0268c82789e4c107a37045d529a6dbce51a9 Mon Sep 17 00:00:00 2001
+From 355bced478ca240da346e091d608760f8f07d6a0 Mon Sep 17 00:00:00 2001
 From: Fabrizio Castro <fabrizio.castro@bp.renesas.com>
 Date: Fri, 1 Mar 2019 11:05:45 +0000
 Subject: [PATCH] usb: common: Consider only available nodes for dr_mode
@@ -14,9 +14,10 @@ Fixes: 98bfb3946695 ("usb: of: add an api to get dr_mode by the phy node")
 Cc: stable@vger.kernel.org # v4.4+
 Signed-off-by: Fabrizio Castro <fabrizio.castro@bp.renesas.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/common/common.c b/drivers/usb/common/common.c
-index 48277bbc15e4..73c8e6591746 100644
+index 50a2362ed3ea..26eb452b47d0 100644
 --- a/drivers/usb/common/common.c
 +++ b/drivers/usb/common/common.c
 @@ -145,6 +145,8 @@ enum usb_dr_mode of_usb_get_dr_mode_by_phy(struct device_node *np, int arg0)

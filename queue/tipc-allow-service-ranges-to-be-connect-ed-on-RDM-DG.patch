@@ -1,4 +1,4 @@
-From ea239314fe42ace880bdd834256834679346c80e Mon Sep 17 00:00:00 2001
+From 4dbff440a2d23fe7e21a097cce2848d01505a052 Mon Sep 17 00:00:00 2001
 From: Erik Hugne <erik.hugne@gmail.com>
 Date: Sun, 17 Mar 2019 18:46:42 +0100
 Subject: [PATCH] tipc: allow service ranges to be connect()'ed on RDM/DGRAM
@@ -13,12 +13,13 @@ Fixes: 23998835be98 ("tipc: improve address sanity check in tipc_connect()")
 Signed-off-by: Erik Hugne <erik.hugne@gmail.com>
 Signed-off-by: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/socket.c b/net/tipc/socket.c
-index d6b26862b34e..b542f14ed444 100644
+index 510a197eca11..276fd7e63045 100644
 --- a/net/tipc/socket.c
 +++ b/net/tipc/socket.c
-@@ -2349,6 +2349,16 @@ static int tipc_wait_for_connect(struct socket *sock, long *timeo_p)
+@@ -2303,6 +2303,16 @@ static int tipc_wait_for_connect(struct socket *sock, long *timeo_p)
  	return 0;
  }
  
@@ -35,7 +36,7 @@ index d6b26862b34e..b542f14ed444 100644
  /**
   * tipc_connect - establish a connection to another TIPC port
   * @sock: socket structure
-@@ -2384,18 +2394,18 @@ static int tipc_connect(struct socket *sock, struct sockaddr *dest,
+@@ -2338,18 +2348,18 @@ static int tipc_connect(struct socket *sock, struct sockaddr *dest,
  		if (!tipc_sk_type_connectionless(sk))
  			res = -EINVAL;
  		goto exit;

@@ -1,4 +1,4 @@
-From c5d16af180a7cf5710c55d9d78d9c12c4227bb0f Mon Sep 17 00:00:00 2001
+From 5d5ddd8ccc7b620e9ca91db4e28f4ecbd1c672b0 Mon Sep 17 00:00:00 2001
 From: Steffen Maier <maier@linux.ibm.com>
 Date: Tue, 26 Mar 2019 14:36:59 +0100
 Subject: [PATCH] scsi: zfcp: fix scsi_eh host reset with port_forced ERP for
@@ -36,6 +36,7 @@ Cc: <stable@vger.kernel.org> #3.0+
 Reviewed-by: Jens Remus <jremus@linux.ibm.com>
 Reviewed-by: Benjamin Block <bblock@linux.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/scsi/zfcp_erp.c b/drivers/s390/scsi/zfcp_erp.c
 index ed55a6020bce..ebdbc457003f 100644

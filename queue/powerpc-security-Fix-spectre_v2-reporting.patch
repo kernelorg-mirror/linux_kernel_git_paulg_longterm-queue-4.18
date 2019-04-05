@@ -1,4 +1,4 @@
-From 92edf8df0ff2ae86cc632eeca0e651fd8431d40d Mon Sep 17 00:00:00 2001
+From 1388596b3555bb0b03f36c36ae09713bf7332890 Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Thu, 21 Mar 2019 15:24:33 +1100
 Subject: [PATCH] powerpc/security: Fix spectre_v2 reporting
@@ -37,12 +37,13 @@ Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
 Reviewed-by: Michael Neuling <mikey@neuling.org>
 Reviewed-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/security.c b/arch/powerpc/kernel/security.c
-index 9b8631533e02..b33bafb8fcea 100644
+index 861fab3af9d7..1341325599a7 100644
 --- a/arch/powerpc/kernel/security.c
 +++ b/arch/powerpc/kernel/security.c
-@@ -190,29 +190,22 @@ ssize_t cpu_show_spectre_v2(struct device *dev, struct device_attribute *attr, c
+@@ -189,29 +189,22 @@ ssize_t cpu_show_spectre_v2(struct device *dev, struct device_attribute *attr, c
  	bcs = security_ftr_enabled(SEC_FTR_BCCTRL_SERIALISED);
  	ccd = security_ftr_enabled(SEC_FTR_COUNT_CACHE_DISABLED);
  

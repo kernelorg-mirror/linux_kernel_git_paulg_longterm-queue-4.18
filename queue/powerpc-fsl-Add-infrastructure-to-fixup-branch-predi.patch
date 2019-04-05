@@ -1,4 +1,4 @@
-From 76a5eaa38b15dda92cd6964248c39b5a6f3a4e9d Mon Sep 17 00:00:00 2001
+From 8142e44ce75b54dcfae553ad0b3b9f84aeb6e49c Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Wed, 12 Dec 2018 16:03:00 +0200
 Subject: [PATCH] powerpc/fsl: Add infrastructure to fixup branch predictor
@@ -16,12 +16,13 @@ separate patch.
 
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/feature-fixups.h b/arch/powerpc/include/asm/feature-fixups.h
-index 33b6f9c892c8..40a6c9261a6b 100644
+index fcfd05672b1b..b1d478acbaec 100644
 --- a/arch/powerpc/include/asm/feature-fixups.h
 +++ b/arch/powerpc/include/asm/feature-fixups.h
-@@ -221,6 +221,17 @@ label##3:					       	\
+@@ -219,6 +219,17 @@ label##3:					       	\
  	FTR_ENTRY_OFFSET 953b-954b;			\
  	.popsection;
  
@@ -39,7 +40,7 @@ index 33b6f9c892c8..40a6c9261a6b 100644
  
  #ifndef __ASSEMBLY__
  #include <linux/types.h>
-@@ -230,6 +241,7 @@ extern long __start___stf_entry_barrier_fixup, __stop___stf_entry_barrier_fixup;
+@@ -228,6 +239,7 @@ extern long __start___stf_entry_barrier_fixup, __stop___stf_entry_barrier_fixup;
  extern long __start___stf_exit_barrier_fixup, __stop___stf_exit_barrier_fixup;
  extern long __start___rfi_flush_fixup, __stop___rfi_flush_fixup;
  extern long __start___barrier_nospec_fixup, __stop___barrier_nospec_fixup;
@@ -61,10 +62,10 @@ index 1fffbba8d6a5..c941c8c6bfb3 100644
  
  #endif	/* _ASM_POWERPC_SETUP_H */
 diff --git a/arch/powerpc/kernel/vmlinux.lds.S b/arch/powerpc/kernel/vmlinux.lds.S
-index e1ce0aedcc9a..ad1c77f71f54 100644
+index 53016c753f3c..fd35eddf3266 100644
 --- a/arch/powerpc/kernel/vmlinux.lds.S
 +++ b/arch/powerpc/kernel/vmlinux.lds.S
-@@ -170,6 +170,14 @@ SECTIONS
+@@ -164,6 +164,14 @@ SECTIONS
  	}
  #endif /* CONFIG_PPC_BARRIER_NOSPEC */
  
@@ -80,7 +81,7 @@ index e1ce0aedcc9a..ad1c77f71f54 100644
  
  	NOTES :kernel :notes
 diff --git a/arch/powerpc/lib/feature-fixups.c b/arch/powerpc/lib/feature-fixups.c
-index ca8478503f18..5169cc805464 100644
+index e613b02bb2f0..dbe478e7b8e0 100644
 --- a/arch/powerpc/lib/feature-fixups.c
 +++ b/arch/powerpc/lib/feature-fixups.c
 @@ -347,6 +347,29 @@ void do_barrier_nospec_fixups_range(bool enable, void *fixup_start, void *fixup_

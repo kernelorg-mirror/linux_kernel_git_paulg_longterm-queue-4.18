@@ -1,4 +1,4 @@
-From f45f3f753b0a3d739acda8e311b4f744d82dc52a Mon Sep 17 00:00:00 2001
+From bd54ff3383a2ee733f3586d1e61a57d612a24ac2 Mon Sep 17 00:00:00 2001
 From: Hans Verkuil <hverkuil@xs4all.nl>
 Date: Tue, 18 Dec 2018 08:37:08 -0500
 Subject: [PATCH] media: v4l2-ctrls.c/uvc: zero v4l2_event
@@ -16,12 +16,13 @@ Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Reported-by: syzbot+4f021cf3697781dbd9fb@syzkaller.appspotmail.com
 Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/uvc/uvc_ctrl.c b/drivers/media/usb/uvc/uvc_ctrl.c
-index d45415cbe6e7..14cff91b7aea 100644
+index a36b4fb949fa..9c475bed4b15 100644
 --- a/drivers/media/usb/uvc/uvc_ctrl.c
 +++ b/drivers/media/usb/uvc/uvc_ctrl.c
-@@ -1212,7 +1212,7 @@ static void uvc_ctrl_fill_event(struct uvc_video_chain *chain,
+@@ -1203,7 +1203,7 @@ static void uvc_ctrl_fill_event(struct uvc_video_chain *chain,
  
  	__uvc_query_v4l2_ctrl(chain, ctrl, mapping, &v4l2_ctrl);
  
@@ -31,10 +32,10 @@ index d45415cbe6e7..14cff91b7aea 100644
  	ev->id = v4l2_ctrl.id;
  	ev->u.ctrl.value = value;
 diff --git a/drivers/media/v4l2-core/v4l2-ctrls.c b/drivers/media/v4l2-core/v4l2-ctrls.c
-index e3bd441fa29a..8c47d8f00429 100644
+index d29e45516eb7..dad267c564d7 100644
 --- a/drivers/media/v4l2-core/v4l2-ctrls.c
 +++ b/drivers/media/v4l2-core/v4l2-ctrls.c
-@@ -1387,7 +1387,7 @@ static u32 user_flags(const struct v4l2_ctrl *ctrl)
+@@ -1358,7 +1358,7 @@ static u32 user_flags(const struct v4l2_ctrl *ctrl)
  
  static void fill_event(struct v4l2_event *ev, struct v4l2_ctrl *ctrl, u32 changes)
  {

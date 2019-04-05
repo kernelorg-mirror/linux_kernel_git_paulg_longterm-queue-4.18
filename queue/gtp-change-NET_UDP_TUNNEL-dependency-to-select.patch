@@ -1,4 +1,4 @@
-From c22da36688d6298f2e546dcc43fdc1ad35036467 Mon Sep 17 00:00:00 2001
+From ce66d7a4bd6abda8bef77d0b65030774cc0f171f Mon Sep 17 00:00:00 2001
 From: Matteo Croce <mcroce@redhat.com>
 Date: Sat, 16 Mar 2019 01:00:50 +0100
 Subject: [PATCH] gtp: change NET_UDP_TUNNEL dependency to select
@@ -15,12 +15,13 @@ the select list, as it already depends on NET_UDP_TUNNEL.
 
 Signed-off-by: Matteo Croce <mcroce@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
-index 5e4ca082cfcd..7a96d168efc4 100644
+index d03775100f7d..619bf1498a66 100644
 --- a/drivers/net/Kconfig
 +++ b/drivers/net/Kconfig
-@@ -216,8 +216,8 @@ config GENEVE
+@@ -213,8 +213,8 @@ config GENEVE
  
  config GTP
  	tristate "GPRS Tunneling Protocol datapath (GTP-U)"

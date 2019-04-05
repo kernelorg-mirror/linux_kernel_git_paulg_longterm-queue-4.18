@@ -1,4 +1,4 @@
-From c5cbc78acf693f5605d4a85b1327fa7933daf092 Mon Sep 17 00:00:00 2001
+From 701dbdf3f88220fe2480a0cf42e2ab5ce7b48c0f Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Fri, 8 Mar 2019 11:37:44 -0700
 Subject: [PATCH] tty: serial: qcom_geni_serial: Initialize baud in
@@ -21,12 +21,13 @@ Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/qcom_geni_serial.c
-index 3bcec1c20219..35e5f9c5d5be 100644
+index c62e17c85f57..fb90869c7b59 100644
 --- a/drivers/tty/serial/qcom_geni_serial.c
 +++ b/drivers/tty/serial/qcom_geni_serial.c
-@@ -1050,7 +1050,7 @@ static int __init qcom_geni_console_setup(struct console *co, char *options)
+@@ -909,7 +909,7 @@ static int __init qcom_geni_console_setup(struct console *co, char *options)
  {
  	struct uart_port *uport;
  	struct qcom_geni_serial_port *port;

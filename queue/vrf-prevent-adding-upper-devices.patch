@@ -1,4 +1,4 @@
-From 208675d9781d142dcfc35d91583583fe02ab53be Mon Sep 17 00:00:00 2001
+From 09088361d05b30c237e050907f3435b71c356abd Mon Sep 17 00:00:00 2001
 From: Sabrina Dubroca <sd@queasysnail.net>
 Date: Tue, 26 Mar 2019 18:22:16 +0100
 Subject: [PATCH] vrf: prevent adding upper devices
@@ -19,6 +19,7 @@ Fixes: 193125dbd8eb ("net: Introduce VRF device driver")
 Signed-off-by: Sabrina Dubroca <sd@queasysnail.net>
 Acked-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/vrf.c b/drivers/net/vrf.c
 index f93547f257fb..449fc52f9a89 100644

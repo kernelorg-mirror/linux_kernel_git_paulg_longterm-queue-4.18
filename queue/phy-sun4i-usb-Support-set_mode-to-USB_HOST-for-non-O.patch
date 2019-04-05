@@ -1,4 +1,4 @@
-From 1396929e8a903db80425343cacca766a18ad6409 Mon Sep 17 00:00:00 2001
+From fcf7a9c48a59d5fa97565eb376072deb726f8a95 Mon Sep 17 00:00:00 2001
 From: Chen-Yu Tsai <wens@csie.org>
 Date: Fri, 22 Mar 2019 16:51:07 +0800
 Subject: [PATCH] phy: sun4i-usb: Support set_mode to USB_HOST for non-OTG PHYs
@@ -18,12 +18,13 @@ Fixes: 6ba43c291961 ("phy-sun4i-usb: Add support for phy_set_mode")
 Signed-off-by: Chen-Yu Tsai <wens@csie.org>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
-index 5163097b43df..4bbd9ede38c8 100644
+index 881078ff73f6..15c8fc2abf01 100644
 --- a/drivers/phy/allwinner/phy-sun4i-usb.c
 +++ b/drivers/phy/allwinner/phy-sun4i-usb.c
-@@ -485,8 +485,11 @@ static int sun4i_usb_phy_set_mode(struct phy *_phy,
+@@ -481,8 +481,11 @@ static int sun4i_usb_phy_set_mode(struct phy *_phy, enum phy_mode mode)
  	struct sun4i_usb_phy_data *data = to_sun4i_usb_phy_data(phy);
  	int new_mode;
  

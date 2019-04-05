@@ -1,4 +1,4 @@
-From 93bcefd4c6bad4c69dbc4edcd3fbf774b24d930d Mon Sep 17 00:00:00 2001
+From 721d8f9f29ea661388c14739f614583cd057324b Mon Sep 17 00:00:00 2001
 From: Hoan Nguyen An <na-hoan@jinso.co.jp>
 Date: Mon, 18 Mar 2019 18:26:32 +0900
 Subject: [PATCH] serial: sh-sci: Fix setting SCSCR_TIE while transferring data
@@ -14,12 +14,13 @@ And further, transmit end, FIFO empty bits disabling have also been performed in
 Signed-off-by: Hoan Nguyen An <na-hoan@jinso.co.jp>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
-index 060fcd42b6d5..2d1c626312cd 100644
+index 671dc6a25e6c..321f6f4f322f 100644
 --- a/drivers/tty/serial/sh-sci.c
 +++ b/drivers/tty/serial/sh-sci.c
-@@ -838,19 +838,9 @@ static void sci_transmit_chars(struct uart_port *port)
+@@ -807,19 +807,9 @@ static void sci_transmit_chars(struct uart_port *port)
  
  	if (uart_circ_chars_pending(xmit) < WAKEUP_CHARS)
  		uart_write_wakeup(port);

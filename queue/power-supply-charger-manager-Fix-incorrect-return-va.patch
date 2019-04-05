@@ -1,4 +1,4 @@
-From f25a646fbe2051527ad9721853e892d13a99199e Mon Sep 17 00:00:00 2001
+From a968cf7556880bb6dc9917f8fded2850ae2e04e7 Mon Sep 17 00:00:00 2001
 From: Baolin Wang <baolin.wang@linaro.org>
 Date: Fri, 16 Nov 2018 19:01:10 +0800
 Subject: [PATCH] power: supply: charger-manager: Fix incorrect return value
@@ -9,9 +9,10 @@ Fix incorrect return value.
 
 Signed-off-by: Baolin Wang <baolin.wang@linaro.org>
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/power/supply/charger-manager.c b/drivers/power/supply/charger-manager.c
-index bd6c45011ce4..a52bc779e3d1 100644
+index faa1a67cf3d2..7ae983e37f64 100644
 --- a/drivers/power/supply/charger-manager.c
 +++ b/drivers/power/supply/charger-manager.c
 @@ -1212,7 +1212,6 @@ static int charger_extcon_init(struct charger_manager *cm,

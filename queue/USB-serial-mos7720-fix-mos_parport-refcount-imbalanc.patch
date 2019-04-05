@@ -1,4 +1,4 @@
-From 2908b076f5198d231de62713cb2b633a3a4b95ac Mon Sep 17 00:00:00 2001
+From 75431fa86b58880cfb0d321262c822fe322aafb4 Mon Sep 17 00:00:00 2001
 From: Lin Yi <teroincn@163.com>
 Date: Wed, 20 Mar 2019 19:04:56 +0800
 Subject: [PATCH] USB: serial: mos7720: fix mos_parport refcount imbalance on
@@ -18,12 +18,13 @@ Signed-off-by: Lin Yi <teroincn@163.com>
 Fixes: b69578df7e98 ("USB: usbserial: mos7720: add support for parallel port on moschip 7715")
 Cc: stable <stable@vger.kernel.org>     # 2.6.35
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/mos7720.c b/drivers/usb/serial/mos7720.c
-index fc52ac75fbf6..18110225d506 100644
+index bd57630e67e2..b9aed97de67f 100644
 --- a/drivers/usb/serial/mos7720.c
 +++ b/drivers/usb/serial/mos7720.c
-@@ -366,8 +366,6 @@ static int write_parport_reg_nonblock(struct mos7715_parport *mos_parport,
+@@ -365,8 +365,6 @@ static int write_parport_reg_nonblock(struct mos7715_parport *mos_parport,
  	if (!urbtrack)
  		return -ENOMEM;
  
@@ -32,7 +33,7 @@ index fc52ac75fbf6..18110225d506 100644
  	urbtrack->urb = usb_alloc_urb(0, GFP_ATOMIC);
  	if (!urbtrack->urb) {
  		kfree(urbtrack);
-@@ -388,6 +386,8 @@ static int write_parport_reg_nonblock(struct mos7715_parport *mos_parport,
+@@ -387,6 +385,8 @@ static int write_parport_reg_nonblock(struct mos7715_parport *mos_parport,
  			     usb_sndctrlpipe(usbdev, 0),
  			     (unsigned char *)urbtrack->setup,
  			     NULL, 0, async_complete, urbtrack);

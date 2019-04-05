@@ -1,4 +1,4 @@
-From 45ac7b31bc6c4af885cc5b5d6c534c15bcbe7643 Mon Sep 17 00:00:00 2001
+From b20f3431f3db738a58d573d631a467d17cc0c2ba Mon Sep 17 00:00:00 2001
 From: Samuel Thibault <samuel.thibault@ens-lyon.org>
 Date: Thu, 7 Mar 2019 23:06:57 +0100
 Subject: [PATCH] staging: speakup_soft: Fix alternate speech with other synths
@@ -17,12 +17,13 @@ let it remain silent.
 Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/speakup/speakup_soft.c b/drivers/staging/speakup/speakup_soft.c
-index edff6ce85655..9d85a3a1af4c 100644
+index 947c79532e10..d5383974d40e 100644
 --- a/drivers/staging/speakup/speakup_soft.c
 +++ b/drivers/staging/speakup/speakup_soft.c
-@@ -210,12 +210,15 @@ static ssize_t softsynthx_read(struct file *fp, char __user *buf, size_t count,
+@@ -208,12 +208,15 @@ static ssize_t softsynthx_read(struct file *fp, char __user *buf, size_t count,
  		return -EINVAL;
  
  	spin_lock_irqsave(&speakup_info.spinlock, flags);
@@ -42,7 +43,7 @@ index edff6ce85655..9d85a3a1af4c 100644
  		spin_unlock_irqrestore(&speakup_info.spinlock, flags);
  		if (fp->f_flags & O_NONBLOCK) {
  			finish_wait(&speakup_event, &wait);
-@@ -235,6 +238,8 @@ static ssize_t softsynthx_read(struct file *fp, char __user *buf, size_t count,
+@@ -233,6 +236,8 @@ static ssize_t softsynthx_read(struct file *fp, char __user *buf, size_t count,
  
  	/* Keep 3 bytes available for a 16bit UTF-8-encoded character */
  	while (chars_sent <= count - bytes_per_ch) {
@@ -51,7 +52,7 @@ index edff6ce85655..9d85a3a1af4c 100644
  		if (speakup_info.flushing) {
  			speakup_info.flushing = 0;
  			ch = '\x18';
-@@ -331,7 +336,8 @@ static __poll_t softsynth_poll(struct file *fp, struct poll_table_struct *wait)
+@@ -329,7 +334,8 @@ static __poll_t softsynth_poll(struct file *fp, struct poll_table_struct *wait)
  	poll_wait(fp, &speakup_event, wait);
  
  	spin_lock_irqsave(&speakup_info.spinlock, flags);
@@ -62,10 +63,10 @@ index edff6ce85655..9d85a3a1af4c 100644
  	spin_unlock_irqrestore(&speakup_info.spinlock, flags);
  	return ret;
 diff --git a/drivers/staging/speakup/spk_priv.h b/drivers/staging/speakup/spk_priv.h
-index c8e688878fc7..ac6a74883af4 100644
+index 7b3a16e1fa23..796ffcca43c1 100644
 --- a/drivers/staging/speakup/spk_priv.h
 +++ b/drivers/staging/speakup/spk_priv.h
-@@ -74,6 +74,7 @@ int synth_request_region(unsigned long start, unsigned long n);
+@@ -72,6 +72,7 @@ int synth_request_region(unsigned long start, unsigned long n);
  int synth_release_region(unsigned long start, unsigned long n);
  int synth_add(struct spk_synth *in_synth);
  void synth_remove(struct spk_synth *in_synth);
@@ -74,10 +75,10 @@ index c8e688878fc7..ac6a74883af4 100644
  extern struct speakup_info_t speakup_info;
  
 diff --git a/drivers/staging/speakup/synth.c b/drivers/staging/speakup/synth.c
-index 25f259ee4ffc..3568bfb89912 100644
+index 7deeb7061018..b2797533e3fe 100644
 --- a/drivers/staging/speakup/synth.c
 +++ b/drivers/staging/speakup/synth.c
-@@ -481,4 +481,10 @@ void synth_remove(struct spk_synth *in_synth)
+@@ -495,4 +495,10 @@ void synth_remove(struct spk_synth *in_synth)
  }
  EXPORT_SYMBOL_GPL(synth_remove);
  

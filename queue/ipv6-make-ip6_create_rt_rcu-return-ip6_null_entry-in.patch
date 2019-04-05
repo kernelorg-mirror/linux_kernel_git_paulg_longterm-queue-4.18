@@ -1,4 +1,4 @@
-From 1c87e79a002f6a159396138cd3f3ab554a2a8887 Mon Sep 17 00:00:00 2001
+From 2d9b58417670ec4e341a6b8d52b69b75a9314c82 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Wed, 20 Mar 2019 14:45:48 +0800
 Subject: [PATCH] ipv6: make ip6_create_rt_rcu return ip6_null_entry instead of
@@ -38,12 +38,13 @@ Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Reviewed-by: David Ahern <dsahern@gmail.com>
 Acked-by: Wei Wang <weiwan@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 4ef4bbdb49d4..0302e0eb07af 100644
+index 4254e5950ed4..e56b132dbdbf 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -1040,14 +1040,20 @@ static struct rt6_info *ip6_create_rt_rcu(struct fib6_info *rt)
+@@ -1041,14 +1041,20 @@ static struct rt6_info *ip6_create_rt_rcu(struct fib6_info *rt)
  	struct rt6_info *nrt;
  
  	if (!fib6_info_hold_safe(rt))
@@ -68,7 +69,7 @@ index 4ef4bbdb49d4..0302e0eb07af 100644
  	return nrt;
  }
  
-@@ -1096,10 +1102,6 @@ static struct rt6_info *ip6_pol_route_lookup(struct net *net,
+@@ -1097,10 +1103,6 @@ static struct rt6_info *ip6_pol_route_lookup(struct net *net,
  		dst_hold(&rt->dst);
  	} else {
  		rt = ip6_create_rt_rcu(f6i);

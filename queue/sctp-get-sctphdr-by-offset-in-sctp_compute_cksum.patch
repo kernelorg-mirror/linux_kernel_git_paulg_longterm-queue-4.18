@@ -1,4 +1,4 @@
-From 273160ffc6b993c7c91627f5a84799c66dfe4dee Mon Sep 17 00:00:00 2001
+From 814712eb93ea5e5b42acccbf78129c6696c7af66 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Mon, 18 Mar 2019 19:47:00 +0800
 Subject: [PATCH] sctp: get sctphdr by offset in sctp_compute_cksum
@@ -20,6 +20,7 @@ Fixes: e6d8b64b34aa ("net: sctp: fix and consolidate SCTP checksumming code")
 Reported-by: Li Shuang <shuali@redhat.com>
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/sctp/checksum.h b/include/net/sctp/checksum.h
 index 32ee65a30aff..1c6e6c0766ca 100644

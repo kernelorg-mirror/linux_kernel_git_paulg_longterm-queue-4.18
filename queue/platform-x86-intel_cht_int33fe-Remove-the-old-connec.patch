@@ -1,4 +1,4 @@
-From 148b0aa78e4e1077e38f928124bbc9c2d2d24006 Mon Sep 17 00:00:00 2001
+From 2e3d3c5de97c7ff843e6191307eac214ab8514b6 Mon Sep 17 00:00:00 2001
 From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Date: Thu, 20 Sep 2018 14:23:45 +0300
 Subject: [PATCH] platform: x86: intel_cht_int33fe: Remove the old connections
@@ -15,6 +15,7 @@ Acked-by: Hans de Goede <hdegoede@redhat.com>
 Tested-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/intel_cht_int33fe.c b/drivers/platform/x86/intel_cht_int33fe.c
 index 419ce8c8ffb5..a26f410800c2 100644
