@@ -130,8 +130,6 @@ ALSA-rawmidi-Fix-potential-Spectre-v1-vulnerability.patch
 ALSA-seq-oss-Fix-Spectre-v1-vulnerability.patch
 ALSA-pcm-Fix-possible-OOB-access-in-PCM-oss-plugins.patch
 ALSA-pcm-Don-t-suspend-stream-in-unrecoverable-PCM-s.patch
-ALSA-hda-realtek-Enable-headset-mic-of-ASUS-P5440FF-.patch
-ALSA-hda-realtek-Enable-headset-MIC-of-ASUS-X430UN-a.patch
 kbuild-modversions-Fix-relative-CRC-byte-order-inter.patch
 fs-open.c-allow-opening-only-regular-files-during-ex.patch
 ocfs2-fix-inode-bh-swapping-mixup-in-ocfs2_reflink_i.patch
