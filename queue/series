@@ -24,7 +24,6 @@ mm-sparse-fix-a-bad-comparison.patch
 mm-cma.c-cma_declare_contiguous-correct-err-handling.patch
 mm-page_ext.c-fix-an-imbalance-with-kmemleak.patch
 mm-swap-bounds-check-swap_info-array-accesses-to-avo.patch
-mm-oom-don-t-kill-global-init-via-memory.oom.group.patch
 memcg-killed-threads-should-not-invoke-memcg-OOM-kil.patch
 mm-mempolicy-fix-uninit-memory-access.patch
 mm-vmalloc.c-fix-kernel-BUG-at-mm-vmalloc.c-512.patch
@@ -49,7 +48,6 @@ mt76-fix-a-leaked-reference-by-adding-a-missing-of_n.patch
 crypto-crypto4xx-add-missing-of_node_put-after-of_de.patch
 crypto-cavium-zip-fix-collision-with-generic-cra_dri.patch
 usb-chipidea-Grab-the-legacy-USB-PHY-by-phandle-firs.patch
-powerpc-powernv-ioda-Fix-locked_vm-counting-for-memo.patch
 scsi-core-replace-GFP_ATOMIC-with-GFP_KERNEL-in-scsi.patch
 kbuild-invoke-syncconfig-if-include-config-auto.conf.patch
 powerpc-xmon-Fix-opcode-being-uninitialized-in-print.patch
@@ -69,7 +67,6 @@ loop-set-GENHD_FL_NO_PART_SCAN-after-blkdev_reread_p.patch
 IB-mlx4-Increase-the-timeout-for-CM-cache.patch
 clk-fractional-divider-check-parent-rate-only-if-fla.patch
 perf-annotate-Fix-getting-source-line-failure.patch
-ASoC-qcom-Fix-of-node-refcount-unbalance-in-qcom_snd.patch
 cpufreq-acpi-cpufreq-Report-if-CPU-doesn-t-support-b.patch
 efi-cper-Fix-possible-out-of-bounds-access.patch
 s390-ism-ignore-some-errors-during-deregistration.patch
@@ -87,14 +84,12 @@ media-rockchip-rga-Correct-return-type-for-mem2mem-b.patch
 media-s5p-g2d-Correct-return-type-for-mem2mem-buffer.patch
 media-mx2_emmaprp-Correct-return-type-for-mem2mem-bu.patch
 media-mtk-jpeg-Correct-return-type-for-mem2mem-buffe.patch
-mt76-usb-do-not-run-mt76u_queues_deinit-twice.patch
 xen-gntdev-Do-not-destroy-context-while-dma-bufs-are.patch
 vfs-fix-preadv64v2-and-pwritev64v2-compat-syscalls-w.patch
 HID-intel-ish-hid-avoid-binding-wrong-ishtp_cl_devic.patch
 cgroup-rstat-Don-t-flush-subtree-root-unless-necessa.patch
 jbd2-fix-race-when-writing-superblock.patch
 leds-lp55xx-fix-null-deref-on-firmware-load-failure.patch
-perf-report-Add-s390-diagnosic-sampling-descriptor-s.patch
 iwlwifi-pcie-fix-emergency-path.patch
 ACPI-video-Refactor-and-fix-dmi_is_desktop.patch
 selftests-skip-seccomp-get_metadata-test-if-not-real.patch
@@ -126,7 +121,6 @@ e1000e-Exclude-device-from-suspend-direct-complete-o.patch
 platform-x86-intel_pmc_core-Fix-PCH-IP-sts-reading.patch
 i2c-of-Try-to-find-an-I2C-adapter-matching-the-paren.patch
 staging-spi-mt7621-Add-return-code-check-on-device_r.patch
-iwlwifi-mvm-fix-RFH-config-command-with-10-CPUs.patch
 ASoC-fsl-asoc-card-fix-object-reference-leaks-in-fsl.patch
 sched-debug-Initialize-sd_sysctl_cpus-if-CONFIG_CPUM.patch
 efi-memattr-Don-t-bail-on-zero-VA-if-it-equals-the-r.patch
