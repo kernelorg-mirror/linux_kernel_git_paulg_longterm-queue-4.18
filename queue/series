@@ -1,3 +1,4 @@
+powerpc-tm-Limit-TM-code-inside-PPC_TRANSACTIONAL_ME.patch
 ALSA-hda-add-Lenovo-IdeaCentre-B550-to-the-power_sav.patch
 mmc-pxamci-fix-enum-type-confusion.patch
 mmc-mxcmmc-Revert-mmc-mxcmmc-handle-highmem-pages.patch
