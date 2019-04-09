@@ -1,3 +1,4 @@
+pstore-Convert-buf_lock-to-semaphore.patch
 arm64-debug-Don-t-propagate-UNKNOWN-FAR-into-si_code.patch
 ext4-cleanup-bh-release-code-in-ext4_ind_remove_spac.patch
 tty-serial-atmel-Add-is_half_duplex-helper.patch
