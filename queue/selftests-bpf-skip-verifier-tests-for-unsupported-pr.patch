@@ -1,4 +1,4 @@
-From 8184d44c9a577a2f1842ed6cc844bfd4a9981d8e Mon Sep 17 00:00:00 2001
+From e2a5a0923cb56354a735e170b7a1c5418b47beb5 Mon Sep 17 00:00:00 2001
 From: Stanislav Fomichev <sdf@google.com>
 Date: Mon, 28 Jan 2019 09:21:16 -0800
 Subject: [PATCH] selftests/bpf: skip verifier tests for unsupported program
@@ -23,10 +23,10 @@ Signed-off-by: Stanislav Fomichev <sdf@google.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 
 diff --git a/tools/testing/selftests/bpf/test_verifier.c b/tools/testing/selftests/bpf/test_verifier.c
-index c5e22422a852..2a36f9f2ee8f 100644
+index faab7de6eb93..0b6b5c98ca99 100644
 --- a/tools/testing/selftests/bpf/test_verifier.c
 +++ b/tools/testing/selftests/bpf/test_verifier.c
-@@ -34,6 +34,7 @@
+@@ -32,6 +32,7 @@
  #include <linux/if_ether.h>
  
  #include <bpf/bpf.h>
@@ -42,9 +42,9 @@ index c5e22422a852..2a36f9f2ee8f 100644
  
  struct bpf_test {
  	const char *descr;
-@@ -598,6 +600,11 @@ static void do_test_single(struct bpf_test *test, bool unpriv,
- 		pflags |= BPF_F_ANY_ALIGNMENT;
- 	fd_prog = bpf_verify_program(prog_type, prog, prog_len, pflags,
+@@ -12609,6 +12611,11 @@ static void do_test_single(struct bpf_test *test, bool unpriv,
+ 	fd_prog = bpf_verify_program(prog_type ? : BPF_PROG_TYPE_SOCKET_FILTER,
+ 				     prog, prog_len, test->flags & F_LOAD_WITH_STRICT_ALIGNMENT,
  				     "GPL", 0, bpf_vlog, sizeof(bpf_vlog), 1);
 +	if (fd_prog < 0 && !bpf_probe_prog_type(prog_type, 0)) {
 +		printf("SKIP (unsupported program type %d)\n", prog_type);
@@ -54,7 +54,7 @@ index c5e22422a852..2a36f9f2ee8f 100644
  
  	expected_ret = unpriv && test->result_unpriv != UNDEF ?
  		       test->result_unpriv : test->result;
-@@ -751,7 +758,7 @@ static bool test_as_unpriv(struct bpf_test *test)
+@@ -12744,7 +12751,7 @@ static void get_unpriv_disabled()
  
  static int do_test(bool unpriv, unsigned int from, unsigned int to)
  {
