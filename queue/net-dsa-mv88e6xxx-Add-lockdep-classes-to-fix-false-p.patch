@@ -1,4 +1,4 @@
-From f6d9758b12660484b6639364cc406da92a918c96 Mon Sep 17 00:00:00 2001
+From df9030e6ea0662784726982f7d05bad33b80fb47 Mon Sep 17 00:00:00 2001
 From: Andrew Lunn <andrew@lunn.ch>
 Date: Sat, 23 Feb 2019 17:43:56 +0100
 Subject: [PATCH] net: dsa: mv88e6xxx: Add lockdep classes to fix false
@@ -86,10 +86,10 @@ Signed-off-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index 3f9a3fc52a0e..3546c5e2b924 100644
+index 818d1191e801..226e6be6097b 100644
 --- a/drivers/net/dsa/mv88e6xxx/chip.c
 +++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -442,12 +442,20 @@ out_mapping:
+@@ -442,12 +442,20 @@ static int mv88e6xxx_g1_irq_setup_common(struct mv88e6xxx_chip *chip)
  
  static int mv88e6xxx_g1_irq_setup(struct mv88e6xxx_chip *chip)
  {
@@ -109,7 +109,7 @@ index 3f9a3fc52a0e..3546c5e2b924 100644
 +
  	err = request_threaded_irq(chip->irq, NULL,
  				   mv88e6xxx_g1_irq_thread_fn,
- 				   IRQF_ONESHOT | IRQF_SHARED,
+ 				   IRQF_ONESHOT,
 -- 
 2.7.4
 
