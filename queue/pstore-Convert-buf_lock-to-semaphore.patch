@@ -1,4 +1,4 @@
-From ea84b580b95521644429cc6748b6c2bf27c8b0f3 Mon Sep 17 00:00:00 2001
+From 134c6c82b8900afd21512f2d205de2410b60a049 Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Fri, 30 Nov 2018 14:36:58 -0800
 Subject: [PATCH] pstore: Convert buf_lock to semaphore
@@ -46,7 +46,7 @@ index 22e9d281324d..e7d4ce6964ae 100644
  	if (rc && (rc != -EPERM))
  		/* Print error only when pstore.backend == nvram */
 diff --git a/drivers/acpi/apei/erst.c b/drivers/acpi/apei/erst.c
-index a5e1d963208e..9953e50667ec 100644
+index 3c5ea7cb693e..ab8faa6d6616 100644
 --- a/drivers/acpi/apei/erst.c
 +++ b/drivers/acpi/apei/erst.c
 @@ -1176,7 +1176,6 @@ static int __init erst_init(void)
@@ -80,10 +80,10 @@ index cfe87b465819..0f7d97917197 100644
  	if (pstore_register(&efi_pstore_info)) {
  		kfree(efi_pstore_info.buf);
 diff --git a/fs/pstore/platform.c b/fs/pstore/platform.c
-index 2387cb74f729..2d1066ed3c28 100644
+index c238ab8ba31d..7a92c90a744c 100644
 --- a/fs/pstore/platform.c
 +++ b/fs/pstore/platform.c
-@@ -161,26 +161,27 @@ static const char *get_reason_str(enum kmsg_dump_reason reason)
+@@ -121,26 +121,27 @@ static const char *get_reason_str(enum kmsg_dump_reason reason)
  	}
  }
  
@@ -118,7 +118,7 @@ index 2387cb74f729..2d1066ed3c28 100644
  
  #if IS_ENABLED(CONFIG_PSTORE_DEFLATE_COMPRESS)
  static int zbufsize_deflate(size_t size)
-@@ -400,23 +401,23 @@ static void pstore_dump(struct kmsg_dumper *dumper,
+@@ -342,23 +343,23 @@ static void pstore_dump(struct kmsg_dumper *dumper,
  	unsigned long	total = 0;
  	const char	*why;
  	unsigned int	part = 1;
@@ -152,7 +152,7 @@ index 2387cb74f729..2d1066ed3c28 100644
  	oopscount++;
  	while (total < kmsg_bytes) {
  		char *dst;
-@@ -433,7 +434,7 @@ static void pstore_dump(struct kmsg_dumper *dumper,
+@@ -375,7 +376,7 @@ static void pstore_dump(struct kmsg_dumper *dumper,
  		record.part = part;
  		record.buf = psinfo->buf;
  
@@ -161,7 +161,7 @@ index 2387cb74f729..2d1066ed3c28 100644
  			dst = big_oops_buf;
  			dst_size = big_oops_buf_sz;
  		} else {
-@@ -451,7 +452,7 @@ static void pstore_dump(struct kmsg_dumper *dumper,
+@@ -393,7 +394,7 @@ static void pstore_dump(struct kmsg_dumper *dumper,
  					  dst_size, &dump_size))
  			break;
  
@@ -170,7 +170,7 @@ index 2387cb74f729..2d1066ed3c28 100644
  			zipped_len = pstore_compress(dst, psinfo->buf,
  						header_size + dump_size,
  						psinfo->bufsize);
-@@ -474,8 +475,8 @@ static void pstore_dump(struct kmsg_dumper *dumper,
+@@ -416,8 +417,8 @@ static void pstore_dump(struct kmsg_dumper *dumper,
  		total += record.size;
  		part++;
  	}
@@ -181,7 +181,7 @@ index 2387cb74f729..2d1066ed3c28 100644
  }
  
  static struct kmsg_dumper pstore_dumper = {
-@@ -594,6 +595,7 @@ int pstore_register(struct pstore_info *psi)
+@@ -553,6 +554,7 @@ int pstore_register(struct pstore_info *psi)
  		psi->write_user = pstore_write_user_compat;
  	psinfo = psi;
  	mutex_init(&psinfo->read_mutex);
@@ -190,10 +190,10 @@ index 2387cb74f729..2d1066ed3c28 100644
  
  	if (owner && !try_module_get(owner)) {
 diff --git a/fs/pstore/ram.c b/fs/pstore/ram.c
-index 202eaa82bcc6..e6d9560ea455 100644
+index eb67bb7f04de..4b9e857cef80 100644
 --- a/fs/pstore/ram.c
 +++ b/fs/pstore/ram.c
-@@ -815,7 +815,6 @@ static int ramoops_probe(struct platform_device *pdev)
+@@ -814,7 +814,6 @@ static int ramoops_probe(struct platform_device *pdev)
  		err = -ENOMEM;
  		goto fail_clear;
  	}
@@ -202,7 +202,7 @@ index 202eaa82bcc6..e6d9560ea455 100644
  	cxt->pstore.flags = PSTORE_FLAGS_DMESG;
  	if (cxt->console_size)
 diff --git a/include/linux/pstore.h b/include/linux/pstore.h
-index a9ec285d85d1..b146181e8709 100644
+index 30fcec375a3a..de9093d6e660 100644
 --- a/include/linux/pstore.h
 +++ b/include/linux/pstore.h
 @@ -26,7 +26,7 @@
@@ -214,8 +214,8 @@ index a9ec285d85d1..b146181e8709 100644
  #include <linux/time.h>
  #include <linux/types.h>
  
-@@ -99,7 +99,7 @@ struct pstore_record {
-  * @owner:	module which is responsible for this backend driver
+@@ -88,7 +88,7 @@ struct pstore_record {
+  * @owner:	module which is repsonsible for this backend driver
   * @name:	name of the backend driver
   *
 - * @buf_lock:	spinlock to serialize access to @buf
@@ -223,7 +223,7 @@ index a9ec285d85d1..b146181e8709 100644
   * @buf:	preallocated crash dump buffer
   * @bufsize:	size of @buf available for crash dump bytes (must match
   *		smallest number of bytes available for writing to a
-@@ -184,7 +184,7 @@ struct pstore_info {
+@@ -173,7 +173,7 @@ struct pstore_info {
  	struct module	*owner;
  	char		*name;
  
@@ -232,7 +232,7 @@ index a9ec285d85d1..b146181e8709 100644
  	char		*buf;
  	size_t		bufsize;
  
-@@ -210,7 +210,6 @@ struct pstore_info {
+@@ -199,7 +199,6 @@ struct pstore_info {
  
  extern int pstore_register(struct pstore_info *);
  extern void pstore_unregister(struct pstore_info *);
