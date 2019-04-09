@@ -1,4 +1,4 @@
-From 1863008369ae0407508033b4b00f98b985adeb15 Mon Sep 17 00:00:00 2001
+From 95e512af1d279cece090d0f0132da439f09de29f Mon Sep 17 00:00:00 2001
 From: Rakesh Pillai <pillair@codeaurora.org>
 Date: Fri, 8 Feb 2019 15:50:24 +0200
 Subject: [PATCH] ath10k: fix shadow register implementation for WCN3990
@@ -24,10 +24,10 @@ Signed-off-by: Rakesh Pillai <pillair@codeaurora.org>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
 
 diff --git a/drivers/net/wireless/ath/ath10k/ce.c b/drivers/net/wireless/ath/ath10k/ce.c
-index 8b4a9102d7eb..32f4802b3942 100644
+index 18c709c484e7..f761d651c16e 100644
 --- a/drivers/net/wireless/ath/ath10k/ce.c
 +++ b/drivers/net/wireless/ath/ath10k/ce.c
-@@ -545,14 +545,8 @@ static int _ath10k_ce_send_nolock(struct ath10k_ce_pipe *ce_state,
+@@ -500,14 +500,8 @@ static int _ath10k_ce_send_nolock(struct ath10k_ce_pipe *ce_state,
  	write_index = CE_RING_IDX_INCR(nentries_mask, write_index);
  
  	/* WORKAROUND */
@@ -44,7 +44,7 @@ index 8b4a9102d7eb..32f4802b3942 100644
  
  	src_ring->write_index = write_index;
  exit:
-@@ -626,8 +620,14 @@ static int _ath10k_ce_send_nolock_64(struct ath10k_ce_pipe *ce_state,
+@@ -581,8 +575,14 @@ static int _ath10k_ce_send_nolock_64(struct ath10k_ce_pipe *ce_state,
  	/* Update Source Ring Write Index */
  	write_index = CE_RING_IDX_INCR(nentries_mask, write_index);
  
@@ -61,7 +61,7 @@ index 8b4a9102d7eb..32f4802b3942 100644
  
  	src_ring->write_index = write_index;
  exit:
-@@ -1449,12 +1449,12 @@ static int ath10k_ce_alloc_shadow_base(struct ath10k *ar,
+@@ -1394,12 +1394,12 @@ static int ath10k_ce_alloc_shadow_base(struct ath10k *ar,
  				       u32 nentries)
  {
  	src_ring->shadow_base_unaligned = kcalloc(nentries,
@@ -76,7 +76,7 @@ index 8b4a9102d7eb..32f4802b3942 100644
  			PTR_ALIGN(src_ring->shadow_base_unaligned,
  				  CE_DESC_RING_ALIGN);
  	return 0;
-@@ -1506,7 +1506,7 @@ ath10k_ce_alloc_src_ring(struct ath10k *ar, unsigned int ce_id,
+@@ -1453,7 +1453,7 @@ ath10k_ce_alloc_src_ring(struct ath10k *ar, unsigned int ce_id,
  		ret = ath10k_ce_alloc_shadow_base(ar, src_ring, nentries);
  		if (ret) {
  			dma_free_coherent(ar->dev,
@@ -86,11 +86,11 @@ index 8b4a9102d7eb..32f4802b3942 100644
  					  src_ring->base_addr_owner_space_unaligned,
  					  base_addr);
 diff --git a/drivers/net/wireless/ath/ath10k/ce.h b/drivers/net/wireless/ath/ath10k/ce.h
-index c44a52e8a6af..f3b4f7ec863d 100644
+index dbeffaef6024..8f0122c3d172 100644
 --- a/drivers/net/wireless/ath/ath10k/ce.h
 +++ b/drivers/net/wireless/ath/ath10k/ce.h
 @@ -118,7 +118,7 @@ struct ath10k_ce_ring {
- 	dma_addr_t base_addr_ce_space;
+ 	u32 base_addr_ce_space;
  
  	char *shadow_base_unaligned;
 -	struct ce_desc *shadow_base;
