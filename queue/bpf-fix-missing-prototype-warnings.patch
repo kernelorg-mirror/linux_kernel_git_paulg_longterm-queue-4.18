@@ -1,4 +1,4 @@
-From 116bfa96a255123ed209da6544f74a4f2eaca5da Mon Sep 17 00:00:00 2001
+From 8d0536bbf659258176a19469667cd5b8117bd12a Mon Sep 17 00:00:00 2001
 From: Valdis Kletnieks <valdis.kletnieks@vt.edu>
 Date: Tue, 29 Jan 2019 01:04:25 -0500
 Subject: [PATCH] bpf: fix missing prototype warnings
@@ -26,10 +26,10 @@ Acked-by: Song Liu <songliubraving@fb.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 
 diff --git a/include/linux/filter.h b/include/linux/filter.h
-index e4b473f85b46..7317376734f7 100644
+index 417031207890..aa9760a77259 100644
 --- a/include/linux/filter.h
 +++ b/include/linux/filter.h
-@@ -880,7 +880,9 @@ bpf_jit_binary_alloc(unsigned int proglen, u8 **image_ptr,
+@@ -792,7 +792,9 @@ bpf_jit_binary_alloc(unsigned int proglen, u8 **image_ptr,
  		     unsigned int alignment,
  		     bpf_jit_fill_hole_t bpf_fill_ill_insns);
  void bpf_jit_binary_free(struct bpf_binary_header *hdr);
@@ -39,7 +39,7 @@ index e4b473f85b46..7317376734f7 100644
 +void bpf_jit_free_exec(void *addr);
  void bpf_jit_free(struct bpf_prog *fp);
  
- int bpf_jit_get_func_addr(const struct bpf_prog *prog,
+ struct bpf_prog *bpf_jit_blind_constants(struct bpf_prog *fp);
 -- 
 2.7.4
 
