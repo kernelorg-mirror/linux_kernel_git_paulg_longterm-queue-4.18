@@ -71,7 +71,6 @@ clk-fractional-divider-check-parent-rate-only-if-fla.patch
 perf-annotate-Fix-getting-source-line-failure.patch
 cpufreq-acpi-cpufreq-Report-if-CPU-doesn-t-support-b.patch
 efi-cper-Fix-possible-out-of-bounds-access.patch
-s390-ism-ignore-some-errors-during-deregistration.patch
 scsi-megaraid_sas-return-error-when-create-DMA-pool-.patch
 scsi-fcoe-make-use-of-fip_mode-enum-complete.patch
 drm-amd-display-Clear-stream-mode_changed-after-comm.patch
