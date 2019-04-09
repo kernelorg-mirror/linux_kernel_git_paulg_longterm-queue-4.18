@@ -85,7 +85,6 @@ media-rockchip-rga-Correct-return-type-for-mem2mem-b.patch
 media-s5p-g2d-Correct-return-type-for-mem2mem-buffer.patch
 media-mx2_emmaprp-Correct-return-type-for-mem2mem-bu.patch
 media-mtk-jpeg-Correct-return-type-for-mem2mem-buffe.patch
-xen-gntdev-Do-not-destroy-context-while-dma-bufs-are.patch
 vfs-fix-preadv64v2-and-pwritev64v2-compat-syscalls-w.patch
 HID-intel-ish-hid-avoid-binding-wrong-ishtp_cl_devic.patch
 cgroup-rstat-Don-t-flush-subtree-root-unless-necessa.patch
