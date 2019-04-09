@@ -1,4 +1,4 @@
-From a9f5e78c403d2d62ade4f4c85040efc85f4049b8 Mon Sep 17 00:00:00 2001
+From 8f95c0268654be0f326cb4cac20e235be2623d16 Mon Sep 17 00:00:00 2001
 From: Li RongQing <lirongqing@baidu.com>
 Date: Tue, 26 Feb 2019 17:13:56 +0800
 Subject: [PATCH] netfilter: nf_tables: check the result of dereferencing
@@ -28,7 +28,7 @@ Signed-off-by: Li RongQing <lirongqing@baidu.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 
 diff --git a/net/netfilter/nf_tables_core.c b/net/netfilter/nf_tables_core.c
-index e56a94dff34e..d0f168c2670f 100644
+index 8de912ca53d3..9721cc6752a0 100644
 --- a/net/netfilter/nf_tables_core.c
 +++ b/net/netfilter/nf_tables_core.c
 @@ -98,21 +98,23 @@ static noinline void nft_update_chain_stats(const struct nft_chain *chain,
@@ -39,7 +39,7 @@ index e56a94dff34e..d0f168c2670f 100644
  	struct nft_stats *stats;
  
  	base_chain = nft_base_chain(chain);
--	if (!rcu_access_pointer(base_chain->stats))
+-	if (!base_chain->stats)
 -		return;
  
 -	local_bh_disable();
