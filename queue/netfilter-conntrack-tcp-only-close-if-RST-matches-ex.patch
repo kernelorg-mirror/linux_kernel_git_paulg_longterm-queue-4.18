@@ -1,4 +1,4 @@
-From be0502a3f2e94211a8809a09ecbc3a017189b8fb Mon Sep 17 00:00:00 2001
+From 3219cae608e041409a4944005fedc24a27474036 Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Thu, 21 Feb 2019 17:09:31 +0100
 Subject: [PATCH] netfilter: conntrack: tcp: only close if RST matches exact
@@ -123,11 +123,11 @@ Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 
 diff --git a/net/netfilter/nf_conntrack_proto_tcp.c b/net/netfilter/nf_conntrack_proto_tcp.c
-index 01c748fa8913..a06875a466a4 100644
+index 1004fb5930de..c95850fa6620 100644
 --- a/net/netfilter/nf_conntrack_proto_tcp.c
 +++ b/net/netfilter/nf_conntrack_proto_tcp.c
-@@ -828,6 +828,12 @@ static noinline bool tcp_new(struct nf_conn *ct, const struct sk_buff *skb,
- 	return true;
+@@ -798,6 +798,12 @@ static unsigned int *tcp_get_timeouts(struct net *net)
+ 	return tcp_pernet(net)->timeouts;
  }
  
 +static bool nf_conntrack_tcp_established(const struct nf_conn *ct)
@@ -137,9 +137,9 @@ index 01c748fa8913..a06875a466a4 100644
 +}
 +
  /* Returns verdict for packet, or -1 for invalid. */
- int nf_conntrack_tcp_packet(struct nf_conn *ct,
- 			    struct sk_buff *skb,
-@@ -1030,16 +1036,38 @@ int nf_conntrack_tcp_packet(struct nf_conn *ct,
+ static int tcp_packet(struct nf_conn *ct,
+ 		      const struct sk_buff *skb,
+@@ -993,16 +999,38 @@ static int tcp_packet(struct nf_conn *ct,
  			new_state = TCP_CONNTRACK_ESTABLISHED;
  		break;
  	case TCP_CONNTRACK_CLOSE:
@@ -187,7 +187,7 @@ index 01c748fa8913..a06875a466a4 100644
  			 && ct->proto.tcp.last_index == TCP_SYN_SET)
  			|| (!test_bit(IPS_ASSURED_BIT, &ct->status)
  			    && ct->proto.tcp.last_index == TCP_ACK_SET))
-@@ -1055,7 +1083,7 @@ int nf_conntrack_tcp_packet(struct nf_conn *ct,
+@@ -1018,7 +1046,7 @@ static int tcp_packet(struct nf_conn *ct,
  			 * segments we ignored. */
  			goto in_window;
  		}
@@ -196,7 +196,7 @@ index 01c748fa8913..a06875a466a4 100644
  	default:
  		/* Keep compilers happy. */
  		break;
-@@ -1090,6 +1118,8 @@ int nf_conntrack_tcp_packet(struct nf_conn *ct,
+@@ -1049,6 +1077,8 @@ static int tcp_packet(struct nf_conn *ct,
  	if (ct->proto.tcp.retrans >= tn->tcp_max_retrans &&
  	    timeouts[new_state] > timeouts[TCP_CONNTRACK_RETRANS])
  		timeout = timeouts[TCP_CONNTRACK_RETRANS];
