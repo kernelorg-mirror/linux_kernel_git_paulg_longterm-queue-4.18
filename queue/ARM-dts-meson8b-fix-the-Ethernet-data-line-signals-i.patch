@@ -1,4 +1,4 @@
-From 29f0023d01f063feacfc404f0446905aee4f82ee Mon Sep 17 00:00:00 2001
+From fe2a83d682b6038884eeb4f8970fc0135220e26d Mon Sep 17 00:00:00 2001
 From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Date: Sat, 29 Dec 2018 15:35:56 +0100
 Subject: [PATCH] ARM: dts: meson8b: fix the Ethernet data line signals in
@@ -65,10 +65,10 @@ Reviewed-by: Emiliano Ingrassia <ingrassia@epigenesys.com>
 Signed-off-by: Kevin Hilman <khilman@baylibre.com>
 
 diff --git a/arch/arm/boot/dts/meson8b.dtsi b/arch/arm/boot/dts/meson8b.dtsi
-index dd498e681939..9fca77478fec 100644
+index 08f7f6be7254..5b3e5c50c72f 100644
 --- a/arch/arm/boot/dts/meson8b.dtsi
 +++ b/arch/arm/boot/dts/meson8b.dtsi
-@@ -324,9 +324,7 @@
+@@ -207,9 +207,7 @@
  				groups = "eth_tx_clk",
  					 "eth_tx_en",
  					 "eth_txd1_0",
@@ -78,7 +78,7 @@ index dd498e681939..9fca77478fec 100644
  					 "eth_rx_clk",
  					 "eth_rx_dv",
  					 "eth_rxd1",
-@@ -335,7 +333,9 @@
+@@ -218,7 +216,9 @@
  					 "eth_mdc",
  					 "eth_ref_clk",
  					 "eth_txd2",
@@ -87,8 +87,8 @@ index dd498e681939..9fca77478fec 100644
 +					 "eth_rxd3",
 +					 "eth_rxd2";
  				function = "ethernet";
- 				bias-disable;
  			};
+ 		};
 -- 
 2.7.4
 
