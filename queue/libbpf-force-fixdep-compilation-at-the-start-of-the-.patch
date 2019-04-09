@@ -1,4 +1,4 @@
-From 8e2688876c7f7073d925e1f150e86b8ed3338f52 Mon Sep 17 00:00:00 2001
+From 0bd770819e112b46f00f8245e1f1383b0fc0997f Mon Sep 17 00:00:00 2001
 From: Stanislav Fomichev <sdf@google.com>
 Date: Wed, 6 Mar 2019 11:59:27 -0800
 Subject: [PATCH] libbpf: force fixdep compilation at the start of the build
@@ -98,10 +98,10 @@ Acked-by: Yonghong Song <yhs@fb.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 
 diff --git a/tools/lib/bpf/Makefile b/tools/lib/bpf/Makefile
-index a05c43468bd0..61aaacf0cfa1 100644
+index 5390e7725e43..e0c882c65137 100644
 --- a/tools/lib/bpf/Makefile
 +++ b/tools/lib/bpf/Makefile
-@@ -147,7 +147,8 @@ endif
+@@ -149,7 +149,8 @@ CMD_TARGETS = $(LIB_FILE)
  
  TARGETS = $(CMD_TARGETS)
  
@@ -109,7 +109,7 @@ index a05c43468bd0..61aaacf0cfa1 100644
 +all: fixdep
 +	$(Q)$(MAKE) all_cmd
  
- all_cmd: $(CMD_TARGETS) check
+ all_cmd: $(CMD_TARGETS)
  
 -- 
 2.7.4
