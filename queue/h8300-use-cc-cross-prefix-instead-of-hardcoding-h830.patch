@@ -1,4 +1,4 @@
-From fc2b47b55f17fd996f7a01975ce1c33c2f2513f6 Mon Sep 17 00:00:00 2001
+From eb949895b16280947bbf5b7710981d68813ebeb6 Mon Sep 17 00:00:00 2001
 From: Masahiro Yamada <yamada.masahiro@socionext.com>
 Date: Fri, 15 Feb 2019 13:04:26 +0900
 Subject: [PATCH] h8300: use cc-cross-prefix instead of hardcoding
@@ -41,11 +41,11 @@ https://mirrors.edge.kernel.org/pub/tools/crosstool/files/bin/x86_64/8.1.0/
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
 
 diff --git a/arch/h8300/Makefile b/arch/h8300/Makefile
-index f801f3708a89..ba0f26cfad61 100644
+index e1c02ca230cb..073bba6f9f60 100644
 --- a/arch/h8300/Makefile
 +++ b/arch/h8300/Makefile
-@@ -27,7 +27,7 @@ KBUILD_LDFLAGS += $(ldflags-y)
- CHECKFLAGS += -msize-long
+@@ -23,7 +23,7 @@ KBUILD_AFLAGS += $(aflags-y)
+ LDFLAGS += $(ldflags-y)
  
  ifeq ($(CROSS_COMPILE),)
 -CROSS_COMPILE := h8300-unknown-linux-
