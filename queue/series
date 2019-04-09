@@ -125,7 +125,6 @@ ASoC-fsl-asoc-card-fix-object-reference-leaks-in-fsl.patch
 sched-debug-Initialize-sd_sysctl_cpus-if-CONFIG_CPUM.patch
 efi-memattr-Don-t-bail-on-zero-VA-if-it-equals-the-r.patch
 sched-core-Use-READ_ONCE-WRITE_ONCE-in-move_queued_t.patch
-drm-vkms-Bugfix-extra-vblank-frame.patch
 ARM-dts-lpc32xx-Remove-leading-0x-and-0s-from-bindin.patch
 efi-arm-arm64-Allow-SetVirtualAddressMap-to-be-omitt.patch
 soc-qcom-gsbi-Fix-error-handling-in-gsbi_probe.patch
