@@ -1,4 +1,4 @@
-From d8d2f174bcc2c26c3485c70e0c6fe22b27bce739 Mon Sep 17 00:00:00 2001
+From 16f10d593963d618be21e94de456224c36b6b4a9 Mon Sep 17 00:00:00 2001
 From: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Date: Fri, 25 Jan 2019 15:23:09 -0500
 Subject: [PATCH] drm/amd/display: Clear stream->mode_changed after commit
@@ -31,12 +31,12 @@ Acked-by: Tony Cheng <Tony.Cheng@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 
 diff --git a/drivers/gpu/drm/amd/display/dc/core/dc.c b/drivers/gpu/drm/amd/display/dc/core/dc.c
-index 52f838442e21..8879cd4bb70c 100644
+index a6348bbb6fc7..ad4d3df75e92 100644
 --- a/drivers/gpu/drm/amd/display/dc/core/dc.c
 +++ b/drivers/gpu/drm/amd/display/dc/core/dc.c
-@@ -1138,6 +1138,9 @@ static enum dc_status dc_commit_state_no_check(struct dc *dc, struct dc_state *c
+@@ -876,6 +876,9 @@ static enum dc_status dc_commit_state_no_check(struct dc *dc, struct dc_state *c
  	/* pplib is notified if disp_num changed */
- 	dc->hwss.optimize_bandwidth(dc, context);
+ 	dc->hwss.set_bandwidth(dc, context, true);
  
 +	for (i = 0; i < context->stream_count; i++)
 +		context->streams[i]->mode_changed = false;
