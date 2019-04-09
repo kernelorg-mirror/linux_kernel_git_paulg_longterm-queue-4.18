@@ -1,4 +1,4 @@
-From 377fedd1866ae3979e4fe36193475b8acbc82784 Mon Sep 17 00:00:00 2001
+From 0b3c3b4dbd0b93b3056be1e87f4e26be5a676087 Mon Sep 17 00:00:00 2001
 From: Nicolas Ferre <nicolas.ferre@microchip.com>
 Date: Wed, 26 Sep 2018 14:58:48 +0200
 Subject: [PATCH] tty/serial: atmel: add ISO7816 support
@@ -17,7 +17,7 @@ Acked-by: Richard Genoud <richard.genoud@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel_serial.c
-index 267d4d1de3f8..05147fe24343 100644
+index bfdd5ad4116f..30938cc15aca 100644
 --- a/drivers/tty/serial/atmel_serial.c
 +++ b/drivers/tty/serial/atmel_serial.c
 @@ -34,6 +34,7 @@
@@ -48,7 +48,7 @@ index 267d4d1de3f8..05147fe24343 100644
  #ifdef CONFIG_PM
  	struct {
  		u32		cr;
-@@ -361,6 +368,127 @@ static int atmel_config_rs485(struct uart_port *port,
+@@ -362,6 +369,127 @@ static int atmel_config_rs485(struct uart_port *port,
  	return 0;
  }
  
@@ -176,7 +176,7 @@ index 267d4d1de3f8..05147fe24343 100644
  /*
   * Return TIOCSER_TEMT when transmitter FIFO and Shift register is empty.
   */
-@@ -480,8 +608,9 @@ static void atmel_stop_tx(struct uart_port *port)
+@@ -481,8 +609,9 @@ static void atmel_stop_tx(struct uart_port *port)
  	/* Disable interrupts */
  	atmel_uart_writel(port, ATMEL_US_IDR, atmel_port->tx_done_mask);
  
@@ -188,7 +188,7 @@ index 267d4d1de3f8..05147fe24343 100644
  		atmel_start_rx(port);
  }
  
-@@ -499,8 +628,9 @@ static void atmel_start_tx(struct uart_port *port)
+@@ -500,8 +629,9 @@ static void atmel_start_tx(struct uart_port *port)
  		return;
  
  	if (atmel_use_pdc_tx(port) || atmel_use_dma_tx(port))
@@ -200,7 +200,7 @@ index 267d4d1de3f8..05147fe24343 100644
  			atmel_stop_rx(port);
  
  	if (atmel_use_pdc_tx(port))
-@@ -798,8 +928,9 @@ static void atmel_complete_tx_dma(void *arg)
+@@ -799,8 +929,9 @@ static void atmel_complete_tx_dma(void *arg)
  	 */
  	if (!uart_circ_empty(xmit))
  		atmel_tasklet_schedule(atmel_port, &atmel_port->tasklet_tx);
@@ -212,7 +212,7 @@ index 267d4d1de3f8..05147fe24343 100644
  		/* DMA done, stop TX, start RX for RS485 */
  		atmel_start_rx(port);
  	}
-@@ -1282,6 +1413,9 @@ atmel_handle_status(struct uart_port *port, unsigned int pending,
+@@ -1285,6 +1416,9 @@ atmel_handle_status(struct uart_port *port, unsigned int pending,
  			wake_up_interruptible(&port->state->port.delta_msr_wait);
  		}
  	}
@@ -222,7 +222,7 @@ index 267d4d1de3f8..05147fe24343 100644
  }
  
  /*
-@@ -1374,8 +1508,9 @@ static void atmel_tx_pdc(struct uart_port *port)
+@@ -1377,8 +1511,9 @@ static void atmel_tx_pdc(struct uart_port *port)
  		atmel_uart_writel(port, ATMEL_US_IER,
  				  atmel_port->tx_done_mask);
  	} else {
@@ -234,7 +234,7 @@ index 267d4d1de3f8..05147fe24343 100644
  			/* DMA done, stop TX, start RX for RS485 */
  			atmel_start_rx(port);
  		}
-@@ -1727,6 +1862,22 @@ static void atmel_get_ip_name(struct uart_port *port)
+@@ -1730,6 +1865,22 @@ static void atmel_get_ip_name(struct uart_port *port)
  		atmel_port->has_frac_baudrate = true;
  		atmel_port->has_hw_timer = true;
  		atmel_port->rtor = ATMEL_US_RTOR;
@@ -257,7 +257,7 @@ index 267d4d1de3f8..05147fe24343 100644
  	} else if (name == dbgu_uart) {
  		dev_dbg(port->dev, "Dbgu or uart without hw timer\n");
  	} else {
-@@ -2100,6 +2251,17 @@ static void atmel_set_termios(struct uart_port *port, struct ktermios *termios,
+@@ -2103,6 +2254,17 @@ static void atmel_set_termios(struct uart_port *port, struct ktermios *termios,
  		atmel_uart_writel(port, ATMEL_US_TTGR,
  				  port->rs485.delay_rts_after_send);
  		mode |= ATMEL_US_USMODE_RS485;
@@ -275,7 +275,7 @@ index 267d4d1de3f8..05147fe24343 100644
  	} else if (termios->c_cflag & CRTSCTS) {
  		/* RS232 with hardware handshake (RTS/CTS) */
  		if (atmel_use_fifo(port) &&
-@@ -2176,7 +2338,8 @@ static void atmel_set_termios(struct uart_port *port, struct ktermios *termios,
+@@ -2179,7 +2341,8 @@ static void atmel_set_termios(struct uart_port *port, struct ktermios *termios,
  	}
  	quot = cd | fp << ATMEL_US_FP_OFFSET;
  
@@ -285,15 +285,15 @@ index 267d4d1de3f8..05147fe24343 100644
  	atmel_uart_writel(port, ATMEL_US_CR, ATMEL_US_RSTSTA | ATMEL_US_RSTRX);
  	atmel_uart_writel(port, ATMEL_US_CR, ATMEL_US_TXEN | ATMEL_US_RXEN);
  	atmel_port->tx_stopped = false;
-@@ -2357,6 +2520,7 @@ static int atmel_init_port(struct atmel_uart_port *atmel_port,
- 	port->mapbase		= mpdev->resource[0].start;
- 	port->irq		= mpdev->resource[1].start;
+@@ -2359,6 +2522,7 @@ static int atmel_init_port(struct atmel_uart_port *atmel_port,
+ 	port->mapbase	= pdev->resource[0].start;
+ 	port->irq	= pdev->resource[1].start;
  	port->rs485_config	= atmel_config_rs485;
 +	port->iso7816_config	= atmel_config_iso7816;
- 	port->membase		= NULL;
+ 	port->membase	= NULL;
  
  	memset(&atmel_port->rx_ring, 0, sizeof(atmel_port->rx_ring));
-@@ -2380,8 +2544,12 @@ static int atmel_init_port(struct atmel_uart_port *atmel_port,
+@@ -2382,8 +2546,12 @@ static int atmel_init_port(struct atmel_uart_port *atmel_port,
  		/* only enable clock when USART is in use */
  	}
  
