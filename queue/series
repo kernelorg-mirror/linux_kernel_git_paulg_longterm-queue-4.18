@@ -111,7 +111,6 @@ bcache-improve-sysfs_strtoul_clamp.patch
 genirq-Avoid-summation-loops-for-proc-stat.patch
 net-marvell-mvpp2-fix-stuck-in-band-SGMII-negotiatio.patch
 iw_cxgb4-fix-srqidx-leak-during-connection-abort.patch
-net-phy-consider-latched-link-down-status-in-polling.patch
 fbdev-fbmem-fix-memory-access-if-logo-is-bigger-than.patch
 cdrom-Fix-race-condition-in-cdrom_sysctl_register.patch
 drm-rcar-du-add-missing-of_node_put.patch
