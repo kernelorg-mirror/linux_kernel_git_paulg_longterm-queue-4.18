@@ -106,6 +106,7 @@ bcache-fix-input-overflow-to-cache-set-sysfs-file-io.patch
 bcache-fix-input-overflow-to-sequential_cutoff.patch
 bcache-fix-potential-div-zero-error-of-writeback_rat.patch
 bcache-fix-potential-div-zero-error-of-writeback_rat-2.patch
+bcache-fix-input-overflow-to-writeback_rate_minimum.patch
 bcache-improve-sysfs_strtoul_clamp.patch
 genirq-Avoid-summation-loops-for-proc-stat.patch
 net-marvell-mvpp2-fix-stuck-in-band-SGMII-negotiatio.patch
