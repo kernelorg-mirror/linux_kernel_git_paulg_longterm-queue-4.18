@@ -1,45 +1,47 @@
-From b275a987101f34f12b6cb63478bafb7e6fff3fd1 Mon Sep 17 00:00:00 2001
+From c3b75a2199cdbfc1c335155fe143d842604b1baa Mon Sep 17 00:00:00 2001
 From: Coly Li <colyli@suse.de>
-Date: Sat, 9 Feb 2019 12:53:06 +0800
+Date: Sat, 9 Feb 2019 12:53:05 +0800
 Subject: [PATCH] bcache: fix potential div-zero error of
- writeback_rate_p_term_inverse
+ writeback_rate_i_term_inverse
 
-commit 5b5fd3c94eef69dcfaa8648198e54c92e5687d6d upstream.
+commit c3b75a2199cdbfc1c335155fe143d842604b1baa upstream.
 
-Current code already uses d_strtoul_nonzero() to convert input string
-to an unsigned integer, to make sure writeback_rate_p_term_inverse
-won't be zero value. But overflow may happen when converting input
-string to an unsigned integer value by d_strtoul_nonzero(), then
-dc->writeback_rate_p_term_inverse can still be set to 0 even if the
-sysfs file input value is not zero, e.g. 4294967296 (a.k.a UINT_MAX+1).
+dc->writeback_rate_i_term_inverse can be set via sysfs interface. It is
+in type unsigned int, and convert from input string by d_strtoul(). The
+problem is d_strtoul() does not check valid range of the input, if
+4294967296 is written into sysfs file writeback_rate_i_term_inverse,
+an overflow of unsigned integer will happen and value 0 is set to
+dc->writeback_rate_i_term_inverse.
 
-If dc->writeback_rate_p_term_inverse is set to 0, it might cause a
-dev-zero error in following code from __update_writeback_rate(),
-	int64_t proportional_scaled =
-		div_s64(error, dc->writeback_rate_p_term_inverse);
+In writeback.c:__update_writeback_rate(), there are following lines of
+code,
+      integral_scaled = div_s64(dc->writeback_rate_integral,
+                      dc->writeback_rate_i_term_inverse);
+If dc->writeback_rate_i_term_inverse is set to 0 via sysfs interface,
+a div-zero error might be triggered in the above code.
 
-This patch replaces d_strtoul_nonzero() by sysfs_strtoul_clamp() and
-limit the value range in [1, UINT_MAX]. Then the unsigned integer
-overflow and dev-zero error can be avoided.
+Therefore we need to add a range limitation in the sysfs interface,
+this is what this patch does, use sysfs_stroul_clamp() to replace
+d_strtoul() and restrict the input range in [1, UINT_MAX].
 
 Signed-off-by: Coly Li <colyli@suse.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 
 diff --git a/drivers/md/bcache/sysfs.c b/drivers/md/bcache/sysfs.c
-index 86be1547d1b7..2cc9b2d0f78d 100644
+index e4519326594f..0fad46d3a8bd 100644
 --- a/drivers/md/bcache/sysfs.c
 +++ b/drivers/md/bcache/sysfs.c
-@@ -262,7 +262,9 @@ STORE(__cached_dev)
+@@ -302,7 +302,9 @@ STORE(__cached_dev)
+ 	sysfs_strtoul_clamp(writeback_rate_update_seconds,
  			    dc->writeback_rate_update_seconds,
  			    1, WRITEBACK_RATE_UPDATE_SECS_MAX);
- 	d_strtoul(writeback_rate_i_term_inverse);
--	d_strtoul_nonzero(writeback_rate_p_term_inverse);
-+	sysfs_strtoul_clamp(writeback_rate_p_term_inverse,
-+			    dc->writeback_rate_p_term_inverse,
+-	d_strtoul(writeback_rate_i_term_inverse);
++	sysfs_strtoul_clamp(writeback_rate_i_term_inverse,
++			    dc->writeback_rate_i_term_inverse,
 +			    1, UINT_MAX);
+ 	d_strtoul_nonzero(writeback_rate_p_term_inverse);
  	d_strtoul_nonzero(writeback_rate_minimum);
  
- 	sysfs_strtoul_clamp(io_error_limit, dc->error_limit, 0, INT_MAX);
 -- 
 2.7.4
 

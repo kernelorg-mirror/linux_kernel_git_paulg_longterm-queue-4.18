@@ -105,6 +105,7 @@ sched-topology-Fix-percpu-data-types-in-struct-sd_da.patch
 bcache-fix-input-overflow-to-cache-set-sysfs-file-io.patch
 bcache-fix-input-overflow-to-sequential_cutoff.patch
 bcache-fix-potential-div-zero-error-of-writeback_rat.patch
+bcache-fix-potential-div-zero-error-of-writeback_rat-2.patch
 bcache-improve-sysfs_strtoul_clamp.patch
 genirq-Avoid-summation-loops-for-proc-stat.patch
 net-marvell-mvpp2-fix-stuck-in-band-SGMII-negotiatio.patch
@@ -175,5 +176,4 @@ Input-soc_button_array-fix-mapping-of-the-5th-GPIO-i.patch
 drm-dp-mst-Configure-no_stop_bit-correctly-for-remot.patch
 net-stmmac-Avoid-one-more-sometimes-uninitialized-Cl.patch
 ACPI-video-Extend-chassis-type-detection-with-a-Lunc.patch
-bcache-fix-potential-div-zero-error-of-writeback_rat.patch
 kprobes-x86-Blacklist-non-attachable-interrupt-funct.patch
