@@ -6,6 +6,7 @@ tty-serial-atmel-add-ISO7816-support.patch
 tty-serial-atmel-Add-is_half_duplex-helper.patch
 tty-serial-atmel-RS485-HD-w-DMA-enable-RX-after-TX-i.patch
 tty-serial_core-add-ISO7816-infrastructure.patch
+perf-tools-beauty-ioctl-Support-new-ISO7816-commands.patch
 CIFS-fix-POSIX-lock-leak-and-invalid-ptr-deref.patch
 h8300-use-cc-cross-prefix-instead-of-hardcoding-h830.patch
 f2fs-fix-to-adapt-small-inline-xattr-space-in-__find.patch
