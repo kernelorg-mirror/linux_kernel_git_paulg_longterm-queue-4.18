@@ -17,6 +17,7 @@ net-mlx5-Avoid-panic-when-setting-vport-mac-getting-.patch
 gpio-gpio-omap-fix-level-interrupt-idling.patch
 include-linux-relay.h-fix-percpu-annotation-in-struc.patch
 sysctl-handle-overflow-for-file-max.patch
+kernel-sysctl.c-fix-out-of-bounds-access-when-settin.patch
 net-stmmac-Avoid-sometimes-uninitialized-Clang-warni.patch
 enic-fix-build-warning-without-CONFIG_CPUMASK_OFFSTA.patch
 libbpf-force-fixdep-compilation-at-the-start-of-the-.patch
