@@ -1,4 +1,4 @@
-From 6daae00243e622dd3feec7965bfe421ad6dd317e Mon Sep 17 00:00:00 2001
+From 34d46a7d4d38c9eb78f57f409088d80a76d4cf4c Mon Sep 17 00:00:00 2001
 From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Date: Sat, 12 Jan 2019 13:59:13 +0100
 Subject: [PATCH] pinctrl: meson: meson8b: add the eth_rxd2 and eth_rxd3 pins
@@ -39,9 +39,10 @@ Reviewed-by: Kevin Hilman <khilman@baylibre.com>
 Tested-by: Emiliano Ingrassia <ingrassia@epigenesys.com>
 Reviewed-by: Emiliano Ingrassia <ingrassia@epigenesys.com>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pinctrl/meson/pinctrl-meson8b.c b/drivers/pinctrl/meson/pinctrl-meson8b.c
-index c69ca95b1ad5..84938bd73ac2 100644
+index ead4beb5f55f..036124fd363c 100644
 --- a/drivers/pinctrl/meson/pinctrl-meson8b.c
 +++ b/drivers/pinctrl/meson/pinctrl-meson8b.c
 @@ -346,6 +346,8 @@ static const unsigned int eth_rx_dv_pins[]	= { DIF_1_P };
@@ -53,7 +54,7 @@ index c69ca95b1ad5..84938bd73ac2 100644
  static const unsigned int eth_tx_en_pins[]	= { DIF_3_P };
  static const unsigned int eth_ref_clk_pins[]	= { DIF_3_N };
  static const unsigned int eth_mdc_pins[]	= { DIF_4_P };
-@@ -599,6 +601,8 @@ static struct meson_pmx_group meson8b_cbus_groups[] = {
+@@ -571,6 +573,8 @@ static struct meson_pmx_group meson8b_cbus_groups[] = {
  	GROUP(eth_ref_clk,	6,	8),
  	GROUP(eth_mdc,		6,	9),
  	GROUP(eth_mdio_en,	6,	10),
@@ -62,7 +63,7 @@ index c69ca95b1ad5..84938bd73ac2 100644
  };
  
  static struct meson_pmx_group meson8b_aobus_groups[] = {
-@@ -748,7 +752,7 @@ static const char * const ethernet_groups[] = {
+@@ -720,7 +724,7 @@ static const char * const ethernet_groups[] = {
  	"eth_tx_clk", "eth_tx_en", "eth_txd1_0", "eth_txd1_1",
  	"eth_txd0_0", "eth_txd0_1", "eth_rx_clk", "eth_rx_dv",
  	"eth_rxd1", "eth_rxd0", "eth_mdio_en", "eth_mdc", "eth_ref_clk",

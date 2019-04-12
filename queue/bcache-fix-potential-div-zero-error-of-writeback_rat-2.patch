@@ -1,4 +1,4 @@
-From 5b5fd3c94eef69dcfaa8648198e54c92e5687d6d Mon Sep 17 00:00:00 2001
+From 1f8b38f0cc28a404d668e609352ca68d92094974 Mon Sep 17 00:00:00 2001
 From: Coly Li <colyli@suse.de>
 Date: Sat, 9 Feb 2019 12:53:06 +0800
 Subject: [PATCH] bcache: fix potential div-zero error of
@@ -24,12 +24,13 @@ overflow and dev-zero error can be avoided.
 
 Signed-off-by: Coly Li <colyli@suse.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/sysfs.c b/drivers/md/bcache/sysfs.c
-index 0fad46d3a8bd..c6677c93e368 100644
+index 2f46c639e3bb..e4b1d6a2d0ad 100644
 --- a/drivers/md/bcache/sysfs.c
 +++ b/drivers/md/bcache/sysfs.c
-@@ -305,7 +305,9 @@ STORE(__cached_dev)
+@@ -264,7 +264,9 @@ STORE(__cached_dev)
  	sysfs_strtoul_clamp(writeback_rate_i_term_inverse,
  			    dc->writeback_rate_i_term_inverse,
  			    1, UINT_MAX);

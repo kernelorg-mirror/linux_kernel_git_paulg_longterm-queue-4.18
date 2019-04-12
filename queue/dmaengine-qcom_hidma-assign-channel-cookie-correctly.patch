@@ -1,4 +1,4 @@
-From 546c0547555efca8ba8c120716c325435e29df1b Mon Sep 17 00:00:00 2001
+From e901b7ac5793dbfdf4d2f205766e60c1f4901f95 Mon Sep 17 00:00:00 2001
 From: Shunyong Yang <shunyong.yang@hxt-semitech.com>
 Date: Mon, 7 Jan 2019 09:34:02 +0800
 Subject: [PATCH] dmaengine: qcom_hidma: assign channel cookie correctly
@@ -38,9 +38,10 @@ Cc: Joey Zheng <yu.zheng@hxt-semitech.com>
 Reviewed-by: Sinan Kaya <okaya@kernel.org>
 Signed-off-by: Shunyong Yang <shunyong.yang@hxt-semitech.com>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/qcom/hidma.c b/drivers/dma/qcom/hidma.c
-index 9d639ed1955a..411f91fde734 100644
+index 43d4b00b8138..ea219bca116d 100644
 --- a/drivers/dma/qcom/hidma.c
 +++ b/drivers/dma/qcom/hidma.c
 @@ -138,24 +138,25 @@ static void hidma_process_completed(struct hidma_chan *mchan)

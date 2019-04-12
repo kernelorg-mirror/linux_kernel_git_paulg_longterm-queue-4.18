@@ -1,4 +1,4 @@
-From 8d20dcefe471763f23ad538369ec65b51993ffff Mon Sep 17 00:00:00 2001
+From adc5487979f969add66a627a219cd057feb03b41 Mon Sep 17 00:00:00 2001
 From: Ezequiel Garcia <ezequiel@collabora.com>
 Date: Fri, 8 Feb 2019 11:17:42 -0500
 Subject: [PATCH] media: mx2_emmaprp: Correct return type for mem2mem buffer
@@ -28,12 +28,13 @@ of a void pointer.
 Signed-off-by: Ezequiel Garcia <ezequiel@collabora.com>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/mx2_emmaprp.c b/drivers/media/platform/mx2_emmaprp.c
-index 27b078cf98e3..f60f499c596b 100644
+index 5a8eff60e95f..042dd29097cf 100644
 --- a/drivers/media/platform/mx2_emmaprp.c
 +++ b/drivers/media/platform/mx2_emmaprp.c
-@@ -274,7 +274,7 @@ static void emmaprp_device_run(void *priv)
+@@ -288,7 +288,7 @@ static void emmaprp_device_run(void *priv)
  {
  	struct emmaprp_ctx *ctx = priv;
  	struct emmaprp_q_data *s_q_data, *d_q_data;
@@ -42,7 +43,7 @@ index 27b078cf98e3..f60f499c596b 100644
  	struct emmaprp_dev *pcdev = ctx->dev;
  	unsigned int s_width, s_height;
  	unsigned int d_width, d_height;
-@@ -294,8 +294,8 @@ static void emmaprp_device_run(void *priv)
+@@ -308,8 +308,8 @@ static void emmaprp_device_run(void *priv)
  	d_height = d_q_data->height;
  	d_size = d_width * d_height;
  

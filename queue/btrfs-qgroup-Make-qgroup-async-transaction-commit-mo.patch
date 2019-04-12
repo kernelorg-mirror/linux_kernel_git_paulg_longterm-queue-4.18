@@ -1,4 +1,4 @@
-From f5fef4593653dfa2a865c485bb81415de51d5c99 Mon Sep 17 00:00:00 2001
+From ccff4db0e263097f2fe67e95f3215d6a6cb4200a Mon Sep 17 00:00:00 2001
 From: Qu Wenruo <wqu@suse.com>
 Date: Fri, 25 Jan 2019 07:55:27 +0800
 Subject: [PATCH] btrfs: qgroup: Make qgroup async transaction commit more
@@ -52,12 +52,13 @@ acceptable.
 
 Signed-off-by: Qu Wenruo <wqu@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-index e618ea9cdf7e..c1cd5558a646 100644
+index ee0f4b38feef..abaaefe54cd8 100644
 --- a/fs/btrfs/qgroup.c
 +++ b/fs/btrfs/qgroup.c
-@@ -2794,16 +2794,15 @@ out:
+@@ -2380,16 +2380,15 @@ int btrfs_qgroup_inherit(struct btrfs_trans_handle *trans,
  /*
   * Two limits to commit transaction in advance.
   *
@@ -78,7 +79,7 @@ index e618ea9cdf7e..c1cd5558a646 100644
  	u64 threshold;
  
  	if ((qg->lim_flags & BTRFS_QGROUP_LIMIT_MAX_RFER) &&
-@@ -2822,20 +2821,21 @@ static bool qgroup_check_limits(struct btrfs_fs_info *fs_info,
+@@ -2408,20 +2407,21 @@ static bool qgroup_check_limits(struct btrfs_fs_info *fs_info,
  	 */
  	if ((qg->lim_flags & (BTRFS_QGROUP_LIMIT_MAX_RFER |
  			      BTRFS_QGROUP_LIMIT_MAX_EXCL))) {

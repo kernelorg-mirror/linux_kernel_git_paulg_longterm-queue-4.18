@@ -1,4 +1,4 @@
-From 7346195e8643482968f547483e0d823ec1982fab Mon Sep 17 00:00:00 2001
+From 41ce6e7b227a89cdc7abba5404de29ba77b1327d Mon Sep 17 00:00:00 2001
 From: He Kuang <hekuang@huawei.com>
 Date: Tue, 19 Feb 2019 21:05:31 +0800
 Subject: [PATCH] perf report: Don't shadow inlined symbol with different addr
@@ -27,12 +27,13 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Fixes: aa441895f7b4 ("perf report: Compare symbol name for inlined frames when sorting")
 Link: http://lkml.kernel.org/r/20190219130531.15692-1-hekuang@huawei.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/sort.c b/tools/perf/util/sort.c
-index 2b6c1ccb878c..d2299e912e59 100644
+index fed2952ab45a..f65559a745bf 100644
 --- a/tools/perf/util/sort.c
 +++ b/tools/perf/util/sort.c
-@@ -231,8 +231,14 @@ static int64_t _sort__sym_cmp(struct symbol *sym_l, struct symbol *sym_r)
+@@ -229,8 +229,14 @@ static int64_t _sort__sym_cmp(struct symbol *sym_l, struct symbol *sym_r)
  	if (sym_l == sym_r)
  		return 0;
  
@@ -50,7 +51,7 @@ index 2b6c1ccb878c..d2299e912e59 100644
  	if (sym_l->start != sym_r->start)
  		return (int64_t)(sym_r->start - sym_l->start);
 diff --git a/tools/perf/util/srcline.c b/tools/perf/util/srcline.c
-index 00f215580b5a..10ca1533937e 100644
+index e767c4a9d4d2..af3f9b9f1e8b 100644
 --- a/tools/perf/util/srcline.c
 +++ b/tools/perf/util/srcline.c
 @@ -104,7 +104,7 @@ static struct symbol *new_inline_sym(struct dso *dso,

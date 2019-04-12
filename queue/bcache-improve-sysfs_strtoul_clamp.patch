@@ -1,4 +1,4 @@
-From 596b5a5dd1bc2fa019fdaaae522ef331deef927f Mon Sep 17 00:00:00 2001
+From 80573bfbbe4be875547b6d0fc55d0f70271c2dca Mon Sep 17 00:00:00 2001
 From: Coly Li <colyli@suse.de>
 Date: Sat, 9 Feb 2019 12:52:59 +0800
 Subject: [PATCH] bcache: improve sysfs_strtoul_clamp()
@@ -30,9 +30,10 @@ unsigned int too.
 
 Signed-off-by: Coly Li <colyli@suse.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/sysfs.h b/drivers/md/bcache/sysfs.h
-index 3fe82425859c..0ad2715a884e 100644
+index b54fe9602529..e6e258f897ca 100644
 --- a/drivers/md/bcache/sysfs.h
 +++ b/drivers/md/bcache/sysfs.h
 @@ -81,9 +81,16 @@ do {									\

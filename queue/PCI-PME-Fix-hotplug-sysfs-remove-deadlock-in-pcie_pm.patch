@@ -1,4 +1,4 @@
-From 95c80bc6952b6a5badc7b702d23e5bf14d251e7c Mon Sep 17 00:00:00 2001
+From cd762413b1a2f8253433bd9e6a04efd2e4c91042 Mon Sep 17 00:00:00 2001
 From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 Date: Thu, 28 Feb 2019 13:56:27 -0600
 Subject: [PATCH] PCI/PME: Fix hotplug/sysfs remove deadlock in
@@ -86,9 +86,10 @@ Reported-by: Dongdong Liu <liudongdong3@huawei.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 [bhelgaas: add URL and deadlock details from Dongdong]
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/pcie/pme.c b/drivers/pci/pcie/pme.c
-index 1a8b85051b1b..efa5b552914b 100644
+index 3ed67676ea2a..e85c5a8206c4 100644
 --- a/drivers/pci/pcie/pme.c
 +++ b/drivers/pci/pcie/pme.c
 @@ -363,6 +363,16 @@ static bool pcie_pme_check_wakeup(struct pci_bus *bus)

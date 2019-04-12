@@ -1,4 +1,4 @@
-From f3040983132bf3477acd45d2452a906e67c2fec9 Mon Sep 17 00:00:00 2001
+From c2eb9efbff29654b9577643efad2b08f91a29b37 Mon Sep 17 00:00:00 2001
 From: Razvan Stefanescu <razvan.stefanescu@microchip.com>
 Date: Tue, 19 Mar 2019 15:20:34 +0200
 Subject: [PATCH] tty/serial: atmel: Add is_half_duplex helper
@@ -13,12 +13,13 @@ Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Razvan Stefanescu <razvan.stefanescu@microchip.com>
 Acked-by: Richard Genoud <richard.genoud@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel_serial.c
-index 41b728d223d1..55ca3416113f 100644
+index 30938cc15aca..ee8d35277370 100644
 --- a/drivers/tty/serial/atmel_serial.c
 +++ b/drivers/tty/serial/atmel_serial.c
-@@ -231,6 +231,13 @@ static inline void atmel_uart_write_char(struct uart_port *port, u8 value)
+@@ -232,6 +232,13 @@ static inline void atmel_uart_write_char(struct uart_port *port, u8 value)
  	__raw_writeb(value, port->membase + ATMEL_US_THR);
  }
  
@@ -32,7 +33,7 @@ index 41b728d223d1..55ca3416113f 100644
  #ifdef CONFIG_SERIAL_ATMEL_PDC
  static bool atmel_use_pdc_rx(struct uart_port *port)
  {
-@@ -608,10 +615,9 @@ static void atmel_stop_tx(struct uart_port *port)
+@@ -609,10 +616,9 @@ static void atmel_stop_tx(struct uart_port *port)
  	/* Disable interrupts */
  	atmel_uart_writel(port, ATMEL_US_IDR, atmel_port->tx_done_mask);
  
@@ -45,7 +46,7 @@ index 41b728d223d1..55ca3416113f 100644
  }
  
  /*
-@@ -628,9 +634,7 @@ static void atmel_start_tx(struct uart_port *port)
+@@ -629,9 +635,7 @@ static void atmel_start_tx(struct uart_port *port)
  		return;
  
  	if (atmel_use_pdc_tx(port) || atmel_use_dma_tx(port))
@@ -56,7 +57,7 @@ index 41b728d223d1..55ca3416113f 100644
  			atmel_stop_rx(port);
  
  	if (atmel_use_pdc_tx(port))
-@@ -928,9 +932,7 @@ static void atmel_complete_tx_dma(void *arg)
+@@ -929,9 +933,7 @@ static void atmel_complete_tx_dma(void *arg)
  	 */
  	if (!uart_circ_empty(xmit))
  		atmel_tasklet_schedule(atmel_port, &atmel_port->tasklet_tx);
@@ -67,7 +68,7 @@ index 41b728d223d1..55ca3416113f 100644
  		/* DMA done, stop TX, start RX for RS485 */
  		atmel_start_rx(port);
  	}
-@@ -1512,9 +1514,7 @@ static void atmel_tx_pdc(struct uart_port *port)
+@@ -1511,9 +1513,7 @@ static void atmel_tx_pdc(struct uart_port *port)
  		atmel_uart_writel(port, ATMEL_US_IER,
  				  atmel_port->tx_done_mask);
  	} else {

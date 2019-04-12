@@ -1,4 +1,4 @@
-From 72cd4064fccaae15ab84d40d4be23667402df4ed Mon Sep 17 00:00:00 2001
+From df57707678c87d762399bee6273a97c67e46a918 Mon Sep 17 00:00:00 2001
 From: Vladimir Murzin <vladimir.murzin@arm.com>
 Date: Fri, 25 Jan 2019 15:18:37 +0100
 Subject: [PATCH] ARM: 8830/1: NOMMU: Toggle only bits in EXC_RETURN we are
@@ -32,6 +32,7 @@ saved value is used instead of EXC_RET_THREADMODE_PROCESSSTACK.
 
 Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/v7m.h b/arch/arm/include/asm/v7m.h
 index 187ccf6496ad..2cb00d15831b 100644

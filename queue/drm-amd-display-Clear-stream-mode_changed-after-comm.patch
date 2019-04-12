@@ -1,4 +1,4 @@
-From 16f10d593963d618be21e94de456224c36b6b4a9 Mon Sep 17 00:00:00 2001
+From f0fd32684dc931683ed59f35e2f5f19f39032afe Mon Sep 17 00:00:00 2001
 From: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Date: Fri, 25 Jan 2019 15:23:09 -0500
 Subject: [PATCH] drm/amd/display: Clear stream->mode_changed after commit
@@ -29,6 +29,7 @@ Signed-off-by: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Reviewed-by: Leo Li <sunpeng.li@amd.com>
 Acked-by: Tony Cheng <Tony.Cheng@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/dc/core/dc.c b/drivers/gpu/drm/amd/display/dc/core/dc.c
 index a6348bbb6fc7..ad4d3df75e92 100644

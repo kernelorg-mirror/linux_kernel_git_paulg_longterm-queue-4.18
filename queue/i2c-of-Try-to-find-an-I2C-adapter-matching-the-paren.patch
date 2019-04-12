@@ -1,4 +1,4 @@
-From e814e688413aabd7b0d75e2a8ed1caa472951dec Mon Sep 17 00:00:00 2001
+From e1f01620e8b58721b62ba2b89f1dc7d8ab8c66a8 Mon Sep 17 00:00:00 2001
 From: Thierry Reding <treding@nvidia.com>
 Date: Fri, 25 Jan 2019 14:11:42 +0100
 Subject: [PATCH] i2c: of: Try to find an I2C adapter matching the parent
@@ -21,6 +21,7 @@ Fixes: 17ab7806de0c ("drm: don't link DP aux i2c adapter to the hardware device 
 Signed-off-by: Thierry Reding <treding@nvidia.com>
 Tested-by: Tristan Bastian <tristan-c.bastian@gmx.de>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/i2c-core-of.c b/drivers/i2c/i2c-core-of.c
 index 6cb7ad608bcd..0f01cdba9d2c 100644

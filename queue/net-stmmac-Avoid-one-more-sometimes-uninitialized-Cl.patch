@@ -1,4 +1,4 @@
-From 1f5d861f7fefa971b2c6e766f77932c86419a319 Mon Sep 17 00:00:00 2001
+From 1dca461e8c676be06563bab3a0a1168cd99776c3 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Thu, 7 Mar 2019 21:02:39 -0700
 Subject: [PATCH] net: stmmac: Avoid one more sometimes uninitialized Clang
@@ -29,12 +29,13 @@ Suggested-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-index 2293e21f789f..cc60b3fb0892 100644
+index 0cb0e39a2be9..17eb00547bed 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-@@ -105,7 +105,7 @@ static int stmmac_get_time(struct ptp_clock_info *ptp, struct timespec64 *ts)
+@@ -103,7 +103,7 @@ static int stmmac_get_time(struct ptp_clock_info *ptp, struct timespec64 *ts)
  	struct stmmac_priv *priv =
  	    container_of(ptp, struct stmmac_priv, ptp_clock_ops);
  	unsigned long flags;

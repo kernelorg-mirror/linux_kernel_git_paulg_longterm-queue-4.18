@@ -1,4 +1,4 @@
-From 3219cae608e041409a4944005fedc24a27474036 Mon Sep 17 00:00:00 2001
+From 9df6eac6586d63d71450ba98b721924d87ba002f Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Thu, 21 Feb 2019 17:09:31 +0100
 Subject: [PATCH] netfilter: conntrack: tcp: only close if RST matches exact
@@ -121,6 +121,7 @@ does not change until FIN is received.
 Cc: Jozsef Kadlecsik <kadlec@blackhole.kfki.hu>
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_conntrack_proto_tcp.c b/net/netfilter/nf_conntrack_proto_tcp.c
 index 1004fb5930de..c95850fa6620 100644

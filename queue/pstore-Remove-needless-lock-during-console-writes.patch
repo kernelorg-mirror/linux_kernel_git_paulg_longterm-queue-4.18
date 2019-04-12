@@ -1,4 +1,4 @@
-From b77fa617a2ff4d6beccad3d3d4b3a1f2d10368aa Mon Sep 17 00:00:00 2001
+From 2ec9d7782e43f44b2b97231c50bf10f39ee727a6 Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Thu, 1 Nov 2018 14:08:07 -0700
 Subject: [PATCH] pstore: Remove needless lock during console writes
@@ -11,12 +11,13 @@ any more, there is no reason to perform locking around it.
 Fixes: 70ad35db3321 ("pstore: Convert console write to use ->write_buf")
 Signed-off-by: Kees Cook <keescook@chromium.org>
 Reviewed-by: Joel Fernandes (Google) <joel@joelfernandes.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/pstore/platform.c b/fs/pstore/platform.c
-index 8b6028948cf3..a75756c48e10 100644
+index c238ab8ba31d..cc5400d82dd9 100644
 --- a/fs/pstore/platform.c
 +++ b/fs/pstore/platform.c
-@@ -462,31 +462,14 @@ static void pstore_unregister_kmsg(void)
+@@ -440,31 +440,14 @@ static void pstore_unregister_kmsg(void)
  #ifdef CONFIG_PSTORE_CONSOLE
  static void pstore_console_write(struct console *con, const char *s, unsigned c)
  {

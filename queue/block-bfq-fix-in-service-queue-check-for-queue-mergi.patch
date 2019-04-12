@@ -1,4 +1,4 @@
-From 058fdecc6de7cdecbf4c59b851e80eb2d6c5295f Mon Sep 17 00:00:00 2001
+From 897bc1c06ab4b2be976a93c43d6d8402c3d7ccb1 Mon Sep 17 00:00:00 2001
 From: Paolo Valente <paolo.valente@linaro.org>
 Date: Tue, 29 Jan 2019 12:06:38 +0100
 Subject: [PATCH] block, bfq: fix in-service-queue check for queue merging
@@ -31,12 +31,13 @@ using this new field to correctly check case (b).
 
 Signed-off-by: Paolo Valente <paolo.valente@linaro.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/bfq-iosched.c b/block/bfq-iosched.c
-index 06268449d2ca..4c592496a16a 100644
+index 495b9ddb3355..c589550ce072 100644
 --- a/block/bfq-iosched.c
 +++ b/block/bfq-iosched.c
-@@ -2251,7 +2251,8 @@ bfq_setup_cooperator(struct bfq_data *bfqd, struct bfq_queue *bfqq,
+@@ -2160,7 +2160,8 @@ bfq_setup_cooperator(struct bfq_data *bfqd, struct bfq_queue *bfqq,
  
  	if (in_service_bfqq && in_service_bfqq != bfqq &&
  	    likely(in_service_bfqq != &bfqd->oom_bfqq) &&
@@ -46,7 +47,7 @@ index 06268449d2ca..4c592496a16a 100644
  	    bfqq->entity.parent == in_service_bfqq->entity.parent &&
  	    bfq_may_be_close_cooperator(bfqq, in_service_bfqq)) {
  		new_bfqq = bfq_setup_merge(bfqq, in_service_bfqq);
-@@ -2791,6 +2792,8 @@ update_rate_and_reset:
+@@ -2700,6 +2701,8 @@ static void bfq_update_peak_rate(struct bfq_data *bfqd, struct request *rq)
  	bfq_update_rate_reset(bfqd, rq);
  update_last_values:
  	bfqd->last_position = blk_rq_pos(rq) + blk_rq_sectors(rq);
@@ -56,10 +57,10 @@ index 06268449d2ca..4c592496a16a 100644
  }
  
 diff --git a/block/bfq-iosched.h b/block/bfq-iosched.h
-index 30be669be465..062e1c4787f4 100644
+index 0f712e03b035..df1a011ec58f 100644
 --- a/block/bfq-iosched.h
 +++ b/block/bfq-iosched.h
-@@ -538,6 +538,9 @@ struct bfq_data {
+@@ -469,6 +469,9 @@ struct bfq_data {
  	/* on-disk position of the last served request */
  	sector_t last_position;
  

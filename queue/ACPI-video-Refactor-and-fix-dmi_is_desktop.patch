@@ -1,4 +1,4 @@
-From cecf3e3e0803462335e25d083345682518097334 Mon Sep 17 00:00:00 2001
+From 72b5e74f26535cf66cd1c6eeb96a09c2df3fea2c Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Mon, 7 Jan 2019 17:08:20 +0100
 Subject: [PATCH] ACPI / video: Refactor and fix dmi_is_desktop()
@@ -23,6 +23,7 @@ Fixes: 53fa1f6e8a59 ("ACPI / video: Only default only_lcd to true ...")
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 [ rjw: Drop redundant return statements ]
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/acpi_video.c b/drivers/acpi/acpi_video.c
 index f0b52266b3ac..1ab1460c4a4e 100644

@@ -1,4 +1,4 @@
-From f01a7beb6791f1c419424c1a6958b7d0a289c974 Mon Sep 17 00:00:00 2001
+From 004713ea5b9084d3bcaa3c3f9b15ca7a310861a3 Mon Sep 17 00:00:00 2001
 From: Axel Lin <axel.lin@ingics.com>
 Date: Thu, 10 Jan 2019 17:26:16 +0800
 Subject: [PATCH] regulator: act8865: Fix act8600_sudcdc_voltage_ranges setting
@@ -22,6 +22,7 @@ Also fix off-by-one for ACT8600_SUDCDC_VOLTAGE_NUM.
 Fixes: df3a950e4e73 ("regulator: act8865: Add act8600 support")
 Signed-off-by: Axel Lin <axel.lin@ingics.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/regulator/act8865-regulator.c b/drivers/regulator/act8865-regulator.c
 index 21e20483bd91..e0239cf3f56d 100644

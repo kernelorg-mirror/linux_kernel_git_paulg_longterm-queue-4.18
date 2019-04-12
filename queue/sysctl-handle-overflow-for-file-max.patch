@@ -1,4 +1,4 @@
-From 32a5ad9c22852e6bd9e74bdec5934ef9d1480bc5 Mon Sep 17 00:00:00 2001
+From 7265145bf790df8c9bbf6de1a8c6974d2f4931dd Mon Sep 17 00:00:00 2001
 From: Christian Brauner <christian@brauner.io>
 Date: Thu, 7 Mar 2019 16:29:43 -0800
 Subject: [PATCH] sysctl: handle overflow for file-max
@@ -39,12 +39,13 @@ Cc: Waiman Long <longman@redhat.com>
   Link: http://lkml.kernel.org/r/20190210203943.8227-3-christian@brauner.io
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sysctl.c b/kernel/sysctl.c
-index 1877ebe85c95..3fb1405f3f8c 100644
+index 5e857da2660e..fe20adf3b204 100644
 --- a/kernel/sysctl.c
 +++ b/kernel/sysctl.c
-@@ -129,6 +129,7 @@ static int __maybe_unused one = 1;
+@@ -126,6 +126,7 @@ static int __maybe_unused one = 1;
  static int __maybe_unused two = 2;
  static int __maybe_unused four = 4;
  static unsigned long one_ul = 1;
@@ -52,7 +53,7 @@ index 1877ebe85c95..3fb1405f3f8c 100644
  static int one_hundred = 100;
  static int one_thousand = 1000;
  #ifdef CONFIG_PRINTK
-@@ -1749,6 +1750,8 @@ static struct ctl_table fs_table[] = {
+@@ -1692,6 +1693,8 @@ static struct ctl_table fs_table[] = {
  		.maxlen		= sizeof(files_stat.max_files),
  		.mode		= 0644,
  		.proc_handler	= proc_doulongvec_minmax,

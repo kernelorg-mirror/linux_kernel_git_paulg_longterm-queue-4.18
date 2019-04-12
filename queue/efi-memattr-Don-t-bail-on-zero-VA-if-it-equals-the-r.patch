@@ -1,4 +1,4 @@
-From 5de0fef0230f3c8d75cff450a71740a7bf2db866 Mon Sep 17 00:00:00 2001
+From 1907672eaa8c4d67b058dcb04242d6c1909fb705 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Sat, 2 Feb 2019 10:41:12 +0100
 Subject: [PATCH] efi/memattr: Don't bail on zero VA if it equals the region's
@@ -46,6 +46,7 @@ Cc: linux-efi@vger.kernel.org
 Fixes: 10f0d2f577053 ("efi: Implement generic support for the Memory ...")
 Link: http://lkml.kernel.org/r/20190202094119.13230-4-ard.biesheuvel@linaro.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/firmware/efi/memattr.c b/drivers/firmware/efi/memattr.c
 index 8986757eafaf..aac972b056d9 100644

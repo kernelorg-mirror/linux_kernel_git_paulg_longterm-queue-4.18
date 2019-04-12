@@ -1,4 +1,4 @@
-From ac92985864e187a1735502f6a02f54eaa655b2aa Mon Sep 17 00:00:00 2001
+From 265b7aea63ce7cd0b438e1a02d4dfba10da9b648 Mon Sep 17 00:00:00 2001
 From: Sheng Yong <shengyong1@huawei.com>
 Date: Tue, 15 Jan 2019 20:02:15 +0000
 Subject: [PATCH] f2fs: UBSAN: set boolean value iostat_enable correctly
@@ -38,12 +38,13 @@ So, if iostat_enable is enabled, set its value as true.
 Signed-off-by: Sheng Yong <shengyong1@huawei.com>
 Reviewed-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/sysfs.c b/fs/f2fs/sysfs.c
-index 02d4012a9183..5b83e1d66cb3 100644
+index 53b035da8715..621c7d9e2db8 100644
 --- a/fs/f2fs/sysfs.c
 +++ b/fs/f2fs/sysfs.c
-@@ -280,10 +280,16 @@ out:
+@@ -273,10 +273,16 @@ static ssize_t __sbi_store(struct f2fs_attr *a,
  		return count;
  	}
  

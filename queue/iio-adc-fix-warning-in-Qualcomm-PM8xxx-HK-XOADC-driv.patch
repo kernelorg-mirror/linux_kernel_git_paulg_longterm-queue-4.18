@@ -1,4 +1,4 @@
-From e0f0ae838a25464179d37f355d763f9ec139fc15 Mon Sep 17 00:00:00 2001
+From 54240f4cb0216b3c7ce9c37c710f1d45082beb56 Mon Sep 17 00:00:00 2001
 From: Linus Torvalds <torvalds@linux-foundation.org>
 Date: Wed, 6 Mar 2019 15:41:29 -0800
 Subject: [PATCH] iio: adc: fix warning in Qualcomm PM8xxx HK/XOADC driver
@@ -43,9 +43,10 @@ Cc: Hartmut Knaack <knaack.h@gmx.de>
 Cc: Lars-Peter Clausen <lars@metafoo.de>
 Cc: Peter Meerwald-Stadler <pmeerw@pmeerw.net>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/adc/qcom-pm8xxx-xoadc.c b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-index c30c002f1fef..4735f8a1ca9d 100644
+index b093ecddf1a8..54db848f0bcd 100644
 --- a/drivers/iio/adc/qcom-pm8xxx-xoadc.c
 +++ b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
 @@ -423,18 +423,14 @@ static irqreturn_t pm8xxx_eoc_irq(int irq, void *d)

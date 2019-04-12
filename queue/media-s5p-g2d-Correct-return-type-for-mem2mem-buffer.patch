@@ -1,4 +1,4 @@
-From 30fa627b32230737bc3f678067e2adfecf956987 Mon Sep 17 00:00:00 2001
+From 08334ec902bfff15d490b436877d57cc3371ce04 Mon Sep 17 00:00:00 2001
 From: Ezequiel Garcia <ezequiel@collabora.com>
 Date: Fri, 8 Feb 2019 11:17:44 -0500
 Subject: [PATCH] media: s5p-g2d: Correct return type for mem2mem buffer
@@ -28,12 +28,13 @@ of a void pointer.
 Signed-off-by: Ezequiel Garcia <ezequiel@collabora.com>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/s5p-g2d/g2d.c b/drivers/media/platform/s5p-g2d/g2d.c
-index 57ab1d1085d1..971c47165010 100644
+index 66aa8cf1d048..770100d40372 100644
 --- a/drivers/media/platform/s5p-g2d/g2d.c
 +++ b/drivers/media/platform/s5p-g2d/g2d.c
-@@ -513,7 +513,7 @@ static void device_run(void *prv)
+@@ -498,7 +498,7 @@ static void device_run(void *prv)
  {
  	struct g2d_ctx *ctx = prv;
  	struct g2d_dev *dev = ctx->dev;
@@ -42,7 +43,7 @@ index 57ab1d1085d1..971c47165010 100644
  	unsigned long flags;
  	u32 cmd = 0;
  
-@@ -528,10 +528,10 @@ static void device_run(void *prv)
+@@ -513,10 +513,10 @@ static void device_run(void *prv)
  	spin_lock_irqsave(&dev->ctrl_lock, flags);
  
  	g2d_set_src_size(dev, &ctx->in);

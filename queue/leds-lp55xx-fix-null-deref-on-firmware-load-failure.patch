@@ -1,4 +1,4 @@
-From 5ddb0869bfc1bca6cfc592c74c64a026f936638c Mon Sep 17 00:00:00 2001
+From 093af913939de6e926bdc3328e86f4b08c332e69 Mon Sep 17 00:00:00 2001
 From: Michal Kazior <michal@plume.com>
 Date: Mon, 11 Feb 2019 10:29:27 +0100
 Subject: [PATCH] leds: lp55xx: fix null deref on firmware load failure
@@ -24,6 +24,7 @@ pointer.
 Fixes: 10c06d178df11 ("leds-lp55xx: support firmware interface")
 Signed-off-by: Michal Kazior <michal@plume.com>
 Signed-off-by: Jacek Anaszewski <jacek.anaszewski@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/leds/leds-lp55xx-common.c b/drivers/leds/leds-lp55xx-common.c
 index 3d79a6380761..723f2f17497a 100644

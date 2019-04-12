@@ -1,4 +1,4 @@
-From 2e25644e8da4ed3a27e7b8315aaae74660be72dc Mon Sep 17 00:00:00 2001
+From 3ed996b95ebc8bffa9bdac3df6ce89081a5d35c9 Mon Sep 17 00:00:00 2001
 From: Vlastimil Babka <vbabka@suse.cz>
 Date: Tue, 5 Mar 2019 15:46:50 -0800
 Subject: [PATCH] mm, mempolicy: fix uninit memory access
@@ -72,9 +72,10 @@ Cc: Yisheng Xie <xieyisheng1@huawei.com>
 Cc: zhong jiang <zhongjiang@huawei.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 76e7e4bc3335..af171ccb56a2 100644
+index af3a48961905..363a1c90da4c 100644
 --- a/mm/mempolicy.c
 +++ b/mm/mempolicy.c
 @@ -350,7 +350,7 @@ static void mpol_rebind_policy(struct mempolicy *pol, const nodemask_t *newmask)

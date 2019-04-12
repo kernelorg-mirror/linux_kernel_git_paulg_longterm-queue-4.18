@@ -1,4 +1,4 @@
-From e4c275f77624961b56cce397814d9d770a45ac59 Mon Sep 17 00:00:00 2001
+From 0cb1fe976c3f03dacd0069b6d30e6753ef27f4a0 Mon Sep 17 00:00:00 2001
 From: Vadim Pasternak <vadimp@mellanox.com>
 Date: Sun, 17 Feb 2019 18:15:30 +0000
 Subject: [PATCH] platform/mellanox: mlxreg-hotplug: Fix KASAN warning
@@ -133,12 +133,13 @@ The fix changes variable "asserted" to "unsigned long".
 Fixes: 1f976f6978bf ("platform/x86: Move Mellanox platform hotplug driver to platform/mellanox")
 Signed-off-by: Vadim Pasternak <vadimp@mellanox.com>
 Signed-off-by: Darren Hart (VMware) <dvhart@infradead.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/mellanox/mlxreg-hotplug.c b/drivers/platform/mellanox/mlxreg-hotplug.c
-index 52314a1ffaaf..687ce6817d0d 100644
+index ac97aa020db3..ff15c5ecfc95 100644
 --- a/drivers/platform/mellanox/mlxreg-hotplug.c
 +++ b/drivers/platform/mellanox/mlxreg-hotplug.c
-@@ -248,7 +248,8 @@ mlxreg_hotplug_work_helper(struct mlxreg_hotplug_priv_data *priv,
+@@ -241,7 +241,8 @@ mlxreg_hotplug_work_helper(struct mlxreg_hotplug_priv_data *priv,
  			   struct mlxreg_core_item *item)
  {
  	struct mlxreg_core_data *data;
@@ -148,7 +149,7 @@ index 52314a1ffaaf..687ce6817d0d 100644
  	int ret;
  
  	/*
-@@ -281,7 +282,7 @@ mlxreg_hotplug_work_helper(struct mlxreg_hotplug_priv_data *priv,
+@@ -274,7 +275,7 @@ mlxreg_hotplug_work_helper(struct mlxreg_hotplug_priv_data *priv,
  	asserted = item->cache ^ regval;
  	item->cache = regval;
  

@@ -1,4 +1,4 @@
-From d778015ac95bc036af73342c878ab19250e01fe1 Mon Sep 17 00:00:00 2001
+From 4a2b8400d308ebdb8e166aa0fe3959f38cea7d7f Mon Sep 17 00:00:00 2001
 From: Qian Cai <cai@lca.pw>
 Date: Tue, 5 Mar 2019 15:50:11 -0800
 Subject: [PATCH] mm/sparse: fix a bad comparison
@@ -40,12 +40,13 @@ Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Dave Hansen <dave.hansen@linux.intel.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/sparse.c b/mm/sparse.c
-index 7ea5dc6c6b19..77a0554fa5bd 100644
+index f13f2723950a..91251bcb769c 100644
 --- a/mm/sparse.c
 +++ b/mm/sparse.c
-@@ -197,7 +197,7 @@ static inline int next_present_section_nr(int section_nr)
+@@ -196,7 +196,7 @@ static inline int next_present_section_nr(int section_nr)
  }
  #define for_each_present_section_nr(start, section_nr)		\
  	for (section_nr = next_present_section_nr(start-1);	\

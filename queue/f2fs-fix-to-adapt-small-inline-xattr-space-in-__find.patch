@@ -1,4 +1,4 @@
-From 2c28aba8b2e2a51749fa66e01b68e1cd5b53e022 Mon Sep 17 00:00:00 2001
+From 5c4129efb2d063c4bf78a6506792ecd8296766f9 Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Tue, 5 Mar 2019 19:32:26 +0800
 Subject: [PATCH] f2fs: fix to adapt small inline xattr space in
@@ -26,12 +26,13 @@ This patch adds condition to check such case to avoid this issue.
 
 Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/xattr.c b/fs/f2fs/xattr.c
-index ca47224d78ab..848a785abe25 100644
+index a44d286e8c5b..ffef7eed503d 100644
 --- a/fs/f2fs/xattr.c
 +++ b/fs/f2fs/xattr.c
-@@ -224,11 +224,11 @@ static struct f2fs_xattr_entry *__find_inline_xattr(struct inode *inode,
+@@ -223,11 +223,11 @@ static struct f2fs_xattr_entry *__find_inline_xattr(struct inode *inode,
  {
  	struct f2fs_xattr_entry *entry;
  	unsigned int inline_size = inline_xattr_size(inode);
@@ -46,7 +47,7 @@ index ca47224d78ab..848a785abe25 100644
  			*last_addr = entry;
  			return NULL;
  		}
-@@ -239,6 +239,13 @@ static struct f2fs_xattr_entry *__find_inline_xattr(struct inode *inode,
+@@ -238,6 +238,13 @@ static struct f2fs_xattr_entry *__find_inline_xattr(struct inode *inode,
  		if (!memcmp(entry->e_name, name, len))
  			break;
  	}

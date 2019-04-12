@@ -1,4 +1,4 @@
-From bcf3b67d16a4c8ffae0aa79de5853435e683945c Mon Sep 17 00:00:00 2001
+From 3b6794a16f54f7233d5bb47dd64d1929827e5c5a Mon Sep 17 00:00:00 2001
 From: Jason Yan <yanaijie@huawei.com>
 Date: Fri, 15 Feb 2019 19:50:27 +0800
 Subject: [PATCH] scsi: megaraid_sas: return error when create DMA pool failed
@@ -57,12 +57,13 @@ Internal error: Oops: 96000005 [#1] SMP
 Signed-off-by: Jason Yan <yanaijie@huawei.com>
 Acked-by: Sumit Saxena <sumit.saxena@broadcom.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/megaraid/megaraid_sas_base.c
-index ed730d054052..8a2ee4cf26b0 100644
+index 2d6f6414a2a2..f78738065248 100644
 --- a/drivers/scsi/megaraid/megaraid_sas_base.c
 +++ b/drivers/scsi/megaraid/megaraid_sas_base.c
-@@ -4188,6 +4188,7 @@ int megasas_alloc_cmds(struct megasas_instance *instance)
+@@ -4139,6 +4139,7 @@ int megasas_alloc_cmds(struct megasas_instance *instance)
  	if (megasas_create_frame_pool(instance)) {
  		dev_printk(KERN_DEBUG, &instance->pdev->dev, "Error creating frame DMA pool\n");
  		megasas_free_cmds(instance);

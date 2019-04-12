@@ -1,4 +1,4 @@
-From c546951d9c9300065bad253ecdf1ac59ce9d06c8 Mon Sep 17 00:00:00 2001
+From 7a65287eb024b3f739c548594d78071a5e74568f Mon Sep 17 00:00:00 2001
 From: Andrea Parri <andrea.parri@amarulasolutions.com>
 Date: Mon, 21 Jan 2019 16:52:40 +0100
 Subject: [PATCH] sched/core: Use READ_ONCE()/WRITE_ONCE() in
@@ -33,9 +33,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Will Deacon <will.deacon@arm.com>
 Link: https://lkml.kernel.org/r/20190121155240.27173-1-andrea.parri@amarulasolutions.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 351c0fe64c85..4112639c2a85 100644
+index 419088d5dd8c..ce5f64cbaae5 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
 @@ -1745,9 +1745,9 @@ static __always_inline bool need_resched(void)
@@ -51,10 +52,10 @@ index 351c0fe64c85..4112639c2a85 100644
  }
  
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 32e06704565e..ec1b67a195cc 100644
+index d5ce6821f824..167560c4d026 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -107,11 +107,12 @@ struct rq *task_rq_lock(struct task_struct *p, struct rq_flags *rf)
+@@ -113,11 +113,12 @@ struct rq *task_rq_lock(struct task_struct *p, struct rq_flags *rf)
  		 *					[L] ->on_rq
  		 *	RELEASE (rq->lock)
  		 *
@@ -70,7 +71,7 @@ index 32e06704565e..ec1b67a195cc 100644
  		 */
  		if (likely(rq == task_rq(p) && !task_on_rq_migrating(p))) {
  			rq_pin_lock(rq, rf);
-@@ -916,7 +917,7 @@ static struct rq *move_queued_task(struct rq *rq, struct rq_flags *rf,
+@@ -934,7 +935,7 @@ static struct rq *move_queued_task(struct rq *rq, struct rq_flags *rf,
  {
  	lockdep_assert_held(&rq->lock);
  
@@ -80,10 +81,10 @@ index 32e06704565e..ec1b67a195cc 100644
  	set_task_cpu(p, new_cpu);
  	rq_unlock(rq, rf);
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 99e2a7772d16..c688ef5012e5 100644
+index 2b40e7b19be4..2882d905c8a4 100644
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1479,9 +1479,9 @@ static inline void __set_task_cpu(struct task_struct *p, unsigned int cpu)
+@@ -1306,9 +1306,9 @@ static inline void __set_task_cpu(struct task_struct *p, unsigned int cpu)
  	 */
  	smp_wmb();
  #ifdef CONFIG_THREAD_INFO_IN_TASK
@@ -95,7 +96,7 @@ index 99e2a7772d16..c688ef5012e5 100644
  #endif
  	p->wake_cpu = cpu;
  #endif
-@@ -1582,7 +1582,7 @@ static inline int task_on_rq_queued(struct task_struct *p)
+@@ -1409,7 +1409,7 @@ static inline int task_on_rq_queued(struct task_struct *p)
  
  static inline int task_on_rq_migrating(struct task_struct *p)
  {

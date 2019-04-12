@@ -1,4 +1,4 @@
-From 34e022d8b780a03902d82fb3997ba7c7b1f40c81 Mon Sep 17 00:00:00 2001
+From 2a157ffcb2001a7986f8b56fc8b64331d38dfdef Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Fri, 22 Feb 2019 15:15:40 +0800
 Subject: [PATCH] mt76: fix a leaked reference by adding a missing of_node_put
@@ -28,6 +28,7 @@ Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-mediatek@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/mediatek/mt76/eeprom.c b/drivers/net/wireless/mediatek/mt76/eeprom.c
 index 530e5593765c..a1529920d877 100644

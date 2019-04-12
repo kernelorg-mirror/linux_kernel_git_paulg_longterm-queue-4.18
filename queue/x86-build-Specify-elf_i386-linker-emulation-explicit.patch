@@ -1,4 +1,4 @@
-From 927185c124d62a9a4d35878d7f6d432a166b74e3 Mon Sep 17 00:00:00 2001
+From b445aebb374b22bc95639e81e4f68d38208e4c20 Mon Sep 17 00:00:00 2001
 From: George Rimar <grimar@accesssoftek.com>
 Date: Fri, 11 Jan 2019 12:10:12 -0800
 Subject: [PATCH] x86/build: Specify elf_i386 linker emulation explicitly for
@@ -54,6 +54,7 @@ Cc: ndesaulniers@google.com
 Cc: ruiu@google.com
 Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/20190111201012.71210-1-trong@android.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/boot/Makefile b/arch/x86/boot/Makefile
 index 9b5adae9cc40..e2839b5c246c 100644

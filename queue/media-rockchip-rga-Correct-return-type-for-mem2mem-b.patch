@@ -1,4 +1,4 @@
-From da2d3a4e4adabc6ccfb100bc9abd58ee9cd6c4b7 Mon Sep 17 00:00:00 2001
+From 623d03990fb8bdd258b5feaab52a87e6a9957167 Mon Sep 17 00:00:00 2001
 From: Ezequiel Garcia <ezequiel@collabora.com>
 Date: Fri, 8 Feb 2019 11:17:43 -0500
 Subject: [PATCH] media: rockchip/rga: Correct return type for mem2mem buffer
@@ -28,12 +28,13 @@ of a void pointer.
 Signed-off-by: Ezequiel Garcia <ezequiel@collabora.com>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/rockchip/rga/rga.c b/drivers/media/platform/rockchip/rga/rga.c
-index 5c653287185f..b096227a9722 100644
+index d508a8ba6f89..b915b552d6fb 100644
 --- a/drivers/media/platform/rockchip/rga/rga.c
 +++ b/drivers/media/platform/rockchip/rga/rga.c
-@@ -43,7 +43,7 @@ static void device_run(void *prv)
+@@ -55,7 +55,7 @@ static void device_run(void *prv)
  {
  	struct rga_ctx *ctx = prv;
  	struct rockchip_rga *rga = ctx->rga;
@@ -42,7 +43,7 @@ index 5c653287185f..b096227a9722 100644
  	unsigned long flags;
  
  	spin_lock_irqsave(&rga->ctrl_lock, flags);
-@@ -53,8 +53,8 @@ static void device_run(void *prv)
+@@ -65,8 +65,8 @@ static void device_run(void *prv)
  	src = v4l2_m2m_next_src_buf(ctx->fh.m2m_ctx);
  	dst = v4l2_m2m_next_dst_buf(ctx->fh.m2m_ctx);
  

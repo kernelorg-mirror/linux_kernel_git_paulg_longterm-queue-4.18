@@ -1,4 +1,4 @@
-From 51bee5abeab2058ea5813c5615d6197a23dbf041 Mon Sep 17 00:00:00 2001
+From 000cda3fc047702bc0874eaba5c850ba8420c812 Mon Sep 17 00:00:00 2001
 From: Oleg Nesterov <oleg@redhat.com>
 Date: Mon, 28 Jan 2019 17:00:13 +0100
 Subject: [PATCH] cgroup/pids: turn cgroup_subsys->free() into
@@ -46,12 +46,13 @@ Reported-by: Herton R. Krzesinski <hkrzesin@redhat.com>
 Reported-by: Jan Stancek <jstancek@redhat.com>
 Signed-off-by: Oleg Nesterov <oleg@redhat.com>
 Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-index 8fcbae1b8db0..120d1d40704b 100644
+index 04da6a7c9d2d..c2ef1c58624a 100644
 --- a/include/linux/cgroup-defs.h
 +++ b/include/linux/cgroup-defs.h
-@@ -602,7 +602,7 @@ struct cgroup_subsys {
+@@ -594,7 +594,7 @@ struct cgroup_subsys {
  	void (*cancel_fork)(struct task_struct *task);
  	void (*fork)(struct task_struct *task);
  	void (*exit)(struct task_struct *task);
@@ -61,10 +62,10 @@ index 8fcbae1b8db0..120d1d40704b 100644
  
  	bool early_init:1;
 diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-index 9968332cceed..81f58b4a5418 100644
+index c9fdf6f57913..2fa307575dec 100644
 --- a/include/linux/cgroup.h
 +++ b/include/linux/cgroup.h
-@@ -121,6 +121,7 @@ extern int cgroup_can_fork(struct task_struct *p);
+@@ -119,6 +119,7 @@ extern int cgroup_can_fork(struct task_struct *p);
  extern void cgroup_cancel_fork(struct task_struct *p);
  extern void cgroup_post_fork(struct task_struct *p);
  void cgroup_exit(struct task_struct *p);
@@ -72,7 +73,7 @@ index 9968332cceed..81f58b4a5418 100644
  void cgroup_free(struct task_struct *p);
  
  int cgroup_init_early(void);
-@@ -697,6 +698,7 @@ static inline int cgroup_can_fork(struct task_struct *p) { return 0; }
+@@ -669,6 +670,7 @@ static inline int cgroup_can_fork(struct task_struct *p) { return 0; }
  static inline void cgroup_cancel_fork(struct task_struct *p) {}
  static inline void cgroup_post_fork(struct task_struct *p) {}
  static inline void cgroup_exit(struct task_struct *p) {}
@@ -81,10 +82,10 @@ index 9968332cceed..81f58b4a5418 100644
  
  static inline int cgroup_init_early(void) { return 0; }
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index f31bd61c9466..f4418371c83b 100644
+index 99ddac6d4c6b..7deb7a26aa76 100644
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -197,7 +197,7 @@ static u64 css_serial_nr_next = 1;
+@@ -192,7 +192,7 @@ static u64 css_serial_nr_next = 1;
   */
  static u16 have_fork_callback __read_mostly;
  static u16 have_exit_callback __read_mostly;
@@ -93,7 +94,7 @@ index f31bd61c9466..f4418371c83b 100644
  static u16 have_canfork_callback __read_mostly;
  
  /* cgroup namespace for init task */
-@@ -5313,7 +5313,7 @@ static void __init cgroup_init_subsys(struct cgroup_subsys *ss, bool early)
+@@ -5236,7 +5236,7 @@ static void __init cgroup_init_subsys(struct cgroup_subsys *ss, bool early)
  
  	have_fork_callback |= (bool)ss->fork << ss->id;
  	have_exit_callback |= (bool)ss->exit << ss->id;
@@ -102,7 +103,7 @@ index f31bd61c9466..f4418371c83b 100644
  	have_canfork_callback |= (bool)ss->can_fork << ss->id;
  
  	/* At system boot, before all subsystems have been
-@@ -5749,16 +5749,19 @@ void cgroup_exit(struct task_struct *tsk)
+@@ -5672,16 +5672,19 @@ void cgroup_exit(struct task_struct *tsk)
  	} while_each_subsys_mask();
  }
  
@@ -149,10 +150,10 @@ index 9829c67ebc0a..c9960baaa14f 100644
  	.dfl_cftypes	= pids_files,
  	.threaded	= true,
 diff --git a/kernel/exit.c b/kernel/exit.c
-index 3fb7be001964..c2b8443f30b4 100644
+index c2342a7eba37..5f0e1fb0f37c 100644
 --- a/kernel/exit.c
 +++ b/kernel/exit.c
-@@ -219,6 +219,7 @@ repeat:
+@@ -218,6 +218,7 @@ void release_task(struct task_struct *p)
  	}
  
  	write_unlock_irq(&tasklist_lock);

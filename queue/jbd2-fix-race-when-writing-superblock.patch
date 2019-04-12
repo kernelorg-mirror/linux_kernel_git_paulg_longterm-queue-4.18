@@ -1,4 +1,4 @@
-From 538bcaa6261b77e71d37f5596c33127c1a3ec3f7 Mon Sep 17 00:00:00 2001
+From c0c5cc81d2d9903fe04e88ab5542d55756d6c2c8 Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Thu, 14 Feb 2019 16:27:14 -0500
 Subject: [PATCH] jbd2: fix race when writing superblock
@@ -29,9 +29,10 @@ generic/475.
 Reported-by: zhangyi (F) <yi.zhang@huawei.com>
 Suggested-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-index 88d8f22d2cba..67ac91b53050 100644
+index 8ef6b6daaa7a..88f2a49338a1 100644
 --- a/fs/jbd2/journal.c
 +++ b/fs/jbd2/journal.c
 @@ -1356,6 +1356,10 @@ static int journal_reset(journal_t *journal)

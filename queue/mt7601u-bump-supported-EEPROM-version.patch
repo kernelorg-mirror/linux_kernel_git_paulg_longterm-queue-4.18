@@ -1,4 +1,4 @@
-From 3bd1505fed71d834f45e87b32ff07157fdda47e0 Mon Sep 17 00:00:00 2001
+From 90c8550690de6b55f01123bb9b7e962a4a537626 Mon Sep 17 00:00:00 2001
 From: Stanislaw Gruszka <sgruszka@redhat.com>
 Date: Tue, 22 Jan 2019 13:47:54 +0100
 Subject: [PATCH] mt7601u: bump supported EEPROM version
@@ -38,6 +38,7 @@ Reported-and-tested-by: Michael <ZeroBeat@gmx.de>
 Signed-off-by: Stanislaw Gruszka <sgruszka@redhat.com>
 Acked-by: Jakub Kicinski <kubakici@wp.pl>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/mediatek/mt7601u/eeprom.h b/drivers/net/wireless/mediatek/mt7601u/eeprom.h
 index 662d12703b69..57b503ae63f1 100644

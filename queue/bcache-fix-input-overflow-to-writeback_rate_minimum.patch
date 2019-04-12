@@ -1,4 +1,4 @@
-From dab71b2db98dcdd4657d151b01a7be88ce10f9d1 Mon Sep 17 00:00:00 2001
+From 8a5fed388e6df98473a7c00f5b83dfad1684a595 Mon Sep 17 00:00:00 2001
 From: Coly Li <colyli@suse.de>
 Date: Sat, 9 Feb 2019 12:53:07 +0800
 Subject: [PATCH] bcache: fix input overflow to writeback_rate_minimum
@@ -16,12 +16,13 @@ the overflow can be avoided.
 
 Signed-off-by: Coly Li <colyli@suse.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/sysfs.c b/drivers/md/bcache/sysfs.c
-index c6677c93e368..d292eb757ac4 100644
+index e4b1d6a2d0ad..c591347150d6 100644
 --- a/drivers/md/bcache/sysfs.c
 +++ b/drivers/md/bcache/sysfs.c
-@@ -308,7 +308,9 @@ STORE(__cached_dev)
+@@ -267,7 +267,9 @@ STORE(__cached_dev)
  	sysfs_strtoul_clamp(writeback_rate_p_term_inverse,
  			    dc->writeback_rate_p_term_inverse,
  			    1, UINT_MAX);

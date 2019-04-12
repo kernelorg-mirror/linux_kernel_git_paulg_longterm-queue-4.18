@@ -1,4 +1,4 @@
-From e7140639b1de65bba435a6bd772d134901141f86 Mon Sep 17 00:00:00 2001
+From 83227da1baf5f25207c5ab769898231e677dea27 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Mon, 25 Feb 2019 22:38:55 -0700
 Subject: [PATCH] powerpc/xmon: Fix opcode being uninitialized in
@@ -37,6 +37,7 @@ Fixes: 5b102782c7f4 ("powerpc/xmon: Enable disassembly files (compilation change
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/xmon/ppc-dis.c b/arch/powerpc/xmon/ppc-dis.c
 index 9deea5ee13f6..27f1e6415036 100644

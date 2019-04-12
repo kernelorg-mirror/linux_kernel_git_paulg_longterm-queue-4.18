@@ -1,4 +1,4 @@
-From aadcef64b22f668c1a107b86d3521d9cac915c24 Mon Sep 17 00:00:00 2001
+From f73783261f8725bdd74c642eba34517d333160e0 Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Tue, 12 Mar 2019 15:44:27 +0800
 Subject: [PATCH] f2fs: fix to avoid deadlock in f2fs_read_inline_dir()
@@ -85,12 +85,13 @@ of readdir and avoid potential deadlock.
 Reported-by: Jiqun Li <jiqun.li@unisoc.com>
 Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/inline.c b/fs/f2fs/inline.c
-index a1381d05956b..bb6a152310ef 100644
+index 2bcb2d36f024..fa627847e3aa 100644
 --- a/fs/f2fs/inline.c
 +++ b/fs/f2fs/inline.c
-@@ -659,6 +659,12 @@ int f2fs_read_inline_dir(struct file *file, struct dir_context *ctx,
+@@ -652,6 +652,12 @@ int f2fs_read_inline_dir(struct file *file, struct dir_context *ctx,
  	if (IS_ERR(ipage))
  		return PTR_ERR(ipage);
  
@@ -103,7 +104,7 @@ index a1381d05956b..bb6a152310ef 100644
  	inline_dentry = inline_data_addr(inode, ipage);
  
  	make_dentry_ptr_inline(inode, &d, inline_dentry);
-@@ -667,7 +673,7 @@ int f2fs_read_inline_dir(struct file *file, struct dir_context *ctx,
+@@ -660,7 +666,7 @@ int f2fs_read_inline_dir(struct file *file, struct dir_context *ctx,
  	if (!err)
  		ctx->pos = d.max;
  

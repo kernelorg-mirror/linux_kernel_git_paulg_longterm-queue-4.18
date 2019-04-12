@@ -1,4 +1,4 @@
-From 68ef236274793066b9ba3154b16c0acc1c891e5c Mon Sep 17 00:00:00 2001
+From 2b9794a431f2a871d8f508ffaba00c5fc6902431 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Date: Wed, 27 Feb 2019 06:51:36 +0000
 Subject: [PATCH] usb: chipidea: Grab the (legacy) USB PHY by phandle first
@@ -26,12 +26,13 @@ were actually relying on this mechanism.
 Signed-off-by: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Signed-off-by: Peter Chen <peter.chen@nxp.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/chipidea/core.c b/drivers/usb/chipidea/core.c
-index 7bfcbb23c2a4..016e4004fe9d 100644
+index 85fc6db48e44..159b897c5e80 100644
 --- a/drivers/usb/chipidea/core.c
 +++ b/drivers/usb/chipidea/core.c
-@@ -954,8 +954,15 @@ static int ci_hdrc_probe(struct platform_device *pdev)
+@@ -935,8 +935,15 @@ static int ci_hdrc_probe(struct platform_device *pdev)
  	} else if (ci->platdata->usb_phy) {
  		ci->usb_phy = ci->platdata->usb_phy;
  	} else {

@@ -1,4 +1,4 @@
-From 0b3c3b4dbd0b93b3056be1e87f4e26be5a676087 Mon Sep 17 00:00:00 2001
+From bd718bdca421e29cf026aa873690c69649978205 Mon Sep 17 00:00:00 2001
 From: Nicolas Ferre <nicolas.ferre@microchip.com>
 Date: Wed, 26 Sep 2018 14:58:48 +0200
 Subject: [PATCH] tty/serial: atmel: add ISO7816 support
@@ -15,6 +15,7 @@ Signed-off-by: Nicolas Ferre <nicolas.ferre@microchip.com>
 Signed-off-by: Ludovic Desroches <ludovic.desroches@microchip.com>
 Acked-by: Richard Genoud <richard.genoud@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel_serial.c
 index bfdd5ad4116f..30938cc15aca 100644

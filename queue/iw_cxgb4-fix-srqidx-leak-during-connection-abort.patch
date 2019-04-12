@@ -1,4 +1,4 @@
-From f368ff188ae4b3ef6f740a15999ea0373261b619 Mon Sep 17 00:00:00 2001
+From 9e3376c4932fecd2f06cd2ba94164bc2eabb0519 Mon Sep 17 00:00:00 2001
 From: Raju Rangoju <rajur@chelsio.com>
 Date: Wed, 6 Feb 2019 22:54:44 +0530
 Subject: [PATCH] iw_cxgb4: fix srqidx leak during connection abort
@@ -26,12 +26,13 @@ libcxgb4 can relinquish the srqidx properly.
 
 Signed-off-by: Raju Rangoju <rajur@chelsio.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/cxgb4/cm.c b/drivers/infiniband/hw/cxgb4/cm.c
-index b188d89674f1..ae90b2932bd2 100644
+index 0912fa026327..0e38b1a5daa3 100644
 --- a/drivers/infiniband/hw/cxgb4/cm.c
 +++ b/drivers/infiniband/hw/cxgb4/cm.c
-@@ -1941,8 +1941,10 @@ static int abort_rpl(struct c4iw_dev *dev, struct sk_buff *skb)
+@@ -1879,8 +1879,10 @@ static int abort_rpl(struct c4iw_dev *dev, struct sk_buff *skb)
  	}
  	mutex_unlock(&ep->com.mutex);
  
@@ -43,7 +44,7 @@ index b188d89674f1..ae90b2932bd2 100644
  	c4iw_put_ep(&ep->com);
  	return 0;
  }
-@@ -3684,7 +3686,6 @@ int c4iw_ep_disconnect(struct c4iw_ep *ep, int abrupt, gfp_t gfp)
+@@ -3578,7 +3580,6 @@ int c4iw_ep_disconnect(struct c4iw_ep *ep, int abrupt, gfp_t gfp)
  	if (close) {
  		if (abrupt) {
  			set_bit(EP_DISC_ABORT, &ep->com.history);

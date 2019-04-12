@@ -1,4 +1,4 @@
-From df9030e6ea0662784726982f7d05bad33b80fb47 Mon Sep 17 00:00:00 2001
+From 875b630941f687b2e66328f10a13cfeaf224481e Mon Sep 17 00:00:00 2001
 From: Andrew Lunn <andrew@lunn.ch>
 Date: Sat, 23 Feb 2019 17:43:56 +0100
 Subject: [PATCH] net: dsa: mv88e6xxx: Add lockdep classes to fix false
@@ -84,6 +84,7 @@ Add lockdep classes to the GPIO interrupt to avoid this.
 Reported-by: Russell King <rmk+kernel@armlinux.org.uk>
 Signed-off-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
 index 818d1191e801..226e6be6097b 100644

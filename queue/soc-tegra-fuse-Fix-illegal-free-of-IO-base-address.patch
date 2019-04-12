@@ -1,4 +1,4 @@
-From 51294bf6b9e897d595466dcda5a3f2751906a200 Mon Sep 17 00:00:00 2001
+From f8872682323e4d7afd4ef8162f121deab61b2f7b Mon Sep 17 00:00:00 2001
 From: Timo Alho <talho@nvidia.com>
 Date: Sun, 30 Dec 2018 17:58:08 +0200
 Subject: [PATCH] soc/tegra: fuse: Fix illegal free of IO base address
@@ -62,6 +62,7 @@ successfully probed.
 Signed-off-by: Timo Alho <talho@nvidia.com>
 Acked-by: Jon Hunter <jonathanh@nvidia.com>
 Signed-off-by: Thierry Reding <treding@nvidia.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/soc/tegra/fuse/fuse-tegra.c b/drivers/soc/tegra/fuse/fuse-tegra.c
 index a33ee8ef8b6b..51625703399e 100644

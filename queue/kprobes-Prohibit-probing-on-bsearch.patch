@@ -1,4 +1,4 @@
-From 02106f883cd745523f7766d90a739f983f19e650 Mon Sep 17 00:00:00 2001
+From 4fda124836454304414ee5525a789ef697eefa33 Mon Sep 17 00:00:00 2001
 From: Andrea Righi <righi.andrea@gmail.com>
 Date: Wed, 13 Feb 2019 01:15:34 +0900
 Subject: [PATCH] kprobes: Prohibit probing on bsearch()
@@ -29,6 +29,7 @@ Cc: Steven Rostedt <rostedt@goodmis.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: http://lkml.kernel.org/r/154998813406.31052.8791425358974650922.stgit@devbox
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/bsearch.c b/lib/bsearch.c
 index 18b445b010c3..82512fe7b33c 100644

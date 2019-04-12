@@ -1,4 +1,4 @@
-From dce30ca9e3b676fb288c33c1f4725a0621361185 Mon Sep 17 00:00:00 2001
+From cdd7e11e5c147cfc433206c7b089aef8ffa66670 Mon Sep 17 00:00:00 2001
 From: Carlos Maiolino <cmaiolino@redhat.com>
 Date: Tue, 26 Feb 2019 11:51:50 +0100
 Subject: [PATCH] fs: fix guard_bio_eod to check for real EOD errors
@@ -51,12 +51,13 @@ Kudos to Eric Sandeen for coming up with the reproducer above
 Reviewed-by: Ming Lei <ming.lei@redhat.com>
 Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/buffer.c b/fs/buffer.c
-index 89a4e42b9aad..ce357602f471 100644
+index 1fbf5f7071a6..e527cb72661a 100644
 --- a/fs/buffer.c
 +++ b/fs/buffer.c
-@@ -3027,6 +3027,13 @@ void guard_bio_eod(int op, struct bio *bio)
+@@ -3016,6 +3016,13 @@ void guard_bio_eod(int op, struct bio *bio)
  	/* Uhhuh. We've got a bio that straddles the device size! */
  	truncated_bytes = bio->bi_iter.bi_size - (maxsector << 9);
  

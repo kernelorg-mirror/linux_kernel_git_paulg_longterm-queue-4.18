@@ -1,4 +1,4 @@
-From cc725ef3cb202ef2019a3c67c8913efa05c3cce6 Mon Sep 17 00:00:00 2001
+From 0a7c85f5d6f46ef06425bae96722b555244703af Mon Sep 17 00:00:00 2001
 From: Jia Guo <guojia12@huawei.com>
 Date: Tue, 5 Mar 2019 15:41:41 -0800
 Subject: [PATCH] ocfs2: fix a panic problem caused by o2cb_ctl
@@ -34,9 +34,10 @@ Cc: Junxiao Bi <junxiao.bi@oracle.com>
 Cc: Changwei Ge <ge.changwei@h3c.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ocfs2/cluster/nodemanager.c b/fs/ocfs2/cluster/nodemanager.c
-index 0e4166cc23a0..4ac775e32240 100644
+index da64c3a20eeb..4ee8dbb5e6a6 100644
 --- a/fs/ocfs2/cluster/nodemanager.c
 +++ b/fs/ocfs2/cluster/nodemanager.c
 @@ -621,13 +621,15 @@ static void o2nm_node_group_drop_item(struct config_group *group,

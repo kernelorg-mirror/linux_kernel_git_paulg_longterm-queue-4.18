@@ -1,4 +1,4 @@
-From 1690d72bd4a8ed4522f4db14c1c876192d98192e Mon Sep 17 00:00:00 2001
+From 05ff47ae2197ea4ad2f1d67f141efb175b5ade98 Mon Sep 17 00:00:00 2001
 From: Nicolas Ferre <nicolas.ferre@microchip.com>
 Date: Wed, 26 Sep 2018 14:58:47 +0200
 Subject: [PATCH] tty/serial_core: add ISO7816 infrastructure
@@ -13,6 +13,7 @@ Signed-off-by: Nicolas Ferre <nicolas.ferre@microchip.com>
 [ludovic.desroches@microchip.com: squash and rebase, removal of gpios, checkpatch fixes]
 Signed-off-by: Ludovic Desroches <ludovic.desroches@microchip.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/serial/serial-iso7816.txt b/Documentation/serial/serial-iso7816.txt
 new file mode 100644

@@ -1,4 +1,4 @@
-From e34c940245437f36d2c492edd1f8237eff391064 Mon Sep 17 00:00:00 2001
+From 85eb6f3f833a8fbbd564fe8f300970b465bf6b5a Mon Sep 17 00:00:00 2001
 From: Jiri Olsa <jolsa@redhat.com>
 Date: Tue, 5 Mar 2019 16:25:29 +0100
 Subject: [PATCH] perf c2c: Fix c2c report for empty numa node
@@ -27,12 +27,13 @@ Cc: Namhyung Kim <namhyung@kernel.org>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Link: http://lkml.kernel.org/r/20190305152536.21035-2-jolsa@kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/builtin-c2c.c b/tools/perf/builtin-c2c.c
-index 4272763a5e96..9e6cc868bdb4 100644
+index eab66e3b0a19..50dda9bb859b 100644
 --- a/tools/perf/builtin-c2c.c
 +++ b/tools/perf/builtin-c2c.c
-@@ -2056,6 +2056,12 @@ static int setup_nodes(struct perf_session *session)
+@@ -2055,6 +2055,12 @@ static int setup_nodes(struct perf_session *session)
  		if (!set)
  			return -ENOMEM;
  
@@ -45,7 +46,7 @@ index 4272763a5e96..9e6cc868bdb4 100644
  		for (cpu = 0; cpu < map->nr; cpu++) {
  			set_bit(map->map[cpu], set);
  
-@@ -2064,8 +2070,6 @@ static int setup_nodes(struct perf_session *session)
+@@ -2063,8 +2069,6 @@ static int setup_nodes(struct perf_session *session)
  
  			cpu2node[map->map[cpu]] = node;
  		}

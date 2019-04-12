@@ -1,4 +1,4 @@
-From 43d281662fdb46750d49417559b71069f435298d Mon Sep 17 00:00:00 2001
+From 6ec6774aed028bb22fcb1d677ca838c383f9c3cb Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Thu, 7 Mar 2019 16:52:24 +0100
 Subject: [PATCH] enic: fix build warning without CONFIG_CPUMASK_OFFSTACK
@@ -23,6 +23,7 @@ Fixes: 322cf7e3a4e8 ("enic: assign affinity hint to interrupts")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Reviewed-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cisco/enic/enic_main.c b/drivers/net/ethernet/cisco/enic/enic_main.c
 index 9a7f70db20c7..733d9172425b 100644

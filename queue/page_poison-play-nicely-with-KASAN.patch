@@ -1,4 +1,4 @@
-From 4117992df66a26fa33908b4969e04801534baab1 Mon Sep 17 00:00:00 2001
+From c85488cc6d2689f43261def4adf8f2f866cb23ab Mon Sep 17 00:00:00 2001
 From: Qian Cai <cai@lca.pw>
 Date: Tue, 5 Mar 2019 15:41:24 -0800
 Subject: [PATCH] page_poison: play nicely with KASAN
@@ -45,12 +45,13 @@ Signed-off-by: Qian Cai <cai@lca.pw>
 Acked-by: Andrey Ryabinin <aryabinin@virtuozzo.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 0b9f577b1a2a..10d0f2ed9f69 100644
+index 0f1f45a14d27..8a8d226c3c15 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -1945,8 +1945,8 @@ inline void post_alloc_hook(struct page *page, unsigned int order,
+@@ -1922,8 +1922,8 @@ inline void post_alloc_hook(struct page *page, unsigned int order,
  
  	arch_alloc_page(page, order);
  	kernel_map_pages(page, 1 << order, 1);
@@ -61,7 +62,7 @@ index 0b9f577b1a2a..10d0f2ed9f69 100644
  }
  
 diff --git a/mm/page_poison.c b/mm/page_poison.c
-index f0c15e9017c0..21d4f97cb49b 100644
+index aa2b3d34e8ea..6cfa8e7d7213 100644
 --- a/mm/page_poison.c
 +++ b/mm/page_poison.c
 @@ -6,6 +6,7 @@
@@ -72,7 +73,7 @@ index f0c15e9017c0..21d4f97cb49b 100644
  
  static bool want_page_poisoning __read_mostly;
  
-@@ -40,7 +41,10 @@ static void poison_page(struct page *page)
+@@ -34,7 +35,10 @@ static void poison_page(struct page *page)
  {
  	void *addr = kmap_atomic(page);
  

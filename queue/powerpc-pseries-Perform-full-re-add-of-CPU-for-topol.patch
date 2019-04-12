@@ -1,4 +1,4 @@
-From 81b61324922c67f73813d8a9c175f3c153f6a1c6 Mon Sep 17 00:00:00 2001
+From 2719ef448e8e73686b0c7cda79f4dcfba7750951 Mon Sep 17 00:00:00 2001
 From: Nathan Fontenot <nfont@linux.vnet.ibm.com>
 Date: Mon, 29 Oct 2018 13:43:36 -0500
 Subject: [PATCH] powerpc/pseries: Perform full re-add of CPU for topology
@@ -28,6 +28,7 @@ Signed-off-by: Nathan Fontenot <nfont@linux.vnet.ibm.com>
 Signed-off-by: Michael W. Bringmann <mwb@linux.vnet.ibm.com>
 Tested-by: Michael W. Bringmann <mwb@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/topology.h b/arch/powerpc/include/asm/topology.h
 index a4a718dbfec6..f85e2b01c3df 100644
@@ -43,10 +44,10 @@ index a4a718dbfec6..f85e2b01c3df 100644
  #endif
  
 diff --git a/arch/powerpc/mm/numa.c b/arch/powerpc/mm/numa.c
-index 87f0dd004295..b5d1c45c1475 100644
+index 5500e4edabc6..10fb43efef50 100644
 --- a/arch/powerpc/mm/numa.c
 +++ b/arch/powerpc/mm/numa.c
-@@ -1460,13 +1460,6 @@ static void reset_topology_timer(void)
+@@ -1461,13 +1461,6 @@ static void reset_topology_timer(void)
  
  #ifdef CONFIG_SMP
  
@@ -60,7 +61,7 @@ index 87f0dd004295..b5d1c45c1475 100644
  static int dt_update_callback(struct notifier_block *nb,
  				unsigned long action, void *data)
  {
-@@ -1479,7 +1472,7 @@ static int dt_update_callback(struct notifier_block *nb,
+@@ -1480,7 +1473,7 @@ static int dt_update_callback(struct notifier_block *nb,
  		    !of_prop_cmp(update->prop->name, "ibm,associativity")) {
  			u32 core_id;
  			of_property_read_u32(update->dn, "reg", &core_id);
@@ -70,7 +71,7 @@ index 87f0dd004295..b5d1c45c1475 100644
  		}
  		break;
 diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-index 2f8e62163602..97feb6e79f1a 100644
+index 6ef77caf7bcf..1d3f9313c02f 100644
 --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
 +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
 @@ -802,6 +802,25 @@ static int dlpar_cpu_add_by_count(u32 cpus_to_add)

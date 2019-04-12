@@ -1,4 +1,4 @@
-From 0d28f49412405d87d3aae83da255070a46e67627 Mon Sep 17 00:00:00 2001
+From d04e8a72a47bf034a51ad2f22fb2bef8aef29133 Mon Sep 17 00:00:00 2001
 From: Hong Liu <hong.liu@intel.com>
 Date: Tue, 12 Feb 2019 20:05:20 +0800
 Subject: [PATCH] HID: intel-ish-hid: avoid binding wrong ishtp_cl_device
@@ -21,12 +21,13 @@ Signed-off-by: Hong Liu <hong.liu@intel.com>
 Tested-by: Hongyan Song <hongyan.song@intel.com>
 Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/intel-ish-hid/ishtp/bus.c b/drivers/hid/intel-ish-hid/ishtp/bus.c
-index 728dc6d4561a..a271d6d169b1 100644
+index 2623a567ffba..f546635e9ac9 100644
 --- a/drivers/hid/intel-ish-hid/ishtp/bus.c
 +++ b/drivers/hid/intel-ish-hid/ishtp/bus.c
-@@ -675,7 +675,8 @@ int ishtp_cl_device_bind(struct ishtp_cl *cl)
+@@ -623,7 +623,8 @@ int ishtp_cl_device_bind(struct ishtp_cl *cl)
  	spin_lock_irqsave(&cl->dev->device_list_lock, flags);
  	list_for_each_entry(cl_device, &cl->dev->device_list,
  			device_link) {
@@ -36,7 +37,7 @@ index 728dc6d4561a..a271d6d169b1 100644
  			cl->device = cl_device;
  			rv = 0;
  			break;
-@@ -735,6 +736,7 @@ void ishtp_bus_remove_all_clients(struct ishtp_device *ishtp_dev,
+@@ -683,6 +684,7 @@ void ishtp_bus_remove_all_clients(struct ishtp_device *ishtp_dev,
  	spin_lock_irqsave(&ishtp_dev->device_list_lock, flags);
  	list_for_each_entry_safe(cl_device, n, &ishtp_dev->device_list,
  				 device_link) {

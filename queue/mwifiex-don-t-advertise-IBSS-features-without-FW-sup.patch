@@ -1,4 +1,4 @@
-From 6f21ab30469d670de620f758330aca9f3433f693 Mon Sep 17 00:00:00 2001
+From 2060ba950b7bb2c9a6a8796f320880197b1fcd9c Mon Sep 17 00:00:00 2001
 From: Brian Norris <briannorris@chromium.org>
 Date: Thu, 14 Feb 2019 16:31:29 -0800
 Subject: [PATCH] mwifiex: don't advertise IBSS features without FW support
@@ -21,12 +21,13 @@ from nl80211 instead.
 Fixes: e267e71e68ae ("mwifiex: Disable adhoc feature based on firmware capability")
 Signed-off-by: Brian Norris <briannorris@chromium.org>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-index 9ef0fc108641..c46f0a54a0c7 100644
+index 4b5ae9098504..30a2eb2df0fe 100644
 --- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
 +++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-@@ -4319,11 +4319,13 @@ int mwifiex_register_cfg80211(struct mwifiex_adapter *adapter)
+@@ -4281,11 +4281,13 @@ int mwifiex_register_cfg80211(struct mwifiex_adapter *adapter)
  	wiphy->mgmt_stypes = mwifiex_mgmt_stypes;
  	wiphy->max_remain_on_channel_duration = 5000;
  	wiphy->interface_modes = BIT(NL80211_IFTYPE_STATION) |
@@ -41,7 +42,7 @@ index 9ef0fc108641..c46f0a54a0c7 100644
  	wiphy->bands[NL80211_BAND_2GHZ] = &mwifiex_band_2ghz;
  	if (adapter->config_bands & BAND_A)
  		wiphy->bands[NL80211_BAND_5GHZ] = &mwifiex_band_5ghz;
-@@ -4383,11 +4385,13 @@ int mwifiex_register_cfg80211(struct mwifiex_adapter *adapter)
+@@ -4345,11 +4347,13 @@ int mwifiex_register_cfg80211(struct mwifiex_adapter *adapter)
  	wiphy->available_antennas_tx = BIT(adapter->number_of_antenna) - 1;
  	wiphy->available_antennas_rx = BIT(adapter->number_of_antenna) - 1;
  

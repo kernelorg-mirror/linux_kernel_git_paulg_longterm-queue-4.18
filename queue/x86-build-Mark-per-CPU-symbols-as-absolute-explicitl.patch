@@ -1,4 +1,4 @@
-From d071ae09a4a1414c1433d5ae9908959a7325b0ad Mon Sep 17 00:00:00 2001
+From 14e4efd0b817dcf4318eac620b0cb0b95a7d34a9 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Rafael=20=C3=81vila=20de=20Esp=C3=ADndola?=
  <rafael@espindo.la>
 Date: Wed, 19 Dec 2018 11:01:43 -0800
@@ -58,12 +58,13 @@ Cc: dima@golovin.in
 Cc: morbo@google.com
 Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/20181219190145.252035-1-ndesaulniers@google.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/vmlinux.lds.S b/arch/x86/kernel/vmlinux.lds.S
-index 0d618ee634ac..ee3b5c7d662e 100644
+index 5e1458f609a1..20368a62509b 100644
 --- a/arch/x86/kernel/vmlinux.lds.S
 +++ b/arch/x86/kernel/vmlinux.lds.S
-@@ -401,7 +401,7 @@ SECTIONS
+@@ -389,7 +389,7 @@ SECTIONS
   * Per-cpu symbols which need to be offset from __per_cpu_load
   * for the boot processor.
   */

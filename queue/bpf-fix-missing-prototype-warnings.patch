@@ -1,4 +1,4 @@
-From 8d0536bbf659258176a19469667cd5b8117bd12a Mon Sep 17 00:00:00 2001
+From bf2319c7b6217fb6ded49cc528f46fe5e92909b0 Mon Sep 17 00:00:00 2001
 From: Valdis Kletnieks <valdis.kletnieks@vt.edu>
 Date: Tue, 29 Jan 2019 01:04:25 -0500
 Subject: [PATCH] bpf: fix missing prototype warnings
@@ -24,6 +24,7 @@ proper prototypes for when a new arch provides their own.
 Signed-off-by: Valdis Kletnieks <valdis.kletnieks@vt.edu>
 Acked-by: Song Liu <songliubraving@fb.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/filter.h b/include/linux/filter.h
 index 417031207890..aa9760a77259 100644

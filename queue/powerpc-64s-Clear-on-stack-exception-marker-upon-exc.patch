@@ -1,4 +1,4 @@
-From eddd0b332304d554ad6243942f87c2fcea98c56b Mon Sep 17 00:00:00 2001
+From 6f49fd00adfe66567c666dc69c1fce496cb7b842 Mon Sep 17 00:00:00 2001
 From: Nicolai Stange <nstange@suse.de>
 Date: Tue, 22 Jan 2019 10:57:21 -0500
 Subject: [PATCH] powerpc/64s: Clear on-stack exception marker upon exception
@@ -53,12 +53,13 @@ Reported-by: Joe Lawrence <joe.lawrence@redhat.com>
 Signed-off-by: Nicolai Stange <nstange@suse.de>
 Signed-off-by: Joe Lawrence <joe.lawrence@redhat.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/entry_64.S b/arch/powerpc/kernel/entry_64.S
-index 435927f549c4..a2c168b395d2 100644
+index cf82839128e2..88f5930bba2a 100644
 --- a/arch/powerpc/kernel/entry_64.S
 +++ b/arch/powerpc/kernel/entry_64.S
-@@ -1002,6 +1002,13 @@ END_FTR_SECTION_IFSET(CPU_FTR_HAS_PPR)
+@@ -992,6 +992,13 @@ END_FTR_SECTION_IFSET(CPU_FTR_HAS_PPR)
  	ld	r2,_NIP(r1)
  	mtspr	SPRN_SRR0,r2
  

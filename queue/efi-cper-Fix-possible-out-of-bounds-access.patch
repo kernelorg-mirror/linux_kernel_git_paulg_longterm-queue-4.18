@@ -1,4 +1,4 @@
-From 45b14a4ffcc1e0b5caa246638f942cbe7eaea7ad Mon Sep 17 00:00:00 2001
+From c858ff201c5a32cd8552694af6dcf95c9f026fcd Mon Sep 17 00:00:00 2001
 From: Ross Lagerwall <ross.lagerwall@citrix.com>
 Date: Mon, 28 Jan 2019 10:04:24 +0000
 Subject: [PATCH] efi: cper: Fix possible out-of-bounds access
@@ -22,12 +22,13 @@ Signed-off-by: Ross Lagerwall <ross.lagerwall@citrix.com>
 Acked-by: Borislav Petkov <bp@suse.de>
 Tested-by: Tyler Baicar <baicar.tyler@gmail.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/firmware/efi/cper.c b/drivers/firmware/efi/cper.c
-index a7902fccdcfa..6090d25dce85 100644
+index 3bf0dca378a6..fc890f101205 100644
 --- a/drivers/firmware/efi/cper.c
 +++ b/drivers/firmware/efi/cper.c
-@@ -546,19 +546,24 @@ EXPORT_SYMBOL_GPL(cper_estatus_check_header);
+@@ -533,19 +533,24 @@ EXPORT_SYMBOL_GPL(cper_estatus_check_header);
  int cper_estatus_check(const struct acpi_hest_generic_status *estatus)
  {
  	struct acpi_hest_generic_data *gdata;

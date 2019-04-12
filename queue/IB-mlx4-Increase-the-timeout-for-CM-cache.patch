@@ -1,4 +1,4 @@
-From 2612d723aadcf8281f9bf8305657129bd9f3cd57 Mon Sep 17 00:00:00 2001
+From 7622825d1d500e352b36ec58556a62646fdb69b3 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?H=C3=A5kon=20Bugge?= <haakon.bugge@oracle.com>
 Date: Sun, 17 Feb 2019 15:45:12 +0100
 Subject: [PATCH] IB/mlx4: Increase the timeout for CM cache
@@ -83,6 +83,7 @@ Adjustment of the CMA timeout is not part of this commit.
 Signed-off-by: Håkon Bugge <haakon.bugge@oracle.com>
 Acked-by: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/mlx4/cm.c b/drivers/infiniband/hw/mlx4/cm.c
 index fedaf8260105..8c79a480f2b7 100644

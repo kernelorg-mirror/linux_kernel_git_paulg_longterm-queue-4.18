@@ -1,4 +1,4 @@
-From 934c5b32a5e43d8de2ab4f1566f91d7c3bf8cb64 Mon Sep 17 00:00:00 2001
+From 4832cab3007ef2923395bd312d763f1e1910bdd6 Mon Sep 17 00:00:00 2001
 From: Daniel Vetter <daniel.vetter@ffwll.ch>
 Date: Mon, 17 Dec 2018 20:42:58 +0100
 Subject: [PATCH] drm/nouveau: Stop using drm_crtc_force_disable
@@ -23,9 +23,10 @@ Reviewed-by: Alex Deucher <alexander.deucher@amd.com> (v1)
 Cc: Sean Paul <seanpaul@chromium.org>
 Signed-off-by: Daniel Vetter <daniel.vetter@intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181217194303.14397-2-daniel.vetter@ffwll.ch
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/dispnv04/tvnv17.c b/drivers/gpu/drm/nouveau/dispnv04/tvnv17.c
-index 6a4ca139cf5d..8fd8124d72ba 100644
+index 6d99f11fee4e..4bc8e9fe3095 100644
 --- a/drivers/gpu/drm/nouveau/dispnv04/tvnv17.c
 +++ b/drivers/gpu/drm/nouveau/dispnv04/tvnv17.c
 @@ -750,7 +750,9 @@ static int nv17_tv_set_property(struct drm_encoder *encoder,

@@ -1,4 +1,4 @@
-From 49710c32cd9d6626a77c9f5f978a5f58cb536b35 Mon Sep 17 00:00:00 2001
+From caaf17e6b012a8c84c46fb7d7ee7370638ae4416 Mon Sep 17 00:00:00 2001
 From: Pawe? Chmiel <pawel.mikolaj.chmiel@gmail.com>
 Date: Sat, 29 Dec 2018 10:46:01 -0500
 Subject: [PATCH] media: s5p-jpeg: Check for fmt_ver_flag when doing fmt
@@ -24,9 +24,10 @@ Signed-off-by: Pawe? Chmiel <pawel.mikolaj.chmiel@gmail.com>
 Reviewed-by: Jacek Anaszewski <jacek.anaszewski@gmail.com>
 [hverkuil-cisco@xs4all.nl: fix a few alignment issues]
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/s5p-jpeg/jpeg-core.c b/drivers/media/platform/s5p-jpeg/jpeg-core.c
-index 580d6d02557b..85110766043f 100644
+index 8dad71088ee2..1f06a9df205d 100644
 --- a/drivers/media/platform/s5p-jpeg/jpeg-core.c
 +++ b/drivers/media/platform/s5p-jpeg/jpeg-core.c
 @@ -1293,13 +1293,16 @@ static int s5p_jpeg_querycap(struct file *file, void *priv,

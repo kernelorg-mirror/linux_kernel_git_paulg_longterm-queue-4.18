@@ -1,4 +1,4 @@
-From 5666dfd1d8a45a167f0d8b4ef47ea7f780b1f24a Mon Sep 17 00:00:00 2001
+From 778c38d94f7954ba2f443476046762eb88d6a24c Mon Sep 17 00:00:00 2001
 From: Sai Prakash Ranjan <saiprakash.ranjan@codeaurora.org>
 Date: Mon, 25 Feb 2019 10:54:01 -0700
 Subject: [PATCH] coresight: etm4x: Add support to enable ETMv4.2
@@ -40,12 +40,13 @@ Signed-off-by: Sai Prakash Ranjan <saiprakash.ranjan@codeaurora.org>
 Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwtracing/coresight/coresight-etm4x.c b/drivers/hwtracing/coresight/coresight-etm4x.c
-index 53e2fb6e86f6..fe76b176974a 100644
+index 1d94ebec027b..2bce7cf0b0af 100644
 --- a/drivers/hwtracing/coresight/coresight-etm4x.c
 +++ b/drivers/hwtracing/coresight/coresight-etm4x.c
-@@ -55,7 +55,8 @@ static void etm4_os_unlock(struct etmv4_drvdata *drvdata)
+@@ -54,7 +54,8 @@ static void etm4_os_unlock(struct etmv4_drvdata *drvdata)
  
  static bool etm4_arch_supported(u8 arch)
  {

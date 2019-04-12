@@ -1,4 +1,4 @@
-From d693c008e3ca04db5916ff72e68ce661888a913b Mon Sep 17 00:00:00 2001
+From 57a9fd6712daaaf373dafce11b70975102b750ad Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Mon, 7 Jan 2019 17:08:21 +0100
 Subject: [PATCH] ACPI / video: Extend chassis-type detection with a "Lunch
@@ -26,6 +26,7 @@ for type 0x10 to fix this.
 Fixes: 53fa1f6e8a59 ("ACPI / video: Only default only_lcd to true ...")
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/acpi_video.c b/drivers/acpi/acpi_video.c
 index 1ab1460c4a4e..d73afb562ad9 100644

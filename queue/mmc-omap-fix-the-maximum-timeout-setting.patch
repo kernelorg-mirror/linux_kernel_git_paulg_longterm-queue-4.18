@@ -1,4 +1,4 @@
-From a6327b5e57fdc679c842588c3be046c0b39cc127 Mon Sep 17 00:00:00 2001
+From 3de130ab79b9b22c313b98694980479a2d37a5b6 Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@iki.fi>
 Date: Sun, 3 Feb 2019 00:14:33 +0200
 Subject: [PATCH] mmc: omap: fix the maximum timeout setting
@@ -28,6 +28,7 @@ real hardware using Palm TE (OMAP310), Nokia 770 (OMAP1710) and Nokia N810
 Fixes: 730c9b7e6630f ("[MMC] Add OMAP MMC host driver")
 Signed-off-by: Aaro Koskinen <aaro.koskinen@iki.fi>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/omap.c b/drivers/mmc/host/omap.c
 index c60a7625b1fa..b2873a2432b6 100644

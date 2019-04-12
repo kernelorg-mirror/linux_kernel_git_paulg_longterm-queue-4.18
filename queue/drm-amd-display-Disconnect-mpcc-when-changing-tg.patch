@@ -1,4 +1,4 @@
-From 3744804967de0402657faf2d764cfaa65594d8f9 Mon Sep 17 00:00:00 2001
+From a7c7022f3d2725d6c6798a58934c3468e260289b Mon Sep 17 00:00:00 2001
 From: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Date: Wed, 23 Jan 2019 13:50:17 -0500
 Subject: [PATCH] drm/amd/display: Disconnect mpcc when changing tg
@@ -43,6 +43,7 @@ Reviewed-by: Dmytro Laktyushkin <Dmytro.Laktyushkin@amd.com>
 Reviewed-by: Tony Cheng <Tony.Cheng@amd.com>
 Acked-by: Bhawanpreet Lakha <Bhawanpreet.Lakha@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c
 index 7b502cf076a9..a3a91f428da9 100644

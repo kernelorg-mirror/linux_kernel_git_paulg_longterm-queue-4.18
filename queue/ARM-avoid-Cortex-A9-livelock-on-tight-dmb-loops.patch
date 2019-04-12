@@ -1,4 +1,4 @@
-From 5388a5b82199facacd3d7ac0d05aca6e8f902fed Mon Sep 17 00:00:00 2001
+From 690b1e60cdebc4443c41dff41343b804473feb70 Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Tue, 10 Apr 2018 11:35:36 +0100
 Subject: [PATCH] ARM: avoid Cortex-A9 livelock on tight dmb loops
@@ -116,6 +116,7 @@ work.
 
 Acked-by: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/barrier.h b/arch/arm/include/asm/barrier.h
 index 69772e742a0a..83ae97c049d9 100644
@@ -131,10 +132,10 @@ index 69772e742a0a..83ae97c049d9 100644
  
  #if __LINUX_ARM_ARCH__ >= 7
 diff --git a/arch/arm/include/asm/processor.h b/arch/arm/include/asm/processor.h
-index 120f4c9bbfde..57fe73ea0f72 100644
+index 1bf65b47808a..cb2a3423b714 100644
 --- a/arch/arm/include/asm/processor.h
 +++ b/arch/arm/include/asm/processor.h
-@@ -89,7 +89,11 @@ extern void release_thread(struct task_struct *);
+@@ -95,7 +95,11 @@ extern void release_thread(struct task_struct *);
  unsigned long get_wchan(struct task_struct *p);
  
  #if __LINUX_ARM_ARCH__ == 6 || defined(CONFIG_ARM_ERRATA_754327)
@@ -165,7 +166,7 @@ index dd2eb5f76b9f..76300f3813e8 100644
  
  void crash_smp_send_stop(void)
 diff --git a/arch/arm/kernel/smp.c b/arch/arm/kernel/smp.c
-index 3bf82232b1be..7f0b99e1fff3 100644
+index 1d6f5ea522f4..a3ce7c5365fa 100644
 --- a/arch/arm/kernel/smp.c
 +++ b/arch/arm/kernel/smp.c
 @@ -604,8 +604,10 @@ static void ipi_cpu_stop(unsigned int cpu)

@@ -1,4 +1,4 @@
-From 69646d7a3689fbe1a65ae90397d22ac3f1b8d40f Mon Sep 17 00:00:00 2001
+From c8b083152add440172eb6f2e8b476700711af2c3 Mon Sep 17 00:00:00 2001
 From: Razvan Stefanescu <razvan.stefanescu@microchip.com>
 Date: Tue, 19 Mar 2019 15:20:35 +0200
 Subject: [PATCH] tty/serial: atmel: RS485 HD w/DMA: enable RX after TX is
@@ -22,9 +22,10 @@ Signed-off-by: Razvan Stefanescu <razvan.stefanescu@microchip.com>
 Acked-by: Richard Genoud <richard.genoud@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel_serial.c
-index 55ca3416113f..0b4f36905321 100644
+index ee8d35277370..af28b43b53f4 100644
 --- a/drivers/tty/serial/atmel_serial.c
 +++ b/drivers/tty/serial/atmel_serial.c
 @@ -166,6 +166,8 @@ struct atmel_uart_port {
@@ -36,7 +37,7 @@ index 55ca3416113f..0b4f36905321 100644
  	/* ISO7816 */
  	unsigned int		fidi_min;
  	unsigned int		fidi_max;
-@@ -933,8 +935,13 @@ static void atmel_complete_tx_dma(void *arg)
+@@ -934,8 +936,13 @@ static void atmel_complete_tx_dma(void *arg)
  	if (!uart_circ_empty(xmit))
  		atmel_tasklet_schedule(atmel_port, &atmel_port->tasklet_tx);
  	else if (atmel_uart_is_half_duplex(port)) {
@@ -52,7 +53,7 @@ index 55ca3416113f..0b4f36905321 100644
  	}
  
  	spin_unlock_irqrestore(&port->lock, flags);
-@@ -1382,9 +1389,20 @@ atmel_handle_transmit(struct uart_port *port, unsigned int pending)
+@@ -1381,9 +1388,20 @@ atmel_handle_transmit(struct uart_port *port, unsigned int pending)
  	struct atmel_uart_port *atmel_port = to_atmel_uart_port(port);
  
  	if (pending & atmel_port->tx_done_mask) {

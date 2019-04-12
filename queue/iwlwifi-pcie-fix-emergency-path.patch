@@ -1,4 +1,4 @@
-From c6ac9f9fb98851f47b978a9476594fc3c477a34d Mon Sep 17 00:00:00 2001
+From 05f6b3394608b7b5e307b36543a15421fd8d241b Mon Sep 17 00:00:00 2001
 From: Sara Sharon <sara.sharon@intel.com>
 Date: Thu, 13 Dec 2018 14:47:40 +0200
 Subject: [PATCH] iwlwifi: pcie: fix emergency path
@@ -18,12 +18,13 @@ Reported-by: Ilan Peer <ilan.peer@intel.com>
 Signed-off-by: Sara Sharon <sara.sharon@intel.com>
 Fixes: 868a1e863f95 ("iwlwifi: pcie: avoid empty free RB queue")
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/rx.c b/drivers/net/wireless/intel/iwlwifi/pcie/rx.c
-index c260d1251b5f..36cbfed409d0 100644
+index cb5631c85d16..7ac713a22a52 100644
 --- a/drivers/net/wireless/intel/iwlwifi/pcie/rx.c
 +++ b/drivers/net/wireless/intel/iwlwifi/pcie/rx.c
-@@ -538,7 +538,7 @@ static void iwl_pcie_rx_allocator(struct iwl_trans *trans)
+@@ -476,7 +476,7 @@ static void iwl_pcie_rx_allocator(struct iwl_trans *trans)
  	struct iwl_trans_pcie *trans_pcie = IWL_TRANS_GET_PCIE_TRANS(trans);
  	struct iwl_rb_allocator *rba = &trans_pcie->rba;
  	struct list_head local_empty;
@@ -32,7 +33,7 @@ index c260d1251b5f..36cbfed409d0 100644
  
  	IWL_DEBUG_RX(trans, "Pending allocation requests = %d\n", pending);
  
-@@ -593,11 +593,13 @@ static void iwl_pcie_rx_allocator(struct iwl_trans *trans)
+@@ -531,11 +531,13 @@ static void iwl_pcie_rx_allocator(struct iwl_trans *trans)
  			i++;
  		}
  
@@ -48,7 +49,7 @@ index c260d1251b5f..36cbfed409d0 100644
  				     pending);
  		}
  
-@@ -609,12 +611,15 @@ static void iwl_pcie_rx_allocator(struct iwl_trans *trans)
+@@ -547,12 +549,15 @@ static void iwl_pcie_rx_allocator(struct iwl_trans *trans)
  		spin_unlock(&rba->lock);
  
  		atomic_inc(&rba->req_ready);

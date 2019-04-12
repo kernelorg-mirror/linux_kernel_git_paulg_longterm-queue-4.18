@@ -1,4 +1,4 @@
-From 500e0b28ecd3c5aade98f3c3a339d18dcb166bb6 Mon Sep 17 00:00:00 2001
+From 3dc30082b504bd9e8a8ea690d0a332f5a13ee040 Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Fri, 15 Feb 2019 00:08:25 +0800
 Subject: [PATCH] f2fs: fix to check inline_xattr_size boundary correctly
@@ -32,12 +32,13 @@ total		40
 
 Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-index 4665bff1bf55..f1f0d2810852 100644
+index 0be19704a7eb..59c0416ce46f 100644
 --- a/fs/f2fs/f2fs.h
 +++ b/fs/f2fs/f2fs.h
-@@ -459,7 +459,6 @@ struct f2fs_flush_device {
+@@ -433,7 +433,6 @@ struct f2fs_flush_device {
  
  /* for inline stuff */
  #define DEF_INLINE_RESERVED_SIZE	1
@@ -46,10 +47,10 @@ index 4665bff1bf55..f1f0d2810852 100644
  static inline int get_inline_xattr_addrs(struct inode *inode);
  #define MAX_INLINE_DATA(inode)	(sizeof(__le32) *			\
 diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index 83bbe7424fc1..be8be445c6ed 100644
+index abad5c1efaae..423217aaa3a7 100644
 --- a/fs/f2fs/super.c
 +++ b/fs/f2fs/super.c
-@@ -834,12 +834,13 @@ static int parse_options(struct super_block *sb, char *options)
+@@ -798,12 +798,13 @@ static int parse_options(struct super_block *sb, char *options)
  					"set with inline_xattr option");
  			return -EINVAL;
  		}
@@ -70,10 +71,10 @@ index 83bbe7424fc1..be8be445c6ed 100644
  					"inline xattr size is out of range");
  			return -EINVAL;
 diff --git a/include/linux/f2fs_fs.h b/include/linux/f2fs_fs.h
-index 8d57aaee8166..666db8eb71e0 100644
+index aa5db8b5521a..aaf6a0e1a3ea 100644
 --- a/include/linux/f2fs_fs.h
 +++ b/include/linux/f2fs_fs.h
-@@ -490,12 +490,12 @@ typedef __le32	f2fs_hash_t;
+@@ -494,12 +494,12 @@ typedef __le32	f2fs_hash_t;
  
  /*
   * space utilization of regular dentry and inline dentry (w/o extra reservation)
@@ -92,7 +93,7 @@ index 8d57aaee8166..666db8eb71e0 100644
   *
   * Note: there are more reserved space in inline dentry than in regular
   * dentry, when converting inline dentry we should handle this carefully.
-@@ -507,6 +507,7 @@ typedef __le32	f2fs_hash_t;
+@@ -511,6 +511,7 @@ typedef __le32	f2fs_hash_t;
  #define SIZE_OF_RESERVED	(PAGE_SIZE - ((SIZE_OF_DIR_ENTRY + \
  				F2FS_SLOT_LEN) * \
  				NR_DENTRY_IN_BLOCK + SIZE_OF_DENTRY_BITMAP))

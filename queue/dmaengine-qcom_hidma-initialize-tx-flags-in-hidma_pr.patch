@@ -1,4 +1,4 @@
-From 875aac8a46424e5b73a9ff7f40b83311b609e407 Mon Sep 17 00:00:00 2001
+From f6d1ee136e40870ab2e1a4f67f350e9f136b2aa4 Mon Sep 17 00:00:00 2001
 From: Shunyong Yang <shunyong.yang@hxt-semitech.com>
 Date: Mon, 7 Jan 2019 09:32:14 +0800
 Subject: [PATCH] dmaengine: qcom_hidma: initialize tx flags in
@@ -26,12 +26,13 @@ Cc: Joey Zheng <yu.zheng@hxt-semitech.com>
 Reviewed-by: Sinan Kaya <okaya@kernel.org>
 Signed-off-by: Shunyong Yang <shunyong.yang@hxt-semitech.com>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/qcom/hidma.c b/drivers/dma/qcom/hidma.c
-index 43d4b00b8138..9d639ed1955a 100644
+index ea219bca116d..411f91fde734 100644
 --- a/drivers/dma/qcom/hidma.c
 +++ b/drivers/dma/qcom/hidma.c
-@@ -415,6 +415,7 @@ hidma_prep_dma_memcpy(struct dma_chan *dmach, dma_addr_t dest, dma_addr_t src,
+@@ -416,6 +416,7 @@ hidma_prep_dma_memcpy(struct dma_chan *dmach, dma_addr_t dest, dma_addr_t src,
  	if (!mdesc)
  		return NULL;
  
@@ -39,7 +40,7 @@ index 43d4b00b8138..9d639ed1955a 100644
  	hidma_ll_set_transfer_params(mdma->lldev, mdesc->tre_ch,
  				     src, dest, len, flags,
  				     HIDMA_TRE_MEMCPY);
-@@ -447,6 +448,7 @@ hidma_prep_dma_memset(struct dma_chan *dmach, dma_addr_t dest, int value,
+@@ -448,6 +449,7 @@ hidma_prep_dma_memset(struct dma_chan *dmach, dma_addr_t dest, int value,
  	if (!mdesc)
  		return NULL;
  

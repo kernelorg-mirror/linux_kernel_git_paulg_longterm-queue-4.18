@@ -1,4 +1,4 @@
-From 8c2b43d2d85b48a97d2f8279278a4aac5b45f925 Mon Sep 17 00:00:00 2001
+From d4e3663954bf651b841596bcf790b1e616311d0c Mon Sep 17 00:00:00 2001
 From: Julia Lawall <Julia.Lawall@lip6.fr>
 Date: Sat, 23 Feb 2019 14:20:39 +0100
 Subject: [PATCH] crypto: crypto4xx - add missing of_node_put after
@@ -37,6 +37,7 @@ if (<+...of_device_is_available(e)...+>) {
 Fixes: 5343e674f32fb ("crypto4xx: integrate ppc4xx-rng into crypto4xx")
 Signed-off-by: Julia Lawall <Julia.Lawall@lip6.fr>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/amcc/crypto4xx_trng.c b/drivers/crypto/amcc/crypto4xx_trng.c
 index 5e63742b0d22..53ab1f140a26 100644

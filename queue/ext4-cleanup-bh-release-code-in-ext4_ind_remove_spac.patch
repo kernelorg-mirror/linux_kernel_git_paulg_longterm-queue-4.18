@@ -1,4 +1,4 @@
-From 6803fc3b323e808050b6b59cfc2c5293d2489cca Mon Sep 17 00:00:00 2001
+From 1d245bac0b46afdc86fda43cf0614f4d1ce02df2 Mon Sep 17 00:00:00 2001
 From: "zhangyi (F)" <yi.zhang@huawei.com>
 Date: Sat, 23 Mar 2019 11:56:01 -0400
 Subject: [PATCH] ext4: cleanup bh release code in ext4_ind_remove_space()
@@ -15,6 +15,7 @@ end of the function.
 Signed-off-by: zhangyi (F) <yi.zhang@huawei.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/indirect.c b/fs/ext4/indirect.c
 index 9e96a0bd08d9..e1801b288847 100644

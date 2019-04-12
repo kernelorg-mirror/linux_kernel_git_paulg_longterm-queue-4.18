@@ -1,4 +1,4 @@
-From 169e3b68cadb5775daca009ced4faf01ffd97dcf Mon Sep 17 00:00:00 2001
+From d61fd9d75ce4e38b2469ddaefcb1b167c130dbf4 Mon Sep 17 00:00:00 2001
 From: Roger Quadros <rogerq@ti.com>
 Date: Thu, 10 Jan 2019 17:04:28 +0200
 Subject: [PATCH] usb: dwc3: gadget: Fix OTG events when gadget driver isn't
@@ -24,12 +24,13 @@ It doesn't cause any side effects on v2.40a.
 Signed-off-by: Roger Quadros <rogerq@ti.com>
 Signed-off-by: Sekhar Nori <nsekhar@ti.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index bed2ff42780b..d478d46847b6 100644
+index 5f6ccbd63d10..ac9a32f98827 100644
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
-@@ -3339,6 +3339,8 @@ int dwc3_gadget_init(struct dwc3 *dwc)
+@@ -3232,6 +3232,8 @@ int dwc3_gadget_init(struct dwc3 *dwc)
  		goto err4;
  	}
  

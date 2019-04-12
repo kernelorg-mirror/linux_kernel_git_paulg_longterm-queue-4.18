@@ -1,4 +1,4 @@
-From a39f15b9644fac3f950f522c39e667c3af25c588 Mon Sep 17 00:00:00 2001
+From 9918fbf73896d64ca30939e9d87bceeeb2ceaceb Mon Sep 17 00:00:00 2001
 From: Masami Hiramatsu <mhiramat@kernel.org>
 Date: Wed, 13 Feb 2019 01:14:37 +0900
 Subject: [PATCH] kprobes: Prohibit probing on RCU debug routine
@@ -28,9 +28,10 @@ Cc: Steven Rostedt <rostedt@goodmis.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: http://lkml.kernel.org/r/154998807741.31052.11229157537816341591.stgit@devbox
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/rcu/update.c b/kernel/rcu/update.c
-index 1971869c4072..f4ca36d92138 100644
+index 4c230a60ece4..5fa09ea3f23f 100644
 --- a/kernel/rcu/update.c
 +++ b/kernel/rcu/update.c
 @@ -52,6 +52,7 @@
@@ -41,7 +42,7 @@ index 1971869c4072..f4ca36d92138 100644
  
  #define CREATE_TRACE_POINTS
  
-@@ -249,6 +250,7 @@ int notrace debug_lockdep_rcu_enabled(void)
+@@ -253,6 +254,7 @@ int notrace debug_lockdep_rcu_enabled(void)
  	       current->lockdep_recursion == 0;
  }
  EXPORT_SYMBOL_GPL(debug_lockdep_rcu_enabled);

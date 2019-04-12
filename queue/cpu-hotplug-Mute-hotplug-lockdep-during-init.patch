@@ -1,4 +1,4 @@
-From ce48c457b95316b9a01b5aa9d4456ce820df94b4 Mon Sep 17 00:00:00 2001
+From cfd01f0930cab8e186819b3a3d996d44d8990853 Mon Sep 17 00:00:00 2001
 From: Valentin Schneider <valentin.schneider@arm.com>
 Date: Wed, 19 Dec 2018 18:23:15 +0000
 Subject: [PATCH] cpu/hotplug: Mute hotplug lockdep during init
@@ -71,12 +71,13 @@ Cc: marc.zyngier@arm.com
 Cc: mark.rutland@arm.com
 Link: https://lkml.kernel.org/r/1545243796-23224-2-git-send-email-valentin.schneider@arm.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/cpu.c b/kernel/cpu.c
-index 91d5c38eb7e5..34e40ef2f6e0 100644
+index 579ac0c2ca41..0c65e392a16e 100644
 --- a/kernel/cpu.c
 +++ b/kernel/cpu.c
-@@ -313,6 +313,15 @@ void cpus_write_unlock(void)
+@@ -310,6 +310,15 @@ void cpus_write_unlock(void)
  
  void lockdep_assert_cpus_held(void)
  {

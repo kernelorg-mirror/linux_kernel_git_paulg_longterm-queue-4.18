@@ -1,4 +1,4 @@
-From 840018668ce2d96783356204ff282d6c9b0e5f66 Mon Sep 17 00:00:00 2001
+From 26e641f34f275e050879925b1bffffd1ded9cdc8 Mon Sep 17 00:00:00 2001
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 Date: Thu, 31 Jan 2019 11:47:08 -0700
 Subject: [PATCH] perf/aux: Make perf_event accessible to setup_aux()
@@ -31,12 +31,13 @@ Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-s390@vger.kernel.org
 Link: http://lkml.kernel.org/r/20190131184714.20388-2-mathieu.poirier@linaro.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kernel/perf_cpum_sf.c b/arch/s390/kernel/perf_cpum_sf.c
-index bfabeb1889cc..1266194afb02 100644
+index 0292d68e7dde..2d55fc2bb185 100644
 --- a/arch/s390/kernel/perf_cpum_sf.c
 +++ b/arch/s390/kernel/perf_cpum_sf.c
-@@ -1600,7 +1600,7 @@ static void aux_sdb_init(unsigned long sdb)
+@@ -1589,7 +1589,7 @@ static void aux_buffer_free(void *data)
  
  /*
   * aux_buffer_setup() - Setup AUX buffer for diagnostic mode sampling
@@ -45,7 +46,7 @@ index bfabeb1889cc..1266194afb02 100644
   * @pages:	Array of pointers to buffer pages passed from perf core
   * @nr_pages:	Total pages
   * @snapshot:	Flag for snapshot mode
-@@ -1612,8 +1612,8 @@ static void aux_sdb_init(unsigned long sdb)
+@@ -1601,8 +1601,8 @@ static void aux_buffer_free(void *data)
   *
   * Return the private AUX buffer structure if success or NULL if fails.
   */
@@ -57,7 +58,7 @@ index bfabeb1889cc..1266194afb02 100644
  	struct sf_buffer *sfb;
  	struct aux_buffer *aux;
 diff --git a/arch/x86/events/intel/bts.c b/arch/x86/events/intel/bts.c
-index a01ef1b0f883..7cdd7b13bbda 100644
+index 24ffa1e88cf9..7139f6bf27ad 100644
 --- a/arch/x86/events/intel/bts.c
 +++ b/arch/x86/events/intel/bts.c
 @@ -77,10 +77,12 @@ static size_t buf_size(struct page *page)
@@ -75,10 +76,10 @@ index a01ef1b0f883..7cdd7b13bbda 100644
  	unsigned long offset;
  	size_t size = nr_pages << PAGE_SHIFT;
 diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
-index 9494ca68fd9d..c0e86ff21f81 100644
+index 8d016ce5b80d..8f4c98fdd03c 100644
 --- a/arch/x86/events/intel/pt.c
 +++ b/arch/x86/events/intel/pt.c
-@@ -1114,10 +1114,11 @@ static int pt_buffer_init_topa(struct pt_buffer *buf, unsigned long nr_pages,
+@@ -1104,10 +1104,11 @@ static int pt_buffer_init_topa(struct pt_buffer *buf, unsigned long nr_pages,
   * Return:	Our private PT buffer structure.
   */
  static void *
@@ -93,10 +94,10 @@ index 9494ca68fd9d..c0e86ff21f81 100644
  	if (!nr_pages)
  		return NULL;
 diff --git a/drivers/hwtracing/coresight/coresight-etm-perf.c b/drivers/hwtracing/coresight/coresight-etm-perf.c
-index abe8249b893b..f21eb28b6782 100644
+index 677695635211..0f5e03e4df22 100644
 --- a/drivers/hwtracing/coresight/coresight-etm-perf.c
 +++ b/drivers/hwtracing/coresight/coresight-etm-perf.c
-@@ -177,15 +177,15 @@ static void etm_free_aux(void *data)
+@@ -181,15 +181,15 @@ static void etm_free_aux(void *data)
  	schedule_work(&event_data->work);
  }
  
@@ -116,7 +117,7 @@ index abe8249b893b..f21eb28b6782 100644
  		return NULL;
  	INIT_WORK(&event_data->work, free_event_data);
 diff --git a/drivers/perf/arm_spe_pmu.c b/drivers/perf/arm_spe_pmu.c
-index 8e46a9dad2fa..7cb766dafe85 100644
+index e1a77b2de78a..3623f6489f49 100644
 --- a/drivers/perf/arm_spe_pmu.c
 +++ b/drivers/perf/arm_spe_pmu.c
 @@ -824,10 +824,10 @@ static void arm_spe_pmu_read(struct perf_event *event)
@@ -134,10 +135,10 @@ index 8e46a9dad2fa..7cb766dafe85 100644
  	struct arm_spe_pmu_buf *buf;
  
 diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index 6cb5d483ab34..d9c3610e0e25 100644
+index 05bebafbe470..f8d550b3c58f 100644
 --- a/include/linux/perf_event.h
 +++ b/include/linux/perf_event.h
-@@ -410,7 +410,7 @@ struct pmu {
+@@ -409,7 +409,7 @@ struct pmu {
  	/*
  	 * Set up pmu-private data structures for an AUX area
  	 */
@@ -147,10 +148,10 @@ index 6cb5d483ab34..d9c3610e0e25 100644
  					/* optional */
  
 diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
-index 805f0423ee0b..70ae2422cbaf 100644
+index 5631af940316..474b2ccdbe69 100644
 --- a/kernel/events/ring_buffer.c
 +++ b/kernel/events/ring_buffer.c
-@@ -657,7 +657,7 @@ int rb_alloc_aux(struct ring_buffer *rb, struct perf_event *event,
+@@ -648,7 +648,7 @@ int rb_alloc_aux(struct ring_buffer *rb, struct perf_event *event,
  			goto out;
  	}
  

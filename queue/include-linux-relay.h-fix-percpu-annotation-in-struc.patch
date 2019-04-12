@@ -1,4 +1,4 @@
-From 62461ac2e5b6520b6d65fc6d7d7b4b8df4b848d8 Mon Sep 17 00:00:00 2001
+From 38bf0163cc3c6b7793cda9cfaf7cd7017a2cfb39 Mon Sep 17 00:00:00 2001
 From: Luc Van Oostenryck <luc.vanoostenryck@gmail.com>
 Date: Thu, 7 Mar 2019 16:31:28 -0800
 Subject: [PATCH] include/linux/relay.h: fix percpu annotation in struct rchan
@@ -30,6 +30,7 @@ Cc: Jens Axboe <axboe@suse.de>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/relay.h b/include/linux/relay.h
 index e1bdf01a86e2..c759f96e39c1 100644

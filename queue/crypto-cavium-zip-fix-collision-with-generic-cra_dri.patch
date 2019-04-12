@@ -1,4 +1,4 @@
-From 41798036430015ad45137db2d4c213cd77fd0251 Mon Sep 17 00:00:00 2001
+From b9dab1dcd956df7e8091d3594a60dccf726fc4a1 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sat, 23 Feb 2019 00:23:23 -0800
 Subject: [PATCH] crypto: cavium/zip - fix collision with generic
@@ -21,9 +21,10 @@ Cc: Mahipal Challa <mahipalreddy2006@gmail.com>
 Cc: Jan Glauber <jglauber@cavium.com>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/cavium/zip/zip_main.c b/drivers/crypto/cavium/zip/zip_main.c
-index e6b09e784e66..a8447a3cf366 100644
+index be055b9547f6..6183f9128a8a 100644
 --- a/drivers/crypto/cavium/zip/zip_main.c
 +++ b/drivers/crypto/cavium/zip/zip_main.c
 @@ -351,6 +351,7 @@ static struct pci_driver zip_driver = {

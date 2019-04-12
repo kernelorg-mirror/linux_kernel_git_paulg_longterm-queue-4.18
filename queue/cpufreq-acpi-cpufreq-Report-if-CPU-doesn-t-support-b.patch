@@ -1,4 +1,4 @@
-From 1222d527f314c86a3b59a522115d62facc5a7965 Mon Sep 17 00:00:00 2001
+From 6572971417b8a3ed0863a94e8b355e70590a89c3 Mon Sep 17 00:00:00 2001
 From: Erwan Velu <erwanaliasr1@gmail.com>
 Date: Wed, 20 Feb 2019 11:10:17 +0100
 Subject: [PATCH] cpufreq: acpi-cpufreq: Report if CPU doesn't support boost
@@ -23,12 +23,13 @@ This message could help debugging platforms hit by this phenomena.
 Signed-off-by: Erwan Velu <e.velu@criteo.com>
 [ rjw: Change the message text somewhat ]
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/cpufreq/acpi-cpufreq.c b/drivers/cpufreq/acpi-cpufreq.c
-index d62fd374d5c7..c72258a44ba4 100644
+index b61f4ec43e06..aca30f45172e 100644
 --- a/drivers/cpufreq/acpi-cpufreq.c
 +++ b/drivers/cpufreq/acpi-cpufreq.c
-@@ -916,8 +916,10 @@ static void __init acpi_cpufreq_boost_init(void)
+@@ -911,8 +911,10 @@ static void __init acpi_cpufreq_boost_init(void)
  {
  	int ret;
  

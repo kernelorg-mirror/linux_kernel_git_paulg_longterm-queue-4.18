@@ -1,4 +1,4 @@
-From 8d9981efbcab066d17af4d3c85c169200f6f78df Mon Sep 17 00:00:00 2001
+From 0f23e8394cf06d90c9d6caa0ba6b9b1aed9bc570 Mon Sep 17 00:00:00 2001
 From: Jerome Brunet <jbrunet@baylibre.com>
 Date: Fri, 21 Dec 2018 17:02:36 +0100
 Subject: [PATCH] clk: meson: clean-up clock registration
@@ -16,6 +16,7 @@ Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
 Acked-by: Neil Armstrong <narmstrong@baylibre.com>
 Signed-off-by: Neil Armstrong <narmstrong@baylibre.com>
 Link: https://lkml.kernel.org/r/20181221160239.26265-3-jbrunet@baylibre.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/meson/meson-aoclk.c b/drivers/clk/meson/meson-aoclk.c
 index f965845917e3..258c8d259ea1 100644

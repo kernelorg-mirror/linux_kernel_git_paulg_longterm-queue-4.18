@@ -1,4 +1,4 @@
-From 3aa415dd2128e478ea3225b59308766de0e94d6b Mon Sep 17 00:00:00 2001
+From 5939d91911a95eb3ffb16d61670cbabdb19e2e1e Mon Sep 17 00:00:00 2001
 From: Tycho Andersen <tycho@tycho.ws>
 Date: Fri, 18 Jan 2019 17:12:15 -0700
 Subject: [PATCH] selftests: skip seccomp get_metadata test if not real root
@@ -18,12 +18,13 @@ when someone comes along and fixes it.
 Signed-off-by: Tycho Andersen <tycho@tycho.ws>
 Acked-by: Kees Cook <keescook@chromium.org>
 Signed-off-by: Shuah Khan <shuah@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/seccomp/seccomp_bpf.c b/tools/testing/selftests/seccomp/seccomp_bpf.c
-index 01d1d06e3668..48354550d194 100644
+index 83057fa9d391..14cad657bc6a 100644
 --- a/tools/testing/selftests/seccomp/seccomp_bpf.c
 +++ b/tools/testing/selftests/seccomp/seccomp_bpf.c
-@@ -2971,6 +2971,12 @@ TEST(get_metadata)
+@@ -2920,6 +2920,12 @@ TEST(get_metadata)
  	struct seccomp_metadata md;
  	long ret;
  

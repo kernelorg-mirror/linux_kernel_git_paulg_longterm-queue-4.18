@@ -1,4 +1,4 @@
-From 032ebd8548c9d05e8d2bdc7a7ec2fe29454b0ad0 Mon Sep 17 00:00:00 2001
+From f226018d559fcd67bb5ad92d6ff154254c582063 Mon Sep 17 00:00:00 2001
 From: Nicolas Boichat <drinkcat@chromium.org>
 Date: Mon, 28 Jan 2019 17:43:01 +0800
 Subject: [PATCH] iommu/io-pgtable-arm-v7s: Only kmemleak_ignore L2 tables
@@ -27,12 +27,13 @@ Fixes: e5fc9753b1a8314 ("iommu/io-pgtable: Add ARMv7 short descriptor support")
 Signed-off-by: Nicolas Boichat <drinkcat@chromium.org>
 Acked-by: Will Deacon <will.deacon@arm.com>
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/io-pgtable-arm-v7s.c b/drivers/iommu/io-pgtable-arm-v7s.c
-index 75a8273d1ae9..f101afc315ab 100644
+index fde728ea2900..48d4709a8e93 100644
 --- a/drivers/iommu/io-pgtable-arm-v7s.c
 +++ b/drivers/iommu/io-pgtable-arm-v7s.c
-@@ -216,7 +216,8 @@ static void *__arm_v7s_alloc_table(int lvl, gfp_t gfp,
+@@ -228,7 +228,8 @@ static void *__arm_v7s_alloc_table(int lvl, gfp_t gfp,
  		if (dma != phys)
  			goto out_unmap;
  	}

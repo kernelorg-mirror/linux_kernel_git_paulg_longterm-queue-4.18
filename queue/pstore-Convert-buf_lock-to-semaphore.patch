@@ -1,4 +1,4 @@
-From 134c6c82b8900afd21512f2d205de2410b60a049 Mon Sep 17 00:00:00 2001
+From e7f2bf62ad8bf4c393bcea485d31ce04508ae7c7 Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Fri, 30 Nov 2018 14:36:58 -0800
 Subject: [PATCH] pstore: Convert buf_lock to semaphore
@@ -31,6 +31,7 @@ performing a write:
 Reported-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Fixes: 21b3ddd39fee ("efi: Don't use spinlocks for efi vars")
 Signed-off-by: Kees Cook <keescook@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/nvram_64.c b/arch/powerpc/kernel/nvram_64.c
 index 22e9d281324d..e7d4ce6964ae 100644
@@ -80,7 +81,7 @@ index cfe87b465819..0f7d97917197 100644
  	if (pstore_register(&efi_pstore_info)) {
  		kfree(efi_pstore_info.buf);
 diff --git a/fs/pstore/platform.c b/fs/pstore/platform.c
-index c238ab8ba31d..7a92c90a744c 100644
+index cc5400d82dd9..2c722bb8201c 100644
 --- a/fs/pstore/platform.c
 +++ b/fs/pstore/platform.c
 @@ -121,26 +121,27 @@ static const char *get_reason_str(enum kmsg_dump_reason reason)
@@ -181,7 +182,7 @@ index c238ab8ba31d..7a92c90a744c 100644
  }
  
  static struct kmsg_dumper pstore_dumper = {
-@@ -553,6 +554,7 @@ int pstore_register(struct pstore_info *psi)
+@@ -536,6 +537,7 @@ int pstore_register(struct pstore_info *psi)
  		psi->write_user = pstore_write_user_compat;
  	psinfo = psi;
  	mutex_init(&psinfo->read_mutex);

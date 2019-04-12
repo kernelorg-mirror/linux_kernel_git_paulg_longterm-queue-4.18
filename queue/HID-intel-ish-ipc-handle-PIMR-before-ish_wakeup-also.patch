@@ -1,4 +1,4 @@
-From 2edefc056e4f0e6ec9508dd1aca2c18fa320efef Mon Sep 17 00:00:00 2001
+From 40cb27633873a70300e07bc65f82675140018e91 Mon Sep 17 00:00:00 2001
 From: Song Hongyan <hongyan.song@intel.com>
 Date: Tue, 22 Jan 2019 09:06:26 +0800
 Subject: [PATCH] HID: intel-ish: ipc: handle PIMR before ish_wakeup also clear
@@ -24,9 +24,10 @@ from IPC_IS_BUSY check.
 Signed-off-by: Song Hongyan <hongyan.song@intel.com>
 Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/intel-ish-hid/ipc/ipc.c b/drivers/hid/intel-ish-hid/ipc/ipc.c
-index 742191bb24c6..45e33c7ba9a6 100644
+index 9a60ec13cb10..a3106fcc2253 100644
 --- a/drivers/hid/intel-ish-hid/ipc/ipc.c
 +++ b/drivers/hid/intel-ish-hid/ipc/ipc.c
 @@ -91,7 +91,10 @@ static bool check_generated_interrupt(struct ishtp_device *dev)
@@ -41,7 +42,7 @@ index 742191bb24c6..45e33c7ba9a6 100644
  	}
  
  	return interrupt_generated;
-@@ -839,11 +842,11 @@ int ish_hw_start(struct ishtp_device *dev)
+@@ -843,11 +846,11 @@ int ish_hw_start(struct ishtp_device *dev)
  {
  	ish_set_host_rdy(dev);
  

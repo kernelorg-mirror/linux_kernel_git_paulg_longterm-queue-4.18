@@ -1,4 +1,4 @@
-From 59f58708c5047289589cbf6ee95146b76cf57d1e Mon Sep 17 00:00:00 2001
+From 4f14240c982283876dc461acd88748f9d1742fd8 Mon Sep 17 00:00:00 2001
 From: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Date: Tue, 11 Dec 2018 15:59:37 +0800
 Subject: [PATCH] e1000e: Exclude device from suspend direct complete
@@ -19,12 +19,13 @@ suspend.
 Signed-off-by: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Tested-by: Aaron Brown <aaron.f.brown@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 189f231075c2..e19e53d97ac5 100644
+index 23edc1364487..8b11682ebba2 100644
 --- a/drivers/net/ethernet/intel/e1000e/netdev.c
 +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -7351,6 +7351,8 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+@@ -7327,6 +7327,8 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
  
  	e1000_print_device_info(adapter);
  

@@ -1,4 +1,4 @@
-From 7ab57b76ebf632bf2231ccabe26bea33868118c6 Mon Sep 17 00:00:00 2001
+From df2d85aeb164463b9d8020e33de322829834c16c Mon Sep 17 00:00:00 2001
 From: Manfred Schlaegl <manfred.schlaegl@ginzinger.com>
 Date: Mon, 28 Jan 2019 19:01:10 +0100
 Subject: [PATCH] tty: increase the default flip buffer limit to 2*640K
@@ -28,9 +28,10 @@ allocate memory despite having some.
 Signed-off-by: Manfred Schlaegl <manfred.schlaegl@ginzinger.com>
 Signed-off-by: Martin Kepplinger <martin.kepplinger@ginzinger.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/tty_buffer.c b/drivers/tty/tty_buffer.c
-index 77070c2d1240..ec145a59f199 100644
+index ae3ce330200e..ee3aa57bc0e7 100644
 --- a/drivers/tty/tty_buffer.c
 +++ b/drivers/tty/tty_buffer.c
 @@ -26,7 +26,7 @@

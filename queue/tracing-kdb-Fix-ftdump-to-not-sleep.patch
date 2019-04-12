@@ -1,4 +1,4 @@
-From 31b265b3baaf55f209229888b7ffea523ddab366 Mon Sep 17 00:00:00 2001
+From 6c28c274cc6dc1dbb2353d11e2064b45b3c69cd0 Mon Sep 17 00:00:00 2001
 From: Douglas Anderson <dianders@chromium.org>
 Date: Fri, 8 Mar 2019 11:32:04 -0800
 Subject: [PATCH] tracing: kdb: Fix ftdump to not sleep
@@ -40,9 +40,10 @@ Link: http://lkml.kernel.org/r/20190308193205.213659-1-dianders@chromium.org
 Reported-by: Brian Norris <briannorris@chromium.org>
 Signed-off-by: Douglas Anderson <dianders@chromium.org>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/ring_buffer.h b/include/linux/ring_buffer.h
-index f1429675f252..1a40277b512c 100644
+index 003d09ab308d..f80aef63150a 100644
 --- a/include/linux/ring_buffer.h
 +++ b/include/linux/ring_buffer.h
 @@ -128,7 +128,7 @@ ring_buffer_consume(struct ring_buffer *buffer, int cpu, u64 *ts,
@@ -55,10 +56,10 @@ index f1429675f252..1a40277b512c 100644
  void ring_buffer_read_start(struct ring_buffer_iter *iter);
  void ring_buffer_read_finish(struct ring_buffer_iter *iter);
 diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index 9a91479bbbfe..41b6f96e5366 100644
+index e58fd35ff64a..cab44213d42b 100644
 --- a/kernel/trace/ring_buffer.c
 +++ b/kernel/trace/ring_buffer.c
-@@ -4191,6 +4191,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_consume);
+@@ -4140,6 +4140,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_consume);
   * ring_buffer_read_prepare - Prepare for a non consuming read of the buffer
   * @buffer: The ring buffer to read from
   * @cpu: The cpu buffer to iterate over
@@ -66,7 +67,7 @@ index 9a91479bbbfe..41b6f96e5366 100644
   *
   * This performs the initial preparations necessary to iterate
   * through the buffer.  Memory is allocated, buffer recording
-@@ -4208,7 +4209,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_consume);
+@@ -4157,7 +4158,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_consume);
   * This overall must be paired with ring_buffer_read_finish.
   */
  struct ring_buffer_iter *
@@ -75,7 +76,7 @@ index 9a91479bbbfe..41b6f96e5366 100644
  {
  	struct ring_buffer_per_cpu *cpu_buffer;
  	struct ring_buffer_iter *iter;
-@@ -4216,7 +4217,7 @@ ring_buffer_read_prepare(struct ring_buffer *buffer, int cpu)
+@@ -4165,7 +4166,7 @@ ring_buffer_read_prepare(struct ring_buffer *buffer, int cpu)
  	if (!cpumask_test_cpu(cpu, buffer->cpumask))
  		return NULL;
  
@@ -85,10 +86,10 @@ index 9a91479bbbfe..41b6f96e5366 100644
  		return NULL;
  
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index e9cc47e59d25..ccd759eaad79 100644
+index b374876cad29..9fd70ba1fa4a 100644
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
-@@ -4077,7 +4077,8 @@ __tracing_open(struct inode *inode, struct file *file, bool snapshot)
+@@ -3902,7 +3902,8 @@ __tracing_open(struct inode *inode, struct file *file, bool snapshot)
  	if (iter->cpu_file == RING_BUFFER_ALL_CPUS) {
  		for_each_tracing_cpu(cpu) {
  			iter->buffer_iter[cpu] =
@@ -98,7 +99,7 @@ index e9cc47e59d25..ccd759eaad79 100644
  		}
  		ring_buffer_read_prepare_sync();
  		for_each_tracing_cpu(cpu) {
-@@ -4087,7 +4088,8 @@ __tracing_open(struct inode *inode, struct file *file, bool snapshot)
+@@ -3912,7 +3913,8 @@ __tracing_open(struct inode *inode, struct file *file, bool snapshot)
  	} else {
  		cpu = iter->cpu_file;
  		iter->buffer_iter[cpu] =

@@ -1,4 +1,4 @@
-From c3b75a2199cdbfc1c335155fe143d842604b1baa Mon Sep 17 00:00:00 2001
+From 18c6aeb00417ca4c859dc0621d59aaecdccc9c4a Mon Sep 17 00:00:00 2001
 From: Coly Li <colyli@suse.de>
 Date: Sat, 9 Feb 2019 12:53:05 +0800
 Subject: [PATCH] bcache: fix potential div-zero error of
@@ -26,12 +26,13 @@ d_strtoul() and restrict the input range in [1, UINT_MAX].
 
 Signed-off-by: Coly Li <colyli@suse.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/sysfs.c b/drivers/md/bcache/sysfs.c
-index e4519326594f..0fad46d3a8bd 100644
+index 86be1547d1b7..2f46c639e3bb 100644
 --- a/drivers/md/bcache/sysfs.c
 +++ b/drivers/md/bcache/sysfs.c
-@@ -302,7 +302,9 @@ STORE(__cached_dev)
+@@ -261,7 +261,9 @@ STORE(__cached_dev)
  	sysfs_strtoul_clamp(writeback_rate_update_seconds,
  			    dc->writeback_rate_update_seconds,
  			    1, WRITEBACK_RATE_UPDATE_SECS_MAX);

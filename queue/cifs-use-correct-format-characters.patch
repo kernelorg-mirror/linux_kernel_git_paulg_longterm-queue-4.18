@@ -1,4 +1,4 @@
-From 259594bea574e515a148171b5cd84ce5cbdc028a Mon Sep 17 00:00:00 2001
+From e760e4bd1f20d082d9676467e70b2b46778de617 Mon Sep 17 00:00:00 2001
 From: Louis Taylor <louis@kragniz.eu>
 Date: Wed, 27 Feb 2019 22:25:15 +0000
 Subject: [PATCH] cifs: use correct format characters
@@ -40,12 +40,13 @@ Link: https://github.com/ClangBuiltLinux/linux/issues/378
 Signed-off-by: Louis Taylor <louis@kragniz.eu>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/cifs_dfs_ref.c b/fs/cifs/cifs_dfs_ref.c
-index d9b99abe1243..5d83c924cc47 100644
+index 6b61df117fd4..563e2f6268c3 100644
 --- a/fs/cifs/cifs_dfs_ref.c
 +++ b/fs/cifs/cifs_dfs_ref.c
-@@ -285,9 +285,9 @@ static void dump_referral(const struct dfs_info3_param *ref)
+@@ -271,9 +271,9 @@ static void dump_referral(const struct dfs_info3_param *ref)
  {
  	cifs_dbg(FYI, "DFS: ref path: %s\n", ref->path_name);
  	cifs_dbg(FYI, "DFS: node path: %s\n", ref->node_name);
@@ -58,7 +59,7 @@ index d9b99abe1243..5d83c924cc47 100644
  }
  
 diff --git a/fs/cifs/smb1ops.c b/fs/cifs/smb1ops.c
-index 6f92d649f6fb..f0ce27c3c6e4 100644
+index 646dcd149de1..6df84b8b2e2f 100644
 --- a/fs/cifs/smb1ops.c
 +++ b/fs/cifs/smb1ops.c
 @@ -308,7 +308,7 @@ coalesce_t2(char *second_buf, struct smb_hdr *target_hdr)

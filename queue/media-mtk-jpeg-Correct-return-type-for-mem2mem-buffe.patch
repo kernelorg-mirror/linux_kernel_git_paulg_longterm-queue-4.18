@@ -1,4 +1,4 @@
-From 1b275e4e8b70dbff9850874b30831c1bd8d3c504 Mon Sep 17 00:00:00 2001
+From 40ba940be1def2dd630e686a2421989de286cd7b Mon Sep 17 00:00:00 2001
 From: Ezequiel Garcia <ezequiel@collabora.com>
 Date: Fri, 8 Feb 2019 11:17:39 -0500
 Subject: [PATCH] media: mtk-jpeg: Correct return type for mem2mem buffer
@@ -28,12 +28,13 @@ of a void pointer.
 Signed-off-by: Ezequiel Garcia <ezequiel@collabora.com>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c b/drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c
-index 2a5d5002c27e..f761e4d8bf2a 100644
+index 328e8f650d9b..0b4f36b99156 100644
 --- a/drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c
 +++ b/drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c
-@@ -702,7 +702,7 @@ end:
+@@ -702,7 +702,7 @@ static void mtk_jpeg_buf_queue(struct vb2_buffer *vb)
  	v4l2_m2m_buf_queue(ctx->fh.m2m_ctx, to_vb2_v4l2_buffer(vb));
  }
  
@@ -132,7 +133,7 @@ index 2a5d5002c27e..f761e4d8bf2a 100644
  	v4l2_m2m_job_finish(jpeg->m2m_dev, ctx->fh.m2m_ctx);
  }
  
-@@ -921,7 +921,7 @@ static irqreturn_t mtk_jpeg_dec_irq(int irq, void *priv)
+@@ -926,7 +926,7 @@ static irqreturn_t mtk_jpeg_dec_irq(int irq, void *priv)
  {
  	struct mtk_jpeg_dev *jpeg = priv;
  	struct mtk_jpeg_ctx *ctx;
@@ -141,7 +142,7 @@ index 2a5d5002c27e..f761e4d8bf2a 100644
  	struct mtk_jpeg_src_buf *jpeg_src_buf;
  	enum vb2_buffer_state buf_state = VB2_BUF_STATE_ERROR;
  	u32	dec_irq_ret;
-@@ -938,7 +938,7 @@ static irqreturn_t mtk_jpeg_dec_irq(int irq, void *priv)
+@@ -943,7 +943,7 @@ static irqreturn_t mtk_jpeg_dec_irq(int irq, void *priv)
  
  	src_buf = v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
  	dst_buf = v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
@@ -150,7 +151,7 @@ index 2a5d5002c27e..f761e4d8bf2a 100644
  
  	if (dec_irq_ret >= MTK_JPEG_DEC_RESULT_UNDERFLOW)
  		mtk_jpeg_dec_reset(jpeg->dec_reg_base);
-@@ -948,15 +948,15 @@ static irqreturn_t mtk_jpeg_dec_irq(int irq, void *priv)
+@@ -953,15 +953,15 @@ static irqreturn_t mtk_jpeg_dec_irq(int irq, void *priv)
  		goto dec_end;
  	}
  

@@ -1,4 +1,4 @@
-From 9390dff66a52d1a60c6e517d8fa6cdbdffc83cb1 Mon Sep 17 00:00:00 2001
+From ee94b3f4d8889b7b495808066de87038b41ec67b Mon Sep 17 00:00:00 2001
 From: Masahiro Yamada <yamada.masahiro@socionext.com>
 Date: Fri, 22 Feb 2019 16:40:10 +0900
 Subject: [PATCH] kbuild: invoke syncconfig if include/config/auto.conf.cmd is
@@ -41,12 +41,13 @@ run, the other targets are marked as having been updated themselves."
 [1]: https://www.gnu.org/software/make/manual/html_node/Pattern-Intro.html
 
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Makefile b/Makefile
-index 14dae59273ec..0f438aaeb6e7 100644
+index 43a339f3345b..919814c55e5e 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -629,12 +629,15 @@ ifeq ($(may-sync-config),1)
+@@ -617,12 +617,15 @@ ifeq ($(may-sync-config),1)
  -include include/config/auto.conf.cmd
  
  # To avoid any implicit rule to kick in, define an empty command

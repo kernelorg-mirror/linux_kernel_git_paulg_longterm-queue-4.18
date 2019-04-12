@@ -1,4 +1,4 @@
-From 1fd0f29a188def2c12dd6a28fe104adbe614d593 Mon Sep 17 00:00:00 2001
+From 0f78c0dbde92f734643178e6cbd223e625d21710 Mon Sep 17 00:00:00 2001
 From: Wen Yang <yellowriver2010@hotmail.com>
 Date: Mon, 18 Feb 2019 15:13:47 +0000
 Subject: [PATCH] SoC: imx-sgtl5000: add missing put_device()
@@ -34,6 +34,7 @@ Cc: linuxppc-dev@lists.ozlabs.org
 Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/fsl/imx-sgtl5000.c b/sound/soc/fsl/imx-sgtl5000.c
 index b99e0b5e00e9..8e525f7ac08d 100644

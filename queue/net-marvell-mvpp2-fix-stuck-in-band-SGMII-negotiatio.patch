@@ -1,4 +1,4 @@
-From 316734fdcf70900a83065360cff11a5826919067 Mon Sep 17 00:00:00 2001
+From 4bec5a73ebbac408e37e62217fb53c80534b69cc Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Fri, 8 Feb 2019 15:35:43 +0000
 Subject: [PATCH] net: marvell: mvpp2: fix stuck in-band SGMII negotiation
@@ -23,12 +23,13 @@ resolves the issue.
 Tested-by: Sven Auhagen <sven.auhagen@voleatech.de>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c b/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
-index f16ba7817f62..7a60456d91be 100644
+index 3986ef83111b..e934e65df471 100644
 --- a/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
 +++ b/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
-@@ -1377,13 +1377,9 @@ static void mvpp2_port_reset(struct mvpp2_port *port)
+@@ -1372,13 +1372,9 @@ static void mvpp2_port_reset(struct mvpp2_port *port)
  	for (i = 0; i < ARRAY_SIZE(mvpp2_ethtool_regs); i++)
  		mvpp2_read_count(port, &mvpp2_ethtool_regs[i]);
  
@@ -44,7 +45,7 @@ index f16ba7817f62..7a60456d91be 100644
  }
  
  /* Change maximum receive size of the port */
-@@ -4539,12 +4535,15 @@ static void mvpp2_gmac_config(struct mvpp2_port *port, unsigned int mode,
+@@ -4305,12 +4301,15 @@ static void mvpp2_gmac_config(struct mvpp2_port *port, unsigned int mode,
  			      const struct phylink_link_state *state)
  {
  	u32 an, ctrl0, ctrl2, ctrl4;
@@ -60,7 +61,7 @@ index f16ba7817f62..7a60456d91be 100644
  	/* Force link down */
  	an &= ~MVPP2_GMAC_FORCE_LINK_PASS;
  	an |= MVPP2_GMAC_FORCE_LINK_DOWN;
-@@ -4641,6 +4640,12 @@ static void mvpp2_gmac_config(struct mvpp2_port *port, unsigned int mode,
+@@ -4383,6 +4382,12 @@ static void mvpp2_gmac_config(struct mvpp2_port *port, unsigned int mode,
  	writel(ctrl2, port->base + MVPP2_GMAC_CTRL_2_REG);
  	writel(ctrl4, port->base + MVPP22_GMAC_CTRL_4_REG);
  	writel(an, port->base + MVPP2_GMAC_AUTONEG_CONFIG);

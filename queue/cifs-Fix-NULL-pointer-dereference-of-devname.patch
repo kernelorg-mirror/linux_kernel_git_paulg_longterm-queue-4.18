@@ -1,4 +1,4 @@
-From 68e2672f8fbd1e04982b8d2798dd318bf2515dd2 Mon Sep 17 00:00:00 2001
+From 0e3f75cb6960b9e76d296de2fc09547d28dd2243 Mon Sep 17 00:00:00 2001
 From: Yao Liu <yotta.liu@ucloud.cn>
 Date: Mon, 28 Jan 2019 19:47:28 +0800
 Subject: [PATCH] cifs: Fix NULL pointer dereference of devname
@@ -34,12 +34,13 @@ Fix this by adding a NULL check on devname in cifs_parse_devname()
 
 Signed-off-by: Yao Liu <yotta.liu@ucloud.cn>
 Signed-off-by: Steve French <stfrench@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/connect.c b/fs/cifs/connect.c
-index 8463c940e0e5..2ed773b395a4 100644
+index 0b5669b4ecd5..bbd51d60502f 100644
 --- a/fs/cifs/connect.c
 +++ b/fs/cifs/connect.c
-@@ -1486,6 +1486,11 @@ cifs_parse_devname(const char *devname, struct smb_vol *vol)
+@@ -1263,6 +1263,11 @@ cifs_parse_devname(const char *devname, struct smb_vol *vol)
  	const char *delims = "/\\";
  	size_t len;
  

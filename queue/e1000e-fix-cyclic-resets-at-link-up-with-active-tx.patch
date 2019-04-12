@@ -1,4 +1,4 @@
-From 0f9e980bf5ee1a97e2e401c846b2af989eb21c61 Mon Sep 17 00:00:00 2001
+From d26fb85e871da408ec59c88f149deb2195345436 Mon Sep 17 00:00:00 2001
 From: Konstantin Khlebnikov <khlebnikov@yandex-team.ru>
 Date: Mon, 14 Jan 2019 16:29:30 +0300
 Subject: [PATCH] e1000e: fix cyclic resets at link up with active tx
@@ -47,12 +47,13 @@ rather than at each watchdog iteration.
 Signed-off-by: Konstantin Khlebnikov <khlebnikov@yandex-team.ru>
 Tested-by: Aaron Brown <aaron.f.brown@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index e19e53d97ac5..736fa51878f8 100644
+index e3945469b5c8..23edc1364487 100644
 --- a/drivers/net/ethernet/intel/e1000e/netdev.c
 +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -5309,8 +5309,13 @@ static void e1000_watchdog_task(struct work_struct *work)
+@@ -5286,8 +5286,13 @@ static void e1000_watchdog_task(struct work_struct *work)
  			/* 8000ES2LAN requires a Rx packet buffer work-around
  			 * on link down event; reset the controller to flush
  			 * the Rx packet buffer.
@@ -67,7 +68,7 @@ index e19e53d97ac5..736fa51878f8 100644
  				adapter->flags |= FLAG_RESTART_NOW;
  			else
  				pm_schedule_suspend(netdev->dev.parent,
-@@ -5333,14 +5338,6 @@ link_up:
+@@ -5310,14 +5315,6 @@ static void e1000_watchdog_task(struct work_struct *work)
  	adapter->gotc_old = adapter->stats.gotc;
  	spin_unlock(&adapter->stats64_lock);
  

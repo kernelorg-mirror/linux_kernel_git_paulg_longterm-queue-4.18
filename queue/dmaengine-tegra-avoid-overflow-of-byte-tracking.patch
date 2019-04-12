@@ -1,4 +1,4 @@
-From e486df39305864604b7e25f2a95d51039517ac57 Mon Sep 17 00:00:00 2001
+From c4c87faeead3bda57b764061eca4882c21a62ff5 Mon Sep 17 00:00:00 2001
 From: Ben Dooks <ben.dooks@codethink.co.uk>
 Date: Wed, 21 Nov 2018 16:13:19 +0000
 Subject: [PATCH] dmaengine: tegra: avoid overflow of byte tracking
@@ -29,6 +29,7 @@ Reviewed-by: Dmitry Osipenko <digetx@gmail.com>
 Signed-off-by: Ben Dooks <ben.dooks@codethink.co.uk>
 Acked-by: Jon Hunter <jonathanh@nvidia.com>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/tegra20-apb-dma.c b/drivers/dma/tegra20-apb-dma.c
 index 9a558e30c461..8219ab88a507 100644

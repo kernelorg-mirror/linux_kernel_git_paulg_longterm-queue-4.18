@@ -1,4 +1,4 @@
-From 95e512af1d279cece090d0f0132da439f09de29f Mon Sep 17 00:00:00 2001
+From 999d8e401a2220d9d3576301dda0eee43eacef3e Mon Sep 17 00:00:00 2001
 From: Rakesh Pillai <pillair@codeaurora.org>
 Date: Fri, 8 Feb 2019 15:50:24 +0200
 Subject: [PATCH] ath10k: fix shadow register implementation for WCN3990
@@ -22,6 +22,7 @@ Tested FW: WLAN.HL.2.0-01188-QCAHLSWMTPLZ-1
 Fixes: b7ba83f7c414 ("ath10k: add support for shadow register for WNC3990")
 Signed-off-by: Rakesh Pillai <pillair@codeaurora.org>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ath/ath10k/ce.c b/drivers/net/wireless/ath/ath10k/ce.c
 index 18c709c484e7..f761d651c16e 100644

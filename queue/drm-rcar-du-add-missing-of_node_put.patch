@@ -1,4 +1,4 @@
-From 4c6d8fc20b09f9684743afd72e4dbc3f15524479 Mon Sep 17 00:00:00 2001
+From f7f35f6f3579a2eca2d8de6bc52d4965277a293f Mon Sep 17 00:00:00 2001
 From: Julia Lawall <julia.lawall@lip6.fr>
 Date: Mon, 14 Jan 2019 17:44:56 +0100
 Subject: [PATCH] drm: rcar-du: add missing of_node_put
@@ -34,12 +34,13 @@ Signed-off-by: Julia Lawall <Julia.Lawall@lip6.fr>
 Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
 Reviewed-by: Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>
 Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/rcar-du/rcar_du_kms.c b/drivers/gpu/drm/rcar-du/rcar_du_kms.c
-index 663ab98d1f97..99795c677dd5 100644
+index fb46df56f0c4..0386b454e221 100644
 --- a/drivers/gpu/drm/rcar-du/rcar_du_kms.c
 +++ b/drivers/gpu/drm/rcar-du/rcar_du_kms.c
-@@ -352,6 +352,7 @@ static int rcar_du_encoders_init_one(struct rcar_du_device *rcdu,
+@@ -300,6 +300,7 @@ static int rcar_du_encoders_init_one(struct rcar_du_device *rcdu,
  		dev_dbg(rcdu->dev,
  			"connected entity %pOF is disabled, skipping\n",
  			entity);
@@ -47,7 +48,7 @@ index 663ab98d1f97..99795c677dd5 100644
  		return -ENODEV;
  	}
  
-@@ -387,6 +388,7 @@ static int rcar_du_encoders_init_one(struct rcar_du_device *rcdu,
+@@ -335,6 +336,7 @@ static int rcar_du_encoders_init_one(struct rcar_du_device *rcdu,
  		dev_warn(rcdu->dev,
  			 "no encoder found for endpoint %pOF, skipping\n",
  			 ep->local_node);

@@ -1,4 +1,4 @@
-From d9c0b2afe820fa3b3f8258a659daee2cc71ca3ef Mon Sep 17 00:00:00 2001
+From 59b1ab957611cf3ebf7603a995b8bc3005bc12d9 Mon Sep 17 00:00:00 2001
 From: Ranjani Sridharan <ranjani.sridharan@linux.intel.com>
 Date: Fri, 8 Feb 2019 17:29:53 -0600
 Subject: [PATCH] ALSA: PCM: check if ops are defined before suspending PCM
@@ -20,12 +20,13 @@ So skip suspending PCM's if their ops are NULL.
 Signed-off-by: Ranjani Sridharan <ranjani.sridharan@linux.intel.com>
 Signed-off-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index 672babd20cb1..f731f904e8cc 100644
+index cbe41d2e11de..cbdeaf176daf 100644
 --- a/sound/core/pcm_native.c
 +++ b/sound/core/pcm_native.c
-@@ -1520,6 +1520,14 @@ int snd_pcm_suspend_all(struct snd_pcm *pcm)
+@@ -1514,6 +1514,14 @@ int snd_pcm_suspend_all(struct snd_pcm *pcm)
  			/* FIXME: the open/close code should lock this as well */
  			if (substream->runtime == NULL)
  				continue;

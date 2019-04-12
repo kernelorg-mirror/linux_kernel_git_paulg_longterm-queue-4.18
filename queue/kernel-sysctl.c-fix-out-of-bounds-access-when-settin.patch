@@ -1,4 +1,4 @@
-From 9002b21465fa4d829edfc94a5a441005cffaa972 Mon Sep 17 00:00:00 2001
+From 38dd1684dbae738c9360b794f511ce3cbd321301 Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Fri, 5 Apr 2019 18:39:38 -0700
 Subject: [PATCH] kernel/sysctl.c: fix out-of-bounds access when setting
@@ -61,12 +61,13 @@ Cc: Alexey Dobriyan <adobriyan@gmail.com>
 Cc: Matteo Croce <mcroce@redhat.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sysctl.c b/kernel/sysctl.c
-index e5da394d1ca3..c9ec050bcf46 100644
+index fe20adf3b204..b04776bfefc1 100644
 --- a/kernel/sysctl.c
 +++ b/kernel/sysctl.c
-@@ -128,6 +128,7 @@ static int zero;
+@@ -125,6 +125,7 @@ static int zero;
  static int __maybe_unused one = 1;
  static int __maybe_unused two = 2;
  static int __maybe_unused four = 4;
@@ -74,7 +75,7 @@ index e5da394d1ca3..c9ec050bcf46 100644
  static unsigned long one_ul = 1;
  static unsigned long long_max = LONG_MAX;
  static int one_hundred = 100;
-@@ -1750,7 +1751,7 @@ static struct ctl_table fs_table[] = {
+@@ -1693,7 +1694,7 @@ static struct ctl_table fs_table[] = {
  		.maxlen		= sizeof(files_stat.max_files),
  		.mode		= 0644,
  		.proc_handler	= proc_doulongvec_minmax,

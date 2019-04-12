@@ -1,4 +1,4 @@
-From 9083977dabf3833298ddcd40dee28687f1e6b483 Mon Sep 17 00:00:00 2001
+From 863851391ddb0dc769f3354759f29654b5a2d39e Mon Sep 17 00:00:00 2001
 From: Sahitya Tummala <stummala@codeaurora.org>
 Date: Mon, 4 Feb 2019 13:36:53 +0530
 Subject: [PATCH] f2fs: do not use mutex lock in atomic context
@@ -26,12 +26,13 @@ spin_lock() acquired.
 Signed-off-by: Sahitya Tummala <stummala@codeaurora.org>
 Reviewed-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/trace.c b/fs/f2fs/trace.c
-index ce2a5eb210b6..d0ab533a9ce8 100644
+index a1fcd00bbb2b..8ac1851a21c0 100644
 --- a/fs/f2fs/trace.c
 +++ b/fs/f2fs/trace.c
-@@ -14,7 +14,7 @@
+@@ -17,7 +17,7 @@
  #include "trace.h"
  
  static RADIX_TREE(pids, GFP_ATOMIC);
@@ -40,7 +41,7 @@ index ce2a5eb210b6..d0ab533a9ce8 100644
  static struct last_io_info last_io;
  
  static inline void __print_last_io(void)
-@@ -58,23 +58,29 @@ void f2fs_trace_pid(struct page *page)
+@@ -61,23 +61,29 @@ void f2fs_trace_pid(struct page *page)
  
  	set_page_private(page, (unsigned long)pid);
  
@@ -73,7 +74,7 @@ index ce2a5eb210b6..d0ab533a9ce8 100644
  	radix_tree_preload_end();
  }
  
-@@ -119,7 +125,7 @@ void f2fs_trace_ios(struct f2fs_io_info *fio, int flush)
+@@ -122,7 +128,7 @@ void f2fs_trace_ios(struct f2fs_io_info *fio, int flush)
  
  void f2fs_build_trace_ios(void)
  {
@@ -82,7 +83,7 @@ index ce2a5eb210b6..d0ab533a9ce8 100644
  }
  
  #define PIDVEC_SIZE	128
-@@ -147,7 +153,7 @@ void f2fs_destroy_trace_ios(void)
+@@ -150,7 +156,7 @@ void f2fs_destroy_trace_ios(void)
  	pid_t next_pid = 0;
  	unsigned int found;
  
@@ -91,7 +92,7 @@ index ce2a5eb210b6..d0ab533a9ce8 100644
  	while ((found = gang_lookup_pids(pid, next_pid, PIDVEC_SIZE))) {
  		unsigned idx;
  
-@@ -155,5 +161,5 @@ void f2fs_destroy_trace_ios(void)
+@@ -158,5 +164,5 @@ void f2fs_destroy_trace_ios(void)
  		for (idx = 0; idx < found; idx++)
  			radix_tree_delete(&pids, pid[idx]);
  	}

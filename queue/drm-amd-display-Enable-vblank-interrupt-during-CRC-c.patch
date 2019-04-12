@@ -1,4 +1,4 @@
-From 584fcf982c3a7cbe941dd72d18458faddf95d699 Mon Sep 17 00:00:00 2001
+From 18f69d6d30255810d39d4d5d00d75c173dfe9695 Mon Sep 17 00:00:00 2001
 From: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Date: Mon, 14 Jan 2019 16:04:10 -0500
 Subject: [PATCH] drm/amd/display: Enable vblank interrupt during CRC capture
@@ -33,6 +33,7 @@ Reviewed-by: Harry Wentland <Harry.Wentland@amd.com>
 Reviewed-by: Sun peng Li <Sunpeng.Li@amd.com>
 Acked-by: Leo Li <sunpeng.li@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 index af45314aadd3..183337029456 100644

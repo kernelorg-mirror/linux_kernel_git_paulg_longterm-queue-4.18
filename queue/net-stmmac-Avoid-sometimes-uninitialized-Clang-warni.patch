@@ -1,4 +1,4 @@
-From cab04cd7a72a46d5f5a69de9e3769a7a997175fa Mon Sep 17 00:00:00 2001
+From f5f0ddafdac93f647e834145718542a58993af82 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Thu, 7 Mar 2019 11:00:28 -0700
 Subject: [PATCH] net: stmmac: Avoid sometimes uninitialized Clang warnings
@@ -28,6 +28,7 @@ Suggested-by: Nick Desaulniers <ndesaulniers@google.com>
 Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 index 2b228473cded..34ed25ab64d1 100644

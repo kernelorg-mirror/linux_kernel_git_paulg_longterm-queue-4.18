@@ -1,4 +1,4 @@
-From a5399db139cb3ad9b8502d8b1bd02da9ce0b9df0 Mon Sep 17 00:00:00 2001
+From f950d830c2c6d1681a47cdd60f2132b90af71f6e Mon Sep 17 00:00:00 2001
 From: Manfred Schlaegl <manfred.schlaegl@ginzinger.com>
 Date: Fri, 8 Feb 2019 19:24:47 +0100
 Subject: [PATCH] fbdev: fbmem: fix memory access if logo is bigger than the
@@ -29,12 +29,13 @@ Signed-off-by: Manfred Schlaegl <manfred.schlaegl@ginzinger.com>
 Signed-off-by: Martin Kepplinger <martin.kepplinger@ginzinger.com>
 Cc: Daniel Vetter <daniel.vetter@ffwll.ch>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/core/fbmem.c b/drivers/video/fbdev/core/fbmem.c
-index cb43a2258c51..4721491e6c8c 100644
+index 67c19db8762b..30414e06963f 100644
 --- a/drivers/video/fbdev/core/fbmem.c
 +++ b/drivers/video/fbdev/core/fbmem.c
-@@ -431,6 +431,9 @@ static void fb_do_show_logo(struct fb_info *info, struct fb_image *image,
+@@ -427,6 +427,9 @@ static void fb_do_show_logo(struct fb_info *info, struct fb_image *image,
  {
  	unsigned int x;
  

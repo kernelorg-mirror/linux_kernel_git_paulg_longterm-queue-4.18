@@ -1,4 +1,4 @@
-From 24319258660a84dd77f4be026a55b10a12524919 Mon Sep 17 00:00:00 2001
+From 963aea28acebc60b61aec15beb846e56cf59d76a Mon Sep 17 00:00:00 2001
 From: Tonghao Zhang <xiangxia.m.yue@gmail.com>
 Date: Mon, 4 Mar 2019 00:27:16 -0800
 Subject: [PATCH] net/mlx5: Avoid panic when setting vport rate
@@ -38,12 +38,13 @@ Signed-off-by: Tonghao Zhang <xiangxia.m.yue@gmail.com>
 Reviewed-by: Roi Dayan <roid@mellanox.com>
 Acked-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-index e582a42005f1..ecd2c747f726 100644
+index a2950a508703..9fa1b61b78d4 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-@@ -2297,19 +2297,24 @@ static int normalize_vports_min_rate(struct mlx5_eswitch *esw, u32 divider)
+@@ -2044,19 +2044,24 @@ static int normalize_vports_min_rate(struct mlx5_eswitch *esw, u32 divider)
  int mlx5_eswitch_set_vport_rate(struct mlx5_eswitch *esw, int vport,
  				u32 max_rate, u32 min_rate)
  {

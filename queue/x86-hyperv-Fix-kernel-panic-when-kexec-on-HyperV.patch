@@ -1,4 +1,4 @@
-From 179fb36abb097976997f50733d5b122a29158cba Mon Sep 17 00:00:00 2001
+From cdbf73d248f92f708aa0d431b962b5102618db2c Mon Sep 17 00:00:00 2001
 From: Kairui Song <kasong@redhat.com>
 Date: Wed, 6 Mar 2019 19:18:27 +0800
 Subject: [PATCH] x86/hyperv: Fix kernel panic when kexec on HyperV
@@ -46,12 +46,13 @@ Cc: Vitaly Kuznetsov <vkuznets@redhat.com>
 Cc: Dave Young <dyoung@redhat.com>
 Cc: devel@linuxdriverproject.org
 Link: https://lkml.kernel.org/r/20190306111827.14131-1-kasong@redhat.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/hyperv/hv_init.c b/arch/x86/hyperv/hv_init.c
-index 7abb09e2eeb8..d3f42b6bbdac 100644
+index 1ff420217298..70360b32d8c5 100644
 --- a/arch/x86/hyperv/hv_init.c
 +++ b/arch/x86/hyperv/hv_init.c
-@@ -406,6 +406,13 @@ void hyperv_cleanup(void)
+@@ -387,6 +387,13 @@ void hyperv_cleanup(void)
  	/* Reset our OS id */
  	wrmsrl(HV_X64_MSR_GUEST_OS_ID, 0);
  

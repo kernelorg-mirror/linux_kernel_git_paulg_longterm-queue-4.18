@@ -1,4 +1,4 @@
-From 67adb4b5d79d0c1c3777c37dbce0aab4c6a4ce10 Mon Sep 17 00:00:00 2001
+From 443a716b0b1f1f21dafd94ba857e1124bd8bf886 Mon Sep 17 00:00:00 2001
 From: Jaegeuk Kim <jaegeuk@kernel.org>
 Date: Tue, 12 Mar 2019 11:49:53 -0700
 Subject: [PATCH] f2fs: give some messages for inline_xattr_size
@@ -10,6 +10,7 @@ This patch adds some kernel messages when user sets wrong inline_xattr_size.
 Fixes: 500e0b28ecd3 ("f2fs: fix to check inline_xattr_size boundary correctly")
 Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
 index 423217aaa3a7..575096a089f8 100644

@@ -1,4 +1,4 @@
-From 1136b0728969901a091f0471968b2b76ed14d9ad Mon Sep 17 00:00:00 2001
+From d48592ef21898009ef4bb8d6415ea46d6bfaa1a4 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 8 Feb 2019 14:48:03 +0100
 Subject: [PATCH] genirq: Avoid summation loops for /proc/stat
@@ -38,7 +38,6 @@ Cc: Dave Chinner <david@fromorbit.com>
 Cc: Randy Dunlap <rdunlap@infradead.org>
 Link: https://lkml.kernel.org/r/20190208135020.925487496@linutronix.de
 
-
 8<-------------
 
 v2: Undo the unintentional layout change of struct irq_desc.
@@ -48,6 +47,7 @@ v2: Undo the unintentional layout change of struct irq_desc.
  kernel/irq/internals.h  |    8 +++++++-
  kernel/irq/irqdesc.c    |    7 ++++++-
  4 files changed, 24 insertions(+), 4 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/irqdesc.h b/include/linux/irqdesc.h
 index dd1e40ddac7d..875c41b23f20 100644
@@ -62,7 +62,7 @@ index dd1e40ddac7d..875c41b23f20 100644
  	unsigned long		last_unhandled;	/* Aging timer for unhandled count */
  	unsigned int		irqs_unhandled;
 diff --git a/kernel/irq/chip.c b/kernel/irq/chip.c
-index 34e969069488..e960c4f46ee0 100644
+index a2b3d9de999c..811009ebacd4 100644
 --- a/kernel/irq/chip.c
 +++ b/kernel/irq/chip.c
 @@ -855,7 +855,11 @@ void handle_percpu_irq(struct irq_desc *desc)
@@ -116,7 +116,7 @@ index ca6afa267070..e74e7eea76cf 100644
  {
  	return irq_common_data_get_node(&desc->irq_common_data);
 diff --git a/kernel/irq/irqdesc.c b/kernel/irq/irqdesc.c
-index ee062b7939d3..f98293d0e173 100644
+index afc7f902d74a..3a02fbd5afbf 100644
 --- a/kernel/irq/irqdesc.c
 +++ b/kernel/irq/irqdesc.c
 @@ -119,6 +119,7 @@ static void desc_set_defaults(unsigned int irq, struct irq_desc *desc, int node,
@@ -127,7 +127,7 @@ index ee062b7939d3..f98293d0e173 100644
  	desc->name = NULL;
  	desc->owner = owner;
  	for_each_possible_cpu(cpu)
-@@ -919,11 +920,15 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
+@@ -914,11 +915,15 @@ unsigned int kstat_irqs_cpu(unsigned int irq, int cpu)
  unsigned int kstat_irqs(unsigned int irq)
  {
  	struct irq_desc *desc = irq_to_desc(irq);

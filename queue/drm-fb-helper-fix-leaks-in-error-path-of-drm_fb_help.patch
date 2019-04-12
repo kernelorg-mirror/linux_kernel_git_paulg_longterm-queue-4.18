@@ -1,4 +1,4 @@
-From 00eb5b0da8d27b3c944bfc959c3344d665caae26 Mon Sep 17 00:00:00 2001
+From ba6a3b8df946e30643d7c0938989c21ed342249a Mon Sep 17 00:00:00 2001
 From: Peter Wu <peter@lekensteyn.nl>
 Date: Sun, 23 Dec 2018 01:55:07 +0100
 Subject: [PATCH] drm/fb-helper: fix leaks in error path of
@@ -45,12 +45,13 @@ Signed-off-by: Peter Wu <peter@lekensteyn.nl>
 Reviewed-by: Noralf Trønnes <noralf@tronnes.org>
 Signed-off-by: Noralf Trønnes <noralf@tronnes.org>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181223005507.28328-1-peter@lekensteyn.nl
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_fb_helper.c b/drivers/gpu/drm/drm_fb_helper.c
-index 80136a7a5af1..a83d9c73bcc8 100644
+index 45c13259d50a..976a8ee2cc12 100644
 --- a/drivers/gpu/drm/drm_fb_helper.c
 +++ b/drivers/gpu/drm/drm_fb_helper.c
-@@ -2866,7 +2866,7 @@ int drm_fb_helper_fbdev_setup(struct drm_device *dev,
+@@ -2819,7 +2819,7 @@ int drm_fb_helper_fbdev_setup(struct drm_device *dev,
  	return 0;
  
  err_drm_fb_helper_fini:

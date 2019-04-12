@@ -1,4 +1,4 @@
-From 03d309711d687460d1345de8a0363f45b1c8cd11 Mon Sep 17 00:00:00 2001
+From bd5a0334a46bd2892e68db77adeefdba94256ab5 Mon Sep 17 00:00:00 2001
 From: Thomas Richter <tmricht@linux.ibm.com>
 Date: Tue, 19 Feb 2019 16:36:39 +0100
 Subject: [PATCH] perf test: Fix failure of 'evsel-tp-sched' test on s390
@@ -79,9 +79,10 @@ Cc: Hendrik Brueckner <brueckner@linux.vnet.ibm.com>
 Cc: Martin Schwidefsky <schwidefsky@de.ibm.com>
 Link: http://lkml.kernel.org/r/20190219153639.31267-1-tmricht@linux.ibm.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/tests/evsel-tp-sched.c b/tools/perf/tests/evsel-tp-sched.c
-index 5cbba70bcdd0..ea7acf403727 100644
+index 67bcbf876776..d0406116c905 100644
 --- a/tools/perf/tests/evsel-tp-sched.c
 +++ b/tools/perf/tests/evsel-tp-sched.c
 @@ -43,7 +43,7 @@ int test__perf_evsel__tp_sched_test(struct test *test __maybe_unused, int subtes

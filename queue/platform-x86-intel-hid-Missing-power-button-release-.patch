@@ -1,4 +1,4 @@
-From e97a34563d18606ee5db93e495382a967f999cd4 Mon Sep 17 00:00:00 2001
+From 4d4f30e418c1b463afc184f3cf15a8cdeb159e8b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?J=C3=A9r=C3=B4me=20de=20Bretagne?=
  <jerome.debretagne@gmail.com>
 Date: Sun, 6 Jan 2019 18:56:44 +0100
@@ -32,12 +32,13 @@ Signed-off-by: Jérôme de Bretagne <jerome.debretagne@gmail.com>
 Reviewed-by: Mario Limonciello <mario.limonciello@dell.com>
 [dvhart: corrected commit reference format per checkpatch]
 Signed-off-by: Darren Hart (VMware) <dvhart@infradead.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/intel-hid.c b/drivers/platform/x86/intel-hid.c
-index e28bcf61b126..bc0d55a59015 100644
+index b5adba227783..5024a00e6dec 100644
 --- a/drivers/platform/x86/intel-hid.c
 +++ b/drivers/platform/x86/intel-hid.c
-@@ -363,7 +363,7 @@ wakeup:
+@@ -248,7 +248,7 @@ static void notify_handler(acpi_handle handle, u32 event, void *context)
  	 * the 5-button array, but still send notifies with power button
  	 * event code to this device object on power button actions.
  	 *
@@ -46,7 +47,7 @@ index e28bcf61b126..bc0d55a59015 100644
  	 */
  	if (!priv->array) {
  		if (event == 0xce) {
-@@ -372,8 +372,11 @@ wakeup:
+@@ -257,8 +257,11 @@ static void notify_handler(acpi_handle handle, u32 event, void *context)
  			return;
  		}
  

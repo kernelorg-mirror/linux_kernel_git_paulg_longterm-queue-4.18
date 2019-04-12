@@ -1,4 +1,4 @@
-From b4ff1b44bcd384d22fcbac6ebaf9cc0d33debe50 Mon Sep 17 00:00:00 2001
+From 4d8ffaac522149ddc533f33298b86e373fbabbf4 Mon Sep 17 00:00:00 2001
 From: Tejun Heo <tj@kernel.org>
 Date: Fri, 15 Feb 2019 11:01:31 -0800
 Subject: [PATCH] cgroup, rstat: Don't flush subtree root unless necessary
@@ -25,6 +25,7 @@ In a micro benchmark reading stat from ~1600 cgroups, the sys time was
 lowered by >40%.
 
 Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/cgroup/rstat.c b/kernel/cgroup/rstat.c
 index d503d1a9007c..bb95a35e8c2d 100644

@@ -1,4 +1,4 @@
-From 6e876c3dd205d30b0db6850e97a03d75457df007 Mon Sep 17 00:00:00 2001
+From 550a473c5eb2353e356389aab5f14ee1af866072 Mon Sep 17 00:00:00 2001
 From: luojiajun <luojiajun3@huawei.com>
 Date: Fri, 1 Mar 2019 00:30:00 -0500
 Subject: [PATCH] jbd2: fix invalid descriptor block checksum
@@ -24,12 +24,13 @@ This checksum problem can be reproduced by xfstests generic/388.
 Signed-off-by: luojiajun <luojiajun3@huawei.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/jbd2/commit.c b/fs/jbd2/commit.c
-index 2eb55c3361a8..efd0ce9489ae 100644
+index 8de0e7723316..bcf11c838224 100644
 --- a/fs/jbd2/commit.c
 +++ b/fs/jbd2/commit.c
-@@ -694,9 +694,11 @@ void jbd2_journal_commit_transaction(journal_t *journal)
+@@ -690,9 +690,11 @@ void jbd2_journal_commit_transaction(journal_t *journal)
                             the last tag we set up. */
  
  			tag->t_flags |= cpu_to_be16(JBD2_FLAG_LAST_TAG);

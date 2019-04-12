@@ -1,4 +1,4 @@
-From 5330367fa300742a97e20e953b1f77f48392faae Mon Sep 17 00:00:00 2001
+From fa8c67016d51ed6fc3140aa2d5ae54f256b3262a Mon Sep 17 00:00:00 2001
 From: "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>
 Date: Tue, 26 Feb 2019 10:09:34 +0530
 Subject: [PATCH] powerpc/hugetlb: Handle mmap_min_addr correctly in
@@ -30,6 +30,7 @@ Fixes: 484837601d4d ("powerpc/mm: Add radix support for hugetlb")
 Reviewed-by: Laurent Dufour <ldufour@linux.vnet.ibm.com>
 Signed-off-by: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/mm/hugetlbpage-radix.c b/arch/powerpc/mm/hugetlbpage-radix.c
 index 2486bee0f93e..97c7a39ebc00 100644

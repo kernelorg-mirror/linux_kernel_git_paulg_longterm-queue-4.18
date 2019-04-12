@@ -1,4 +1,4 @@
-From 030fc443aef663df71cd834331fd8f1ec10c30c0 Mon Sep 17 00:00:00 2001
+From 3deb5a7f3be2467f971ae42e07745d7f82431497 Mon Sep 17 00:00:00 2001
 From: Waiman Long <longman@redhat.com>
 Date: Tue, 12 Feb 2019 09:54:13 -0500
 Subject: [PATCH] genirq: Add missing documentation for tot_count
@@ -28,6 +28,7 @@ Cc: Randy Dunlap <rdunlap@infradead.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: http://lkml.kernel.org/r/1549983253-19107-1-git-send-email-longman@redhat.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/irqdesc.h b/include/linux/irqdesc.h
 index 875c41b23f20..1d679feff3f6 100644

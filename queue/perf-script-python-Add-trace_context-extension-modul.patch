@@ -1,4 +1,4 @@
-From cc437642255224e4140fed1f3e3156fc8ad91903 Mon Sep 17 00:00:00 2001
+From cfb42a42039df0894d6e30904a7d86ba1baf2a07 Mon Sep 17 00:00:00 2001
 From: Tony Jones <tonyj@suse.de>
 Date: Wed, 23 Jan 2019 16:52:24 -0800
 Subject: [PATCH] perf script python: Add trace_context extension module to
@@ -65,12 +65,13 @@ Cc: Seeteena Thoufeek <s1seetee@linux.vnet.ibm.com>
 Fixes: 66dfdff03d19 ("perf tools: Add Python 3 support")
 Link: http://lkml.kernel.org/r/20190124005229.16146-2-tonyj@suse.de
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/scripting-engines/trace-event-python.c b/tools/perf/util/scripting-engines/trace-event-python.c
-index 87ef16a1b17e..315905c748fa 100644
+index 3d46cc76c578..d0ad0b78845e 100644
 --- a/tools/perf/util/scripting-engines/trace-event-python.c
 +++ b/tools/perf/util/scripting-engines/trace-event-python.c
-@@ -1494,34 +1494,40 @@ static void _free_command_line(wchar_t **command_line, int num)
+@@ -1493,34 +1493,40 @@ static void _free_command_line(wchar_t **command_line, int num)
  static int python_start_script(const char *script, int argc, const char **argv)
  {
  	struct tables *tables = &tables_global;

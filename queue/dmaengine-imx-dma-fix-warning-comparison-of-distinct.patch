@@ -1,4 +1,4 @@
-From 9227ab5643cb8350449502dd9e3168a873ab0e3b Mon Sep 17 00:00:00 2001
+From c8bb2b2f63b8d0018e73662f0df61c3b48b409f1 Mon Sep 17 00:00:00 2001
 From: Anders Roxell <anders.roxell@linaro.org>
 Date: Thu, 10 Jan 2019 12:15:35 +0100
 Subject: [PATCH] dmaengine: imx-dma: fix warning comparison of distinct
@@ -38,12 +38,13 @@ Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
 Acked-by: Olof Johansson <olof@lixom.net>
 Reviewed-by: Fabio Estevam <festevam@gmail.com>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/imx-dma.c b/drivers/dma/imx-dma.c
-index c2fff3f6c9ca..fa3ef43fe314 100644
+index 118d371a2a4a..dfee0d895ce3 100644
 --- a/drivers/dma/imx-dma.c
 +++ b/drivers/dma/imx-dma.c
-@@ -285,7 +285,7 @@ static inline int imxdma_sg_next(struct imxdma_desc *d)
+@@ -284,7 +284,7 @@ static inline int imxdma_sg_next(struct imxdma_desc *d)
  	struct scatterlist *sg = d->sg;
  	unsigned long now;
  

@@ -1,4 +1,4 @@
-From fe9ed6d2483fda55465f32924fb15bce0fac3fac Mon Sep 17 00:00:00 2001
+From f071e9c3cadcbf3f11b03afbb59027c4a40dd458 Mon Sep 17 00:00:00 2001
 From: Lubomir Rintel <lkundrak@v3.sk>
 Date: Sun, 24 Feb 2019 12:58:02 +0100
 Subject: [PATCH] serial: 8250_pxa: honor the port number from devicetree
@@ -18,6 +18,7 @@ messes up the numbering.
 
 Signed-off-by: Lubomir Rintel <lkundrak@v3.sk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/8250/8250_pxa.c b/drivers/tty/serial/8250/8250_pxa.c
 index b9bcbe20a2be..c47188860e32 100644

@@ -1,4 +1,4 @@
-From 758a58d0bc67457f1215321a536226654a830eeb Mon Sep 17 00:00:00 2001
+From 8000434215f2a2feca87df250ccafdd78e1f72e3 Mon Sep 17 00:00:00 2001
 From: Dongli Zhang <dongli.zhang@oracle.com>
 Date: Fri, 22 Feb 2019 22:10:20 +0800
 Subject: [PATCH] loop: set GENHD_FL_NO_PART_SCAN after blkdev_reread_part()
@@ -31,12 +31,13 @@ Fixes: 0da03cab87e6 ("loop: Fix deadlock when calling blkdev_reread_part()")
 Signed-off-by: Dongli Zhang <dongli.zhang@oracle.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index e25df5ea9792..1e6edd568214 100644
+index 5d65ad0e7ad6..a1524d57b3c7 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -1089,16 +1089,12 @@ static int __loop_clr_fd(struct loop_device *lo, bool release)
+@@ -1092,16 +1092,12 @@ static int __loop_clr_fd(struct loop_device *lo, bool release)
  		kobject_uevent(&disk_to_dev(bdev->bd_disk)->kobj, KOBJ_CHANGE);
  	}
  	mapping_set_gfp_mask(filp->f_mapping, gfp);
@@ -53,7 +54,7 @@ index e25df5ea9792..1e6edd568214 100644
  	loop_unprepare_queue(lo);
  out_unlock:
  	mutex_unlock(&loop_ctl_mutex);
-@@ -1121,6 +1117,23 @@ out_unlock:
+@@ -1123,6 +1119,23 @@ static int __loop_clr_fd(struct loop_device *lo, bool release)
  		/* Device is gone, no point in returning error */
  		err = 0;
  	}

@@ -1,4 +1,4 @@
-From a50480cb6d61d5c5fc13308479407b628b6bc1c5 Mon Sep 17 00:00:00 2001
+From b0ee09be1dd6aa4c6286496fb7e5e053e725bc51 Mon Sep 17 00:00:00 2001
 From: Andrea Righi <righi.andrea@gmail.com>
 Date: Thu, 6 Dec 2018 10:56:48 +0100
 Subject: [PATCH] kprobes/x86: Blacklist non-attachable interrupt functions
@@ -23,12 +23,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Yonghong Song <yhs@fb.com>
 Link: http://lkml.kernel.org/r/20181206095648.GA8249@Dell
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
-index ce25d84023c0..1f0efdb7b629 100644
+index 0ab33af41fbd..4a8cdedb212d 100644
 --- a/arch/x86/entry/entry_64.S
 +++ b/arch/x86/entry/entry_64.S
-@@ -566,6 +566,7 @@ ENTRY(interrupt_entry)
+@@ -626,6 +626,7 @@ ENTRY(interrupt_entry)
  
  	ret
  END(interrupt_entry)
@@ -36,7 +37,7 @@ index ce25d84023c0..1f0efdb7b629 100644
  
  
  /* Interrupt entry/exit. */
-@@ -766,6 +767,7 @@ native_irq_return_ldt:
+@@ -825,6 +826,7 @@ native_irq_return_ldt:
  	jmp	native_irq_return_iret
  #endif
  END(common_interrupt)
@@ -44,7 +45,7 @@ index ce25d84023c0..1f0efdb7b629 100644
  
  /*
   * APIC interrupts.
-@@ -780,6 +782,7 @@ ENTRY(\sym)
+@@ -839,6 +841,7 @@ ENTRY(\sym)
  	call	\do_sym	/* rdi points to pt_regs */
  	jmp	ret_from_intr
  END(\sym)
@@ -52,7 +53,7 @@ index ce25d84023c0..1f0efdb7b629 100644
  .endm
  
  /* Make sure APIC interrupt handlers end up in the irqentry section: */
-@@ -960,6 +963,7 @@ ENTRY(\sym)
+@@ -983,6 +986,7 @@ ENTRY(\sym)
  
  	jmp	error_exit
  	.endif

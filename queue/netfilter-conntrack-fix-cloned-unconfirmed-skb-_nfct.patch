@@ -1,4 +1,4 @@
-From 13f5251fd17088170c18844534682d9cab5ff5aa Mon Sep 17 00:00:00 2001
+From eeff803e8a7e5ea9067ebbfeb595e626fe67cb03 Mon Sep 17 00:00:00 2001
 From: Chieh-Min Wang <chiehminw@synology.com>
 Date: Tue, 12 Feb 2019 00:59:55 +0100
 Subject: [PATCH] netfilter: conntrack: fix cloned unconfirmed skb->_nfct race
@@ -95,12 +95,13 @@ once.
 
 Signed-off-by: Chieh-Min Wang <chiehminw@synology.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_conntrack_core.c b/net/netfilter/nf_conntrack_core.c
-index 815956ac5a76..85de2a7b0ede 100644
+index 6d39c7c6a330..07636c634d6b 100644
 --- a/net/netfilter/nf_conntrack_core.c
 +++ b/net/netfilter/nf_conntrack_core.c
-@@ -936,10 +936,18 @@ __nf_conntrack_confirm(struct sk_buff *skb)
+@@ -757,10 +757,18 @@ __nf_conntrack_confirm(struct sk_buff *skb)
  	 * REJECT will give spurious warnings here.
  	 */
  

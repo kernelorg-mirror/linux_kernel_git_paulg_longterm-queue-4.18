@@ -1,4 +1,4 @@
-From 4e46c2a956215482418d7b315749fb1b6c6bc224 Mon Sep 17 00:00:00 2001
+From d3ee7d4ed5d648aee9ef83a2f034f267eb62e7d3 Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Sat, 2 Feb 2019 10:41:16 +0100
 Subject: [PATCH] efi/arm/arm64: Allow SetVirtualAddressMap() to be omitted
@@ -63,12 +63,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: linux-efi@vger.kernel.org
 Link: http://lkml.kernel.org/r/20190202094119.13230-8-ard.biesheuvel@linaro.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/firmware/efi/libstub/arm-stub.c b/drivers/firmware/efi/libstub/arm-stub.c
-index eee42d5e25ee..626ec4b4a664 100644
+index 01a9d78ee415..3b1e1dc3fb46 100644
 --- a/drivers/firmware/efi/libstub/arm-stub.c
 +++ b/drivers/firmware/efi/libstub/arm-stub.c
-@@ -370,6 +370,11 @@ void efi_get_virtmap(efi_memory_desc_t *memory_map, unsigned long map_size,
+@@ -364,6 +364,11 @@ void efi_get_virtmap(efi_memory_desc_t *memory_map, unsigned long map_size,
  		paddr = in->phys_addr;
  		size = in->num_pages * EFI_PAGE_SIZE;
  
@@ -81,10 +82,10 @@ index eee42d5e25ee..626ec4b4a664 100644
  		 * Make the mapping compatible with 64k pages: this allows
  		 * a 4k page size kernel to kexec a 64k page size kernel and
 diff --git a/drivers/firmware/efi/libstub/efi-stub-helper.c b/drivers/firmware/efi/libstub/efi-stub-helper.c
-index 8f2d000bec75..e4610e72b78f 100644
+index 50a9cab5a834..39f87e6dac5c 100644
 --- a/drivers/firmware/efi/libstub/efi-stub-helper.c
 +++ b/drivers/firmware/efi/libstub/efi-stub-helper.c
-@@ -31,6 +31,7 @@ static unsigned long __chunk_size = EFI_READ_CHUNK_SIZE;
+@@ -34,6 +34,7 @@ static unsigned long __chunk_size = EFI_READ_CHUNK_SIZE;
  
  static int __section(.data) __nokaslr;
  static int __section(.data) __quiet;
@@ -92,7 +93,7 @@ index 8f2d000bec75..e4610e72b78f 100644
  
  int __pure nokaslr(void)
  {
-@@ -40,6 +41,10 @@ int __pure is_quiet(void)
+@@ -43,6 +44,10 @@ int __pure is_quiet(void)
  {
  	return __quiet;
  }
@@ -103,7 +104,7 @@ index 8f2d000bec75..e4610e72b78f 100644
  
  #define EFI_MMAP_NR_SLACK_SLOTS	8
  
-@@ -479,6 +484,11 @@ efi_status_t efi_parse_options(char const *cmdline)
+@@ -454,6 +459,11 @@ efi_status_t efi_parse_options(char const *cmdline)
  			__chunk_size = -1UL;
  		}
  
@@ -116,7 +117,7 @@ index 8f2d000bec75..e4610e72b78f 100644
  		while (*str && *str != ' ' && *str != ',')
  			str++;
 diff --git a/drivers/firmware/efi/libstub/efistub.h b/drivers/firmware/efi/libstub/efistub.h
-index cefcf6ba3150..1b1dfcaa6fb9 100644
+index f59564b72ddc..2adde22b4a9f 100644
 --- a/drivers/firmware/efi/libstub/efistub.h
 +++ b/drivers/firmware/efi/libstub/efistub.h
 @@ -27,6 +27,7 @@
@@ -128,10 +129,10 @@ index cefcf6ba3150..1b1dfcaa6fb9 100644
  #define pr_efi(sys_table, msg)		do {				\
  	if (!is_quiet()) efi_printk(sys_table, "EFI stub: "msg);	\
 diff --git a/drivers/firmware/efi/libstub/fdt.c b/drivers/firmware/efi/libstub/fdt.c
-index 7cfc51935c4b..5440ba17a1c5 100644
+index 0c0d2312f4a8..dba296a44f4e 100644
 --- a/drivers/firmware/efi/libstub/fdt.c
 +++ b/drivers/firmware/efi/libstub/fdt.c
-@@ -318,6 +318,9 @@ efi_status_t allocate_new_fdt_and_exit_boot(efi_system_table_t *sys_table,
+@@ -327,6 +327,9 @@ efi_status_t allocate_new_fdt_and_exit_boot(efi_system_table_t *sys_table,
  	if (status == EFI_SUCCESS) {
  		efi_set_virtual_address_map_t *svam;
  

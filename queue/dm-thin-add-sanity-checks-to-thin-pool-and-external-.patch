@@ -1,4 +1,4 @@
-From 70de2cbda8a5d788284469e755f8b097d339c240 Mon Sep 17 00:00:00 2001
+From 8ccdd11e625274f85aaec9ccd80433ba59858895 Mon Sep 17 00:00:00 2001
 From: "Jason Cai (Xiang Feng)" <jason.cai.kern@gmail.com>
 Date: Sun, 20 Jan 2019 22:39:13 +0800
 Subject: [PATCH] dm thin: add sanity checks to thin-pool and external snapshot
@@ -70,12 +70,13 @@ retrieve_status+0xa5/0x1f0 [dm_mod]
 
 Signed-off-by: Jason Cai (Xiang Feng) <jason.cai@linux.alibaba.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-thin.c b/drivers/md/dm-thin.c
-index 0d9ded0f5e50..fcd887703f95 100644
+index 460ccce250e9..8e20c48a4d2d 100644
 --- a/drivers/md/dm-thin.c
 +++ b/drivers/md/dm-thin.c
-@@ -3283,6 +3283,13 @@ static int pool_ctr(struct dm_target *ti, unsigned argc, char **argv)
+@@ -3300,6 +3300,13 @@ static int pool_ctr(struct dm_target *ti, unsigned argc, char **argv)
  	as.argc = argc;
  	as.argv = argv;
  
@@ -89,7 +90,7 @@ index 0d9ded0f5e50..fcd887703f95 100644
  	/*
  	 * Set default pool features.
  	 */
-@@ -4167,6 +4174,12 @@ static int thin_ctr(struct dm_target *ti, unsigned argc, char **argv)
+@@ -4182,6 +4189,12 @@ static int thin_ctr(struct dm_target *ti, unsigned argc, char **argv)
  	tc->sort_bio_list = RB_ROOT;
  
  	if (argc == 3) {

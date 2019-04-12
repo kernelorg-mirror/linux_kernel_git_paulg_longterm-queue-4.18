@@ -1,4 +1,4 @@
-From 4790595723d4b833b18c994973d39f9efb842887 Mon Sep 17 00:00:00 2001
+From 3c00a1cb4acb737989f50b4e91afa7751ae3af9f Mon Sep 17 00:00:00 2001
 From: Xiang Chen <chenxiang66@hisilicon.com>
 Date: Thu, 28 Feb 2019 22:50:58 +0800
 Subject: [PATCH] scsi: hisi_sas: Fix a timeout race of driver internal and SMP
@@ -38,12 +38,13 @@ called when on SAS controller reset.
 Signed-off-by: Xiang Chen <chenxiang66@hisilicon.com>
 Signed-off-by: John Garry <john.garry@huawei.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/hisi_sas/hisi_sas_main.c b/drivers/scsi/hisi_sas/hisi_sas_main.c
-index 923296653ed7..dd03dcbd3786 100644
+index ea36307e21e9..5c372a41daa3 100644
 --- a/drivers/scsi/hisi_sas/hisi_sas_main.c
 +++ b/drivers/scsi/hisi_sas/hisi_sas_main.c
-@@ -980,7 +980,8 @@ static void hisi_sas_do_release_task(struct hisi_hba *hisi_hba, struct sas_task
+@@ -856,7 +856,8 @@ static void hisi_sas_do_release_task(struct hisi_hba *hisi_hba, struct sas_task
  		spin_lock_irqsave(&task->task_state_lock, flags);
  		task->task_state_flags &=
  			~(SAS_TASK_STATE_PENDING | SAS_TASK_AT_INITIATOR);

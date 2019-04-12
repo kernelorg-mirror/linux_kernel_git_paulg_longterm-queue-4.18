@@ -1,4 +1,4 @@
-From 8e2f311a68494a6677c1724bdcb10bada21af37c Mon Sep 17 00:00:00 2001
+From 971bbec6d4c6e575a8609dc17a924981e5d5c4db Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Fri, 11 Jan 2019 14:46:15 +0100
 Subject: [PATCH] netfilter: physdev: relax br_netfilter dependency
@@ -28,12 +28,13 @@ anymore.
 
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/netfilter/br_netfilter.h b/include/net/netfilter/br_netfilter.h
-index 4cd56808ac4e..89808ce293c4 100644
+index 74af19c3a8f7..a4ba601b5d04 100644
 --- a/include/net/netfilter/br_netfilter.h
 +++ b/include/net/netfilter/br_netfilter.h
-@@ -43,7 +43,6 @@ static inline struct rtable *bridge_parent_rtable(const struct net_device *dev)
+@@ -49,7 +49,6 @@ static inline struct rtable *bridge_parent_rtable(const struct net_device *dev)
  }
  
  struct net_device *setup_pre_routing(struct sk_buff *skb);
@@ -42,10 +43,10 @@ index 4cd56808ac4e..89808ce293c4 100644
  #if IS_ENABLED(CONFIG_IPV6)
  int br_validate_ipv6(struct net *net, struct sk_buff *skb);
 diff --git a/net/bridge/br_netfilter_hooks.c b/net/bridge/br_netfilter_hooks.c
-index c93c35bb73dd..40d058378b52 100644
+index 15e1c1527293..499b392f4f9c 100644
 --- a/net/bridge/br_netfilter_hooks.c
 +++ b/net/bridge/br_netfilter_hooks.c
-@@ -881,11 +881,6 @@ static const struct nf_br_ops br_ops = {
+@@ -883,11 +883,6 @@ static const struct nf_br_ops br_ops = {
  	.br_dev_xmit_hook =	br_nf_dev_xmit,
  };
  
@@ -58,10 +59,10 @@ index c93c35bb73dd..40d058378b52 100644
   * br_dev_queue_push_xmit is called afterwards */
  static const struct nf_hook_ops br_nf_ops[] = {
 diff --git a/net/netfilter/xt_physdev.c b/net/netfilter/xt_physdev.c
-index 4034d70bff39..b2e39cb6a590 100644
+index 9d6d67b953ac..05f00fb20b04 100644
 --- a/net/netfilter/xt_physdev.c
 +++ b/net/netfilter/xt_physdev.c
-@@ -96,8 +96,7 @@ match_outdev:
+@@ -96,8 +96,7 @@ physdev_mt(const struct sk_buff *skb, struct xt_action_param *par)
  static int physdev_mt_check(const struct xt_mtchk_param *par)
  {
  	const struct xt_physdev_info *info = par->matchinfo;

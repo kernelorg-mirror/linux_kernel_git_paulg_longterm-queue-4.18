@@ -1,4 +1,4 @@
-From 92d1d07daad65c300c7d0b68bbef8867e9895d54 Mon Sep 17 00:00:00 2001
+From 97482ea1b632d4cdffd765454b9975e8ccfa90d0 Mon Sep 17 00:00:00 2001
 From: Qian Cai <cai@lca.pw>
 Date: Tue, 5 Mar 2019 15:42:03 -0800
 Subject: [PATCH] mm/slab.c: kmemleak no scan alien caches
@@ -99,12 +99,13 @@ Cc: Joonsoo Kim <iamjoonsoo.kim@lge.com>
 Cc: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/slab.c b/mm/slab.c
-index 91c1863df93d..757e646baa5d 100644
+index 364e42d5a399..b8e0ec74330f 100644
 --- a/mm/slab.c
 +++ b/mm/slab.c
-@@ -550,14 +550,6 @@ static void start_cpu_timer(int cpu)
+@@ -563,14 +563,6 @@ static void start_cpu_timer(int cpu)
  
  static void init_arraycache(struct array_cache *ac, int limit, int batch)
  {
@@ -119,7 +120,7 @@ index 91c1863df93d..757e646baa5d 100644
  	if (ac) {
  		ac->avail = 0;
  		ac->limit = limit;
-@@ -573,6 +565,14 @@ static struct array_cache *alloc_arraycache(int node, int entries,
+@@ -586,6 +578,14 @@ static struct array_cache *alloc_arraycache(int node, int entries,
  	struct array_cache *ac = NULL;
  
  	ac = kmalloc_node(memsize, gfp, node);
@@ -134,7 +135,7 @@ index 91c1863df93d..757e646baa5d 100644
  	init_arraycache(ac, entries, batchcount);
  	return ac;
  }
-@@ -667,6 +667,7 @@ static struct alien_cache *__alloc_alien_cache(int node, int entries,
+@@ -680,6 +680,7 @@ static struct alien_cache *__alloc_alien_cache(int node, int entries,
  
  	alc = kmalloc_node(memsize, gfp, node);
  	if (alc) {

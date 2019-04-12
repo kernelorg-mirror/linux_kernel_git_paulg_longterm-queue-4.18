@@ -1,4 +1,4 @@
-From b8b1a9f8157e9687ba6e50d16ffb676050674cb2 Mon Sep 17 00:00:00 2001
+From a0b084efbca2b7fc6c8d61ff06fc8df4d64e35a5 Mon Sep 17 00:00:00 2001
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Date: Tue, 5 Mar 2019 15:46:47 -0800
 Subject: [PATCH] memcg: killed threads should not invoke memcg OOM killer
@@ -43,6 +43,7 @@ Cc: David Rientjes <rientjes@google.com>
 Cc: Kirill Tkhai <ktkhai@virtuozzo.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/memcontrol.c b/mm/memcontrol.c
 index b2173f7e5164..10c0e0a6e3ca 100644

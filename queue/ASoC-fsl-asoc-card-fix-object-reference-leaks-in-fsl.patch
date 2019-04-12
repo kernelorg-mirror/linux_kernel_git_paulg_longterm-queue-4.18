@@ -1,4 +1,4 @@
-From 11907e9d3533648615db08140e3045b829d2c141 Mon Sep 17 00:00:00 2001
+From f0a3e91f8a707d9e315a679a25f3c877134f38fc Mon Sep 17 00:00:00 2001
 From: wen yang <yellowriver2010@hotmail.com>
 Date: Sat, 2 Feb 2019 14:53:16 +0000
 Subject: [PATCH] ASoC: fsl-asoc-card: fix object reference leaks in
@@ -22,12 +22,13 @@ Cc: alsa-devel@alsa-project.org
 Cc: linuxppc-dev@lists.ozlabs.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/fsl/fsl-asoc-card.c b/sound/soc/fsl/fsl-asoc-card.c
-index 81f2fe2c6d23..60f87a0d99f4 100644
+index 4a6750aa3637..55382850df6b 100644
 --- a/sound/soc/fsl/fsl-asoc-card.c
 +++ b/sound/soc/fsl/fsl-asoc-card.c
-@@ -689,6 +689,7 @@ static int fsl_asoc_card_probe(struct platform_device *pdev)
+@@ -693,6 +693,7 @@ static int fsl_asoc_card_probe(struct platform_device *pdev)
  asrc_fail:
  	of_node_put(asrc_np);
  	of_node_put(codec_np);

@@ -1,4 +1,4 @@
-From afd07389d3f4933c7f7817a92fb5e053d59a3182 Mon Sep 17 00:00:00 2001
+From 8665c0a70c14300fb6dd57691cd17b382ee18d62 Mon Sep 17 00:00:00 2001
 From: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
 Date: Tue, 5 Mar 2019 15:45:59 -0800
 Subject: [PATCH] mm/vmalloc.c: fix kernel BUG at mm/vmalloc.c:512!
@@ -35,12 +35,13 @@ Cc: Thomas Garnier <thgarnie@google.com>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index e83961767dc1..77006fa1a90b 100644
+index 0a4276cfc277..aec5ae64abc8 100644
 --- a/mm/vmalloc.c
 +++ b/mm/vmalloc.c
-@@ -498,7 +498,11 @@ nocache:
+@@ -498,7 +498,11 @@ static struct vmap_area *alloc_vmap_area(unsigned long size,
  	}
  
  found:

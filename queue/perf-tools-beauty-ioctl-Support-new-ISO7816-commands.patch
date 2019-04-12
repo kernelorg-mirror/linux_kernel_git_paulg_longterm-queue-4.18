@@ -1,4 +1,4 @@
-From a4243e1494532ab8fa679a4134153149a71fa331 Mon Sep 17 00:00:00 2001
+From 8b351f1a16f58b9e9f6da5ef4b28c82fcae00bb5 Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Mon, 19 Nov 2018 12:38:50 -0800
 Subject: [PATCH] perf tools beauty ioctl: Support new ISO7816 commands
@@ -21,12 +21,13 @@ Cc: Nicolas Ferre <nicolas.ferre@microchip.com>
 Cc: Wang Nan <wangnan0@huawei.com>
 Link: https://lkml.kernel.org/n/tip-7bds48dhckfnleie08mit314@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/trace/beauty/ioctl.c b/tools/perf/trace/beauty/ioctl.c
-index 5d2a7fd8d407..eae59ad15ce3 100644
+index 1be3b4cf0827..7edaa0681808 100644
 --- a/tools/perf/trace/beauty/ioctl.c
 +++ b/tools/perf/trace/beauty/ioctl.c
-@@ -31,6 +31,7 @@ static size_t ioctl__scnprintf_tty_cmd(int nr, int dir, char *bf, size_t size)
+@@ -32,6 +32,7 @@ static size_t ioctl__scnprintf_tty_cmd(int nr, int dir, char *bf, size_t size)
  	"TCSETSW2", "TCSETSF2", "TIOCGRS48", "TIOCSRS485", "TIOCGPTN", "TIOCSPTLCK",
  	"TIOCGDEV", "TCSETX", "TCSETXF", "TCSETXW", "TIOCSIG", "TIOCVHANGUP", "TIOCGPKT",
  	"TIOCGPTLCK", [_IOC_NR(TIOCGEXCL)] = "TIOCGEXCL", "TIOCGPTPEER",

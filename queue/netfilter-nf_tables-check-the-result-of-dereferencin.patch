@@ -1,4 +1,4 @@
-From 8f95c0268654be0f326cb4cac20e235be2623d16 Mon Sep 17 00:00:00 2001
+From 83adefb95db6f341f2f0e5a657e206f2caf4eed0 Mon Sep 17 00:00:00 2001
 From: Li RongQing <lirongqing@baidu.com>
 Date: Tue, 26 Feb 2019 17:13:56 +0800
 Subject: [PATCH] netfilter: nf_tables: check the result of dereferencing
@@ -26,6 +26,7 @@ Signed-off-by: Eric Dumazet <eric.dumazet@gmail.com>
 Signed-off-by: Zhang Yu <zhangyu31@baidu.com>
 Signed-off-by: Li RongQing <lirongqing@baidu.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_tables_core.c b/net/netfilter/nf_tables_core.c
 index 8de912ca53d3..9721cc6752a0 100644

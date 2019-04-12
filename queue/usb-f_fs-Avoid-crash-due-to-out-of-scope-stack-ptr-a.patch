@@ -1,4 +1,4 @@
-From 54f64d5c983f939901dacc8cfc0983727c5c742e Mon Sep 17 00:00:00 2001
+From 095eb804af7115bddf3e9cfbd8ee47a72bb7f470 Mon Sep 17 00:00:00 2001
 From: John Stultz <john.stultz@linaro.org>
 Date: Tue, 5 Feb 2019 10:24:40 -0800
 Subject: [PATCH] usb: f_fs: Avoid crash due to out-of-scope stack ptr access
@@ -79,12 +79,13 @@ Cc: Linux USB List <linux-usb@vger.kernel.org>
 Suggested-by: Alan Stern <stern@rowland.harvard.edu>
 Signed-off-by: John Stultz <john.stultz@linaro.org>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
-index 66a2c165b4b7..20413c276c61 100644
+index 31e8bf3578c8..aa15593a3ac4 100644
 --- a/drivers/usb/gadget/function/f_fs.c
 +++ b/drivers/usb/gadget/function/f_fs.c
-@@ -1082,6 +1082,7 @@ static ssize_t ffs_epfile_io(struct file *file, struct ffs_io_data *io_data)
+@@ -1008,6 +1008,7 @@ static ssize_t ffs_epfile_io(struct file *file, struct ffs_io_data *io_data)
  			 * condition with req->complete callback.
  			 */
  			usb_ep_dequeue(ep->ep, req);

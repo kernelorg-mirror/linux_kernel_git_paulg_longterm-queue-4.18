@@ -1,4 +1,4 @@
-From 72e0b15cb24a497d7d0d4707cf51ff40c185ae8c Mon Sep 17 00:00:00 2001
+From 3780a4b74c3c2922fb30e9d0fac4aa514fde6c6c Mon Sep 17 00:00:00 2001
 From: Tony Jones <tonyj@suse.de>
 Date: Wed, 23 Jan 2019 16:52:25 -0800
 Subject: [PATCH] perf script python: Use PyBytes for attr in
@@ -39,9 +39,10 @@ Cc: Seeteena Thoufeek <s1seetee@linux.vnet.ibm.com>
 Fixes: 66dfdff03d19 ("perf tools: Add Python 3 support")
 Link: http://lkml.kernel.org/r/20190124005229.16146-3-tonyj@suse.de
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/scripting-engines/trace-event-python.c b/tools/perf/util/scripting-engines/trace-event-python.c
-index 315905c748fa..7059d1be2d09 100644
+index bc32e57d17be..3d46cc76c578 100644
 --- a/tools/perf/util/scripting-engines/trace-event-python.c
 +++ b/tools/perf/util/scripting-engines/trace-event-python.c
 @@ -733,8 +733,7 @@ static PyObject *get_perf_sample_dict(struct perf_sample *sample,

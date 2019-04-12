@@ -1,4 +1,4 @@
-From 0c81585499601acd1d0e1cbf424cabfaee60628c Mon Sep 17 00:00:00 2001
+From 8ee6470c2a36052b552604dc37cfe1fe7ac70234 Mon Sep 17 00:00:00 2001
 From: Qian Cai <cai@lca.pw>
 Date: Tue, 5 Mar 2019 15:49:46 -0800
 Subject: [PATCH] mm/page_ext.c: fix an imbalance with kmemleak
@@ -60,9 +60,10 @@ Signed-off-by: Qian Cai <cai@lca.pw>
 Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_ext.c b/mm/page_ext.c
-index 762d5b7eb523..ab4244920e0f 100644
+index ccb8a3d1c337..2da62af4cdd5 100644
 --- a/mm/page_ext.c
 +++ b/mm/page_ext.c
 @@ -273,6 +273,7 @@ static void free_page_ext(void *addr)

@@ -1,4 +1,4 @@
-From 5704a06810682683355624923547b41540e2801a Mon Sep 17 00:00:00 2001
+From eeaa2dbc673db157f29184a88d1b1f094a1323f6 Mon Sep 17 00:00:00 2001
 From: Shuriyc Chu <sureeju@gmail.com>
 Date: Tue, 5 Mar 2019 15:41:56 -0800
 Subject: [PATCH] fs/file.c: initialize init_files.resize_wait
@@ -58,9 +58,10 @@ Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Al Viro <viro@zeniv.linux.org.uk>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/file.c b/fs/file.c
-index 3209ee271c41..a10487aa0a84 100644
+index 7ffd6e9d103d..780d29e58847 100644
 --- a/fs/file.c
 +++ b/fs/file.c
 @@ -457,6 +457,7 @@ struct files_struct init_files = {

@@ -1,4 +1,4 @@
-From 6e77c413e8e73d0f36b5358b601389d75ec4451c Mon Sep 17 00:00:00 2001
+From 06b8b36516f276b2bbe53b94d2ab19ab134b8e18 Mon Sep 17 00:00:00 2001
 From: Tonghao Zhang <xiangxia.m.yue@gmail.com>
 Date: Mon, 4 Mar 2019 00:27:15 -0800
 Subject: [PATCH] net/mlx5: Avoid panic when setting vport mac, getting vport
@@ -49,12 +49,13 @@ Signed-off-by: Tonghao Zhang <xiangxia.m.yue@gmail.com>
 Reviewed-by: Roi Dayan <roid@mellanox.com>
 Acked-by: Saeed Mahameed <saeedm@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-index d0b28251abf2..e582a42005f1 100644
+index 9fa1b61b78d4..3edd9293f69d 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.c
-@@ -1931,7 +1931,7 @@ int mlx5_eswitch_set_vport_mac(struct mlx5_eswitch *esw,
+@@ -1797,7 +1797,7 @@ int mlx5_eswitch_set_vport_mac(struct mlx5_eswitch *esw,
  	u64 node_guid;
  	int err = 0;
  
@@ -63,7 +64,7 @@ index d0b28251abf2..e582a42005f1 100644
  		return -EPERM;
  	if (!LEGAL_VPORT(esw, vport) || is_multicast_ether_addr(mac))
  		return -EINVAL;
-@@ -2005,7 +2005,7 @@ int mlx5_eswitch_get_vport_config(struct mlx5_eswitch *esw,
+@@ -1871,7 +1871,7 @@ int mlx5_eswitch_get_vport_config(struct mlx5_eswitch *esw,
  {
  	struct mlx5_vport *evport;
  

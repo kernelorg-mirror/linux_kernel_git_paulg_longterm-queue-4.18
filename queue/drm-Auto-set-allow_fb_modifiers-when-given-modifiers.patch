@@ -1,4 +1,4 @@
-From 890880ddfdbe256083170866e49c87618b706ac7 Mon Sep 17 00:00:00 2001
+From 64dc3975a44683098bfa0dc0f96bcf41a63c8820 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Date: Fri, 4 Jan 2019 09:56:10 +0100
 Subject: [PATCH] drm: Auto-set allow_fb_modifiers when given modifiers at
@@ -23,12 +23,13 @@ Reviewed-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Signed-off-by: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Signed-off-by: Maxime Ripard <maxime.ripard@bootlin.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190104085610.5829-1-paul.kocialkowski@bootlin.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_plane.c b/drivers/gpu/drm/drm_plane.c
-index 5f650d8fc66b..4cfb56893b7f 100644
+index 035054455301..1bffbfd2cfa9 100644
 --- a/drivers/gpu/drm/drm_plane.c
 +++ b/drivers/gpu/drm/drm_plane.c
-@@ -220,6 +220,9 @@ int drm_universal_plane_init(struct drm_device *dev, struct drm_plane *plane,
+@@ -207,6 +207,9 @@ int drm_universal_plane_init(struct drm_device *dev, struct drm_plane *plane,
  			format_modifier_count++;
  	}
  

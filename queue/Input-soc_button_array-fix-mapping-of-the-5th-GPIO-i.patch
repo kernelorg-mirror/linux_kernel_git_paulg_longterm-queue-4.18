@@ -1,4 +1,4 @@
-From e9eb788f9442d1b5d93efdb30c3be071ce8a22b1 Mon Sep 17 00:00:00 2001
+From 12b16d0cb514a258648e03340560393795e74ab5 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Thu, 3 Jan 2019 18:10:45 -0800
 Subject: [PATCH] Input: soc_button_array - fix mapping of the 5th GPIO in a
@@ -32,12 +32,13 @@ This commit fixes this by maping the 5th GPIO to KEY_ROTATE_LOCK_TOGGLE.
 
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/misc/soc_button_array.c b/drivers/input/misc/soc_button_array.c
-index f53923b1593b..bb458beecb43 100644
+index 23520df7650f..55cd6e0b409c 100644
 --- a/drivers/input/misc/soc_button_array.c
 +++ b/drivers/input/misc/soc_button_array.c
-@@ -377,7 +377,7 @@ static struct soc_button_info soc_button_PNP0C40[] = {
+@@ -373,7 +373,7 @@ static struct soc_button_info soc_button_PNP0C40[] = {
  	{ "home", 1, EV_KEY, KEY_LEFTMETA, false, true },
  	{ "volume_up", 2, EV_KEY, KEY_VOLUMEUP, true, false },
  	{ "volume_down", 3, EV_KEY, KEY_VOLUMEDOWN, true, false },

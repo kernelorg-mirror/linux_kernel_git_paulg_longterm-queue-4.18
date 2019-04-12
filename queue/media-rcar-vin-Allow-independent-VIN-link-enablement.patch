@@ -1,4 +1,4 @@
-From c5ff0edb8e2270a75935c73217fb0de1abd2d910 Mon Sep 17 00:00:00 2001
+From 0dc80f8048e1c7c2f51fe410eaba8e0f3cf05cae Mon Sep 17 00:00:00 2001
 From: Steve Longerbeam <slongerbeam@gmail.com>
 Date: Mon, 14 Jan 2019 20:10:19 -0500
 Subject: [PATCH] media: rcar-vin: Allow independent VIN link enablement
@@ -40,12 +40,13 @@ Signed-off-by: Steve Longerbeam <slongerbeam@gmail.com>
 Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/rcar-vin/rcar-core.c b/drivers/media/platform/rcar-vin/rcar-core.c
-index b28e3ff191c2..594d80434004 100644
+index d3072e166a1c..6d02ac649527 100644
 --- a/drivers/media/platform/rcar-vin/rcar-core.c
 +++ b/drivers/media/platform/rcar-vin/rcar-core.c
-@@ -131,9 +131,13 @@ static int rvin_group_link_notify(struct media_link *link, u32 flags,
+@@ -133,9 +133,13 @@ static int rvin_group_link_notify(struct media_link *link, u32 flags,
  	    !is_media_entity_v4l2_video_device(link->sink->entity))
  		return 0;
  

@@ -1,4 +1,4 @@
-From 3e3380d0675d5e20b0af067d60cb947a4348bf9b Mon Sep 17 00:00:00 2001
+From b5df8e919e11156b56295d1736daf97b709f4cb3 Mon Sep 17 00:00:00 2001
 From: Mathieu Malaterre <malat@debian.org>
 Date: Fri, 15 Dec 2017 13:46:39 +0100
 Subject: [PATCH] ARM: dts: lpc32xx: Remove leading 0x and 0s from bindings
@@ -39,9 +39,10 @@ Suggested-by: Rob Herring <robh@kernel.org>
 Signed-off-by: Mathieu Malaterre <malat@debian.org>
 [vzapolskiy: fixed commit message to pass checkpatch.pl test]
 Signed-off-by: Vladimir Zapolskiy <vz@mleia.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/lpc32xx.dtsi b/arch/arm/boot/dts/lpc32xx.dtsi
-index b7303a4e4236..ed0d6fb20122 100644
+index abff7ef7c9cd..4981741377f3 100644
 --- a/arch/arm/boot/dts/lpc32xx.dtsi
 +++ b/arch/arm/boot/dts/lpc32xx.dtsi
 @@ -230,7 +230,7 @@

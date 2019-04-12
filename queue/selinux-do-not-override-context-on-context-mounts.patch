@@ -1,4 +1,4 @@
-From 53e0c2aa9a59a48e3798ef193d573ade85aa80f5 Mon Sep 17 00:00:00 2001
+From 98f9d579c8e324faa781a130a98d71c134d4064f Mon Sep 17 00:00:00 2001
 From: Ondrej Mosnacek <omosnace@redhat.com>
 Date: Fri, 21 Dec 2018 21:18:53 +0100
 Subject: [PATCH] selinux: do not override context on context mounts
@@ -57,12 +57,13 @@ Result after:
 Signed-off-by: Ondrej Mosnacek <omosnace@redhat.com>
 Reviewed-by: Stephen Smalley <sds@tycho.nsa.gov>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index f8931c5d252a..81e012c66d95 100644
+index b468b98af96d..4dc71def4eb4 100644
 --- a/security/selinux/hooks.c
 +++ b/security/selinux/hooks.c
-@@ -3264,12 +3264,16 @@ static int selinux_inode_setsecurity(struct inode *inode, const char *name,
+@@ -3460,12 +3460,16 @@ static int selinux_inode_setsecurity(struct inode *inode, const char *name,
  				     const void *value, size_t size, int flags)
  {
  	struct inode_security_struct *isec = inode_security_novalidate(inode);
@@ -79,7 +80,7 @@ index f8931c5d252a..81e012c66d95 100644
  	if (!value || !size)
  		return -EACCES;
  
-@@ -6415,7 +6419,10 @@ static void selinux_inode_invalidate_secctx(struct inode *inode)
+@@ -6600,7 +6604,10 @@ static void selinux_inode_invalidate_secctx(struct inode *inode)
   */
  static int selinux_inode_notifysecctx(struct inode *inode, void *ctx, u32 ctxlen)
  {

@@ -1,4 +1,4 @@
-From 4d9b2864a415fec39150bc13efc730c7eb88711e Mon Sep 17 00:00:00 2001
+From 1a96eb8182d1ed5fa1a878bf5210d0f819844e28 Mon Sep 17 00:00:00 2001
 From: Yang Fan <nullptr.cpp@gmail.com>
 Date: Sat, 19 Jan 2019 19:16:33 +0800
 Subject: [PATCH] platform/x86: ideapad-laptop: Fix no_hw_rfkill_list for
@@ -36,9 +36,10 @@ use DMI_PRODUCT_VERSION instead of DMI_BOARD_NAME.
 Fixes: ae7c8cba3221 ("platform/x86: ideapad-laptop: add lenovo RESCUER R720-15IKBN to no_hw_rfkill_list")
 Signed-off-by: Yang Fan <nullptr.cpp@gmail.com>
 Signed-off-by: Darren Hart (VMware) <dvhart@infradead.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/ideapad-laptop.c b/drivers/platform/x86/ideapad-laptop.c
-index 21d469b9b4fb..4bd9e70975e9 100644
+index 307403decf76..a2bbdd55efcc 100644
 --- a/drivers/platform/x86/ideapad-laptop.c
 +++ b/drivers/platform/x86/ideapad-laptop.c
 @@ -989,7 +989,7 @@ static const struct dmi_system_id no_hw_rfkill_list[] = {

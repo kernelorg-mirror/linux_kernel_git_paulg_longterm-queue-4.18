@@ -1,4 +1,4 @@
-From 96f6c9fefedc44a4d55599f904232619d8458ef0 Mon Sep 17 00:00:00 2001
+From 18c6bea5c27d9d9d8864b3e9de4d4d214c853f05 Mon Sep 17 00:00:00 2001
 From: Stefan Roese <sr@denx.de>
 Date: Fri, 1 Feb 2019 11:17:09 +0100
 Subject: [PATCH] staging: spi: mt7621: Add return code check on device_reset()
@@ -15,6 +15,7 @@ Cc: Chuanhong Guo <gch981213@gmail.com>
 Cc: John Crispin <john@phrozen.org>
 Reviewed-by: NeilBrown <neil@brown.name>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/mt7621-spi/spi-mt7621.c b/drivers/staging/mt7621-spi/spi-mt7621.c
 index 37f299080410..c6c2c90db5fe 100644

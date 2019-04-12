@@ -1,4 +1,4 @@
-From ba2ffc96321c8433606ceeb85c9e722b8113e5a7 Mon Sep 17 00:00:00 2001
+From e6f2c77932cb3bd3c9d05b2d9ee32b185ad36c19 Mon Sep 17 00:00:00 2001
 From: Zumeng Chen <zumeng.chen@gmail.com>
 Date: Wed, 19 Dec 2018 15:50:29 +0800
 Subject: [PATCH] wlcore: Fix memory leak in case wl12xx_fetch_firmware failure
@@ -31,12 +31,13 @@ unreferenced object 0xc28a9a00 (size 512):
 
 Signed-off-by: Zumeng Chen <zumeng.chen@gmail.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/ti/wlcore/main.c b/drivers/net/wireless/ti/wlcore/main.c
-index 26b187336875..2e12de813a5b 100644
+index 3a51ab116e79..820427547ba4 100644
 --- a/drivers/net/wireless/ti/wlcore/main.c
 +++ b/drivers/net/wireless/ti/wlcore/main.c
-@@ -1085,8 +1085,11 @@ static int wl12xx_chip_wakeup(struct wl1271 *wl, bool plt)
+@@ -1075,8 +1075,11 @@ static int wl12xx_chip_wakeup(struct wl1271 *wl, bool plt)
  		goto out;
  
  	ret = wl12xx_fetch_firmware(wl, plt);

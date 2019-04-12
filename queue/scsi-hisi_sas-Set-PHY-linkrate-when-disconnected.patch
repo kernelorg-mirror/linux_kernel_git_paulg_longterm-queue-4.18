@@ -1,4 +1,4 @@
-From efdcad62e7b8a02fcccc5ccca57806dce1482ac8 Mon Sep 17 00:00:00 2001
+From 2ea7ceb2db90b66c7b086b90a8dc12451d1c46e3 Mon Sep 17 00:00:00 2001
 From: John Garry <john.garry@huawei.com>
 Date: Thu, 28 Feb 2019 22:51:00 +0800
 Subject: [PATCH] scsi: hisi_sas: Set PHY linkrate when disconnected
@@ -40,9 +40,10 @@ managing it, or changing SCSI SAS transport.
 
 Signed-off-by: John Garry <john.garry@huawei.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/hisi_sas/hisi_sas_main.c b/drivers/scsi/hisi_sas/hisi_sas_main.c
-index dd03dcbd3786..d8204bc3931b 100644
+index bfbd2fb7e69e..ea36307e21e9 100644
 --- a/drivers/scsi/hisi_sas/hisi_sas_main.c
 +++ b/drivers/scsi/hisi_sas/hisi_sas_main.c
 @@ -10,6 +10,7 @@
@@ -53,7 +54,7 @@ index dd03dcbd3786..d8204bc3931b 100644
  #define DRV_NAME "hisi_sas"
  
  #define DEV_IS_GONE(dev) \
-@@ -2126,9 +2127,18 @@ static int hisi_sas_write_gpio(struct sas_ha_struct *sha, u8 reg_type,
+@@ -1905,9 +1906,18 @@ static int hisi_sas_write_gpio(struct sas_ha_struct *sha, u8 reg_type,
  
  static void hisi_sas_phy_disconnected(struct hisi_sas_phy *phy)
  {

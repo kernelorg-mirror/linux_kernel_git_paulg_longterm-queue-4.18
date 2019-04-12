@@ -1,4 +1,4 @@
-From de9c0d49d85dc563549972edc5589d195cd5e859 Mon Sep 17 00:00:00 2001
+From 096a078746055fde407fdfc8bb6d699a3eb21917 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Sat, 2 Feb 2019 03:34:36 +0100
 Subject: [PATCH] ARM: 8833/1: Ensure that NEON code always compiles with Clang
@@ -48,6 +48,7 @@ Acked-by: Nicolas Pitre <nico@linaro.org>
 Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 Reviewed-by: Stefan Agner <stefan@agner.ch>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/arm/kernel_mode_neon.txt b/Documentation/arm/kernel_mode_neon.txt
 index 525452726d31..b9e060c5b61e 100644
@@ -98,10 +99,10 @@ index 2c40aeab3eaa..c691b901092f 100644
  
  /*
 diff --git a/lib/raid6/Makefile b/lib/raid6/Makefile
-index 4e90d443d1b0..e723eacf7868 100644
+index 7ed43eaa02ef..5e0d55c54100 100644
 --- a/lib/raid6/Makefile
 +++ b/lib/raid6/Makefile
-@@ -39,7 +39,7 @@ endif
+@@ -40,7 +40,7 @@ endif
  ifeq ($(CONFIG_KERNEL_MODE_NEON),y)
  NEON_FLAGS := -ffreestanding
  ifeq ($(ARCH),arm)

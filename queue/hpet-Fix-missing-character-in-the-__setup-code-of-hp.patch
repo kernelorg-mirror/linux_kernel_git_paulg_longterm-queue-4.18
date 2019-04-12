@@ -1,4 +1,4 @@
-From 24d48a61f2666630da130cc2ec2e526eacf229e3 Mon Sep 17 00:00:00 2001
+From a4806de6d83fa2d64c4fd55a46f5cceae5f58b2a Mon Sep 17 00:00:00 2001
 From: Buland Singh <bsingh@redhat.com>
 Date: Thu, 20 Dec 2018 17:35:24 +0530
 Subject: [PATCH] hpet: Fix missing '=' character in the __setup() code of
@@ -36,9 +36,10 @@ dmesg output with the kernel command line parameter hpet_mmap=0
 Fixes: 3d035f580699 ("drivers/char/hpet.c: allow user controlled mmap for user processes")
 Signed-off-by: Buland Singh <bsingh@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/hpet.c b/drivers/char/hpet.c
-index 4a22b4b41aef..9bffcd37cc7b 100644
+index be426eb2a353..eb3dc3aef94e 100644
 --- a/drivers/char/hpet.c
 +++ b/drivers/char/hpet.c
 @@ -377,7 +377,7 @@ static __init int hpet_mmap_enable(char *str)

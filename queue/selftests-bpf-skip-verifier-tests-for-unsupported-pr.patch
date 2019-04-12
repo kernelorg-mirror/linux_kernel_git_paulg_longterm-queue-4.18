@@ -1,4 +1,4 @@
-From e2a5a0923cb56354a735e170b7a1c5418b47beb5 Mon Sep 17 00:00:00 2001
+From bea0d983c16eac699a75bc59819f970c07051dbf Mon Sep 17 00:00:00 2001
 From: Stanislav Fomichev <sdf@google.com>
 Date: Mon, 28 Jan 2019 09:21:16 -0800
 Subject: [PATCH] selftests/bpf: skip verifier tests for unsupported program
@@ -21,6 +21,7 @@ Summary: 863 PASSED, 165 SKIPPED, 3 FAILED
 
 Signed-off-by: Stanislav Fomichev <sdf@google.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/bpf/test_verifier.c b/tools/testing/selftests/bpf/test_verifier.c
 index faab7de6eb93..0b6b5c98ca99 100644

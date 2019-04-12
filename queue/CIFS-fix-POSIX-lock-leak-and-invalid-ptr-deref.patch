@@ -1,4 +1,4 @@
-From bc31d0cdcfbadb6258b45db97e93b1c83822ba33 Mon Sep 17 00:00:00 2001
+From ed71217c4c8115f74c10818a7fdb9713834823c0 Mon Sep 17 00:00:00 2001
 From: Aurelien Aptel <aaptel@suse.com>
 Date: Thu, 14 Mar 2019 18:44:16 +0100
 Subject: [PATCH] CIFS: fix POSIX lock leak and invalid ptr deref
@@ -111,12 +111,13 @@ Signed-off-by: Aurelien Aptel <aaptel@suse.com>
 Signed-off-by: NeilBrown <neil@brown.name>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 Acked-by: Pavel Shilovsky <pshilov@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/file.c b/fs/cifs/file.c
-index 4c144c1f50eb..2a6d20c0ce02 100644
+index 08761a6a039d..d847132ab027 100644
 --- a/fs/cifs/file.c
 +++ b/fs/cifs/file.c
-@@ -1645,8 +1645,20 @@ cifs_setlk(struct file *file, struct file_lock *flock, __u32 type,
+@@ -1631,8 +1631,20 @@ cifs_setlk(struct file *file, struct file_lock *flock, __u32 type,
  		rc = server->ops->mand_unlock_range(cfile, flock, xid);
  
  out:

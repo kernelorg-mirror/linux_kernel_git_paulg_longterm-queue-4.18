@@ -1,4 +1,4 @@
-From 8c27a3953e92eb0b22dbb03d599f543a05f9574e Mon Sep 17 00:00:00 2001
+From 455549084f03fe21bb4381124d654578cce42359 Mon Sep 17 00:00:00 2001
 From: Coly Li <colyli@suse.de>
 Date: Sat, 9 Feb 2019 12:53:01 +0800
 Subject: [PATCH] bcache: fix input overflow to sequential_cutoff
@@ -17,12 +17,13 @@ input string to unsigned integer value, and limit its range in
 
 Signed-off-by: Coly Li <colyli@suse.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/sysfs.c b/drivers/md/bcache/sysfs.c
-index bedd3e68fd29..96b64893f2cb 100644
+index d652ba1c0aba..86be1547d1b7 100644
 --- a/drivers/md/bcache/sysfs.c
 +++ b/drivers/md/bcache/sysfs.c
-@@ -314,7 +314,9 @@ STORE(__cached_dev)
+@@ -273,7 +273,9 @@ STORE(__cached_dev)
  		dc->io_disable = v ? 1 : 0;
  	}
  

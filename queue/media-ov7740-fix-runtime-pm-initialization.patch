@@ -1,4 +1,4 @@
-From 12aceee1f412c3ddc7750155fec06c906f14ab51 Mon Sep 17 00:00:00 2001
+From be7d25a8d1567d11e667c8ab5a2bec4334f81f8f Mon Sep 17 00:00:00 2001
 From: Akinobu Mita <akinobu.mita@gmail.com>
 Date: Sun, 17 Feb 2019 10:17:47 -0500
 Subject: [PATCH] media: ov7740: fix runtime pm initialization
@@ -39,9 +39,10 @@ Signed-off-by: Akinobu Mita <akinobu.mita@gmail.com>
 Tested-by: Eugen Hristev <eugen.hristev@microchip.com>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/ov7740.c b/drivers/media/i2c/ov7740.c
-index 177688afd9a6..8835b831cdc0 100644
+index 605f3e25ad82..f5a1ee90a6c5 100644
 --- a/drivers/media/i2c/ov7740.c
 +++ b/drivers/media/i2c/ov7740.c
 @@ -1101,6 +1101,9 @@ static int ov7740_probe(struct i2c_client *client,
@@ -63,7 +64,7 @@ index 177688afd9a6..8835b831cdc0 100644
  	pm_runtime_idle(&client->dev);
  
  	return 0;
-@@ -1134,6 +1135,8 @@ error_async_register:
+@@ -1134,6 +1135,8 @@ static int ov7740_probe(struct i2c_client *client,
  error_init_controls:
  	ov7740_free_controls(ov7740);
  error_detect:
