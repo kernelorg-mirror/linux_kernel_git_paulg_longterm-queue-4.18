@@ -112,6 +112,7 @@ bcache-fix-potential-div-zero-error-of-writeback_rat-2.patch
 bcache-fix-input-overflow-to-writeback_rate_minimum.patch
 bcache-improve-sysfs_strtoul_clamp.patch
 genirq-Avoid-summation-loops-for-proc-stat.patch
+genirq-Add-missing-documentation-for-tot_count.patch
 net-marvell-mvpp2-fix-stuck-in-band-SGMII-negotiatio.patch
 iw_cxgb4-fix-srqidx-leak-during-connection-abort.patch
 fbdev-fbmem-fix-memory-access-if-logo-is-bigger-than.patch
