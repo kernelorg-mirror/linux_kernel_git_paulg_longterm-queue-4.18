@@ -71,7 +71,6 @@ mlxsw-spectrum-Avoid-Wformat-truncation-warnings.patch
 platform-x86-ideapad-laptop-Fix-no_hw_rfkill_list-fo.patch
 platform-mellanox-mlxreg-hotplug-Fix-KASAN-warning.patch
 loop-set-GENHD_FL_NO_PART_SCAN-after-blkdev_reread_p.patch
-loop-access-lo_backing_file-only-when-the-loop-devic.patch
 IB-mlx4-Increase-the-timeout-for-CM-cache.patch
 clk-fractional-divider-check-parent-rate-only-if-fla.patch
 perf-annotate-Fix-getting-source-line-failure.patch
