@@ -1,4 +1,4 @@
-From 70db5b04cbe19e5ae7e85ada2d3e82bcfdf90352 Mon Sep 17 00:00:00 2001
+From 67adb4b5d79d0c1c3777c37dbce0aab4c6a4ce10 Mon Sep 17 00:00:00 2001
 From: Jaegeuk Kim <jaegeuk@kernel.org>
 Date: Tue, 12 Mar 2019 11:49:53 -0700
 Subject: [PATCH] f2fs: give some messages for inline_xattr_size
@@ -12,19 +12,19 @@ Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
 
 diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index 42eb5c86330a..324938ec95f3 100644
+index 423217aaa3a7..575096a089f8 100644
 --- a/fs/f2fs/super.c
 +++ b/fs/f2fs/super.c
-@@ -821,6 +821,8 @@ static int parse_options(struct super_block *sb, char *options)
+@@ -785,6 +785,8 @@ static int parse_options(struct super_block *sb, char *options)
  	}
  
  	if (test_opt(sbi, INLINE_XATTR_SIZE)) {
 +		int min_size, max_size;
 +
- 		if (!f2fs_sb_has_extra_attr(sbi) ||
- 			!f2fs_sb_has_flexible_inline_xattr(sbi)) {
+ 		if (!f2fs_sb_has_extra_attr(sb) ||
+ 			!f2fs_sb_has_flexible_inline_xattr(sb)) {
  			f2fs_msg(sb, KERN_ERR,
-@@ -834,15 +836,18 @@ static int parse_options(struct super_block *sb, char *options)
+@@ -798,15 +800,18 @@ static int parse_options(struct super_block *sb, char *options)
  					"set with inline_xattr option");
  			return -EINVAL;
  		}
