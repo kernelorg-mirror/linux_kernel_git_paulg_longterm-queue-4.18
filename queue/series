@@ -17,7 +17,6 @@ net-sched-act_sample-fix-divide-by-zero-in-the-traff.patch
 net-sched-fix-get-helper-of-the-matchall-cls.patch
 openvswitch-fix-flow-actions-reallocation.patch
 qmi_wwan-add-Olicard-600.patch
-r8169-disable-ASPM-again.patch
 sctp-initialize-_pad-of-sockaddr_in-before-copying-t.patch
 tcp-Ensure-DCTCP-reacts-to-losses.patch
 tcp-fix-a-potential-NULL-pointer-dereference-in-tcp_.patch
@@ -25,21 +24,16 @@ vrf-check-accept_source_route-on-the-original-netdev.patch
 net-mlx5e-Fix-error-handling-when-refreshing-TIRs.patch
 net-mlx5e-Add-a-lock-on-tir-list.patch
 nfp-validate-the-return-code-from-dev_queue_xmit.patch
-nfp-disable-netpoll-on-representors.patch
 bnxt_en-Improve-RX-consumer-index-validity-check.patch
 bnxt_en-Reset-device-on-RX-buffer-errors.patch
 net-ip_gre-fix-possible-use-after-free-in-erspan_rcv.patch
 net-ip6_gre-fix-possible-use-after-free-in-ip6erspan.patch
-net-core-netif_receive_skb_list-unlist-skb-before-pa.patch
-r8169-disable-default-rx-interrupt-coalescing-on-RTL.patch
-net-mlx5-Add-a-missing-check-on-idr_find-free-buf.patch
 net-mlx5e-Update-xoff-formula.patch
 net-mlx5e-Update-xon-formula.patch
 kbuild-deb-pkg-fix-bindeb-pkg-breakage-when-O-is-use.patch
 kbuild-clang-choose-GCC_TOOLCHAIN_DIR-not-on-LD.patch
 x86-vdso-Drop-implicit-common-page-size-linker-flag.patch
 lib-string.c-implement-a-basic-bcmp.patch
-netfilter-nfnetlink_cttimeout-pass-default-timeout-p.patch
 netfilter-nfnetlink_cttimeout-fetch-timeouts-for-udp.patch
 arm64-kaslr-Reserve-size-of-ARM64_MEMSTART_ALIGN-in-.patch
 tty-mark-Siemens-R3964-line-discipline-as-BROKEN.patch
@@ -55,7 +49,6 @@ mm-huge_memory.c-fix-modifying-of-page-protection-by.patch
 arm64-dts-rockchip-fix-rk3328-sdmmc0-write-errors.patch
 parisc-Detect-QEMU-earlier-in-boot-process.patch
 parisc-regs_return_value-should-return-gpr28.patch
-parisc-also-set-iaoq_b-in-instruction_pointer_set.patch
 alarmtimer-Return-correct-remaining-time.patch
 drm-i915-gvt-do-not-deliver-a-workload-if-its-creati.patch
 drm-udl-add-a-release-method-and-delay-modeset-teard.patch
@@ -73,7 +66,6 @@ block-fix-the-return-errno-for-direct-IO.patch
 genirq-Respect-IRQCHIP_SKIP_SET_WAKE-in-irq_chip_set.patch
 genirq-Initialize-request_mutex-if-CONFIG_SPARSE_IRQ.patch
 virtio-Honour-may_reduce_num-in-vring_create_virtque.patch
-ARM-dts-rockchip-fix-rk3288-cpu-opp-node-reference.patch
 ARM-dts-am335x-evmsk-Correct-the-regulators-for-the-.patch
 ARM-dts-am335x-evm-Correct-the-regulators-for-the-au.patch
 ARM-dts-at91-Fix-typo-in-ISC_D0-on-PC9.patch
@@ -93,7 +85,6 @@ PCI-pciehp-Ignore-Link-State-Changes-after-powering-.patch
 dm-integrity-change-memcmp-to-strncmp-in-dm_integrit.patch
 dm-revert-8f50e358153d-dm-limit-the-max-bio-size-as-.patch
 dm-table-propagate-BDI_CAP_STABLE_WRITES-to-fix-spor.patch
-dm-integrity-fix-deadlock-with-overlapping-I-O.patch
 arm64-dts-rockchip-fix-vcc_host1_5v-pin-assign-on-rk.patch
 arm64-dts-rockchip-Fix-vcc_host1_5v-GPIO-polarity-on.patch
 ACPICA-AML-interpreter-add-region-addresses-in-globa.patch
@@ -101,7 +92,6 @@ KVM-x86-nVMX-close-leak-of-L0-s-x2APIC-MSRs-CVE-2019.patch
 KVM-x86-nVMX-fix-x2APIC-VTPR-read-intercept.patch
 ARC-u-boot-args-check-that-magic-number-is-correct.patch
 arc-hsdk_defconfig-Enable-CONFIG_BLK_DEV_RAM.patch
-inotify-Fix-fsnotify_mark-refcount-leak-in-inotify_u.patch
 perf-core-Restore-mmap-record-type-correctly.patch
 perf-data-Don-t-store-auxtrace-index-for-directory-d.patch
 ext4-avoid-panic-during-forced-reboot.patch
@@ -138,14 +128,12 @@ perf-tests-Fix-memory-leak-by-expr__find_other-in-te.patch
 perf-tests-Fix-a-memory-leak-in-test__perf_evsel__tp.patch
 ACPI-utils-Drop-reference-in-test-for-device-presenc.patch
 PM-Domains-Avoid-a-potential-deadlock.patch
-blk-iolatency-include-blk.h.patch
 drm-exynos-mixer-fix-MIXER-shadow-registry-synchroni.patch
 irqchip-stm32-Don-t-clear-rising-falling-config-regi.patch
 irqchip-mbigen-Don-t-clear-eventid-when-freeing-an-M.patch
 x86-hpet-Prevent-potential-NULL-pointer-dereference.patch
 x86-hyperv-Prevent-potential-NULL-pointer-dereferenc.patch
 x86-cpu-cyrix-Use-correct-macros-for-Cyrix-calls-on-.patch
-drm-nouveau-debugfs-Fix-check-of-pm_runtime_get_sync.patch
 iommu-vt-d-Check-capability-before-disabling-protect.patch
 x86-hw_breakpoints-Make-default-case-in-hw_breakpoin.patch
 fix-incorrect-error-code-mapping-for-OBJECTID_NOT_FO.patch
