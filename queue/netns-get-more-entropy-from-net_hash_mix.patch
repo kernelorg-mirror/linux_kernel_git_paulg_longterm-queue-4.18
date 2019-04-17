@@ -1,0 +1,46 @@
+From 5424ea27390f1f8903e5de0eaa0c5b561e8e877a Mon Sep 17 00:00:00 2001
+From: Eric Dumazet <edumazet@google.com>
+Date: Fri, 22 Jun 2018 16:27:47 -0700
+Subject: [PATCH] netns: get more entropy from net_hash_mix()
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+commit 5424ea27390f1f8903e5de0eaa0c5b561e8e877a upstream.
+
+struct net are effectively allocated from order-1 pages on x86,
+with one object per slab, meaning that the 13 low order bits
+of their addresses are zero.
+
+Once shifted by L1_CACHE_SHIFT, this leaves 7 zero-bits,
+meaning that net_hash_mix() does not help spreading
+objects on various hash tables.
+
+For example, TCP listen table has 32 buckets, meaning that
+all netns use the same bucket for port 80 or port 443.
+
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Reported-by: Maciej Żenczykowski <maze@google.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+
+diff --git a/include/net/netns/hash.h b/include/net/netns/hash.h
+index 24c78183a4c2..16a842456189 100644
+--- a/include/net/netns/hash.h
++++ b/include/net/netns/hash.h
+@@ -9,12 +9,7 @@ struct net;
+ static inline u32 net_hash_mix(const struct net *net)
+ {
+ #ifdef CONFIG_NET_NS
+-	/*
+-	 * shift this right to eliminate bits, that are
+-	 * always zeroed
+-	 */
+-
+-	return (u32)(((unsigned long)net) >> L1_CACHE_SHIFT);
++	return (u32)(((unsigned long)net) >> ilog2(sizeof(*net)));
+ #else
+ 	return 0;
+ #endif
+-- 
+2.7.4
+

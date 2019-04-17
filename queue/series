@@ -10,6 +10,7 @@ kcm-switch-order-of-device-registration-to-fix-a-cra.patch
 net-ethtool-not-call-vzalloc-for-zero-sized-memory-r.patch
 net-gro-Fix-GRO-flush-when-receiving-a-GSO-packet.patch
 net-mlx5-Decrease-default-mr-cache-size.patch
+netns-get-more-entropy-from-net_hash_mix.patch
 netns-provide-pure-entropy-for-net_hash_mix.patch
 net-rds-force-to-destroy-connection-if-t_sock-is-NUL.patch
 net-sched-act_sample-fix-divide-by-zero-in-the-traff.patch
