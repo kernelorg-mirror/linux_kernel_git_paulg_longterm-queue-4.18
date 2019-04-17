@@ -1,4 +1,4 @@
-From 0ab03f353d3613ea49d1f924faf98559003670a8 Mon Sep 17 00:00:00 2001
+From e80579f873f0e7066a232328b43baebcf30748ec Mon Sep 17 00:00:00 2001
 From: Steffen Klassert <steffen.klassert@secunet.com>
 Date: Tue, 2 Apr 2019 08:16:03 +0200
 Subject: [PATCH] net-gro: Fix GRO flush when receiving a GSO packet.
@@ -21,12 +21,12 @@ Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 2415d9cb9b89..ef2cd5712098 100644
+index 67ba591ad9a6..999d97d7e54d 100644
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
-@@ -3801,7 +3801,7 @@ int skb_gro_receive(struct sk_buff *p, struct sk_buff *skb)
+@@ -3827,7 +3827,7 @@ int skb_gro_receive(struct sk_buff **head, struct sk_buff *skb)
+ 	struct sk_buff *lp, *p = *head;
  	unsigned int delta_truesize;
- 	struct sk_buff *lp;
  
 -	if (unlikely(p->len + len >= 65536))
 +	if (unlikely(p->len + len >= 65536 || NAPI_GRO_CB(skb)->flush))
