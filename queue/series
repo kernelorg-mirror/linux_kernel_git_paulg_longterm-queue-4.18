@@ -1,7 +1,6 @@
 Revert-clk-meson-clean-up-clock-registration.patch
 kvm-nVMX-NMI-window-and-interrupt-window-exiting-sho.patch
 drm-i915-gvt-do-not-let-pin-count-of-shadow-mm-go-ne.patch
-powerpc-tm-Limit-TM-code-inside-PPC_TRANSACTIONAL_ME.patch
 hv_netvsc-Fix-unwanted-wakeup-after-tx_disable.patch
 ibmvnic-Fix-completion-structure-initialization.patch
 ip6_tunnel-Match-to-ARPHRD_TUNNEL6-for-dev-type.patch
