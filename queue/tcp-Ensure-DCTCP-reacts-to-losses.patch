@@ -1,4 +1,4 @@
-From aecfde23108b8e637d9f5c5e523b24fb97035dc3 Mon Sep 17 00:00:00 2001
+From bb1a4d57fa65d0825f1c3ed478fa26c63349df22 Mon Sep 17 00:00:00 2001
 From: Koen De Schepper <koen.de_schepper@nokia-bell-labs.com>
 Date: Thu, 4 Apr 2019 12:24:02 +0000
 Subject: [PATCH] tcp: Ensure DCTCP reacts to losses
@@ -74,10 +74,10 @@ Acked-by: Daniel Borkmann <daniel@iogearbox.net>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/ipv4/tcp_dctcp.c b/net/ipv4/tcp_dctcp.c
-index cd4814f7e962..359da68d7c06 100644
+index 8b637f9f23a2..f0de9fb92f0d 100644
 --- a/net/ipv4/tcp_dctcp.c
 +++ b/net/ipv4/tcp_dctcp.c
-@@ -67,11 +67,6 @@ static unsigned int dctcp_alpha_on_init __read_mostly = DCTCP_MAX_ALPHA;
+@@ -66,11 +66,6 @@ static unsigned int dctcp_alpha_on_init __read_mostly = DCTCP_MAX_ALPHA;
  module_param(dctcp_alpha_on_init, uint, 0644);
  MODULE_PARM_DESC(dctcp_alpha_on_init, "parameter for initial alpha value");
  
@@ -89,7 +89,7 @@ index cd4814f7e962..359da68d7c06 100644
  static struct tcp_congestion_ops dctcp_reno;
  
  static void dctcp_reset(const struct tcp_sock *tp, struct dctcp *ca)
-@@ -164,21 +159,23 @@ static void dctcp_update_alpha(struct sock *sk, u32 flags)
+@@ -211,21 +206,23 @@ static void dctcp_update_alpha(struct sock *sk, u32 flags)
  	}
  }
  
@@ -126,9 +126,9 @@ index cd4814f7e962..359da68d7c06 100644
  }
  
  static void dctcp_cwnd_event(struct sock *sk, enum tcp_ca_event ev)
-@@ -190,6 +187,9 @@ static void dctcp_cwnd_event(struct sock *sk, enum tcp_ca_event ev)
+@@ -237,6 +234,9 @@ static void dctcp_cwnd_event(struct sock *sk, enum tcp_ca_event ev)
  	case CA_EVENT_ECN_NO_CE:
- 		dctcp_ece_ack_update(sk, ev, &ca->prior_rcv_nxt, &ca->ce_state);
+ 		dctcp_ce_state_1_to_0(sk);
  		break;
 +	case CA_EVENT_LOSS:
 +		dctcp_react_to_loss(sk);
