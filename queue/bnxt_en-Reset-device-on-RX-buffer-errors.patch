@@ -1,4 +1,4 @@
-From 8e44e96c6c8e8fb80b84a2ca11798a8554f710f2 Mon Sep 17 00:00:00 2001
+From 43c3ff1312000e81f91cd07dc62d83e35449c4ec Mon Sep 17 00:00:00 2001
 From: Michael Chan <michael.chan@broadcom.com>
 Date: Mon, 8 Apr 2019 17:39:55 -0400
 Subject: [PATCH] bnxt_en: Reset device on RX buffer errors.
@@ -14,10 +14,10 @@ Signed-off-by: Michael Chan <michael.chan@broadcom.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 3df847b7079f..4c586ba4364b 100644
+index 6fba6649dd43..e2e1786f371e 100644
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -1614,11 +1614,17 @@ static int bnxt_rx_pkt(struct bnxt *bp, struct bnxt_cp_ring_info *cpr,
+@@ -1571,11 +1571,17 @@ static int bnxt_rx_pkt(struct bnxt *bp, struct bnxt_napi *bnapi, u32 *raw_cons,
  
  	rx_buf->data = NULL;
  	if (rxcmp1->rx_cmp_cfa_code_errors_v2 & RX_CMP_L2_ERRORS) {
@@ -25,7 +25,7 @@ index 3df847b7079f..4c586ba4364b 100644
 +
  		bnxt_reuse_rx_data(rxr, cons, data);
  		if (agg_bufs)
- 			bnxt_reuse_rx_agg_bufs(cpr, cp_cons, agg_bufs);
+ 			bnxt_reuse_rx_agg_bufs(bnapi, cp_cons, agg_bufs);
  
  		rc = -EIO;
 +		if (rx_err & RX_CMPL_ERRORS_BUFFER_ERROR_MASK) {
