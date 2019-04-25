@@ -68,7 +68,6 @@ ARM-dts-at91-Fix-typo-in-ISC_D0-on-PC9.patch
 arm64-futex-Fix-FUTEX_WAKE_OP-atomic-ops-with-non-ze.patch
 arm64-dts-rockchip-fix-rk3328-rgmii-high-tx-error-ra.patch
 arm64-backtrace-Don-t-bother-trying-to-unwind-the-us.patch
-xen-Prevent-buffer-overflow-in-privcmd-ioctl.patch
 sched-fair-Do-not-re-read-h_load_next-during-hierarc.patch
 xtensa-fix-return_address.patch
 x86-asm-Remove-dead-__GNUC__-conditionals.patch
