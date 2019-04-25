@@ -1,4 +1,4 @@
-From c6f3c5ee40c10bb65725047a220570f718507001 Mon Sep 17 00:00:00 2001
+From ad582f1fabe21e0e36744eb163fbe52d96ca2b25 Mon Sep 17 00:00:00 2001
 From: "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>
 Date: Fri, 5 Apr 2019 18:39:10 -0700
 Subject: [PATCH] mm/huge_memory.c: fix modifying of page protection by
@@ -31,10 +31,10 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 404acdcd0455..165ea46bf149 100644
+index 9a72188fddda..517f925e9423 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -755,6 +755,21 @@ static void insert_pfn_pmd(struct vm_area_struct *vma, unsigned long addr,
+@@ -734,6 +734,21 @@ static void insert_pfn_pmd(struct vm_area_struct *vma, unsigned long addr,
  	spinlock_t *ptl;
  
  	ptl = pmd_lock(mm, pmd);
@@ -56,7 +56,7 @@ index 404acdcd0455..165ea46bf149 100644
  	entry = pmd_mkhuge(pfn_t_pmd(pfn, prot));
  	if (pfn_t_devmap(pfn))
  		entry = pmd_mkdevmap(entry);
-@@ -766,11 +781,16 @@ static void insert_pfn_pmd(struct vm_area_struct *vma, unsigned long addr,
+@@ -745,11 +760,16 @@ static void insert_pfn_pmd(struct vm_area_struct *vma, unsigned long addr,
  	if (pgtable) {
  		pgtable_trans_huge_deposit(mm, pmd, pgtable);
  		mm_inc_nr_ptes(mm);
@@ -72,8 +72,8 @@ index 404acdcd0455..165ea46bf149 100644
 +		pte_free(mm, pgtable);
  }
  
- vm_fault_t vmf_insert_pfn_pmd(struct vm_area_struct *vma, unsigned long addr,
-@@ -821,6 +841,20 @@ static void insert_pfn_pud(struct vm_area_struct *vma, unsigned long addr,
+ int vmf_insert_pfn_pmd(struct vm_area_struct *vma, unsigned long addr,
+@@ -800,6 +820,20 @@ static void insert_pfn_pud(struct vm_area_struct *vma, unsigned long addr,
  	spinlock_t *ptl;
  
  	ptl = pud_lock(mm, pud);
@@ -94,7 +94,7 @@ index 404acdcd0455..165ea46bf149 100644
  	entry = pud_mkhuge(pfn_t_pud(pfn, prot));
  	if (pfn_t_devmap(pfn))
  		entry = pud_mkdevmap(entry);
-@@ -830,6 +864,8 @@ static void insert_pfn_pud(struct vm_area_struct *vma, unsigned long addr,
+@@ -809,6 +843,8 @@ static void insert_pfn_pud(struct vm_area_struct *vma, unsigned long addr,
  	}
  	set_pud_at(mm, addr, pud, entry);
  	update_mmu_cache_pud(vma, addr, pud);
