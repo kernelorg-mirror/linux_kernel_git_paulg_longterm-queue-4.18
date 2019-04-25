@@ -31,7 +31,6 @@ net-mlx5e-Update-xoff-formula.patch
 net-mlx5e-Update-xon-formula.patch
 kbuild-deb-pkg-fix-bindeb-pkg-breakage-when-O-is-use.patch
 lib-string.c-implement-a-basic-bcmp.patch
-netfilter-nfnetlink_cttimeout-fetch-timeouts-for-udp.patch
 arm64-kaslr-Reserve-size-of-ARM64_MEMSTART_ALIGN-in-.patch
 tty-mark-Siemens-R3964-line-discipline-as-BROKEN.patch
 tty-ldisc-add-sysctl-to-prevent-autoloading-of-ldisc.patch
