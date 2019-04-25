@@ -1,4 +1,4 @@
-From dade58ed5af6365ac50ff4259c2a0bf31219e285 Mon Sep 17 00:00:00 2001
+From b38f93f887998f1c76508fcc5738e18408f4592a Mon Sep 17 00:00:00 2001
 From: Yan Zhao <yan.y.zhao@intel.com>
 Date: Wed, 27 Mar 2019 00:54:51 -0400
 Subject: [PATCH] drm/i915/gvt: do not deliver a workload if its creation fails
@@ -16,11 +16,11 @@ Signed-off-by: Yan Zhao <yan.y.zhao@intel.com>
 Signed-off-by: Zhenyu Wang <zhenyuw@linux.intel.com>
 
 diff --git a/drivers/gpu/drm/i915/gvt/scheduler.c b/drivers/gpu/drm/i915/gvt/scheduler.c
-index 159192c097cc..05b953793316 100644
+index c2d183b91500..54af3d41547b 100644
 --- a/drivers/gpu/drm/i915/gvt/scheduler.c
 +++ b/drivers/gpu/drm/i915/gvt/scheduler.c
-@@ -1486,8 +1486,9 @@ intel_vgpu_create_workload(struct intel_vgpu *vgpu, int ring_id,
- 		intel_runtime_pm_put_unchecked(dev_priv);
+@@ -1438,8 +1438,9 @@ intel_vgpu_create_workload(struct intel_vgpu *vgpu, int ring_id,
+ 		intel_runtime_pm_put(dev_priv);
  	}
  
 -	if (ret && (vgpu_is_vm_unhealthy(ret))) {
