@@ -27,7 +27,6 @@ nfp-validate-the-return-code-from-dev_queue_xmit.patch
 bnxt_en-Improve-RX-consumer-index-validity-check.patch
 bnxt_en-Reset-device-on-RX-buffer-errors.patch
 net-ip_gre-fix-possible-use-after-free-in-erspan_rcv.patch
-net-ip6_gre-fix-possible-use-after-free-in-ip6erspan.patch
 net-mlx5e-Update-xoff-formula.patch
 net-mlx5e-Update-xon-formula.patch
 kbuild-deb-pkg-fix-bindeb-pkg-breakage-when-O-is-use.patch
