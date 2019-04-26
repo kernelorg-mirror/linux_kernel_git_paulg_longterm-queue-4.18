@@ -1,4 +1,4 @@
-From 0dda09666f50eae9c5b794dd89b1fd8a8d89d714 Mon Sep 17 00:00:00 2001
+From 05f2e8d898c165d69c489fb30f7373cb23b51695 Mon Sep 17 00:00:00 2001
 From: Fabien Dessenne <fabien.dessenne@st.com>
 Date: Thu, 7 Mar 2019 19:40:35 +0100
 Subject: [PATCH] irqchip/stm32: Don't clear rising/falling config registers at
@@ -16,10 +16,10 @@ Signed-off-by: Fabien Dessenne <fabien.dessenne@st.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
 
 diff --git a/drivers/irqchip/irq-stm32-exti.c b/drivers/irqchip/irq-stm32-exti.c
-index 6edfd4bfa169..dab37fbfab82 100644
+index 880e48947576..0e26569e48bb 100644
 --- a/drivers/irqchip/irq-stm32-exti.c
 +++ b/drivers/irqchip/irq-stm32-exti.c
-@@ -735,11 +735,6 @@ stm32_exti_chip_data *stm32_exti_chip_init(struct stm32_exti_host_data *h_data,
+@@ -649,11 +649,6 @@ stm32_exti_chip_data *stm32_exti_chip_init(struct stm32_exti_host_data *h_data,
  	 */
  	writel_relaxed(0, base + stm32_bank->imr_ofst);
  	writel_relaxed(0, base + stm32_bank->emr_ofst);
@@ -29,8 +29,8 @@ index 6edfd4bfa169..dab37fbfab82 100644
 -	if (stm32_bank->fpr_ofst != UNDEF_REG)
 -		writel_relaxed(~0UL, base + stm32_bank->fpr_ofst);
  
- 	pr_info("%pOF: bank%d\n", h_data->node, bank_idx);
- 
+ 	pr_info("%s: bank%d, External IRQs available:%#x\n",
+ 		node->full_name, bank_idx, irqs_mask);
 -- 
 2.7.4
 
