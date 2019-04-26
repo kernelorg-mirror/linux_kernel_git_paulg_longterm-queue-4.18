@@ -76,7 +76,6 @@ x86-perf-amd-Resolve-race-condition-when-disabling-P.patch
 x86-perf-amd-Resolve-NMI-latency-issues-for-active-P.patch
 x86-perf-amd-Remove-need-to-check-running-bit-in-NMI.patch
 PCI-Add-function-1-DMA-alias-quirk-for-Marvell-9170-.patch
-PCI-pciehp-Ignore-Link-State-Changes-after-powering-.patch
 dm-revert-8f50e358153d-dm-limit-the-max-bio-size-as-.patch
 dm-table-propagate-BDI_CAP_STABLE_WRITES-to-fix-spor.patch
 arm64-dts-rockchip-fix-vcc_host1_5v-pin-assign-on-rk.patch
