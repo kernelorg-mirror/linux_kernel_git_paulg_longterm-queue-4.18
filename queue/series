@@ -129,7 +129,6 @@ x86-cpu-cyrix-Use-correct-macros-for-Cyrix-calls-on-.patch
 iommu-vt-d-Check-capability-before-disabling-protect.patch
 x86-hw_breakpoints-Make-default-case-in-hw_breakpoin.patch
 fix-incorrect-error-code-mapping-for-OBJECTID_NOT_FO.patch
-x86-gart-Exclude-GART-aperture-from-kcore.patch
 ext4-prohibit-fstrim-in-norecovery-mode.patch
 drm-cirrus-Use-drm_framebuffer_put-to-avoid-kernel-o.patch
 gpio-pxa-handle-corner-case-of-unprobed-device.patch
