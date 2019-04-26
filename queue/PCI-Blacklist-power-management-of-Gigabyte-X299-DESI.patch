@@ -1,4 +1,4 @@
-From 85b0cae89d5266e6a7abb2e83c6f716326fc494c Mon Sep 17 00:00:00 2001
+From 2f5de7ac2df895701411d385090a818090187af3 Mon Sep 17 00:00:00 2001
 From: Mika Westerberg <mika.westerberg@linux.intel.com>
 Date: Thu, 31 Jan 2019 19:38:56 +0300
 Subject: [PATCH] PCI: Blacklist power management of Gigabyte X299 DESIGNARE EX
@@ -45,10 +45,10 @@ Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
 diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index c9d8e3c837de..0f29cd1d36d3 100644
+index c97ad905e7c9..f3c7641c95c2 100644
 --- a/drivers/pci/pci.c
 +++ b/drivers/pci/pci.c
-@@ -2501,6 +2501,25 @@ void pci_config_pm_runtime_put(struct pci_dev *pdev)
+@@ -2324,6 +2324,25 @@ void pci_config_pm_runtime_put(struct pci_dev *pdev)
  		pm_runtime_put_sync(parent);
  }
  
@@ -74,9 +74,9 @@ index c9d8e3c837de..0f29cd1d36d3 100644
  /**
   * pci_bridge_d3_possible - Is it possible to put the bridge into D3
   * @bridge: Bridge to check
-@@ -2546,6 +2565,9 @@ bool pci_bridge_d3_possible(struct pci_dev *bridge)
- 		if (bridge->is_hotplug_bridge)
- 			return false;
+@@ -2356,6 +2375,9 @@ bool pci_bridge_d3_possible(struct pci_dev *bridge)
+ 		if (pci_bridge_d3_force)
+ 			return true;
  
 +		if (dmi_check_system(bridge_d3_blacklist))
 +			return false;
