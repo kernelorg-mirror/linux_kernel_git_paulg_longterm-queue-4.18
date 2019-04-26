@@ -1,4 +1,4 @@
-From 8ac51bbc4cfec4ef08b03bef24b31e2d50ef8b37 Mon Sep 17 00:00:00 2001
+From 07dfcc19582a7459aa6b9700d7c8f4ce205d0be5 Mon Sep 17 00:00:00 2001
 From: Ayman Bagabas <ayman.bagabas@gmail.com>
 Date: Wed, 12 Dec 2018 18:07:57 -0500
 Subject: [PATCH] ALSA: hda: fix front speakers on Huawei MBXP
@@ -17,18 +17,18 @@ Signed-off-by: Ayman Bagabas <ayman.bagabas@gmail.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 
 diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index 993d34c141c2..77ee471a67e5 100644
+index cc3f16b82e0c..4edddbe6cba7 100644
 --- a/sound/pci/hda/patch_realtek.c
 +++ b/sound/pci/hda/patch_realtek.c
-@@ -5490,6 +5490,7 @@ enum {
+@@ -5585,6 +5585,7 @@ enum {
  	ALC298_FIXUP_TPT470_DOCK,
  	ALC255_FIXUP_DUMMY_LINEOUT_VERB,
  	ALC255_FIXUP_DELL_HEADSET_MIC,
 +	ALC256_FIXUP_HUAWEI_MBXP_PINS,
  	ALC295_FIXUP_HP_X360,
- 	ALC221_FIXUP_HP_HEADSET_MIC,
  };
-@@ -5761,6 +5762,22 @@ static const struct hda_fixup alc269_fixups[] = {
+ 
+@@ -5860,6 +5861,22 @@ static const struct hda_fixup alc269_fixups[] = {
  		.chained = true,
  		.chain_id = ALC269_FIXUP_HEADSET_MIC
  	},
@@ -51,7 +51,7 @@ index 993d34c141c2..77ee471a67e5 100644
  	[ALC269_FIXUP_ASUS_X101_FUNC] = {
  		.type = HDA_FIXUP_FUNC,
  		.v.func = alc269_fixup_x101_headset_mic,
-@@ -6591,6 +6608,7 @@ static const struct snd_pci_quirk alc269_fixup_tbl[] = {
+@@ -6720,6 +6737,7 @@ static const struct snd_pci_quirk alc269_fixup_tbl[] = {
  	SND_PCI_QUIRK(0x17aa, 0x511f, "Thinkpad", ALC298_FIXUP_TPT470_DOCK),
  	SND_PCI_QUIRK(0x17aa, 0x3bf8, "Quanta FL1", ALC269_FIXUP_PCM_44K),
  	SND_PCI_QUIRK(0x17aa, 0x9e54, "LENOVO NB", ALC269_FIXUP_LENOVO_EAPD),
