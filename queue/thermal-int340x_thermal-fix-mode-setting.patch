@@ -1,4 +1,4 @@
-From 396ee4d0cd52c13b3f6421b8d324d65da5e7e409 Mon Sep 17 00:00:00 2001
+From c93a49bbb53ea5bfee77e4be433e35791e2a2944 Mon Sep 17 00:00:00 2001
 From: Matthew Garrett <matthewgarrett@google.com>
 Date: Wed, 10 Oct 2018 01:30:07 -0700
 Subject: [PATCH] thermal/int340x_thermal: fix mode setting
@@ -13,11 +13,11 @@ restriction.
 Signed-off-by: Matthew Garrett <mjg59@google.com>
 Signed-off-by: Zhang Rui <rui.zhang@intel.com>
 
-diff --git a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c b/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-index e0f39cacbc18..5f3ed24e26ec 100644
---- a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-+++ b/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-@@ -313,10 +313,9 @@ static int int3400_thermal_probe(struct platform_device *pdev)
+diff --git a/drivers/thermal/int340x_thermal/int3400_thermal.c b/drivers/thermal/int340x_thermal/int3400_thermal.c
+index 51c9097eaf7a..e9d58de8b5da 100644
+--- a/drivers/thermal/int340x_thermal/int3400_thermal.c
++++ b/drivers/thermal/int340x_thermal/int3400_thermal.c
+@@ -316,10 +316,9 @@ static int int3400_thermal_probe(struct platform_device *pdev)
  
  	platform_set_drvdata(pdev, priv);
  
