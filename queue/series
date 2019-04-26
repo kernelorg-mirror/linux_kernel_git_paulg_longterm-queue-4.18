@@ -160,7 +160,6 @@ net-rds-fix-warn-in-rds_message_alloc_sgs.patch
 xfrm-destroy-xfrm_state-synchronously-on-net-exit-pa.patch
 crypto-sha256-arm-fix-crash-bug-in-Thumb2-build.patch
 crypto-sha512-arm-fix-crash-bug-in-Thumb2-build.patch
-net-ip6_gre-fix-possible-NULL-pointer-dereference-in.patch
 iommu-dmar-Fix-buffer-overflow-during-PCI-bus-notifi.patch
 scsi-core-Avoid-that-system-resume-triggers-a-kernel.patch
 soc-tegra-pmc-Drop-locking-from-tegra_powergate_is_p.patch
