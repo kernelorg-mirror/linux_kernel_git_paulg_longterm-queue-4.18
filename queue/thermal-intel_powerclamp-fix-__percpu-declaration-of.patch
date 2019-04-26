@@ -1,4 +1,4 @@
-From aa36e3616532f82a920b5ebf4e059fbafae63d88 Mon Sep 17 00:00:00 2001
+From ca7bc682fcdd267e271191b39faefa3ebfbf3bfa Mon Sep 17 00:00:00 2001
 From: Luc Van Oostenryck <luc.vanoostenryck@gmail.com>
 Date: Sat, 19 Jan 2019 17:15:23 +0100
 Subject: [PATCH] thermal/intel_powerclamp: fix __percpu declaration of
@@ -25,10 +25,10 @@ Signed-off-by: Luc Van Oostenryck <luc.vanoostenryck@gmail.com>
 Reviewed-by: Petr Mladek <pmladek@suse.com>
 Signed-off-by: Zhang Rui <rui.zhang@intel.com>
 
-diff --git a/drivers/thermal/intel/intel_powerclamp.c b/drivers/thermal/intel/intel_powerclamp.c
-index 7571f7c2e7c9..b12ecd436e23 100644
---- a/drivers/thermal/intel/intel_powerclamp.c
-+++ b/drivers/thermal/intel/intel_powerclamp.c
+diff --git a/drivers/thermal/intel_powerclamp.c b/drivers/thermal/intel_powerclamp.c
+index 4540e892b61d..6b9d4239ec90 100644
+--- a/drivers/thermal/intel_powerclamp.c
++++ b/drivers/thermal/intel_powerclamp.c
 @@ -101,7 +101,7 @@ struct powerclamp_worker_data {
  	bool clamping;
  };
