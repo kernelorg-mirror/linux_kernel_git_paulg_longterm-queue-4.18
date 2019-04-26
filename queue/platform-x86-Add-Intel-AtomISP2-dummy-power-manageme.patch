@@ -1,4 +1,4 @@
-From 49ad712afa88c502831d37f7089d98eac441fb80 Mon Sep 17 00:00:00 2001
+From ae6533150b7e2978113b48442e2a4fd514b04154 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Sun, 14 Oct 2018 19:54:27 +0200
 Subject: [PATCH] platform/x86: Add Intel AtomISP2 dummy / power-management
@@ -28,10 +28,10 @@ Reviewed-by: Alan Cox <alan@linux.intel.com>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 0112e977eec0..08bddcf43314 100644
+index 7dfe1bb2ac16..53af8de5747b 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -7296,6 +7296,12 @@ L:	alsa-devel@alsa-project.org (moderated for non-subscribers)
+@@ -7135,6 +7135,12 @@ L:	alsa-devel@alsa-project.org (moderated for non-subscribers)
  S:	Supported
  F:	sound/soc/intel/
  
@@ -45,12 +45,12 @@ index 0112e977eec0..08bddcf43314 100644
  M:	Intel SCU Linux support <intel-linux-scu@intel.com>
  M:	Artur Paszkiewicz <artur.paszkiewicz@intel.com>
 diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 1991608549d5..27a27fca3be1 100644
+index d068ddad2a19..8da6c9a2fe03 100644
 --- a/drivers/platform/x86/Kconfig
 +++ b/drivers/platform/x86/Kconfig
-@@ -1274,6 +1274,18 @@ config I2C_MULTI_INSTANTIATE
+@@ -1220,6 +1220,18 @@ config INTEL_CHTDC_TI_PWRBTN
  	  To compile this driver as a module, choose M here: the module
- 	  will be called i2c-multi-instantiate.
+ 	  will be called intel_chtdc_ti_pwrbtn.
  
 +config INTEL_ATOMISP2_PM
 +	tristate "Intel AtomISP2 dummy / power-management driver"
@@ -68,13 +68,13 @@ index 1991608549d5..27a27fca3be1 100644
  
  config PMC_ATOM
 diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
-index 395c8ff12bd1..39ae94135406 100644
+index 2ba6cb795338..248c07c3e82c 100644
 --- a/drivers/platform/x86/Makefile
 +++ b/drivers/platform/x86/Makefile
-@@ -95,3 +95,4 @@ obj-$(CONFIG_MLX_PLATFORM)	+= mlx-platform.o
+@@ -91,3 +91,4 @@ obj-$(CONFIG_PMC_ATOM)		+= pmc_atom.o
+ obj-$(CONFIG_MLX_PLATFORM)	+= mlx-platform.o
  obj-$(CONFIG_INTEL_TURBO_MAX_3) += intel_turbo_max_3.o
  obj-$(CONFIG_INTEL_CHTDC_TI_PWRBTN)	+= intel_chtdc_ti_pwrbtn.o
- obj-$(CONFIG_I2C_MULTI_INSTANTIATE)	+= i2c-multi-instantiate.o
 +obj-$(CONFIG_INTEL_ATOMISP2_PM)	+= intel_atomisp2_pm.o
 diff --git a/drivers/platform/x86/intel_atomisp2_pm.c b/drivers/platform/x86/intel_atomisp2_pm.c
 new file mode 100644
