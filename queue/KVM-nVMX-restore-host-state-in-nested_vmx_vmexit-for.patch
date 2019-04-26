@@ -1,4 +1,4 @@
-From bd18bffca35397214ae68d85cf7203aca25c3c1d Mon Sep 17 00:00:00 2001
+From 0ef6f93d36fe1acf90eba1e4c928b443ee931f37 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Wed, 22 Aug 2018 14:57:07 -0700
 Subject: [PATCH] KVM: nVMX: restore host state in nested_vmx_vmexit for VMFail
@@ -108,10 +108,10 @@ Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
-index 14d446366ca5..8efce8e0a468 100644
+index 264089aea098..8752ba0cb7ed 100644
 --- a/arch/x86/kvm/vmx.c
 +++ b/arch/x86/kvm/vmx.c
-@@ -13156,24 +13156,6 @@ static void prepare_vmcs12(struct kvm_vcpu *vcpu, struct vmcs12 *vmcs12,
+@@ -12595,24 +12595,6 @@ static void prepare_vmcs12(struct kvm_vcpu *vcpu, struct vmcs12 *vmcs12,
  	kvm_clear_interrupt_queue(vcpu);
  }
  
@@ -136,7 +136,7 @@ index 14d446366ca5..8efce8e0a468 100644
  /*
   * A part of what we need to when the nested L2 guest exits and we want to
   * run its L1 parent, is to reset L1's guest state to the host state specified
-@@ -13187,6 +13169,7 @@ static void load_vmcs12_host_state(struct kvm_vcpu *vcpu,
+@@ -12626,6 +12608,7 @@ static void load_vmcs12_host_state(struct kvm_vcpu *vcpu,
  				   struct vmcs12 *vmcs12)
  {
  	struct kvm_segment seg;
@@ -144,7 +144,7 @@ index 14d446366ca5..8efce8e0a468 100644
  
  	if (vmcs12->vm_exit_controls & VM_EXIT_LOAD_IA32_EFER)
  		vcpu->arch.efer = vmcs12->host_ia32_efer;
-@@ -13213,7 +13196,17 @@ static void load_vmcs12_host_state(struct kvm_vcpu *vcpu,
+@@ -12652,7 +12635,17 @@ static void load_vmcs12_host_state(struct kvm_vcpu *vcpu,
  	vcpu->arch.cr4_guest_owned_bits = ~vmcs_readl(CR4_GUEST_HOST_MASK);
  	vmx_set_cr4(vcpu, vmcs12->host_cr4);
  
@@ -162,8 +162,8 @@ index 14d446366ca5..8efce8e0a468 100644
 +		vcpu->arch.walk_mmu->inject_page_fault = kvm_inject_page_fault;
  
  	/*
- 	 * If vmcs01 doesn't use VPID, CPU flushes TLB on every
-@@ -13311,6 +13304,140 @@ static void load_vmcs12_host_state(struct kvm_vcpu *vcpu,
+ 	 * If vmcs01 don't use VPID, CPU flushes TLB on every
+@@ -12748,6 +12741,140 @@ static void load_vmcs12_host_state(struct kvm_vcpu *vcpu,
  		nested_vmx_abort(vcpu, VMX_ABORT_LOAD_HOST_MSR_FAIL);
  }
  
@@ -304,7 +304,7 @@ index 14d446366ca5..8efce8e0a468 100644
  /*
   * Emulate an exit from nested guest (L2) to L1, i.e., prepare to run L1
   * and modify vmcs12 to make it see what it would expect to see there if
-@@ -13455,7 +13582,13 @@ static void nested_vmx_vmexit(struct kvm_vcpu *vcpu, u32 exit_reason,
+@@ -12886,7 +13013,13 @@ static void nested_vmx_vmexit(struct kvm_vcpu *vcpu, u32 exit_reason,
  	 */
  	nested_vmx_failValid(vcpu, VMXERR_ENTRY_INVALID_CONTROL_FIELD);
  
