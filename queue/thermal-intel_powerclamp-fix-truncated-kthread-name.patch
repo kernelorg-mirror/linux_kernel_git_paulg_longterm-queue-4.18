@@ -1,4 +1,4 @@
-From e925b5be5751f6a7286bbd9a4cbbc4ac90cc5fa6 Mon Sep 17 00:00:00 2001
+From c1df3fd4d2cc6086054d908ecb456cb990e3a36f Mon Sep 17 00:00:00 2001
 From: Zhang Rui <rui.zhang@intel.com>
 Date: Mon, 18 Mar 2019 22:26:33 +0800
 Subject: [PATCH] thermal/intel_powerclamp: fix truncated kthread name
@@ -12,10 +12,10 @@ to avoid truncated kthead name for cpu 100 and later.
 
 Signed-off-by: Zhang Rui <rui.zhang@intel.com>
 
-diff --git a/drivers/thermal/intel/intel_powerclamp.c b/drivers/thermal/intel/intel_powerclamp.c
-index 7571f7c2e7c9..9434f4eb421a 100644
---- a/drivers/thermal/intel/intel_powerclamp.c
-+++ b/drivers/thermal/intel/intel_powerclamp.c
+diff --git a/drivers/thermal/intel_powerclamp.c b/drivers/thermal/intel_powerclamp.c
+index 6b9d4239ec90..f7ef44550d1f 100644
+--- a/drivers/thermal/intel_powerclamp.c
++++ b/drivers/thermal/intel_powerclamp.c
 @@ -494,7 +494,7 @@ static void start_power_clamp_worker(unsigned long cpu)
  	struct powerclamp_worker_data *w_data = per_cpu_ptr(worker_data, cpu);
  	struct kthread_worker *worker;
