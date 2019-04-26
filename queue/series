@@ -105,7 +105,6 @@ thermal-int340x_thermal-Add-additional-UUIDs.patch
 thermal-int340x_thermal-fix-mode-setting.patch
 thermal-intel_powerclamp-fix-truncated-kthread-name.patch
 scsi-iscsi-flush-running-unbind-operations-when-remo.patch
-sched-cpufreq-Fix-32-bit-math-overflow.patch
 sched-core-Fix-buffer-overflow-in-cgroup2-property-c.patch
 x86-mm-Don-t-leak-kernel-addresses.patch
 tools-power-turbostat-return-the-exit-status-of-a-co.patch
