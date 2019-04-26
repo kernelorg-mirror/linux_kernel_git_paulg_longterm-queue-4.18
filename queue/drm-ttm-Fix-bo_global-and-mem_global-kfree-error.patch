@@ -1,4 +1,4 @@
-From 30f33126feca0fe16df9e9302ffc28a953e2eb37 Mon Sep 17 00:00:00 2001
+From 48739499932ec0e618765a01a2ec8e130b48f431 Mon Sep 17 00:00:00 2001
 From: Trigger Huang <Trigger.Huang@amd.com>
 Date: Tue, 6 Nov 2018 19:37:58 +0800
 Subject: [PATCH] drm/ttm: Fix bo_global and mem_global kfree error
@@ -50,22 +50,22 @@ Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 
 diff --git a/drivers/gpu/drm/ttm/ttm_bo.c b/drivers/gpu/drm/ttm/ttm_bo.c
-index df028805b7e2..01c6d14a005d 100644
+index 5d8688e522d1..469d6f87e8fe 100644
 --- a/drivers/gpu/drm/ttm/ttm_bo.c
 +++ b/drivers/gpu/drm/ttm/ttm_bo.c
-@@ -1527,7 +1527,6 @@ static void ttm_bo_global_kobj_release(struct kobject *kobj)
+@@ -1442,7 +1442,6 @@ static void ttm_bo_global_kobj_release(struct kobject *kobj)
  		container_of(kobj, struct ttm_bo_global, kobj);
  
  	__free_page(glob->dummy_read_page);
 -	kfree(glob);
  }
  
- static void ttm_bo_global_release(void)
+ void ttm_bo_global_release(struct drm_global_reference *ref)
 diff --git a/drivers/gpu/drm/ttm/ttm_memory.c b/drivers/gpu/drm/ttm/ttm_memory.c
-index 7704e17c402f..f1567c353b54 100644
+index 450387c92b63..df73d5ff84a8 100644
 --- a/drivers/gpu/drm/ttm/ttm_memory.c
 +++ b/drivers/gpu/drm/ttm/ttm_memory.c
-@@ -219,14 +219,6 @@ static ssize_t ttm_mem_global_store(struct kobject *kobj,
+@@ -216,14 +216,6 @@ static ssize_t ttm_mem_global_store(struct kobject *kobj,
  	return size;
  }
  
@@ -80,7 +80,7 @@ index 7704e17c402f..f1567c353b54 100644
  static struct attribute *ttm_mem_global_attrs[] = {
  	&ttm_mem_global_lower_mem_limit,
  	NULL
-@@ -238,7 +230,6 @@ static const struct sysfs_ops ttm_mem_global_ops = {
+@@ -235,7 +227,6 @@ static const struct sysfs_ops ttm_mem_global_ops = {
  };
  
  static struct kobj_type ttm_mem_glob_kobj_type = {
