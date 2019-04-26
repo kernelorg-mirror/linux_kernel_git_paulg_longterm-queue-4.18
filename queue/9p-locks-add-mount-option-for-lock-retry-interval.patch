@@ -1,4 +1,4 @@
-From 5e172f75e51e3de1b4274146d9b990f803cb5c2a Mon Sep 17 00:00:00 2001
+From 06a653adf6ca47d037fe5f23bd73aed532c0eed6 Mon Sep 17 00:00:00 2001
 From: Dinu-Razvan Chis-Serban <justcsdr@gmail.com>
 Date: Wed, 5 Sep 2018 16:44:12 +0900
 Subject: [PATCH] 9p locks: add mount option for lock retry interval
@@ -15,7 +15,7 @@ Signed-off-by: Dinu-Razvan Chis-Serban <justcsdr@gmail.com>
 Signed-off-by: Dominique Martinet <dominique.martinet@cea.fr>
 
 diff --git a/fs/9p/v9fs.c b/fs/9p/v9fs.c
-index 89bac3d2f05b..619128b55837 100644
+index 0429c8ee58f1..48cfe5258c79 100644
 --- a/fs/9p/v9fs.c
 +++ b/fs/9p/v9fs.c
 @@ -61,6 +61,8 @@ enum {
@@ -80,7 +80,7 @@ index 982e017acadb..129e5243a6bf 100644
  
  /* cache_validity flags */
 diff --git a/fs/9p/vfs_file.c b/fs/9p/vfs_file.c
-index 374bc1c72048..73857ebaedfb 100644
+index af8cac975a74..89e69904976a 100644
 --- a/fs/9p/vfs_file.c
 +++ b/fs/9p/vfs_file.c
 @@ -154,6 +154,7 @@ static int v9fs_file_do_lock(struct file *filp, int cmd, struct file_lock *fl)
@@ -108,8 +108,8 @@ index 374bc1c72048..73857ebaedfb 100644
 +		if (schedule_timeout_interruptible(v9ses->session_lock_timeout)
 +				!= 0)
  			break;
- 	}
- 
+ 		/*
+ 		 * p9_client_lock_dotl overwrites flock.client_id with the
 -- 
 2.7.4
 

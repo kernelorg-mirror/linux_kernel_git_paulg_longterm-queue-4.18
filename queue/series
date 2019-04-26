@@ -132,7 +132,6 @@ fix-incorrect-error-code-mapping-for-OBJECTID_NOT_FO.patch
 ext4-prohibit-fstrim-in-norecovery-mode.patch
 gpio-pxa-handle-corner-case-of-unprobed-device.patch
 rsi-improve-kernel-thread-handling-to-fix-kernel-pan.patch
-f2fs-fix-to-avoid-NULL-pointer-dereference-on-se-dis.patch
 9p-do-not-trust-pdu-content-for-stat-item-size.patch
 9p-locks-add-mount-option-for-lock-retry-interval.patch
 ASoC-Fix-UBSAN-warning-at-snd_soc_get-put_volsw_sx.patch
