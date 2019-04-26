@@ -141,7 +141,6 @@ serial-uartps-console_setup-can-t-be-placed-to-init-.patch
 powerpc-pseries-Remove-prrn_work-workqueue.patch
 media-au0828-cannot-kfree-dev-before-usb-disconnect.patch
 Bluetooth-Fix-debugfs-NULL-pointer-dereference.patch
-pinctrl-core-make-sure-strcmp-doesn-t-get-a-null-par.patch
 ARM-samsung-Limit-SAMSUNG_PM_CHECK-config-option-to-.patch
 usbip-fix-vhci_hcd-controller-counting.patch
 ACPI-SBS-Fix-GPE-storm-on-recent-MacBookPro-s.patch
