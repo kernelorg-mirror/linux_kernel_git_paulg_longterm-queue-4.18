@@ -1,4 +1,4 @@
-From 6377f787aeb945cae7abbb6474798de129e1f3ac Mon Sep 17 00:00:00 2001
+From bc183c49e89557a2a19506bb8117cf5a924ccdd1 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Fri, 1 Mar 2019 10:57:57 +0800
 Subject: [PATCH] appletalk: Fix use-after-free in atalk_proc_exit
@@ -113,18 +113,18 @@ index 23f805562f4e..5a90f28d5ff2 100644
  #else
  #define atalk_register_sysctl()		do { } while(0)
 diff --git a/net/appletalk/atalk_proc.c b/net/appletalk/atalk_proc.c
-index bd8734ef80b8..77f203f1febc 100644
+index 8006295f8bd7..dda73991bb54 100644
 --- a/net/appletalk/atalk_proc.c
 +++ b/net/appletalk/atalk_proc.c
-@@ -237,7 +237,7 @@ out:
- 	return -ENOMEM;
+@@ -255,7 +255,7 @@ int __init atalk_proc_init(void)
+ 	goto out;
  }
  
 -void __exit atalk_proc_exit(void)
 +void atalk_proc_exit(void)
  {
- 	remove_proc_subtree("atalk", init_net.proc_net);
- }
+ 	remove_proc_entry("interface", atalk_proc_dir);
+ 	remove_proc_entry("route", atalk_proc_dir);
 diff --git a/net/appletalk/ddp.c b/net/appletalk/ddp.c
 index 9b6bc5abe946..795fbc6c06aa 100644
 --- a/net/appletalk/ddp.c
