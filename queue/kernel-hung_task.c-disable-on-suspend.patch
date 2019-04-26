@@ -1,4 +1,4 @@
-From a1c6ca3c6de763459a6e93b644ec6518c890ba1c Mon Sep 17 00:00:00 2001
+From 0d94efbc8832043b649de0351d6ec903df278c02 Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Wed, 17 Oct 2018 13:23:55 +0200
 Subject: [PATCH] kernel: hung_task.c: disable on suspend
@@ -32,7 +32,7 @@ Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
 diff --git a/kernel/hung_task.c b/kernel/hung_task.c
-index b9132d1269ef..cb8e3e8ac7b9 100644
+index f9aaf4994062..2e4869fa66c9 100644
 --- a/kernel/hung_task.c
 +++ b/kernel/hung_task.c
 @@ -15,6 +15,7 @@
@@ -43,7 +43,7 @@ index b9132d1269ef..cb8e3e8ac7b9 100644
  #include <linux/utsname.h>
  #include <linux/sched/signal.h>
  #include <linux/sched/debug.h>
-@@ -242,6 +243,28 @@ void reset_hung_task_detector(void)
+@@ -232,6 +233,28 @@ void reset_hung_task_detector(void)
  }
  EXPORT_SYMBOL_GPL(reset_hung_task_detector);
  
@@ -72,9 +72,9 @@ index b9132d1269ef..cb8e3e8ac7b9 100644
  /*
   * kthread which checks for tasks stuck in D state
   */
-@@ -261,7 +284,8 @@ static int watchdog(void *dummy)
- 		interval = min_t(unsigned long, interval, timeout);
- 		t = hung_timeout_jiffies(hung_last_checked, interval);
+@@ -246,7 +269,8 @@ static int watchdog(void *dummy)
+ 		long t = hung_timeout_jiffies(hung_last_checked, timeout);
+ 
  		if (t <= 0) {
 -			if (!atomic_xchg(&reset_hung_task, 0))
 +			if (!atomic_xchg(&reset_hung_task, 0) &&
@@ -82,7 +82,7 @@ index b9132d1269ef..cb8e3e8ac7b9 100644
  				check_hung_uninterruptible_tasks(timeout);
  			hung_last_checked = jiffies;
  			continue;
-@@ -275,6 +299,10 @@ static int watchdog(void *dummy)
+@@ -260,6 +284,10 @@ static int watchdog(void *dummy)
  static int __init hung_task_init(void)
  {
  	atomic_notifier_chain_register(&panic_notifier_list, &panic_block);
