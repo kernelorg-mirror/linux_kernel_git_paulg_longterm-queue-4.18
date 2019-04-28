@@ -1,4 +1,4 @@
-From 46f3ceaffa81e846677bca8668e0ad40e643cffd Mon Sep 17 00:00:00 2001
+From 525a5631b7457229dbaa7f5a79bb8bf418091962 Mon Sep 17 00:00:00 2001
 From: "Hsin-Yi, Wang" <hsinyi@chromium.org>
 Date: Wed, 9 Jan 2019 14:59:22 +0800
 Subject: [PATCH] drm/panel: panel-innolux: set display off in
@@ -25,12 +25,13 @@ i.e. in innolux_panel_unprepare.
 Signed-off-by: Hsin-Yi, Wang <hsinyi@chromium.org>
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190109065922.231753-1-hsinyi@chromium.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/panel/panel-innolux-p079zca.c b/drivers/gpu/drm/panel/panel-innolux-p079zca.c
-index ca4ae45dd307..8e5724b63f1f 100644
+index 57df39b5c589..ae3bbef8ed21 100644
 --- a/drivers/gpu/drm/panel/panel-innolux-p079zca.c
 +++ b/drivers/gpu/drm/panel/panel-innolux-p079zca.c
-@@ -70,18 +70,12 @@ static inline struct innolux_panel *to_innolux_panel(struct drm_panel *panel)
+@@ -40,18 +40,12 @@ static inline struct innolux_panel *to_innolux_panel(struct drm_panel *panel)
  static int innolux_panel_disable(struct drm_panel *panel)
  {
  	struct innolux_panel *innolux = to_innolux_panel(panel);
@@ -49,7 +50,7 @@ index ca4ae45dd307..8e5724b63f1f 100644
  	innolux->enabled = false;
  
  	return 0;
-@@ -95,6 +89,11 @@ static int innolux_panel_unprepare(struct drm_panel *panel)
+@@ -65,6 +59,11 @@ static int innolux_panel_unprepare(struct drm_panel *panel)
  	if (!innolux->prepared)
  		return 0;
  

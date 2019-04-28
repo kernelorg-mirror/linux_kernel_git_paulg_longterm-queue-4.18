@@ -1,4 +1,4 @@
-From c5781ffbbd4f742a58263458145fe7f0ac01d9e0 Mon Sep 17 00:00:00 2001
+From eb1582b3de6305111cca10d3f487a41bdfe0dee2 Mon Sep 17 00:00:00 2001
 From: Erik Schmauss <erik.schmauss@intel.com>
 Date: Mon, 8 Apr 2019 13:42:26 -0700
 Subject: [PATCH] ACPICA: Namespace: remove address node from global list after
@@ -40,6 +40,7 @@ Signed-off-by: Erik Schmauss <erik.schmauss@intel.com>
 Signed-off-by: Bob Moore <robert.moore@intel.com>
 Cc: 4.20+ <stable@vger.kernel.org> # 4.20+
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/acpica/nsobject.c b/drivers/acpi/acpica/nsobject.c
 index 8638f43cfc3d..79d86da1c892 100644

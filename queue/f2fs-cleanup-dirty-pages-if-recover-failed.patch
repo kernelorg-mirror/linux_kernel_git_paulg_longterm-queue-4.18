@@ -1,4 +1,4 @@
-From ee1a2a932b28cdb6ccf81e642d543c4793a79585 Mon Sep 17 00:00:00 2001
+From 666302f3775cb01ef6f5e0957a77cb908574dca4 Mon Sep 17 00:00:00 2001
 From: Sheng Yong <shengyong1@huawei.com>
 Date: Fri, 12 Oct 2018 18:49:26 +0800
 Subject: [PATCH] f2fs: cleanup dirty pages if recover failed
@@ -76,6 +76,7 @@ So if recover fails, we need to drop all recovered data.
 Signed-off-by: Sheng Yong <shengyong1@huawei.com>
 Reviewed-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/recovery.c b/fs/f2fs/recovery.c
 index a69a2c5c6682..35140029f67f 100644

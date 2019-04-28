@@ -1,4 +1,4 @@
-From 05f2e8d898c165d69c489fb30f7373cb23b51695 Mon Sep 17 00:00:00 2001
+From b305428202734b807009563abaa18647e75d39c6 Mon Sep 17 00:00:00 2001
 From: Fabien Dessenne <fabien.dessenne@st.com>
 Date: Thu, 7 Mar 2019 19:40:35 +0100
 Subject: [PATCH] irqchip/stm32: Don't clear rising/falling config registers at
@@ -14,6 +14,7 @@ Fixes: f9fc1745501e ("irqchip/stm32: Add host and driver data structures")
 Signed-off-by: Loic Pallardy <loic.pallardy@st.com>
 Signed-off-by: Fabien Dessenne <fabien.dessenne@st.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/irqchip/irq-stm32-exti.c b/drivers/irqchip/irq-stm32-exti.c
 index 880e48947576..0e26569e48bb 100644

@@ -1,4 +1,4 @@
-From ec4fe4bcc584b55e24e8d1768f5510a62c0fd619 Mon Sep 17 00:00:00 2001
+From 042033e4708df323dff1a5454da6257e27a8fade Mon Sep 17 00:00:00 2001
 From: Feng Tang <feng.tang@intel.com>
 Date: Thu, 14 Mar 2019 18:37:29 +0800
 Subject: [PATCH] i40iw: Avoid panic when handling the inetdev event
@@ -37,9 +37,10 @@ operation accordingly.
 
 Signed-off-by: Feng Tang <feng.tang@intel.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/i40iw/i40iw_utils.c b/drivers/infiniband/hw/i40iw/i40iw_utils.c
-index c5a881172524..337410f40860 100644
+index a9ea966877f2..dda8e79d4b27 100644
 --- a/drivers/infiniband/hw/i40iw/i40iw_utils.c
 +++ b/drivers/infiniband/hw/i40iw/i40iw_utils.c
 @@ -173,7 +173,12 @@ int i40iw_inetaddr_event(struct notifier_block *notifier,

@@ -1,4 +1,4 @@
-From f28cd2af22a0c134e4aa1c64a70f70d815d473fb Mon Sep 17 00:00:00 2001
+From 3cd914e0f7bac53bbbdbf9dd314067290d968e4b Mon Sep 17 00:00:00 2001
 From: Andrea Righi <andrea.righi@canonical.com>
 Date: Thu, 28 Mar 2019 07:36:00 +0100
 Subject: [PATCH] openvswitch: fix flow actions reallocation
@@ -37,9 +37,10 @@ BugLink: https://bugs.launchpad.net/bugs/1813244
 Signed-off-by: Andrea Righi <andrea.righi@canonical.com>
 Acked-by: Pravin B Shelar <pshelar@ovn.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/openvswitch/flow_netlink.c b/net/openvswitch/flow_netlink.c
-index 691da853bef5..4bdf5e3ac208 100644
+index ce0d9c0d0e82..2856a299944e 100644
 --- a/net/openvswitch/flow_netlink.c
 +++ b/net/openvswitch/flow_netlink.c
 @@ -2306,14 +2306,14 @@ static struct nlattr *reserve_sfa_size(struct sw_flow_actions **sfa,

@@ -1,4 +1,4 @@
-From 09279e615c81ce55e04835970601ae286e3facbe Mon Sep 17 00:00:00 2001
+From 46672974e7e14515c35d999c4ac9ea85100eeab7 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Sun, 31 Mar 2019 16:58:15 +0800
 Subject: [PATCH] sctp: initialize _pad of sockaddr_in before copying to user
@@ -37,12 +37,13 @@ Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Tested-by: Alexander Potapenko <glider@google.com>
 Acked-by: Neil Horman <nhorman@tuxdriver.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sctp/protocol.c b/net/sctp/protocol.c
-index 6abc8b274270..951afdeea5e9 100644
+index 5f559c4be847..d7f5a38226b3 100644
 --- a/net/sctp/protocol.c
 +++ b/net/sctp/protocol.c
-@@ -600,6 +600,7 @@ out:
+@@ -597,6 +597,7 @@ static struct sock *sctp_v4_create_accept_sk(struct sock *sk,
  static int sctp_v4_addr_to_user(struct sctp_sock *sp, union sctp_addr *addr)
  {
  	/* No address mapping for V4 sockets */

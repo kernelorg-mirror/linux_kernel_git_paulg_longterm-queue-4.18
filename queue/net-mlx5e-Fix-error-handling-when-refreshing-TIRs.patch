@@ -1,4 +1,4 @@
-From bc87a0036826a37b43489b029af8143bd07c6cca Mon Sep 17 00:00:00 2001
+From 6614d8934f6158e4c34d28dc3d92940144e97344 Mon Sep 17 00:00:00 2001
 From: Gavi Teitz <gavi@mellanox.com>
 Date: Mon, 11 Mar 2019 11:56:34 +0200
 Subject: [PATCH] net/mlx5e: Fix error handling when refreshing TIRs
@@ -14,9 +14,10 @@ Fixes: b676f653896a ("net/mlx5e: Refactor refresh TIRs")
 Signed-off-by: Gavi Teitz <gavi@mellanox.com>
 Reviewed-by: Roi Dayan <roid@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_common.c b/drivers/net/ethernet/mellanox/mlx5/core/en_common.c
-index 3078491cc0d0..8100786f6fb5 100644
+index db3278cc052b..1e28866e3924 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_common.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_common.c
 @@ -141,15 +141,17 @@ int mlx5e_refresh_tirs(struct mlx5e_priv *priv, bool enable_uc_lb)

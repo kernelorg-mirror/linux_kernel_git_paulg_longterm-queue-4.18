@@ -1,4 +1,4 @@
-From 26fbbfe328aa64586392872edc50f2390c159e81 Mon Sep 17 00:00:00 2001
+From 2fca011ffcc81981a298595eca3e267c2a06074f Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Thu, 6 Sep 2018 20:34:12 +0800
 Subject: [PATCH] f2fs: fix to do sanity check with current segment number
@@ -71,6 +71,7 @@ this issue.
 Signed-off-by: Chao Yu <yuchao0@huawei.com>
 
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
 index 575096a089f8..6c9e9b162255 100644

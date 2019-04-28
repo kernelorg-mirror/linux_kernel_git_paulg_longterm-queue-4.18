@@ -1,4 +1,4 @@
-From 37d891243451598cf64853d368da6bec2277a83a Mon Sep 17 00:00:00 2001
+From a4e61679938f4a7273cd6920f0667a649bf86d61 Mon Sep 17 00:00:00 2001
 From: Davide Caratti <dcaratti@redhat.com>
 Date: Thu, 4 Apr 2019 12:31:35 +0200
 Subject: [PATCH] net/sched: act_sample: fix divide by zero in the traffic path

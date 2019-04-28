@@ -1,4 +1,4 @@
-From 48739499932ec0e618765a01a2ec8e130b48f431 Mon Sep 17 00:00:00 2001
+From d79186914f9f09ede1eb067572a69d99eae4361d Mon Sep 17 00:00:00 2001
 From: Trigger Huang <Trigger.Huang@amd.com>
 Date: Tue, 6 Nov 2018 19:37:58 +0800
 Subject: [PATCH] drm/ttm: Fix bo_global and mem_global kfree error
@@ -48,6 +48,7 @@ unloading amdgpu module
 Signed-off-by: Trigger Huang <Trigger.Huang@amd.com>
 Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/ttm/ttm_bo.c b/drivers/gpu/drm/ttm/ttm_bo.c
 index 5d8688e522d1..469d6f87e8fe 100644

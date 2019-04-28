@@ -1,4 +1,4 @@
-From 2071ac985d37efe496782c34318dbead93beb02f Mon Sep 17 00:00:00 2001
+From 79c8e0f50f7162f6e2080664cda8bce975295da3 Mon Sep 17 00:00:00 2001
 From: Jiada Wang <jiada_wang@mentor.com>
 Date: Tue, 12 Mar 2019 15:51:28 +0900
 Subject: [PATCH] PM / Domains: Avoid a potential deadlock
@@ -45,12 +45,13 @@ Reviewed-by: Ulf Hansson <ulf.hansson@linaro.org>
 Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/base/power/domain.c b/drivers/base/power/domain.c
-index 76c9969b7124..96a6dc9d305c 100644
+index 9e8484189034..bc7ad9beb2ff 100644
 --- a/drivers/base/power/domain.c
 +++ b/drivers/base/power/domain.c
-@@ -1469,12 +1469,12 @@ static int genpd_add_device(struct generic_pm_domain *genpd, struct device *dev,
+@@ -1388,12 +1388,12 @@ static int genpd_add_device(struct generic_pm_domain *genpd, struct device *dev,
  	if (IS_ERR(gpd_data))
  		return PTR_ERR(gpd_data);
  
@@ -65,7 +66,7 @@ index 76c9969b7124..96a6dc9d305c 100644
  	dev_pm_domain_set(dev, &genpd->domain);
  
  	genpd->device_count++;
-@@ -1482,9 +1482,8 @@ static int genpd_add_device(struct generic_pm_domain *genpd, struct device *dev,
+@@ -1401,9 +1401,8 @@ static int genpd_add_device(struct generic_pm_domain *genpd, struct device *dev,
  
  	list_add_tail(&gpd_data->base.list_node, &genpd->dev_list);
  
@@ -76,7 +77,7 @@ index 76c9969b7124..96a6dc9d305c 100644
  	if (ret)
  		genpd_free_dev_data(dev, gpd_data);
  	else
-@@ -1533,15 +1532,15 @@ static int genpd_remove_device(struct generic_pm_domain *genpd,
+@@ -1452,15 +1451,15 @@ static int genpd_remove_device(struct generic_pm_domain *genpd,
  	genpd->device_count--;
  	genpd->max_off_time_changed = true;
  

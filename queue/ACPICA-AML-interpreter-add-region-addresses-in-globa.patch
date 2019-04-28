@@ -1,4 +1,4 @@
-From 4abb951b73ff0a8a979113ef185651aa3c8da19b Mon Sep 17 00:00:00 2001
+From e7ac04c3f74f28ad58111567ec7576a7f4ef4a45 Mon Sep 17 00:00:00 2001
 From: Erik Schmauss <erik.schmauss@intel.com>
 Date: Wed, 17 Oct 2018 14:09:35 -0700
 Subject: [PATCH] ACPICA: AML interpreter: add region addresses in global list
@@ -23,12 +23,13 @@ Tested-by: Jean-Marc Lenoir <archlinux@jihemel.com>
 Signed-off-by: Erik Schmauss <erik.schmauss@intel.com>
 Cc: All applicable <stable@vger.kernel.org>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/acpica/dsopcode.c b/drivers/acpi/acpica/dsopcode.c
-index e9fb0bf3c8d2..78f9de260d5f 100644
+index 78f9de260d5f..2f4641e5ecde 100644
 --- a/drivers/acpi/acpica/dsopcode.c
 +++ b/drivers/acpi/acpica/dsopcode.c
-@@ -417,6 +417,10 @@ acpi_ds_eval_region_operands(struct acpi_walk_state *walk_state,
+@@ -523,6 +523,10 @@ acpi_ds_eval_table_region_operands(struct acpi_walk_state *walk_state,
  			  ACPI_FORMAT_UINT64(obj_desc->region.address),
  			  obj_desc->region.length));
  

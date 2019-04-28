@@ -1,4 +1,4 @@
-From 6fd8b9780ec1a49ac46e0aaf8775247205e66231 Mon Sep 17 00:00:00 2001
+From 106876ede28e78086baa2b588f9bcd9e1ffe954a Mon Sep 17 00:00:00 2001
 From: Peter Geis <pgwipeout@gmail.com>
 Date: Wed, 13 Mar 2019 18:45:36 +0000
 Subject: [PATCH] arm64: dts: rockchip: fix rk3328 rgmii high tx error rate
@@ -36,12 +36,13 @@ Fixes: 52e02d377a72 ("arm64: dts: rockchip: add core dtsi file for RK3328 SoCs")
 Cc: stable@vger.kernel.org
 Signed-off-by: Peter Geis <pgwipeout@gmail.com>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/boot/dts/rockchip/rk3328.dtsi b/arch/arm64/boot/dts/rockchip/rk3328.dtsi
-index 84f14b132e8f..c55a3f1a87ff 100644
+index dc87177012c0..2d2fb5ea1b98 100644
 --- a/arch/arm64/boot/dts/rockchip/rk3328.dtsi
 +++ b/arch/arm64/boot/dts/rockchip/rk3328.dtsi
-@@ -1642,50 +1642,50 @@
+@@ -1587,50 +1587,50 @@
  			rgmiim1_pins: rgmiim1-pins {
  				rockchip,pins =
  					/* mac_txclk */

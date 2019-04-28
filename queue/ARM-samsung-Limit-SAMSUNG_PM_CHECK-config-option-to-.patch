@@ -1,4 +1,4 @@
-From 6862fdf2201ab67cd962dbf0643d37db909f4860 Mon Sep 17 00:00:00 2001
+From ad82833cda5a88dc9b1d4efa9696ed89e51347c1 Mon Sep 17 00:00:00 2001
 From: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
 Date: Fri, 28 Sep 2018 15:32:46 +0200
 Subject: [PATCH] ARM: samsung: Limit SAMSUNG_PM_CHECK config option to
@@ -36,6 +36,7 @@ SAMSUNG_PM_CHECK config option to hide it on Exynos platforms.
 
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/plat-samsung/Kconfig b/arch/arm/plat-samsung/Kconfig
 index b600e38364eb..377ff9cda667 100644

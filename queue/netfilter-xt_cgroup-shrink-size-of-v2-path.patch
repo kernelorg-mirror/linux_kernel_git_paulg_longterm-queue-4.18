@@ -1,4 +1,4 @@
-From 0d704967f4a49cc2212350b3e4a8231f8b4283ed Mon Sep 17 00:00:00 2001
+From ced97f7b779d412faebf3306a9a070de7383ca41 Mon Sep 17 00:00:00 2001
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 Date: Tue, 4 Sep 2018 12:07:55 +0200
 Subject: [PATCH] netfilter: xt_cgroup: shrink size of v2 path
@@ -18,6 +18,7 @@ have a path field.
 Cc: Tejun Heo <tj@kernel.org>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Acked-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/uapi/linux/netfilter/xt_cgroup.h b/include/uapi/linux/netfilter/xt_cgroup.h
 index e96dfa1b34f7..b74e370d6133 100644
@@ -45,7 +46,7 @@ index e96dfa1b34f7..b74e370d6133 100644
 +
  #endif /* _UAPI_XT_CGROUP_H */
 diff --git a/net/netfilter/xt_cgroup.c b/net/netfilter/xt_cgroup.c
-index 5d92e1781980..5cb1ecb29ea4 100644
+index 7df2dece57d3..4b26c7d28676 100644
 --- a/net/netfilter/xt_cgroup.c
 +++ b/net/netfilter/xt_cgroup.c
 @@ -68,6 +68,38 @@ static int cgroup_mt_check_v1(const struct xt_mtchk_param *par)
@@ -87,7 +88,7 @@ index 5d92e1781980..5cb1ecb29ea4 100644
  static bool
  cgroup_mt_v0(const struct sk_buff *skb, struct xt_action_param *par)
  {
-@@ -99,6 +131,24 @@ static bool cgroup_mt_v1(const struct sk_buff *skb, struct xt_action_param *par)
+@@ -97,6 +129,24 @@ static bool cgroup_mt_v1(const struct sk_buff *skb, struct xt_action_param *par)
  			info->invert_classid;
  }
  
@@ -112,7 +113,7 @@ index 5d92e1781980..5cb1ecb29ea4 100644
  static void cgroup_mt_destroy_v1(const struct xt_mtdtor_param *par)
  {
  	struct xt_cgroup_info_v1 *info = par->matchinfo;
-@@ -107,6 +157,14 @@ static void cgroup_mt_destroy_v1(const struct xt_mtdtor_param *par)
+@@ -105,6 +155,14 @@ static void cgroup_mt_destroy_v1(const struct xt_mtdtor_param *par)
  		cgroup_put(info->priv);
  }
  
@@ -127,7 +128,7 @@ index 5d92e1781980..5cb1ecb29ea4 100644
  static struct xt_match cgroup_mt_reg[] __read_mostly = {
  	{
  		.name		= "cgroup",
-@@ -134,6 +192,20 @@ static struct xt_match cgroup_mt_reg[] __read_mostly = {
+@@ -132,6 +190,20 @@ static struct xt_match cgroup_mt_reg[] __read_mostly = {
  				  (1 << NF_INET_POST_ROUTING) |
  				  (1 << NF_INET_LOCAL_IN),
  	},

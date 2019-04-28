@@ -1,4 +1,4 @@
-From bc183c49e89557a2a19506bb8117cf5a924ccdd1 Mon Sep 17 00:00:00 2001
+From 0a5d3058e289164c73cc96a8290acff032a0f0f7 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Fri, 1 Mar 2019 10:57:57 +0800
 Subject: [PATCH] appletalk: Fix use-after-free in atalk_proc_exit
@@ -98,6 +98,7 @@ while unload the module.This patch fix error cleanup path of atalk_init
 Reported-by: Hulk Robot <hulkci@huawei.com>
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/atalk.h b/include/linux/atalk.h
 index 23f805562f4e..5a90f28d5ff2 100644

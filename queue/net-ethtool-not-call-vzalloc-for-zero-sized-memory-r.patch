@@ -1,4 +1,4 @@
-From 3d8830266ffc28c16032b859e38a0252e014b631 Mon Sep 17 00:00:00 2001
+From a73ad490f4a5fe4e9982391cb2a7412327e35dd4 Mon Sep 17 00:00:00 2001
 From: Li RongQing <lirongqing@baidu.com>
 Date: Fri, 29 Mar 2019 09:18:02 +0800
 Subject: [PATCH] net: ethtool: not call vzalloc for zero sized memory request
@@ -19,12 +19,13 @@ Signed-off-by: Li RongQing <lirongqing@baidu.com>
 Reviewed-by: Wang Li <wangli39@baidu.com>
 Reviewed-by: Michal Kubecek <mkubecek@suse.cz>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/ethtool.c b/net/core/ethtool.c
-index b1eb32419732..36ed619faf36 100644
+index 548d0e615bc7..eea543a27b62 100644
 --- a/net/core/ethtool.c
 +++ b/net/core/ethtool.c
-@@ -1797,11 +1797,16 @@ static int ethtool_get_strings(struct net_device *dev, void __user *useraddr)
+@@ -1852,11 +1852,16 @@ static int ethtool_get_strings(struct net_device *dev, void __user *useraddr)
  	WARN_ON_ONCE(!ret);
  
  	gstrings.len = ret;
@@ -45,7 +46,7 @@ index b1eb32419732..36ed619faf36 100644
  
  	ret = -EFAULT;
  	if (copy_to_user(useraddr, &gstrings, sizeof(gstrings)))
-@@ -1897,11 +1902,15 @@ static int ethtool_get_stats(struct net_device *dev, void __user *useraddr)
+@@ -1952,11 +1957,15 @@ static int ethtool_get_stats(struct net_device *dev, void __user *useraddr)
  		return -EFAULT;
  
  	stats.n_stats = n_stats;
@@ -65,7 +66,7 @@ index b1eb32419732..36ed619faf36 100644
  
  	ret = -EFAULT;
  	if (copy_to_user(useraddr, &stats, sizeof(stats)))
-@@ -1941,16 +1950,21 @@ static int ethtool_get_phy_stats(struct net_device *dev, void __user *useraddr)
+@@ -1996,16 +2005,21 @@ static int ethtool_get_phy_stats(struct net_device *dev, void __user *useraddr)
  		return -EFAULT;
  
  	stats.n_stats = n_stats;

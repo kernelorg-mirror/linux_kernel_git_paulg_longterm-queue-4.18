@@ -1,4 +1,4 @@
-From 6c7328400e0488f7d49e19e02290ba343b6811b2 Mon Sep 17 00:00:00 2001
+From e5a891ae29f7be5ac667e744e599bb979b3d2c23 Mon Sep 17 00:00:00 2001
 From: Lukas Czerner <lczerner@redhat.com>
 Date: Fri, 15 Mar 2019 00:22:28 -0400
 Subject: [PATCH] ext4: report real fs size after failed resize
@@ -16,12 +16,13 @@ resize"
 
 Signed-off-by: Lukas Czerner <lczerner@redhat.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
 index 90061c3d048b..e7ae26e36c9c 100644
 --- a/fs/ext4/resize.c
 +++ b/fs/ext4/resize.c
-@@ -2080,6 +2080,10 @@ out:
+@@ -2080,6 +2080,10 @@ int ext4_resize_fs(struct super_block *sb, ext4_fsblk_t n_blocks_count)
  		free_flex_gd(flex_gd);
  	if (resize_inode != NULL)
  		iput(resize_inode);

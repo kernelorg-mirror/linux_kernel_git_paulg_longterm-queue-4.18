@@ -1,4 +1,4 @@
-From d982b33133284fa7efa0e52ae06b88f9be3ea764 Mon Sep 17 00:00:00 2001
+From 16dddeb1929eb1456581b22ada9c0b8bca303dd4 Mon Sep 17 00:00:00 2001
 From: Changbin Du <changbin.du@gmail.com>
 Date: Sat, 16 Mar 2019 16:05:56 +0800
 Subject: [PATCH] perf tests: Fix a memory leak in
@@ -39,9 +39,10 @@ Cc: Steven Rostedt (VMware) <rostedt@goodmis.org>
 Fixes: 6a6cd11d4e57 ("perf test: Add test for the sched tracepoint format fields")
 Link: http://lkml.kernel.org/r/20190316080556.3075-17-changbin.du@gmail.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/tests/evsel-tp-sched.c b/tools/perf/tests/evsel-tp-sched.c
-index ea7acf403727..71f60c0f9faa 100644
+index d0406116c905..926a8e1b5e94 100644
 --- a/tools/perf/tests/evsel-tp-sched.c
 +++ b/tools/perf/tests/evsel-tp-sched.c
 @@ -85,5 +85,6 @@ int test__perf_evsel__tp_sched_test(struct test *test __maybe_unused, int subtes

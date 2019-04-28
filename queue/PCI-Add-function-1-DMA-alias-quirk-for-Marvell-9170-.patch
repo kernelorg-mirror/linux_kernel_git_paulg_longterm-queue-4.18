@@ -1,4 +1,4 @@
-From 9cde402a59770a0669d895399c13407f63d7d209 Mon Sep 17 00:00:00 2001
+From bc2d4c4bf373be6083fd5722ab2e759632eadd10 Mon Sep 17 00:00:00 2001
 From: Andre Przywara <andre.przywara@arm.com>
 Date: Fri, 5 Apr 2019 16:20:47 +0100
 Subject: [PATCH] PCI: Add function 1 DMA alias quirk for Marvell 9170 SATA
@@ -17,12 +17,13 @@ workaround.
 Signed-off-by: Andre Przywara <andre.przywara@arm.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 CC: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index a59ad09ce911..a077f67fe1da 100644
+index a4d11d14b196..d3317c994511 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -3877,6 +3877,8 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_MARVELL_EXT, 0x9128,
+@@ -3735,6 +3735,8 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_MARVELL_EXT, 0x9128,
  /* https://bugzilla.kernel.org/show_bug.cgi?id=42679#c14 */
  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_MARVELL_EXT, 0x9130,
  			 quirk_dma_func1_alias);

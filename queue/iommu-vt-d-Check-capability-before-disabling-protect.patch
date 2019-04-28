@@ -1,4 +1,4 @@
-From 5bb71fc790a88d063507dc5d445ab8b14e845591 Mon Sep 17 00:00:00 2001
+From 84925125d54ae1383c6197cb8de4d4a2516dcb0b Mon Sep 17 00:00:00 2001
 From: Lu Baolu <baolu.lu@linux.intel.com>
 Date: Wed, 20 Mar 2019 09:58:33 +0800
 Subject: [PATCH] iommu/vt-d: Check capability before disabling protected
@@ -17,12 +17,13 @@ Suggested-by: Ashok Raj <ashok.raj@intel.com>
 Fixes: f8bab73515ca5 ("intel-iommu: PMEN support")
 Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/intel-iommu.c b/drivers/iommu/intel-iommu.c
-index 87274b54febd..f002d47d2f27 100644
+index c05d957a78c7..216b9d0986e5 100644
 --- a/drivers/iommu/intel-iommu.c
 +++ b/drivers/iommu/intel-iommu.c
-@@ -1538,6 +1538,9 @@ static void iommu_disable_protect_mem_regions(struct intel_iommu *iommu)
+@@ -1657,6 +1657,9 @@ static void iommu_disable_protect_mem_regions(struct intel_iommu *iommu)
  	u32 pmen;
  	unsigned long flags;
  

@@ -1,4 +1,4 @@
-From 6d7416a9f261bd62d1af65338285f7df206abb0a Mon Sep 17 00:00:00 2001
+From a1b16619b5de2ab29f76a909c25d568ea57360b9 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Wed, 17 Apr 2019 00:21:21 -0700
 Subject: [PATCH] arm64: futex: Restore oldval initialization to work around
@@ -32,6 +32,7 @@ Fixes: 045afc24124d ("arm64: futex: Fix FUTEX_WAKE_OP atomic ops with non-zero r
 Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/include/asm/futex.h b/arch/arm64/include/asm/futex.h
 index b447b4db423a..fd1e722f3821 100644

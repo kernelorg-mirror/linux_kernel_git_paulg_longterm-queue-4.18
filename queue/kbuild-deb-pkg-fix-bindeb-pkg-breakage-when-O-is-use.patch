@@ -1,4 +1,4 @@
-From 02826a6ba301b72461c3706e1cc66d5571cd327e Mon Sep 17 00:00:00 2001
+From b1a6869522451f39ec90c20c7e5df908b1dd7d20 Mon Sep 17 00:00:00 2001
 From: Masahiro Yamada <yamada.masahiro@socionext.com>
 Date: Mon, 5 Nov 2018 16:52:34 +0900
 Subject: [PATCH] kbuild: deb-pkg: fix bindeb-pkg breakage when O= is used
@@ -45,6 +45,7 @@ Fixes: 80463f1b7bf9 ("kbuild: add --include-dir flag only for out-of-tree build"
 Reported-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
 Tested-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/package/builddeb b/scripts/package/builddeb
 index 90c9a8ac7adb..0b31f4f1f92c 100755

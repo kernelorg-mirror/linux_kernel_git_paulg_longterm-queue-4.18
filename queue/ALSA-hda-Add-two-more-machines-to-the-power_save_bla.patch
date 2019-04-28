@@ -1,4 +1,4 @@
-From cae30527901d9590db0e12ace994c1d58bea87fd Mon Sep 17 00:00:00 2001
+From c2f86389cb570d6c0b9d92d2401e5ff1343db30a Mon Sep 17 00:00:00 2001
 From: Hui Wang <hui.wang@canonical.com>
 Date: Mon, 8 Apr 2019 15:58:11 +0800
 Subject: [PATCH] ALSA: hda - Add two more machines to the power_save_blacklist
@@ -14,12 +14,13 @@ https://bugs.launchpad.net/bugs/1821663
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Hui Wang <hui.wang@canonical.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/hda_intel.c b/sound/pci/hda/hda_intel.c
-index ece256a3b48f..2ec91085fa3e 100644
+index 103b76448bcf..2847a2b2c6b6 100644
 --- a/sound/pci/hda/hda_intel.c
 +++ b/sound/pci/hda/hda_intel.c
-@@ -2142,6 +2142,8 @@ static struct snd_pci_quirk power_save_blacklist[] = {
+@@ -2230,6 +2230,8 @@ static struct snd_pci_quirk power_save_blacklist[] = {
  	SND_PCI_QUIRK(0x8086, 0x2040, "Intel DZ77BH-55K", 0),
  	/* https://bugzilla.kernel.org/show_bug.cgi?id=199607 */
  	SND_PCI_QUIRK(0x8086, 0x2057, "Intel NUC5i7RYB", 0),
@@ -28,7 +29,7 @@ index ece256a3b48f..2ec91085fa3e 100644
  	/* https://bugzilla.redhat.com/show_bug.cgi?id=1520902 */
  	SND_PCI_QUIRK(0x8086, 0x2068, "Intel NUC7i3BNB", 0),
  	/* https://bugzilla.kernel.org/show_bug.cgi?id=198611 */
-@@ -2150,6 +2152,8 @@ static struct snd_pci_quirk power_save_blacklist[] = {
+@@ -2238,6 +2240,8 @@ static struct snd_pci_quirk power_save_blacklist[] = {
  	SND_PCI_QUIRK(0x17aa, 0x367b, "Lenovo IdeaCentre B550", 0),
  	/* https://bugzilla.redhat.com/show_bug.cgi?id=1572975 */
  	SND_PCI_QUIRK(0x17aa, 0x36a7, "Lenovo C50 All in one", 0),

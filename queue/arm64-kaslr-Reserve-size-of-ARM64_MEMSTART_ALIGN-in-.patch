@@ -1,4 +1,4 @@
-From c8a43c18a97845e7f94ed7d181c11f41964976a2 Mon Sep 17 00:00:00 2001
+From bb48220cbf7aab49fb85878f84942ee37e5af853 Mon Sep 17 00:00:00 2001
 From: Yueyi Li <liyueyi@live.com>
 Date: Mon, 24 Dec 2018 07:40:07 +0000
 Subject: [PATCH] arm64: kaslr: Reserve size of ARM64_MEMSTART_ALIGN in linear
@@ -17,12 +17,13 @@ Cc: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: liyueyi <liyueyi@live.com>
 [will: rewrote commit message; merged in suggestion from Ard]
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/mm/init.c b/arch/arm64/mm/init.c
-index 4bfe0fc9edac..124be28e4e16 100644
+index 787e27964ab9..774c3e17c798 100644
 --- a/arch/arm64/mm/init.c
 +++ b/arch/arm64/mm/init.c
-@@ -457,7 +457,7 @@ void __init arm64_memblock_init(void)
+@@ -450,7 +450,7 @@ void __init arm64_memblock_init(void)
  		 * memory spans, randomize the linear region as well.
  		 */
  		if (memstart_offset_seed > 0 && range >= ARM64_MEMSTART_ALIGN) {

@@ -1,4 +1,4 @@
-From 0728aeb7ead99a9b0dac2f3c92b3752b4e02ff97 Mon Sep 17 00:00:00 2001
+From 78a3a2ed405ad40423eca9af1ca5f78ee86ef835 Mon Sep 17 00:00:00 2001
 From: Corentin Labbe <clabbe@baylibre.com>
 Date: Mon, 25 Feb 2019 09:45:38 +0000
 Subject: [PATCH] arc: hsdk_defconfig: Enable CONFIG_BLK_DEV_RAM
@@ -14,12 +14,13 @@ So this patch enable CONFIG_BLK_DEV_RAM in hsdk_defconfig.
 Signed-off-by: Corentin Labbe <clabbe@baylibre.com>
 Acked-by: Alexey Brodkin <abrodkin@synopsys.com>
 Signed-off-by: Vineet Gupta <vgupta@synopsys.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arc/configs/hsdk_defconfig b/arch/arc/configs/hsdk_defconfig
-index 87b23b7fb781..aefcf7a4e17a 100644
+index 44f5b1edf268..1f640390779f 100644
 --- a/arch/arc/configs/hsdk_defconfig
 +++ b/arch/arc/configs/hsdk_defconfig
-@@ -8,6 +8,7 @@ CONFIG_NAMESPACES=y
+@@ -9,6 +9,7 @@ CONFIG_NAMESPACES=y
  # CONFIG_UTS_NS is not set
  # CONFIG_PID_NS is not set
  CONFIG_BLK_DEV_INITRD=y

@@ -1,4 +1,4 @@
-From 4add7104919f9e94e0db03e234caeadbfcc02ea9 Mon Sep 17 00:00:00 2001
+From 31fbc75e43bc9ad12fbf0c71a7e08511afbac7d7 Mon Sep 17 00:00:00 2001
 From: Brad Love <brad@nextdimension.cc>
 Date: Thu, 6 Sep 2018 17:07:48 -0400
 Subject: [PATCH] media: au0828: cannot kfree dev before usb disconnect
@@ -63,12 +63,13 @@ is immediate oops encountered.
 Signed-off-by: Brad Love <brad@nextdimension.cc>
 Signed-off-by: Hans Verkuil <hans.verkuil@cisco.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/au0828/au0828-core.c b/drivers/media/usb/au0828/au0828-core.c
-index 4729b2a2f21c..529ced704c45 100644
+index cd363a2100d4..257ae0d8cfe2 100644
 --- a/drivers/media/usb/au0828/au0828-core.c
 +++ b/drivers/media/usb/au0828/au0828-core.c
-@@ -631,7 +631,6 @@ static int au0828_usb_probe(struct usb_interface *interface,
+@@ -629,7 +629,6 @@ static int au0828_usb_probe(struct usb_interface *interface,
  		pr_err("%s() au0282_dev_register failed to register on V4L2\n",
  			__func__);
  		mutex_unlock(&dev->lock);

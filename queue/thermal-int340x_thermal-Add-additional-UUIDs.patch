@@ -1,4 +1,4 @@
-From 81c783cd242f9eaaa52eaa0516d3d5ec5d800dfe Mon Sep 17 00:00:00 2001
+From 92276a6618b11778136858e20b084b5ca892b0ef Mon Sep 17 00:00:00 2001
 From: Matthew Garrett <matthewgarrett@google.com>
 Date: Wed, 10 Oct 2018 01:30:06 -0700
 Subject: [PATCH] thermal/int340x_thermal: Add additional UUIDs
@@ -10,6 +10,7 @@ Add more supported DPTF policies than the driver currently exposes.
 Signed-off-by: Matthew Garrett <mjg59@google.com>
 Cc: Nisha Aram <nisha.aram@intel.com>
 Signed-off-by: Zhang Rui <rui.zhang@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thermal/int340x_thermal/int3400_thermal.c b/drivers/thermal/int340x_thermal/int3400_thermal.c
 index e26b01c05e82..51c9097eaf7a 100644

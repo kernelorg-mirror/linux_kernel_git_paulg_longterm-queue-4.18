@@ -1,4 +1,4 @@
-From 42dfa451d825a2ad15793c476f73e7bbc0f9d312 Mon Sep 17 00:00:00 2001
+From d07b81381d1da965253815fec3b8329884dfbb63 Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Mon, 18 Mar 2019 16:41:28 -0300
 Subject: [PATCH] perf evsel: Free evsel->counts in perf_evsel__exit()
@@ -59,12 +59,13 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Steven Rostedt (VMware) <rostedt@goodmis.org>
 Link: https://lkml.kernel.org/n/tip-hd1x13g59f0nuhe4anxhsmfp@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-index 16f02b83b23f..1a2023da5d9c 100644
+index 1eec16b0843d..19e21fbbf7eb 100644
 --- a/tools/perf/util/evsel.c
 +++ b/tools/perf/util/evsel.c
-@@ -1292,6 +1292,7 @@ void perf_evsel__exit(struct perf_evsel *evsel)
+@@ -1263,6 +1263,7 @@ void perf_evsel__exit(struct perf_evsel *evsel)
  {
  	assert(list_empty(&evsel->node));
  	assert(evsel->evlist == NULL);

@@ -1,4 +1,4 @@
-From cd24e457fd8b2d087d9236700c8d2957054598bf Mon Sep 17 00:00:00 2001
+From 3267d2f1216c45d6886b401b97d2d6b1d1345a16 Mon Sep 17 00:00:00 2001
 From: Nathan Fontenot <nfont@linux.vnet.ibm.com>
 Date: Mon, 10 Sep 2018 09:57:00 -0500
 Subject: [PATCH] powerpc/pseries: Remove prrn_work workqueue
@@ -72,6 +72,7 @@ Signed-off-by: John Allen <jallen@linux.ibm.com>
 Signed-off-by: Haren Myneni <haren@us.ibm.com>
 Signed-off-by: Nathan Fontenot <nfont@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/rtasd.c b/arch/powerpc/kernel/rtasd.c
 index 44d66c33d59d..23b88b923f06 100644

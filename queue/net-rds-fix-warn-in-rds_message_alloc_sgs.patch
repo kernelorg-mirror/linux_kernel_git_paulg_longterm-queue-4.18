@@ -1,4 +1,4 @@
-From c3723b81586abcae3edb0d50a724aae6f03627bc Mon Sep 17 00:00:00 2001
+From cbbd1efa28b651956fe3ec3037dcad96d08f5523 Mon Sep 17 00:00:00 2001
 From: shamir rabinovitch <shamir.rabinovitch@oracle.com>
 Date: Sun, 16 Dec 2018 09:01:08 +0200
 Subject: [PATCH] net/rds: fix warn in rds_message_alloc_sgs
@@ -66,6 +66,7 @@ Reported-by: syzbot+26de17458aeda9d305d8@syzkaller.appspotmail.com
 Acked-by: Santosh Shilimkar <santosh.shilimkar@oracle.com>
 Signed-off-by: shamir rabinovitch <shamir.rabinovitch@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/rds/rdma.c b/net/rds/rdma.c
 index 80920e47f2c7..824d10cc60c8 100644

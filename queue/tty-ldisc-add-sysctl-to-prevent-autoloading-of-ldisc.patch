@@ -1,4 +1,4 @@
-From 7c0cca7c847e6e019d67b7d793efbbe3b947d004 Mon Sep 17 00:00:00 2001
+From 5919cf1b949c42755b10b16370e2dd31c13f6e99 Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Date: Mon, 21 Jan 2019 17:26:42 +0100
 Subject: [PATCH] tty: ldisc: add sysctl to prevent autoloading of ldiscs
@@ -16,6 +16,7 @@ future, perhaps this can default to 'n' to prevent this functionality.
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Reviewed-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/Kconfig b/drivers/tty/Kconfig
 index 0840d27381ea..e0a04bfc873e 100644
@@ -51,10 +52,10 @@ index 0840d27381ea..e0a04bfc873e 100644
 +
  endif # TTY
 diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 21ffcce16927..5fa250157025 100644
+index e6b25bdf7810..31fe3f5837be 100644
 --- a/drivers/tty/tty_io.c
 +++ b/drivers/tty/tty_io.c
-@@ -513,6 +513,8 @@ static const struct file_operations hung_up_tty_fops = {
+@@ -512,6 +512,8 @@ static const struct file_operations hung_up_tty_fops = {
  static DEFINE_SPINLOCK(redirect_lock);
  static struct file *redirect;
  
@@ -63,7 +64,7 @@ index 21ffcce16927..5fa250157025 100644
  /**
   *	tty_wakeup	-	request more data
   *	@tty: terminal
-@@ -3483,6 +3485,7 @@ void console_sysfs_notify(void)
+@@ -3349,6 +3351,7 @@ void console_sysfs_notify(void)
   */
  int __init tty_init(void)
  {
@@ -72,7 +73,7 @@ index 21ffcce16927..5fa250157025 100644
  	if (cdev_add(&tty_cdev, MKDEV(TTYAUX_MAJOR, 0), 1) ||
  	    register_chrdev_region(MKDEV(TTYAUX_MAJOR, 0), 1, "/dev/tty") < 0)
 diff --git a/drivers/tty/tty_ldisc.c b/drivers/tty/tty_ldisc.c
-index 45eda69b150c..e38f104db174 100644
+index fc4c97cae01e..53bb6d4e9e8d 100644
 --- a/drivers/tty/tty_ldisc.c
 +++ b/drivers/tty/tty_ldisc.c
 @@ -156,6 +156,13 @@ static void put_ldops(struct tty_ldisc_ops *ldops)
@@ -98,7 +99,7 @@ index 45eda69b150c..e38f104db174 100644
  		request_module("tty-ldisc-%d", disc);
  		ldops = get_ldops(disc);
  		if (IS_ERR(ldops))
-@@ -845,3 +854,41 @@ void tty_ldisc_deinit(struct tty_struct *tty)
+@@ -829,3 +838,41 @@ void tty_ldisc_deinit(struct tty_struct *tty)
  		tty_ldisc_put(tty->ldisc);
  	tty->ldisc = NULL;
  }

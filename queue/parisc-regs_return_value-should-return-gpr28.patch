@@ -1,4 +1,4 @@
-From bf3193c4dfc9520882348ed142de9775662dfbe4 Mon Sep 17 00:00:00 2001
+From c91a6e12ebf1cb78c374c21fd403623e1ad57f63 Mon Sep 17 00:00:00 2001
 From: Sven Schnelle <svens@stackframe.org>
 Date: Thu, 4 Apr 2019 18:16:03 +0200
 Subject: [PATCH] parisc: regs_return_value() should return gpr28
@@ -12,6 +12,7 @@ returning gpr20 instead of gpr28.
 Signed-off-by: Sven Schnelle <svens@stackframe.org>
 Signed-off-by: Helge Deller <deller@gmx.de>
 Cc: stable@vger.kernel.org # 4.14+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/parisc/include/asm/ptrace.h b/arch/parisc/include/asm/ptrace.h
 index 46da07670c2b..c8f70f965e8e 100644

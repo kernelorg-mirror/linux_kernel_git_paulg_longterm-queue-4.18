@@ -1,4 +1,4 @@
-From 70c819e4bf1c5f492768b399d898d458ccdad2b6 Mon Sep 17 00:00:00 2001
+From d691d5879a1c02c6f457dc91f7c0e7edf6ff2b55 Mon Sep 17 00:00:00 2001
 From: Changbin Du <changbin.du@gmail.com>
 Date: Sat, 16 Mar 2019 16:05:48 +0800
 Subject: [PATCH] perf top: Fix error handling in cmd_top()
@@ -17,12 +17,13 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Steven Rostedt (VMware) <rostedt@goodmis.org>
 Link: http://lkml.kernel.org/r/20190316080556.3075-9-changbin.du@gmail.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/builtin-top.c b/tools/perf/builtin-top.c
-index 614f278235fa..2508a7a552fa 100644
+index ffdc2769ff9f..5ab5d933123c 100644
 --- a/tools/perf/builtin-top.c
 +++ b/tools/perf/builtin-top.c
-@@ -1617,8 +1617,9 @@ int cmd_top(int argc, const char **argv)
+@@ -1491,8 +1491,9 @@ int cmd_top(int argc, const char **argv)
  	annotation_config__init();
  
  	symbol_conf.try_vmlinux_path = (symbol_conf.vmlinux_name == NULL);

@@ -1,4 +1,4 @@
-From bdb086c75088a5c0177987804c79e2b9ba05567c Mon Sep 17 00:00:00 2001
+From 2d7cd539a5e7af2256f9883d468b0c6332287c3d Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bvanassche@acm.org>
 Date: Tue, 26 Feb 2019 16:35:26 -0800
 Subject: [PATCH] scsi: core: Avoid that system resume triggers a kernel
@@ -30,6 +30,7 @@ Reported-by: Przemek Socha <soprwa@gmail.com>
 Fixes: 3a0a529971ec ("block, scsi: Make SCSI quiesce and resume work reliably") # v4.15
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/scsi_lib.c b/drivers/scsi/scsi_lib.c
 index 3f8cae8f8f68..450c1801f1c8 100644

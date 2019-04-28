@@ -1,4 +1,4 @@
-From bb1a4d57fa65d0825f1c3ed478fa26c63349df22 Mon Sep 17 00:00:00 2001
+From d4fb7a3cb9d3162807e09de5f964052c6a10e9a9 Mon Sep 17 00:00:00 2001
 From: Koen De Schepper <koen.de_schepper@nokia-bell-labs.com>
 Date: Thu, 4 Apr 2019 12:24:02 +0000
 Subject: [PATCH] tcp: Ensure DCTCP reacts to losses
@@ -72,6 +72,7 @@ Acked-by: Florian Westphal <fw@strlen.de>
 Acked-by: Neal Cardwell <ncardwell@google.com>
 Acked-by: Daniel Borkmann <daniel@iogearbox.net>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp_dctcp.c b/net/ipv4/tcp_dctcp.c
 index 8b637f9f23a2..f0de9fb92f0d 100644

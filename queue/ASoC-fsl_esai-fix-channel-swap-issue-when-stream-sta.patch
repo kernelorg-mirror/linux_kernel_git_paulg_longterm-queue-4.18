@@ -1,4 +1,4 @@
-From 0ff4e8c61b794a4bf6c854ab071a1abaaa80f358 Mon Sep 17 00:00:00 2001
+From 676a70f203753bc0d2a3d00ed395f9b647f9d2fe Mon Sep 17 00:00:00 2001
 From: "S.j. Wang" <shengjiu.wang@nxp.com>
 Date: Wed, 27 Feb 2019 06:31:12 +0000
 Subject: [PATCH] ASoC: fsl_esai: fix channel swap issue when stream starts
@@ -22,9 +22,10 @@ Reviewed-by: Fabio Estevam <festevam@gmail.com>
 Acked-by: Nicolin Chen <nicoleotsuka@gmail.com>
 Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/fsl/fsl_esai.c b/sound/soc/fsl/fsl_esai.c
-index afe67c865330..3623aa9a6f2e 100644
+index e7f276116cdb..fa09a3017450 100644
 --- a/sound/soc/fsl/fsl_esai.c
 +++ b/sound/soc/fsl/fsl_esai.c
 @@ -54,6 +54,8 @@ struct fsl_esai {
@@ -36,7 +37,7 @@ index afe67c865330..3623aa9a6f2e 100644
  	u32 hck_rate[2];
  	u32 sck_rate[2];
  	bool hck_dir[2];
-@@ -361,21 +363,13 @@ static int fsl_esai_set_dai_tdm_slot(struct snd_soc_dai *dai, u32 tx_mask,
+@@ -360,21 +362,13 @@ static int fsl_esai_set_dai_tdm_slot(struct snd_soc_dai *dai, u32 tx_mask,
  	regmap_update_bits(esai_priv->regmap, REG_ESAI_TCCR,
  			   ESAI_xCCR_xDC_MASK, ESAI_xCCR_xDC(slots));
  
@@ -60,7 +61,7 @@ index afe67c865330..3623aa9a6f2e 100644
  
  	return 0;
  }
-@@ -596,6 +590,7 @@ static int fsl_esai_trigger(struct snd_pcm_substream *substream, int cmd,
+@@ -595,6 +589,7 @@ static int fsl_esai_trigger(struct snd_pcm_substream *substream, int cmd,
  	bool tx = substream->stream == SNDRV_PCM_STREAM_PLAYBACK;
  	u8 i, channels = substream->runtime->channels;
  	u32 pins = DIV_ROUND_UP(channels, esai_priv->slots);
@@ -68,7 +69,7 @@ index afe67c865330..3623aa9a6f2e 100644
  
  	switch (cmd) {
  	case SNDRV_PCM_TRIGGER_START:
-@@ -608,15 +603,38 @@ static int fsl_esai_trigger(struct snd_pcm_substream *substream, int cmd,
+@@ -607,15 +602,38 @@ static int fsl_esai_trigger(struct snd_pcm_substream *substream, int cmd,
  		for (i = 0; tx && i < channels; i++)
  			regmap_write(esai_priv->regmap, REG_ESAI_ETDR, 0x0);
  
@@ -107,7 +108,7 @@ index afe67c865330..3623aa9a6f2e 100644
  
  		/* Disable and reset FIFO */
  		regmap_update_bits(esai_priv->regmap, REG_ESAI_xFCR(tx),
-@@ -906,6 +924,15 @@ static int fsl_esai_probe(struct platform_device *pdev)
+@@ -905,6 +923,15 @@ static int fsl_esai_probe(struct platform_device *pdev)
  		return ret;
  	}
  

@@ -1,4 +1,4 @@
-From 43c3ff1312000e81f91cd07dc62d83e35449c4ec Mon Sep 17 00:00:00 2001
+From e29be90584f38eb675c45b70526b5a8ba9eaf434 Mon Sep 17 00:00:00 2001
 From: Michael Chan <michael.chan@broadcom.com>
 Date: Mon, 8 Apr 2019 17:39:55 -0400
 Subject: [PATCH] bnxt_en: Reset device on RX buffer errors.
@@ -12,6 +12,7 @@ that point on.  Recover by resetting the device.
 Fixes: c0c050c58d84 ("bnxt_en: New Broadcom ethernet driver.")
 Signed-off-by: Michael Chan <michael.chan@broadcom.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 index 6fba6649dd43..e2e1786f371e 100644

@@ -1,4 +1,4 @@
-From ede885ecb2cdf8a8dd5367702e3d964ec846a2d5 Mon Sep 17 00:00:00 2001
+From 5873a342144a10c64b68253a14c29ebf17ece5ca Mon Sep 17 00:00:00 2001
 From: David Rientjes <rientjes@google.com>
 Date: Tue, 19 Mar 2019 15:19:56 -0700
 Subject: [PATCH] kvm: svm: fix potential get_num_contig_pages overflow
@@ -12,12 +12,13 @@ Reported-by: Cfir Cohen <cfir@google.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: David Rientjes <rientjes@google.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/svm.c b/arch/x86/kvm/svm.c
-index 426039285fd1..947c35a1e545 100644
+index 7c4e51360849..3b4a384ba157 100644
 --- a/arch/x86/kvm/svm.c
 +++ b/arch/x86/kvm/svm.c
-@@ -6422,11 +6422,11 @@ e_free:
+@@ -6396,11 +6396,11 @@ static int sev_launch_start(struct kvm *kvm, struct kvm_sev_cmd *argp)
  	return ret;
  }
  
@@ -32,7 +33,7 @@ index 426039285fd1..947c35a1e545 100644
  
  	/* find the number of contiguous pages starting from idx */
  	paddr = __sme_page_pa(inpages[idx]);
-@@ -6445,12 +6445,12 @@ static int get_num_contig_pages(int idx, struct page **inpages,
+@@ -6419,12 +6419,12 @@ static int get_num_contig_pages(int idx, struct page **inpages,
  
  static int sev_launch_update_data(struct kvm *kvm, struct kvm_sev_cmd *argp)
  {

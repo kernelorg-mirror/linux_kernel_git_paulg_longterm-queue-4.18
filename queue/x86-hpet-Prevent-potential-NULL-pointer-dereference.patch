@@ -1,4 +1,4 @@
-From 2e84f116afca3719c9d0a1a78b47b48f75fd5724 Mon Sep 17 00:00:00 2001
+From 3e66330b5632befcda0e937057f3a87764ef8bd1 Mon Sep 17 00:00:00 2001
 From: Aditya Pakki <pakki001@umn.edu>
 Date: Mon, 18 Mar 2019 21:19:56 -0500
 Subject: [PATCH] x86/hpet: Prevent potential NULL pointer dereference
@@ -20,12 +20,13 @@ Cc: Joe Perches <joe@perches.com>
 Cc: Nicolai Stange <nstange@suse.de>
 Cc: Roland Dreier <roland@purestorage.com>
 Link: https://lkml.kernel.org/r/20190319021958.17275-1-pakki001@umn.edu
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/hpet.c b/arch/x86/kernel/hpet.c
-index dfd3aca82c61..fb32925a2e62 100644
+index b0acb22e5a46..1e3f1f140ffb 100644
 --- a/arch/x86/kernel/hpet.c
 +++ b/arch/x86/kernel/hpet.c
-@@ -905,6 +905,8 @@ int __init hpet_enable(void)
+@@ -909,6 +909,8 @@ int __init hpet_enable(void)
  		return 0;
  
  	hpet_set_mapping();

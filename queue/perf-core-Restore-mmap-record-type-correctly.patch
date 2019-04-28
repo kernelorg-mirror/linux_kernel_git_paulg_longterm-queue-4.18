@@ -1,4 +1,4 @@
-From d9c1bb2f6a2157b38e8eb63af437cb22701d31ee Mon Sep 17 00:00:00 2001
+From 76cf5d9183e7fd39bc3c788238b5e25c2248469d Mon Sep 17 00:00:00 2001
 From: Stephane Eranian <eranian@google.com>
 Date: Thu, 7 Mar 2019 10:52:33 -0800
 Subject: [PATCH] perf/core: Restore mmap record type correctly
@@ -31,12 +31,13 @@ Cc: Kan Liang <kan.liang@linux.intel.com>
 Fixes: 13d7a2410fa6 ("perf: Add attr->mmap2 attribute to an event")
 Link: http://lkml.kernel.org/r/20190307185233.225521-1-eranian@google.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 6fb27b564730..514b8e014a2d 100644
+index add45a609ea1..0124b151ca78 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -7189,6 +7189,7 @@ static void perf_event_mmap_output(struct perf_event *event,
+@@ -7183,6 +7183,7 @@ static void perf_event_mmap_output(struct perf_event *event,
  	struct perf_output_handle handle;
  	struct perf_sample_data sample;
  	int size = mmap_event->event_id.header.size;
@@ -44,7 +45,7 @@ index 6fb27b564730..514b8e014a2d 100644
  	int ret;
  
  	if (!perf_event_mmap_match(event, data))
-@@ -7232,6 +7233,7 @@ static void perf_event_mmap_output(struct perf_event *event,
+@@ -7226,6 +7227,7 @@ static void perf_event_mmap_output(struct perf_event *event,
  	perf_output_end(&handle);
  out:
  	mmap_event->event_id.header.size = size;

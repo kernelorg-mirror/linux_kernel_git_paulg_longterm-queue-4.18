@@ -1,4 +1,4 @@
-From 5b77e95dd7790ff6c8fbf1cd8d0104ebed818a03 Mon Sep 17 00:00:00 2001
+From 23909cfb5e3151e02520c72f7a6971fba980b9de Mon Sep 17 00:00:00 2001
 From: Alexander Potapenko <glider@google.com>
 Date: Tue, 2 Apr 2019 13:28:13 +0200
 Subject: [PATCH] x86/asm: Use stricter assembly constraints in bitops
@@ -74,9 +74,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: http://lkml.kernel.org/r/20190402112813.193378-1-glider@google.com
 [ Edited the changelog, tidied up one of the defines. ]
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/bitops.h b/arch/x86/include/asm/bitops.h
-index d153d570bb04..8e790ec219a5 100644
+index e2b87cde2624..33611a74bfff 100644
 --- a/arch/x86/include/asm/bitops.h
 +++ b/arch/x86/include/asm/bitops.h
 @@ -36,16 +36,17 @@
@@ -179,7 +180,7 @@ index d153d570bb04..8e790ec219a5 100644
  	}
  }
  
-@@ -242,8 +237,8 @@ static __always_inline bool __test_and_set_bit(long nr, volatile unsigned long *
+@@ -243,8 +238,8 @@ static __always_inline bool __test_and_set_bit(long nr, volatile unsigned long *
  
  	asm(__ASM_SIZE(bts) " %2,%1"
  	    CC_SET(c)
@@ -190,7 +191,7 @@ index d153d570bb04..8e790ec219a5 100644
  	return oldbit;
  }
  
-@@ -282,8 +277,8 @@ static __always_inline bool __test_and_clear_bit(long nr, volatile unsigned long
+@@ -284,8 +279,8 @@ static __always_inline bool __test_and_clear_bit(long nr, volatile unsigned long
  
  	asm volatile(__ASM_SIZE(btr) " %2,%1"
  		     CC_SET(c)
@@ -201,7 +202,7 @@ index d153d570bb04..8e790ec219a5 100644
  	return oldbit;
  }
  
-@@ -294,8 +289,8 @@ static __always_inline bool __test_and_change_bit(long nr, volatile unsigned lon
+@@ -296,8 +291,8 @@ static __always_inline bool __test_and_change_bit(long nr, volatile unsigned lon
  
  	asm volatile(__ASM_SIZE(btc) " %2,%1"
  		     CC_SET(c)
@@ -212,7 +213,7 @@ index d153d570bb04..8e790ec219a5 100644
  
  	return oldbit;
  }
-@@ -326,7 +321,7 @@ static __always_inline bool variable_test_bit(long nr, volatile const unsigned l
+@@ -329,7 +324,7 @@ static __always_inline bool variable_test_bit(long nr, volatile const unsigned l
  	asm volatile(__ASM_SIZE(bt) " %2,%1"
  		     CC_SET(c)
  		     : CC_OUT(c) (oldbit)

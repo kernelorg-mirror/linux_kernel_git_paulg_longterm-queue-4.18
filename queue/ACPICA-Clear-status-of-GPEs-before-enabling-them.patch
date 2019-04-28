@@ -1,4 +1,4 @@
-From c8b1917c8987a6fa3695d479b4d60fbbbc3e537b Mon Sep 17 00:00:00 2001
+From c055f9014b3d9d307882cf9b911e036fe3c41013 Mon Sep 17 00:00:00 2001
 From: Furquan Shaikh <furquan@google.com>
 Date: Wed, 20 Mar 2019 15:28:44 -0700
 Subject: [PATCH] ACPICA: Clear status of GPEs before enabling them
@@ -35,9 +35,10 @@ Signed-off-by: Furquan Shaikh <furquan@google.com>
 Cc: 4.17+ <stable@vger.kernel.org> # 4.17+
 [ rjw: Subject & changelog ]
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/acpica/evgpe.c b/drivers/acpi/acpica/evgpe.c
-index 62d3aa74277b..5e9d7348c16f 100644
+index e10fec99a182..4424997ecf30 100644
 --- a/drivers/acpi/acpica/evgpe.c
 +++ b/drivers/acpi/acpica/evgpe.c
 @@ -81,8 +81,12 @@ acpi_status acpi_ev_enable_gpe(struct acpi_gpe_event_info *gpe_event_info)

@@ -1,4 +1,4 @@
-From 914123fa39042e651d79eaf86bbf63a1b938dddf Mon Sep 17 00:00:00 2001
+From 66fb6edebbec670fe4ada6ce69504f5d013b1c70 Mon Sep 17 00:00:00 2001
 From: "Lendacky, Thomas" <Thomas.Lendacky@amd.com>
 Date: Tue, 2 Apr 2019 15:21:14 +0000
 Subject: [PATCH] x86/perf/amd: Resolve race condition when disabling PMC
@@ -40,9 +40,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Vince Weaver <vincent.weaver@maine.edu>
 Link: https://lkml.kernel.org/r/Message-ID:
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
-index 7d2d7c801dba..c09ee88b0eed 100644
+index c84584bb9402..67f7f2525c8c 100644
 --- a/arch/x86/events/amd/core.c
 +++ b/arch/x86/events/amd/core.c
 @@ -3,6 +3,7 @@
@@ -127,7 +128,7 @@ index 7d2d7c801dba..c09ee88b0eed 100644
  	.enable_all		= x86_pmu_enable_all,
  	.enable			= x86_pmu_enable_event,
  	.disable		= x86_pmu_disable_event,
-@@ -732,7 +791,7 @@ void amd_pmu_enable_virt(void)
+@@ -728,7 +787,7 @@ void amd_pmu_enable_virt(void)
  	cpuc->perf_ctr_virt_mask = 0;
  
  	/* Reload all events */
@@ -136,7 +137,7 @@ index 7d2d7c801dba..c09ee88b0eed 100644
  	x86_pmu_enable_all(0);
  }
  EXPORT_SYMBOL_GPL(amd_pmu_enable_virt);
-@@ -750,7 +809,7 @@ void amd_pmu_disable_virt(void)
+@@ -746,7 +805,7 @@ void amd_pmu_disable_virt(void)
  	cpuc->perf_ctr_virt_mask = AMD64_EVENTSEL_HOSTONLY;
  
  	/* Reload all events */

@@ -1,4 +1,4 @@
-From bb9bd814ebf04f579be466ba61fc922625508807 Mon Sep 17 00:00:00 2001
+From a082cc666f2d9428c002d5b8d33e3f526d82f9da Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Thu, 4 Apr 2019 16:37:53 +0200
 Subject: [PATCH] ipv6: sit: reset ip header pointer in ipip6_rcv
@@ -94,9 +94,10 @@ Fixes: a09a4c8dd1ec ("tunnels: Remove encapsulation offloads on decap")
 Tested-by: Jianlin Shi <jishi@redhat.com>
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/sit.c b/net/ipv6/sit.c
-index 07e21a82ce4c..b2109b74857d 100644
+index de9aa5cb295c..8f6cf8e6b5c1 100644
 --- a/net/ipv6/sit.c
 +++ b/net/ipv6/sit.c
 @@ -669,6 +669,10 @@ static int ipip6_rcv(struct sk_buff *skb)

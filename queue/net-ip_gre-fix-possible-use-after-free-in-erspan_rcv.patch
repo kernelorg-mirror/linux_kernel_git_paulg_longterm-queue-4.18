@@ -1,4 +1,4 @@
-From 492b67e28ee5f2a2522fb72e3d3bcb990e461514 Mon Sep 17 00:00:00 2001
+From b300573e03c705cb9eda57b79abdb5b0b28b4d07 Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Sat, 6 Apr 2019 17:16:52 +0200
 Subject: [PATCH] net: ip_gre: fix possible use-after-free in erspan_rcv
@@ -15,12 +15,13 @@ __iptunnel_pull_header
 Fixes: 1d7e2ed22f8d ("net: erspan: refactor existing erspan code")
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
-index fd219f7bd3ea..4b0526441476 100644
+index be7eb14ff129..dfb3a51ceec4 100644
 --- a/net/ipv4/ip_gre.c
 +++ b/net/ipv4/ip_gre.c
-@@ -259,7 +259,6 @@ static int erspan_rcv(struct sk_buff *skb, struct tnl_ptk_info *tpi,
+@@ -260,7 +260,6 @@ static int erspan_rcv(struct sk_buff *skb, struct tnl_ptk_info *tpi,
  	struct net *net = dev_net(skb->dev);
  	struct metadata_dst *tun_dst = NULL;
  	struct erspan_base_hdr *ershdr;
@@ -28,7 +29,7 @@ index fd219f7bd3ea..4b0526441476 100644
  	struct ip_tunnel_net *itn;
  	struct ip_tunnel *tunnel;
  	const struct iphdr *iph;
-@@ -282,9 +281,6 @@ static int erspan_rcv(struct sk_buff *skb, struct tnl_ptk_info *tpi,
+@@ -283,9 +282,6 @@ static int erspan_rcv(struct sk_buff *skb, struct tnl_ptk_info *tpi,
  		if (unlikely(!pskb_may_pull(skb, len)))
  			return PACKET_REJECT;
  
@@ -38,7 +39,7 @@ index fd219f7bd3ea..4b0526441476 100644
  		if (__iptunnel_pull_header(skb,
  					   len,
  					   htons(ETH_P_TEB),
-@@ -292,8 +288,9 @@ static int erspan_rcv(struct sk_buff *skb, struct tnl_ptk_info *tpi,
+@@ -293,8 +289,9 @@ static int erspan_rcv(struct sk_buff *skb, struct tnl_ptk_info *tpi,
  			goto drop;
  
  		if (tunnel->collect_md) {
@@ -49,7 +50,7 @@ index fd219f7bd3ea..4b0526441476 100644
  			__be64 tun_id;
  			__be16 flags;
  
-@@ -306,6 +303,14 @@ static int erspan_rcv(struct sk_buff *skb, struct tnl_ptk_info *tpi,
+@@ -307,6 +304,14 @@ static int erspan_rcv(struct sk_buff *skb, struct tnl_ptk_info *tpi,
  			if (!tun_dst)
  				return PACKET_REJECT;
  

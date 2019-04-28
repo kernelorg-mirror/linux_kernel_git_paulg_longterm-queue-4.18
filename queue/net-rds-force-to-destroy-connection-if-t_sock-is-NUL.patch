@@ -1,4 +1,4 @@
-From cb66ddd156203daefb8d71158036b27b0e2caf63 Mon Sep 17 00:00:00 2001
+From 5ea612700f47327149681b7b9b554c3119989e2f Mon Sep 17 00:00:00 2001
 From: Mao Wenan <maowenan@huawei.com>
 Date: Thu, 28 Mar 2019 17:10:56 +0800
 Subject: [PATCH] net: rds: force to destroy connection if t_sock is NULL in
@@ -125,12 +125,13 @@ Fixes: 467fa15356ac("RDS-TCP: Support multiple RDS-TCP listen endpoints, one per
 Reported-by: Hulk Robot <hulkci@huawei.com>
 Signed-off-by: Mao Wenan <maowenan@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/rds/tcp.c b/net/rds/tcp.c
-index fd2694174607..faf726e00e27 100644
+index 351a28474667..b4b6d9cd5149 100644
 --- a/net/rds/tcp.c
 +++ b/net/rds/tcp.c
-@@ -608,7 +608,7 @@ static void rds_tcp_kill_sock(struct net *net)
+@@ -498,7 +498,7 @@ static void rds_tcp_kill_sock(struct net *net)
  	list_for_each_entry_safe(tc, _tc, &rds_tcp_conn_list, t_tcp_node) {
  		struct net *c_net = read_pnet(&tc->t_cpath->cp_conn->c_net);
  

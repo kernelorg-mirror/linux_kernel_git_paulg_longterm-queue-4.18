@@ -1,4 +1,4 @@
-From 8fcba7d43aa1bf5891b5f8c3f6c0727c3c833673 Mon Sep 17 00:00:00 2001
+From 1e394f22a06ed37f466d47417235c688fecddfda Mon Sep 17 00:00:00 2001
 From: Jian-Hong Pan <jian-hong@endlessm.com>
 Date: Mon, 1 Apr 2019 11:25:05 +0800
 Subject: [PATCH] ALSA: hda/realtek: Enable headset MIC of Acer TravelMate
@@ -18,6 +18,7 @@ Signed-off-by: Daniel Drake <drake@endlessm.com>
 Reviewed-by: Kailang Yang <kailang@realtek.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
 index acd14c8f38ec..79d55548aabe 100644

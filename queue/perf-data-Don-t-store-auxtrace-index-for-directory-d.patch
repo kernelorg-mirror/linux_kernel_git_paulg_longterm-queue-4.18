@@ -1,4 +1,4 @@
-From cd3dd8dd8ff62374d90cb3f2e54b8c94106c7810 Mon Sep 17 00:00:00 2001
+From f1baca1b8f1e1f9e197347c5e57aaa6cf9b18b52 Mon Sep 17 00:00:00 2001
 From: Jiri Olsa <jolsa@kernel.org>
 Date: Fri, 8 Mar 2019 14:47:36 +0100
 Subject: [PATCH] perf data: Don't store auxtrace index for directory data file
@@ -20,12 +20,13 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Stephane Eranian <eranian@google.com>
 Link: http://lkml.kernel.org/r/20190308134745.5057-3-jolsa@kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
-index f3f7f3100336..e983c8d71a79 100644
+index 22ebeb92ac51..f5b438486a64 100644
 --- a/tools/perf/builtin-record.c
 +++ b/tools/perf/builtin-record.c
-@@ -392,7 +392,7 @@ static int record__process_auxtrace(struct perf_tool *tool,
+@@ -178,7 +178,7 @@ static int record__process_auxtrace(struct perf_tool *tool,
  	size_t padding;
  	u8 pad[8] = {0};
  

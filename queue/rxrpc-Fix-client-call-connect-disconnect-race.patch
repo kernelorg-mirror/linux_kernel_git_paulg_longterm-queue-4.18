@@ -1,4 +1,4 @@
-From 930c9f9125c85b5134b3e711bc252ecc094708e3 Mon Sep 17 00:00:00 2001
+From 165df27ba60123d23c1b04a0750a0095cdf07012 Mon Sep 17 00:00:00 2001
 From: David Howells <dhowells@redhat.com>
 Date: Fri, 8 Mar 2019 12:48:39 +0000
 Subject: [PATCH] rxrpc: Fix client call connect/disconnect race
@@ -67,9 +67,10 @@ Fixes: 45025bceef17 ("rxrpc: Improve management and caching of client connection
 Signed-off-by: David Howells <dhowells@redhat.com>
 Reviewed-by: Marc Dionne <marc.dionne@auristor.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/trace/events/rxrpc.h b/include/trace/events/rxrpc.h
-index 5b50fe4906d2..7b60fd186cfe 100644
+index 0a774b64fc29..b14765dfffe9 100644
 --- a/include/trace/events/rxrpc.h
 +++ b/include/trace/events/rxrpc.h
 @@ -76,6 +76,7 @@ enum rxrpc_client_trace {
@@ -80,7 +81,7 @@ index 5b50fe4906d2..7b60fd186cfe 100644
  	rxrpc_client_cleanup,
  	rxrpc_client_count,
  	rxrpc_client_discard,
-@@ -276,6 +277,7 @@ enum rxrpc_tx_point {
+@@ -275,6 +276,7 @@ enum rxrpc_tx_fail_trace {
  	EM(rxrpc_client_chan_disconnect,	"ChDisc") \
  	EM(rxrpc_client_chan_pass,		"ChPass") \
  	EM(rxrpc_client_chan_unstarted,		"ChUnst") \
@@ -89,10 +90,10 @@ index 5b50fe4906d2..7b60fd186cfe 100644
  	EM(rxrpc_client_count,			"Count ") \
  	EM(rxrpc_client_discard,		"Discar") \
 diff --git a/net/rxrpc/conn_client.c b/net/rxrpc/conn_client.c
-index b2adfa825363..f307a05076e1 100644
+index 867b769800dc..e49738beedb1 100644
 --- a/net/rxrpc/conn_client.c
 +++ b/net/rxrpc/conn_client.c
-@@ -704,6 +704,7 @@ int rxrpc_connect_call(struct rxrpc_sock *rx,
+@@ -704,6 +704,7 @@ int rxrpc_connect_call(struct rxrpc_call *call,
  
  	ret = rxrpc_wait_for_channel(call, gfp);
  	if (ret < 0) {

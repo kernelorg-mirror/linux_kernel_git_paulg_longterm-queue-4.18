@@ -1,4 +1,4 @@
-From 5b52b36c1b43b80b7f661d013f12c715f0577a8d Mon Sep 17 00:00:00 2001
+From 21146c5db4c202aae155bfc270cfd6ce2998c5a5 Mon Sep 17 00:00:00 2001
 From: Matias Karhumaa <matias.karhumaa@gmail.com>
 Date: Fri, 28 Sep 2018 21:54:30 +0300
 Subject: [PATCH] Bluetooth: Fix debugfs NULL pointer dereference
@@ -39,6 +39,7 @@ Call Trace:
 
 Signed-off-by: Matias Karhumaa <matias.karhumaa@gmail.com>
 Signed-off-by: Marcel Holtmann <marcel@holtmann.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
 index 893bbbb5d2fa..311b41076f1c 100644

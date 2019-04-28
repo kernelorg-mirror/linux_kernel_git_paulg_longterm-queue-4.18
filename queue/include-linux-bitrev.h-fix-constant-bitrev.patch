@@ -1,4 +1,4 @@
-From 6147e136ff5071609b54f18982dea87706288e21 Mon Sep 17 00:00:00 2001
+From 7c9dce12ba722184a29f5a7bd6993d99af4b5b42 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Fri, 5 Apr 2019 18:38:53 -0700
 Subject: [PATCH] include/linux/bitrev.h: fix constant bitrev
@@ -49,6 +49,7 @@ Cc: Yalin Wang <yalin.wang@sonymobile.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/bitrev.h b/include/linux/bitrev.h
 index 50fb0dee23e8..d35b8ec1c485 100644

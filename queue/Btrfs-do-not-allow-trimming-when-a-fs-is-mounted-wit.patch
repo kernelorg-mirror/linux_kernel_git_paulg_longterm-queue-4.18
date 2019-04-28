@@ -1,4 +1,4 @@
-From f35f06c35560a86e841631f0243b83a984dc11a9 Mon Sep 17 00:00:00 2001
+From a0403c1e6550d42d7700ed7003e1b6e9ceb5c84d Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Tue, 26 Mar 2019 10:49:56 +0000
 Subject: [PATCH] Btrfs: do not allow trimming when a fs is mounted with the
@@ -25,9 +25,10 @@ Reviewed-by: Nikolay Borisov <nborisov@suse.com>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-index ec2d8919e7fb..cd4e693406a0 100644
+index 40ad6fa8ad29..7c97b7a74748 100644
 --- a/fs/btrfs/ioctl.c
 +++ b/fs/btrfs/ioctl.c
 @@ -501,6 +501,16 @@ static noinline int btrfs_ioctl_fitrim(struct file *file, void __user *arg)

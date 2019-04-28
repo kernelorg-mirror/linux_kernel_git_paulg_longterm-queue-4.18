@@ -1,4 +1,4 @@
-From b7f1a16d29b2e28d3dcbb070511bd703e306281b Mon Sep 17 00:00:00 2001
+From 933270760cd318ae921efb539ff3edea08f6509e Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Tue, 2 Oct 2018 02:17:14 +0900
 Subject: [PATCH] netfilter: nf_flow_table: remove flowtable hook flush routine
@@ -68,12 +68,13 @@ pernet_operation(nf_tables_exit_net) doesn't make flowtable leak.
 
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index 2cfb173cd0b2..d83c0d01a266 100644
+index 3b6c1c7bdc6e..bd8c7c475aa6 100644
 --- a/net/netfilter/nf_tables_api.c
 +++ b/net/netfilter/nf_tables_api.c
-@@ -7202,9 +7202,6 @@ static void __nft_release_tables(struct net *net)
+@@ -7128,9 +7128,6 @@ static void __nft_release_tables(struct net *net)
  
  		list_for_each_entry(chain, &table->chains, list)
  			nf_tables_unregister_hook(net, table, chain);

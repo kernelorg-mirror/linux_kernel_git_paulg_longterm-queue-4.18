@@ -1,4 +1,4 @@
-From fe0640eb30b7da261ae84d252ed9ed3c7e68dfd8 Mon Sep 17 00:00:00 2001
+From a2b59ed12352a95e011a0f9ae764d7f29305d89e Mon Sep 17 00:00:00 2001
 From: "ndesaulniers@google.com" <ndesaulniers@google.com>
 Date: Mon, 15 Oct 2018 10:22:21 -0700
 Subject: [PATCH] compiler.h: update definition of unreachable()
@@ -24,9 +24,10 @@ Suggested-by: Josh Poimboeuf <jpoimboe@redhat.com>
 Tested-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/compiler.h b/include/linux/compiler.h
-index b5fb034fa6fa..2e0b6322588b 100644
+index 42506e4d1f53..058d51d98e63 100644
 --- a/include/linux/compiler.h
 +++ b/include/linux/compiler.h
 @@ -124,7 +124,10 @@ void ftrace_likely_update(struct ftrace_likely_data *f, int val,

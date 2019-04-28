@@ -1,4 +1,4 @@
-From f75a2804da391571563c4b6b29e7797787332673 Mon Sep 17 00:00:00 2001
+From e2ed6e736e019222447b4c1258a8ffe5b8fca87d Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Thu, 31 Jan 2019 13:05:49 -0800
 Subject: [PATCH] xfrm: destroy xfrm_state synchronously on net exit path
@@ -44,12 +44,13 @@ Reported-and-tested-by: syzbot+e9aebef558e3ed673934@syzkaller.appspotmail.com
 Cc: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Cong Wang <xiyou.wangcong@gmail.com>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-index 7298a53b9702..85386becbaea 100644
+index 96e4244c3624..63df4bfd5868 100644
 --- a/include/net/xfrm.h
 +++ b/include/net/xfrm.h
-@@ -853,7 +853,7 @@ static inline void xfrm_pols_put(struct xfrm_policy **pols, int npols)
+@@ -841,7 +841,7 @@ static inline void xfrm_pols_put(struct xfrm_policy **pols, int npols)
  		xfrm_pol_put(pols[i]);
  }
  
@@ -58,7 +59,7 @@ index 7298a53b9702..85386becbaea 100644
  
  static inline void __xfrm_state_put(struct xfrm_state *x)
  {
-@@ -863,7 +863,13 @@ static inline void __xfrm_state_put(struct xfrm_state *x)
+@@ -851,7 +851,13 @@ static inline void __xfrm_state_put(struct xfrm_state *x)
  static inline void xfrm_state_put(struct xfrm_state *x)
  {
  	if (refcount_dec_and_test(&x->refcnt))
@@ -73,7 +74,7 @@ index 7298a53b9702..85386becbaea 100644
  }
  
  static inline void xfrm_state_hold(struct xfrm_state *x)
-@@ -1590,7 +1596,7 @@ struct xfrmk_spdinfo {
+@@ -1591,7 +1597,7 @@ struct xfrmk_spdinfo {
  
  struct xfrm_state *xfrm_find_acq_byseq(struct net *net, u32 mark, u32 seq);
  int xfrm_state_delete(struct xfrm_state *x);
@@ -97,10 +98,10 @@ index f5b4febeaa25..bc65db782bfb 100644
  	for (i = 0; i < XFRM6_TUNNEL_SPI_BYADDR_HSIZE; i++)
  		WARN_ON_ONCE(!hlist_empty(&xfrm6_tn->spi_byaddr[i]));
 diff --git a/net/key/af_key.c b/net/key/af_key.c
-index 655c787f9d54..637030f43b67 100644
+index b78260ef0036..b32ee2aaac40 100644
 --- a/net/key/af_key.c
 +++ b/net/key/af_key.c
-@@ -1783,7 +1783,7 @@ static int pfkey_flush(struct sock *sk, struct sk_buff *skb, const struct sadb_m
+@@ -1773,7 +1773,7 @@ static int pfkey_flush(struct sock *sk, struct sk_buff *skb, const struct sadb_m
  	if (proto == 0)
  		return -EINVAL;
  
@@ -110,7 +111,7 @@ index 655c787f9d54..637030f43b67 100644
  	if (err || err2) {
  		if (err == -ESRCH) /* empty table - go quietly */
 diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index 23c92891758a..1bb971f46fc6 100644
+index 154ec9cc5030..a39a936f0d56 100644
 --- a/net/xfrm/xfrm_state.c
 +++ b/net/xfrm/xfrm_state.c
 @@ -432,7 +432,7 @@ void xfrm_state_free(struct xfrm_state *x)
@@ -165,7 +166,7 @@ index 23c92891758a..1bb971f46fc6 100644
  {
  	int i, err = 0, cnt = 0;
  
-@@ -730,7 +735,10 @@ restart:
+@@ -730,7 +735,10 @@ int xfrm_state_flush(struct net *net, u8 proto, bool task_valid)
  				err = xfrm_state_delete(x);
  				xfrm_audit_state_delete(x, err ? 0 : 1,
  							task_valid);
@@ -177,7 +178,7 @@ index 23c92891758a..1bb971f46fc6 100644
  				if (!err)
  					cnt++;
  
-@@ -2215,7 +2223,7 @@ void xfrm_state_delete_tunnel(struct xfrm_state *x)
+@@ -2197,7 +2205,7 @@ void xfrm_state_delete_tunnel(struct xfrm_state *x)
  		if (atomic_read(&t->tunnel_users) == 2)
  			xfrm_state_delete(t);
  		atomic_dec(&t->tunnel_users);
@@ -186,7 +187,7 @@ index 23c92891758a..1bb971f46fc6 100644
  		x->tunnel = NULL;
  	}
  }
-@@ -2375,8 +2383,8 @@ void xfrm_state_fini(struct net *net)
+@@ -2357,8 +2365,8 @@ void xfrm_state_fini(struct net *net)
  	unsigned int sz;
  
  	flush_work(&net->xfrm.state_hash_work);
@@ -197,10 +198,10 @@ index 23c92891758a..1bb971f46fc6 100644
  	WARN_ON(!list_empty(&net->xfrm.state_all));
  
 diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index c6d26afcf89d..a131f9ff979e 100644
+index 97e79d3d3870..5730076f6fe0 100644
 --- a/net/xfrm/xfrm_user.c
 +++ b/net/xfrm/xfrm_user.c
-@@ -1932,7 +1932,7 @@ static int xfrm_flush_sa(struct sk_buff *skb, struct nlmsghdr *nlh,
+@@ -1886,7 +1886,7 @@ static int xfrm_flush_sa(struct sk_buff *skb, struct nlmsghdr *nlh,
  	struct xfrm_usersa_flush *p = nlmsg_data(nlh);
  	int err;
  

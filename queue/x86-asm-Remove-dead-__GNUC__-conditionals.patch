@@ -1,4 +1,4 @@
-From 88ca66d8540ca26119b1428cddb96b37925bdf01 Mon Sep 17 00:00:00 2001
+From a78ef5f436694c9e84f61ca82970e1e06a2bda6b Mon Sep 17 00:00:00 2001
 From: Rasmus Villemoes <linux@rasmusvillemoes.dk>
 Date: Fri, 11 Jan 2019 09:49:30 +0100
 Subject: [PATCH] x86/asm: Remove dead __GNUC__ conditionals
@@ -18,9 +18,10 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/20190111084931.24601-1-linux@rasmusvillemoes.dk
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/bitops.h b/arch/x86/include/asm/bitops.h
-index ad7b210aa3f6..d153d570bb04 100644
+index 9f645ba57dbb..e2b87cde2624 100644
 --- a/arch/x86/include/asm/bitops.h
 +++ b/arch/x86/include/asm/bitops.h
 @@ -36,13 +36,7 @@
@@ -86,10 +87,10 @@ index 55d392c6bd29..2fd165f1cffa 100644
  
  #define __HAVE_ARCH_MEMSET16
 diff --git a/arch/x86/include/asm/string_64.h b/arch/x86/include/asm/string_64.h
-index 4e4194e21a09..75314c3dbe47 100644
+index d33f92b9fa22..052a7a4ac025 100644
 --- a/arch/x86/include/asm/string_64.h
 +++ b/arch/x86/include/asm/string_64.h
-@@ -14,21 +14,6 @@
+@@ -32,21 +32,6 @@ static __always_inline void *__inline_memcpy(void *to, const void *from, size_t
  extern void *memcpy(void *to, const void *from, size_t len);
  extern void *__memcpy(void *to, const void *from, size_t len);
  

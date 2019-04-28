@@ -1,4 +1,4 @@
-From 85f9987b236cf46e06ffdb5c225cf1f3c0acb789 Mon Sep 17 00:00:00 2001
+From 67f98768557c04dae80363265c1acec5778a7925 Mon Sep 17 00:00:00 2001
 From: Steve French <stfrench@microsoft.com>
 Date: Sun, 17 Mar 2019 15:58:38 -0500
 Subject: [PATCH] fix incorrect error code mapping for OBJECTID_NOT_FOUND
@@ -16,9 +16,10 @@ to ENODATA.
 
 Signed-off-by: Steve French <stfrench@microsoft.com>
 CC: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2maperror.c b/fs/cifs/smb2maperror.c
-index 924269cec135..e32c264e3adb 100644
+index c3ae8c1d6089..18814f1d67d9 100644
 --- a/fs/cifs/smb2maperror.c
 +++ b/fs/cifs/smb2maperror.c
 @@ -1036,7 +1036,8 @@ static const struct status_to_posix_error smb2_error_map_table[] = {

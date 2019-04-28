@@ -1,4 +1,4 @@
-From 6d3edaae16c6c7d238360f2841212c2b26774d5e Mon Sep 17 00:00:00 2001
+From 531ebd4d18b01e6072bf623216871de04e055f81 Mon Sep 17 00:00:00 2001
 From: "Lendacky, Thomas" <Thomas.Lendacky@amd.com>
 Date: Tue, 2 Apr 2019 15:21:16 +0000
 Subject: [PATCH] x86/perf/amd: Resolve NMI latency issues for active PMCs
@@ -49,9 +49,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Vince Weaver <vincent.weaver@maine.edu>
 Link: https://lkml.kernel.org/r/Message-ID:
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
-index c09ee88b0eed..34c191453ce3 100644
+index 67f7f2525c8c..9ceab2a8869d 100644
 --- a/arch/x86/events/amd/core.c
 +++ b/arch/x86/events/amd/core.c
 @@ -4,10 +4,13 @@

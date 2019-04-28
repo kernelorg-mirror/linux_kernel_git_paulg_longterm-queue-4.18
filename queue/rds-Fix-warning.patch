@@ -1,4 +1,4 @@
-From c8288055adc3fbbe0f1ace24ffda3f9a000b48d5 Mon Sep 17 00:00:00 2001
+From 9176c43e113cbab624c25031b37e5f22f60b54bb Mon Sep 17 00:00:00 2001
 From: "David S. Miller" <davem@davemloft.net>
 Date: Wed, 19 Dec 2018 20:53:18 -0800
 Subject: [PATCH] rds: Fix warning.
@@ -10,6 +10,7 @@ commit d84e7bc0595a7e146ad0ddb80b240cea77825245 upstream.
 Fixes: ea010070d0a7 ("net/rds: fix warn in rds_message_alloc_sgs")
 Reported-by: kbuild test robot <lkp@intel.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/rds/send.c b/net/rds/send.c
 index 089aa0721efd..f9cec6c22b65 100644

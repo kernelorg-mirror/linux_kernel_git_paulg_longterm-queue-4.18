@@ -1,4 +1,4 @@
-From 3c446e6f96997f2a95bf0037ef463802162d2323 Mon Sep 17 00:00:00 2001
+From 84950a891de3babc7fab8f2419f0f852141c522b Mon Sep 17 00:00:00 2001
 From: Jiri Slaby <jslaby@suse.cz>
 Date: Fri, 29 Mar 2019 12:19:46 +0100
 Subject: [PATCH] kcm: switch order of device registration to fix a crash
@@ -35,9 +35,10 @@ Fixes: ab7ac4eb9832 ("kcm: Kernel Connection Multiplexor module")
 Reviewed-by: Michal Kubecek <mkubecek@suse.cz>
 Signed-off-by: Jiri Slaby <jslaby@suse.cz>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/kcm/kcmsock.c b/net/kcm/kcmsock.c
-index c5c5ab6c5a1c..44fdc641710d 100644
+index d3601d421571..b47e7ba9ecd9 100644
 --- a/net/kcm/kcmsock.c
 +++ b/net/kcm/kcmsock.c
 @@ -2054,14 +2054,14 @@ static int __init kcm_init(void)
@@ -75,7 +76,7 @@ index c5c5ab6c5a1c..44fdc641710d 100644
  	proto_unregister(&kcm_proto);
  
  fail:
-@@ -2090,8 +2090,8 @@ fail:
+@@ -2090,8 +2090,8 @@ static int __init kcm_init(void)
  static void __exit kcm_exit(void)
  {
  	kcm_proc_exit();

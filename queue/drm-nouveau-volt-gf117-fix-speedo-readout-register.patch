@@ -1,4 +1,4 @@
-From fc782242749fa4235592854fafe1a1297583c1fb Mon Sep 17 00:00:00 2001
+From 5445807c83017a1e3cd44062d793ad7743d95546 Mon Sep 17 00:00:00 2001
 From: Ilia Mirkin <imirkin@alum.mit.edu>
 Date: Sun, 13 Jan 2019 17:50:10 -0500
 Subject: [PATCH] drm/nouveau/volt/gf117: fix speedo readout register
@@ -11,6 +11,7 @@ general Fermi readout mechanism).
 Bugzilla: https://bugs.freedesktop.org/show_bug.cgi?id=108980
 Signed-off-by: Ilia Mirkin <imirkin@alum.mit.edu>
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/include/nvkm/subdev/volt.h b/drivers/gpu/drm/nouveau/include/nvkm/subdev/volt.h
 index 8a0f85f5fc1a..6a765682fbfa 100644
@@ -25,7 +26,7 @@ index 8a0f85f5fc1a..6a765682fbfa 100644
  int gk20a_volt_new(struct nvkm_device *, int, struct nvkm_volt **);
  int gm20b_volt_new(struct nvkm_device *, int, struct nvkm_volt **);
 diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c b/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
-index d9edb5785813..d75fa7678483 100644
+index e294013426ce..347a6a4cb339 100644
 --- a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
 +++ b/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
 @@ -1613,7 +1613,7 @@ nvd7_chipset = {

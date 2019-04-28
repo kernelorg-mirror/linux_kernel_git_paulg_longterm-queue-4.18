@@ -1,4 +1,4 @@
-From 0d94efbc8832043b649de0351d6ec903df278c02 Mon Sep 17 00:00:00 2001
+From e19405a24634ef22e191d77f0400df976b1690db Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Wed, 17 Oct 2018 13:23:55 +0200
 Subject: [PATCH] kernel: hung_task.c: disable on suspend
@@ -30,6 +30,7 @@ back on wakeup.
 
 Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/hung_task.c b/kernel/hung_task.c
 index f9aaf4994062..2e4869fa66c9 100644

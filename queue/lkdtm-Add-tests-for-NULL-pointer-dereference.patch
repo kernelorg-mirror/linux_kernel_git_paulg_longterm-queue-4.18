@@ -1,4 +1,4 @@
-From 59a12205d3c32aee4c13ca36889fdf7cfed31126 Mon Sep 17 00:00:00 2001
+From d9df653894e49c9a29adf063216c607dd1073887 Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Fri, 14 Dec 2018 15:26:20 +0000
 Subject: [PATCH] lkdtm: Add tests for NULL pointer dereference
@@ -15,12 +15,13 @@ the general fault error text. For example from x86:
 
 Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Signed-off-by: Kees Cook <keescook@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/lkdtm/core.c b/drivers/misc/lkdtm/core.c
-index 5d41c2230d2e..c09133ac9803 100644
+index 2154d1bfd18b..07caaa2cfe1e 100644
 --- a/drivers/misc/lkdtm/core.c
 +++ b/drivers/misc/lkdtm/core.c
-@@ -143,7 +143,9 @@ static const struct crashtype crashtypes[] = {
+@@ -152,7 +152,9 @@ static const struct crashtype crashtypes[] = {
  	CRASHTYPE(EXEC_VMALLOC),
  	CRASHTYPE(EXEC_RODATA),
  	CRASHTYPE(EXEC_USERSPACE),
@@ -31,7 +32,7 @@ index 5d41c2230d2e..c09133ac9803 100644
  	CRASHTYPE(WRITE_RO_AFTER_INIT),
  	CRASHTYPE(WRITE_KERN),
 diff --git a/drivers/misc/lkdtm/lkdtm.h b/drivers/misc/lkdtm/lkdtm.h
-index 3c6fd327e166..b69ee004a3f7 100644
+index 9e513dcfd809..8c3f2e6af256 100644
 --- a/drivers/misc/lkdtm/lkdtm.h
 +++ b/drivers/misc/lkdtm/lkdtm.h
 @@ -45,7 +45,9 @@ void lkdtm_EXEC_KMALLOC(void);

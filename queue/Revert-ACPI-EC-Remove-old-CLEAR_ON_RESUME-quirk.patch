@@ -1,4 +1,4 @@
-From b6a3e1475b0220378ad32bdf4d8692f058b1fc03 Mon Sep 17 00:00:00 2001
+From 103b979a8eb40555afe8f25574a95cfbb1304662 Mon Sep 17 00:00:00 2001
 From: Zhang Rui <rui.zhang@intel.com>
 Date: Fri, 1 Feb 2019 14:13:41 +0800
 Subject: [PATCH] Revert "ACPI / EC: Remove old CLEAR_ON_RESUME quirk"
@@ -32,12 +32,13 @@ Tested-by: Francisco Cribari <cribari@gmail.com>
 Tested-by: Balazs Varga <balazs4web@gmail.com>
 Signed-off-by: Zhang Rui <rui.zhang@intel.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/ec.c b/drivers/acpi/ec.c
-index 9c40f6715c69..48d4815603e5 100644
+index 0e45753c6d36..92db97914f0c 100644
 --- a/drivers/acpi/ec.c
 +++ b/drivers/acpi/ec.c
-@@ -196,6 +196,7 @@ static struct workqueue_struct *ec_query_wq;
+@@ -194,6 +194,7 @@ static struct workqueue_struct *ec_query_wq;
  static int EC_FLAGS_QUERY_HANDSHAKE; /* Needs QR_EC issued when SCI_EVT set */
  static int EC_FLAGS_CORRECT_ECDT; /* Needs ECDT port address correction */
  static int EC_FLAGS_IGNORE_DSDT_GPE; /* Needs ECDT GPE as correction setting */
@@ -45,7 +46,7 @@ index 9c40f6715c69..48d4815603e5 100644
  
  /* --------------------------------------------------------------------------
   *                           Logging/Debugging
-@@ -501,6 +502,26 @@ static inline void __acpi_ec_disable_event(struct acpi_ec *ec)
+@@ -499,6 +500,26 @@ static inline void __acpi_ec_disable_event(struct acpi_ec *ec)
  		ec_log_drv("event blocked");
  }
  
@@ -72,7 +73,7 @@ index 9c40f6715c69..48d4815603e5 100644
  static void acpi_ec_enable_event(struct acpi_ec *ec)
  {
  	unsigned long flags;
-@@ -509,6 +530,10 @@ static void acpi_ec_enable_event(struct acpi_ec *ec)
+@@ -507,6 +528,10 @@ static void acpi_ec_enable_event(struct acpi_ec *ec)
  	if (acpi_ec_started(ec))
  		__acpi_ec_enable_event(ec);
  	spin_unlock_irqrestore(&ec->lock, flags);
@@ -83,7 +84,7 @@ index 9c40f6715c69..48d4815603e5 100644
  }
  
  #ifdef CONFIG_PM_SLEEP
-@@ -1782,6 +1807,31 @@ static int ec_flag_query_handshake(const struct dmi_system_id *id)
+@@ -1821,6 +1846,31 @@ static int ec_flag_query_handshake(const struct dmi_system_id *id)
  #endif
  
  /*
@@ -115,7 +116,7 @@ index 9c40f6715c69..48d4815603e5 100644
   * Some ECDTs contain wrong register addresses.
   * MSI MS-171F
   * https://bugzilla.kernel.org/show_bug.cgi?id=12461
-@@ -1830,6 +1880,9 @@ static const struct dmi_system_id ec_dmi_table[] __initconst = {
+@@ -1869,6 +1919,9 @@ static const struct dmi_system_id ec_dmi_table[] __initconst = {
  	ec_honor_ecdt_gpe, "ASUS X580VD", {
  	DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
  	DMI_MATCH(DMI_PRODUCT_NAME, "X580VD"),}, NULL},

@@ -1,4 +1,4 @@
-From cf94db21905333e610e479688add629397a4b384 Mon Sep 17 00:00:00 2001
+From bf3894431e2c7a2c84eae5178c0914753c6eeaa5 Mon Sep 17 00:00:00 2001
 From: Cornelia Huck <cohuck@redhat.com>
 Date: Mon, 8 Apr 2019 14:33:22 +0200
 Subject: [PATCH] virtio: Honour 'may_reduce_num' in vring_create_virtqueue
@@ -27,12 +27,13 @@ Signed-off-by: Cornelia Huck <cohuck@redhat.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Reviewed-by: Halil Pasic <pasic@linux.ibm.com>
 Reviewed-by: Jens Freimann <jfreimann@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
-index 18846afb39da..5df92c308286 100644
+index 814b395007b2..9529e28e1822 100644
 --- a/drivers/virtio/virtio_ring.c
 +++ b/drivers/virtio/virtio_ring.c
-@@ -882,6 +882,8 @@ static struct virtqueue *vring_create_virtqueue_split(
+@@ -1086,6 +1086,8 @@ struct virtqueue *vring_create_virtqueue(
  					  GFP_KERNEL|__GFP_NOWARN|__GFP_ZERO);
  		if (queue)
  			break;

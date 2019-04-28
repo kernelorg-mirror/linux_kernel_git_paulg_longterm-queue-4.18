@@ -1,4 +1,4 @@
-From 07dfcc19582a7459aa6b9700d7c8f4ce205d0be5 Mon Sep 17 00:00:00 2001
+From 2b5564e354670444ba5f0f115576498b9ba6c768 Mon Sep 17 00:00:00 2001
 From: Ayman Bagabas <ayman.bagabas@gmail.com>
 Date: Wed, 12 Dec 2018 18:07:57 -0500
 Subject: [PATCH] ALSA: hda: fix front speakers on Huawei MBXP
@@ -15,6 +15,7 @@ Reviewed-by: Andy Shevchenko <andy.shevchenko@gmail.com>
 Reviewed-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Ayman Bagabas <ayman.bagabas@gmail.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
 index cc3f16b82e0c..4edddbe6cba7 100644

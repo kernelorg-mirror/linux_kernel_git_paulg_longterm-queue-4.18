@@ -1,4 +1,4 @@
-From 58d5b0ada977376ac38221f643af066150940318 Mon Sep 17 00:00:00 2001
+From 0f3f27da309fad801422c318ed65bf27def868c9 Mon Sep 17 00:00:00 2001
 From: Andrzej Hajda <a.hajda@samsung.com>
 Date: Tue, 19 Mar 2019 14:05:11 +0100
 Subject: [PATCH] drm/exynos/mixer: fix MIXER shadow registry synchronisation
@@ -33,6 +33,7 @@ v2: added missing MXR_CFG_LAYER_UPDATE bit setting in mixer_enable_sync
 Reported-by: Marian Mihailescu <mihailescu2m@gmail.com>
 Signed-off-by: Andrzej Hajda <a.hajda@samsung.com>
 Signed-off-by: Inki Dae <inki.dae@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/exynos/exynos_mixer.c b/drivers/gpu/drm/exynos/exynos_mixer.c
 index 272c79f5f5bf..3f26b7783afe 100644

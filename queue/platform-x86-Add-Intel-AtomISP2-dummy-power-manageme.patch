@@ -1,4 +1,4 @@
-From ae6533150b7e2978113b48442e2a4fd514b04154 Mon Sep 17 00:00:00 2001
+From 7843ac202bd2951279b322378b7cee8502ad0982 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Sun, 14 Oct 2018 19:54:27 +0200
 Subject: [PATCH] platform/x86: Add Intel AtomISP2 dummy / power-management
@@ -26,6 +26,7 @@ BugLink: https://bugzilla.kernel.org/show_bug.cgi?id=196915
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Reviewed-by: Alan Cox <alan@linux.intel.com>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/MAINTAINERS b/MAINTAINERS
 index 7dfe1bb2ac16..53af8de5747b 100644

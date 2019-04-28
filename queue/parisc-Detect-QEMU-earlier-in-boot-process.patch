@@ -1,4 +1,4 @@
-From d006e95b5561f708d0385e9677ffe2c46f2ae345 Mon Sep 17 00:00:00 2001
+From d6ac4380dc02003291e4b64ecb843334e202251c Mon Sep 17 00:00:00 2001
 From: Helge Deller <deller@gmx.de>
 Date: Tue, 2 Apr 2019 12:13:27 +0200
 Subject: [PATCH] parisc: Detect QEMU earlier in boot process
@@ -17,9 +17,10 @@ kernel by moving it to where the kernel enters the C-coding.
 Fixes: 310d82784fb4 ("parisc: qemu idle sleep support")
 Signed-off-by: Helge Deller <deller@gmx.de>
 Cc: stable@vger.kernel.org # v4.14+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/parisc/kernel/process.c b/arch/parisc/kernel/process.c
-index eb39e7e380d7..841db71958cd 100644
+index b931745815e0..01ce24deaa4b 100644
 --- a/arch/parisc/kernel/process.c
 +++ b/arch/parisc/kernel/process.c
 @@ -210,12 +210,6 @@ void __cpuidle arch_cpu_idle(void)
@@ -36,10 +37,10 @@ index eb39e7e380d7..841db71958cd 100644
  		cpu_idle_poll_ctrl(1);
  
 diff --git a/arch/parisc/kernel/setup.c b/arch/parisc/kernel/setup.c
-index 15dd9e21be7e..d908058d05c1 100644
+index 8d3a7b80ac42..c4e827fb3f9c 100644
 --- a/arch/parisc/kernel/setup.c
 +++ b/arch/parisc/kernel/setup.c
-@@ -397,6 +397,9 @@ void __init start_parisc(void)
+@@ -401,6 +401,9 @@ void __init start_parisc(void)
  	int ret, cpunum;
  	struct pdc_coproc_cfg coproc_cfg;
  

@@ -1,4 +1,4 @@
-From 165aa2bfb42904b1bec4bf2fa257c8c603c14a06 Mon Sep 17 00:00:00 2001
+From ed0c5a2725d9b363f980080b82f06c9246bcdf01 Mon Sep 17 00:00:00 2001
 From: Maurizio Lombardi <mlombard@redhat.com>
 Date: Mon, 28 Jan 2019 15:24:42 +0100
 Subject: [PATCH] scsi: iscsi: flush running unbind operations when removing a
@@ -49,12 +49,13 @@ warning.
 Signed-off-by: Maurizio Lombardi <mlombard@redhat.com>
 Acked-by: Chris Leech <cleech@redhat.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/scsi_transport_iscsi.c b/drivers/scsi/scsi_transport_iscsi.c
-index 0508831d6fb9..0a82e93566dc 100644
+index 6fd2fe210fc3..4d0fc6b01fa0 100644
 --- a/drivers/scsi/scsi_transport_iscsi.c
 +++ b/drivers/scsi/scsi_transport_iscsi.c
-@@ -2200,6 +2200,8 @@ void iscsi_remove_session(struct iscsi_cls_session *session)
+@@ -2185,6 +2185,8 @@ void iscsi_remove_session(struct iscsi_cls_session *session)
  	scsi_target_unblock(&session->dev, SDEV_TRANSPORT_OFFLINE);
  	/* flush running scans then delete devices */
  	flush_work(&session->scan_work);

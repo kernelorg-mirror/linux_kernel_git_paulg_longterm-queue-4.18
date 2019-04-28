@@ -1,4 +1,4 @@
-From 2803cf4379ed252894f046cb8812a48db35294e3 Mon Sep 17 00:00:00 2001
+From 1ac713f4741d5cc8908f8b203bd70895fd35d6a9 Mon Sep 17 00:00:00 2001
 From: Gertjan Halkes <gertjan@google.com>
 Date: Wed, 5 Sep 2018 15:41:29 +0900
 Subject: [PATCH] 9p: do not trust pdu content for stat item size
@@ -12,6 +12,7 @@ Link: http://lkml.kernel.org/r/1536134432-11997-1-git-send-email-asmadeus@codewr
 Bugzilla: https://bugzilla.kernel.org/show_bug.cgi?id=88021
 Signed-off-by: Gertjan Halkes <gertjan@google.com>
 Signed-off-by: Dominique Martinet <dominique.martinet@cea.fr>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/9p/vfs_dir.c b/fs/9p/vfs_dir.c
 index 48db9a9f13f9..cb6c4031af55 100644
@@ -50,7 +51,7 @@ index 48db9a9f13f9..cb6c4031af55 100644
  	}
  }
 diff --git a/net/9p/protocol.c b/net/9p/protocol.c
-index ee32bbf12675..b4d80c533f89 100644
+index ce7c221ca18b..3599238459ef 100644
 --- a/net/9p/protocol.c
 +++ b/net/9p/protocol.c
 @@ -571,9 +571,10 @@ int p9stat_read(struct p9_client *clnt, char *buf, int len, struct p9_wstat *st)

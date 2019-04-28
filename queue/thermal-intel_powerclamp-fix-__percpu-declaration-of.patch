@@ -1,4 +1,4 @@
-From ca7bc682fcdd267e271191b39faefa3ebfbf3bfa Mon Sep 17 00:00:00 2001
+From eb7c10793b787c1ccf0c82c704c89b206784d61c Mon Sep 17 00:00:00 2001
 From: Luc Van Oostenryck <luc.vanoostenryck@gmail.com>
 Date: Sat, 19 Jan 2019 17:15:23 +0100
 Subject: [PATCH] thermal/intel_powerclamp: fix __percpu declaration of
@@ -24,6 +24,7 @@ This also quiets Sparse's warnings from __verify_pcpu_ptr(), like:
 Signed-off-by: Luc Van Oostenryck <luc.vanoostenryck@gmail.com>
 Reviewed-by: Petr Mladek <pmladek@suse.com>
 Signed-off-by: Zhang Rui <rui.zhang@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thermal/intel_powerclamp.c b/drivers/thermal/intel_powerclamp.c
 index 4540e892b61d..6b9d4239ec90 100644

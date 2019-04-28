@@ -1,4 +1,4 @@
-From c34a83820f59bb275e5f2d55cd5ea99c64f6ef23 Mon Sep 17 00:00:00 2001
+From 134f8f40004ff78d1a64d69a582e486b23aaccdd Mon Sep 17 00:00:00 2001
 From: Lars Persson <lars.persson@axis.com>
 Date: Wed, 23 Jan 2019 12:59:42 +0100
 Subject: [PATCH] crypto: axis - fix for recursive locking from bottom half
@@ -47,12 +47,13 @@ test suite:
 
 Signed-off-by: Lars Persson <larper@axis.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/axis/artpec6_crypto.c b/drivers/crypto/axis/artpec6_crypto.c
-index e6c61a45eb71..da5a73944a78 100644
+index 0fb8bbf41a8d..9eb5f78ab00e 100644
 --- a/drivers/crypto/axis/artpec6_crypto.c
 +++ b/drivers/crypto/axis/artpec6_crypto.c
-@@ -278,6 +278,7 @@ enum artpec6_crypto_hash_flags {
+@@ -284,6 +284,7 @@ enum artpec6_crypto_hash_flags {
  
  struct artpec6_crypto_req_common {
  	struct list_head list;
@@ -60,7 +61,7 @@ index e6c61a45eb71..da5a73944a78 100644
  	struct artpec6_crypto_dma_descriptors *dma;
  	struct crypto_async_request *req;
  	void (*complete)(struct crypto_async_request *req);
-@@ -2028,7 +2029,8 @@ static int artpec6_crypto_prepare_aead(struct aead_request *areq)
+@@ -2046,7 +2047,8 @@ static int artpec6_crypto_prepare_aead(struct aead_request *areq)
  	return artpec6_crypto_dma_map_descs(common);
  }
  
@@ -70,7 +71,7 @@ index e6c61a45eb71..da5a73944a78 100644
  {
  	struct artpec6_crypto_req_common *req;
  
-@@ -2039,7 +2041,7 @@ static void artpec6_crypto_process_queue(struct artpec6_crypto *ac)
+@@ -2057,7 +2059,7 @@ static void artpec6_crypto_process_queue(struct artpec6_crypto *ac)
  		list_move_tail(&req->list, &ac->pending);
  		artpec6_crypto_start_dma(req);
  
@@ -79,7 +80,7 @@ index e6c61a45eb71..da5a73944a78 100644
  	}
  
  	/*
-@@ -2069,6 +2071,11 @@ static void artpec6_crypto_task(unsigned long data)
+@@ -2087,6 +2089,11 @@ static void artpec6_crypto_task(unsigned long data)
  	struct artpec6_crypto *ac = (struct artpec6_crypto *)data;
  	struct artpec6_crypto_req_common *req;
  	struct artpec6_crypto_req_common *n;
@@ -91,7 +92,7 @@ index e6c61a45eb71..da5a73944a78 100644
  
  	if (list_empty(&ac->pending)) {
  		pr_debug("Spurious IRQ\n");
-@@ -2102,19 +2109,30 @@ static void artpec6_crypto_task(unsigned long data)
+@@ -2120,19 +2127,30 @@ static void artpec6_crypto_task(unsigned long data)
  
  		pr_debug("Completing request %p\n", req);
  

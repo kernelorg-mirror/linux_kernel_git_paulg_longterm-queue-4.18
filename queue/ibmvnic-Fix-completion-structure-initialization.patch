@@ -1,4 +1,4 @@
-From bbd669a868bba591ffd38b7bc75a7b361bb54b04 Mon Sep 17 00:00:00 2001
+From 3c296da3077eff623236bc8fc1d09cf5982ff2e2 Mon Sep 17 00:00:00 2001
 From: Thomas Falcon <tlfalcon@linux.ibm.com>
 Date: Thu, 4 Apr 2019 18:58:26 -0500
 Subject: [PATCH] ibmvnic: Fix completion structure initialization
@@ -45,12 +45,13 @@ Call Trace:
 
 Signed-off-by: Thomas Falcon <tlfalcon@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/ibm/ibmvnic.c b/drivers/net/ethernet/ibm/ibmvnic.c
-index 5ecbb1adcf3b..51cfe95f3e24 100644
+index eb4996d7a544..9adf10ebdd03 100644
 --- a/drivers/net/ethernet/ibm/ibmvnic.c
 +++ b/drivers/net/ethernet/ibm/ibmvnic.c
-@@ -1885,6 +1885,7 @@ static int do_hard_reset(struct ibmvnic_adapter *adapter,
+@@ -1906,6 +1906,7 @@ static int do_hard_reset(struct ibmvnic_adapter *adapter,
  	 */
  	adapter->state = VNIC_PROBED;
  
@@ -58,7 +59,7 @@ index 5ecbb1adcf3b..51cfe95f3e24 100644
  	rc = init_crq_queue(adapter);
  	if (rc) {
  		netdev_err(adapter->netdev,
-@@ -4625,7 +4626,7 @@ static int ibmvnic_reset_init(struct ibmvnic_adapter *adapter)
+@@ -4698,7 +4699,7 @@ static int ibmvnic_reset_init(struct ibmvnic_adapter *adapter)
  	old_num_rx_queues = adapter->req_rx_queues;
  	old_num_tx_queues = adapter->req_tx_queues;
  
@@ -67,7 +68,7 @@ index 5ecbb1adcf3b..51cfe95f3e24 100644
  	adapter->init_done_rc = 0;
  	ibmvnic_send_crq_init(adapter);
  	if (!wait_for_completion_timeout(&adapter->init_done, timeout)) {
-@@ -4680,7 +4681,6 @@ static int ibmvnic_init(struct ibmvnic_adapter *adapter)
+@@ -4753,7 +4754,6 @@ static int ibmvnic_init(struct ibmvnic_adapter *adapter)
  
  	adapter->from_passive_init = false;
  
@@ -75,7 +76,7 @@ index 5ecbb1adcf3b..51cfe95f3e24 100644
  	adapter->init_done_rc = 0;
  	ibmvnic_send_crq_init(adapter);
  	if (!wait_for_completion_timeout(&adapter->init_done, timeout)) {
-@@ -4759,6 +4759,7 @@ static int ibmvnic_probe(struct vio_dev *dev, const struct vio_device_id *id)
+@@ -4835,6 +4835,7 @@ static int ibmvnic_probe(struct vio_dev *dev, const struct vio_device_id *id)
  	INIT_WORK(&adapter->ibmvnic_reset, __ibmvnic_reset);
  	INIT_LIST_HEAD(&adapter->rwi_list);
  	spin_lock_init(&adapter->rwi_lock);

@@ -1,4 +1,4 @@
-From d64264d6218e6892edd832dc3a5a5857c2856c53 Mon Sep 17 00:00:00 2001
+From 781fc1dd6528a3ee8fc53a1de0334942348d000d Mon Sep 17 00:00:00 2001
 From: Lukas Czerner <lczerner@redhat.com>
 Date: Fri, 15 Mar 2019 00:15:32 -0400
 Subject: [PATCH] ext4: add missing brelse() in add_new_gdb_meta_bg()
@@ -14,6 +14,7 @@ Ted suggested and release n_group_desc and gdb_bh in case it fails.
 Fixes: 61a9c11e5e7a ("ext4: add missing brelse() add_new_gdb_meta_bg()'s error path")
 Signed-off-by: Lukas Czerner <lczerner@redhat.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
 index 3d9b18505c0c..90061c3d048b 100644

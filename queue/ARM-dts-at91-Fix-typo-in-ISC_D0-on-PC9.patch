@@ -1,4 +1,4 @@
-From e7dfb6d04e4715be1f3eb2c60d97b753fd2e4516 Mon Sep 17 00:00:00 2001
+From 280d173365a8500b617b562e48ebdb370aca1c32 Mon Sep 17 00:00:00 2001
 From: David Engraf <david.engraf@sysgo.com>
 Date: Mon, 11 Mar 2019 08:57:42 +0100
 Subject: [PATCH] ARM: dts: at91: Fix typo in ISC_D0 on PC9
@@ -13,9 +13,10 @@ Reviewed-by: Nicolas Ferre <nicolas.ferre@microchip.com>
 Signed-off-by: Ludovic Desroches <ludovic.desroches@microchip.com>
 Fixes: 7f16cb676c00 ("ARM: at91/dt: add sama5d2 pinmux")
 Cc: <stable@vger.kernel.org> # v4.4+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/sama5d2-pinfunc.h b/arch/arm/boot/dts/sama5d2-pinfunc.h
-index 1c01a6f843d8..28a2e45752fe 100644
+index e57191fb83de..9daa6dfd71e0 100644
 --- a/arch/arm/boot/dts/sama5d2-pinfunc.h
 +++ b/arch/arm/boot/dts/sama5d2-pinfunc.h
 @@ -518,7 +518,7 @@

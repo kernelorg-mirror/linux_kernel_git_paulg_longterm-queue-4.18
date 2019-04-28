@@ -1,4 +1,4 @@
-From 8f3b487685b2acf71b42bb30d68fd9271bec8695 Mon Sep 17 00:00:00 2001
+From fe2956f18331e7999fa36576ed5df05e80468451 Mon Sep 17 00:00:00 2001
 From: Dave Airlie <airlied@redhat.com>
 Date: Fri, 15 Mar 2019 11:37:20 +1000
 Subject: [PATCH] drm/udl: use drm_gem_object_put_unlocked.
@@ -19,12 +19,13 @@ Fixes: ae358dacd217 (drm/udl: Get rid of dev->struct_mutex usage)
 Reviewed-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Cc: Sean Paul <seanpaul@chromium.org>
 Signed-off-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/udl/udl_gem.c b/drivers/gpu/drm/udl/udl_gem.c
-index d5a23295dd80..bb7b58407039 100644
+index 9a15cce22cce..8dbd38f1360c 100644
 --- a/drivers/gpu/drm/udl/udl_gem.c
 +++ b/drivers/gpu/drm/udl/udl_gem.c
-@@ -224,7 +224,7 @@ int udl_gem_mmap(struct drm_file *file, struct drm_device *dev,
+@@ -235,7 +235,7 @@ int udl_gem_mmap(struct drm_file *file, struct drm_device *dev,
  	*offset = drm_vma_node_offset_addr(&gobj->base.vma_node);
  
  out:

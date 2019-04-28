@@ -1,4 +1,4 @@
-From 4f96dc0a3e79ec257a2b082dab3ee694ff88c317 Mon Sep 17 00:00:00 2001
+From 7ee355cf60f0aefc610910fa88b04185d1a8921d Mon Sep 17 00:00:00 2001
 From: Peter Ujfalusi <peter.ujfalusi@ti.com>
 Date: Fri, 15 Mar 2019 12:59:09 +0200
 Subject: [PATCH] ARM: dts: am335x-evm: Correct the regulators for the audio
@@ -12,9 +12,10 @@ Both 1.8V and 3.3V for the codec is derived from VBAT via fixed regulators.
 Cc: <Stable@vger.kernel.org> # v4.14+
 Signed-off-by: Peter Ujfalusi <peter.ujfalusi@ti.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/am335x-evm.dts b/arch/arm/boot/dts/am335x-evm.dts
-index dce5be5df97b..edcff79879e7 100644
+index 1356fd6f8da3..f878ab90e37e 100644
 --- a/arch/arm/boot/dts/am335x-evm.dts
 +++ b/arch/arm/boot/dts/am335x-evm.dts
 @@ -57,6 +57,24 @@

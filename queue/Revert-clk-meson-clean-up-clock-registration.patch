@@ -1,4 +1,4 @@
-From 14707092e199c14bf03a03dbf5c051eb7bacd76e Mon Sep 17 00:00:00 2001
+From 36c720e1864608a638ac428d0e0f42a7cf36ddbc Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Wed, 17 Apr 2019 13:21:27 -0400
 Subject: [PATCH] Revert "clk: meson: clean-up clock registration"

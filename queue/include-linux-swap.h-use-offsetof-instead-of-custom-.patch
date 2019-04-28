@@ -1,4 +1,4 @@
-From a4046c06be50a4f01d435aa7fe57514818e6cc82 Mon Sep 17 00:00:00 2001
+From adb202488addb108db7839ba40365e3ad05fa30c Mon Sep 17 00:00:00 2001
 From: Pi-Hsun Shih <pihsun@chromium.org>
 Date: Wed, 13 Mar 2019 11:44:33 -0700
 Subject: [PATCH] include/linux/swap.h: use offsetof() instead of custom
@@ -33,12 +33,13 @@ Acked-by: Michal Hocko <mhocko@suse.com>
 Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/swap.h b/include/linux/swap.h
-index fc50e21b3b88..4bfb5c4ac108 100644
+index 15ee72886c45..b51bea64366f 100644
 --- a/include/linux/swap.h
 +++ b/include/linux/swap.h
-@@ -157,9 +157,9 @@ struct swap_extent {
+@@ -155,9 +155,9 @@ struct swap_extent {
  /*
   * Max bad pages in the new format..
   */

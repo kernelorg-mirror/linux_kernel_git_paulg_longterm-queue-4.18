@@ -1,4 +1,4 @@
-From 39df730b09774bd860e39ea208a48d15078236cb Mon Sep 17 00:00:00 2001
+From 236572d6ffa09bdd2e56ee23cc18f9bee26d135e Mon Sep 17 00:00:00 2001
 From: Changbin Du <changbin.du@gmail.com>
 Date: Sat, 16 Mar 2019 16:05:42 +0800
 Subject: [PATCH] perf list: Don't forget to drop the reference to the
@@ -32,12 +32,13 @@ Cc: Steven Rostedt (VMware) <rostedt@goodmis.org>
 Fixes: 89896051f8da ("perf tools: Do not put a variable sized type not at the end of a struct")
 Link: http://lkml.kernel.org/r/20190316080556.3075-3-changbin.du@gmail.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.c
-index 4dcc01b2532c..2e9035c4c252 100644
+index ad7311e84bab..e78e044784c6 100644
 --- a/tools/perf/util/parse-events.c
 +++ b/tools/perf/util/parse-events.c
-@@ -2271,6 +2271,7 @@ static bool is_event_supported(u8 type, unsigned config)
+@@ -2263,6 +2263,7 @@ static bool is_event_supported(u8 type, unsigned config)
  		perf_evsel__delete(evsel);
  	}
  

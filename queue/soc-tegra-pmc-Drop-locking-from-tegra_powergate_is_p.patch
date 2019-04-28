@@ -1,4 +1,4 @@
-From b6e1fd17a38bd1d97c11d69fd3207b3ef9bfa4b3 Mon Sep 17 00:00:00 2001
+From 414b0924eac3f95e13fcf1c285a0a47d1b82518c Mon Sep 17 00:00:00 2001
 From: Dmitry Osipenko <digetx@gmail.com>
 Date: Sun, 21 Oct 2018 21:36:14 +0300
 Subject: [PATCH] soc/tegra: pmc: Drop locking from
@@ -33,12 +33,13 @@ Hardware name: NVIDIA Tegra SoC (Flattened Device Tree)
 Signed-off-by: Dmitry Osipenko <digetx@gmail.com>
 Acked-by: Jon Hunter <jonathanh@nvidia.com>
 Signed-off-by: Thierry Reding <treding@nvidia.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/soc/tegra/pmc.c b/drivers/soc/tegra/pmc.c
-index 22c28a4ace4d..bb76aec4bafe 100644
+index ed71a4c9c8b2..4b452f36f054 100644
 --- a/drivers/soc/tegra/pmc.c
 +++ b/drivers/soc/tegra/pmc.c
-@@ -579,16 +579,10 @@ EXPORT_SYMBOL(tegra_powergate_power_off);
+@@ -524,16 +524,10 @@ EXPORT_SYMBOL(tegra_powergate_power_off);
   */
  int tegra_powergate_is_powered(unsigned int id)
  {

@@ -1,4 +1,4 @@
-From c7084edc3f6d67750f50d4183134c4fb5712a5c8 Mon Sep 17 00:00:00 2001
+From 8380577db52c0c2cfd0ac6f1f2efa2b65449287a Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Date: Fri, 5 Apr 2019 15:39:26 +0200
 Subject: [PATCH] tty: mark Siemens R3964 line discipline as BROKEN
@@ -25,12 +25,13 @@ It was a case of whack-a-mole, and as you can see, the mole won.
 Reported-by: Jann Horn <jannh@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/Kconfig b/drivers/char/Kconfig
-index 72866a004f07..466ebd84ad17 100644
+index 212f447938ae..c0eda544046c 100644
 --- a/drivers/char/Kconfig
 +++ b/drivers/char/Kconfig
-@@ -348,7 +348,7 @@ config XILINX_HWICAP
+@@ -343,7 +343,7 @@ config XILINX_HWICAP
  
  config R3964
  	tristate "Siemens R3964 line discipline"

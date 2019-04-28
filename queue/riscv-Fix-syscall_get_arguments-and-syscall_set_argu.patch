@@ -1,4 +1,4 @@
-From 6e7d79f63aa727574bd1284708ee0cac57c566c4 Mon Sep 17 00:00:00 2001
+From 91f9c138079baff8ff4434512f66a743527bdc40 Mon Sep 17 00:00:00 2001
 From: "Dmitry V. Levin" <ldv@altlinux.org>
 Date: Fri, 29 Mar 2019 20:12:21 +0300
 Subject: [PATCH] riscv: Fix syscall_get_arguments() and
@@ -27,6 +27,7 @@ Cc: stable@vger.kernel.org # v4.15+
 Acked-by: Palmer Dabbelt <palmer@sifive.com>
 Signed-off-by: Dmitry V. Levin <ldv@altlinux.org>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/riscv/include/asm/syscall.h b/arch/riscv/include/asm/syscall.h
 index 8d25f8904c00..1dcde0fda435 100644

@@ -1,4 +1,4 @@
-From 9b39b013037fbfa8d4b999345d9e904d8a336fc2 Mon Sep 17 00:00:00 2001
+From 850a7e98fe273ebe0ec74ce58cf827c389e73a91 Mon Sep 17 00:00:00 2001
 From: Dave Airlie <airlied@redhat.com>
 Date: Fri, 5 Apr 2019 13:17:13 +1000
 Subject: [PATCH] drm/udl: add a release method and delay modeset teardown
@@ -17,12 +17,13 @@ Cc: stable@vger.kernel.org
 Reviewed-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Signed-off-by: Dave Airlie <airlied@redhat.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190405031715.5959-2-airlied@gmail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/udl/udl_drv.c b/drivers/gpu/drm/udl/udl_drv.c
-index 22cd2d13e272..ff47f890e6ad 100644
+index 9ef515df724b..54e767bd5ddb 100644
 --- a/drivers/gpu/drm/udl/udl_drv.c
 +++ b/drivers/gpu/drm/udl/udl_drv.c
-@@ -52,6 +52,7 @@ static struct drm_driver driver = {
+@@ -51,6 +51,7 @@ static struct drm_driver driver = {
  	.driver_features = DRIVER_MODESET | DRIVER_GEM | DRIVER_PRIME,
  	.load = udl_driver_load,
  	.unload = udl_driver_unload,
@@ -31,10 +32,10 @@ index 22cd2d13e272..ff47f890e6ad 100644
  	/* gem hooks */
  	.gem_free_object_unlocked = udl_gem_free_object,
 diff --git a/drivers/gpu/drm/udl/udl_drv.h b/drivers/gpu/drm/udl/udl_drv.h
-index e9e9b1ff678e..4ae67d882eae 100644
+index 7588a9eb0ee0..9796b143d61a 100644
 --- a/drivers/gpu/drm/udl/udl_drv.h
 +++ b/drivers/gpu/drm/udl/udl_drv.h
-@@ -104,6 +104,7 @@ void udl_urb_completion(struct urb *urb);
+@@ -103,6 +103,7 @@ void udl_urb_completion(struct urb *urb);
  
  int udl_driver_load(struct drm_device *dev, unsigned long flags);
  void udl_driver_unload(struct drm_device *dev);
@@ -43,10 +44,10 @@ index e9e9b1ff678e..4ae67d882eae 100644
  int udl_fbdev_init(struct drm_device *dev);
  void udl_fbdev_cleanup(struct drm_device *dev);
 diff --git a/drivers/gpu/drm/udl/udl_main.c b/drivers/gpu/drm/udl/udl_main.c
-index 9086d0d1b880..1f8ef34ade24 100644
+index 632078de59ac..9844ef23d2d7 100644
 --- a/drivers/gpu/drm/udl/udl_main.c
 +++ b/drivers/gpu/drm/udl/udl_main.c
-@@ -379,6 +379,12 @@ void udl_driver_unload(struct drm_device *dev)
+@@ -380,6 +380,12 @@ void udl_driver_unload(struct drm_device *dev)
  		udl_free_urb_list(dev);
  
  	udl_fbdev_cleanup(dev);

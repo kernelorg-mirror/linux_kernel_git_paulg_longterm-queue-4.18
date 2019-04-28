@@ -1,4 +1,4 @@
-From 8c83f2df9c6578ea4c5b940d8238ad8a41b87e9e Mon Sep 17 00:00:00 2001
+From d160d44ea99de6918b57b31decf6fb69527cb82e Mon Sep 17 00:00:00 2001
 From: Stephen Suryaputra <ssuryaextr@gmail.com>
 Date: Mon, 1 Apr 2019 09:17:32 -0400
 Subject: [PATCH] vrf: check accept_source_route on the original netdevice
@@ -16,12 +16,13 @@ v2->v3:
 Signed-off-by: Stephen Suryaputra <ssuryaextr@gmail.com>
 Reviewed-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/ip.h b/include/net/ip.h
-index be3cad9c2e4c..583526aad1d0 100644
+index 723015a2a056..b9ba49f03d60 100644
 --- a/include/net/ip.h
 +++ b/include/net/ip.h
-@@ -677,7 +677,7 @@ int ip_options_get_from_user(struct net *net, struct ip_options_rcu **optp,
+@@ -625,7 +625,7 @@ int ip_options_get_from_user(struct net *net, struct ip_options_rcu **optp,
  			     unsigned char __user *data, int optlen);
  void ip_options_undo(struct ip_options *opt);
  void ip_forward_options(struct sk_buff *skb);
@@ -31,10 +32,10 @@ index be3cad9c2e4c..583526aad1d0 100644
  /*
   *	Functions provided by ip_sockglue.c
 diff --git a/net/ipv4/ip_input.c b/net/ipv4/ip_input.c
-index ecce2dc78f17..1132d6d1796a 100644
+index 522955bbf218..744aeb60916d 100644
 --- a/net/ipv4/ip_input.c
 +++ b/net/ipv4/ip_input.c
-@@ -257,11 +257,10 @@ int ip_local_deliver(struct sk_buff *skb)
+@@ -258,11 +258,10 @@ int ip_local_deliver(struct sk_buff *skb)
  		       ip_local_deliver_finish);
  }
  
@@ -47,7 +48,7 @@ index ecce2dc78f17..1132d6d1796a 100644
  
  	/* It looks as overkill, because not all
  	   IP options require packet mangling.
-@@ -297,7 +296,7 @@ static inline bool ip_rcv_options(struct sk_buff *skb)
+@@ -298,7 +297,7 @@ static inline bool ip_rcv_options(struct sk_buff *skb)
  			}
  		}
  
@@ -56,7 +57,7 @@ index ecce2dc78f17..1132d6d1796a 100644
  			goto drop;
  	}
  
-@@ -353,7 +352,7 @@ static int ip_rcv_finish_core(struct net *net, struct sock *sk,
+@@ -361,7 +360,7 @@ static int ip_rcv_finish(struct net *net, struct sock *sk, struct sk_buff *skb)
  	}
  #endif
  

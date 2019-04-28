@@ -1,4 +1,4 @@
-From 80acbed9f8fca1db3fbe915540b756f048aa0fd7 Mon Sep 17 00:00:00 2001
+From fc7f46fbf347deb257bc534f9fdcb6257aa8fcd4 Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@nokia.com>
 Date: Thu, 14 Mar 2019 21:43:19 +0200
 Subject: [PATCH] net: stmmac: don't set own bit too early for jumbo frames
@@ -20,9 +20,10 @@ Fixes: 487e2e22ab79 ("net: stmmac: Set OWN bit for jumbo frames")
 Signed-off-by: Aaro Koskinen <aaro.koskinen@nokia.com>
 Acked-by: Jose Abreu <joabreu@synopsys.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/ring_mode.c b/drivers/net/ethernet/stmicro/stmmac/ring_mode.c
-index d8c5bc412219..bc83ced94e1b 100644
+index c0c75c111abb..afed0f0f4027 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/ring_mode.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/ring_mode.c
 @@ -59,7 +59,7 @@ static int jumbo_frm(void *p, struct sk_buff *skb, int csum)
@@ -44,10 +45,10 @@ index d8c5bc412219..bc83ced94e1b 100644
  
  	tx_q->cur_tx = entry;
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 97c5e1aad88f..6a2e1031a62a 100644
+index 34ed25ab64d1..dd844c23ccc6 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -3216,14 +3216,16 @@ static netdev_tx_t stmmac_xmit(struct sk_buff *skb, struct net_device *dev)
+@@ -3176,14 +3176,16 @@ static netdev_tx_t stmmac_xmit(struct sk_buff *skb, struct net_device *dev)
  		stmmac_prepare_tx_desc(priv, first, 1, nopaged_len,
  				csum_insertion, priv->mode, 1, last_segment,
  				skb->len);

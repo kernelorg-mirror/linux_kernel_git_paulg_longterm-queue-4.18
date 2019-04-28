@@ -1,4 +1,4 @@
-From c8ba5b91a04e3e2643e48501c114108802f21cda Mon Sep 17 00:00:00 2001
+From 09c79047e82b9e8da748aea96ee1b48d9106d440 Mon Sep 17 00:00:00 2001
 From: Jakub Kicinski <jakub.kicinski@netronome.com>
 Date: Wed, 27 Mar 2019 11:38:38 -0700
 Subject: [PATCH] nfp: validate the return code from dev_queue_xmit()
@@ -14,12 +14,13 @@ Signed-off-by: Jakub Kicinski <jakub.kicinski@netronome.com>
 Reviewed-by: John Hurley <john.hurley@netronome.com>
 Reviewed-by: Simon Horman <simon.horman@netronome.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/netronome/nfp/nfp_net_repr.c b/drivers/net/ethernet/netronome/nfp/nfp_net_repr.c
-index d2c803bb4e56..7b46fce2e81e 100644
+index d7b712f6362f..9a066307ddcf 100644
 --- a/drivers/net/ethernet/netronome/nfp/nfp_net_repr.c
 +++ b/drivers/net/ethernet/netronome/nfp/nfp_net_repr.c
-@@ -195,7 +195,7 @@ static netdev_tx_t nfp_repr_xmit(struct sk_buff *skb, struct net_device *netdev)
+@@ -225,7 +225,7 @@ static netdev_tx_t nfp_repr_xmit(struct sk_buff *skb, struct net_device *netdev)
  	ret = dev_queue_xmit(skb);
  	nfp_repr_inc_tx_stats(netdev, len, ret);
  

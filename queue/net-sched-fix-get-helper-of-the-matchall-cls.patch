@@ -1,4 +1,4 @@
-From 0db6f8befc32c68bb13d7ffbb2e563c79e913e13 Mon Sep 17 00:00:00 2001
+From e8746313419c3376d216916be2d3c44581203a28 Mon Sep 17 00:00:00 2001
 From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 Date: Thu, 28 Mar 2019 10:35:06 +0100
 Subject: [PATCH] net/sched: fix ->get helper of the matchall cls
@@ -31,12 +31,13 @@ CC: Jiri Pirko <jiri@mellanox.com>
 Fixes: fd62d9f5c575 ("net/sched: matchall: Fix configuration race")
 Signed-off-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/sched/cls_matchall.c b/net/sched/cls_matchall.c
-index 459921bd3d87..a13bc351a414 100644
+index 7ad65daf66a4..d932412a7462 100644
 --- a/net/sched/cls_matchall.c
 +++ b/net/sched/cls_matchall.c
-@@ -130,6 +130,11 @@ static void mall_destroy(struct tcf_proto *tp, bool rtnl_held,
+@@ -124,6 +124,11 @@ static void mall_destroy(struct tcf_proto *tp, struct netlink_ext_ack *extack)
  
  static void *mall_get(struct tcf_proto *tp, u32 handle)
  {

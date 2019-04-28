@@ -1,4 +1,4 @@
-From 272e5326c7837697882ce3162029ba893059b616 Mon Sep 17 00:00:00 2001
+From b2887eea8514daa4bde0d7f32a7fe989ec9d1671 Mon Sep 17 00:00:00 2001
 From: Anand Jain <anand.jain@oracle.com>
 Date: Tue, 2 Apr 2019 18:07:40 +0800
 Subject: [PATCH] btrfs: prop: fix vanished compression property after failed
@@ -27,6 +27,7 @@ Reviewed-by: Nikolay Borisov <nborisov@suse.com>
 Signed-off-by: Anand Jain <anand.jain@oracle.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/props.c b/fs/btrfs/props.c
 index fd19f3078566..61d22a56c0ba 100644

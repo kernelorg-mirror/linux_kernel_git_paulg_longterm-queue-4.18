@@ -1,4 +1,4 @@
-From 487e2e22ab7968f2c0c82f37b5ca5883efd1a354 Mon Sep 17 00:00:00 2001
+From ed321475cb4b8553bbcc203ac1642749f253b6d4 Mon Sep 17 00:00:00 2001
 From: Thor Thayer <thor.thayer@linux.intel.com>
 Date: Mon, 22 Oct 2018 17:22:26 -0500
 Subject: [PATCH] net: stmmac: Set OWN bit for jumbo frames
@@ -54,9 +54,10 @@ the packet is sent.
 
 Signed-off-by: Thor Thayer <thor.thayer@linux.intel.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/ring_mode.c b/drivers/net/ethernet/stmicro/stmmac/ring_mode.c
-index a7ffc73fffe8..abc3f85270cd 100644
+index afed0f0f4027..c0c75c111abb 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/ring_mode.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/ring_mode.c
 @@ -59,7 +59,7 @@ static int jumbo_frm(void *p, struct sk_buff *skb, int csum)

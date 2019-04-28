@@ -1,4 +1,4 @@
-From f97a8991d3b998e518f56794d879f645964de649 Mon Sep 17 00:00:00 2001
+From 4d436ca539a3fbd18b8c86382f95deb4a2b8b196 Mon Sep 17 00:00:00 2001
 From: Changbin Du <changbin.du@gmail.com>
 Date: Sat, 16 Mar 2019 16:05:55 +0800
 Subject: [PATCH] perf tests: Fix memory leak by expr__find_other() in
@@ -34,6 +34,7 @@ Cc: Steven Rostedt (VMware) <rostedt@goodmis.org>
 Fixes: 075167363f8b ("perf tools: Add a simple expression parser for JSON")
 Link: http://lkml.kernel.org/r/20190316080556.3075-16-changbin.du@gmail.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/tests/expr.c b/tools/perf/tests/expr.c
 index 01f0706995a9..9acc1e80b936 100644

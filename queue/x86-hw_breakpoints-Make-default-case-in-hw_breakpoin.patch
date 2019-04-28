@@ -1,4 +1,4 @@
-From e898e69d6b9475bf123f99b3c5d1a67bb7cb2361 Mon Sep 17 00:00:00 2001
+From f750eabe4a0cace189dc4bdd96af8c2d6fe5372c Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Thu, 7 Mar 2019 14:27:56 -0700
 Subject: [PATCH] x86/hw_breakpoints: Make default case in
@@ -26,12 +26,13 @@ Cc: "H. Peter Anvin" <hpa@zytor.com>
 Cc: clang-built-linux@googlegroups.com
 Link: https://github.com/ClangBuiltLinux/linux/issues/392
 Link: https://lkml.kernel.org/r/20190307212756.4648-1-natechancellor@gmail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/hw_breakpoint.c b/arch/x86/kernel/hw_breakpoint.c
-index ff9bfd40429e..d73083021002 100644
+index 8771766d46b6..9954a604a822 100644
 --- a/arch/x86/kernel/hw_breakpoint.c
 +++ b/arch/x86/kernel/hw_breakpoint.c
-@@ -354,6 +354,7 @@ int hw_breakpoint_arch_parse(struct perf_event *bp,
+@@ -352,6 +352,7 @@ int arch_validate_hwbkpt_settings(struct perf_event *bp)
  #endif
  	default:
  		WARN_ON_ONCE(1);

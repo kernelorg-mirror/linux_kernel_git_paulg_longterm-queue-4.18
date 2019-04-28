@@ -1,4 +1,4 @@
-From e80579f873f0e7066a232328b43baebcf30748ec Mon Sep 17 00:00:00 2001
+From fd3dc810b2ac1caa0b5f91927a1ca120a47b05c1 Mon Sep 17 00:00:00 2001
 From: Steffen Klassert <steffen.klassert@secunet.com>
 Date: Tue, 2 Apr 2019 08:16:03 +0200
 Subject: [PATCH] net-gro: Fix GRO flush when receiving a GSO packet.
@@ -19,6 +19,7 @@ flag and to not merge in that case.
 Fixes: d61d072e87c8e ("net-gro: avoid reorders")
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
 index 67ba591ad9a6..999d97d7e54d 100644

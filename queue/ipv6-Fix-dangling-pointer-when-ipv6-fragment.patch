@@ -1,4 +1,4 @@
-From ef0efcd3bd3fd0589732b67fb586ffd3c8705806 Mon Sep 17 00:00:00 2001
+From ede600190a786c6b88431cd7a07da9d9271a4fff Mon Sep 17 00:00:00 2001
 From: Junwei Hu <hujunwei4@huawei.com>
 Date: Tue, 2 Apr 2019 19:38:04 +0800
 Subject: [PATCH] ipv6: Fix dangling pointer when ipv6 fragment
@@ -23,12 +23,13 @@ Reported-by: syzbot+e8ce541d095e486074fc@syzkaller.appspotmail.com
 Reviewed-by: Zhiqiang Liu <liuzhiqiang26@huawei.com>
 Acked-by: Martin KaFai Lau <kafai@fb.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index edbd12067170..e51f3c648b09 100644
+index 94d4369f6896..559df1991283 100644
 --- a/net/ipv6/ip6_output.c
 +++ b/net/ipv6/ip6_output.c
-@@ -601,7 +601,7 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+@@ -586,7 +586,7 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
  				inet6_sk(skb->sk) : NULL;
  	struct ipv6hdr *tmp_hdr;
  	struct frag_hdr *fh;
@@ -37,7 +38,7 @@ index edbd12067170..e51f3c648b09 100644
  	int hroom, troom;
  	__be32 frag_id;
  	int ptr, offset = 0, err = 0;
-@@ -612,6 +612,7 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+@@ -597,6 +597,7 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
  		goto fail;
  	hlen = err;
  	nexthdr = *prevhdr;
@@ -45,7 +46,7 @@ index edbd12067170..e51f3c648b09 100644
  
  	mtu = ip6_skb_dst_mtu(skb);
  
-@@ -646,6 +647,7 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+@@ -631,6 +632,7 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
  	    (err = skb_checksum_help(skb)))
  		goto fail;
  

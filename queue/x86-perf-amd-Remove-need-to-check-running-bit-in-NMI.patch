@@ -1,4 +1,4 @@
-From 3966c3feca3fd10b2935caa0b4a08c7dd59469e5 Mon Sep 17 00:00:00 2001
+From 644704aaef9706b9d275b6c9d2807a03fc6bbdd6 Mon Sep 17 00:00:00 2001
 From: "Lendacky, Thomas" <Thomas.Lendacky@amd.com>
 Date: Tue, 2 Apr 2019 15:21:18 +0000
 Subject: [PATCH] x86/perf/amd: Remove need to check "running" bit in NMI
@@ -41,9 +41,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Vince Weaver <vincent.weaver@maine.edu>
 Link: https://lkml.kernel.org/r/Message-ID:
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
-index 34c191453ce3..0ecfac84ba91 100644
+index 9ceab2a8869d..3e5dd85b019a 100644
 --- a/arch/x86/events/amd/core.c
 +++ b/arch/x86/events/amd/core.c
 @@ -4,8 +4,8 @@
@@ -90,10 +91,10 @@ index 34c191453ce3..0ecfac84ba91 100644
  	.schedule_events	= x86_schedule_events,
  	.eventsel		= MSR_K7_EVNTSEL0,
 diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
-index e2b1447192a8..81911e11a15d 100644
+index a41554350893..c9625bff4328 100644
 --- a/arch/x86/events/core.c
 +++ b/arch/x86/events/core.c
-@@ -1349,8 +1349,9 @@ void x86_pmu_stop(struct perf_event *event, int flags)
+@@ -1328,8 +1328,9 @@ void x86_pmu_stop(struct perf_event *event, int flags)
  	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
  	struct hw_perf_event *hwc = &event->hw;
  
@@ -104,7 +105,7 @@ index e2b1447192a8..81911e11a15d 100644
  		cpuc->events[hwc->idx] = NULL;
  		WARN_ON_ONCE(hwc->state & PERF_HES_STOPPED);
  		hwc->state |= PERF_HES_STOPPED;
-@@ -1447,16 +1448,8 @@ int x86_pmu_handle_irq(struct pt_regs *regs)
+@@ -1426,16 +1427,8 @@ int x86_pmu_handle_irq(struct pt_regs *regs)
  	apic_write(APIC_LVTPC, APIC_DM_NMI);
  
  	for (idx = 0; idx < x86_pmu.num_counters; idx++) {

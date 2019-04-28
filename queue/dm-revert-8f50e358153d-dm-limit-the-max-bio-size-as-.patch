@@ -1,4 +1,4 @@
-From 75ae193626de3238ca5fb895868ec91c94e63b1b Mon Sep 17 00:00:00 2001
+From 846d5716a5d385a39c07cb4672640fcf180c0c3d Mon Sep 17 00:00:00 2001
 From: Mikulas Patocka <mpatocka@redhat.com>
 Date: Thu, 21 Mar 2019 16:46:12 -0400
 Subject: [PATCH] dm: revert 8f50e358153d ("dm: limit the max bio size as
@@ -25,12 +25,13 @@ Fixes: 8f50e358153d ("dm: limit the max bio size as BIO_MAX_PAGES * PAGE_SIZE")
 Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Acked-by: Ming Lei <ming.lei@redhat.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm.c b/drivers/md/dm.c
-index 68d24056d0b1..89b04169658d 100644
+index e9c4ad69bb57..d319d8febbc9 100644
 --- a/drivers/md/dm.c
 +++ b/drivers/md/dm.c
-@@ -1042,15 +1042,7 @@ int dm_set_target_max_io_len(struct dm_target *ti, sector_t len)
+@@ -1005,15 +1005,7 @@ int dm_set_target_max_io_len(struct dm_target *ti, sector_t len)
  		return -EINVAL;
  	}
  

@@ -1,4 +1,4 @@
-From ad582f1fabe21e0e36744eb163fbe52d96ca2b25 Mon Sep 17 00:00:00 2001
+From 8dc17cd4277a295dc6ac089714ffee68ed245501 Mon Sep 17 00:00:00 2001
 From: "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>
 Date: Fri, 5 Apr 2019 18:39:10 -0700
 Subject: [PATCH] mm/huge_memory.c: fix modifying of page protection by
@@ -29,6 +29,7 @@ Cc: Dan Williams <dan.j.williams@intel.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/huge_memory.c b/mm/huge_memory.c
 index 9a72188fddda..517f925e9423 100644

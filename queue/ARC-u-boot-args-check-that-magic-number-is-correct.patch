@@ -1,4 +1,4 @@
-From 55897bd97522d34eb0a7b4bff7a6de81abe9c4b4 Mon Sep 17 00:00:00 2001
+From 2c88c25f10e4c479fd6ad619bca6a35d75c37ae9 Mon Sep 17 00:00:00 2001
 From: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>
 Date: Mon, 25 Feb 2019 20:16:01 +0300
 Subject: [PATCH] ARC: u-boot args: check that magic number is correct
@@ -22,6 +22,7 @@ backward-compatibility issues.
 
 Signed-off-by: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>
 Signed-off-by: Vineet Gupta <vgupta@synopsys.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arc/kernel/head.S b/arch/arc/kernel/head.S
 index 1f945d0f40da..208bf2c9e7b0 100644

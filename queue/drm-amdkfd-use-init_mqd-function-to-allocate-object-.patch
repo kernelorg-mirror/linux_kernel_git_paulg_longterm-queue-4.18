@@ -1,4 +1,4 @@
-From cac734c2dbd2514f14c8c6a17caba1990d83bf1d Mon Sep 17 00:00:00 2001
+From fceef11d16add43ad5704421504dee2fe6b8e152 Mon Sep 17 00:00:00 2001
 From: Kevin Wang <kevin1.wang@amd.com>
 Date: Fri, 22 Feb 2019 12:36:49 +0800
 Subject: [PATCH] drm/amdkfd: use init_mqd function to allocate object for
@@ -43,12 +43,13 @@ eg: (s3 suspend test)
 Signed-off-by: Kevin Wang <kevin1.wang@amd.com>
 Reviewed-by: Oak Zeng <Oak.Zeng@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_cik.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_cik.c
-index 47243165a082..ae90a99909ef 100644
+index 06eaa218eba6..c95c4ec237e4 100644
 --- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_cik.c
 +++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_cik.c
-@@ -323,57 +323,7 @@ static int init_mqd_hiq(struct mqd_manager *mm, void **mqd,
+@@ -296,57 +296,7 @@ static int init_mqd_hiq(struct mqd_manager *mm, void **mqd,
  		struct kfd_mem_obj **mqd_mem_obj, uint64_t *gart_addr,
  		struct queue_properties *q)
  {

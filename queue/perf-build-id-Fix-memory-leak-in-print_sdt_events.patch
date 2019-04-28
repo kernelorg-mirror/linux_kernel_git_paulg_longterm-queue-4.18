@@ -1,4 +1,4 @@
-From 8bde8516893da5a5fdf06121f74d11b52ab92df5 Mon Sep 17 00:00:00 2001
+From 344992e45705ec9815bf2d9c458947e8b819572f Mon Sep 17 00:00:00 2001
 From: Changbin Du <changbin.du@gmail.com>
 Date: Sat, 16 Mar 2019 16:05:46 +0800
 Subject: [PATCH] perf build-id: Fix memory leak in print_sdt_events()
@@ -30,12 +30,13 @@ Cc: Steven Rostedt (VMware) <rostedt@goodmis.org>
 Fixes: 40218daea1db ("perf list: Show SDT and pre-cached events")
 Link: http://lkml.kernel.org/r/20190316080556.3075-7-changbin.du@gmail.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/build-id.c b/tools/perf/util/build-id.c
-index bff0d17920ed..0c5517a8d0b7 100644
+index 04b1d53e4bf9..1d352621bd48 100644
 --- a/tools/perf/util/build-id.c
 +++ b/tools/perf/util/build-id.c
-@@ -185,6 +185,7 @@ char *build_id_cache__linkname(const char *sbuild_id, char *bf, size_t size)
+@@ -183,6 +183,7 @@ char *build_id_cache__linkname(const char *sbuild_id, char *bf, size_t size)
  	return bf;
  }
  
@@ -44,10 +45,10 @@ index bff0d17920ed..0c5517a8d0b7 100644
  {
  	char *linkname;
 diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.c
-index 2e9035c4c252..5ef4939408f2 100644
+index e78e044784c6..37d686e4ee0e 100644
 --- a/tools/perf/util/parse-events.c
 +++ b/tools/perf/util/parse-events.c
-@@ -2342,6 +2342,7 @@ void print_sdt_events(const char *subsys_glob, const char *event_glob,
+@@ -2334,6 +2334,7 @@ void print_sdt_events(const char *subsys_glob, const char *event_glob,
  				printf("  %-50s [%s]\n", buf, "SDT event");
  				free(buf);
  			}

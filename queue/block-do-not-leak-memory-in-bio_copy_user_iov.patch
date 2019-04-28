@@ -1,4 +1,4 @@
-From a3761c3c91209b58b6f33bf69dd8bb8ec0c9d925 Mon Sep 17 00:00:00 2001
+From 449a75b6046d1ec94a6fa16e5d65f2f99f789071 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?J=C3=A9r=C3=B4me=20Glisse?= <jglisse@redhat.com>
 Date: Wed, 10 Apr 2019 16:27:51 -0400
 Subject: [PATCH] block: do not leak memory in bio_copy_user_iov()
@@ -17,12 +17,13 @@ Cc: stable@vger.kernel.org
 Reviewed-by: Chaitanya Kulkarni <chaitanya.kulkarni@wdc.com>
 Signed-off-by: Jérôme Glisse <jglisse@redhat.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/bio.c b/block/bio.c
-index b64cedc7f87c..716510ecd7ff 100644
+index 5ad106e765fc..3e8d47963902 100644
 --- a/block/bio.c
 +++ b/block/bio.c
-@@ -1298,8 +1298,11 @@ struct bio *bio_copy_user_iov(struct request_queue *q,
+@@ -1314,8 +1314,11 @@ struct bio *bio_copy_user_iov(struct request_queue *q,
  			}
  		}
  

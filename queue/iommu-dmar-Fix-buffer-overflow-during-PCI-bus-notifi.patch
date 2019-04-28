@@ -1,4 +1,4 @@
-From cffaaf0c816238c45cd2d06913476c83eb50f682 Mon Sep 17 00:00:00 2001
+From 278cd5224fe3adf497c17b811ff4b6d3bdb0e523 Mon Sep 17 00:00:00 2001
 From: Julia Cartwright <julia@ni.com>
 Date: Wed, 20 Feb 2019 16:46:31 +0000
 Subject: [PATCH] iommu/dmar: Fix buffer overflow during PCI bus notification
@@ -64,9 +64,10 @@ or can lead to overflow of slab-allocated data.
 Fixes: 57384592c433 ("iommu/vt-d: Store bus information in RMRR PCI device path")
 Signed-off-by: Julia Cartwright <julia@ni.com>
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/dmar.c b/drivers/iommu/dmar.c
-index dc9f14811e0f..58dc70bffd5b 100644
+index d9c748b6f9e4..7f9824b0609e 100644
 --- a/drivers/iommu/dmar.c
 +++ b/drivers/iommu/dmar.c
 @@ -144,7 +144,7 @@ dmar_alloc_pci_notify_info(struct pci_dev *dev, unsigned long event)

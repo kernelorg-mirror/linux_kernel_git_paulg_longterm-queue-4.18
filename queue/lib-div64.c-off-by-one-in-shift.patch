@@ -1,4 +1,4 @@
-From cdc94a37493135e355dfc0b0e086d84e3eadb50d Mon Sep 17 00:00:00 2001
+From 0a0801740ecdd43f26a2495fb3b7523fb527b01f Mon Sep 17 00:00:00 2001
 From: Stanislaw Gruszka <sgruszka@redhat.com>
 Date: Thu, 7 Mar 2019 16:28:18 -0800
 Subject: [PATCH] lib/div64.c: off by one in shift
@@ -20,6 +20,7 @@ Tested-by: Siarhei Volkau <lis8215@gmail.com>
 Acked-by: Oleg Nesterov <oleg@redhat.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/div64.c b/lib/div64.c
 index 01c8602bb6ff..ee146bb4c558 100644

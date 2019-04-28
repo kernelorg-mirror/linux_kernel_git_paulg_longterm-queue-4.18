@@ -1,4 +1,4 @@
-From 587443e7773e150ae29e643ee8f41a1eed226565 Mon Sep 17 00:00:00 2001
+From f97858c18505f0cd513a95f9bae97cb6a0689f57 Mon Sep 17 00:00:00 2001
 From: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Date: Wed, 6 Mar 2019 19:17:56 +0200
 Subject: [PATCH] IB/mlx4: Fix race condition between catas error reset and
@@ -15,9 +15,10 @@ Fixes: a0c64a17aba8 ("mlx4: Add alias_guid mechanism")
 Signed-off-by: Jack Morgenstein <jackm@dev.mellanox.co.il>
 Signed-off-by: Leon Romanovsky <leonro@mellanox.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/mlx4/alias_GUID.c b/drivers/infiniband/hw/mlx4/alias_GUID.c
-index 782499abcd98..2a0b59a4b6eb 100644
+index 155b4dfc0ae8..baab9afa9174 100644
 --- a/drivers/infiniband/hw/mlx4/alias_GUID.c
 +++ b/drivers/infiniband/hw/mlx4/alias_GUID.c
 @@ -804,8 +804,8 @@ void mlx4_ib_destroy_alias_guid_service(struct mlx4_ib_dev *dev)

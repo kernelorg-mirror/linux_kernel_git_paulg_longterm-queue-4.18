@@ -1,4 +1,4 @@
-From c93a49bbb53ea5bfee77e4be433e35791e2a2944 Mon Sep 17 00:00:00 2001
+From 849212ee59c7644e21dcf3822386c5efbe23b55d Mon Sep 17 00:00:00 2001
 From: Matthew Garrett <matthewgarrett@google.com>
 Date: Wed, 10 Oct 2018 01:30:07 -0700
 Subject: [PATCH] thermal/int340x_thermal: fix mode setting
@@ -12,6 +12,7 @@ restriction.
 
 Signed-off-by: Matthew Garrett <mjg59@google.com>
 Signed-off-by: Zhang Rui <rui.zhang@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thermal/int340x_thermal/int3400_thermal.c b/drivers/thermal/int340x_thermal/int3400_thermal.c
 index 51c9097eaf7a..e9d58de8b5da 100644

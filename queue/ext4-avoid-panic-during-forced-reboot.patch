@@ -1,4 +1,4 @@
-From 1dc1097ff60e4105216da7cd0aa99032b039a994 Mon Sep 17 00:00:00 2001
+From 2cc358df1ca105e007182c9bb1ab8d71d94bcdb7 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 14 Mar 2019 23:46:05 -0400
 Subject: [PATCH] ext4: avoid panic during forced reboot
@@ -17,12 +17,13 @@ reboot(2).
 
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 6e4cac646345..1a5729d8f9ec 100644
+index bed80e73015a..ddc91bc1fef1 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
-@@ -430,6 +430,12 @@ static void ext4_journal_commit_callback(journal_t *journal, transaction_t *txn)
+@@ -411,6 +411,12 @@ static void ext4_journal_commit_callback(journal_t *journal, transaction_t *txn)
  	spin_unlock(&sbi->s_md_lock);
  }
  
@@ -35,7 +36,7 @@ index 6e4cac646345..1a5729d8f9ec 100644
  /* Deal with the reporting of failure conditions on a filesystem such as
   * inconsistencies detected or read IO failures.
   *
-@@ -460,7 +466,12 @@ static void ext4_handle_error(struct super_block *sb)
+@@ -441,7 +447,12 @@ static void ext4_handle_error(struct super_block *sb)
  		if (journal)
  			jbd2_journal_abort(journal, -EIO);
  	}
@@ -49,7 +50,7 @@ index 6e4cac646345..1a5729d8f9ec 100644
  		ext4_msg(sb, KERN_CRIT, "Remounting filesystem read-only");
  		/*
  		 * Make sure updated value of ->s_mount_flags will be visible
-@@ -468,8 +479,7 @@ static void ext4_handle_error(struct super_block *sb)
+@@ -449,8 +460,7 @@ static void ext4_handle_error(struct super_block *sb)
  		 */
  		smp_wmb();
  		sb->s_flags |= SB_RDONLY;

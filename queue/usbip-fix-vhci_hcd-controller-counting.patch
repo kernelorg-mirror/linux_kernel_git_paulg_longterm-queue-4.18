@@ -1,4 +1,4 @@
-From e0a2e73e501c77037c8756137e87b12c7c3c9793 Mon Sep 17 00:00:00 2001
+From be159fb6828df60ad65b817817a1a159d6abdd51 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>
 Date: Thu, 20 Sep 2018 13:29:42 -0700
 Subject: [PATCH] usbip: fix vhci_hcd controller counting
@@ -38,6 +38,7 @@ Signed-off-by: Maciej Żenczykowski <zenczykowski@gmail.com>
 Acked-by: Shuah Khan (Samsung OSG) <shuah@kernel.org>
 Tested-by: Jonathan Dieter <jdieter@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/usb/usbip/libsrc/vhci_driver.c b/tools/usb/usbip/libsrc/vhci_driver.c
 index 4204359c9fee..8159fd98680b 100644

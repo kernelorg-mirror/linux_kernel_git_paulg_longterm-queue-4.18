@@ -1,4 +1,4 @@
-From 534c89c22e26b183d838294f0937ee092c82ad3a Mon Sep 17 00:00:00 2001
+From 8b529717b1cef8158cf7bf4b05fc73da3aea6bfd Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Thu, 14 Mar 2019 00:46:51 -0500
 Subject: [PATCH] x86/hyperv: Prevent potential NULL pointer dereference
@@ -24,12 +24,13 @@ Cc: Borislav Petkov <bp@alien8.de>
 Cc: "H. Peter Anvin" <hpa@zytor.com>
 Cc: linux-hyperv@vger.kernel.org
 Link: https://lkml.kernel.org/r/20190314054651.1315-1-kjlu@umn.edu
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/hyperv/hv_init.c b/arch/x86/hyperv/hv_init.c
-index 6461a16b4559..e4ba467a9fc6 100644
+index 70360b32d8c5..40578d6196ce 100644
 --- a/arch/x86/hyperv/hv_init.c
 +++ b/arch/x86/hyperv/hv_init.c
-@@ -103,9 +103,13 @@ static int hv_cpu_init(unsigned int cpu)
+@@ -101,9 +101,13 @@ static int hv_cpu_init(unsigned int cpu)
  	u64 msr_vp_index;
  	struct hv_vp_assist_page **hvp = &hv_vp_assist_page[smp_processor_id()];
  	void **input_arg;

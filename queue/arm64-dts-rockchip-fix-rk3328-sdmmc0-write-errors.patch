@@ -1,4 +1,4 @@
-From 09f91381fa5de1d44bc323d8bf345f5d57b3d9b5 Mon Sep 17 00:00:00 2001
+From fe5df31b7b8371f583de2772b42e399af5b9a1e8 Mon Sep 17 00:00:00 2001
 From: Peter Geis <pgwipeout@gmail.com>
 Date: Wed, 13 Mar 2019 19:02:30 +0000
 Subject: [PATCH] arm64: dts: rockchip: fix rk3328 sdmmc0 write errors
@@ -22,12 +22,13 @@ Fixes: 52e02d377a72 ("arm64: dts: rockchip: add core dtsi file for RK3328 SoCs")
 Cc: stable@vger.kernel.org
 Signed-off-by: Peter Geis <pgwipeout@gmail.com>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/boot/dts/rockchip/rk3328.dtsi b/arch/arm64/boot/dts/rockchip/rk3328.dtsi
-index c55a3f1a87ff..dabef1a21649 100644
+index 2c1aa84abeea..dc87177012c0 100644
 --- a/arch/arm64/boot/dts/rockchip/rk3328.dtsi
 +++ b/arch/arm64/boot/dts/rockchip/rk3328.dtsi
-@@ -1445,11 +1445,11 @@
+@@ -1390,11 +1390,11 @@
  
  		sdmmc0 {
  			sdmmc0_clk: sdmmc0-clk {
@@ -41,7 +42,7 @@ index c55a3f1a87ff..dabef1a21649 100644
  			};
  
  			sdmmc0_dectn: sdmmc0-dectn {
-@@ -1461,14 +1461,14 @@
+@@ -1406,14 +1406,14 @@
  			};
  
  			sdmmc0_bus1: sdmmc0-bus1 {

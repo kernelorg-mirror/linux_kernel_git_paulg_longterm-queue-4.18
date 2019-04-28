@@ -1,4 +1,4 @@
-From cb6186aeffda4d27e56066c79e9579e7831541d3 Mon Sep 17 00:00:00 2001
+From 08e0ee13aa642782b723636fa9331e14a8450e4c Mon Sep 17 00:00:00 2001
 From: Changbin Du <changbin.du@gmail.com>
 Date: Sat, 16 Mar 2019 16:05:49 +0800
 Subject: [PATCH] perf hist: Add missing map__put() in error case
@@ -21,12 +21,13 @@ Cc: Steven Rostedt (VMware) <rostedt@goodmis.org>
 Fixes: 9c68ae98c6f7 ("perf callchain: Reference count maps")
 Link: http://lkml.kernel.org/r/20190316080556.3075-10-changbin.du@gmail.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/hist.c b/tools/perf/util/hist.c
-index 1f230285d78a..7ace7a10054d 100644
+index 828cb9794c76..e1e94b44d588 100644
 --- a/tools/perf/util/hist.c
 +++ b/tools/perf/util/hist.c
-@@ -1111,8 +1111,10 @@ int hist_entry_iter__add(struct hist_entry_iter *iter, struct addr_location *al,
+@@ -1048,8 +1048,10 @@ int hist_entry_iter__add(struct hist_entry_iter *iter, struct addr_location *al,
  
  	err = sample__resolve_callchain(iter->sample, &callchain_cursor, &iter->parent,
  					iter->evsel, al, max_stack_depth);

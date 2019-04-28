@@ -1,4 +1,4 @@
-From eb40c0acdc342b815d4d03ae6abb09e80c0f2988 Mon Sep 17 00:00:00 2001
+From 3c6a20bf1207bc80dccfba5dd2f06f514c631fa7 Mon Sep 17 00:00:00 2001
 From: Ilya Dryomov <idryomov@gmail.com>
 Date: Tue, 26 Mar 2019 20:20:58 +0100
 Subject: [PATCH] dm table: propagate BDI_CAP_STABLE_WRITES to fix sporadic
@@ -16,12 +16,13 @@ Set BDI_CAP_STABLE_WRITES if any underlying device has it set.
 Cc: stable@vger.kernel.org
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
-index ba9481f1bf3c..cde3b49b2a91 100644
+index 3d0e2c198f06..c7fe4789c40e 100644
 --- a/drivers/md/dm-table.c
 +++ b/drivers/md/dm-table.c
-@@ -1844,6 +1844,36 @@ static bool dm_table_supports_secure_erase(struct dm_table *t)
+@@ -1872,6 +1872,36 @@ static bool dm_table_supports_secure_erase(struct dm_table *t)
  	return true;
  }
  
@@ -58,7 +59,7 @@ index ba9481f1bf3c..cde3b49b2a91 100644
  void dm_table_set_restrictions(struct dm_table *t, struct request_queue *q,
  			       struct queue_limits *limits)
  {
-@@ -1897,6 +1927,15 @@ void dm_table_set_restrictions(struct dm_table *t, struct request_queue *q,
+@@ -1930,6 +1960,15 @@ void dm_table_set_restrictions(struct dm_table *t, struct request_queue *q,
  	dm_table_verify_integrity(t);
  
  	/*

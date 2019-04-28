@@ -1,4 +1,4 @@
-From 6289d0facd9ebce4cc83e5da39e15643ee998dc5 Mon Sep 17 00:00:00 2001
+From 351f8d10b059585339394b26a42f12db849b9822 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Bj=C3=B8rn=20Mork?= <bjorn@mork.no>
 Date: Wed, 27 Mar 2019 15:26:01 +0100
 Subject: [PATCH] qmi_wwan: add Olicard 600
@@ -43,12 +43,13 @@ E:  Ad=06(O) Atr=02(Bulk) MxPS= 512 Ivl=125us
 
 Signed-off-by: Bjørn Mork <bjorn@mork.no>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
-index 74bebbdb4b15..9195f3476b1d 100644
+index 365327d92298..7682748caec9 100644
 --- a/drivers/net/usb/qmi_wwan.c
 +++ b/drivers/net/usb/qmi_wwan.c
-@@ -1203,6 +1203,7 @@ static const struct usb_device_id products[] = {
+@@ -1189,6 +1189,7 @@ static const struct usb_device_id products[] = {
  	{QMI_FIXED_INTF(0x19d2, 0x2002, 4)},	/* ZTE (Vodafone) K3765-Z */
  	{QMI_FIXED_INTF(0x2001, 0x7e19, 4)},	/* D-Link DWM-221 B1 */
  	{QMI_FIXED_INTF(0x2001, 0x7e35, 4)},	/* D-Link DWM-222 */

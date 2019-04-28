@@ -1,4 +1,4 @@
-From 4c62764d0fc21a34ffc44eec1210038c3a2e4473 Mon Sep 17 00:00:00 2001
+From 312444516e7a67aa9a0c7fae0382714cc1d8ee88 Mon Sep 17 00:00:00 2001
 From: Siva Rebbagondla <siva.rebbagondla@redpinesignals.com>
 Date: Mon, 27 Aug 2018 17:05:15 +0530
 Subject: [PATCH] rsi: improve kernel thread handling to fix kernel panic
@@ -39,6 +39,7 @@ Call Trace:
 
 Signed-off-by: Siva Rebbagondla <siva.rebbagondla@redpinesignals.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/rsi/rsi_common.h b/drivers/net/wireless/rsi/rsi_common.h
 index d9ff3b8be86e..60f1f286b030 100644

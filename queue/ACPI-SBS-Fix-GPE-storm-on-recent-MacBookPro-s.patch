@@ -1,4 +1,4 @@
-From ca1721c5bee77105829cbd7baab8ee0eab85b06d Mon Sep 17 00:00:00 2001
+From 32656e0e63cade1fe8e2a510c25fd60d6ccd477c Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ronald=20Tschal=C3=A4r?= <ronald@innovation.ch>
 Date: Sun, 30 Sep 2018 19:52:51 -0700
 Subject: [PATCH] ACPI / SBS: Fix GPE storm on recent MacBookPro's
@@ -24,6 +24,7 @@ ignore the charger here.
 Link: https://bugzilla.kernel.org/show_bug.cgi?id=198169
 Signed-off-by: Ronald TschalÃ¤r <ronald@innovation.ch>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/sbs.c b/drivers/acpi/sbs.c
 index 295b59271189..96c5e27967f4 100644

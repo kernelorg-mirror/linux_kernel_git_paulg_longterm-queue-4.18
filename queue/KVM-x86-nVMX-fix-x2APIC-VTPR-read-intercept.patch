@@ -1,4 +1,4 @@
-From 1c53c5ce3a0dedd3701a49eeedcca658f512afd0 Mon Sep 17 00:00:00 2001
+From d7c2cc84fd2b29cb30732053d3b6c294e734c2ac Mon Sep 17 00:00:00 2001
 From: Marc Orr <marcorr@google.com>
 Date: Mon, 1 Apr 2019 23:56:00 -0700
 Subject: [PATCH] KVM: x86: nVMX: fix x2APIC VTPR read intercept
@@ -26,6 +26,7 @@ Signed-off-by: Marc Orr <marcorr@google.com>
 Reviewed-by: Jim Mattson <jmattson@google.com>
 Fixes: c992384bde84f ("KVM: vmx: speed up MSR bitmap merge")
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
 index b34492d5528b..264089aea098 100644

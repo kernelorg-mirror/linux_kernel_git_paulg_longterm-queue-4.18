@@ -1,4 +1,4 @@
-From 80a2a9026b24c6bd34b8d58256973e22270bedec Mon Sep 17 00:00:00 2001
+From 83a8324f37cc427cd635b54ede777e342214ef68 Mon Sep 17 00:00:00 2001
 From: Yuval Avnery <yuvalav@mellanox.com>
 Date: Mon, 11 Mar 2019 06:18:24 +0200
 Subject: [PATCH] net/mlx5e: Add a lock on tir list
@@ -12,9 +12,10 @@ required.
 Fixes: 724b2aa15126 ("net/mlx5e: TIRs management refactoring")
 Signed-off-by: Yuval Avnery <yuvalav@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_common.c b/drivers/net/ethernet/mellanox/mlx5/core/en_common.c
-index 8100786f6fb5..1539cf3de5dc 100644
+index 1e28866e3924..124e4567a4ee 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_common.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_common.c
 @@ -45,7 +45,9 @@ int mlx5e_create_tir(struct mlx5_core_dev *mdev,
@@ -54,7 +55,7 @@ index 8100786f6fb5..1539cf3de5dc 100644
  	list_for_each_entry(tir, &mdev->mlx5e_res.td.tirs_list, list) {
  		tirn = tir->tirn;
  		err = mlx5_core_modify_tir(mdev, tirn, in, inlen);
-@@ -170,6 +176,7 @@ out:
+@@ -170,6 +176,7 @@ int mlx5e_refresh_tirs(struct mlx5e_priv *priv, bool enable_uc_lb)
  	kvfree(in);
  	if (err)
  		netdev_err(priv->netdev, "refresh tir(0x%x) failed, %d\n", tirn, err);
@@ -63,10 +64,10 @@ index 8100786f6fb5..1539cf3de5dc 100644
  	return err;
  }
 diff --git a/include/linux/mlx5/driver.h b/include/linux/mlx5/driver.h
-index 022541dc5dbf..0d0729648844 100644
+index 9bdafdcc198d..a70b4d4ad7da 100644
 --- a/include/linux/mlx5/driver.h
 +++ b/include/linux/mlx5/driver.h
-@@ -594,6 +594,8 @@ enum mlx5_pagefault_type_flags {
+@@ -771,6 +771,8 @@ struct mlx5_pagefault {
  };
  
  struct mlx5_td {

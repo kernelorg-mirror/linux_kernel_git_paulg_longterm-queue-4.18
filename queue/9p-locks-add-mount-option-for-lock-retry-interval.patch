@@ -1,4 +1,4 @@
-From 06a653adf6ca47d037fe5f23bd73aed532c0eed6 Mon Sep 17 00:00:00 2001
+From c371f1a9c644ced19d28e117ef82f0aae7404b11 Mon Sep 17 00:00:00 2001
 From: Dinu-Razvan Chis-Serban <justcsdr@gmail.com>
 Date: Wed, 5 Sep 2018 16:44:12 +0900
 Subject: [PATCH] 9p locks: add mount option for lock retry interval
@@ -13,6 +13,7 @@ Link: http://lkml.kernel.org/r/1536295827-3181-1-git-send-email-asmadeus@codewre
 Bugzilla: https://bugzilla.kernel.org/show_bug.cgi?id=195727
 Signed-off-by: Dinu-Razvan Chis-Serban <justcsdr@gmail.com>
 Signed-off-by: Dominique Martinet <dominique.martinet@cea.fr>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/9p/v9fs.c b/fs/9p/v9fs.c
 index 0429c8ee58f1..48cfe5258c79 100644

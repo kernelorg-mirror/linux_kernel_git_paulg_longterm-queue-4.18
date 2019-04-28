@@ -1,4 +1,4 @@
-From a0f890aba2be33377f4eb24e13633c4a76a68f38 Mon Sep 17 00:00:00 2001
+From cce4c5d47e923d50312e7e5c3f3b4b0a6a08d42f Mon Sep 17 00:00:00 2001
 From: Leo Yan <leo.yan@linaro.org>
 Date: Tue, 5 Feb 2019 16:24:53 -0700
 Subject: [PATCH] coresight: cpu-debug: Support for CA73 CPUs
@@ -13,6 +13,7 @@ This patch has been verified on 96boards Hikey960.
 Signed-off-by: Leo Yan <leo.yan@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwtracing/coresight/coresight-cpu-debug.c b/drivers/hwtracing/coresight/coresight-cpu-debug.c
 index 45b2460f3166..e8819d750938 100644

@@ -1,4 +1,4 @@
-From b38f93f887998f1c76508fcc5738e18408f4592a Mon Sep 17 00:00:00 2001
+From 5d0cf475312066b25fbcfc7b243b2dcb978f8e2f Mon Sep 17 00:00:00 2001
 From: Yan Zhao <yan.y.zhao@intel.com>
 Date: Wed, 27 Mar 2019 00:54:51 -0400
 Subject: [PATCH] drm/i915/gvt: do not deliver a workload if its creation fails
@@ -14,6 +14,7 @@ Cc: stable@vger.kernel.org #4.19+
 Cc: zhenyuw@linux.intel.com
 Signed-off-by: Yan Zhao <yan.y.zhao@intel.com>
 Signed-off-by: Zhenyu Wang <zhenyuw@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/gvt/scheduler.c b/drivers/gpu/drm/i915/gvt/scheduler.c
 index c2d183b91500..54af3d41547b 100644

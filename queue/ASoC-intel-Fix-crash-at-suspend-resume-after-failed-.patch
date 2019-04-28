@@ -1,4 +1,4 @@
-From 8f71370f4b02730e8c27faf460af7a3586e24e1f Mon Sep 17 00:00:00 2001
+From ce1400f9f622e1d4e78d0af0c8e3025c88930fad Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Fri, 22 Mar 2019 15:39:48 -0700
 Subject: [PATCH] ASoC: intel: Fix crash at suspend/resume after failed codec
@@ -85,12 +85,13 @@ Cc: Curtis Malainey <cujomalainey@chromium.org>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Acked-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/intel/atom/sst-mfld-platform-pcm.c b/sound/soc/intel/atom/sst-mfld-platform-pcm.c
-index 08cea5b5cda9..0e8b1c5eec88 100644
+index e662400873ec..6868e71e3a3f 100644
 --- a/sound/soc/intel/atom/sst-mfld-platform-pcm.c
 +++ b/sound/soc/intel/atom/sst-mfld-platform-pcm.c
-@@ -706,9 +706,17 @@ static int sst_soc_probe(struct snd_soc_component *component)
+@@ -711,9 +711,17 @@ static int sst_soc_probe(struct snd_soc_component *component)
  	return sst_dsp_init_v2_dpcm(component);
  }
  

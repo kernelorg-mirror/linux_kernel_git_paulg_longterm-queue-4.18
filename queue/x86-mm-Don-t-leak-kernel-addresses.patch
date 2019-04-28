@@ -1,4 +1,4 @@
-From a3151724437f54076cc10bc02b1c4f0003ae36cd Mon Sep 17 00:00:00 2001
+From 34e53e4813c67d301b1b54f1d581f29020def42a Mon Sep 17 00:00:00 2001
 From: Matteo Croce <mcroce@redhat.com>
 Date: Mon, 18 Mar 2019 22:24:03 +0100
 Subject: [PATCH] x86/mm: Don't leak kernel addresses
@@ -24,12 +24,13 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/mpparse.c b/arch/x86/kernel/mpparse.c
-index 3482460d984d..1bfe5c6e6cfe 100644
+index f1c5eb99d445..ddb1ca6923b1 100644
 --- a/arch/x86/kernel/mpparse.c
 +++ b/arch/x86/kernel/mpparse.c
-@@ -598,8 +598,8 @@ static int __init smp_scan_config(unsigned long base, unsigned long length)
+@@ -599,8 +599,8 @@ static int __init smp_scan_config(unsigned long base, unsigned long length)
  			mpf_base = base;
  			mpf_found = true;
  

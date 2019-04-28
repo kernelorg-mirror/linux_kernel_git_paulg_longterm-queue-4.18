@@ -1,4 +1,4 @@
-From 27da0d2ef998e222a876c0cec72aa7829a626266 Mon Sep 17 00:00:00 2001
+From ed9d78b5766eb5e496100d5978ca72ef74256ed9 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Wed, 6 Mar 2019 11:52:36 +0100
 Subject: [PATCH] appletalk: Fix compile regression
@@ -24,6 +24,7 @@ macros for consistency.
 Fixes: 6377f787aeb9 ("appletalk: Fix use-after-free in atalk_proc_exit")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/atalk.h b/include/linux/atalk.h
 index 5a90f28d5ff2..d5cfc0b15b76 100644

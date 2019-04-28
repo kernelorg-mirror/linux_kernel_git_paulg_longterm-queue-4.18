@@ -1,4 +1,4 @@
-From ada770b1e74a77fff2d5f539bf6c42c25f4784db Mon Sep 17 00:00:00 2001
+From aec2aa67fb4495aa0492130c2e14bda0f83bd285 Mon Sep 17 00:00:00 2001
 From: Max Filippov <jcmvbkbc@gmail.com>
 Date: Thu, 4 Apr 2019 11:08:40 -0700
 Subject: [PATCH] xtensa: fix return_address
@@ -14,9 +14,10 @@ This fixes the address reported by might_sleep and friends.
 
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Filippov <jcmvbkbc@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/xtensa/kernel/stacktrace.c b/arch/xtensa/kernel/stacktrace.c
-index 174c11f13bba..b9f82510c650 100644
+index 0df4080fa20f..a94da7dd3eae 100644
 --- a/arch/xtensa/kernel/stacktrace.c
 +++ b/arch/xtensa/kernel/stacktrace.c
 @@ -253,10 +253,14 @@ static int return_address_cb(struct stackframe *frame, void *data)

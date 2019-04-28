@@ -1,4 +1,4 @@
-From 18fb053f9b827bd98cfc64f2a35df8ab19745a1d Mon Sep 17 00:00:00 2001
+From dd6067adf47e1f3667bf69fc36af6e062cf9e21b Mon Sep 17 00:00:00 2001
 From: Matthew Whitehead <tedheadster@gmail.com>
 Date: Thu, 14 Mar 2019 16:46:00 -0400
 Subject: [PATCH] x86/cpu/cyrix: Use correct macros for Cyrix calls on Geode
@@ -37,9 +37,10 @@ Signed-off-by: Matthew Whitehead <tedheadster@gmail.com>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Cc: luto@kernel.org
 Link: https://lkml.kernel.org/r/1552596361-8967-2-git-send-email-tedheadster@gmail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/cyrix.c b/arch/x86/kernel/cpu/cyrix.c
-index d12226f60168..1d9b8aaea06c 100644
+index 8949b7ae6d92..fa61c870ada9 100644
 --- a/arch/x86/kernel/cpu/cyrix.c
 +++ b/arch/x86/kernel/cpu/cyrix.c
 @@ -124,7 +124,7 @@ static void set_cx86_reorder(void)

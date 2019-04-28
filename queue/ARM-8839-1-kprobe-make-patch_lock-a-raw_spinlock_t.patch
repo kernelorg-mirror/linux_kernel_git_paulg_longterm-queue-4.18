@@ -1,4 +1,4 @@
-From 143c2a89e0e5fda6c6fd08d7bc1126438c19ae90 Mon Sep 17 00:00:00 2001
+From d1dcca8e6d41dfd3b3b1c30eacfbbae440f2d7ff Mon Sep 17 00:00:00 2001
 From: Yang Shi <yang.shi@linaro.org>
 Date: Wed, 13 Feb 2019 17:14:23 +0100
 Subject: [PATCH] ARM: 8839/1: kprobe: make patch_lock a raw_spinlock_t
@@ -26,6 +26,7 @@ Signed-off-by: Yang Shi <yang.shi@linaro.org>
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Reviewed-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/kernel/patch.c b/arch/arm/kernel/patch.c
 index a50dc00d79a2..d0a05a3bdb96 100644

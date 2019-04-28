@@ -1,4 +1,4 @@
-From 54569ba4b06d5baedae4614bde33a25a191473ba Mon Sep 17 00:00:00 2001
+From cd11b67e78b412cb20943d514671356d8c53c233 Mon Sep 17 00:00:00 2001
 From: Changbin Du <changbin.du@gmail.com>
 Date: Sat, 16 Mar 2019 16:05:45 +0800
 Subject: [PATCH] perf config: Fix a memory leak in collect_config()
@@ -31,12 +31,13 @@ Cc: Taeung Song <treeze.taeung@gmail.com>
 Fixes: 20105ca1240c ("perf config: Introduce perf_config_set class")
 Link: http://lkml.kernel.org/r/20190316080556.3075-6-changbin.du@gmail.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/config.c b/tools/perf/util/config.c
-index fa092511c52b..7e3c1b60120c 100644
+index 5ac157056cdf..9bb742accfa5 100644
 --- a/tools/perf/util/config.c
 +++ b/tools/perf/util/config.c
-@@ -633,11 +633,10 @@ static int collect_config(const char *var, const char *value,
+@@ -628,11 +628,10 @@ static int collect_config(const char *var, const char *value,
  	}
  
  	ret = set_value(item, value);

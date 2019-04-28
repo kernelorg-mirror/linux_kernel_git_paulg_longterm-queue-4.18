@@ -1,4 +1,4 @@
-From 5424ea27390f1f8903e5de0eaa0c5b561e8e877a Mon Sep 17 00:00:00 2001
+From 13e323435bb241d71935c16cb2ed7c96b28a2d89 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 22 Jun 2018 16:27:47 -0700
 Subject: [PATCH] netns: get more entropy from net_hash_mix()
@@ -22,6 +22,7 @@ all netns use the same bucket for port 80 or port 443.
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Maciej Żenczykowski <maze@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/netns/hash.h b/include/net/netns/hash.h
 index 24c78183a4c2..16a842456189 100644

@@ -1,4 +1,4 @@
-From 0e9f02450da07fc7b1346c8c32c771555173e397 Mon Sep 17 00:00:00 2001
+From 6e1c38da0e9f6de3c27220df6c24b1b12e42f243 Mon Sep 17 00:00:00 2001
 From: Mel Gorman <mgorman@techsingularity.net>
 Date: Tue, 19 Mar 2019 12:36:10 +0000
 Subject: [PATCH] sched/fair: Do not re-read ->h_load_next during hierarchical
@@ -49,12 +49,13 @@ Cc: <stable@vger.kernel.org>
 Fixes: 685207963be9 ("sched: Move h_load calculation to task_h_load()")
 Link: https://lkml.kernel.org/r/20190319123610.nsivgf3mjbjjesxb@techsingularity.net
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index fdab7eb6f351..40bd1e27b1b7 100644
+index cb0ff91f03bd..f505d9afa87b 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -7784,10 +7784,10 @@ static void update_cfs_rq_h_load(struct cfs_rq *cfs_rq)
+@@ -7731,10 +7731,10 @@ static void update_cfs_rq_h_load(struct cfs_rq *cfs_rq)
  	if (cfs_rq->last_h_load_update == now)
  		return;
  
@@ -67,7 +68,7 @@ index fdab7eb6f351..40bd1e27b1b7 100644
  		if (cfs_rq->last_h_load_update == now)
  			break;
  	}
-@@ -7797,7 +7797,7 @@ static void update_cfs_rq_h_load(struct cfs_rq *cfs_rq)
+@@ -7744,7 +7744,7 @@ static void update_cfs_rq_h_load(struct cfs_rq *cfs_rq)
  		cfs_rq->last_h_load_update = now;
  	}
  

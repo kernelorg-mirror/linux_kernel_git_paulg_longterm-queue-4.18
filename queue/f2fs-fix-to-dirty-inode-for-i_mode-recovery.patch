@@ -1,4 +1,4 @@
-From ca597bddedd94906cd761d8be6a3ad21292725de Mon Sep 17 00:00:00 2001
+From a40d9df3598ab296e3a60ef61d6ac493130c1445 Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Sat, 23 Feb 2019 09:48:27 +0800
 Subject: [PATCH] f2fs: fix to dirty inode for i_mode recovery
@@ -17,12 +17,13 @@ not flush last i_mode into disk, result in this problem, fix it.
 Reported-by: Seulbae Kim <seulbae@gatech.edu>
 Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index b8f5d1208619..3a8c8eb0f549 100644
+index d3a4c114e1d1..f329554573b2 100644
 --- a/fs/f2fs/file.c
 +++ b/fs/f2fs/file.c
-@@ -766,7 +766,6 @@ int f2fs_setattr(struct dentry *dentry, struct iattr *attr)
+@@ -757,7 +757,6 @@ int f2fs_setattr(struct dentry *dentry, struct iattr *attr)
  {
  	struct inode *inode = d_inode(dentry);
  	int err;
@@ -30,7 +31,7 @@ index b8f5d1208619..3a8c8eb0f549 100644
  
  	if (unlikely(f2fs_cp_error(F2FS_I_SB(inode))))
  		return -EIO;
-@@ -841,8 +840,6 @@ int f2fs_setattr(struct dentry *dentry, struct iattr *attr)
+@@ -817,8 +816,6 @@ int f2fs_setattr(struct dentry *dentry, struct iattr *attr)
  		down_write(&F2FS_I(inode)->i_sem);
  		F2FS_I(inode)->last_disk_size = i_size_read(inode);
  		up_write(&F2FS_I(inode)->i_sem);
@@ -39,7 +40,7 @@ index b8f5d1208619..3a8c8eb0f549 100644
  	}
  
  	__setattr_copy(inode, attr);
-@@ -856,7 +853,7 @@ int f2fs_setattr(struct dentry *dentry, struct iattr *attr)
+@@ -832,7 +829,7 @@ int f2fs_setattr(struct dentry *dentry, struct iattr *attr)
  	}
  
  	/* file size may changed here */

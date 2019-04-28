@@ -1,4 +1,4 @@
-From 4c411157a42f122051ae3469bee0b5cabe89e139 Mon Sep 17 00:00:00 2001
+From 5b2ef99714e8f75e31355baad1cc29252f2a3774 Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Wed, 7 Nov 2018 20:14:10 +0000
 Subject: [PATCH] lkdtm: Print real addresses
@@ -25,6 +25,7 @@ so real addresses needs to be printed. This patch fixes that.
 
 Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Signed-off-by: Kees Cook <keescook@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/lkdtm/perms.c b/drivers/misc/lkdtm/perms.c
 index 53b85c9d16b8..fa54add6375a 100644

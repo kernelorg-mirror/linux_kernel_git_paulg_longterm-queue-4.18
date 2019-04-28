@@ -1,4 +1,4 @@
-From 4bb1ce2350a598502b23088b169e16b43d4bc639 Mon Sep 17 00:00:00 2001
+From a1ba52ec3ff3aa619d4d6c373fb8a2fe82d4d1e8 Mon Sep 17 00:00:00 2001
 From: Michal Simek <michal.simek@xilinx.com>
 Date: Mon, 3 Sep 2018 15:10:49 +0200
 Subject: [PATCH] serial: uartps: console_setup() can't be placed to init
@@ -14,12 +14,13 @@ is reported.
 
 Signed-off-by: Michal Simek <michal.simek@xilinx.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/xilinx_uartps.c b/drivers/tty/serial/xilinx_uartps.c
-index a48f19b1b88f..fdb984b9eb28 100644
+index 4e7f6f8daa2a..e11e111a5125 100644
 --- a/drivers/tty/serial/xilinx_uartps.c
 +++ b/drivers/tty/serial/xilinx_uartps.c
-@@ -1217,7 +1217,7 @@ static void cdns_uart_console_write(struct console *co, const char *s,
+@@ -1230,7 +1230,7 @@ static void cdns_uart_console_write(struct console *co, const char *s,
   *
   * Return: 0 on success, negative errno otherwise.
   */

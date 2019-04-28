@@ -1,4 +1,4 @@
-From 5ec983e924c7978aaec3cf8679ece9436508bb20 Mon Sep 17 00:00:00 2001
+From 88bafbea3106d20d9e127ac86f758e66fa7e4182 Mon Sep 17 00:00:00 2001
 From: Huy Nguyen <huyn@mellanox.com>
 Date: Thu, 7 Mar 2019 14:49:50 -0600
 Subject: [PATCH] net/mlx5e: Update xoff formula
@@ -10,12 +10,13 @@ Set minimum speed in xoff threshold formula to 40Gbps
 Fixes: 0696d60853d5 ("net/mlx5e: Receive buffer configuration")
 Signed-off-by: Huy Nguyen <huyn@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
 index eac245a93f91..f00de0c987cd 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
-@@ -122,7 +122,9 @@ out:
+@@ -122,7 +122,9 @@ static int port_set_buffer(struct mlx5e_priv *priv,
  	return err;
  }
  

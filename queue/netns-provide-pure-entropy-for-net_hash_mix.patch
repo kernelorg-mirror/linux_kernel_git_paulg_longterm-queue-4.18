@@ -1,4 +1,4 @@
-From 355b98553789b646ed97ad801a619ff898471b92 Mon Sep 17 00:00:00 2001
+From d16b0413b0fa94f1ae60e9fa24599b6f5e26ea20 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 27 Mar 2019 08:21:30 -0700
 Subject: [PATCH] netns: provide pure entropy for net_hash_mix()
@@ -22,12 +22,13 @@ Reported-by: Amit Klein <aksecurity@gmail.com>
 Reported-by: Benny Pinkas <benny@pinkas.net>
 Cc: Pavel Emelyanov <xemul@openvz.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/net_namespace.h b/include/net/net_namespace.h
-index a68ced28d8f4..12689ddfc24c 100644
+index a71264d75d7f..da29a8aac7a9 100644
 --- a/include/net/net_namespace.h
 +++ b/include/net/net_namespace.h
-@@ -59,6 +59,7 @@ struct net {
+@@ -56,6 +56,7 @@ struct net {
  						 */
  	spinlock_t		rules_mod_lock;
  
@@ -59,10 +60,10 @@ index 16a842456189..d9b665151f3d 100644
  }
  #endif
 diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
-index 17f36317363d..7e6dcc625701 100644
+index a11e03f920d3..49f656401f01 100644
 --- a/net/core/net_namespace.c
 +++ b/net/core/net_namespace.c
-@@ -304,6 +304,7 @@ static __net_init int setup_net(struct net *net, struct user_namespace *user_ns)
+@@ -303,6 +303,7 @@ static __net_init int setup_net(struct net *net, struct user_namespace *user_ns)
  
  	refcount_set(&net->count, 1);
  	refcount_set(&net->passive, 1);

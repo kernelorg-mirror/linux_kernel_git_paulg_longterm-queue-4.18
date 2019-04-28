@@ -1,4 +1,4 @@
-From b4748e7ab731e436cf5db4786358ada5dd2db6dd Mon Sep 17 00:00:00 2001
+From 7c854007df7de85348d757b48bd3309c9fa6fa99 Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Sun, 17 Mar 2019 23:21:24 +0000
 Subject: [PATCH] ALSA: opl3: fix mismatch between snd_opl3_drum_switch
@@ -16,9 +16,10 @@ was introduced.
 
 Signed-off-by: Colin Ian King <colin.king@canonical.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/drivers/opl3/opl3_voice.h b/sound/drivers/opl3/opl3_voice.h
-index 5b02bd49fde4..4e4ecc21760b 100644
+index a2445163008e..d2b1e6123c9c 100644
 --- a/sound/drivers/opl3/opl3_voice.h
 +++ b/sound/drivers/opl3/opl3_voice.h
 @@ -41,7 +41,7 @@ void snd_opl3_timer_func(struct timer_list *t);

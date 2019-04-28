@@ -1,4 +1,4 @@
-From 18915b5873f07e5030e6fb108a050fa7c71c59fb Mon Sep 17 00:00:00 2001
+From 69f89450aa690993458f7edde72a5269dc56cf8c Mon Sep 17 00:00:00 2001
 From: "Darrick J. Wong" <darrick.wong@oracle.com>
 Date: Sat, 23 Mar 2019 12:10:29 -0400
 Subject: [PATCH] ext4: prohibit fstrim in norecovery mode
@@ -12,12 +12,13 @@ underlying storage.
 
 Signed-off-by: Darrick J. Wong <darrick.wong@oracle.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index eb8ca8d80885..73435444b159 100644
+index 2e76fb55d94a..5f24fdc140ad 100644
 --- a/fs/ext4/ioctl.c
 +++ b/fs/ext4/ioctl.c
-@@ -1000,6 +1000,13 @@ resizefs_out:
+@@ -999,6 +999,13 @@ long ext4_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
  		if (!blk_queue_discard(q))
  			return -EOPNOTSUPP;
  

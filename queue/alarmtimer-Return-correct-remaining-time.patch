@@ -1,4 +1,4 @@
-From 07d7e12091f4ab869cc6a4bb276399057e73b0b3 Mon Sep 17 00:00:00 2001
+From 1e0f3c9b7c23517f735426460044317cf4544d80 Mon Sep 17 00:00:00 2001
 From: Andrei Vagin <avagin@gmail.com>
 Date: Sun, 7 Apr 2019 21:15:42 -0700
 Subject: [PATCH] alarmtimer: Return correct remaining time
@@ -17,12 +17,13 @@ Cc: Stephen Boyd <sboyd@kernel.org>
 Cc: John Stultz <john.stultz@linaro.org>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20190408041542.26338-1-avagin@gmail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
-index 2c97e8c2d29f..0519a8805aab 100644
+index fa5de5e8de61..fdeb9bc6affb 100644
 --- a/kernel/time/alarmtimer.c
 +++ b/kernel/time/alarmtimer.c
-@@ -594,7 +594,7 @@ static ktime_t alarm_timer_remaining(struct k_itimer *timr, ktime_t now)
+@@ -597,7 +597,7 @@ static ktime_t alarm_timer_remaining(struct k_itimer *timr, ktime_t now)
  {
  	struct alarm *alarm = &timr->it.alarm.alarmtimer;
  

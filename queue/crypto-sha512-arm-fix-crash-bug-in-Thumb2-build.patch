@@ -1,4 +1,4 @@
-From c64316502008064c158fa40cc250665e461b0f2a Mon Sep 17 00:00:00 2001
+From 01781fce1a32f889aaf87f03a5edcf87075ae38f Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Sat, 16 Feb 2019 14:51:26 +0100
 Subject: [PATCH] crypto: sha512/arm - fix crash bug in Thumb2 build
@@ -52,6 +52,7 @@ of this file in OpenSSL)
 
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/crypto/sha512-armv4.pl b/arch/arm/crypto/sha512-armv4.pl
 index fb5d15048c0b..788c17b56ecc 100644

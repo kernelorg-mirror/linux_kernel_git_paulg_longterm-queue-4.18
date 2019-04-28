@@ -1,4 +1,4 @@
-From a89afe58f1a74aac768a5eb77af95ef4ee15beaa Mon Sep 17 00:00:00 2001
+From 944d7827109d9f814d8ff06e74c1c659584a9dff Mon Sep 17 00:00:00 2001
 From: Jason Yan <yanaijie@huawei.com>
 Date: Fri, 12 Apr 2019 10:09:16 +0800
 Subject: [PATCH] block: fix the return errno for direct IO
@@ -28,12 +28,13 @@ Cc: Jens Axboe <axboe@kernel.dk>
 Reviewed-by: Ming Lei <ming.lei@redhat.com>
 Signed-off-by: Jason Yan <yanaijie@huawei.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/block_dev.c b/fs/block_dev.c
-index 78d3257435c0..24615c76c1d0 100644
+index be0260cf5d4a..6beaf8e886f6 100644
 --- a/fs/block_dev.c
 +++ b/fs/block_dev.c
-@@ -307,10 +307,10 @@ static void blkdev_bio_end_io(struct bio *bio)
+@@ -296,10 +296,10 @@ static void blkdev_bio_end_io(struct bio *bio)
  	struct blkdev_dio *dio = bio->bi_private;
  	bool should_dirty = dio->should_dirty;
  

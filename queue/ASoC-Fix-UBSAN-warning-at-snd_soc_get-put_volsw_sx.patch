@@ -1,4 +1,4 @@
-From ae7d1247d8673ebfd686b17e759d4be391165368 Mon Sep 17 00:00:00 2001
+From 1ef712aac068bd3da1ffb6c8218dcf62e70097f3 Mon Sep 17 00:00:00 2001
 From: Rohit kumar <rohitkr@codeaurora.org>
 Date: Tue, 11 Sep 2018 14:59:21 +0530
 Subject: [PATCH] ASoC: Fix UBSAN warning at snd_soc_get/put_volsw_sx()
@@ -25,12 +25,13 @@ Typecast the operation to unsigned int to fix the issue.
 
 Signed-off-by: Rohit kumar <rohitkr@codeaurora.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/soc-ops.c b/sound/soc/soc-ops.c
-index 592efb370c44..f4dc3d445aae 100644
+index 7144a51ddfa9..fcd0061cbcb9 100644
 --- a/sound/soc/soc-ops.c
 +++ b/sound/soc/soc-ops.c
-@@ -373,7 +373,7 @@ int snd_soc_get_volsw_sx(struct snd_kcontrol *kcontrol,
+@@ -378,7 +378,7 @@ int snd_soc_get_volsw_sx(struct snd_kcontrol *kcontrol,
  	unsigned int rshift = mc->rshift;
  	int max = mc->max;
  	int min = mc->min;
@@ -39,7 +40,7 @@ index 592efb370c44..f4dc3d445aae 100644
  	unsigned int val;
  	int ret;
  
-@@ -418,7 +418,7 @@ int snd_soc_put_volsw_sx(struct snd_kcontrol *kcontrol,
+@@ -423,7 +423,7 @@ int snd_soc_put_volsw_sx(struct snd_kcontrol *kcontrol,
  	unsigned int rshift = mc->rshift;
  	int max = mc->max;
  	int min = mc->min;
