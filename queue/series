@@ -178,3 +178,5 @@ lib-div64.c-off-by-one-in-shift.patch
 rxrpc-Fix-client-call-connect-disconnect-race.patch
 f2fs-fix-to-dirty-inode-for-i_mode-recovery.patch
 include-linux-swap.h-use-offsetof-instead-of-custom-.patch
+
+Linux-4.18.36.patch
