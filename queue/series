@@ -66,6 +66,7 @@ ARM-dts-am335x-evmsk-Correct-the-regulators-for-the-.patch
 ARM-dts-am335x-evm-Correct-the-regulators-for-the-au.patch
 ARM-dts-at91-Fix-typo-in-ISC_D0-on-PC9.patch
 arm64-futex-Fix-FUTEX_WAKE_OP-atomic-ops-with-non-ze.patch
+arm64-futex-Restore-oldval-initialization-to-work-ar.patch
 arm64-dts-rockchip-fix-rk3328-rgmii-high-tx-error-ra.patch
 arm64-backtrace-Don-t-bother-trying-to-unwind-the-us.patch
 sched-fair-Do-not-re-read-h_load_next-during-hierarc.patch
@@ -150,6 +151,7 @@ compiler.h-update-definition-of-unreachable.patch
 netfilter-nf_flow_table-remove-flowtable-hook-flush-.patch
 f2fs-cleanup-dirty-pages-if-recover-failed.patch
 net-stmmac-Set-OWN-bit-for-jumbo-frames.patch
+net-stmmac-don-t-set-own-bit-too-early-for-jumbo-fra.patch
 cifs-fallback-to-older-infolevels-on-findfirst-query.patch
 kernel-hung_task.c-disable-on-suspend.patch
 platform-x86-Add-Intel-AtomISP2-dummy-power-manageme.patch
@@ -157,6 +159,7 @@ drm-ttm-Fix-bo_global-and-mem_global-kfree-error.patch
 ALSA-hda-fix-front-speakers-on-Huawei-MBXP.patch
 ACPI-EC-PM-Disable-non-wakeup-GPEs-for-suspend-to-id.patch
 net-rds-fix-warn-in-rds_message_alloc_sgs.patch
+rds-Fix-warning.patch
 xfrm-destroy-xfrm_state-synchronously-on-net-exit-pa.patch
 crypto-sha256-arm-fix-crash-bug-in-Thumb2-build.patch
 crypto-sha512-arm-fix-crash-bug-in-Thumb2-build.patch
@@ -174,6 +177,7 @@ drm-nouveau-volt-gf117-fix-speedo-readout-register.patch
 ARM-8839-1-kprobe-make-patch_lock-a-raw_spinlock_t.patch
 drm-amdkfd-use-init_mqd-function-to-allocate-object-.patch
 appletalk-Fix-use-after-free-in-atalk_proc_exit.patch
+appletalk-Fix-compile-regression.patch
 lib-div64.c-off-by-one-in-shift.patch
 rxrpc-Fix-client-call-connect-disconnect-race.patch
 f2fs-fix-to-dirty-inode-for-i_mode-recovery.patch
