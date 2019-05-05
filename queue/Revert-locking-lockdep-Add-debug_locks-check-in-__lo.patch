@@ -1,0 +1,33 @@
+From a57cf1b787075ed365109c0a9ac8c72521f64537 Mon Sep 17 00:00:00 2001
+From: Paul Gortmaker <paul.gortmaker@windriver.com>
+Date: Sun, 5 May 2019 13:43:25 -0400
+Subject: [PATCH] Revert "locking/lockdep: Add debug_locks check in
+ __lock_downgrade()"
+
+This reverts commit 7654c08e5251f4dd09071cfd9a71ef02fa397832.
+
+Follow the revert done in 4.19.37 - quoting Greg KH:
+
+   Tetsuo rightly points out that the backport here is incorrect, as it
+   touches the __lock_set_class function instead of the intended
+   __lock_downgrade function.
+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+
+diff --git a/kernel/locking/lockdep.c b/kernel/locking/lockdep.c
+index 795e79265698..aa6ebb799f16 100644
+--- a/kernel/locking/lockdep.c
++++ b/kernel/locking/lockdep.c
+@@ -3591,9 +3591,6 @@ __lock_set_class(struct lockdep_map *lock, const char *name,
+ 	unsigned int depth;
+ 	int i;
+ 
+-	if (unlikely(!debug_locks))
+-		return 0;
+-
+ 	depth = curr->lockdep_depth;
+ 	/*
+ 	 * This function is about (re)setting the class of a held lock,
+-- 
+2.7.4
+
