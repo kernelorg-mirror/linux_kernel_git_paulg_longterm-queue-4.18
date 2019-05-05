@@ -83,7 +83,6 @@ dm-revert-8f50e358153d-dm-limit-the-max-bio-size-as-.patch
 dm-table-propagate-BDI_CAP_STABLE_WRITES-to-fix-spor.patch
 arm64-dts-rockchip-fix-vcc_host1_5v-pin-assign-on-rk.patch
 arm64-dts-rockchip-Fix-vcc_host1_5v-GPIO-polarity-on.patch
-ACPICA-AML-interpreter-add-region-addresses-in-globa.patch
 KVM-x86-nVMX-close-leak-of-L0-s-x2APIC-MSRs-CVE-2019.patch
 KVM-x86-nVMX-fix-x2APIC-VTPR-read-intercept.patch
 ARC-u-boot-args-check-that-magic-number-is-correct.patch
