@@ -15,6 +15,7 @@ __iptunnel_pull_header
 Fixes: 1d7e2ed22f8d ("net: erspan: refactor existing erspan code")
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
 index 5e2902063c84..03e2a0de69f4 100644
