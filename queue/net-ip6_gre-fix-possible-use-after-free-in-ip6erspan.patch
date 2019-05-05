@@ -1,4 +1,4 @@
-From 2598b4fff428544dfb3e91dffabc0839e5d68ca6 Mon Sep 17 00:00:00 2001
+From b07deb0bbb36e69154b84477a4dbd99c18123bfb Mon Sep 17 00:00:00 2001
 From: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Date: Sat, 6 Apr 2019 17:16:53 +0200
 Subject: [PATCH] net: ip6_gre: fix possible use-after-free in ip6erspan_rcv
@@ -15,18 +15,20 @@ __iptunnel_pull_header
 Fixes: 1d7e2ed22f8d ("net: erspan: refactor existing erspan code")
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+[PG: replicate 4.19.x fix to avoid duplicate len args to ip6erspan_rcv]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index 5e2902063c84..03e2a0de69f4 100644
+index 5e2902063c84..83bee352018f 100644
 --- a/net/ipv6/ip6_gre.c
 +++ b/net/ipv6/ip6_gre.c
-@@ -541,10 +541,10 @@ static int ip6gre_rcv(struct sk_buff *skb, const struct tnl_ptk_info *tpi)
+@@ -540,11 +540,10 @@ static int ip6gre_rcv(struct sk_buff *skb, const struct tnl_ptk_info *tpi)
+ 	return PACKET_REJECT;
  }
  
- static int ip6erspan_rcv(struct sk_buff *skb, int gre_hdr_len,
+-static int ip6erspan_rcv(struct sk_buff *skb, int gre_hdr_len,
 -			 struct tnl_ptk_info *tpi)
-+			 struct tnl_ptk_info *tpi,
++static int ip6erspan_rcv(struct sk_buff *skb, struct tnl_ptk_info *tpi,
 +			 int gre_hdr_len)
  {
  	struct erspan_base_hdr *ershdr;
@@ -34,7 +36,7 @@ index 5e2902063c84..03e2a0de69f4 100644
  	const struct ipv6hdr *ipv6h;
  	struct erspan_md2 *md2;
  	struct ip6_tnl *tunnel;
-@@ -563,18 +563,16 @@ static int ip6erspan_rcv(struct sk_buff *skb, int gre_hdr_len,
+@@ -563,18 +562,16 @@ static int ip6erspan_rcv(struct sk_buff *skb, int gre_hdr_len,
  		if (unlikely(!pskb_may_pull(skb, len)))
  			return PACKET_REJECT;
  
@@ -55,7 +57,7 @@ index 5e2902063c84..03e2a0de69f4 100644
  			__be64 tun_id;
  			__be16 flags;
  
-@@ -587,6 +585,14 @@ static int ip6erspan_rcv(struct sk_buff *skb, int gre_hdr_len,
+@@ -587,6 +584,14 @@ static int ip6erspan_rcv(struct sk_buff *skb, int gre_hdr_len,
  			if (!tun_dst)
  				return PACKET_REJECT;
  
@@ -70,12 +72,12 @@ index 5e2902063c84..03e2a0de69f4 100644
  			info = &tun_dst->u.tun_info;
  			md = ip_tunnel_info_opts(info);
  			md->version = ver;
-@@ -623,7 +629,7 @@ static int gre_rcv(struct sk_buff *skb)
+@@ -623,7 +628,7 @@ static int gre_rcv(struct sk_buff *skb)
  
  	if (unlikely(tpi.proto == htons(ETH_P_ERSPAN) ||
  		     tpi.proto == htons(ETH_P_ERSPAN2))) {
 -		if (ip6erspan_rcv(skb, hdr_len, &tpi) == PACKET_RCVD)
-+		if (ip6erspan_rcv(skb, hdr_len, &tpi, hdr_len) == PACKET_RCVD)
++		if (ip6erspan_rcv(skb, &tpi, hdr_len) == PACKET_RCVD)
  			return 0;
  		goto out;
  	}
