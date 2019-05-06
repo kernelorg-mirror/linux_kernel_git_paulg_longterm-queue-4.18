@@ -97,6 +97,9 @@ kernel-sysctl.c-fix-out-of-bounds-access-when-settin.patch
 netfilter-nft_compat-use-refcnt_t-type-for-nft_xt-re.patch
 netfilter-nft_compat-make-lists-per-netns.patch
 netfilter-nf_tables-split-set-destruction-in-deactiv.patch
+netfilter-nft_compat-destroy-function-must-not-have-.patch
+netfilter-nf_tables-warn-when-expr-implements-only-o.patch
+netfilter-nf_tables-unbind-set-in-rule-from-commit-p.patch
 netfilter-nft_compat-don-t-use-refcount_inc-on-newly.patch
 netfilter-nft_compat-use-.release_ops-and-remove-lis.patch
 netfilter-nf_tables-fix-set-double-free-in-abort-pat.patch
