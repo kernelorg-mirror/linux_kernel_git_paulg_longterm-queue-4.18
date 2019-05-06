@@ -1,7 +1,6 @@
 bpf-fix-use-after-free-in-bpf_evict_inode.patch
 mm-hide-incomplete-nr_indirectly_reclaimable-in-proc-zoneinfo.patch
 mm-hide-incomplete-nr_indirectly_reclaimable-in-sysfs.patch
-appletalk-Fix-compile-regression.patch
 bonding-fix-event-handling-for-stacked-bonds.patch
 failover-allow-name-change-on-IFF_UP-slave-interface.patch
 net-atm-Fix-potential-Spectre-v1-vulnerabilities.patch
