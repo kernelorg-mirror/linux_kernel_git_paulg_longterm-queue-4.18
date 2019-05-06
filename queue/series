@@ -1,5 +1,4 @@
 bpf-fix-use-after-free-in-bpf_evict_inode.patch
-IB-hfi1-Failed-to-drain-send-queue-when-QP-is-put-in.patch
 mm-hide-incomplete-nr_indirectly_reclaimable-in-proc-zoneinfo.patch
 mm-hide-incomplete-nr_indirectly_reclaimable-in-sysfs.patch
 appletalk-Fix-compile-regression.patch
@@ -18,9 +17,6 @@ ipv4-recompile-ip-options-in-ipv4_link_failure.patch
 ipv4-ensure-rcu_read_lock-in-ipv4_link_failure.patch
 net-thunderx-raise-XDP-MTU-to-1508.patch
 net-thunderx-don-t-allow-jumbo-frames-with-XDP.patch
-net-mlx5-FPGA-tls-hold-rcu-read-lock-a-bit-longer.patch
-net-tls-prevent-bad-memory-access-in-tls_is_sk_tx_de.patch
-net-mlx5-FPGA-tls-idr-remove-on-flow-delete.patch
 route-Avoid-crash-from-dereferencing-NULL-rt-from.patch
 sch_cake-Use-tc_skb_protocol-helper-for-getting-pack.patch
 sch_cake-Make-sure-we-can-write-the-IP-header-before.patch
@@ -40,8 +36,6 @@ Staging-iio-meter-fixed-typo.patch
 staging-iio-ad7192-Fix-ad7193-channel-address.patch
 iio-gyro-mpu3050-fix-chip-ID-reading.patch
 iio-gyro-bmg160-Use-millidegrees-for-temperature-sca.patch
-iio-chemical-bme680-Fix-report-temperature-in-millid.patch
-iio-chemical-bme680-Fix-SPI-read-interface.patch
 iio-cros_ec-Fix-the-maths-for-gyro-scale-calculation.patch
 iio-ad_sigma_delta-select-channel-when-reading-regis.patch
 iio-dac-mcp4725-add-missing-powerdown-bits-in-store-.patch
@@ -93,7 +87,6 @@ tpm-Fix-the-type-of-the-return-value-in-calc_tpm2_ev.patch
 Revert-kbuild-use-Oz-instead-of-Os-when-using-clang.patch
 sched-fair-Limit-sched_cfs_period_timer-loop-to-avoi.patch
 device_cgroup-fix-RCU-imbalance-in-error-case.patch
-mm-vmstat.c-fix-proc-vmstat-format-for-CONFIG_DEBUG_.patch
 ALSA-info-Fix-racy-addition-deletion-of-nodes.patch
 percpu-stop-printing-kernel-addresses.patch
 tools-include-Adopt-linux-bits.h.patch
