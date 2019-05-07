@@ -1,4 +1,4 @@
-From d4289fcc9b16b89619ee1c54f829e05e56de8b9a Mon Sep 17 00:00:00 2001
+From d73a1d4393aa3dc87cfba70c2ced7c708d5bab3e Mon Sep 17 00:00:00 2001
 From: Peter Oskolkov <posk@google.com>
 Date: Tue, 22 Jan 2019 10:02:51 -0800
 Subject: [PATCH] net: IP6 defrag: use rbtrees for IPv6 defrag
@@ -21,6 +21,8 @@ Reported-by: Tom Herbert <tom@herbertland.com>
 Cc: Eric Dumazet <edumazet@google.com>
 Cc: Florian Westphal <fw@strlen.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+[PG: skb_mark_not_on_list(skb) --> skb->next = NULL ; see a8305bff6852]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/ipv6_frag.h b/include/net/ipv6_frag.h
 index 6ced1e6899b6..28aa9b30aece 100644
@@ -45,7 +47,7 @@ index 6ced1e6899b6..28aa9b30aece 100644
  
  	head->dev = dev;
 diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
-index 36a3d8dc61f5..24264d0a4b85 100644
+index 10e3f6cfc7d3..24264d0a4b85 100644
 --- a/net/ipv6/reassembly.c
 +++ b/net/ipv6/reassembly.c
 @@ -69,8 +69,8 @@ static u8 ip6_frag_ecn(const struct ipv6hdr *ipv6h)
@@ -346,7 +348,7 @@ index 36a3d8dc61f5..24264d0a4b85 100644
 +
 +	inet_frag_reasm_finish(&fq->q, skb, reasm_data);
  
--	skb_mark_not_on_list(head);
+-	head->next = NULL;
 -	head->dev = dev;
 -	head->tstamp = fq->q.stamp;
 -	ipv6_hdr(head)->payload_len = htons(payload_len);
