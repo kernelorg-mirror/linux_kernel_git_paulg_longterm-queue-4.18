@@ -1,4 +1,4 @@
-From 8f4dc2e77cdfaf7e644ef29693fa229db29ee1de Mon Sep 17 00:00:00 2001
+From 6bf8317efa4f8e64a9ca27f0daf6ca0a1a2fd2b0 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Tue, 2 Apr 2019 08:10:47 -0700
 Subject: [PATCH] KVM: x86: Don't clear EFER during SMM transitions for 32-bit
@@ -29,10 +29,10 @@ Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 
 diff --git a/arch/x86/kvm/emulate.c b/arch/x86/kvm/emulate.c
-index f526acee2eed..f3284827c432 100644
+index 4c4f4263420c..78ec08599b67 100644
 --- a/arch/x86/kvm/emulate.c
 +++ b/arch/x86/kvm/emulate.c
-@@ -2582,15 +2582,13 @@ static int em_rsm(struct x86_emulate_ctxt *ctxt)
+@@ -2575,15 +2575,13 @@ static int em_rsm(struct x86_emulate_ctxt *ctxt)
  	 * CR0/CR3/CR4/EFER.  It's all a bit more complicated if the vCPU
  	 * supports long mode.
  	 */
@@ -50,7 +50,7 @@ index f526acee2eed..f3284827c432 100644
  
  		/* A 32-bit code segment is required to clear EFER.LMA.  */
  		memset(&cs_desc, 0, sizeof(cs_desc));
-@@ -2604,13 +2602,16 @@ static int em_rsm(struct x86_emulate_ctxt *ctxt)
+@@ -2597,13 +2595,16 @@ static int em_rsm(struct x86_emulate_ctxt *ctxt)
  	if (cr0 & X86_CR0_PE)
  		ctxt->ops->set_cr(ctxt, 0, cr0 & ~(X86_CR0_PG | X86_CR0_PE));
  
@@ -71,8 +71,8 @@ index f526acee2eed..f3284827c432 100644
 +		ctxt->ops->set_msr(ctxt, MSR_EFER, efer);
 +	}
  
- 	/*
- 	 * Give pre_leave_smm() a chance to make ISA-specific changes to the
+ 	smbase = ctxt->ops->get_smbase(ctxt);
+ 
 -- 
 2.17.1
 
