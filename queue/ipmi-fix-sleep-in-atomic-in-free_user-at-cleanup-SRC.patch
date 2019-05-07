@@ -1,4 +1,4 @@
-From 3b9a907223d7f6b9d1dadea29436842ae9bcd76d Mon Sep 17 00:00:00 2001
+From 7b229433a1f4b8adab5ea43bbb72a2968e4c920a Mon Sep 17 00:00:00 2001
 From: Corey Minyard <cminyard@mvista.com>
 Date: Wed, 3 Apr 2019 15:58:16 -0500
 Subject: [PATCH] ipmi: fix sleep-in-atomic in free_user at cleanup SRCU
@@ -46,10 +46,10 @@ Cc: stable@vger.kernel.org # 5.0
 Cc: Yang Yingliang <yangyingliang@huawei.com>
 
 diff --git a/drivers/char/ipmi/ipmi_msghandler.c b/drivers/char/ipmi/ipmi_msghandler.c
-index e8ba67834746..00bf4b17edbf 100644
+index 8eca4b0dcac0..de08256983e5 100644
 --- a/drivers/char/ipmi/ipmi_msghandler.c
 +++ b/drivers/char/ipmi/ipmi_msghandler.c
-@@ -214,6 +214,9 @@ struct ipmi_user {
+@@ -212,6 +212,9 @@ struct ipmi_user {
  
  	/* Does this interface receive IPMI events? */
  	bool gets_events;
@@ -59,9 +59,9 @@ index e8ba67834746..00bf4b17edbf 100644
  };
  
  static struct ipmi_user *acquire_ipmi_user(struct ipmi_user *user, int *index)
-@@ -1157,6 +1160,15 @@ static int intf_err_seq(struct ipmi_smi *intf,
- 	return rv;
+@@ -1069,6 +1072,15 @@ static int intf_err_seq(struct ipmi_smi *intf,
  }
+ 
  
 +static void free_user_work(struct work_struct *work)
 +{
@@ -75,7 +75,7 @@ index e8ba67834746..00bf4b17edbf 100644
  int ipmi_create_user(unsigned int          if_num,
  		     const struct ipmi_user_hndl *handler,
  		     void                  *handler_data,
-@@ -1200,6 +1212,8 @@ int ipmi_create_user(unsigned int          if_num,
+@@ -1121,6 +1133,8 @@ int ipmi_create_user(unsigned int          if_num,
  	goto out_kfree;
  
   found:
@@ -84,7 +84,7 @@ index e8ba67834746..00bf4b17edbf 100644
  	rv = init_srcu_struct(&new_user->release_barrier);
  	if (rv)
  		goto out_kfree;
-@@ -1260,8 +1274,9 @@ EXPORT_SYMBOL(ipmi_get_smi_info);
+@@ -1183,8 +1197,9 @@ EXPORT_SYMBOL(ipmi_get_smi_info);
  static void free_user(struct kref *ref)
  {
  	struct ipmi_user *user = container_of(ref, struct ipmi_user, refcount);
