@@ -43,6 +43,8 @@ ipv6-remove-dependency-of-nf_defrag_ipv6-on-ipv6-mod.patch
 ip-discard-IPv4-datagrams-with-overlapping-segments.patch
 # fa0f527358bd900ef92f925878ed6bfbd51305cc -- v4.19-rc1~140^2~128^2
 ip-use-rb-trees-for-IP-frag-queue.patch
+# 0ed4229b08c13c84a3c301a08defdc9e7f4467e6 -- v4.19-rc1~140^2~127
+ipv6-defrag-drop-non-last-frags-smaller-than-min-mtu.patch
 # 70837ffe3085c9a91488b52ca13ac84424da1042 -- v4.19-rc1~140^2~111
 ipv4-frags-precedence-bug-in-ip_expire.patch
 # 353c9cb360874e737fb000545f783df756c06f9a -- v4.19-rc1~140^2~39^2~1
