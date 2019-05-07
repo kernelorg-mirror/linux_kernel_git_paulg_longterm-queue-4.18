@@ -1,4 +1,4 @@
-From 04f5866e41fb70690e28397487d8bd8eea7d712a Mon Sep 17 00:00:00 2001
+From 500d62629cca5b8fddaf500e42dd64b5ccf4b84d Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Thu, 18 Apr 2019 17:50:52 -0700
 Subject: [PATCH] coredump: fix race condition between
@@ -70,33 +70,14 @@ Acked-by: Michal Hocko <mhocko@suse.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+[PG: drop the infiniband chunk as what was done in 4.19.37-stable.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
-diff --git a/drivers/infiniband/core/uverbs_main.c b/drivers/infiniband/core/uverbs_main.c
-index 70b7d80431a9..f2e7ffe6fc54 100644
---- a/drivers/infiniband/core/uverbs_main.c
-+++ b/drivers/infiniband/core/uverbs_main.c
-@@ -993,6 +993,8 @@ void uverbs_user_mmap_disassociate(struct ib_uverbs_file *ufile)
- 		 * will only be one mm, so no big deal.
- 		 */
- 		down_write(&mm->mmap_sem);
-+		if (!mmget_still_valid(mm))
-+			goto skip_mm;
- 		mutex_lock(&ufile->umap_lock);
- 		list_for_each_entry_safe (priv, next_priv, &ufile->umaps,
- 					  list) {
-@@ -1007,6 +1009,7 @@ void uverbs_user_mmap_disassociate(struct ib_uverbs_file *ufile)
- 			vma->vm_flags &= ~(VM_SHARED | VM_MAYSHARE);
- 		}
- 		mutex_unlock(&ufile->umap_lock);
-+	skip_mm:
- 		up_write(&mm->mmap_sem);
- 		mmput(mm);
- 	}
 diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index 92a91e7816d8..95ca1fe7283c 100644
+index 0c587ad1efe8..ca9a3ef2d159 100644
 --- a/fs/proc/task_mmu.c
 +++ b/fs/proc/task_mmu.c
-@@ -1143,6 +1143,24 @@ static ssize_t clear_refs_write(struct file *file, const char __user *buf,
+@@ -1145,6 +1145,24 @@ static ssize_t clear_refs_write(struct file *file, const char __user *buf,
  					count = -EINTR;
  					goto out_mm;
  				}
@@ -122,10 +103,10 @@ index 92a91e7816d8..95ca1fe7283c 100644
  					vma->vm_flags &= ~VM_SOFTDIRTY;
  					vma_set_page_prot(vma);
 diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
-index 89800fc7dc9d..f5de1e726356 100644
+index b02aa12170f6..437bc0beadfa 100644
 --- a/fs/userfaultfd.c
 +++ b/fs/userfaultfd.c
-@@ -629,6 +629,8 @@ static void userfaultfd_event_wait_completion(struct userfaultfd_ctx *ctx,
+@@ -632,6 +632,8 @@ static void userfaultfd_event_wait_completion(struct userfaultfd_ctx *ctx,
  
  		/* the various vma->vm_userfaultfd_ctx still points to it */
  		down_write(&mm->mmap_sem);
@@ -134,7 +115,7 @@ index 89800fc7dc9d..f5de1e726356 100644
  		for (vma = mm->mmap; vma; vma = vma->vm_next)
  			if (vma->vm_userfaultfd_ctx.ctx == release_new_ctx) {
  				vma->vm_userfaultfd_ctx = NULL_VM_UFFD_CTX;
-@@ -883,6 +885,8 @@ static int userfaultfd_release(struct inode *inode, struct file *file)
+@@ -886,6 +888,8 @@ static int userfaultfd_release(struct inode *inode, struct file *file)
  	 * taking the mmap_sem for writing.
  	 */
  	down_write(&mm->mmap_sem);
@@ -143,7 +124,7 @@ index 89800fc7dc9d..f5de1e726356 100644
  	prev = NULL;
  	for (vma = mm->mmap; vma; vma = vma->vm_next) {
  		cond_resched();
-@@ -905,6 +909,7 @@ static int userfaultfd_release(struct inode *inode, struct file *file)
+@@ -908,6 +912,7 @@ static int userfaultfd_release(struct inode *inode, struct file *file)
  		vma->vm_flags = new_flags;
  		vma->vm_userfaultfd_ctx = NULL_VM_UFFD_CTX;
  	}
@@ -151,7 +132,7 @@ index 89800fc7dc9d..f5de1e726356 100644
  	up_write(&mm->mmap_sem);
  	mmput(mm);
  wakeup:
-@@ -1333,6 +1338,8 @@ static int userfaultfd_register(struct userfaultfd_ctx *ctx,
+@@ -1336,6 +1341,8 @@ static int userfaultfd_register(struct userfaultfd_ctx *ctx,
  		goto out;
  
  	down_write(&mm->mmap_sem);
@@ -160,7 +141,7 @@ index 89800fc7dc9d..f5de1e726356 100644
  	vma = find_vma_prev(mm, start, &prev);
  	if (!vma)
  		goto out_unlock;
-@@ -1520,6 +1527,8 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
+@@ -1523,6 +1530,8 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
  		goto out;
  
  	down_write(&mm->mmap_sem);
@@ -170,7 +151,7 @@ index 89800fc7dc9d..f5de1e726356 100644
  	if (!vma)
  		goto out_unlock;
 diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
-index 0cd9f10423fb..a3fda9f024c3 100644
+index 44d356f5e47c..32c40b2d09d9 100644
 --- a/include/linux/sched/mm.h
 +++ b/include/linux/sched/mm.h
 @@ -49,6 +49,27 @@ static inline void mmdrop(struct mm_struct *mm)
@@ -202,7 +183,7 @@ index 0cd9f10423fb..a3fda9f024c3 100644
   * mmget() - Pin the address space associated with a &struct mm_struct.
   * @mm: The address space to pin.
 diff --git a/mm/mmap.c b/mm/mmap.c
-index 41eb48d9b527..bd7b9f293b39 100644
+index 0b40dc3de049..0e39ff8a299f 100644
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
 @@ -45,6 +45,7 @@
@@ -213,7 +194,7 @@ index 41eb48d9b527..bd7b9f293b39 100644
  
  #include <linux/uaccess.h>
  #include <asm/cacheflush.h>
-@@ -2525,7 +2526,8 @@ find_extend_vma(struct mm_struct *mm, unsigned long addr)
+@@ -2490,7 +2491,8 @@ find_extend_vma(struct mm_struct *mm, unsigned long addr)
  	vma = find_vma_prev(mm, addr, &prev);
  	if (vma && (vma->vm_start <= addr))
  		return vma;
@@ -223,7 +204,7 @@ index 41eb48d9b527..bd7b9f293b39 100644
  		return NULL;
  	if (prev->vm_flags & VM_LOCKED)
  		populate_vma_page_range(prev, addr, prev->vm_end, NULL);
-@@ -2551,6 +2553,9 @@ find_extend_vma(struct mm_struct *mm, unsigned long addr)
+@@ -2516,6 +2518,9 @@ find_extend_vma(struct mm_struct *mm, unsigned long addr)
  		return vma;
  	if (!(vma->vm_flags & VM_GROWSDOWN))
  		return NULL;
