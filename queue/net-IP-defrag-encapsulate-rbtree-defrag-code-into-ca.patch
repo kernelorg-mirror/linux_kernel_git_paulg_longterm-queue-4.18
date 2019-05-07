@@ -1,4 +1,4 @@
-From c23f35d19db3b36ffb9e04b08f1d91565d15f84f Mon Sep 17 00:00:00 2001
+From 5e6da389fd45cd99a3edeca975992bc075dc29b7 Mon Sep 17 00:00:00 2001
 From: Peter Oskolkov <posk@google.com>
 Date: Tue, 22 Jan 2019 10:02:50 -0800
 Subject: [PATCH] net: IP defrag: encapsulate rbtree defrag code into callable
@@ -15,9 +15,11 @@ Cc: Eric Dumazet <edumazet@google.com>
 Cc: Florian Westphal <fw@strlen.de>
 Cc: Tom Herbert <tom@herbertland.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+[PG: skb_mark_not_on_list(skb) --> skb->next = NULL ; see a8305bff6852]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/inet_frag.h b/include/net/inet_frag.h
-index 1662cbc0b46b..b02bf737d019 100644
+index 335cf7851f12..008f64823c41 100644
 --- a/include/net/inet_frag.h
 +++ b/include/net/inet_frag.h
 @@ -77,8 +77,8 @@ struct inet_frag_queue {
@@ -49,10 +51,10 @@ index 1662cbc0b46b..b02bf737d019 100644
 +
  #endif
 diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-index 760a9e52e02b..9f69411251d0 100644
+index 31b84893e1b7..5b6d84cbf258 100644
 --- a/net/ipv4/inet_fragment.c
 +++ b/net/ipv4/inet_fragment.c
-@@ -25,6 +25,62 @@
+@@ -24,6 +24,62 @@
  #include <net/sock.h>
  #include <net/inet_frag.h>
  #include <net/inet_ecn.h>
@@ -115,7 +117,7 @@ index 760a9e52e02b..9f69411251d0 100644
  
  /* Given the OR values of all fragments, apply RFC 3168 5.3 requirements
   * Value : 0xff if frame should be dropped.
-@@ -123,6 +179,28 @@ static void inet_frag_destroy_rcu(struct rcu_head *head)
+@@ -122,6 +178,28 @@ static void inet_frag_destroy_rcu(struct rcu_head *head)
  	kmem_cache_free(f->frags_cachep, q);
  }
  
@@ -144,7 +146,7 @@ index 760a9e52e02b..9f69411251d0 100644
  void inet_frag_destroy(struct inet_frag_queue *q)
  {
  	struct sk_buff *fp;
-@@ -224,3 +302,218 @@ struct inet_frag_queue *inet_frag_find(struct netns_frags *nf, void *key)
+@@ -223,3 +301,218 @@ struct inet_frag_queue *inet_frag_find(struct netns_frags *nf, void *key)
  	return fq;
  }
  EXPORT_SYMBOL(inet_frag_find);
@@ -364,7 +366,7 @@ index 760a9e52e02b..9f69411251d0 100644
 +}
 +EXPORT_SYMBOL(inet_frag_pull_head);
 diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index 867be8f7f1fa..486ecb0aeb87 100644
+index 03576ff7557e..5a1d39e32196 100644
 --- a/net/ipv4/ip_fragment.c
 +++ b/net/ipv4/ip_fragment.c
 @@ -57,57 +57,6 @@
@@ -456,7 +458,7 @@ index 867be8f7f1fa..486ecb0aeb87 100644
  	head->dev = dev_get_by_index_rcu(net, qp->iif);
  	if (!head->dev)
  		goto out;
-@@ -344,12 +275,10 @@ static int ip_frag_reinit(struct ipq *qp)
+@@ -345,12 +276,10 @@ static int ip_frag_reinit(struct ipq *qp)
  static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb)
  {
  	struct net *net = container_of(qp->q.net, struct net, ipv4.frags);
@@ -471,7 +473,7 @@ index 867be8f7f1fa..486ecb0aeb87 100644
  	int err = -ENOENT;
  	u8 ecn;
  
-@@ -413,62 +342,13 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb)
+@@ -414,62 +343,13 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb)
  	/* Makes sure compiler wont do silly aliasing games */
  	barrier();
  
@@ -537,7 +539,7 @@ index 867be8f7f1fa..486ecb0aeb87 100644
  
  	qp->q.stamp = skb->tstamp;
  	qp->q.meat += skb->len;
-@@ -501,10 +381,16 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb)
+@@ -502,10 +382,16 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb)
  	skb_dst_drop(skb);
  	return -EINPROGRESS;
  
@@ -555,7 +557,7 @@ index 867be8f7f1fa..486ecb0aeb87 100644
  err:
  	kfree_skb(skb);
  	return err;
-@@ -516,13 +402,8 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
+@@ -517,13 +403,8 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
  {
  	struct net *net = container_of(qp->q.net, struct net, ipv4.frags);
  	struct iphdr *iph;
@@ -571,7 +573,7 @@ index 867be8f7f1fa..486ecb0aeb87 100644
  	u8 ecn;
  
  	ipq_kill(qp);
-@@ -532,117 +413,23 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
+@@ -533,117 +414,23 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
  		err = -EINVAL;
  		goto out_fail;
  	}
@@ -685,7 +687,7 @@ index 867be8f7f1fa..486ecb0aeb87 100644
 -	sub_frag_mem_limit(qp->q.net, head->truesize);
 -
 -	*nextp = NULL;
--	skb_mark_not_on_list(head);
+-	head->next = NULL;
 -	head->prev = NULL;
 -	head->dev = dev;
 -	head->tstamp = qp->q.stamp;
@@ -698,7 +700,7 @@ index 867be8f7f1fa..486ecb0aeb87 100644
  	iph->tot_len = htons(len);
  	iph->tos |= ecn;
  
-@@ -655,7 +442,7 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
+@@ -656,7 +443,7 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
  	 * from one very small df-fragment and one large non-df frag.
  	 */
  	if (qp->max_df_size == qp->q.max_size) {
@@ -707,7 +709,7 @@ index 867be8f7f1fa..486ecb0aeb87 100644
  		iph->frag_off = htons(IP_DF);
  	} else {
  		iph->frag_off = 0;
-@@ -753,28 +540,6 @@ struct sk_buff *ip_check_defrag(struct net *net, struct sk_buff *skb, u32 user)
+@@ -754,28 +541,6 @@ struct sk_buff *ip_check_defrag(struct net *net, struct sk_buff *skb, u32 user)
  }
  EXPORT_SYMBOL(ip_check_defrag);
  
