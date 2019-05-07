@@ -329,7 +329,7 @@ index 31b84893e1b7..5b6d84cbf258 100644
 +	sub_frag_mem_limit(q->net, head->truesize);
 +
 +	*nextp = NULL;
-+	skb_mark_not_on_list(head);
++	head->next = NULL;
 +	head->prev = NULL;
 +	head->tstamp = q->stamp;
 +}
