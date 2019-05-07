@@ -1,4 +1,4 @@
-From e34b8252a3d2893ca55c82dbfcdaa302fa03d400 Mon Sep 17 00:00:00 2001
+From 3f4adbb7c2262c8a2a1f59ad3a118a089c9f9c1c Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Wed, 13 Feb 2019 09:57:22 -0800
 Subject: [PATCH] nfit/ars: Introduce scrub_flags
@@ -14,10 +14,10 @@ Reviewed-by: Toshi Kani <toshi.kani@hpe.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
 
 diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
-index 9a23ae74e82b..90312892093e 100644
+index 810fbc96fd18..bb62571e3117 100644
 --- a/drivers/acpi/nfit/core.c
 +++ b/drivers/acpi/nfit/core.c
-@@ -1317,19 +1317,23 @@ static ssize_t scrub_show(struct device *dev,
+@@ -1298,19 +1298,23 @@ static ssize_t scrub_show(struct device *dev,
  		struct device_attribute *attr, char *buf)
  {
  	struct nvdimm_bus_descriptor *nd_desc;
@@ -49,7 +49,7 @@ index 9a23ae74e82b..90312892093e 100644
  	device_unlock(dev);
  	return rc;
  }
-@@ -3072,7 +3076,7 @@ static unsigned int __acpi_nfit_scrub(struct acpi_nfit_desc *acpi_desc,
+@@ -2950,7 +2954,7 @@ static unsigned int __acpi_nfit_scrub(struct acpi_nfit_desc *acpi_desc,
  
  	lockdep_assert_held(&acpi_desc->init_mutex);
  
@@ -58,7 +58,7 @@ index 9a23ae74e82b..90312892093e 100644
  		return 0;
  
  	if (query_rc == -EBUSY) {
-@@ -3146,7 +3150,7 @@ static void __sched_ars(struct acpi_nfit_desc *acpi_desc, unsigned int tmo)
+@@ -3024,7 +3028,7 @@ static void __sched_ars(struct acpi_nfit_desc *acpi_desc, unsigned int tmo)
  {
  	lockdep_assert_held(&acpi_desc->init_mutex);
  
@@ -67,7 +67,7 @@ index 9a23ae74e82b..90312892093e 100644
  	/* note this should only be set from within the workqueue */
  	if (tmo)
  		acpi_desc->scrub_tmo = tmo;
-@@ -3162,7 +3166,7 @@ static void notify_ars_done(struct acpi_nfit_desc *acpi_desc)
+@@ -3040,7 +3044,7 @@ static void notify_ars_done(struct acpi_nfit_desc *acpi_desc)
  {
  	lockdep_assert_held(&acpi_desc->init_mutex);
  
@@ -76,7 +76,7 @@ index 9a23ae74e82b..90312892093e 100644
  	acpi_desc->scrub_count++;
  	if (acpi_desc->scrub_count_state)
  		sysfs_notify_dirent(acpi_desc->scrub_count_state);
-@@ -3451,7 +3455,7 @@ int acpi_nfit_ars_rescan(struct acpi_nfit_desc *acpi_desc,
+@@ -3312,7 +3316,7 @@ int acpi_nfit_ars_rescan(struct acpi_nfit_desc *acpi_desc,
  	struct nfit_spa *nfit_spa;
  
  	mutex_lock(&acpi_desc->init_mutex);
@@ -85,7 +85,7 @@ index 9a23ae74e82b..90312892093e 100644
  		mutex_unlock(&acpi_desc->init_mutex);
  		return 0;
  	}
-@@ -3530,7 +3534,7 @@ void acpi_nfit_shutdown(void *data)
+@@ -3391,7 +3395,7 @@ void acpi_nfit_shutdown(void *data)
  	mutex_unlock(&acpi_desc_lock);
  
  	mutex_lock(&acpi_desc->init_mutex);
@@ -95,11 +95,11 @@ index 9a23ae74e82b..90312892093e 100644
  	mutex_unlock(&acpi_desc->init_mutex);
  
 diff --git a/drivers/acpi/nfit/nfit.h b/drivers/acpi/nfit/nfit.h
-index 871fb3de3b30..897ce10192a0 100644
+index df31a2721573..94710e579598 100644
 --- a/drivers/acpi/nfit/nfit.h
 +++ b/drivers/acpi/nfit/nfit.h
-@@ -210,6 +210,11 @@ struct nfit_mem {
- 	int family;
+@@ -181,6 +181,11 @@ struct nfit_mem {
+ 	bool has_lsw;
  };
  
 +enum scrub_flags {
@@ -110,7 +110,7 @@ index 871fb3de3b30..897ce10192a0 100644
  struct acpi_nfit_desc {
  	struct nvdimm_bus_descriptor nd_desc;
  	struct acpi_table_header acpi_header;
-@@ -231,8 +236,7 @@ struct acpi_nfit_desc {
+@@ -202,8 +207,7 @@ struct acpi_nfit_desc {
  	unsigned int max_ars;
  	unsigned int scrub_count;
  	unsigned int scrub_mode;
