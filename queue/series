@@ -1,190 +1,380 @@
+# 1da6c4d9140cb7c13e87667dc4e1488d6c8fc10f -- v5.1-rc4~19^2~27^2~7
 bpf-fix-use-after-free-in-bpf_evict_inode.patch
+# stable specific
 mm-hide-incomplete-nr_indirectly_reclaimable-in-proc-zoneinfo.patch
+# stable specific
 mm-hide-incomplete-nr_indirectly_reclaimable-in-sysfs.patch
+# 92480b3977fd3884649d404cbbaf839b70035699 -- v5.1-rc6~26^2~15
 bonding-fix-event-handling-for-stacked-bonds.patch
+# 8065a779f17e94536a1c4dcee4f9d88011672f97 -- v5.1-rc6~21^2~29
 failover-allow-name-change-on-IFF_UP-slave-interface.patch
+# 899537b73557aafbdd11050b501cf54b4f5c45af -- v5.1-rc6~26^2~9
 net-atm-Fix-potential-Spectre-v1-vulnerabilities.patch
+# 3b2e2904deb314cc77a2192f506f2fd44e3d10d0 -- v5.1-rc6~26^2~11
 net-bridge-fix-per-port-af_packet-sockets.patch
+# c5b493ce192bd7a4e7bd073b5685aad121eeef82 -- v5.1-rc6~21^2~22
 net-bridge-multicast-use-rcu-to-access-port-list-fro.patch
+# d85e8be2a5a02869f815dd0ac2d743deb4cd7957 -- v5.1-rc6~26^2~8
 net-Fix-missing-meta-data-in-skb-with-vlan-packet.patch
+# 988dc4a9a3b66be75b30405a5494faf0dc7cffb6 -- v5.1-rc6~21^2~25
 net-fou-do-not-use-guehdr-after-iptunnel_pull_offloa.patch
+# 50ce163a72d817a99e8974222dcf2886d5deb1ae -- v5.1-rc6~26^2~1
 tcp-tcp_grow_window-needs-to-respect-tcp_space.patch
+# 43c2adb9df7ddd6560fd3546d925b42cef92daa0 -- v5.1-rc6~21^2~30
 team-set-slave-to-promisc-if-team-is-already-in-prom.patch
+# d1841533e54876f152a30ac398a34f47ad6590b1 -- v5.1-rc6~21^2~26
 tipc-missing-entries-in-name-table-of-publications.patch
+# 813dbeb656d6c90266f251d8bd2b02d445afa63f -- v5.1-rc6~21^2~27
 vhost-reject-zero-size-iova-range.patch
+# ed0de45a1008991fdaa27a0152befcb74d126a8b -- v5.1-rc6~21^2~5
 ipv4-recompile-ip-options-in-ipv4_link_failure.patch
+# c543cb4a5f07e09237ec0fc2c60c9f131b2c79ad -- v5.1-rc6~26^2~21
 ipv4-ensure-rcu_read_lock-in-ipv4_link_failure.patch
+# 5ee15c101f29e0093ffb5448773ccbc786eb313b -- v5.1-rc6~21^2~23^2~1
 net-thunderx-raise-XDP-MTU-to-1508.patch
+# 1f227d16083b2e280b7dde4ca78883d75593f2fd -- v5.1-rc6~21^2~23^2
 net-thunderx-don-t-allow-jumbo-frames-with-XDP.patch
+# 9c69a13205151c0d801de9f9d83a818e6e8f60ec -- v5.1-rc6~26^2~13
 route-Avoid-crash-from-dereferencing-NULL-rt-from.patch
+# 7969e5c40dfd04799d4341f1b7cd266b6e47f227 -- v4.19-rc1~140^2~128^2~2
 ip-discard-IPv4-datagrams-with-overlapping-segments.patch
+# fa0f527358bd900ef92f925878ed6bfbd51305cc -- v4.19-rc1~140^2~128^2
 ip-use-rb-trees-for-IP-frag-queue.patch
+# 70837ffe3085c9a91488b52ca13ac84424da1042 -- v4.19-rc1~140^2~111
 ipv4-frags-precedence-bug-in-ip_expire.patch
+# 353c9cb360874e737fb000545f783df756c06f9a -- v4.19-rc1~140^2~39^2~1
 ip-add-helpers-to-process-in-order-fragments-faster.patch
+# a4fd284a1f8fd4b6c59aa59db2185b1e17c5c11c -- v4.19-rc1~140^2~39^2
 ip-process-in-order-fragments-efficiently.patch
+# 5d407b071dc369c26a38398326ee2be53651cfe4 -- v4.19-rc4~33^2~12
 ip-frags-fix-crash-in-ip_do_fragment.patch
+# 0ff89efb524631ac9901b81446b453c29711c376 -- v4.20-rc1~14^2~486
 ip-fail-fast-on-IP-defrag-errors.patch
+# 70b095c84326640eeacfd69a411db8fc36e8ab1a -- v4.19-rc1~140^2~309^2~1
+ipv6-remove-dependency-of-nf_defrag_ipv6-on-ipv6-mod.patch
+# ade446403bfb79d3528d56071a84b15351a139ad -- v4.20~27^2~39
 net-ipv4-do-not-handle-duplicate-fragments-as-overla.patch
+# c23f35d19db3b36ffb9e04b08f1d91565d15f84f -- v5.1-rc1~178^2~423^2~3
 net-IP-defrag-encapsulate-rbtree-defrag-code-into-ca.patch
+# d4289fcc9b16b89619ee1c54f829e05e56de8b9a -- v5.1-rc1~178^2~423^2~2
 net-IP6-defrag-use-rbtrees-for-IPv6-defrag.patch
+# 997dd96471641e147cb2c33ad54284000d0f5e35 -- v5.1-rc1~178^2~423^2~1
 net-IP6-defrag-use-rbtrees-in-nf_conntrack_reasm.c.patch
+# b98749cac4a695f084a5ff076f4510b23e353ecd -- v5.1-rc6~24^2
 CIFS-keep-FileInfo-handle-live-during-oplock-break.patch
+# 6a3eb3360667170988f8a6477f6686242061488a -- v5.1-rc6~24^2~4
 cifs-Fix-use-after-free-in-SMB2_write.patch
+# 088aaf17aa79300cab14dbee2569c58cfafd7d6e -- v5.1-rc6~24^2~3
 cifs-Fix-use-after-free-in-SMB2_read.patch
+# e6d0fb7b34f264f72c33053558a360a6a734905e -- v5.1-rc6~24^2~1
 cifs-fix-handle-leak-in-smb2_query_symlink.patch
+# 8f4dc2e77cdfaf7e644ef29693fa229db29ee1de -- v5.1-rc6~28^2~7
 KVM-x86-Don-t-clear-EFER-during-SMM-transitions-for-.patch
+# 99c221796a810055974b54c02e8f53297e48d146 -- v5.1-rc6~28^2~14
 KVM-x86-svm-make-sure-NMI-is-injected-after-nmi_sing.patch
+# 0a8a29be499cbb67df79370aaf5109085509feb8 -- v5.1-rc6~15^2~6^2~17
 Staging-iio-meter-fixed-typo.patch
+# 7ce0f216221856a17fc4934b39284678a5fef2e9 -- v5.1-rc6~15^2~6^2~15
 staging-iio-ad7192-Fix-ad7193-channel-address.patch
+# 409a51e0a4a5f908763191fae2c29008632eb712 -- v5.1-rc6~15^2~6^2~13
 iio-gyro-mpu3050-fix-chip-ID-reading.patch
+# 40a7198a4a01037003c7ca714f0d048a61e729ac -- v5.1-rc6~15^2~6^2~16
 iio-gyro-bmg160-Use-millidegrees-for-temperature-sca.patch
+# 3d02d7082e5823598090530c3988a35f69689943 -- v5.1-rc6~15^2~6^2~3
 iio-cros_ec-Fix-the-maths-for-gyro-scale-calculation.patch
+# fccfb9ce70ed4ea7a145f77b86de62e38178517f -- v5.1-rc6~15^2~6^2~1
 iio-ad_sigma_delta-select-channel-when-reading-regis.patch
+# 06003531502d06bc89d32528f6ec96bf978790f9 -- v5.1-rc6~15^2~6^2~7
 iio-dac-mcp4725-add-missing-powerdown-bits-in-store-.patch
+# 20ea39ef9f2f911bd01c69519e7d69cfec79fde3 -- v5.1-rc6~15^2~6^2~14
 iio-Fix-scan-mask-selection.patch
+# 09c6bdee51183a575bf7546890c8c137a75a2b44 -- v5.1-rc6~15^2~6^2~12
 iio-adc-at91-disable-adc-channel-interrupt-in-timeou.patch
+# 7f75591fc5a123929a29636834d1bcb8b5c9fee3 -- v5.1-rc6~15^2~6^2
 iio-core-fix-a-possible-circular-locking-dependency.patch
+# fe2d3df639a7940a125a33d6460529b9689c5406 -- v5.1-rc6~15^2~6^2~8
 io-accel-kxcjk1013-restore-the-range-after-resume.patch
+# 131ac62253dba79daf4a6d83ab12293d2b9863d3 -- v5.1-rc6~15^2~5
 staging-most-core-use-device-description-as-name.patch
+# 08b7c2f9208f0e2a32159e4e7a4831b7adb10a3e -- v5.1-rc6~15^2~4
 staging-comedi-vmk80xx-Fix-use-of-uninitialized-sema.patch
+# 663d294b4768bfd89e529e069bffa544a830b5bf -- v5.1-rc6~15^2~3
 staging-comedi-vmk80xx-Fix-possible-double-free-of-u.patch
+# 660cf4ce9d0f3497cc7456eaa6d74c8b71d6282c -- v5.1-rc6~15^2~1
 staging-comedi-ni_usb6501-Fix-use-of-uninitialized-m.patch
+# af4b54a2e5ba18259ff9aac445bf546dd60d037e -- v5.1-rc6~15^2
 staging-comedi-ni_usb6501-Fix-possible-double-free-o.patch
+# b26e36b7ef36a8a3a147b1609b2505f8a4ecf511 -- v5.1-rc6~5^2
 ALSA-hda-realtek-add-two-more-pin-configuration-sets.patch
+# 2a3f7221acddfe1caa9ff09b3a8158c39b2fdeac -- v5.1-rc6~5^2~1
 ALSA-core-Fix-card-races-between-register-and-discon.patch
+# 738c06d0e4562e0acf9f2c7438a22b2d5afc67aa -- v5.1-rc6~17^2~8
 Input-elan_i2c-add-hardware-ID-for-multiple-Lenovo-l.patch
+# 6b87784b53592a90d21576be8eff688b56d93cce -- v5.1-rc6~13^2~3
 serial-sh-sci-Fix-HSCIF-RX-sampling-point-adjustment.patch
+# ace965696da2611af759f0284e26342b7b6cec89 -- v5.1-rc6~13^2~4
 serial-sh-sci-Fix-HSCIF-RX-sampling-point-calculatio.patch
+# b2ecf00631362a83744e5ec249947620db5e240c -- v5.1-rc6~13^2~1
 vt-fix-cursor-when-clearing-the-screen.patch
+# be549d49115422f846b6d96ee8fd7173a5f7ceb0 -- v5.1-rc6~2^2~2
 scsi-core-set-result-when-the-command-cannot-be-disp.patch
+# 0228034d8e5915b98c33db35a98f5e909e848ae9 -- v5.1-rc6~2^2~1
 Revert-scsi-fcoe-clear-FC_RP_STARTED-flags-when-rece.patch
+# 4a58038b9e420276157785afa0a0bbb4b9bc2265 -- v5.1-rc6~28^2~16
 Revert-svm-Fix-AVIC-incomplete-IPI-emulation.patch
+# 04f5866e41fb70690e28397487d8bd8eea7d712a -- v5.1-rc6~14^2
 coredump-fix-race-condition-between-mmget_not_zero-g.patch
+# 3b9a907223d7f6b9d1dadea29436842ae9bcd76d -- v5.1-rc6~25^2
 ipmi-fix-sleep-in-atomic-in-free_user-at-cleanup-SRC.patch
+# 678cce4019d746da6c680c48ba9e6d417803e127 -- v5.1-rc6~22^2
 crypto-x86-poly1305-fix-overflow-during-partial-redu.patch
+# a66477b0efe511d98dde3e4aaeb189790e6f0a39 -- v5.1-rc6~23^2^2~7
 drm-ttm-fix-out-of-bounds-read-in-ttm_put_pages-v2.patch
+# ff8acf929014b7f87315588e0daf8597c8aa9d1c -- v5.1-rc6~18^2
 arm64-futex-Restore-oldval-initialization-to-work-ar.patch
+# 3ff9c075cc767b3060bdac12da72fc94dd7da1b8 -- v5.1-rc6~7^2~3
 x86-kprobes-Verify-stack-frame-on-kretprobe.patch
+# fabe38ab6b2bd9418350284c63825f13b8a6abba -- v5.1-rc6~7^2~2
 kprobes-Mark-ftrace-mcount-handler-functions-nokprob.patch
+# 5f843ed415581cfad4ef8fefe31c138a8346ca8a -- v5.1-rc6~7^2~9
 kprobes-Fix-error-check-when-reusing-optimized-probe.patch
+# 746ba11f170603bf1eaade817553a6c2e9135bbe -- v5.1-rc6~26^2~17^2~2
 rt2x00-do-not-increment-sequence-number-while-re-tra.patch
+# 4856bfd230985e43e84c26473c91028ff0a533bd -- v5.1-rc6~21^2~35^2~7
 mac80211-do-not-call-driver-wake_tx_queue-op-during-.patch
+# 1925e7d3d4677e681cc2e878c2bdbeaee988c8e2 -- v5.1-rc6~23^2^2~1
 drm-amdgpu-gmc9-fix-VM_L2_CNTL3-programming.patch
+# 3fe3331bb285700ab2253dbb07f8e478fcea2f1b -- v5.1-rc6~7^2~4
 perf-x86-amd-Add-event-map-for-AMD-Family-17h.patch
+# 1de7edbb59c8f1b46071f66c5c97b8a59569eb51 -- v5.1-rc6~8^2~1
 x86-cpu-bugs-Use-__initconst-for-const-init-data.patch
+# 9d5dcc93a6ddfc78124f006ccd3637ce070ef2fc -- v5.1-rc6~7^2~6
 perf-x86-Fix-incorrect-PEBS_REGS.patch
+# 2f5fb19341883bb6e37da351bc3700489d8506a7 -- v5.1-rc6~8^2~8
 x86-speculation-Prevent-deadlock-on-ssb_state-lock.patch
+# 3f2552f7e9c5abef2775c53f7af66532f8bf65bc -- v5.1-rc6~6^2
 timers-sched_clock-Prevent-generic-sched_clock-wrap-.patch
+# 317a992ab9266b86b774b9f6b0f87eb4f59879a1 -- v5.1-rc1~41^2^2~3
 nfit-ars-Remove-ars_start_flags.patch
+# e34b8252a3d2893ca55c82dbfcdaa302fa03d400 -- v5.1-rc1~41^2^2~2
 nfit-ars-Introduce-scrub_flags.patch
+# 5479b2757f26fe9908fc341d105b2097fe820b6f -- v5.1-rc1~41^2^2~1
 nfit-ars-Allow-root-to-busy-poll-the-ARS-state-machi.patch
+# 78153dd45e7e0596ba32b15d02bda08e1513111e -- v5.1-rc1~41^2^2
 nfit-ars-Avoid-stale-ARS-results.patch
+# 4bf780996669280171c9cd58196512849b93434e -- v5.0-rc1~108^2~88
 mmc-sdhci-Fix-data-command-CRC-error-handling.patch
+# 869f8a69bb3a4aec4eb914a330d4ba53a9eed495 -- v5.0-rc1~108^2~87
 mmc-sdhci-Rename-SDHCI_ACMD12_ERR-and-SDHCI_INT_ACMD.patch
+# af849c86109d79222e549826068bbf4e7f9a2472 -- v5.0-rc1~108^2~86
 mmc-sdhci-Handle-auto-command-errors.patch
+# ec91e78d378cc5d4b43805a1227d8e04e5dfa17d -- v5.0-rc1~87^2~40
 modpost-file2alias-go-back-to-simple-devtable-lookup.patch
+# f880eea68fe593342fa6e09be9bb661f3c297aec -- v5.0-rc1~87^2~39
 modpost-file2alias-check-prototype-of-handler.patch
+# 442601e87a4769a8daba4976ec3afa5222ca211d -- v5.1-rc1~69^2^2~32
 tpm-tpm_i2c_atmel-Return-E2BIG-when-the-transfer-is-.patch
+# b9d0a85d6b2e76630cfd4c475ee3af4109bfd87a -- v5.1-rc5~31^2~3
 tpm-Fix-the-type-of-the-return-value-in-calc_tpm2_ev.patch
+# a75bb4eb9e565b9f5115e2e8c07377ce32cbe69a -- v5.1-rc3~25^2~8
 Revert-kbuild-use-Oz-instead-of-Os-when-using-clang.patch
+# 2e8e19226398db8265a8e675fcc0118b9e80c9e8 -- v5.1-rc6~9^2~1
 sched-fair-Limit-sched_cfs_period_timer-loop-to-avoi.patch
+# 0fcc4c8c044e117ac126ab6df4138ea9a67fa2a9 -- v5.1-rc6~11^2
 device_cgroup-fix-RCU-imbalance-in-error-case.patch
+# 8c2f870890fd28e023b0fcf49dcee333f2c8bad7 -- v5.1-rc6~5^2~2
 ALSA-info-Fix-racy-addition-deletion-of-nodes.patch
+# 00206a69ee32f03e6f40837684dcbe475ea02266 -- v5.1-rc6~12^2
 percpu-stop-printing-kernel-addresses.patch
+# ba4aa02b417f08a0bee5e7b8ed70cac788a7c854 -- v4.20-rc1~169^2~5^2~11
 tools-include-Adopt-linux-bits.h.patch
+# 24d6638302b48328a58c13439276d4531af4ca7d -- v4.20-rc1~20^2~3^2~98
 ASoC-rockchip-add-missing-INTERLEAVED-PCM-attribute.patch
+# b59dfdaef173677b0b7e10f375226c0a1114fd20 -- v4.20-rc1~91
 i2c-hid-properly-terminate-i2c_hid_dmi_desc_override.patch
+# 71492580571467fb7177aade19c18ce7486267f5 -- v5.1-rc1~164^2~41
 locking-lockdep-Add-debug_locks-check-in-__lock_down.patch
+# 9002b21465fa4d829edfc94a5a441005cffaa972 -- v5.1-rc4~10^2
 kernel-sysctl.c-fix-out-of-bounds-access-when-settin.patch
+# cd5125d8f51882279f50506bb9c7e5e89dc9bef3 -- v4.20-rc1~14^2~125^2~29
 netfilter-nf_tables-split-set-destruction-in-deactiv.patch
+# b2e3d68d1251a051a620f9086e18f7ffa6833b5b -- v5.0-rc5~34^2~15^2~4
 netfilter-nft_compat-destroy-function-must-not-have-.patch
+# 0ef235c71755c5f36c50282fcf2d7d08709be344 -- v4.20-rc1~14^2~125^2~28
 netfilter-nf_tables-warn-when-expr-implements-only-o.patch
+# f6ac8585897684374a19863fff21186a05805286 -- v5.0-rc6~19^2~22^2~2
 netfilter-nf_tables-unbind-set-in-rule-from-commit-p.patch
+# 947e492c0fc2132ae5fca081a9c2952ccaab0404 -- v5.0-rc6~19^2~22^2
 netfilter-nft_compat-don-t-use-refcount_inc-on-newly.patch
+# b8e204006340b7aaf32bd2b9806c692f6e0cb38a -- v5.1-rc1~178^2~30^2~28
 netfilter-nft_compat-use-.release_ops-and-remove-lis.patch
+# 40ba1d9b4d19796afc9b7ece872f5f3e8f5e2c13 -- v5.1-rc1~31^2~18^2~3
 netfilter-nf_tables-fix-set-double-free-in-abort-pat.patch
+# 273fe3f1006ea5ebc63d6729e43e8e45e32b256a -- v5.1-rc1~31^2~18^2~2
 netfilter-nf_tables-bogus-EBUSY-when-deleting-set-af.patch
+# 8ffcd32f64633926163cdd07a7d295c500a947d1 -- v5.1-rc3~35^2~28^2~3
 netfilter-nf_tables-bogus-EBUSY-in-helper-removal-fr.patch
+# 986103e7920cabc0b910749e77ae5589d3934d52 -- v4.20-rc6~1^2~25
 net-ibmvnic-Fix-RTNL-deadlock-during-device-reset.patch
+# 8b318f30ab4ef9bbc1241e6f8c1db366dbd347f2 -- v5.1-rc1~178^2~35^2~9
 net-mvpp2-fix-validate-for-PPv2.1.patch
+# 7159a986b4202343f6cca3bb8079ecace5816fd6 -- v5.1-rc1~45^2~7
 ext4-fix-some-error-pointer-dereferences.patch
+# 2ac695d1d602ce00b12170242f58c3d3a8e36d04 -- v5.1-rc4~19^2~24^2
 tipc-handle-the-err-returned-from-cmd-header-functio.patch
+# 40853d6fc619a6fd3d3177c3973a2eac9b598a80 -- v5.1-rc1~9^2~40
 loop-do-not-print-warn-message-if-partition-scan-is-.patch
+# e4056bbb6719fe713bfc4030ac78e8e97ddf7574 -- v5.1-rc1~23^2~23^2~51
 drm-rockchip-fix-for-mailbox-read-validation.patch
+# 4c404ce23358d5d8fbdeb7a6021a9b33d3c3c167 -- v5.1-rc1~31^2~44
 vsock-virtio-fix-kernel-panic-from-virtio_transport_.patch
+# c93a49b9769e435990c82297aa0baa31e1538790 -- v5.0-rc8~23^2~2^2
 ipvs-fix-warning-on-unused-variable.patch
+# dd9a994fc68d196a052b73747e3366c57d14a09e -- v5.1-rc5~7^2~2
 powerpc-vdso32-fix-CLOCK_MONOTONIC-on-PPC64.patch
+# c97617a81a7616d49bc3700959e08c6c6f447093 -- v5.0-rc6~32^2
 ALSA-hda-ca0132-Fix-build-error-without-CONFIG_PCI.patch
+# 3acca1dd17060332cfab15693733cdaf9fba1c90 -- v5.1-rc1~178^2~5
 net-dsa-mv88e6xxx-add-call-to-mv88e6xxx_ports_cmode_.patch
+# 05fd5c2c61732152a6bddc318aae62d7e436629b -- v5.1-rc7~17^2~2
 cifs-fix-memory-leak-in-SMB2_read.patch
+# 652727bbe1b17993636346716ae5867627793647 -- v5.1-rc7~17^2~1
 cifs-do-not-attempt-cifs-operation-on-smb2-rename-er.patch
+# 91862cc7867bba4ee5c8fcf0ca2f1d30427b6129 -- v5.1-rc7~13^2~1
 tracing-Fix-a-memory-leak-by-early-error-exit-in-tra.patch
+# b987222654f84f7b4ca95b3a55eca784cb30235b -- v5.1-rc7~13^2~2
 tracing-Fix-buffer_ref-pipe-ops.patch
+# 102bbe34b31c9159e714432afd64458f6f3876d7 -- v5.1-rc7~14^2~1
 gpio-eic-sprd-Fix-incorrect-irq-type-setting-for-the.patch
+# e153abc0739ff77bd89c9ba1688cdb963464af97 -- v5.1-rc7~11^2~7
 zram-pass-down-the-bvec-we-need-to-read-into-in-the-.patch
+# ae3d6a323347940f0548bbb4b17f0bb2e9164169 -- v5.1-rc7~11^2~6
 lib-Kconfig.debug-fix-build-error-without-CONFIG_BLO.patch
+# 79b4a9cf0e2ea8203ce777c8d5cfa86c71eae86e -- v5.1-rc7~25^2~1
 MIPS-scall64-o32-Fix-indirect-syscall-number-load.patch
+# d6097c9e4454adf1f8f2c9547c2fa6060d55d952 -- v5.1-rc7~13^2
 trace-Fix-preempt_enable_no_resched-abuse.patch
+# 7c39f7f671d2acc0a1f39ebbbee4303ad499bbfa -- v5.1-rc7~4^2~5
 IB-rdmavt-Fix-frwr-memory-registration.patch
+# c660133c339f9ab684fdf568c0d51b9ae5e86002 -- v5.1-rc7~4^2~3
 RDMA-mlx5-Do-not-allow-the-user-to-write-to-the-cloc.patch
+# a860fa7b96e1a1c974556327aa1aee852d434c21 -- v5.1-rc7~8^2
 sched-numa-Fix-a-possible-divide-by-zero.patch
+# 1bcb344086f3ecf8d6705f6d708441baa823beb3 -- v5.1-rc7~18^2~3
 ceph-only-use-d_name-directly-when-parent-is-locked.patch
+# 76a495d666e5043ffc315695f8241f5e94a98849 -- v5.1-rc7~18^2~2
 ceph-ensure-d_name-stability-in-ceph_dentry_hash.patch
+# 37659182bff1eeaaeadcfc8f853c6d2b6dbc3f47 -- v5.1-rc7~18^2
 ceph-fix-ci-i_head_snapc-leak.patch
+# e6abc8caa6deb14be2a206253f7e1c5e37e9515b -- v5.1-rc7~23^2~2
 nfsd-Don-t-release-the-callback-slot-unless-it-was-a.patch
+# d58431eacb226222430940134d97bfd72f292fcd -- v5.1-rc7~23^2~4
 sunrpc-don-t-mark-uninitialised-items-as-VALID.patch
+# 82c99f7a81f28f8c1be5f701c8377d14c4075b10 -- v5.1-rc7~9^2
 perf-x86-intel-Update-KBL-Package-C-state-events-to-.patch
+# 3a349763cf11e63534b8f2d302f2d0c790566497 -- v5.1-rc7~6^2
 Input-synaptics-rmi4-write-config-register-values-to.patch
+# 492855939bdb59c6f947b0b5b44af9ad82b7e38c -- v5.1-rc4~12^2
 vfio-type1-Limit-DMA-mappings-per-container.patch
+# 907bd68a2edc491849e2fdcfe52c4596627bca94 -- v5.1-rc7~5^2~2
 dmaengine-sh-rcar-dmac-With-cyclic-DMA-residue-0-is-.patch
+# 6e7da74775348d96e2d7efaf3f91410e18c481ef -- v5.1-rc7~5^2~1
 dmaengine-sh-rcar-dmac-Fix-glitch-in-dmaengine_tx_st.patch
+# e17b1af96b2afc38e684aa2f1033387e2ed10029 -- v5.1-rc7~1^2
 ARM-8857-1-efi-enable-CP15-DMB-instructions-before-c.patch
+# 8adddf349fda0d3de2f6bb41ddf838cbf36a8ad2 -- v5.1-rc7~2^2~2
 powerpc-mm-radix-Make-Radix-require-HUGETLB_PAGE.patch
+# d08106796a78a4273e39e1bbdf538dc4334b2635 -- v5.1-rc7~15^2~2^2~3
 drm-vc4-Fix-memory-leak-during-gpu-reset.patch
+# 9fa246256e09dc30820524401cdbeeaadee94025 -- v5.1-rc7~15^2~6
 Revert-drm-i915-fbdev-Actually-configure-untiled-dis.patch
+# 462ce5d963f18b71c63f6b7730a35a2ee5273540 -- v5.1-rc7~15^2~2^2~1
 drm-vc4-Fix-compilation-error-reported-by-kbuild-tes.patch
+# 7529b2574a7aaf902f1f8159fbc2a7caa74be559 -- v5.1-rc1~142^2~78
 USB-Add-new-USB-LPM-helpers.patch
+# d7a6c0ce8d26412903c7981503bad9e1cc7c45d2 -- v5.1-rc1~142^2~77
 USB-Consolidate-LPM-checks-to-avoid-enabling-LPM-twi.patch
+# baf76f0c58aec435a3a864075b8f6d8ee5d1f17e -- v5.1-rc7~10
 slip-make-slhc_free-silently-accept-an-error-pointer.patch
+# 91d3f8a629849968dc91d6ce54f2d46abf4feb7f -- v5.1-rc1~147^2~4
 intel_th-gth-Fix-an-off-by-one-in-output-unassigning.patch
+# 89189557b47b35683a27c80ee78aef18248eefb4 -- v5.1-rc7~11^2
 fs-proc-proc_sysctl.c-Fix-a-NULL-pointer-dereference.patch
+# 4d43d395fed124631ca02356c711facb90185175 -- v5.1-rc1~134^2~2
 workqueue-Try-to-catch-flush_work-without-INIT_WORK.patch
+# 26528be6720bb40bc8844e97ee73a37e530e9c5e -- v5.1-rc1~147^2~67
 binder-fix-handling-of-misaligned-binder-object.patch
+# 1b02cd6a2d7f3e2a6a5262887d2cb2912083e42f -- v5.1-rc6~9^2
 sched-deadline-Correctly-handle-active-0-lag-timers.patch
+# 7c2bd9a39845bfb6d72ddb55ce737650271f6f96 -- v5.1-rc5~3^2~4
 NFS-Forbid-setting-AF_INET6-to-struct-sockaddr_in-si.patch
+# 7caa56f006e9d712b44f27b32520c66420d5cbc6 -- v5.1-rc7~20^2~11^2~2
 netfilter-ebtables-CONFIG_COMPAT-drop-a-bogus-WARN_O.patch
+# 01ca667133d019edc9f0a1f70a272447c84ec41f -- v5.1-rc4~19^2~42^2
 fm10k-Fix-a-potential-NULL-pointer-dereference.patch
+# 6f07e5f06c8712acc423485f657799fc8e11e56c -- v5.1-rc4~19^2~24^2~2
 tipc-check-bearer-name-with-right-length-in-tipc_nl_.patch
+# 8c63bf9ab4be8b83bd8c34aacfd2f1d2c8901c8a -- v5.1-rc4~19^2~24^2~1
 tipc-check-link-name-with-right-length-in-tipc_nl_co.patch
+# d3706566ae3d92677b932dd156157fd6c72534b1 -- v5.1-rc6~21^2~20
 net-netrom-Fix-error-cleanup-path-of-nr_proto_init.patch
+# dd3ac9a684358b8c1d5c432ca8322aaf5e4f28ee -- v5.1-rc6~21^2~17
 net-rds-Check-address-length-before-reading-address-.patch
+# 032be5f19a94de51093851757089133dcc1e92aa -- v5.1-rc7~20^2~2
 rxrpc-fix-race-condition-in-rxrpc_input_packet.patch
+# 154989e45fd8de9bfb52bbd6e5ea763e437e54c5 -- v5.0-rc1~52^2~169
 aio-clear-IOCB_HIPRI.patch
+# bc9bff61624ac33b7c95861abea1af24ee7a94fc -- v5.0-rc1~115^2~6
 aio-use-assigned-completion-handler.patch
+# 432c79978c33ecef91b1b04cea6936c20810da29 -- v5.0-rc1~115^2~5
 aio-separate-out-ring-reservation-from-req-allocatio.patch
+# 2bc4ca9bb600cbe36941da2b2a67189fc4302a04 -- v5.0-rc1~115^2~4
 aio-don-t-zero-entire-aio_kiocb-aio_get_req.patch
+# 71ebc6fef0f53459f37fb39e1466792232fa52ee -- v5.0-rc1~115^2~2
 aio-use-iocb_put-instead-of-open-coding-it.patch
+# 88a6f18b950e2e4dce57d31daa151105f4f3dcff -- v5.0-rc1~115^2~1
 aio-split-out-iocb-copy-from-io_submit_one.patch
+# 875736bb3f3ded168469f6a14df7a938416a99d5 -- v5.0-rc1~115^2
 aio-abstract-out-io_event-filler-helper.patch
+# ec51f8ee1e63498e9f521ec0e5a6d04622bb2c67 -- v5.0-rc6~8^2~8
 aio-initialize-kiocb-private-in-case-any-filesystems.patch
+# b53119f13a04879c3bf502828d99d13726639ead -- v5.1-rc4~29^2~8
 pin-iocb-through-aio.patch
+# 833f4154ed560232120bc475935ee1d6a20e159f -- v5.1-rc4~29^2~7
 aio-fold-lookup_kiocb-into-its-sole-caller.patch
+# a9339b7855094ba11a97e8822ae038135e879e79 -- v5.1-rc4~29^2~6
 aio-keep-io_event-in-aio_kiocb.patch
+# 2bb874c0d873d13bd9b9b9c6d7b7c4edab18c8b4 -- v5.1-rc4~29^2~5
 aio-store-event-at-final-iocb_put.patch
+# af5c72b1fc7a00aa484e90b0c4e0eeb582545634 -- v5.1-rc4~29^2~4
 Fix-aio_poll-races.patch
+# ce02ef06fcf7a399a6276adb83f37373d10cbbe1 -- v5.1-rc1~125^2
 x86-retpolines-Raise-limit-for-generating-indirect-c.patch
+# a9d57ef15cbe327fe54416dd194ee0ea66ae53a4 -- v5.1-rc3~2^2~3
 x86-retpolines-Disable-switch-jump-tables-when-retpo.patch
+# f2c57d91b0d96aa13ccff4e3b178038f17b00658 -- v4.20-rc1~52^2~1
 mm-Fix-warning-in-insert_pfn.patch
+# 12209993e98c5fa1855c467f22a24e3d5b8be205 -- v5.0-rc1~141^2
 x86-fpu-Don-t-export-__kernel_fpu_-begin-end.patch
+# 20ff83f10f113c88d0bb74589389b05250994c16 -- v5.1-rc7~20^2
 ipv4-add-sanity-checks-in-ipv4_link_failure.patch
+# 19fad20d15a6494f47f85d869f00b11343ee5c78 -- v5.1-rc7~20^2~29
 ipv4-set-the-tcp_min_rtt_wlen-range-from-0-to-one-da.patch
+# 151f0dddbbfe4c35c9c5b64873115aafd436af9d -- v5.1-rc7~20^2~25^2
 mlxsw-spectrum-Fix-autoneg-status-in-ethtool.patch
+# ace329f4ab3ba434be2adf618073c752d083b524 -- v5.1-rc7~20^2~17^2
 net-mlx5e-ethtool-Remove-unsupported-SFP-EEPROM-high.patch
+# 4b9fc7146249a6e0e3175d0acc033fdcd2bfcb17 -- v5.1-rc7~20^2~3
 net-rds-exchange-of-8K-and-1M-pool.patch
+# 0453c682459583910d611a96de928f4442205493 -- v5.1-rc7~20^2~1
 net-rose-fix-unbound-loop-in-rose_loopback_timer.patch
+# b561af36b1841088552464cdc3f6371d92f17710 -- v5.1-rc7~20^2~10
 net-stmmac-move-stmmac_check_ether_addr-to-driver-pr.patch
+# 9188d5ca454fd665145904267e726e9e8d122f5c -- v5.1-rc7~20^2~21
 net-tls-fix-refcount-adjustment-in-fallback.patch
+# e0c1d14a1a3211dccf0540a6703ffbd5d2a75bdb -- v5.1-rc7~20^2~22
 stmmac-pci-Adjust-IOT2000-matching.patch
+# 925b0c841e066b488cc3a60272472b2c56300704 -- v5.1-rc7~20^2~18
 team-fix-possible-recursive-locking-when-add-slaves.patch
-add-here
+# e59f5bd759b7dee57593c5b6c0441609bda5d530 -- v5.0-rc1~137^2~61
 powerpc-fsl-Add-FSL_PPC_BOOK3E-as-supported-arch-for.patch
