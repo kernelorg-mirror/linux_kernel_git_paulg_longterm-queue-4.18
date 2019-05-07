@@ -23,6 +23,8 @@ ipv4-frags-precedence-bug-in-ip_expire.patch
 ip-add-helpers-to-process-in-order-fragments-faster.patch
 ip-process-in-order-fragments-efficiently.patch
 ip-frags-fix-crash-in-ip_do_fragment.patch
+ip-fail-fast-on-IP-defrag-errors.patch
+net-ipv4-do-not-handle-duplicate-fragments-as-overla.patch
 net-IP-defrag-encapsulate-rbtree-defrag-code-into-ca.patch
 net-IP6-defrag-use-rbtrees-for-IPv6-defrag.patch
 net-IP6-defrag-use-rbtrees-in-nf_conntrack_reasm.c.patch
