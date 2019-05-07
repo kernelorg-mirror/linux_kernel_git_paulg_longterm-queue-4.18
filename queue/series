@@ -53,6 +53,12 @@ ip-process-in-order-fragments-efficiently.patch
 ip-frags-fix-crash-in-ip_do_fragment.patch
 # 0ff89efb524631ac9901b81446b453c29711c376 -- v4.20-rc1~14^2~486
 ip-fail-fast-on-IP-defrag-errors.patch
+# 2475f59c618ea58e9f72ae5ded2db392ee47810d -- v4.20-rc1~14^2~283
+ipv6-discard-IP-frag-queue-on-more-errors.patch
+# 83619623929815a76fa7af49309d2cdfcf024fd3 -- v4.20-rc1~14^2~282
+net-ipfrag-let-ip-6-frag_high_thresh-in-ns-be-higher.patch
+# 7de414a9dd91426318df7b63da024b2b07e53df5 -- v4.20-rc2~33^2~25
+net-drop-skb-on-failure-in-ip_check_defrag.patch
 # ade446403bfb79d3528d56071a84b15351a139ad -- v4.20~27^2~39
 net-ipv4-do-not-handle-duplicate-fragments-as-overla.patch
 # c23f35d19db3b36ffb9e04b08f1d91565d15f84f -- v5.1-rc1~178^2~423^2~3
