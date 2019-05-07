@@ -84,7 +84,7 @@ index 92ddc19e7bf7..4834b4eb0206 100644
 -		if (test_bit(CONFIG_QOS_DISABLED, &rt2x00dev->flags))
 -			__clear_bit(ENTRY_TXD_GENERATE_SEQ, &txdesc->flags);
 -		else
-+	    	if (ieee80211_is_beacon(hdr->frame_control)) {
++		if (ieee80211_is_beacon(hdr->frame_control)) {
 +			__set_bit(ENTRY_TXD_GENERATE_SEQ, &txdesc->flags);
  			/* H/W will generate sequence number */
  			return;

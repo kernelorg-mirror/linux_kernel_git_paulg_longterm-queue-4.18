@@ -1,4 +1,4 @@
-From 5f843ed415581cfad4ef8fefe31c138a8346ca8a Mon Sep 17 00:00:00 2001
+From b44b195e99b7be6a312dadf4f728217afcf32f1d Mon Sep 17 00:00:00 2001
 From: Masami Hiramatsu <mhiramat@kernel.org>
 Date: Mon, 15 Apr 2019 15:01:25 +0900
 Subject: [PATCH] kprobes: Fix error check when reusing optimized probes
@@ -52,18 +52,18 @@ Link: http://lkml.kernel.org/r/155530808559.32517.539898325433642204.stgit@devno
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 
 diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index c83e54727131..b1ea30a5540e 100644
+index 07f912b765db..381a245ee05f 100644
 --- a/kernel/kprobes.c
 +++ b/kernel/kprobes.c
-@@ -709,7 +709,6 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
+@@ -703,7 +703,6 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
  static int reuse_unused_kprobe(struct kprobe *ap)
  {
  	struct optimized_kprobe *op;
 -	int ret;
  
+ 	BUG_ON(!kprobe_unused(ap));
  	/*
- 	 * Unused kprobe MUST be on the way of delayed unoptimizing (means
-@@ -720,9 +719,8 @@ static int reuse_unused_kprobe(struct kprobe *ap)
+@@ -715,9 +714,8 @@ static int reuse_unused_kprobe(struct kprobe *ap)
  	/* Enable the probe again */
  	ap->flags &= ~KPROBE_FLAG_DISABLED;
  	/* Optimize it again (remove from op->list) */
