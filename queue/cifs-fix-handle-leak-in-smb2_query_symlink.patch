@@ -1,4 +1,4 @@
-From e6d0fb7b34f264f72c33053558a360a6a734905e Mon Sep 17 00:00:00 2001
+From 44d02b0b411060c1f4268140e9ee9e881eaf54b1 Mon Sep 17 00:00:00 2001
 From: Ronnie Sahlberg <lsahlber@redhat.com>
 Date: Wed, 10 Apr 2019 07:47:22 +1000
 Subject: [PATCH] cifs: fix handle leak in smb2_query_symlink()
@@ -17,10 +17,10 @@ Signed-off-by: Steve French <stfrench@microsoft.com>
 Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
 
 diff --git a/fs/cifs/smb2ops.c b/fs/cifs/smb2ops.c
-index 00225e699d03..c36ff0d1fe2a 100644
+index 373e33f90080..0c1d6fed4eba 100644
 --- a/fs/cifs/smb2ops.c
 +++ b/fs/cifs/smb2ops.c
-@@ -2389,6 +2389,8 @@ smb2_query_symlink(const unsigned int xid, struct cifs_tcon *tcon,
+@@ -1775,6 +1775,8 @@ smb2_query_symlink(const unsigned int xid, struct cifs_tcon *tcon,
  
  	rc = SMB2_open(xid, &oparms, utf16_path, &oplock, NULL, &err_iov,
  		       &resp_buftype);
@@ -28,7 +28,7 @@ index 00225e699d03..c36ff0d1fe2a 100644
 +		SMB2_close(xid, tcon, fid.persistent_fid, fid.volatile_fid);
  	if (!rc || !err_iov.iov_base) {
  		rc = -ENOENT;
- 		goto free_path;
+ 		goto querty_exit;
 -- 
 2.17.1
 
