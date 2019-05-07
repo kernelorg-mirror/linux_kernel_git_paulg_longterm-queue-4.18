@@ -1,4 +1,4 @@
-From 997dd96471641e147cb2c33ad54284000d0f5e35 Mon Sep 17 00:00:00 2001
+From c5382cd7824e6996f66a410485f5b01c2b5ecef1 Mon Sep 17 00:00:00 2001
 From: Peter Oskolkov <posk@google.com>
 Date: Tue, 22 Jan 2019 10:02:52 -0800
 Subject: [PATCH] net: IP6 defrag: use rbtrees in nf_conntrack_reasm.c
@@ -22,9 +22,11 @@ Reported-by: Tom Herbert <tom@herbertland.com>
 Cc: Eric Dumazet <edumazet@google.com>
 Cc: Florian Westphal <fw@strlen.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+[PG: skb_mark_not_on_list(skb) --> skb->next = NULL ; see a8305bff6852]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index 181da2c40f9a..cb1b4772dac0 100644
+index 043ed8eb0ab9..cb1b4772dac0 100644
 --- a/net/ipv6/netfilter/nf_conntrack_reasm.c
 +++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
 @@ -136,6 +136,9 @@ static void __net_exit nf_ct_frags6_sysctl_unregister(struct net *net)
@@ -290,7 +292,7 @@ index 181da2c40f9a..cb1b4772dac0 100644
 +	inet_frag_reasm_finish(&fq->q, skb, reasm_data);
  
 -	head->ignore_df = 1;
--	skb_mark_not_on_list(head);
+-	head->next = NULL;
 -	head->dev = dev;
 -	head->tstamp = fq->q.stamp;
 -	ipv6_hdr(head)->payload_len = htons(payload_len);
