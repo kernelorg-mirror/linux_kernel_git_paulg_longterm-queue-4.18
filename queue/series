@@ -17,11 +17,8 @@ ipv4-ensure-rcu_read_lock-in-ipv4_link_failure.patch
 net-thunderx-raise-XDP-MTU-to-1508.patch
 net-thunderx-don-t-allow-jumbo-frames-with-XDP.patch
 route-Avoid-crash-from-dereferencing-NULL-rt-from.patch
-sch_cake-Use-tc_skb_protocol-helper-for-getting-pack.patch
-sch_cake-Make-sure-we-can-write-the-IP-header-before.patch
 nfp-flower-replace-CFI-with-vlan-present.patch
 nfp-flower-remove-vlan-CFI-bit-from-push-vlan-action.patch
-sch_cake-Simplify-logic-in-cake_select_tin.patch
 net-IP-defrag-encapsulate-rbtree-defrag-code-into-ca.patch
 net-IP6-defrag-use-rbtrees-for-IPv6-defrag.patch
 net-IP6-defrag-use-rbtrees-in-nf_conntrack_reasm.c.patch
