@@ -1,0 +1,26 @@
+From 7f334a7e1ae113212e39aafba51352ea9ab8c9f9 Mon Sep 17 00:00:00 2001
+From: Su Yanjun <suyj.fnst@cn.fujitsu.com>
+Date: Sat, 29 Dec 2018 14:07:55 -0500
+Subject: [PATCH] ipv6: fix typo in net/ipv6/reassembly.c
+
+commit 7f334a7e1ae113212e39aafba51352ea9ab8c9f9 upstream.
+
+Signed-off-by: Su Yanjun <suyj.fnst@cn.fujitsu.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+
+diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
+index a5bb59ee50ac..36a3d8dc61f5 100644
+--- a/net/ipv6/reassembly.c
++++ b/net/ipv6/reassembly.c
+@@ -210,7 +210,7 @@ static int ip6_frag_queue(struct frag_queue *fq, struct sk_buff *skb,
+ 	if (next && next->ip_defrag_offset < end)
+ 		goto discard_fq;
+ 
+-	/* Note : skb->ip_defrag_offset and skb->dev share the same location */
++	/* Note : skb->ip_defrag_offset and skb->sk share the same location */
+ 	dev = skb->dev;
+ 	if (dev)
+ 		fq->iif = dev->ifindex;
+-- 
+2.17.1
+
