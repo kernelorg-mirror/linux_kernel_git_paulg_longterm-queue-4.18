@@ -1,4 +1,4 @@
-From 678cce4019d746da6c680c48ba9e6d417803e127 Mon Sep 17 00:00:00 2001
+From 27486447f4f2a66105ed071a40f31abaed1e00ea Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sun, 31 Mar 2019 13:04:11 -0700
 Subject: [PATCH] crypto: x86/poly1305 - fix overflow during partial reduction
@@ -75,7 +75,7 @@ index 3b6e70d085da..8457cdd47f75 100644
  	# h0 = h0 & 0x3ffffff
  	andl		$0x3ffffff,%ebx
 diff --git a/arch/x86/crypto/poly1305-sse2-x86_64.S b/arch/x86/crypto/poly1305-sse2-x86_64.S
-index e6add74d78a5..6f0be7a86964 100644
+index c88c670cb5fc..5851c7418fb7 100644
 --- a/arch/x86/crypto/poly1305-sse2-x86_64.S
 +++ b/arch/x86/crypto/poly1305-sse2-x86_64.S
 @@ -253,16 +253,16 @@ ENTRY(poly1305_block_sse2)
@@ -99,7 +99,7 @@ index e6add74d78a5..6f0be7a86964 100644
  	add		%eax,h1
  	# h0 = h0 & 0x3ffffff
  	andl		$0x3ffffff,%ebx
-@@ -524,6 +524,12 @@ ENTRY(poly1305_2block_sse2)
+@@ -520,6 +520,12 @@ ENTRY(poly1305_2block_sse2)
  	paddq		t2,t1
  	movq		t1,d4
  
@@ -112,7 +112,7 @@ index e6add74d78a5..6f0be7a86964 100644
  	# d1 += d0 >> 26
  	mov		d0,%rax
  	shr		$26,%rax
-@@ -562,16 +568,16 @@ ENTRY(poly1305_2block_sse2)
+@@ -558,16 +564,16 @@ ENTRY(poly1305_2block_sse2)
  	# h0 += (d4 >> 26) * 5
  	mov		d4,%rax
  	shr		$26,%rax
@@ -134,10 +134,10 @@ index e6add74d78a5..6f0be7a86964 100644
  	# h0 = h0 & 0x3ffffff
  	andl		$0x3ffffff,%ebx
 diff --git a/crypto/testmgr.h b/crypto/testmgr.h
-index f267633cf13a..d18a37629f05 100644
+index 0bf6c6fffe84..be22bec0b09d 100644
 --- a/crypto/testmgr.h
 +++ b/crypto/testmgr.h
-@@ -5634,7 +5634,49 @@ static const struct hash_testvec poly1305_tv_template[] = {
+@@ -5535,7 +5535,49 @@ static const struct hash_testvec poly1305_tv_template[] = {
  		.psize		= 80,
  		.digest		= "\x13\x00\x00\x00\x00\x00\x00\x00"
  				  "\x00\x00\x00\x00\x00\x00\x00\x00",
@@ -187,7 +187,7 @@ index f267633cf13a..d18a37629f05 100644
 +	}
  };
  
- /* NHPoly1305 test vectors from https://github.com/google/adiantum */
+ /*
 -- 
 2.17.1
 
