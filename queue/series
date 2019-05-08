@@ -200,8 +200,6 @@ tools-include-Adopt-linux-bits.h.patch
 locking-lockdep-Add-debug_locks-check-in-__lock_down.patch
 # 0ef235c71755c5f36c50282fcf2d7d08709be344 -- v4.20-rc1~14^2~125^2~28
 netfilter-nf_tables-warn-when-expr-implements-only-o.patch
-# 947e492c0fc2132ae5fca081a9c2952ccaab0404 -- v5.0-rc6~19^2~22^2
-netfilter-nft_compat-don-t-use-refcount_inc-on-newly.patch
 # b8e204006340b7aaf32bd2b9806c692f6e0cb38a -- v5.1-rc1~178^2~30^2~28
 netfilter-nft_compat-use-.release_ops-and-remove-lis.patch
 # 273fe3f1006ea5ebc63d6729e43e8e45e32b256a -- v5.1-rc1~31^2~18^2~2
