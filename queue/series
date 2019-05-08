@@ -202,8 +202,6 @@ locking-lockdep-Add-debug_locks-check-in-__lock_down.patch
 netfilter-nf_tables-warn-when-expr-implements-only-o.patch
 # 7caa56f006e9d712b44f27b32520c66420d5cbc6 -- v5.1-rc7~20^2~11^2~2
 netfilter-ebtables-CONFIG_COMPAT-drop-a-bogus-WARN_O.patch
-# 8b318f30ab4ef9bbc1241e6f8c1db366dbd347f2 -- v5.1-rc1~178^2~35^2~9
-net-mvpp2-fix-validate-for-PPv2.1.patch
 # 7159a986b4202343f6cca3bb8079ecace5816fd6 -- v5.1-rc1~45^2~7
 ext4-fix-some-error-pointer-dereferences.patch
 # 2ac695d1d602ce00b12170242f58c3d3a8e36d04 -- v5.1-rc4~19^2~24^2
