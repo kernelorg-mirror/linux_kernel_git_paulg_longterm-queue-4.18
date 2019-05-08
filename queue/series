@@ -210,8 +210,6 @@ tipc-handle-the-err-returned-from-cmd-header-functio.patch
 loop-do-not-print-warn-message-if-partition-scan-is-.patch
 # e4056bbb6719fe713bfc4030ac78e8e97ddf7574 -- v5.1-rc1~23^2~23^2~51
 drm-rockchip-fix-for-mailbox-read-validation.patch
-# c93a49b9769e435990c82297aa0baa31e1538790 -- v5.0-rc8~23^2~2^2
-ipvs-fix-warning-on-unused-variable.patch
 # dd9a994fc68d196a052b73747e3366c57d14a09e -- v5.1-rc5~7^2~2
 powerpc-vdso32-fix-CLOCK_MONOTONIC-on-PPC64.patch
 # c97617a81a7616d49bc3700959e08c6c6f447093 -- v5.0-rc6~32^2
