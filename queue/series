@@ -200,8 +200,6 @@ tools-include-Adopt-linux-bits.h.patch
 locking-lockdep-Add-debug_locks-check-in-__lock_down.patch
 # cd5125d8f51882279f50506bb9c7e5e89dc9bef3 -- v4.20-rc1~14^2~125^2~29
 netfilter-nf_tables-split-set-destruction-in-deactiv.patch
-# b2e3d68d1251a051a620f9086e18f7ffa6833b5b -- v5.0-rc5~34^2~15^2~4
-netfilter-nft_compat-destroy-function-must-not-have-.patch
 # 0ef235c71755c5f36c50282fcf2d7d08709be344 -- v4.20-rc1~14^2~125^2~28
 netfilter-nf_tables-warn-when-expr-implements-only-o.patch
 # f6ac8585897684374a19863fff21186a05805286 -- v5.0-rc6~19^2~22^2~2
