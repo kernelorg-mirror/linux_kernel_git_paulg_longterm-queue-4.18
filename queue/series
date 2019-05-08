@@ -198,22 +198,14 @@ percpu-stop-printing-kernel-addresses.patch
 tools-include-Adopt-linux-bits.h.patch
 # 71492580571467fb7177aade19c18ce7486267f5 -- v5.1-rc1~164^2~41
 locking-lockdep-Add-debug_locks-check-in-__lock_down.patch
-# cd5125d8f51882279f50506bb9c7e5e89dc9bef3 -- v4.20-rc1~14^2~125^2~29
-netfilter-nf_tables-split-set-destruction-in-deactiv.patch
 # 0ef235c71755c5f36c50282fcf2d7d08709be344 -- v4.20-rc1~14^2~125^2~28
 netfilter-nf_tables-warn-when-expr-implements-only-o.patch
-# f6ac8585897684374a19863fff21186a05805286 -- v5.0-rc6~19^2~22^2~2
-netfilter-nf_tables-unbind-set-in-rule-from-commit-p.patch
 # 947e492c0fc2132ae5fca081a9c2952ccaab0404 -- v5.0-rc6~19^2~22^2
 netfilter-nft_compat-don-t-use-refcount_inc-on-newly.patch
 # b8e204006340b7aaf32bd2b9806c692f6e0cb38a -- v5.1-rc1~178^2~30^2~28
 netfilter-nft_compat-use-.release_ops-and-remove-lis.patch
-# 40ba1d9b4d19796afc9b7ece872f5f3e8f5e2c13 -- v5.1-rc1~31^2~18^2~3
-netfilter-nf_tables-fix-set-double-free-in-abort-pat.patch
 # 273fe3f1006ea5ebc63d6729e43e8e45e32b256a -- v5.1-rc1~31^2~18^2~2
 netfilter-nf_tables-bogus-EBUSY-when-deleting-set-af.patch
-# 8ffcd32f64633926163cdd07a7d295c500a947d1 -- v5.1-rc3~35^2~28^2~3
-netfilter-nf_tables-bogus-EBUSY-in-helper-removal-fr.patch
 # 986103e7920cabc0b910749e77ae5589d3934d52 -- v4.20-rc6~1^2~25
 net-ibmvnic-Fix-RTNL-deadlock-during-device-reset.patch
 # 8b318f30ab4ef9bbc1241e6f8c1db366dbd347f2 -- v5.1-rc1~178^2~35^2~9
