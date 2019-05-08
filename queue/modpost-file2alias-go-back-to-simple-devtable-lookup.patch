@@ -1,4 +1,4 @@
-From ec91e78d378cc5d4b43805a1227d8e04e5dfa17d Mon Sep 17 00:00:00 2001
+From aac384d60ba9e5d61961ccc74908f44898c943d2 Mon Sep 17 00:00:00 2001
 From: Masahiro Yamada <yamada.masahiro@socionext.com>
 Date: Thu, 22 Nov 2018 13:28:41 +0900
 Subject: [PATCH] modpost: file2alias: go back to simple devtable lookup
@@ -17,9 +17,11 @@ format.
 
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
 Acked-by: Mathieu Malaterre <malat@debian.org>
+[PG: drop the "typec" entry removal/addition - not present in 4.18.x]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/mod/file2alias.c b/scripts/mod/file2alias.c
-index 28a61665bb9c..7e4aededfd37 100644
+index 52fd54a8fe39..6d43183db0a4 100644
 --- a/scripts/mod/file2alias.c
 +++ b/scripts/mod/file2alias.c
 @@ -50,46 +50,6 @@ struct devtable {
@@ -69,9 +71,9 @@ index 28a61665bb9c..7e4aededfd37 100644
  /* Define a variable f that holds the value of field f of struct devid
   * based at address m.
   */
-@@ -110,16 +70,6 @@ extern struct devtable *__start___devtable[], *__stop___devtable[];
+@@ -102,16 +62,6 @@ extern struct devtable *__start___devtable[], *__stop___devtable[];
  #define DEF_FIELD_ADDR(m, devid, f) \
- 	DEF_FIELD_ADDR_VAR(m, devid, f, f)
+ 	typeof(((struct devid *)0)->f) *f = ((m) + OFF_##devid##_##f)
  
 -/* Add a table entry.  We test function type matches while we're here. */
 -#define ADD_TO_DEVTABLE(device_id, type, function) \
@@ -86,7 +88,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  #define ADD(str, sep, cond, field)                              \
  do {                                                            \
          strcat(str, sep);                                       \
-@@ -439,7 +389,6 @@ static int do_hid_entry(const char *filename,
+@@ -431,7 +381,6 @@ static int do_hid_entry(const char *filename,
  
  	return 1;
  }
@@ -94,7 +96,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: ieee1394:venNmoNspNverN */
  static int do_ieee1394_entry(const char *filename,
-@@ -464,7 +413,6 @@ static int do_ieee1394_entry(const char *filename,
+@@ -456,7 +405,6 @@ static int do_ieee1394_entry(const char *filename,
  	add_wildcard(alias);
  	return 1;
  }
@@ -102,7 +104,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: pci:vNdNsvNsdNbcNscNiN. */
  static int do_pci_entry(const char *filename,
-@@ -508,7 +456,6 @@ static int do_pci_entry(const char *filename,
+@@ -500,7 +448,6 @@ static int do_pci_entry(const char *filename,
  	add_wildcard(alias);
  	return 1;
  }
@@ -110,7 +112,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* looks like: "ccw:tNmNdtNdmN" */
  static int do_ccw_entry(const char *filename,
-@@ -532,7 +479,6 @@ static int do_ccw_entry(const char *filename,
+@@ -524,7 +471,6 @@ static int do_ccw_entry(const char *filename,
  	add_wildcard(alias);
  	return 1;
  }
@@ -118,7 +120,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* looks like: "ap:tN" */
  static int do_ap_entry(const char *filename,
-@@ -543,7 +489,6 @@ static int do_ap_entry(const char *filename,
+@@ -535,7 +481,6 @@ static int do_ap_entry(const char *filename,
  	sprintf(alias, "ap:t%02X*", dev_type);
  	return 1;
  }
@@ -126,7 +128,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* looks like: "css:tN" */
  static int do_css_entry(const char *filename,
-@@ -554,7 +499,6 @@ static int do_css_entry(const char *filename,
+@@ -546,7 +491,6 @@ static int do_css_entry(const char *filename,
  	sprintf(alias, "css:t%01X", type);
  	return 1;
  }
@@ -134,7 +136,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: "serio:tyNprNidNexN" */
  static int do_serio_entry(const char *filename,
-@@ -574,7 +518,6 @@ static int do_serio_entry(const char *filename,
+@@ -566,7 +510,6 @@ static int do_serio_entry(const char *filename,
  	add_wildcard(alias);
  	return 1;
  }
@@ -142,7 +144,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* looks like: "acpi:ACPI0003" or "acpi:PNP0C0B" or "acpi:LNXVIDEO" or
   *             "acpi:bbsspp" (bb=base-class, ss=sub-class, pp=prog-if)
-@@ -612,7 +555,6 @@ static int do_acpi_entry(const char *filename,
+@@ -604,7 +547,6 @@ static int do_acpi_entry(const char *filename,
  	}
  	return 1;
  }
@@ -150,7 +152,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* looks like: "pnp:dD" */
  static void do_pnp_device_entry(void *symval, unsigned long size,
-@@ -736,7 +678,6 @@ static int do_pcmcia_entry(const char *filename,
+@@ -725,7 +667,6 @@ static int do_pcmcia_entry(const char *filename,
  	add_wildcard(alias);
  	return 1;
  }
@@ -158,7 +160,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  static int do_vio_entry(const char *filename, void *symval,
  		char *alias)
-@@ -756,7 +697,6 @@ static int do_vio_entry(const char *filename, void *symval,
+@@ -745,7 +686,6 @@ static int do_vio_entry(const char *filename, void *symval,
  	add_wildcard(alias);
  	return 1;
  }
@@ -166,7 +168,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  #define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))
  
-@@ -829,7 +769,6 @@ static int do_input_entry(const char *filename, void *symval,
+@@ -818,7 +758,6 @@ static int do_input_entry(const char *filename, void *symval,
  		do_input(alias, *swbit, 0, INPUT_DEVICE_ID_SW_MAX);
  	return 1;
  }
@@ -174,7 +176,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  static int do_eisa_entry(const char *filename, void *symval,
  		char *alias)
-@@ -841,7 +780,6 @@ static int do_eisa_entry(const char *filename, void *symval,
+@@ -830,7 +769,6 @@ static int do_eisa_entry(const char *filename, void *symval,
  		strcat(alias, "*");
  	return 1;
  }
@@ -182,7 +184,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: parisc:tNhvNrevNsvN */
  static int do_parisc_entry(const char *filename, void *symval,
-@@ -861,7 +799,6 @@ static int do_parisc_entry(const char *filename, void *symval,
+@@ -850,7 +788,6 @@ static int do_parisc_entry(const char *filename, void *symval,
  	add_wildcard(alias);
  	return 1;
  }
@@ -190,7 +192,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: sdio:cNvNdN. */
  static int do_sdio_entry(const char *filename,
-@@ -878,7 +815,6 @@ static int do_sdio_entry(const char *filename,
+@@ -867,7 +804,6 @@ static int do_sdio_entry(const char *filename,
  	add_wildcard(alias);
  	return 1;
  }
@@ -198,7 +200,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: ssb:vNidNrevN. */
  static int do_ssb_entry(const char *filename,
-@@ -895,7 +831,6 @@ static int do_ssb_entry(const char *filename,
+@@ -884,7 +820,6 @@ static int do_ssb_entry(const char *filename,
  	add_wildcard(alias);
  	return 1;
  }
@@ -206,7 +208,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: bcma:mNidNrevNclN. */
  static int do_bcma_entry(const char *filename,
-@@ -914,7 +849,6 @@ static int do_bcma_entry(const char *filename,
+@@ -903,7 +838,6 @@ static int do_bcma_entry(const char *filename,
  	add_wildcard(alias);
  	return 1;
  }
@@ -214,7 +216,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: virtio:dNvN */
  static int do_virtio_entry(const char *filename, void *symval,
-@@ -930,7 +864,6 @@ static int do_virtio_entry(const char *filename, void *symval,
+@@ -919,7 +853,6 @@ static int do_virtio_entry(const char *filename, void *symval,
  	add_wildcard(alias);
  	return 1;
  }
@@ -222,7 +224,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /*
   * Looks like: vmbus:guid
-@@ -953,7 +886,6 @@ static int do_vmbus_entry(const char *filename, void *symval,
+@@ -942,7 +875,6 @@ static int do_vmbus_entry(const char *filename, void *symval,
  
  	return 1;
  }
@@ -230,7 +232,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: rpmsg:S */
  static int do_rpmsg_entry(const char *filename, void *symval,
-@@ -964,7 +896,6 @@ static int do_rpmsg_entry(const char *filename, void *symval,
+@@ -953,7 +885,6 @@ static int do_rpmsg_entry(const char *filename, void *symval,
  
  	return 1;
  }
@@ -238,7 +240,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: i2c:S */
  static int do_i2c_entry(const char *filename, void *symval,
-@@ -975,7 +906,6 @@ static int do_i2c_entry(const char *filename, void *symval,
+@@ -964,7 +895,6 @@ static int do_i2c_entry(const char *filename, void *symval,
  
  	return 1;
  }
@@ -246,7 +248,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: spi:S */
  static int do_spi_entry(const char *filename, void *symval,
-@@ -986,7 +916,6 @@ static int do_spi_entry(const char *filename, void *symval,
+@@ -975,7 +905,6 @@ static int do_spi_entry(const char *filename, void *symval,
  
  	return 1;
  }
@@ -254,7 +256,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  static const struct dmifield {
  	const char *prefix;
-@@ -1041,7 +970,6 @@ static int do_dmi_entry(const char *filename, void *symval,
+@@ -1030,7 +959,6 @@ static int do_dmi_entry(const char *filename, void *symval,
  	strcat(alias, ":");
  	return 1;
  }
@@ -262,7 +264,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  static int do_platform_entry(const char *filename,
  			     void *symval, char *alias)
-@@ -1050,7 +978,6 @@ static int do_platform_entry(const char *filename,
+@@ -1039,7 +967,6 @@ static int do_platform_entry(const char *filename,
  	sprintf(alias, PLATFORM_MODULE_PREFIX "%s", *name);
  	return 1;
  }
@@ -270,7 +272,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  static int do_mdio_entry(const char *filename,
  			 void *symval, char *alias)
-@@ -1075,7 +1002,6 @@ static int do_mdio_entry(const char *filename,
+@@ -1064,7 +991,6 @@ static int do_mdio_entry(const char *filename,
  
  	return 1;
  }
@@ -278,7 +280,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: zorro:iN. */
  static int do_zorro_entry(const char *filename, void *symval,
-@@ -1086,7 +1012,6 @@ static int do_zorro_entry(const char *filename, void *symval,
+@@ -1075,7 +1001,6 @@ static int do_zorro_entry(const char *filename, void *symval,
  	ADD(alias, "i", id != ZORRO_WILDCARD, id);
  	return 1;
  }
@@ -286,7 +288,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* looks like: "pnp:dD" */
  static int do_isapnp_entry(const char *filename,
-@@ -1102,7 +1027,6 @@ static int do_isapnp_entry(const char *filename,
+@@ -1091,7 +1016,6 @@ static int do_isapnp_entry(const char *filename,
  		(function >> 12) & 0x0f, (function >> 8) & 0x0f);
  	return 1;
  }
@@ -294,7 +296,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: "ipack:fNvNdN". */
  static int do_ipack_entry(const char *filename,
-@@ -1118,7 +1042,6 @@ static int do_ipack_entry(const char *filename,
+@@ -1107,7 +1031,6 @@ static int do_ipack_entry(const char *filename,
  	add_wildcard(alias);
  	return 1;
  }
@@ -302,7 +304,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /*
   * Append a match expression for a single masked hex digit.
-@@ -1189,7 +1112,6 @@ static int do_amba_entry(const char *filename,
+@@ -1178,7 +1101,6 @@ static int do_amba_entry(const char *filename,
  
  	return 1;
  }
@@ -310,7 +312,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /*
   * looks like: "mipscdmm:tN"
-@@ -1205,7 +1127,6 @@ static int do_mips_cdmm_entry(const char *filename,
+@@ -1194,7 +1116,6 @@ static int do_mips_cdmm_entry(const char *filename,
  	sprintf(alias, "mipscdmm:t%02X*", type);
  	return 1;
  }
@@ -318,7 +320,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* LOOKS like cpu:type:x86,venVVVVfamFFFFmodMMMM:feature:*,FEAT,*
   * All fields are numbers. It would be nicer to use strings for vendor
-@@ -1230,7 +1151,6 @@ static int do_x86cpu_entry(const char *filename, void *symval,
+@@ -1219,7 +1140,6 @@ static int do_x86cpu_entry(const char *filename, void *symval,
  		sprintf(alias + strlen(alias), "%04X*", feature);
  	return 1;
  }
@@ -326,7 +328,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* LOOKS like cpu:type:*:feature:*FEAT* */
  static int do_cpu_entry(const char *filename, void *symval, char *alias)
-@@ -1240,7 +1160,6 @@ static int do_cpu_entry(const char *filename, void *symval, char *alias)
+@@ -1229,7 +1149,6 @@ static int do_cpu_entry(const char *filename, void *symval, char *alias)
  	sprintf(alias, "cpu:type:*:feature:*%04X*", feature);
  	return 1;
  }
@@ -334,7 +336,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: mei:S:uuid:N:* */
  static int do_mei_entry(const char *filename, void *symval,
-@@ -1259,7 +1178,6 @@ static int do_mei_entry(const char *filename, void *symval,
+@@ -1248,7 +1167,6 @@ static int do_mei_entry(const char *filename, void *symval,
  
  	return 1;
  }
@@ -342,7 +344,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: rapidio:vNdNavNadN */
  static int do_rio_entry(const char *filename,
-@@ -1279,7 +1197,6 @@ static int do_rio_entry(const char *filename,
+@@ -1268,7 +1186,6 @@ static int do_rio_entry(const char *filename,
  	add_wildcard(alias);
  	return 1;
  }
@@ -350,7 +352,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: ulpi:vNpN */
  static int do_ulpi_entry(const char *filename, void *symval,
-@@ -1292,7 +1209,6 @@ static int do_ulpi_entry(const char *filename, void *symval,
+@@ -1281,7 +1198,6 @@ static int do_ulpi_entry(const char *filename, void *symval,
  
  	return 1;
  }
@@ -358,7 +360,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: hdaudio:vNrNaN */
  static int do_hda_entry(const char *filename, void *symval, char *alias)
-@@ -1309,7 +1225,6 @@ static int do_hda_entry(const char *filename, void *symval, char *alias)
+@@ -1298,7 +1214,6 @@ static int do_hda_entry(const char *filename, void *symval, char *alias)
  	add_wildcard(alias);
  	return 1;
  }
@@ -366,7 +368,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: sdw:mNpN */
  static int do_sdw_entry(const char *filename, void *symval, char *alias)
-@@ -1324,7 +1239,6 @@ static int do_sdw_entry(const char *filename, void *symval, char *alias)
+@@ -1313,7 +1228,6 @@ static int do_sdw_entry(const char *filename, void *symval, char *alias)
  	add_wildcard(alias);
  	return 1;
  }
@@ -374,7 +376,7 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: fsl-mc:vNdN */
  static int do_fsl_mc_entry(const char *filename, void *symval,
-@@ -1336,7 +1250,6 @@ static int do_fsl_mc_entry(const char *filename, void *symval,
+@@ -1325,7 +1239,6 @@ static int do_fsl_mc_entry(const char *filename, void *symval,
  	sprintf(alias, "fsl-mc:v%08Xd%s", vendor, *obj_type);
  	return 1;
  }
@@ -382,23 +384,15 @@ index 28a61665bb9c..7e4aededfd37 100644
  
  /* Looks like: tbsvc:kSpNvNrN */
  static int do_tbsvc_entry(const char *filename, void *symval, char *alias)
-@@ -1361,7 +1274,6 @@ static int do_tbsvc_entry(const char *filename, void *symval, char *alias)
+@@ -1350,7 +1263,6 @@ static int do_tbsvc_entry(const char *filename, void *symval, char *alias)
  	add_wildcard(alias);
  	return 1;
  }
 -ADD_TO_DEVTABLE("tbsvc", tb_service_id, do_tbsvc_entry);
  
- /* Looks like: typec:idNmN */
- static int do_typec_entry(const char *filename, void *symval, char *alias)
-@@ -1374,7 +1286,6 @@ static int do_typec_entry(const char *filename, void *symval, char *alias)
- 
- 	return 1;
- }
--ADD_TO_DEVTABLE("typec", typec_device_id, do_typec_entry);
- 
  /* Does namelen bytes of name exactly match the symbol? */
  static bool sym_is(const char *name, unsigned namelen, const char *symbol)
-@@ -1407,6 +1318,48 @@ static void do_table(void *symval, unsigned long size,
+@@ -1383,6 +1295,47 @@ static void do_table(void *symval, unsigned long size,
  	}
  }
  
@@ -441,13 +435,12 @@ index 28a61665bb9c..7e4aededfd37 100644
 +	{"sdw", SIZE_sdw_device_id, do_sdw_entry},
 +	{"fslmc", SIZE_fsl_mc_device_id, do_fsl_mc_entry},
 +	{"tbsvc", SIZE_tb_service_id, do_tbsvc_entry},
-+	{"typec", SIZE_typec_device_id, do_typec_entry},
 +};
 +
  /* Create MODULE_ALIAS() statements.
   * At this time, we cannot write the actual output C source yet,
   * so we write into the mod->dev_table_buf buffer. */
-@@ -1460,13 +1413,14 @@ void handle_moddevtable(struct module *mod, struct elf_info *info,
+@@ -1437,13 +1390,14 @@ void handle_moddevtable(struct module *mod, struct elf_info *info,
  	else if (sym_is(name, namelen, "pnp_card"))
  		do_pnp_card_entries(symval, sym->st_size, mod);
  	else {
