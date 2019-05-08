@@ -196,8 +196,6 @@ ALSA-info-Fix-racy-addition-deletion-of-nodes.patch
 percpu-stop-printing-kernel-addresses.patch
 # ba4aa02b417f08a0bee5e7b8ed70cac788a7c854 -- v4.20-rc1~169^2~5^2~11
 tools-include-Adopt-linux-bits.h.patch
-# b59dfdaef173677b0b7e10f375226c0a1114fd20 -- v4.20-rc1~91
-i2c-hid-properly-terminate-i2c_hid_dmi_desc_override.patch
 # 71492580571467fb7177aade19c18ce7486267f5 -- v5.1-rc1~164^2~41
 locking-lockdep-Add-debug_locks-check-in-__lock_down.patch
 # 9002b21465fa4d829edfc94a5a441005cffaa972 -- v5.1-rc4~10^2
