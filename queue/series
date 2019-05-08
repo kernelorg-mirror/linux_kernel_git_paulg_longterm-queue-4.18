@@ -206,6 +206,8 @@ netfilter-nft_compat-don-t-use-refcount_inc-on-newly.patch
 netfilter-nft_compat-use-.release_ops-and-remove-lis.patch
 # 273fe3f1006ea5ebc63d6729e43e8e45e32b256a -- v5.1-rc1~31^2~18^2~2
 netfilter-nf_tables-bogus-EBUSY-when-deleting-set-af.patch
+# 7caa56f006e9d712b44f27b32520c66420d5cbc6 -- v5.1-rc7~20^2~11^2~2
+netfilter-ebtables-CONFIG_COMPAT-drop-a-bogus-WARN_O.patch
 # 986103e7920cabc0b910749e77ae5589d3934d52 -- v4.20-rc6~1^2~25
 net-ibmvnic-Fix-RTNL-deadlock-during-device-reset.patch
 # 8b318f30ab4ef9bbc1241e6f8c1db366dbd347f2 -- v5.1-rc1~178^2~35^2~9
@@ -300,8 +302,6 @@ binder-fix-handling-of-misaligned-binder-object.patch
 sched-deadline-Correctly-handle-active-0-lag-timers.patch
 # 7c2bd9a39845bfb6d72ddb55ce737650271f6f96 -- v5.1-rc5~3^2~4
 NFS-Forbid-setting-AF_INET6-to-struct-sockaddr_in-si.patch
-# 7caa56f006e9d712b44f27b32520c66420d5cbc6 -- v5.1-rc7~20^2~11^2~2
-netfilter-ebtables-CONFIG_COMPAT-drop-a-bogus-WARN_O.patch
 # 01ca667133d019edc9f0a1f70a272447c84ec41f -- v5.1-rc4~19^2~42^2
 fm10k-Fix-a-potential-NULL-pointer-dereference.patch
 # 6f07e5f06c8712acc423485f657799fc8e11e56c -- v5.1-rc4~19^2~24^2~2
