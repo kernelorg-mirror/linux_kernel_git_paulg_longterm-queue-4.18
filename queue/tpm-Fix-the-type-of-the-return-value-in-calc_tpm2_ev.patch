@@ -1,4 +1,4 @@
-From b9d0a85d6b2e76630cfd4c475ee3af4109bfd87a Mon Sep 17 00:00:00 2001
+From 2aef79adbece3f513896b3c4cd0b62606f4743f1 Mon Sep 17 00:00:00 2001
 From: Yue Haibing <yuehaibing@huawei.com>
 Date: Wed, 20 Feb 2019 16:25:38 +0800
 Subject: [PATCH] tpm: Fix the type of the return value in
@@ -19,19 +19,19 @@ Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@linux.intel.com>
 Signed-off-by: James Morris <james.morris@microsoft.com>
 
 diff --git a/drivers/char/tpm/eventlog/tpm2.c b/drivers/char/tpm/eventlog/tpm2.c
-index d8b77133a83a..f824563fc28d 100644
+index 1b8fa9de2cac..41b9f6c92da7 100644
 --- a/drivers/char/tpm/eventlog/tpm2.c
 +++ b/drivers/char/tpm/eventlog/tpm2.c
 @@ -37,8 +37,8 @@
   *
   * Returns size of the event. If it is an invalid event, returns 0.
   */
--static int calc_tpm2_event_size(struct tcg_pcr_event2_head *event,
+-static int calc_tpm2_event_size(struct tcg_pcr_event2 *event,
 -				struct tcg_pcr_event *event_header)
-+static size_t calc_tpm2_event_size(struct tcg_pcr_event2_head *event,
++static size_t calc_tpm2_event_size(struct tcg_pcr_event2 *event,
 +				   struct tcg_pcr_event *event_header)
  {
- 	struct tcg_efi_specid_event_head *efispecid;
+ 	struct tcg_efi_specid_event *efispecid;
  	struct tcg_event_field *event_field;
 -- 
 2.17.1
