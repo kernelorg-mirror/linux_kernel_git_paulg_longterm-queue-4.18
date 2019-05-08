@@ -198,8 +198,6 @@ percpu-stop-printing-kernel-addresses.patch
 tools-include-Adopt-linux-bits.h.patch
 # 71492580571467fb7177aade19c18ce7486267f5 -- v5.1-rc1~164^2~41
 locking-lockdep-Add-debug_locks-check-in-__lock_down.patch
-# 9002b21465fa4d829edfc94a5a441005cffaa972 -- v5.1-rc4~10^2
-kernel-sysctl.c-fix-out-of-bounds-access-when-settin.patch
 # cd5125d8f51882279f50506bb9c7e5e89dc9bef3 -- v4.20-rc1~14^2~125^2~29
 netfilter-nf_tables-split-set-destruction-in-deactiv.patch
 # b2e3d68d1251a051a620f9086e18f7ffa6833b5b -- v5.0-rc5~34^2~15^2~4
