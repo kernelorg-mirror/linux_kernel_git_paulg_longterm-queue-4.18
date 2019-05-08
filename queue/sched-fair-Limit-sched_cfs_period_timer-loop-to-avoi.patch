@@ -1,4 +1,4 @@
-From 2e8e19226398db8265a8e675fcc0118b9e80c9e8 Mon Sep 17 00:00:00 2001
+From 2e1172284c907faf65a0313d9675b5a67c576b1d Mon Sep 17 00:00:00 2001
 From: Phil Auld <pauld@redhat.com>
 Date: Tue, 19 Mar 2019 09:00:05 -0400
 Subject: [PATCH] sched/fair: Limit sched_cfs_period_timer() loop to avoid hard
@@ -45,10 +45,10 @@ Link: https://lkml.kernel.org/r/20190319130005.25492-1-pauld@redhat.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 40bd1e27b1b7..a4d9e14bf138 100644
+index f505d9afa87b..eca8e5a56129 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -4885,6 +4885,8 @@ static enum hrtimer_restart sched_cfs_slack_timer(struct hrtimer *timer)
+@@ -5168,12 +5168,15 @@ static enum hrtimer_restart sched_cfs_slack_timer(struct hrtimer *timer)
  	return HRTIMER_NORESTART;
  }
  
@@ -57,15 +57,14 @@ index 40bd1e27b1b7..a4d9e14bf138 100644
  static enum hrtimer_restart sched_cfs_period_timer(struct hrtimer *timer)
  {
  	struct cfs_bandwidth *cfs_b =
-@@ -4892,6 +4894,7 @@ static enum hrtimer_restart sched_cfs_period_timer(struct hrtimer *timer)
- 	unsigned long flags;
+ 		container_of(timer, struct cfs_bandwidth, period_timer);
  	int overrun;
  	int idle = 0;
 +	int count = 0;
  
- 	raw_spin_lock_irqsave(&cfs_b->lock, flags);
+ 	raw_spin_lock(&cfs_b->lock);
  	for (;;) {
-@@ -4899,6 +4902,28 @@ static enum hrtimer_restart sched_cfs_period_timer(struct hrtimer *timer)
+@@ -5181,6 +5184,28 @@ static enum hrtimer_restart sched_cfs_period_timer(struct hrtimer *timer)
  		if (!overrun)
  			break;
  
@@ -91,7 +90,7 @@ index 40bd1e27b1b7..a4d9e14bf138 100644
 +			count = 0;
 +		}
 +
- 		idle = do_sched_cfs_period_timer(cfs_b, overrun, flags);
+ 		idle = do_sched_cfs_period_timer(cfs_b, overrun);
  	}
  	if (idle)
 -- 
