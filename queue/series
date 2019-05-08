@@ -186,8 +186,6 @@ modpost-file2alias-check-prototype-of-handler.patch
 tpm-tpm_i2c_atmel-Return-E2BIG-when-the-transfer-is-.patch
 # b9d0a85d6b2e76630cfd4c475ee3af4109bfd87a -- v5.1-rc5~31^2~3
 tpm-Fix-the-type-of-the-return-value-in-calc_tpm2_ev.patch
-# a75bb4eb9e565b9f5115e2e8c07377ce32cbe69a -- v5.1-rc3~25^2~8
-Revert-kbuild-use-Oz-instead-of-Os-when-using-clang.patch
 # 2e8e19226398db8265a8e675fcc0118b9e80c9e8 -- v5.1-rc6~9^2~1
 sched-fair-Limit-sched_cfs_period_timer-loop-to-avoi.patch
 # 0fcc4c8c044e117ac126ab6df4138ea9a67fa2a9 -- v5.1-rc6~11^2
