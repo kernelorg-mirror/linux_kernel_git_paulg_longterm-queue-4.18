@@ -1,4 +1,4 @@
-From 6e7da74775348d96e2d7efaf3f91410e18c481ef Mon Sep 17 00:00:00 2001
+From 5a8c446eca9643abf837575f31a9f9e0a18fd353 Mon Sep 17 00:00:00 2001
 From: Achim Dahlhoff <Achim.Dahlhoff@de.bosch.com>
 Date: Fri, 12 Apr 2019 07:29:14 +0200
 Subject: [PATCH] dmaengine: sh: rcar-dmac: Fix glitch in dmaengine_tx_status
@@ -19,10 +19,10 @@ Cc: <stable@vger.kernel.org> # v4.16+
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 
 diff --git a/drivers/dma/sh/rcar-dmac.c b/drivers/dma/sh/rcar-dmac.c
-index 54810ffd95e2..e2a5398f89b5 100644
+index 4d70db80cbc7..6ac9c0b04e19 100644
 --- a/drivers/dma/sh/rcar-dmac.c
 +++ b/drivers/dma/sh/rcar-dmac.c
-@@ -1282,6 +1282,9 @@ static unsigned int rcar_dmac_chan_get_residue(struct rcar_dmac_chan *chan,
+@@ -1284,6 +1284,9 @@ static unsigned int rcar_dmac_chan_get_residue(struct rcar_dmac_chan *chan,
  	enum dma_status status;
  	unsigned int residue = 0;
  	unsigned int dptr = 0;
@@ -32,7 +32,7 @@ index 54810ffd95e2..e2a5398f89b5 100644
  
  	if (!desc)
  		return 0;
-@@ -1329,6 +1332,24 @@ static unsigned int rcar_dmac_chan_get_residue(struct rcar_dmac_chan *chan,
+@@ -1331,6 +1334,24 @@ static unsigned int rcar_dmac_chan_get_residue(struct rcar_dmac_chan *chan,
  		return 0;
  	}
  
@@ -57,7 +57,7 @@ index 54810ffd95e2..e2a5398f89b5 100644
  	/*
  	 * In descriptor mode the descriptor running pointer is not maintained
  	 * by the interrupt handler, find the running descriptor from the
-@@ -1336,8 +1357,7 @@ static unsigned int rcar_dmac_chan_get_residue(struct rcar_dmac_chan *chan,
+@@ -1338,8 +1359,7 @@ static unsigned int rcar_dmac_chan_get_residue(struct rcar_dmac_chan *chan,
  	 * mode just use the running descriptor pointer.
  	 */
  	if (desc->hwdescs.use) {
@@ -67,8 +67,8 @@ index 54810ffd95e2..e2a5398f89b5 100644
  		if (dptr == 0)
  			dptr = desc->nchunks;
  		dptr--;
-@@ -1355,7 +1375,7 @@ static unsigned int rcar_dmac_chan_get_residue(struct rcar_dmac_chan *chan,
- 	}
+@@ -1360,7 +1380,7 @@ static unsigned int rcar_dmac_chan_get_residue(struct rcar_dmac_chan *chan,
+ 		rcar_dmac_sync_tcr(chan);
  
  	/* Add the residue for the current chunk. */
 -	residue += rcar_dmac_chan_read(chan, RCAR_DMATCRB) << desc->xfer_shift;
