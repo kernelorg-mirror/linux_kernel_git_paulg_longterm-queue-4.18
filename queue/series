@@ -292,8 +292,6 @@ tipc-check-bearer-name-with-right-length-in-tipc_nl_.patch
 tipc-check-link-name-with-right-length-in-tipc_nl_co.patch
 # d3706566ae3d92677b932dd156157fd6c72534b1 -- v5.1-rc6~21^2~20
 net-netrom-Fix-error-cleanup-path-of-nr_proto_init.patch
-# dd3ac9a684358b8c1d5c432ca8322aaf5e4f28ee -- v5.1-rc6~21^2~17
-net-rds-Check-address-length-before-reading-address-.patch
 # 032be5f19a94de51093851757089133dcc1e92aa -- v5.1-rc7~20^2~2
 rxrpc-fix-race-condition-in-rxrpc_input_packet.patch
 # 154989e45fd8de9bfb52bbd6e5ea763e437e54c5 -- v5.0-rc1~52^2~169
