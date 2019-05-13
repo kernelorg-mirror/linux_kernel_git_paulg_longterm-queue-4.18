@@ -280,8 +280,6 @@ slip-make-slhc_free-silently-accept-an-error-pointer.patch
 fs-proc-proc_sysctl.c-Fix-a-NULL-pointer-dereference.patch
 # 4d43d395fed124631ca02356c711facb90185175 -- v5.1-rc1~134^2~2
 workqueue-Try-to-catch-flush_work-without-INIT_WORK.patch
-# 26528be6720bb40bc8844e97ee73a37e530e9c5e -- v5.1-rc1~147^2~67
-binder-fix-handling-of-misaligned-binder-object.patch
 # 1b02cd6a2d7f3e2a6a5262887d2cb2912083e42f -- v5.1-rc6~9^2
 sched-deadline-Correctly-handle-active-0-lag-timers.patch
 # 7c2bd9a39845bfb6d72ddb55ce737650271f6f96 -- v5.1-rc5~3^2~4
