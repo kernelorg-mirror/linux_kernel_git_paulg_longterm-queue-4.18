@@ -1,4 +1,4 @@
-From b987222654f84f7b4ca95b3a55eca784cb30235b Mon Sep 17 00:00:00 2001
+From 49d553bdf1c37ae993a6f483e2c54a0826786d63 Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Thu, 4 Apr 2019 23:59:25 +0200
 Subject: [PATCH] tracing: Fix buffer_ref pipe ops
@@ -35,10 +35,10 @@ Signed-off-by: Jann Horn <jannh@google.com>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
 
 diff --git a/fs/splice.c b/fs/splice.c
-index 3ee7e82df48f..e75807380caa 100644
+index 29e92b506394..c78e0e3ff6c4 100644
 --- a/fs/splice.c
 +++ b/fs/splice.c
-@@ -330,8 +330,8 @@ const struct pipe_buf_operations default_pipe_buf_ops = {
+@@ -333,8 +333,8 @@ const struct pipe_buf_operations default_pipe_buf_ops = {
  	.get = generic_pipe_buf_get,
  };
  
@@ -50,10 +50,10 @@ index 3ee7e82df48f..e75807380caa 100644
  	return 1;
  }
 diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
-index 787d224ff43e..a830e9a00eb9 100644
+index 3ecd7ea212ae..66ee63cd5968 100644
 --- a/include/linux/pipe_fs_i.h
 +++ b/include/linux/pipe_fs_i.h
-@@ -174,6 +174,7 @@ void free_pipe_info(struct pipe_inode_info *);
+@@ -181,6 +181,7 @@ void free_pipe_info(struct pipe_inode_info *);
  void generic_pipe_buf_get(struct pipe_inode_info *, struct pipe_buffer *);
  int generic_pipe_buf_confirm(struct pipe_inode_info *, struct pipe_buffer *);
  int generic_pipe_buf_steal(struct pipe_inode_info *, struct pipe_buffer *);
@@ -62,10 +62,10 @@ index 787d224ff43e..a830e9a00eb9 100644
  void pipe_buf_mark_unmergeable(struct pipe_buffer *buf);
  
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 21153e64bf1c..0cfa13a60086 100644
+index 24b9ee577f53..c30618d19b0d 100644
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
-@@ -7025,19 +7025,23 @@ struct buffer_ref {
+@@ -6802,19 +6802,23 @@ struct buffer_ref {
  	struct ring_buffer	*buffer;
  	void			*page;
  	int			cpu;
@@ -95,7 +95,7 @@ index 21153e64bf1c..0cfa13a60086 100644
  	buf->private = 0;
  }
  
-@@ -7046,14 +7050,14 @@ static void buffer_pipe_buf_get(struct pipe_inode_info *pipe,
+@@ -6823,7 +6827,7 @@ static void buffer_pipe_buf_get(struct pipe_inode_info *pipe,
  {
  	struct buffer_ref *ref = (struct buffer_ref *)buf->private;
  
@@ -104,7 +104,8 @@ index 21153e64bf1c..0cfa13a60086 100644
  }
  
  /* Pipe buffer operations for a buffer. */
- static const struct pipe_buf_operations buffer_pipe_buf_ops = {
+@@ -6831,7 +6835,7 @@ static const struct pipe_buf_operations buffer_pipe_buf_ops = {
+ 	.can_merge		= 0,
  	.confirm		= generic_pipe_buf_confirm,
  	.release		= buffer_pipe_buf_release,
 -	.steal			= generic_pipe_buf_steal,
@@ -112,7 +113,7 @@ index 21153e64bf1c..0cfa13a60086 100644
  	.get			= buffer_pipe_buf_get,
  };
  
-@@ -7066,11 +7070,7 @@ static void buffer_spd_release(struct splice_pipe_desc *spd, unsigned int i)
+@@ -6844,11 +6848,7 @@ static void buffer_spd_release(struct splice_pipe_desc *spd, unsigned int i)
  	struct buffer_ref *ref =
  		(struct buffer_ref *)spd->partial[i].private;
  
@@ -125,7 +126,7 @@ index 21153e64bf1c..0cfa13a60086 100644
  	spd->partial[i].private = 0;
  }
  
-@@ -7125,7 +7125,7 @@ tracing_buffers_splice_read(struct file *file, loff_t *ppos,
+@@ -6903,7 +6903,7 @@ tracing_buffers_splice_read(struct file *file, loff_t *ppos,
  			break;
  		}
  
