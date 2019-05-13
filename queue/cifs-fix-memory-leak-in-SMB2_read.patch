@@ -1,4 +1,4 @@
-From 05fd5c2c61732152a6bddc318aae62d7e436629b Mon Sep 17 00:00:00 2001
+From 5603c9564da8a8830d86a427732810d89fc2c3a1 Mon Sep 17 00:00:00 2001
 From: Ronnie Sahlberg <lsahlber@redhat.com>
 Date: Tue, 23 Apr 2019 16:39:45 +1000
 Subject: [PATCH] cifs: fix memory leak in SMB2_read
@@ -15,12 +15,12 @@ Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 
 diff --git a/fs/cifs/smb2pdu.c b/fs/cifs/smb2pdu.c
-index b8f7262ac354..a37774a55f3a 100644
+index 084ec2ab055e..3984ce64c815 100644
 --- a/fs/cifs/smb2pdu.c
 +++ b/fs/cifs/smb2pdu.c
-@@ -3466,6 +3466,7 @@ SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
- 				    io_parms->tcon->tid, ses->Suid,
- 				    io_parms->offset, 0);
+@@ -3196,6 +3196,7 @@ SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
+ 					    rc);
+ 		}
  		free_rsp_buf(resp_buftype, rsp_iov.iov_base);
 +		cifs_small_buf_release(req);
  		return rc == -ENODATA ? 0 : rc;
