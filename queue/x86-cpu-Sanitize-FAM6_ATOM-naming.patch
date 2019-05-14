@@ -1,7 +1,7 @@
-From 1d26b9133628763d70154bca61a16cf195fb9af9 Mon Sep 17 00:00:00 2001
+From 42fea6b37c19bebe746fbd84a25c3a8ee62f2ddc Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Tue, 7 Aug 2018 10:17:27 -0700
-Subject: [PATCH 02/30] x86/cpu: Sanitize FAM6_ATOM naming
+Subject: [PATCH] x86/cpu: Sanitize FAM6_ATOM naming
 
 commit f2c4db1bd80720cd8cb2a5aa220d9bc9f374f04e upstream
 
@@ -44,40 +44,12 @@ Cc: len.brown@intel.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- arch/x86/events/intel/core.c                  | 20 ++++----
- arch/x86/events/intel/cstate.c                |  8 ++--
- arch/x86/events/intel/rapl.c                  |  4 +-
- arch/x86/events/msr.c                         |  8 ++--
- arch/x86/include/asm/intel-family.h           | 33 ++++++-------
- arch/x86/kernel/cpu/common.c                  | 28 +++++------
- arch/x86/kernel/cpu/intel_rdt_pseudo_lock.c   |  4 +-
- arch/x86/kernel/tsc.c                         |  2 +-
- arch/x86/kernel/tsc_msr.c                     | 10 ++--
- arch/x86/platform/atom/punit_atom_debug.c     |  4 +-
- .../intel-mid/device_libs/platform_bt.c       |  2 +-
- drivers/acpi/acpi_lpss.c                      |  2 +-
- drivers/acpi/x86/utils.c                      |  2 +-
- drivers/cpufreq/intel_pstate.c                |  4 +-
- drivers/edac/pnd2_edac.c                      |  2 +-
- drivers/idle/intel_idle.c                     | 18 ++++----
- drivers/mmc/host/sdhci-acpi.c                 |  2 +-
- drivers/pci/pci-mid.c                         |  4 +-
- drivers/platform/x86/intel_int0002_vgpio.c    |  2 +-
- drivers/platform/x86/intel_mid_powerbtn.c     |  4 +-
- .../platform/x86/intel_telemetry_debugfs.c    |  2 +-
- drivers/platform/x86/intel_telemetry_pltdrv.c |  2 +-
- drivers/powercap/intel_rapl.c                 | 10 ++--
- drivers/thermal/intel_soc_dts_thermal.c       |  2 +-
- sound/soc/intel/boards/bytcr_rt5651.c         |  2 +-
- tools/power/x86/turbostat/turbostat.c         | 46 +++++++++----------
- 26 files changed, 115 insertions(+), 112 deletions(-)
 
 diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index f9958ad4d335..a759e59990fb 100644
+index 7d02a51c9a8f..7c5e0366f421 100644
 --- a/arch/x86/events/intel/core.c
 +++ b/arch/x86/events/intel/core.c
-@@ -4132,11 +4132,11 @@ __init int intel_pmu_init(void)
+@@ -4121,11 +4121,11 @@ __init int intel_pmu_init(void)
  		name = "nehalem";
  		break;
  
@@ -94,7 +66,7 @@ index f9958ad4d335..a759e59990fb 100644
  		memcpy(hw_cache_event_ids, atom_hw_cache_event_ids,
  		       sizeof(hw_cache_event_ids));
  
-@@ -4149,9 +4149,11 @@ __init int intel_pmu_init(void)
+@@ -4138,9 +4138,11 @@ __init int intel_pmu_init(void)
  		name = "bonnell";
  		break;
  
@@ -108,7 +80,7 @@ index f9958ad4d335..a759e59990fb 100644
  		memcpy(hw_cache_event_ids, slm_hw_cache_event_ids,
  			sizeof(hw_cache_event_ids));
  		memcpy(hw_cache_extra_regs, slm_hw_cache_extra_regs,
-@@ -4170,7 +4172,7 @@ __init int intel_pmu_init(void)
+@@ -4159,7 +4161,7 @@ __init int intel_pmu_init(void)
  		break;
  
  	case INTEL_FAM6_ATOM_GOLDMONT:
@@ -117,7 +89,7 @@ index f9958ad4d335..a759e59990fb 100644
  		memcpy(hw_cache_event_ids, glm_hw_cache_event_ids,
  		       sizeof(hw_cache_event_ids));
  		memcpy(hw_cache_extra_regs, glm_hw_cache_extra_regs,
-@@ -4196,7 +4198,7 @@ __init int intel_pmu_init(void)
+@@ -4185,7 +4187,7 @@ __init int intel_pmu_init(void)
  		name = "goldmont";
  		break;
  
@@ -127,7 +99,7 @@ index f9958ad4d335..a759e59990fb 100644
  		       sizeof(hw_cache_event_ids));
  		memcpy(hw_cache_extra_regs, glp_hw_cache_extra_regs,
 diff --git a/arch/x86/events/intel/cstate.c b/arch/x86/events/intel/cstate.c
-index 6eb76106c469..56194c571299 100644
+index 9f8084f18d58..d2e780705c5a 100644
 --- a/arch/x86/events/intel/cstate.c
 +++ b/arch/x86/events/intel/cstate.c
 @@ -559,8 +559,8 @@ static const struct x86_cpu_id intel_cstates_match[] __initconst = {
@@ -193,7 +165,7 @@ index b4771a6ddbc1..1b9f85abf9bc 100644
  	case INTEL_FAM6_XEON_PHI_KNL:
  	case INTEL_FAM6_XEON_PHI_KNM:
 diff --git a/arch/x86/include/asm/intel-family.h b/arch/x86/include/asm/intel-family.h
-index 0ad25cc895ae..058b1a1994c4 100644
+index b3d0cbc9c097..5d4a1c696f97 100644
 --- a/arch/x86/include/asm/intel-family.h
 +++ b/arch/x86/include/asm/intel-family.h
 @@ -8,9 +8,6 @@
@@ -244,7 +216,7 @@ index 0ad25cc895ae..058b1a1994c4 100644
  /* Xeon Phi */
  
 diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
-index 44c4ef3d989b..10e5ccfa9278 100644
+index 79561bfcfa87..059e1b5d3f5e 100644
 --- a/arch/x86/kernel/cpu/common.c
 +++ b/arch/x86/kernel/cpu/common.c
 @@ -949,11 +949,11 @@ static void identify_cpu_without_cpuid(struct cpuinfo_x86 *c)
@@ -299,33 +271,11 @@ index 44c4ef3d989b..10e5ccfa9278 100644
  	{ X86_VENDOR_INTEL,	6,	INTEL_FAM6_XEON_PHI_KNL		},
  	{ X86_VENDOR_INTEL,	6,	INTEL_FAM6_XEON_PHI_KNM		},
  	{}
-diff --git a/arch/x86/kernel/cpu/intel_rdt_pseudo_lock.c b/arch/x86/kernel/cpu/intel_rdt_pseudo_lock.c
-index f8c260d522ca..912d53939f4f 100644
---- a/arch/x86/kernel/cpu/intel_rdt_pseudo_lock.c
-+++ b/arch/x86/kernel/cpu/intel_rdt_pseudo_lock.c
-@@ -91,7 +91,7 @@ static u64 get_prefetch_disable_bits(void)
- 		 */
- 		return 0xF;
- 	case INTEL_FAM6_ATOM_GOLDMONT:
--	case INTEL_FAM6_ATOM_GEMINI_LAKE:
-+	case INTEL_FAM6_ATOM_GOLDMONT_PLUS:
- 		/*
- 		 * SDM defines bits of MSR_MISC_FEATURE_CONTROL register
- 		 * as:
-@@ -995,7 +995,7 @@ static int measure_cycles_perf_fn(void *_plr)
- 
- 	switch (boot_cpu_data.x86_model) {
- 	case INTEL_FAM6_ATOM_GOLDMONT:
--	case INTEL_FAM6_ATOM_GEMINI_LAKE:
-+	case INTEL_FAM6_ATOM_GOLDMONT_PLUS:
- 		l2_hit_bits = (0x52ULL << 16) | (0x2 << 8) | 0xd1;
- 		l2_miss_bits = (0x52ULL << 16) | (0x10 << 8) | 0xd1;
- 		break;
 diff --git a/arch/x86/kernel/tsc.c b/arch/x86/kernel/tsc.c
-index 6d5dc5dabfd7..03b7529333a6 100644
+index 2f4af9598f62..276673084872 100644
 --- a/arch/x86/kernel/tsc.c
 +++ b/arch/x86/kernel/tsc.c
-@@ -636,7 +636,7 @@ unsigned long native_calibrate_tsc(void)
+@@ -620,7 +620,7 @@ unsigned long native_calibrate_tsc(void)
  		case INTEL_FAM6_KABYLAKE_DESKTOP:
  			crystal_khz = 24000;	/* 24.0 MHz */
  			break;
@@ -334,28 +284,6 @@ index 6d5dc5dabfd7..03b7529333a6 100644
  			crystal_khz = 25000;	/* 25.0 MHz */
  			break;
  		case INTEL_FAM6_ATOM_GOLDMONT:
-diff --git a/arch/x86/kernel/tsc_msr.c b/arch/x86/kernel/tsc_msr.c
-index 27ef714d886c..3d0e9aeea7c8 100644
---- a/arch/x86/kernel/tsc_msr.c
-+++ b/arch/x86/kernel/tsc_msr.c
-@@ -59,12 +59,12 @@ static const struct freq_desc freq_desc_ann = {
- };
- 
- static const struct x86_cpu_id tsc_msr_cpu_ids[] = {
--	INTEL_CPU_FAM6(ATOM_PENWELL,		freq_desc_pnw),
--	INTEL_CPU_FAM6(ATOM_CLOVERVIEW,		freq_desc_clv),
--	INTEL_CPU_FAM6(ATOM_SILVERMONT1,	freq_desc_byt),
-+	INTEL_CPU_FAM6(ATOM_SALTWELL_MID,	freq_desc_pnw),
-+	INTEL_CPU_FAM6(ATOM_SALTWELL_TABLET,	freq_desc_clv),
-+	INTEL_CPU_FAM6(ATOM_SILVERMONT,		freq_desc_byt),
-+	INTEL_CPU_FAM6(ATOM_SILVERMONT_MID,	freq_desc_tng),
- 	INTEL_CPU_FAM6(ATOM_AIRMONT,		freq_desc_cht),
--	INTEL_CPU_FAM6(ATOM_MERRIFIELD,		freq_desc_tng),
--	INTEL_CPU_FAM6(ATOM_MOOREFIELD,		freq_desc_ann),
-+	INTEL_CPU_FAM6(ATOM_AIRMONT_MID,	freq_desc_ann),
- 	{}
- };
- 
 diff --git a/arch/x86/platform/atom/punit_atom_debug.c b/arch/x86/platform/atom/punit_atom_debug.c
 index 034813d4ab1e..41dae0f0d898 100644
 --- a/arch/x86/platform/atom/punit_atom_debug.c
@@ -398,7 +326,7 @@ index 969bf8d515c0..c651e206d796 100644
  	{}
  };
 diff --git a/drivers/acpi/x86/utils.c b/drivers/acpi/x86/utils.c
-index 06c31ec3cc70..9a8e286dd86f 100644
+index ec5b0f190231..27a22dc68d66 100644
 --- a/drivers/acpi/x86/utils.c
 +++ b/drivers/acpi/x86/utils.c
 @@ -54,7 +54,7 @@ static const struct always_present_id always_present_ids[] = {
@@ -411,10 +339,10 @@ index 06c31ec3cc70..9a8e286dd86f 100644
  	/*
  	 * The INT0002 device is necessary to clear wakeup interrupt sources
 diff --git a/drivers/cpufreq/intel_pstate.c b/drivers/cpufreq/intel_pstate.c
-index a005711f909e..29f25d5d65e0 100644
+index 1d133df9cb99..8fc038ada55d 100644
 --- a/drivers/cpufreq/intel_pstate.c
 +++ b/drivers/cpufreq/intel_pstate.c
-@@ -1779,7 +1779,7 @@ static const struct pstate_funcs knl_funcs = {
+@@ -1782,7 +1782,7 @@ static const struct pstate_funcs knl_funcs = {
  static const struct x86_cpu_id intel_pstate_cpu_ids[] = {
  	ICPU(INTEL_FAM6_SANDYBRIDGE, 		core_funcs),
  	ICPU(INTEL_FAM6_SANDYBRIDGE_X,		core_funcs),
@@ -423,7 +351,7 @@ index a005711f909e..29f25d5d65e0 100644
  	ICPU(INTEL_FAM6_IVYBRIDGE,		core_funcs),
  	ICPU(INTEL_FAM6_HASWELL_CORE,		core_funcs),
  	ICPU(INTEL_FAM6_BROADWELL_CORE,		core_funcs),
-@@ -1796,7 +1796,7 @@ static const struct x86_cpu_id intel_pstate_cpu_ids[] = {
+@@ -1799,7 +1799,7 @@ static const struct x86_cpu_id intel_pstate_cpu_ids[] = {
  	ICPU(INTEL_FAM6_XEON_PHI_KNL,		knl_funcs),
  	ICPU(INTEL_FAM6_XEON_PHI_KNM,		knl_funcs),
  	ICPU(INTEL_FAM6_ATOM_GOLDMONT,		core_funcs),
@@ -604,10 +532,10 @@ index 295d8dcba48c..8cbfcce57a06 100644
  	RAPL_CPU(INTEL_FAM6_XEON_PHI_KNL,	rapl_defaults_hsw_server),
  	RAPL_CPU(INTEL_FAM6_XEON_PHI_KNM,	rapl_defaults_hsw_server),
 diff --git a/drivers/thermal/intel_soc_dts_thermal.c b/drivers/thermal/intel_soc_dts_thermal.c
-index 1e47511a6bd5..d748527d7a38 100644
+index c27868b2c6af..ce2722edd307 100644
 --- a/drivers/thermal/intel_soc_dts_thermal.c
 +++ b/drivers/thermal/intel_soc_dts_thermal.c
-@@ -45,7 +45,7 @@ static irqreturn_t soc_irq_thread_fn(int irq, void *dev_data)
+@@ -43,7 +43,7 @@ static irqreturn_t soc_irq_thread_fn(int irq, void *dev_data)
  }
  
  static const struct x86_cpu_id soc_thermal_ids[] = {
@@ -616,19 +544,6 @@ index 1e47511a6bd5..d748527d7a38 100644
  		BYT_SOC_DTS_APIC_IRQ},
  	{}
  };
-diff --git a/sound/soc/intel/boards/bytcr_rt5651.c b/sound/soc/intel/boards/bytcr_rt5651.c
-index b74bbee111c6..c6c8d20be1d2 100644
---- a/sound/soc/intel/boards/bytcr_rt5651.c
-+++ b/sound/soc/intel/boards/bytcr_rt5651.c
-@@ -787,7 +787,7 @@ static struct snd_soc_card byt_rt5651_card = {
- };
- 
- static const struct x86_cpu_id baytrail_cpu_ids[] = {
--	{ X86_VENDOR_INTEL, 6, INTEL_FAM6_ATOM_SILVERMONT1 }, /* Valleyview */
-+	{ X86_VENDOR_INTEL, 6, INTEL_FAM6_ATOM_SILVERMONT }, /* Valleyview */
- 	{}
- };
- 
 diff --git a/tools/power/x86/turbostat/turbostat.c b/tools/power/x86/turbostat/turbostat.c
 index 83964f796edb..fbb53c952b73 100644
 --- a/tools/power/x86/turbostat/turbostat.c
@@ -782,5 +697,5 @@ index 83964f796edb..fbb53c952b73 100644
  					break;
  				default:
 -- 
-2.21.0
+2.7.4
 
