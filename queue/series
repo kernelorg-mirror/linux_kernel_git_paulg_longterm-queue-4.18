@@ -1,6 +1,7 @@
 Documentation-l1tf-Fix-small-spelling-typo.patch
 x86-cpu-Sanitize-FAM6_ATOM-naming.patch
 kvm-x86-Report-STIBP-on-GET_SUPPORTED_CPUID.patch
+locking-atomics-asm-generic-Move-some-macros-from-li.patch
 x86-msr-index-Cleanup-bit-defines.patch
 x86-speculation-Consolidate-CPU-whitelists.patch
 x86-speculation-mds-Add-basic-bug-infrastructure-for.patch
