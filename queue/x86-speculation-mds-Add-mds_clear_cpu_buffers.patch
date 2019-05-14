@@ -1,7 +1,7 @@
-From a14bad2aed5c0c7905c397054f138cfb340daca3 Mon Sep 17 00:00:00 2001
+From c60bc5e7dd4e469dd8356921d75ae61120262df1 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Feb 2019 23:13:06 +0100
-Subject: [PATCH 09/30] x86/speculation/mds: Add mds_clear_cpu_buffers()
+Subject: [PATCH] x86/speculation/mds: Add mds_clear_cpu_buffers()
 
 commit 6a9e529272517755904b7afa639f6db59ddb793e upstream
 
@@ -36,29 +36,19 @@ Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Tested-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- Documentation/index.rst              |  1 +
- Documentation/x86/conf.py            | 10 +++
- Documentation/x86/index.rst          |  8 +++
- Documentation/x86/mds.rst            | 99 ++++++++++++++++++++++++++++
- arch/x86/include/asm/nospec-branch.h | 25 +++++++
- 5 files changed, 143 insertions(+)
- create mode 100644 Documentation/x86/conf.py
- create mode 100644 Documentation/x86/index.rst
- create mode 100644 Documentation/x86/mds.rst
 
 diff --git a/Documentation/index.rst b/Documentation/index.rst
-index 5db7e87c7cb1..1cdc139adb40 100644
+index fdc585703498..d899d7936ae0 100644
 --- a/Documentation/index.rst
 +++ b/Documentation/index.rst
-@@ -104,6 +104,7 @@ implementation.
+@@ -101,6 +101,7 @@ implementation.
     :maxdepth: 2
  
     sh/index
 +   x86/index
  
- Filesystem Documentation
- ------------------------
+ Korean translations
+ -------------------
 diff --git a/Documentation/x86/conf.py b/Documentation/x86/conf.py
 new file mode 100644
 index 000000000000..33c5c3142e20
@@ -195,10 +185,10 @@ index 000000000000..1096738d50f2
 +data cannot be controlled in a way which allows exploitation from malicious
 +user space or VM guests.
 diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
-index 032b6009baab..c022732e2cf9 100644
+index 12d0818fff03..dfe9a082f44d 100644
 --- a/arch/x86/include/asm/nospec-branch.h
 +++ b/arch/x86/include/asm/nospec-branch.h
-@@ -317,6 +317,31 @@ DECLARE_STATIC_KEY_FALSE(switch_to_cond_stibp);
+@@ -318,6 +318,31 @@ DECLARE_STATIC_KEY_FALSE(switch_to_cond_stibp);
  DECLARE_STATIC_KEY_FALSE(switch_mm_cond_ibpb);
  DECLARE_STATIC_KEY_FALSE(switch_mm_always_ibpb);
  
@@ -231,5 +221,5 @@ index 032b6009baab..c022732e2cf9 100644
  
  /*
 -- 
-2.21.0
+2.7.4
 
