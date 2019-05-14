@@ -1,7 +1,7 @@
-From c64842ae1e064b7136575f499a6b101761abc168 Mon Sep 17 00:00:00 2001
+From 53e382c0d3a8afdc707e9c989c3605c5c9ea8c53 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Fri, 1 Mar 2019 20:21:08 +0100
-Subject: [PATCH 07/30] x86/speculation/mds: Add BUG_MSBDS_ONLY
+Subject: [PATCH] x86/speculation/mds: Add BUG_MSBDS_ONLY
 
 commit e261f209c3666e842fd645a1e31f001c3a26def9 upstream
 
@@ -24,13 +24,10 @@ Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Tested-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- arch/x86/include/asm/cpufeatures.h |  1 +
- arch/x86/kernel/cpu/common.c       | 20 ++++++++++++--------
- 2 files changed, 13 insertions(+), 8 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/cpufeatures.h b/arch/x86/include/asm/cpufeatures.h
-index 1dc7b8129b55..69037da75ea0 100644
+index 467791f4aed4..e857771c842d 100644
 --- a/arch/x86/include/asm/cpufeatures.h
 +++ b/arch/x86/include/asm/cpufeatures.h
 @@ -380,5 +380,6 @@
@@ -41,7 +38,7 @@ index 1dc7b8129b55..69037da75ea0 100644
  
  #endif /* _ASM_X86_CPUFEATURES_H */
 diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
-index 0ea1e4bc3e20..1073118b9bf0 100644
+index 2be1451688db..bdb674da863a 100644
 --- a/arch/x86/kernel/cpu/common.c
 +++ b/arch/x86/kernel/cpu/common.c
 @@ -953,6 +953,7 @@ static void identify_cpu_without_cpuid(struct cpuinfo_x86 *c)
@@ -90,5 +87,5 @@ index 0ea1e4bc3e20..1073118b9bf0 100644
  	if (cpu_matches(NO_MELTDOWN))
  		return;
 -- 
-2.21.0
+2.7.4
 

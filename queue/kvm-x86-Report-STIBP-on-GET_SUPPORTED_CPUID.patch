@@ -1,7 +1,7 @@
-From e9dae0bdd5bec11711197b1dbb58886d64c8e28a Mon Sep 17 00:00:00 2001
+From b55a9733c1be3b2cd1d7560bf210a6a4fcd9eb0c Mon Sep 17 00:00:00 2001
 From: Eduardo Habkost <ehabkost@redhat.com>
 Date: Wed, 5 Dec 2018 17:19:56 -0200
-Subject: [PATCH 03/30] kvm: x86: Report STIBP on GET_SUPPORTED_CPUID
+Subject: [PATCH] kvm: x86: Report STIBP on GET_SUPPORTED_CPUID
 
 commit d7b09c827a6cf291f66637a36f46928dd1423184 upstream
 
@@ -21,12 +21,10 @@ Reviewed-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- arch/x86/kvm/cpuid.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/cpuid.c b/arch/x86/kvm/cpuid.c
-index 98d13c6a64be..fe9907517fb4 100644
+index dbc05447a516..976e10647c0b 100644
 --- a/arch/x86/kvm/cpuid.c
 +++ b/arch/x86/kvm/cpuid.c
 @@ -382,7 +382,7 @@ static inline int __do_cpuid_ent(struct kvm_cpuid_entry2 *entry, u32 function,
@@ -48,5 +46,5 @@ index 98d13c6a64be..fe9907517fb4 100644
  	/* all calls to cpuid_count() should be made on the same cpu */
  	get_cpu();
 -- 
-2.21.0
+2.7.4
 

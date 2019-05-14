@@ -1,7 +1,7 @@
-From c7d0016f3d9345fdfde134d0c5ce5217f354cf0d Mon Sep 17 00:00:00 2001
+From f7b2b14e60602780e2f05902d46b4a0766260b74 Mon Sep 17 00:00:00 2001
 From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Date: Fri, 12 Apr 2019 17:50:58 -0400
-Subject: [PATCH 22/30] x86/speculation/mds: Print SMT vulnerable on MSBDS with
+Subject: [PATCH] x86/speculation/mds: Print SMT vulnerable on MSBDS with
  mitigations off
 
 commit e2c3c94788b08891dcf3dbe608f9880523ecd71b upstream
@@ -27,15 +27,13 @@ Reviewed-by: Tyler Hicks <tyhicks@canonical.com>
 Reviewed-by: Josh Poimboeuf <jpoimboe@redhat.com>
 Link: https://lkml.kernel.org/r/20190412215118.294906495@localhost.localdomain
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- arch/x86/kernel/cpu/bugs.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 1726f43853ca..8d432a3d38a3 100644
+index 3a2821dd1bc7..22d8dd2cf4a9 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
-@@ -1186,7 +1186,8 @@ static ssize_t mds_show_state(char *buf)
+@@ -1185,7 +1185,8 @@ static ssize_t mds_show_state(char *buf)
  
  	if (boot_cpu_has(X86_BUG_MSBDS_ONLY)) {
  		return sprintf(buf, "%s; SMT %s\n", mds_strings[mds_mitigation],
@@ -46,5 +44,5 @@ index 1726f43853ca..8d432a3d38a3 100644
  
  	return sprintf(buf, "%s; SMT %s\n", mds_strings[mds_mitigation],
 -- 
-2.21.0
+2.7.4
 

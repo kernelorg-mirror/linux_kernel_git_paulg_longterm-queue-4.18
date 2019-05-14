@@ -1,7 +1,7 @@
-From e6977c7ba73697b9580977c8447d8a556533b3a6 Mon Sep 17 00:00:00 2001
+From 16c12946a183a27f7f1f5a25cdd04211b48f01e7 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Feb 2019 23:42:51 +0100
-Subject: [PATCH 10/30] x86/speculation/mds: Clear CPU buffers on exit to user
+Subject: [PATCH] x86/speculation/mds: Clear CPU buffers on exit to user
 
 commit 04dcbdb8057827b043b3c71aa397c4c63e67d086 upstream
 
@@ -19,14 +19,7 @@ Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Tested-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- Documentation/x86/mds.rst            | 52 ++++++++++++++++++++++++++++
- arch/x86/entry/common.c              |  3 ++
- arch/x86/include/asm/nospec-branch.h | 13 +++++++
- arch/x86/kernel/cpu/bugs.c           |  3 ++
- arch/x86/kernel/nmi.c                |  4 +++
- arch/x86/kernel/traps.c              |  8 +++++
- 6 files changed, 83 insertions(+)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/x86/mds.rst b/Documentation/x86/mds.rst
 index 1096738d50f2..54d935bf283b 100644
@@ -110,10 +103,10 @@ index 3b2490b81918..8353348ddeaf 100644
  
  #define SYSCALL_EXIT_WORK_FLAGS				\
 diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
-index c022732e2cf9..912d509d34fc 100644
+index dfe9a082f44d..7af4c931130c 100644
 --- a/arch/x86/include/asm/nospec-branch.h
 +++ b/arch/x86/include/asm/nospec-branch.h
-@@ -317,6 +317,8 @@ DECLARE_STATIC_KEY_FALSE(switch_to_cond_stibp);
+@@ -318,6 +318,8 @@ DECLARE_STATIC_KEY_FALSE(switch_to_cond_stibp);
  DECLARE_STATIC_KEY_FALSE(switch_mm_cond_ibpb);
  DECLARE_STATIC_KEY_FALSE(switch_mm_always_ibpb);
  
@@ -122,7 +115,7 @@ index c022732e2cf9..912d509d34fc 100644
  #include <asm/segment.h>
  
  /**
-@@ -342,6 +344,17 @@ static inline void mds_clear_cpu_buffers(void)
+@@ -343,6 +345,17 @@ static inline void mds_clear_cpu_buffers(void)
  	asm volatile("verw %[ds]" : : [ds] "m" (ds) : "cc");
  }
  
@@ -141,7 +134,7 @@ index c022732e2cf9..912d509d34fc 100644
  
  /*
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index e5258bd64200..2a69046cc38c 100644
+index eec398805101..d495c0b5e379 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -61,6 +61,9 @@ DEFINE_STATIC_KEY_FALSE(switch_mm_cond_ibpb);
@@ -203,5 +196,5 @@ index e6db475164ed..0a5efd764914 100644
  	}
  #endif
 -- 
-2.21.0
+2.7.4
 

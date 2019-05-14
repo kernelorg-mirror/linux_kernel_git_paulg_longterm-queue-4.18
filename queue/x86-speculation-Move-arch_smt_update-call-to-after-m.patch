@@ -1,7 +1,7 @@
-From 0181f31217cc58a5ab0334e69805adedf8bf9f60 Mon Sep 17 00:00:00 2001
+From 784e01149101dbd7ffc7a69504e372e15a44b246 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Tue, 2 Apr 2019 10:00:14 -0500
-Subject: [PATCH 19/30] x86/speculation: Move arch_smt_update() call to after
+Subject: [PATCH] x86/speculation: Move arch_smt_update() call to after
  mitigation decisions
 
 commit 7c3658b20194a5b3209a143f63bc9c643c6a3ae2 upstream
@@ -15,12 +15,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Reviewed-by: Tyler Hicks <tyhicks@canonical.com>
 Acked-by: Jiri Kosina <jkosina@suse.cz>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- arch/x86/kernel/cpu/bugs.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 3f70da3a4e58..6ccbcac2cb1d 100644
+index 7a491eb90edf..803aed6021a8 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -109,6 +109,8 @@ void __init check_bugs(void)
@@ -43,5 +41,5 @@ index 3f70da3a4e58..6ccbcac2cb1d 100644
  
  static void update_stibp_msr(void * __unused)
 -- 
-2.21.0
+2.7.4
 

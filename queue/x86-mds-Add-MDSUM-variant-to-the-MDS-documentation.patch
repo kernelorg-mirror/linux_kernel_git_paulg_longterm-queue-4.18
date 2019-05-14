@@ -1,7 +1,7 @@
-From cbff705bb8120ae6d874e9d71edd0385135ddf8f Mon Sep 17 00:00:00 2001
+From c041c3f380395b5f0a063bd9231ad517eae4b270 Mon Sep 17 00:00:00 2001
 From: speck for Pawan Gupta <speck@linutronix.de>
 Date: Mon, 6 May 2019 12:23:50 -0700
-Subject: [PATCH 28/30] x86/mds: Add MDSUM variant to the MDS documentation
+Subject: [PATCH] x86/mds: Add MDSUM variant to the MDS documentation
 
 commit e672f8bf71c66253197e503f75c771dd28ada4a0 upstream
 
@@ -21,10 +21,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Reviewed-by: Tyler Hicks <tyhicks@canonical.com>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- Documentation/admin-guide/hw-vuln/mds.rst | 5 +++--
- Documentation/x86/mds.rst                 | 5 +++++
- 2 files changed, 8 insertions(+), 2 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/hw-vuln/mds.rst b/Documentation/admin-guide/hw-vuln/mds.rst
 index 244ab47d1fb3..e0dccf414eca 100644
@@ -69,5 +66,5 @@ index 3d6f943f1afb..979945be257a 100644
  Exposure assumptions
  --------------------
 -- 
-2.21.0
+2.7.4
 

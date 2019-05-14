@@ -1,4 +1,4 @@
-From 42fea6b37c19bebe746fbd84a25c3a8ee62f2ddc Mon Sep 17 00:00:00 2001
+From de5347210f68c31c9532315afd5e231811530493 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Tue, 7 Aug 2018 10:17:27 -0700
 Subject: [PATCH] x86/cpu: Sanitize FAM6_ATOM naming
@@ -44,6 +44,7 @@ Cc: len.brown@intel.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
 index 7d02a51c9a8f..7c5e0366f421 100644

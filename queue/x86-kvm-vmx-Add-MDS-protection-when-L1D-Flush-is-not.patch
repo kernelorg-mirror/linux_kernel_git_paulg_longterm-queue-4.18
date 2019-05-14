@@ -1,8 +1,7 @@
-From 472d99b2864eb58a54ec66205991a64d64143390 Mon Sep 17 00:00:00 2001
+From f9bc83826231c486105788f8753b8de92de7eba2 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 27 Feb 2019 12:48:14 +0100
-Subject: [PATCH 11/30] x86/kvm/vmx: Add MDS protection when L1D Flush is not
- active
+Subject: [PATCH] x86/kvm/vmx: Add MDS protection when L1D Flush is not active
 
 commit 650b68a0622f933444a6d66936abb3103029413b upstream
 
@@ -22,13 +21,10 @@ Reviewed-by: Borislav Petkov <bp@suse.de>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Tested-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- arch/x86/kernel/cpu/bugs.c | 1 +
- arch/x86/kvm/vmx.c         | 3 +++
- 2 files changed, 4 insertions(+)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 2a69046cc38c..c01468ccefc1 100644
+index d495c0b5e379..82e4aff7a1a6 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -63,6 +63,7 @@ DEFINE_STATIC_KEY_FALSE(switch_mm_always_ibpb);
@@ -40,10 +36,10 @@ index 2a69046cc38c..c01468ccefc1 100644
  void __init check_bugs(void)
  {
 diff --git a/arch/x86/kvm/vmx.c b/arch/x86/kvm/vmx.c
-index 215339c7d161..e9bf477209dc 100644
+index 8752ba0cb7ed..b8681837797f 100644
 --- a/arch/x86/kvm/vmx.c
 +++ b/arch/x86/kvm/vmx.c
-@@ -10765,8 +10765,11 @@ static void __noclone vmx_vcpu_run(struct kvm_vcpu *vcpu)
+@@ -10337,8 +10337,11 @@ static void __noclone vmx_vcpu_run(struct kvm_vcpu *vcpu)
  	evmcs_rsp = static_branch_unlikely(&enable_evmcs) ?
  		(unsigned long)&current_evmcs->host_rsp : 0;
  
@@ -56,5 +52,5 @@ index 215339c7d161..e9bf477209dc 100644
  	asm(
  		/* Store host registers */
 -- 
-2.21.0
+2.7.4
 

@@ -1,7 +1,7 @@
-From abf2d2791c7a5bb2352ebfa035f612b384865260 Mon Sep 17 00:00:00 2001
+From 1e414d1462e8f979b0e99f4236e7a8663ddaa7a0 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Feb 2019 22:51:43 +0100
-Subject: [PATCH 14/30] x86/speculation/mds: Add sysfs reporting for MDS
+Subject: [PATCH] x86/speculation/mds: Add sysfs reporting for MDS
 
 commit 8a4b06d391b0a42a373808979b5028f5c84d9c6a upstream
 
@@ -15,12 +15,7 @@ Reviewed-by: Borislav Petkov <bp@suse.de>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Tested-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- .../ABI/testing/sysfs-devices-system-cpu      |  1 +
- arch/x86/kernel/cpu/bugs.c                    | 25 +++++++++++++++++++
- drivers/base/cpu.c                            |  8 ++++++
- include/linux/cpu.h                           |  2 ++
- 4 files changed, 36 insertions(+)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/ABI/testing/sysfs-devices-system-cpu b/Documentation/ABI/testing/sysfs-devices-system-cpu
 index 73318225a368..02b7bb711214 100644
@@ -35,10 +30,10 @@ index 73318225a368..02b7bb711214 100644
  Contact:	Linux kernel mailing list <linux-kernel@vger.kernel.org>
  Description:	Information about CPU vulnerabilities
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 413a672f03a3..50b7d2a980e8 100644
+index 9a6f7eb89380..86071aa61b02 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
-@@ -1154,6 +1154,22 @@ static ssize_t l1tf_show_state(char *buf)
+@@ -1153,6 +1153,22 @@ static ssize_t l1tf_show_state(char *buf)
  }
  #endif
  
@@ -61,7 +56,7 @@ index 413a672f03a3..50b7d2a980e8 100644
  static char *stibp_state(void)
  {
  	if (spectre_v2_enabled == SPECTRE_V2_IBRS_ENHANCED)
-@@ -1218,6 +1234,10 @@ static ssize_t cpu_show_common(struct device *dev, struct device_attribute *attr
+@@ -1217,6 +1233,10 @@ static ssize_t cpu_show_common(struct device *dev, struct device_attribute *attr
  		if (boot_cpu_has(X86_FEATURE_L1TF_PTEINV))
  			return l1tf_show_state(buf);
  		break;
@@ -72,7 +67,7 @@ index 413a672f03a3..50b7d2a980e8 100644
  	default:
  		break;
  	}
-@@ -1249,4 +1269,9 @@ ssize_t cpu_show_l1tf(struct device *dev, struct device_attribute *attr, char *b
+@@ -1248,4 +1268,9 @@ ssize_t cpu_show_l1tf(struct device *dev, struct device_attribute *attr, char *b
  {
  	return cpu_show_common(dev, attr, buf, X86_BUG_L1TF);
  }
@@ -114,7 +109,7 @@ index eb9443d5bae1..2fd6ca1021c2 100644
  };
  
 diff --git a/include/linux/cpu.h b/include/linux/cpu.h
-index 5041357d0297..3c87ad888ed3 100644
+index 45789a892c41..2efb13af867d 100644
 --- a/include/linux/cpu.h
 +++ b/include/linux/cpu.h
 @@ -57,6 +57,8 @@ extern ssize_t cpu_show_spec_store_bypass(struct device *dev,
@@ -127,5 +122,5 @@ index 5041357d0297..3c87ad888ed3 100644
  extern __printf(4, 5)
  struct device *cpu_device_create(struct device *parent, void *drvdata,
 -- 
-2.21.0
+2.7.4
 

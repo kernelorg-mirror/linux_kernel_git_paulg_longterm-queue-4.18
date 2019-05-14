@@ -1,4 +1,4 @@
-From c60bc5e7dd4e469dd8356921d75ae61120262df1 Mon Sep 17 00:00:00 2001
+From b7a9a9271a965bcb20d187835d4c472b76952f0b Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Feb 2019 23:13:06 +0100
 Subject: [PATCH] x86/speculation/mds: Add mds_clear_cpu_buffers()
@@ -36,6 +36,7 @@ Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Tested-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/index.rst b/Documentation/index.rst
 index fdc585703498..d899d7936ae0 100644

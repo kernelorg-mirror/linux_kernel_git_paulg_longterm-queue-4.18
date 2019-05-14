@@ -1,4 +1,4 @@
-From cf6590be9f2eca2005e29d7d3161bcec12256dd7 Mon Sep 17 00:00:00 2001
+From eb4e588ca137fbfc556c8e668b850a25e6cf1f99 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Fri, 12 Apr 2019 15:39:31 -0500
 Subject: [PATCH] s390/speculation: Support 'mitigations=' cmdline option

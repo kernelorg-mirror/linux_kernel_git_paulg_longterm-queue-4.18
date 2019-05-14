@@ -1,8 +1,7 @@
-From c5ff349a49e0a64f0b1cc53ecc11ed7643c4bf3e Mon Sep 17 00:00:00 2001
+From c962efeff248cbf5e63d60e8c533afd1c3fcd6aa Mon Sep 17 00:00:00 2001
 From: Andi Kleen <ak@linux.intel.com>
 Date: Fri, 18 Jan 2019 16:50:16 -0800
-Subject: [PATCH 06/30] x86/speculation/mds: Add basic bug infrastructure for
- MDS
+Subject: [PATCH] x86/speculation/mds: Add basic bug infrastructure for MDS
 
 commit ed5194c2732c8084af9fd159c146ea92bf137128 upstream
 
@@ -54,14 +53,10 @@ Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Tested-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- arch/x86/include/asm/cpufeatures.h |  2 ++
- arch/x86/include/asm/msr-index.h   |  5 +++++
- arch/x86/kernel/cpu/common.c       | 23 +++++++++++++++--------
- 3 files changed, 22 insertions(+), 8 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/cpufeatures.h b/arch/x86/include/asm/cpufeatures.h
-index 7b31ee5223fc..1dc7b8129b55 100644
+index 5887686013d2..467791f4aed4 100644
 --- a/arch/x86/include/asm/cpufeatures.h
 +++ b/arch/x86/include/asm/cpufeatures.h
 @@ -341,6 +341,7 @@
@@ -96,7 +91,7 @@ index 308b7c94df00..f85f43db9225 100644
  #define MSR_IA32_FLUSH_CMD		0x0000010b
  #define L1D_FLUSH			BIT(0)	/*
 diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
-index fd16b4cc991f..0ea1e4bc3e20 100644
+index 140d052894a6..2be1451688db 100644
 --- a/arch/x86/kernel/cpu/common.c
 +++ b/arch/x86/kernel/cpu/common.c
 @@ -952,6 +952,7 @@ static void identify_cpu_without_cpuid(struct cpuinfo_x86 *c)
@@ -154,5 +149,5 @@ index fd16b4cc991f..0ea1e4bc3e20 100644
  		return;
  
 -- 
-2.21.0
+2.7.4
 

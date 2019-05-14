@@ -1,7 +1,7 @@
-From e3ef0729359b15dcecbe1a5da4dfe32612a1590d Mon Sep 17 00:00:00 2001
+From ddfc74973884029cca3eb7c80877ae2b7adab55d Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Tue, 2 Apr 2019 09:59:33 -0500
-Subject: [PATCH 18/30] x86/speculation/mds: Add mds=full,nosmt cmdline option
+Subject: [PATCH] x86/speculation/mds: Add mds=full,nosmt cmdline option
 
 commit d71eb0ce109a124b0fa714832823b9452f2762cf upstream
 
@@ -13,11 +13,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Reviewed-by: Tyler Hicks <tyhicks@canonical.com>
 Acked-by: Jiri Kosina <jkosina@suse.cz>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- Documentation/admin-guide/hw-vuln/mds.rst       |  3 +++
- Documentation/admin-guide/kernel-parameters.txt |  6 ++++--
- arch/x86/kernel/cpu/bugs.c                      | 10 ++++++++++
- 3 files changed, 17 insertions(+), 2 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/hw-vuln/mds.rst b/Documentation/admin-guide/hw-vuln/mds.rst
 index 1de29d28903d..244ab47d1fb3 100644
@@ -34,10 +30,10 @@ index 1de29d28903d..244ab47d1fb3 100644
  
    ============  =============================================================
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 290f0946f2ef..df8d10668b11 100644
+index adcadef7081b..f611b034954f 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -2335,8 +2335,10 @@
+@@ -2303,8 +2303,10 @@
  			This parameter controls the MDS mitigation. The
  			options are:
  
@@ -51,7 +47,7 @@ index 290f0946f2ef..df8d10668b11 100644
  			Not specifying this option is equivalent to
  			mds=full.
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index a7e54a91abc4..3f70da3a4e58 100644
+index 4d73bf404553..7a491eb90edf 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -219,6 +219,7 @@ static void x86_amd_ssb_disable(void)
@@ -88,5 +84,5 @@ index a7e54a91abc4..3f70da3a4e58 100644
  	return 0;
  }
 -- 
-2.21.0
+2.7.4
 

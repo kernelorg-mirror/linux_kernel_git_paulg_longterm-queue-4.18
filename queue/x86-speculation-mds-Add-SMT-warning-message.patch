@@ -1,7 +1,7 @@
-From 81e6aabbe552fa2db1a4a4c61d1d7c60495726e5 Mon Sep 17 00:00:00 2001
+From 49dcaa7887e2c2881c8a89e41f7b8cf0bc603cef Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Tue, 2 Apr 2019 10:00:51 -0500
-Subject: [PATCH 20/30] x86/speculation/mds: Add SMT warning message
+Subject: [PATCH] x86/speculation/mds: Add SMT warning message
 
 commit 39226ef02bfb43248b7db12a4fdccb39d95318e3 upstream
 
@@ -13,12 +13,10 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Reviewed-by: Tyler Hicks <tyhicks@canonical.com>
 Acked-by: Jiri Kosina <jkosina@suse.cz>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- arch/x86/kernel/cpu/bugs.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 6ccbcac2cb1d..8e74282da80e 100644
+index 803aed6021a8..0beb0c1ec71d 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -659,6 +659,9 @@ static void update_indir_branch_cond(void)
@@ -49,7 +47,7 @@ index 6ccbcac2cb1d..8e74282da80e 100644
  		update_mds_branch_idle();
  		break;
  	case MDS_MITIGATION_OFF:
-@@ -1131,6 +1138,7 @@ static int __init l1tf_cmdline(char *str)
+@@ -1130,6 +1137,7 @@ static int __init l1tf_cmdline(char *str)
  early_param("l1tf", l1tf_cmdline);
  
  #undef pr_fmt
@@ -58,5 +56,5 @@ index 6ccbcac2cb1d..8e74282da80e 100644
  #ifdef CONFIG_SYSFS
  
 -- 
-2.21.0
+2.7.4
 

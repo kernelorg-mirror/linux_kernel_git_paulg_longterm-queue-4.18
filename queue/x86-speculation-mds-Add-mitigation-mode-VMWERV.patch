@@ -1,7 +1,7 @@
-From 548fe0e92fee2bd5072af8d04b55afb96512efb8 Mon Sep 17 00:00:00 2001
+From 138375adeead87035fa9510b2f47e3280ef81ecf Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 20 Feb 2019 09:40:40 +0100
-Subject: [PATCH 15/30] x86/speculation/mds: Add mitigation mode VMWERV
+Subject: [PATCH] x86/speculation/mds: Add mitigation mode VMWERV
 
 commit 22dd8365088b6403630b82423cf906491859b65e upstream
 
@@ -23,11 +23,7 @@ Reviewed-by: Borislav Petkov <bp@suse.de>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Tested-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- Documentation/x86/mds.rst        | 27 +++++++++++++++++++++++++++
- arch/x86/include/asm/processor.h |  1 +
- arch/x86/kernel/cpu/bugs.c       | 18 ++++++++++++------
- 3 files changed, 40 insertions(+), 6 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/x86/mds.rst b/Documentation/x86/mds.rst
 index 87ce8ac9f36e..3d6f943f1afb 100644
@@ -85,7 +81,7 @@ index 5e9f953face0..b54f25697beb 100644
  
  #endif /* _ASM_X86_PROCESSOR_H */
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 50b7d2a980e8..053d71a3b9cc 100644
+index 86071aa61b02..6810ba91cd6e 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -222,7 +222,8 @@ static enum mds_mitigations mds_mitigation __ro_after_init = MDS_MITIGATION_FULL
@@ -129,5 +125,5 @@ index 50b7d2a980e8..053d71a3b9cc 100644
  	mutex_unlock(&spec_ctrl_mutex);
  }
 -- 
-2.21.0
+2.7.4
 

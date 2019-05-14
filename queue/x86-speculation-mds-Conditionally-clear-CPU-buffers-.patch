@@ -1,8 +1,8 @@
-From 32a6fae2a88fd6657f7ccc8f48068db79b58aae0 Mon Sep 17 00:00:00 2001
+From c9d993b1e3bbcef441a642276d92cb25e076587e Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Feb 2019 23:04:01 +0100
-Subject: [PATCH 12/30] x86/speculation/mds: Conditionally clear CPU buffers on
- idle entry
+Subject: [PATCH] x86/speculation/mds: Conditionally clear CPU buffers on idle
+ entry
 
 commit 07f07f55a29cb705e221eda7894dd67ab81ef343 upstream
 
@@ -54,13 +54,7 @@ Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Tested-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- Documentation/x86/mds.rst            | 42 ++++++++++++++++++++++++++++
- arch/x86/include/asm/irqflags.h      |  4 +++
- arch/x86/include/asm/mwait.h         |  7 +++++
- arch/x86/include/asm/nospec-branch.h | 12 ++++++++
- arch/x86/kernel/cpu/bugs.c           |  3 ++
- 5 files changed, 68 insertions(+)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/x86/mds.rst b/Documentation/x86/mds.rst
 index 54d935bf283b..87ce8ac9f36e 100644
@@ -179,10 +173,10 @@ index 39a2fb29378a..eb0f80ce8524 100644
  	/* "mwait %eax, %ecx;" */
  	asm volatile("sti; .byte 0x0f, 0x01, 0xc9;"
 diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
-index 912d509d34fc..599c273f5d00 100644
+index 7af4c931130c..e75adce620ca 100644
 --- a/arch/x86/include/asm/nospec-branch.h
 +++ b/arch/x86/include/asm/nospec-branch.h
-@@ -318,6 +318,7 @@ DECLARE_STATIC_KEY_FALSE(switch_mm_cond_ibpb);
+@@ -319,6 +319,7 @@ DECLARE_STATIC_KEY_FALSE(switch_mm_cond_ibpb);
  DECLARE_STATIC_KEY_FALSE(switch_mm_always_ibpb);
  
  DECLARE_STATIC_KEY_FALSE(mds_user_clear);
@@ -190,7 +184,7 @@ index 912d509d34fc..599c273f5d00 100644
  
  #include <asm/segment.h>
  
-@@ -355,6 +356,17 @@ static inline void mds_user_clear_cpu_buffers(void)
+@@ -356,6 +357,17 @@ static inline void mds_user_clear_cpu_buffers(void)
  		mds_clear_cpu_buffers();
  }
  
@@ -209,7 +203,7 @@ index 912d509d34fc..599c273f5d00 100644
  
  /*
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index c01468ccefc1..428fe6590360 100644
+index 82e4aff7a1a6..2ebc72e19917 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -64,6 +64,9 @@ DEFINE_STATIC_KEY_FALSE(switch_mm_always_ibpb);
@@ -223,5 +217,5 @@ index c01468ccefc1..428fe6590360 100644
  void __init check_bugs(void)
  {
 -- 
-2.21.0
+2.7.4
 

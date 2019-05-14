@@ -1,8 +1,7 @@
-From 1caa66c02b21ad771c6bfa38327c68ba308a633d Mon Sep 17 00:00:00 2001
+From c6687922571acc842203ce87fc01d9d3163c9ceb Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Fri, 12 Apr 2019 15:39:30 -0500
-Subject: [PATCH 25/30] powerpc/speculation: Support 'mitigations=' cmdline
- option
+Subject: [PATCH] powerpc/speculation: Support 'mitigations=' cmdline option
 
 commit 782e69efb3dfed6e8360bc612e8c7827a901a8f9 upstream
 
@@ -43,17 +42,13 @@ Cc: Steven Price <steven.price@arm.com>
 Cc: Phil Auld <pauld@redhat.com>
 Link: https://lkml.kernel.org/r/245a606e1a42a558a310220312d9b6adb9159df6.1555085500.git.jpoimboe@redhat.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- Documentation/admin-guide/kernel-parameters.txt | 9 +++++----
- arch/powerpc/kernel/security.c                  | 6 +++---
- arch/powerpc/kernel/setup_64.c                  | 2 +-
- 3 files changed, 9 insertions(+), 8 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 31c17532c219..49aa191979c1 100644
+index 864786fd90d0..276a23e90731 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -2503,7 +2503,7 @@
+@@ -2471,7 +2471,7 @@
  			http://repo.or.cz/w/linux-2.6/mini2440.git
  
  	mitigations=
@@ -62,7 +57,7 @@ index 31c17532c219..49aa191979c1 100644
  			vulnerabilities.  This is a set of curated,
  			arch-independent options, each of which is an
  			aggregation of existing arch-specific options.
-@@ -2512,10 +2512,11 @@
+@@ -2480,10 +2480,11 @@
  				Disable all optional CPU mitigations.  This
  				improves system performance, but it may also
  				expose users to several CPU vulnerabilities.
@@ -109,10 +104,10 @@ index 1341325599a7..4ccbf611a3c5 100644
  }
  
 diff --git a/arch/powerpc/kernel/setup_64.c b/arch/powerpc/kernel/setup_64.c
-index faf00222b324..eaf7300be5ab 100644
+index 03dd2f9d60cf..d9cafc1c5e09 100644
 --- a/arch/powerpc/kernel/setup_64.c
 +++ b/arch/powerpc/kernel/setup_64.c
-@@ -955,7 +955,7 @@ void setup_rfi_flush(enum l1d_flush_type types, bool enable)
+@@ -954,7 +954,7 @@ void setup_rfi_flush(enum l1d_flush_type types, bool enable)
  
  	enabled_flush_types = types;
  
@@ -122,5 +117,5 @@ index faf00222b324..eaf7300be5ab 100644
  }
  
 -- 
-2.21.0
+2.7.4
 

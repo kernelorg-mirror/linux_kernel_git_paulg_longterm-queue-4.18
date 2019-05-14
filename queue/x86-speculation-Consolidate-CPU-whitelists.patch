@@ -1,7 +1,7 @@
-From 69aee0a5188fe10ab6c9515574fc28b00bcad12c Mon Sep 17 00:00:00 2001
+From 1403ea4b67f07e5f9649dfbaafbf67537ba9fa59 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 27 Feb 2019 10:10:23 +0100
-Subject: [PATCH 05/30] x86/speculation: Consolidate CPU whitelists
+Subject: [PATCH] x86/speculation: Consolidate CPU whitelists
 
 commit 36ad35131adacc29b328b9c8b6277a8bf0d6fd5d upstream
 
@@ -19,12 +19,10 @@ Reviewed-by: Borislav Petkov <bp@suse.de>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Tested-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- arch/x86/kernel/cpu/common.c | 105 +++++++++++++++++++----------------
- 1 file changed, 56 insertions(+), 49 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
-index 10e5ccfa9278..fd16b4cc991f 100644
+index 059e1b5d3f5e..140d052894a6 100644
 --- a/arch/x86/kernel/cpu/common.c
 +++ b/arch/x86/kernel/cpu/common.c
 @@ -948,60 +948,68 @@ static void identify_cpu_without_cpuid(struct cpuinfo_x86 *c)
@@ -169,5 +167,5 @@ index 10e5ccfa9278..fd16b4cc991f 100644
  
  	setup_force_cpu_bug(X86_BUG_L1TF);
 -- 
-2.21.0
+2.7.4
 

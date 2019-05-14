@@ -1,7 +1,7 @@
-From fd15cae94fe591c942fdb80e1b5173d51b363327 Mon Sep 17 00:00:00 2001
+From 0ab0ccdae1867dd047569a7a12e46e655033c33e Mon Sep 17 00:00:00 2001
 From: Andi Kleen <ak@linux.intel.com>
 Date: Fri, 18 Jan 2019 16:50:23 -0800
-Subject: [PATCH 08/30] x86/kvm: Expose X86_FEATURE_MD_CLEAR to guests
+Subject: [PATCH] x86/kvm: Expose X86_FEATURE_MD_CLEAR to guests
 
 commit 6c4dbbd14730c43f4ed808a9c42ca41625925c22 upstream
 
@@ -24,12 +24,10 @@ Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Tested-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- arch/x86/kvm/cpuid.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/cpuid.c b/arch/x86/kvm/cpuid.c
-index fe9907517fb4..b810102a9cfa 100644
+index 976e10647c0b..7378ceb5b45d 100644
 --- a/arch/x86/kvm/cpuid.c
 +++ b/arch/x86/kvm/cpuid.c
 @@ -412,7 +412,8 @@ static inline int __do_cpuid_ent(struct kvm_cpuid_entry2 *entry, u32 function,
@@ -43,5 +41,5 @@ index fe9907517fb4..b810102a9cfa 100644
  	/* all calls to cpuid_count() should be made on the same cpu */
  	get_cpu();
 -- 
-2.21.0
+2.7.4
 

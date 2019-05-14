@@ -1,7 +1,7 @@
-From cfe8376fc6c9d53531d6442a1a8fb1d82035e70e Mon Sep 17 00:00:00 2001
+From 092e6e7e178db4df982a22ee505df6aeef96e82c Mon Sep 17 00:00:00 2001
 From: Tyler Hicks <tyhicks@canonical.com>
 Date: Mon, 6 May 2019 23:52:58 +0000
-Subject: [PATCH 29/30] Documentation: Correct the possible MDS sysfs values
+Subject: [PATCH] Documentation: Correct the possible MDS sysfs values
 
 commit ea01668f9f43021b28b3f4d5ffad50106a1e1301 upstream
 
@@ -17,9 +17,7 @@ majority of the text.
 Signed-off-by: Tyler Hicks <tyhicks@canonical.com>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- Documentation/admin-guide/hw-vuln/mds.rst | 29 ++++++++++-------------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/hw-vuln/mds.rst b/Documentation/admin-guide/hw-vuln/mds.rst
 index e0dccf414eca..e3a796c0d3a2 100644
@@ -62,5 +60,5 @@ index e0dccf414eca..e3a796c0d3a2 100644
  If the processor is vulnerable then the following information is appended
  to the above information:
 -- 
-2.21.0
+2.7.4
 

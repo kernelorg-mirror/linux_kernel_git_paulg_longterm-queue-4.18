@@ -1,7 +1,7 @@
-From 49950a554e33dec5c44419622f3e68e51639c386 Mon Sep 17 00:00:00 2001
+From 6cfff4f98a2bf118fa8ebeacb7149889ce9600c1 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Mon, 18 Feb 2019 22:04:08 +0100
-Subject: [PATCH 13/30] x86/speculation/mds: Add mitigation control for MDS
+Subject: [PATCH] x86/speculation/mds: Add mitigation control for MDS
 
 commit bc1241700acd82ec69fde98c5763ce51086269f8 upstream
 
@@ -28,17 +28,13 @@ Reviewed-by: Borislav Petkov <bp@suse.de>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Tested-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- .../admin-guide/kernel-parameters.txt         | 22 ++++++
- arch/x86/include/asm/processor.h              |  5 ++
- arch/x86/kernel/cpu/bugs.c                    | 70 +++++++++++++++++++
- 3 files changed, 97 insertions(+)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 8b6567f7cb9b..a0ab4521d7c5 100644
+index 736911e36d4c..60e722255f2d 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -2319,6 +2319,28 @@
+@@ -2287,6 +2287,28 @@
  			Format: <first>,<last>
  			Specifies range of consoles to be captured by the MDA.
  
@@ -82,7 +78,7 @@ index d53c54b842da..5e9f953face0 100644
 +
  #endif /* _ASM_X86_PROCESSOR_H */
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 428fe6590360..413a672f03a3 100644
+index 2ebc72e19917..9a6f7eb89380 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -35,6 +35,7 @@
@@ -102,11 +98,10 @@ index 428fe6590360..413a672f03a3 100644
  #ifdef CONFIG_X86_32
  	/*
  	 * Check whether we are able to run this kernel safely on SMP.
-@@ -211,6 +214,50 @@ static void x86_amd_ssb_disable(void)
- 		wrmsrl(MSR_AMD64_LS_CFG, msrval);
+@@ -212,6 +215,50 @@ static void x86_amd_ssb_disable(void)
  }
  
-+#undef pr_fmt
+ #undef pr_fmt
 +#define pr_fmt(fmt)	"MDS: " fmt
 +
 +/* Default mitigation for L1TF-affected CPUs */
@@ -150,9 +145,10 @@ index 428fe6590360..413a672f03a3 100644
 +}
 +early_param("mds", mds_cmdline);
 +
- #undef pr_fmt
++#undef pr_fmt
  #define pr_fmt(fmt)     "Spectre V2 : " fmt
  
+ static enum spectre_v2_mitigation spectre_v2_enabled __ro_after_init =
 @@ -603,6 +650,26 @@ static void update_indir_branch_cond(void)
  		static_branch_disable(&switch_to_cond_stibp);
  }
@@ -191,5 +187,5 @@ index 428fe6590360..413a672f03a3 100644
  }
  
 -- 
-2.21.0
+2.7.4
 

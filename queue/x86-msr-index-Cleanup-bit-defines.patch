@@ -1,7 +1,7 @@
-From efd9bc9045927b9033652a7723e5773a59c812a0 Mon Sep 17 00:00:00 2001
+From 80be5dde5c56f971100f3ac65b2bc5a55badfbaa Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Thu, 21 Feb 2019 12:36:50 +0100
-Subject: [PATCH 04/30] x86/msr-index: Cleanup bit defines
+Subject: [PATCH] x86/msr-index: Cleanup bit defines
 
 commit d8eabc37310a92df40d07c5a8afc53cebf996716 upstream
 
@@ -21,11 +21,7 @@ Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
 Reviewed-by: Jon Masters <jcm@redhat.com>
 Tested-by: Jon Masters <jcm@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- arch/x86/include/asm/msr-index.h              | 34 ++++++++++---------
- tools/power/x86/turbostat/Makefile            |  2 +-
- .../power/x86/x86_energy_perf_policy/Makefile |  2 +-
- 3 files changed, 20 insertions(+), 18 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/msr-index.h b/arch/x86/include/asm/msr-index.h
 index f14ca0be1e3f..308b7c94df00 100644
@@ -119,5 +115,5 @@ index f4534fb8b951..da781b430937 100644
  
  %: %.c
 -- 
-2.21.0
+2.7.4
 

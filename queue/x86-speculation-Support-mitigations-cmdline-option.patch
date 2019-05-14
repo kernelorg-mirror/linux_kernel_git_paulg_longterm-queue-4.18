@@ -1,7 +1,7 @@
-From 06fea97f2d216af0c5cb34c617301f378f4b8031 Mon Sep 17 00:00:00 2001
+From a0a649542c6cfc1b77b3e8153c0c3950cbc35cef Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Fri, 12 Apr 2019 15:39:29 -0500
-Subject: [PATCH 24/30] x86/speculation: Support 'mitigations=' cmdline option
+Subject: [PATCH] x86/speculation: Support 'mitigations=' cmdline option
 
 commit d68be4c4d31295ff6ae34a8ddfaa4c1a8ff42812 upstream
 
@@ -42,17 +42,13 @@ Cc: Steven Price <steven.price@arm.com>
 Cc: Phil Auld <pauld@redhat.com>
 Link: https://lkml.kernel.org/r/6616d0ae169308516cfdf5216bedd169f8a8291b.1555085500.git.jpoimboe@redhat.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- Documentation/admin-guide/kernel-parameters.txt | 16 +++++++++++-----
- arch/x86/kernel/cpu/bugs.c                      | 11 +++++++++--
- arch/x86/mm/pti.c                               |  4 +++-
- 3 files changed, 23 insertions(+), 8 deletions(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 6a1b94afb005..31c17532c219 100644
+index 22d283f9aa1b..864786fd90d0 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -2503,15 +2503,20 @@
+@@ -2471,15 +2471,20 @@
  			http://repo.or.cz/w/linux-2.6/mini2440.git
  
  	mitigations=
@@ -77,7 +73,7 @@ index 6a1b94afb005..31c17532c219 100644
  
  			auto (default)
  				Mitigate all CPU vulnerabilities, but leave SMT
-@@ -2519,12 +2524,13 @@
+@@ -2487,12 +2492,13 @@
  				users who don't want to be surprised by SMT
  				getting disabled across kernel upgrades, or who
  				have other ways of avoiding SMT-based attacks.
@@ -93,7 +89,7 @@ index 6a1b94afb005..31c17532c219 100644
  	mminit_loglevel=
  			[KNL] When CONFIG_DEBUG_MEMORY_INIT is set, this
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 8d432a3d38a3..904d55cf80a2 100644
+index 22d8dd2cf4a9..46bfb37e28c5 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
 @@ -494,7 +494,8 @@ static enum spectre_v2_mitigation_cmd __init spectre_v2_parse_cmdline(void)
@@ -129,7 +125,7 @@ index 8d432a3d38a3..904d55cf80a2 100644
  
  	switch (l1tf_mitigation) {
 diff --git a/arch/x86/mm/pti.c b/arch/x86/mm/pti.c
-index c1fc1ae6b429..4df3e5c89d57 100644
+index 019da252a04f..5f8606cf3c95 100644
 --- a/arch/x86/mm/pti.c
 +++ b/arch/x86/mm/pti.c
 @@ -35,6 +35,7 @@
@@ -140,7 +136,7 @@ index c1fc1ae6b429..4df3e5c89d57 100644
  
  #include <asm/cpufeature.h>
  #include <asm/hypervisor.h>
-@@ -115,7 +116,8 @@ void __init pti_check_boottime_disable(void)
+@@ -105,7 +106,8 @@ void __init pti_check_boottime_disable(void)
  		}
  	}
  
@@ -151,5 +147,5 @@ index c1fc1ae6b429..4df3e5c89d57 100644
  		pti_print_if_insecure("disabled on command line.");
  		return;
 -- 
-2.21.0
+2.7.4
 

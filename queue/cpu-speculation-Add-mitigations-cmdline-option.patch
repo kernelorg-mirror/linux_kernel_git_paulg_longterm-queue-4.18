@@ -1,7 +1,7 @@
-From 1a85023111931463125a6da902675facd3e00c21 Mon Sep 17 00:00:00 2001
+From 6466aa2f54a55fecd59fc7fabe5a9d2978d1d9c5 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Fri, 12 Apr 2019 15:39:28 -0500
-Subject: [PATCH 23/30] cpu/speculation: Add 'mitigations=' cmdline option
+Subject: [PATCH] cpu/speculation: Add 'mitigations=' cmdline option
 
 commit 98af8452945c55652de68536afdde3b520fec429 upstream
 
@@ -66,17 +66,13 @@ Cc: Steven Price <steven.price@arm.com>
 Cc: Phil Auld <pauld@redhat.com>
 Link: https://lkml.kernel.org/r/b07a8ef9b7c5055c3a4637c87d07c296d5016fe0.1555085500.git.jpoimboe@redhat.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- .../admin-guide/kernel-parameters.txt         | 24 +++++++++++++++++++
- include/linux/cpu.h                           | 24 +++++++++++++++++++
- kernel/cpu.c                                  | 15 ++++++++++++
- 3 files changed, 63 insertions(+)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index df8d10668b11..6a1b94afb005 100644
+index f611b034954f..22d283f9aa1b 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -2502,6 +2502,30 @@
+@@ -2470,6 +2470,30 @@
  			in the "bleeding edge" mini2440 support kernel at
  			http://repo.or.cz/w/linux-2.6/mini2440.git
  
@@ -108,10 +104,10 @@ index df8d10668b11..6a1b94afb005 100644
  			[KNL] When CONFIG_DEBUG_MEMORY_INIT is set, this
  			parameter allows control of the logging verbosity for
 diff --git a/include/linux/cpu.h b/include/linux/cpu.h
-index 3c87ad888ed3..57ae83c4d5f4 100644
+index 2efb13af867d..5db1a555dadf 100644
 --- a/include/linux/cpu.h
 +++ b/include/linux/cpu.h
-@@ -189,4 +189,28 @@ static inline void cpu_smt_disable(bool force) { }
+@@ -189,4 +189,28 @@ static inline void cpu_smt_check_topology_early(void) { }
  static inline void cpu_smt_check_topology(void) { }
  #endif
  
@@ -141,10 +137,10 @@ index 3c87ad888ed3..57ae83c4d5f4 100644
 +
  #endif /* _LINUX_CPU_H_ */
 diff --git a/kernel/cpu.c b/kernel/cpu.c
-index dc250ec2c096..bc6c880a093f 100644
+index 0c65e392a16e..59e418f192d2 100644
 --- a/kernel/cpu.c
 +++ b/kernel/cpu.c
-@@ -2278,3 +2278,18 @@ void __init boot_cpu_hotplug_init(void)
+@@ -2310,3 +2310,18 @@ void __init boot_cpu_hotplug_init(void)
  #endif
  	this_cpu_write(cpuhp_state.state, CPUHP_ONLINE);
  }
@@ -164,5 +160,5 @@ index dc250ec2c096..bc6c880a093f 100644
 +}
 +early_param("mitigations", mitigations_parse_cmdline);
 -- 
-2.21.0
+2.7.4
 

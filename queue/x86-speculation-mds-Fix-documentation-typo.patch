@@ -1,7 +1,7 @@
-From af6adb3f664e5a9d070f2fc6b1c072994e023734 Mon Sep 17 00:00:00 2001
+From 8ca2f6b2db78c225682e0d5b7c5e599570923ca2 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Tue, 7 May 2019 15:05:22 -0500
-Subject: [PATCH 30/30] x86/speculation/mds: Fix documentation typo
+Subject: [PATCH] x86/speculation/mds: Fix documentation typo
 
 commit 95310e348a321b45fb746c176961d4da72344282 upstream
 
@@ -11,9 +11,7 @@ Reported-by: Jeff Bastian <jbastian@redhat.com>
 Signed-off-by: Josh Poimboeuf <jpoimboe@redhat.com>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- Documentation/x86/mds.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/x86/mds.rst b/Documentation/x86/mds.rst
 index 979945be257a..534e9baa4e1d 100644
@@ -29,5 +27,5 @@ index 979945be257a..534e9baa4e1d 100644
  
   vmwerv	  Mitigation is enabled. CPU is affected and MD_CLEAR is not
 -- 
-2.21.0
+2.7.4
 
