@@ -29,3 +29,5 @@ x86-speculation-mds-Add-mitigations-support-for-MDS.patch
 x86-mds-Add-MDSUM-variant-to-the-MDS-documentation.patch
 Documentation-Correct-the-possible-MDS-sysfs-values.patch
 x86-speculation-mds-Fix-documentation-typo.patch
+
+Linux-4.18.37.patch
