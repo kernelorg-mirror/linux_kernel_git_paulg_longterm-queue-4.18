@@ -292,32 +292,6 @@ tipc-check-bearer-name-with-right-length-in-tipc_nl_.patch
 tipc-check-link-name-with-right-length-in-tipc_nl_co.patch
 # d3706566ae3d92677b932dd156157fd6c72534b1 -- v5.1-rc6~21^2~20
 net-netrom-Fix-error-cleanup-path-of-nr_proto_init.patch
-# 154989e45fd8de9bfb52bbd6e5ea763e437e54c5 -- v5.0-rc1~52^2~169
-aio-clear-IOCB_HIPRI.patch
-# bc9bff61624ac33b7c95861abea1af24ee7a94fc -- v5.0-rc1~115^2~6
-aio-use-assigned-completion-handler.patch
-# 432c79978c33ecef91b1b04cea6936c20810da29 -- v5.0-rc1~115^2~5
-aio-separate-out-ring-reservation-from-req-allocatio.patch
-# 2bc4ca9bb600cbe36941da2b2a67189fc4302a04 -- v5.0-rc1~115^2~4
-aio-don-t-zero-entire-aio_kiocb-aio_get_req.patch
-# 71ebc6fef0f53459f37fb39e1466792232fa52ee -- v5.0-rc1~115^2~2
-aio-use-iocb_put-instead-of-open-coding-it.patch
-# 88a6f18b950e2e4dce57d31daa151105f4f3dcff -- v5.0-rc1~115^2~1
-aio-split-out-iocb-copy-from-io_submit_one.patch
-# 875736bb3f3ded168469f6a14df7a938416a99d5 -- v5.0-rc1~115^2
-aio-abstract-out-io_event-filler-helper.patch
-# ec51f8ee1e63498e9f521ec0e5a6d04622bb2c67 -- v5.0-rc6~8^2~8
-aio-initialize-kiocb-private-in-case-any-filesystems.patch
-# b53119f13a04879c3bf502828d99d13726639ead -- v5.1-rc4~29^2~8
-pin-iocb-through-aio.patch
-# 833f4154ed560232120bc475935ee1d6a20e159f -- v5.1-rc4~29^2~7
-aio-fold-lookup_kiocb-into-its-sole-caller.patch
-# a9339b7855094ba11a97e8822ae038135e879e79 -- v5.1-rc4~29^2~6
-aio-keep-io_event-in-aio_kiocb.patch
-# 2bb874c0d873d13bd9b9b9c6d7b7c4edab18c8b4 -- v5.1-rc4~29^2~5
-aio-store-event-at-final-iocb_put.patch
-# af5c72b1fc7a00aa484e90b0c4e0eeb582545634 -- v5.1-rc4~29^2~4
-Fix-aio_poll-races.patch
 # ce02ef06fcf7a399a6276adb83f37373d10cbbe1 -- v5.1-rc1~125^2
 x86-retpolines-Raise-limit-for-generating-indirect-c.patch
 # a9d57ef15cbe327fe54416dd194ee0ea66ae53a4 -- v5.1-rc3~2^2~3
