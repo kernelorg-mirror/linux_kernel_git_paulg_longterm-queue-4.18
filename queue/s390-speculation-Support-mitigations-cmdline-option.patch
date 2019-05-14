@@ -1,7 +1,7 @@
-From 4feab80ca8eef453dee018aecc877a5b1c4bc84d Mon Sep 17 00:00:00 2001
+From cf6590be9f2eca2005e29d7d3161bcec12256dd7 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Fri, 12 Apr 2019 15:39:31 -0500
-Subject: [PATCH 26/30] s390/speculation: Support 'mitigations=' cmdline option
+Subject: [PATCH] s390/speculation: Support 'mitigations=' cmdline option
 
 commit 0336e04a6520bdaefdb0769d2a70084fa52e81ed upstream
 
@@ -42,16 +42,14 @@ Cc: Steven Price <steven.price@arm.com>
 Cc: Phil Auld <pauld@redhat.com>
 Link: https://lkml.kernel.org/r/e4a161805458a5ec88812aac0307ae3908a030fc.1555085500.git.jpoimboe@redhat.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- Documentation/admin-guide/kernel-parameters.txt | 5 +++--
- arch/s390/kernel/nospec-branch.c                | 3 ++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+[PG: align with the 4.14.119 stable version of this change.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 49aa191979c1..4f3efaaa46bd 100644
+index 276a23e90731..2c5e8dfd3fc2 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -2503,7 +2503,7 @@
+@@ -2471,7 +2471,7 @@
  			http://repo.or.cz/w/linux-2.6/mini2440.git
  
  	mitigations=
@@ -60,7 +58,7 @@ index 49aa191979c1..4f3efaaa46bd 100644
  			vulnerabilities.  This is a set of curated,
  			arch-independent options, each of which is an
  			aggregation of existing arch-specific options.
-@@ -2514,7 +2514,8 @@
+@@ -2482,7 +2482,8 @@
  				expose users to several CPU vulnerabilities.
  				Equivalent to: nopti [X86,PPC]
  					       nospectre_v1 [PPC]
@@ -71,7 +69,7 @@ index 49aa191979c1..4f3efaaa46bd 100644
  					       spec_store_bypass_disable=off [X86,PPC]
  					       l1tf=off [X86]
 diff --git a/arch/s390/kernel/nospec-branch.c b/arch/s390/kernel/nospec-branch.c
-index bdddaae96559..649135cbedd5 100644
+index 18ae7b9c71d6..3a1220fc4b1d 100644
 --- a/arch/s390/kernel/nospec-branch.c
 +++ b/arch/s390/kernel/nospec-branch.c
 @@ -1,6 +1,7 @@
@@ -82,15 +80,23 @@ index bdddaae96559..649135cbedd5 100644
  #include <asm/nospec-branch.h>
  
  static int __init nobp_setup_early(char *str)
-@@ -58,7 +59,7 @@ early_param("nospectre_v2", nospectre_v2_setup_early);
+@@ -54,8 +55,16 @@ static int __init nospectre_v2_setup_early(char *str)
+ }
+ early_param("nospectre_v2", nospectre_v2_setup_early);
  
++
  void __init nospec_auto_detect(void)
  {
--	if (test_facility(156)) {
-+	if (test_facility(156) || cpu_mitigations_off()) {
++	if (cpu_mitigations_off()) {
++		/*
++		 * Disable expolines and disable nobp.
++		 */
++		if (IS_ENABLED(CC_USING_EXPOLINE))
++			nospec_disable = 1;
++		__clear_facility(82, S390_lowcore.alt_stfle_fac_list);
+ 	if (IS_ENABLED(CC_USING_EXPOLINE)) {
  		/*
- 		 * The machine supports etokens.
- 		 * Disable expolines and disable nobp.
+ 		 * The kernel has been compiled with expolines.
 -- 
-2.21.0
+2.7.4
 
