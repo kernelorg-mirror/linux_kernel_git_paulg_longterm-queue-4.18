@@ -1,4 +1,4 @@
-From 20ea39ef9f2f911bd01c69519e7d69cfec79fde3 Mon Sep 17 00:00:00 2001
+From 8759e99efdd23137fd67ca48980a12966c34d585 Mon Sep 17 00:00:00 2001
 From: Lars-Peter Clausen <lars@metafoo.de>
 Date: Wed, 20 Feb 2019 17:11:32 +0200
 Subject: [PATCH] iio: Fix scan mask selection
@@ -19,6 +19,7 @@ Signed-off-by: Alexandru Ardelean <alexandru.ardelean@analog.com>
 Fixes commit 057ac1acdfc4 ("iio: Use kmalloc_array() in iio_scan_mask_set()").
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/industrialio-buffer.c b/drivers/iio/industrialio-buffer.c
 index cd5bfe39591b..dadd921a4a30 100644

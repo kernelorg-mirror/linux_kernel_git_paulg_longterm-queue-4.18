@@ -1,4 +1,4 @@
-From 899537b73557aafbdd11050b501cf54b4f5c45af Mon Sep 17 00:00:00 2001
+From 1eb5646848320ceac1420290c18baa50563ffa7b Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Mon, 15 Apr 2019 15:57:23 -0500
 Subject: [PATCH] net: atm: Fix potential Spectre v1 vulnerabilities
@@ -22,6 +22,7 @@ completed with a dependent load/store [1].
 
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/atm/lec.c b/net/atm/lec.c
 index d7f5cf5b7594..ad4f829193f0 100644

@@ -1,4 +1,4 @@
-From e7cb89e5d2218a02b8b4c7df7491ef11a82fd312 Mon Sep 17 00:00:00 2001
+From 43e85c9b43a389e8faebc4bfc2b2e28bba3651bf Mon Sep 17 00:00:00 2001
 From: Peter Oskolkov <posk@google.com>
 Date: Thu, 2 Aug 2018 23:34:39 +0000
 Subject: [PATCH] ip: use rb trees for IP frag queue.
@@ -35,6 +35,7 @@ Signed-off-by: Peter Oskolkov <posk@google.com>
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Cc: Florian Westphal <fw@strlen.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
 index e954e38ab8a5..fd3a4e1462b7 100644
@@ -440,10 +441,10 @@ index e42c23b5c045..c224671196b2 100644
  	return 0;
  
 diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index 4a23f25d1229..0edd0c02b412 100644
+index 84a31f5cc6c4..e41220f5132b 100644
 --- a/net/ipv6/netfilter/nf_conntrack_reasm.c
 +++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -470,6 +470,7 @@ nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *prev,  struct net_devic
+@@ -469,6 +469,7 @@ nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *prev,  struct net_devic
  					  head->csum);
  
  	fq->q.fragments = NULL;
@@ -452,10 +453,10 @@ index 4a23f25d1229..0edd0c02b412 100644
  
  	return true;
 diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
-index ee754e3d7152..cc8a864b103e 100644
+index 4aa22123f922..3610eccc5616 100644
 --- a/net/ipv6/reassembly.c
 +++ b/net/ipv6/reassembly.c
-@@ -467,6 +467,7 @@ static int ip6_frag_reasm(struct frag_queue *fq, struct sk_buff *prev,
+@@ -412,6 +412,7 @@ static int ip6_frag_reasm(struct frag_queue *fq, struct sk_buff *prev,
  	__IP6_INC_STATS(net, __in6_dev_get(dev), IPSTATS_MIB_REASMOKS);
  	rcu_read_unlock();
  	fq->q.fragments = NULL;

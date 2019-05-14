@@ -1,4 +1,4 @@
-From a4fd284a1f8fd4b6c59aa59db2185b1e17c5c11c Mon Sep 17 00:00:00 2001
+From c464372f3eef10ac67205d2652a5e01be1bcfb68 Mon Sep 17 00:00:00 2001
 From: Peter Oskolkov <posk@google.com>
 Date: Sat, 11 Aug 2018 20:27:25 +0000
 Subject: [PATCH] ip: process in-order fragments efficiently
@@ -29,12 +29,13 @@ Signed-off-by: Peter Oskolkov <posk@google.com>
 Cc: Eric Dumazet <edumazet@google.com>
 Cc: Florian Westphal <fw@strlen.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-index 6d258a5669e7..bcb11f3a27c0 100644
+index e698634225b2..31b84893e1b7 100644
 --- a/net/ipv4/inet_fragment.c
 +++ b/net/ipv4/inet_fragment.c
-@@ -146,7 +146,7 @@ void inet_frag_destroy(struct inet_frag_queue *q)
+@@ -145,7 +145,7 @@ void inet_frag_destroy(struct inet_frag_queue *q)
  			fp = xp;
  		} while (fp);
  	} else {
@@ -44,7 +45,7 @@ index 6d258a5669e7..bcb11f3a27c0 100644
  	sum = sum_truesize + f->qsize;
  
 diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index 26ace9d2d976..88281fbce88c 100644
+index 92ab09fc0608..bb11b04f88f3 100644
 --- a/net/ipv4/ip_fragment.c
 +++ b/net/ipv4/ip_fragment.c
 @@ -126,8 +126,8 @@ static u8 ip4_frag_ecn(u8 tos)
@@ -174,7 +175,7 @@ index 26ace9d2d976..88281fbce88c 100644
  {
  	struct net *net = container_of(qp->q.net, struct net, ipv4.frags);
  	struct iphdr *iph;
-@@ -519,10 +528,16 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
+@@ -520,10 +529,16 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
  		fp = skb_clone(skb, GFP_ATOMIC);
  		if (!fp)
  			goto out_nomem;
@@ -192,7 +193,7 @@ index 26ace9d2d976..88281fbce88c 100644
  		rb_replace_node(&head->rbnode, &skb->rbnode,
  				&qp->q.rb_fragments);
  		consume_skb(head);
-@@ -558,7 +573,7 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
+@@ -565,7 +580,7 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
  		for (i = 0; i < skb_shinfo(head)->nr_frags; i++)
  			plen += skb_frag_size(&skb_shinfo(head)->frags[i]);
  		clone->len = clone->data_len = head->data_len - plen;
@@ -201,7 +202,7 @@ index 26ace9d2d976..88281fbce88c 100644
  		clone->csum = 0;
  		clone->ip_summed = head->ip_summed;
  		add_frag_mem_limit(qp->q.net, clone->truesize);
-@@ -571,24 +586,36 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
+@@ -578,24 +593,36 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
  	skb_push(head, head->data - skb_network_header(head));
  
  	/* Traverse the tree in order, to build frag_list. */
@@ -254,7 +255,7 @@ index 26ace9d2d976..88281fbce88c 100644
  	}
  	sub_frag_mem_limit(qp->q.net, head->truesize);
  
-@@ -624,6 +651,7 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
+@@ -631,6 +658,7 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
  	qp->q.fragments = NULL;
  	qp->q.rb_fragments = RB_ROOT;
  	qp->q.fragments_tail = NULL;

@@ -1,4 +1,4 @@
-From 92480b3977fd3884649d404cbbaf839b70035699 Mon Sep 17 00:00:00 2001
+From 55e63e1f5b7f465c890a5c8e28a9e2cdab7db4be Mon Sep 17 00:00:00 2001
 From: Sabrina Dubroca <sd@queasysnail.net>
 Date: Fri, 12 Apr 2019 15:04:10 +0200
 Subject: [PATCH] bonding: fix event handling for stacked bonds
@@ -22,12 +22,13 @@ No "Fixes:" tag, this code is older than git history.
 
 Signed-off-by: Sabrina Dubroca <sd@queasysnail.net>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index b59708c35faf..ee610721098e 100644
+index 4c0b8bae27b1..fad4d4714cd9 100644
 --- a/drivers/net/bonding/bond_main.c
 +++ b/drivers/net/bonding/bond_main.c
-@@ -3213,8 +3213,12 @@ static int bond_netdev_event(struct notifier_block *this,
+@@ -3212,8 +3212,12 @@ static int bond_netdev_event(struct notifier_block *this,
  		return NOTIFY_DONE;
  
  	if (event_dev->flags & IFF_MASTER) {

@@ -1,4 +1,4 @@
-From 0a8a29be499cbb67df79370aaf5109085509feb8 Mon Sep 17 00:00:00 2001
+From bd6e536da23454b2ebe63c15412c1811381ed7b1 Mon Sep 17 00:00:00 2001
 From: Leonard Pollak <leonardp@tr-host.de>
 Date: Wed, 13 Feb 2019 11:19:52 +0100
 Subject: [PATCH] Staging: iio: meter: fixed typo
@@ -12,6 +12,7 @@ Signed-off-by: Leonard Pollak <leonardp@tr-host.de>
 Cc: <Stable@vger.kernel.org>
 Acked-by: Michael Hennerich <michael.hennerich@analog.com>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/iio/meter/ade7854.c b/drivers/staging/iio/meter/ade7854.c
 index 029c3bf42d4d..07774c000c5a 100644

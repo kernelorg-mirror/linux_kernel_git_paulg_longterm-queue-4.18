@@ -1,4 +1,4 @@
-From 0ef235c71755c5f36c50282fcf2d7d08709be344 Mon Sep 17 00:00:00 2001
+From cd39aceff88cf4b440478a1800439a05a3916afa Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Thu, 30 Aug 2018 10:42:55 +0200
 Subject: [PATCH] netfilter: nf_tables: warn when expr implements only one of
@@ -21,12 +21,13 @@ v2: fix nft_expr_check_ops to not repeat same check twice (Jones Desougi)
 
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index 220e6aab3fac..d4c531e0a26f 100644
+index bd8c7c475aa6..26dfe923dcfb 100644
 --- a/net/netfilter/nf_tables_api.c
 +++ b/net/netfilter/nf_tables_api.c
-@@ -207,6 +207,18 @@ static int nft_delchain(struct nft_ctx *ctx)
+@@ -206,6 +206,18 @@ static int nft_delchain(struct nft_ctx *ctx)
  	return err;
  }
  
@@ -45,7 +46,7 @@ index 220e6aab3fac..d4c531e0a26f 100644
  static void nft_rule_expr_activate(const struct nft_ctx *ctx,
  				   struct nft_rule *rule)
  {
-@@ -1907,6 +1919,9 @@ static int nf_tables_delchain(struct net *net, struct sock *nlsk,
+@@ -1857,6 +1869,9 @@ static int nf_tables_delchain(struct net *net, struct sock *nlsk,
   */
  int nft_register_expr(struct nft_expr_type *type)
  {
@@ -55,7 +56,7 @@ index 220e6aab3fac..d4c531e0a26f 100644
  	nfnl_lock(NFNL_SUBSYS_NFTABLES);
  	if (type->family == NFPROTO_UNSPEC)
  		list_add_tail_rcu(&type->list, &nf_tables_expressions);
-@@ -2054,6 +2069,10 @@ static int nf_tables_expr_parse(const struct nft_ctx *ctx,
+@@ -2006,6 +2021,10 @@ static int nf_tables_expr_parse(const struct nft_ctx *ctx,
  			err = PTR_ERR(ops);
  			goto err1;
  		}

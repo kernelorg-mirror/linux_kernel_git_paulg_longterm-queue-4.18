@@ -1,4 +1,4 @@
-From 1b02cd6a2d7f3e2a6a5262887d2cb2912083e42f Mon Sep 17 00:00:00 2001
+From 87fd0ec5657f1dffbed659730728976ba014ec92 Mon Sep 17 00:00:00 2001
 From: luca abeni <luca.abeni@santannapisa.it>
 Date: Mon, 25 Mar 2019 14:15:30 +0100
 Subject: [PATCH] sched/deadline: Correctly handle active 0-lag timers
@@ -35,12 +35,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: chengjian (D) <cj.chengjian@huawei.com>
 Link: https://lkml.kernel.org/r/20190325131530.34706-1-luca.abeni@santannapisa.it
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 6a73e41a2016..43901fa3f269 100644
+index b5fbdde6afa9..0c9fb74dc982 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -252,7 +252,6 @@ static void task_non_contending(struct task_struct *p)
+@@ -251,7 +251,6 @@ static void task_non_contending(struct task_struct *p)
  	if (dl_entity_is_special(dl_se))
  		return;
  
@@ -48,7 +49,7 @@ index 6a73e41a2016..43901fa3f269 100644
  	WARN_ON(dl_se->dl_non_contending);
  
  	zerolag_time = dl_se->deadline -
-@@ -269,7 +268,7 @@ static void task_non_contending(struct task_struct *p)
+@@ -268,7 +267,7 @@ static void task_non_contending(struct task_struct *p)
  	 * If the "0-lag time" already passed, decrease the active
  	 * utilization now, instead of starting a timer
  	 */

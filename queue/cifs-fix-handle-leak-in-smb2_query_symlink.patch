@@ -1,4 +1,4 @@
-From 44d02b0b411060c1f4268140e9ee9e881eaf54b1 Mon Sep 17 00:00:00 2001
+From f06de023eb33899ed87b8a49e9d6e7cd3e803e52 Mon Sep 17 00:00:00 2001
 From: Ronnie Sahlberg <lsahlber@redhat.com>
 Date: Wed, 10 Apr 2019 07:47:22 +1000
 Subject: [PATCH] cifs: fix handle leak in smb2_query_symlink()
@@ -15,6 +15,7 @@ Signed-off-by: Ronnie Sahlberg <lsahlber@redhat.com>
 CC: Stable <stable@vger.kernel.org>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2ops.c b/fs/cifs/smb2ops.c
 index 373e33f90080..0c1d6fed4eba 100644

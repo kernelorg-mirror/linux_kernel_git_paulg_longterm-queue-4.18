@@ -1,4 +1,4 @@
-From 01ca667133d019edc9f0a1f70a272447c84ec41f Mon Sep 17 00:00:00 2001
+From 8084537d250e357480f4a0fc92f3a8433afacf4e Mon Sep 17 00:00:00 2001
 From: Yue Haibing <yuehaibing@huawei.com>
 Date: Thu, 21 Mar 2019 22:42:23 +0800
 Subject: [PATCH] fm10k: Fix a potential NULL pointer dereference
@@ -53,9 +53,10 @@ Fixes: 0a38c17a21a0 ("fm10k: Remove create_workqueue")
 Signed-off-by: Yue Haibing <yuehaibing@huawei.com>
 Tested-by: Andrew Bowers <andrewx.bowers@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/fm10k/fm10k_main.c b/drivers/net/ethernet/intel/fm10k/fm10k_main.c
-index 5a0419421511..ecef949f3baa 100644
+index 3f536541f45f..78a43d688cb1 100644
 --- a/drivers/net/ethernet/intel/fm10k/fm10k_main.c
 +++ b/drivers/net/ethernet/intel/fm10k/fm10k_main.c
 @@ -41,6 +41,8 @@ static int __init fm10k_init_module(void)

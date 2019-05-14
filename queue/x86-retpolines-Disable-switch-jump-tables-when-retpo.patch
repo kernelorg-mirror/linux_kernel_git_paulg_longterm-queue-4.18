@@ -1,4 +1,4 @@
-From a9d57ef15cbe327fe54416dd194ee0ea66ae53a4 Mon Sep 17 00:00:00 2001
+From 693904535310e1e19986d7290a523defc7d371c0 Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Mon, 25 Mar 2019 14:56:20 +0100
 Subject: [PATCH] x86/retpolines: Disable switch jump tables when retpolines
@@ -44,12 +44,13 @@ Cc: H.J. Lu <hjl.tools@gmail.com>
 Cc: Alexei Starovoitov <ast@kernel.org>
 Cc: David S. Miller <davem@davemloft.net>
 Link: https://lkml.kernel.org/r/20190325135620.14882-1-daniel@iogearbox.net
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/Makefile b/arch/x86/Makefile
-index 2d8b9d8ca4f8..a587805c6687 100644
+index 9dfab88b3769..4dc6498e49aa 100644
 --- a/arch/x86/Makefile
 +++ b/arch/x86/Makefile
-@@ -219,8 +219,12 @@ ifdef CONFIG_RETPOLINE
+@@ -244,8 +244,12 @@ ifdef CONFIG_RETPOLINE
    # Additionally, avoid generating expensive indirect jumps which
    # are subject to retpolines for small number of switch cases.
    # clang turns off jump table generation by default when under

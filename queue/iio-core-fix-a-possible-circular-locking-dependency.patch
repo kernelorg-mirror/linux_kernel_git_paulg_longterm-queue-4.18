@@ -1,4 +1,4 @@
-From 7f75591fc5a123929a29636834d1bcb8b5c9fee3 Mon Sep 17 00:00:00 2001
+From 00e1a9c8cc4ba8964ea3642c04664132a5595db1 Mon Sep 17 00:00:00 2001
 From: Fabrice Gasnier <fabrice.gasnier@st.com>
 Date: Mon, 25 Mar 2019 14:01:23 +0100
 Subject: [PATCH] iio: core: fix a possible circular locking dependency
@@ -126,12 +126,13 @@ Signed-off-by: Fabrice Gasnier <fabrice.gasnier@st.com>
 Fixes: ac917a81117c ("staging:iio:core set the iio_dev.info pointer to null on unregister")
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/industrialio-core.c b/drivers/iio/industrialio-core.c
-index 4700fd5d8c90..9c4d92115504 100644
+index 19bdf3d2962a..cf07b9f87564 100644
 --- a/drivers/iio/industrialio-core.c
 +++ b/drivers/iio/industrialio-core.c
-@@ -1743,10 +1743,10 @@ EXPORT_SYMBOL(__iio_device_register);
+@@ -1740,10 +1740,10 @@ EXPORT_SYMBOL(__iio_device_register);
   **/
  void iio_device_unregister(struct iio_dev *indio_dev)
  {

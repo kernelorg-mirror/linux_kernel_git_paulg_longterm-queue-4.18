@@ -1,4 +1,4 @@
-From 0453c682459583910d611a96de928f4442205493 Mon Sep 17 00:00:00 2001
+From e8cb9f606d22b17c8cb7a4bff640fe5ecad2a17a Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 24 Apr 2019 05:35:00 -0700
 Subject: [PATCH] net/rose: fix unbound loop in rose_loopback_timer()
@@ -81,6 +81,7 @@ Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/rose/rose_loopback.c b/net/rose/rose_loopback.c
 index 7af4f99c4a93..094a6621f8e8 100644

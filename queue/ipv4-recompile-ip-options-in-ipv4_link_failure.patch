@@ -1,4 +1,4 @@
-From ed0de45a1008991fdaa27a0152befcb74d126a8b Mon Sep 17 00:00:00 2001
+From eca5a58787edf0010016b2f95c5eba84159f79b9 Mon Sep 17 00:00:00 2001
 From: Stephen Suryaputra <ssuryaextr@gmail.com>
 Date: Fri, 12 Apr 2019 16:19:27 -0400
 Subject: [PATCH] ipv4: recompile ip options in ipv4_link_failure
@@ -13,12 +13,13 @@ and the commit before that (9ef6b42ad6fd) for a similar issue.
 
 Signed-off-by: Stephen Suryaputra <ssuryaextr@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index a5da63e5faa2..0206789bc2b7 100644
+index 6dd0dfe92711..ccacff4ea166 100644
 --- a/net/ipv4/route.c
 +++ b/net/ipv4/route.c
-@@ -1186,8 +1186,16 @@ static struct dst_entry *ipv4_dst_check(struct dst_entry *dst, u32 cookie)
+@@ -1188,8 +1188,16 @@ static struct dst_entry *ipv4_dst_check(struct dst_entry *dst, u32 cookie)
  static void ipv4_link_failure(struct sk_buff *skb)
  {
  	struct rtable *rt;

@@ -1,4 +1,4 @@
-From 40853d6fc619a6fd3d3177c3973a2eac9b598a80 Mon Sep 17 00:00:00 2001
+From 92f10d3c8b1e588cd78e8ad30bd3b5c18c74741e Mon Sep 17 00:00:00 2001
 From: Dongli Zhang <dongli.zhang@oracle.com>
 Date: Fri, 22 Feb 2019 22:10:19 +0800
 Subject: [PATCH] loop: do not print warn message if partition scan is
@@ -12,12 +12,13 @@ Fixes: d57f3374ba48 ("loop: Move special partition reread handling in loop_clr_f
 Signed-off-by: Dongli Zhang <dongli.zhang@oracle.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/loop.c b/drivers/block/loop.c
-index 3d63ad036398..e25df5ea9792 100644
+index a1524d57b3c7..974ee41f8c7d 100644
 --- a/drivers/block/loop.c
 +++ b/drivers/block/loop.c
-@@ -1115,8 +1115,9 @@ static int __loop_clr_fd(struct loop_device *lo, bool release)
+@@ -1114,8 +1114,9 @@ static int __loop_clr_fd(struct loop_device *lo, bool release)
  			err = __blkdev_reread_part(bdev);
  		else
  			err = blkdev_reread_part(bdev);

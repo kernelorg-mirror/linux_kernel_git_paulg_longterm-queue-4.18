@@ -1,4 +1,4 @@
-From a66477b0efe511d98dde3e4aaeb189790e6f0a39 Mon Sep 17 00:00:00 2001
+From 2d56a8807465f9d96ab6d94b329aa2aa355de962 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
 Date: Tue, 2 Apr 2019 09:26:52 +0200
 Subject: [PATCH] drm/ttm: fix out-of-bounds read in ttm_put_pages() v2
@@ -22,12 +22,13 @@ Reviewed-by: Michel Dänzer <michel.daenzer@amd.com>
 Reviewed-by: Junwei Zhang <Jerry.Zhang@amd.com>
 Reviewed-by: Huang Rui <ray.huang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/ttm/ttm_page_alloc.c b/drivers/gpu/drm/ttm/ttm_page_alloc.c
-index f841accc2c00..f77c81db161b 100644
+index 6e2d1300b457..572f7ab23a34 100644
 --- a/drivers/gpu/drm/ttm/ttm_page_alloc.c
 +++ b/drivers/gpu/drm/ttm/ttm_page_alloc.c
-@@ -730,7 +730,8 @@ static void ttm_put_pages(struct page **pages, unsigned npages, int flags,
+@@ -782,7 +782,8 @@ static void ttm_put_pages(struct page **pages, unsigned npages, int flags,
  			}
  
  #ifdef CONFIG_TRANSPARENT_HUGEPAGE
@@ -37,7 +38,7 @@ index f841accc2c00..f77c81db161b 100644
  				for (j = 0; j < HPAGE_PMD_NR; ++j)
  					if (p++ != pages[i + j])
  					    break;
-@@ -759,7 +760,7 @@ static void ttm_put_pages(struct page **pages, unsigned npages, int flags,
+@@ -811,7 +812,7 @@ static void ttm_put_pages(struct page **pages, unsigned npages, int flags,
  		unsigned max_size, n2free;
  
  		spin_lock_irqsave(&huge->lock, irq_flags);

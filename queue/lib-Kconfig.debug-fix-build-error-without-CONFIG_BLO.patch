@@ -1,4 +1,4 @@
-From ae3d6a323347940f0548bbb4b17f0bb2e9164169 Mon Sep 17 00:00:00 2001
+From 50d99719e3eb9885d84cb1f80308c779f31c1d84 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Thu, 25 Apr 2019 22:23:44 -0700
 Subject: [PATCH] lib/Kconfig.debug: fix build error without CONFIG_BLOCK
@@ -23,12 +23,13 @@ Cc: Luis Chamberlain <mcgrof@kernel.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 00dbcdbc9a0d..d5a4a4036d2f 100644
+index 8838d1158d19..571da31cb8a1 100644
 --- a/lib/Kconfig.debug
 +++ b/lib/Kconfig.debug
-@@ -1929,6 +1929,7 @@ config TEST_KMOD
+@@ -1935,6 +1935,7 @@ config TEST_KMOD
  	depends on m
  	depends on BLOCK && (64BIT || LBDAF)	  # for XFS, BTRFS
  	depends on NETDEVICES && NET_CORE && INET # for TUN

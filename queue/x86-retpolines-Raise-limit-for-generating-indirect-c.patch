@@ -1,4 +1,4 @@
-From ce02ef06fcf7a399a6276adb83f37373d10cbbe1 Mon Sep 17 00:00:00 2001
+From be587b14e5301c39865d145f3cda56e0a839e45b Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Thu, 21 Feb 2019 23:19:41 +0100
 Subject: [PATCH] x86, retpolines: Raise limit for generating indirect calls
@@ -152,12 +152,13 @@ Cc: David Woodhouse <dwmw2@infradead.org>
 Cc: Andy Lutomirski <luto@kernel.org>
 Cc: Borislav Petkov <bp@alien8.de>
 Link: https://lkml.kernel.org/r/20190221221941.29358-1-daniel@iogearbox.net
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/Makefile b/arch/x86/Makefile
-index 9c5a67d1b9c1..f55420a67164 100644
+index 65eea5653c5d..9dfab88b3769 100644
 --- a/arch/x86/Makefile
 +++ b/arch/x86/Makefile
-@@ -217,6 +217,11 @@ KBUILD_CFLAGS += -fno-asynchronous-unwind-tables
+@@ -241,6 +241,11 @@ KBUILD_CFLAGS += -fno-asynchronous-unwind-tables
  # Avoid indirect branches in kernel to deal with Spectre
  ifdef CONFIG_RETPOLINE
    KBUILD_CFLAGS += $(RETPOLINE_CFLAGS)

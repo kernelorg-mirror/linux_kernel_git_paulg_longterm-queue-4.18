@@ -1,4 +1,4 @@
-From 3a349763cf11e63534b8f2d302f2d0c790566497 Mon Sep 17 00:00:00 2001
+From b8f6c7e33f15f078ff4b568be4572989c4ff7497 Mon Sep 17 00:00:00 2001
 From: Lucas Stach <l.stach@pengutronix.de>
 Date: Fri, 26 Apr 2019 17:22:01 -0700
 Subject: [PATCH] Input: synaptics-rmi4 - write config register values to the
@@ -15,6 +15,7 @@ Signed-off-by: Lucas Stach <l.stach@pengutronix.de>
 Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/rmi4/rmi_f11.c b/drivers/input/rmi4/rmi_f11.c
 index df64d6aed4f7..93901ebd122a 100644

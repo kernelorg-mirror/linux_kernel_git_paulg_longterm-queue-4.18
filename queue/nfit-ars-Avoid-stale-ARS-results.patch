@@ -1,4 +1,4 @@
-From 78153dd45e7e0596ba32b15d02bda08e1513111e Mon Sep 17 00:00:00 2001
+From 3fd87b304bec607ded3fd69debaf6e13c6944cf2 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Wed, 13 Feb 2019 09:28:40 -0800
 Subject: [PATCH] nfit/ars: Avoid stale ARS results
@@ -15,12 +15,13 @@ Reported-by: Krzysztof Rusocki <krzysztof.rusocki@intel.com>
 Reported-by: Vishal Verma <vishal.l.verma@intel.com>
 Reviewed-by: Toshi Kani <toshi.kani@hpe.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
-index 629cf91649d2..5c9eb8d700d3 100644
+index 96ec3a11d395..f0171acb3b4f 100644
 --- a/drivers/acpi/nfit/core.c
 +++ b/drivers/acpi/nfit/core.c
-@@ -2652,7 +2652,10 @@ static int ars_start(struct acpi_nfit_desc *acpi_desc,
+@@ -2530,7 +2530,10 @@ static int ars_start(struct acpi_nfit_desc *acpi_desc,
  
  	if (rc < 0)
  		return rc;
@@ -32,7 +33,7 @@ index 629cf91649d2..5c9eb8d700d3 100644
  }
  
  static int ars_continue(struct acpi_nfit_desc *acpi_desc)
-@@ -2745,6 +2748,17 @@ static int ars_status_process_records(struct acpi_nfit_desc *acpi_desc)
+@@ -2623,6 +2626,17 @@ static int ars_status_process_records(struct acpi_nfit_desc *acpi_desc)
  	 */
  	if (ars_status->out_length < 44)
  		return 0;
@@ -50,7 +51,7 @@ index 629cf91649d2..5c9eb8d700d3 100644
  	for (i = 0; i < ars_status->num_records; i++) {
  		/* only process full records */
  		if (ars_status->out_length
-@@ -3229,6 +3243,7 @@ static int acpi_nfit_register_regions(struct acpi_nfit_desc *acpi_desc)
+@@ -3107,6 +3121,7 @@ static int acpi_nfit_register_regions(struct acpi_nfit_desc *acpi_desc)
  	struct nfit_spa *nfit_spa;
  	int rc;
  
@@ -59,10 +60,10 @@ index 629cf91649d2..5c9eb8d700d3 100644
  		switch (nfit_spa_type(nfit_spa->spa)) {
  		case NFIT_SPA_VOLATILE:
 diff --git a/drivers/acpi/nfit/nfit.h b/drivers/acpi/nfit/nfit.h
-index d14bad687fb8..0cbe5009eb2c 100644
+index b5fd3522abc7..68848fc4b7c9 100644
 --- a/drivers/acpi/nfit/nfit.h
 +++ b/drivers/acpi/nfit/nfit.h
-@@ -213,6 +213,7 @@ struct nfit_mem {
+@@ -184,6 +184,7 @@ struct nfit_mem {
  enum scrub_flags {
  	ARS_BUSY,
  	ARS_CANCEL,

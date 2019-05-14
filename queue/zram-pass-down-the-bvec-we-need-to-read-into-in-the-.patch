@@ -1,4 +1,4 @@
-From e153abc0739ff77bd89c9ba1688cdb963464af97 Mon Sep 17 00:00:00 2001
+From a901011a2e2f13942f60ff530a15f6e7b173fe14 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?J=C3=A9r=C3=B4me=20Glisse?= <jglisse@redhat.com>
 Date: Thu, 25 Apr 2019 22:23:41 -0700
 Subject: [PATCH] zram: pass down the bvec we need to read into in the work
@@ -27,12 +27,13 @@ Cc: Nitin Gupta <ngupta@vflare.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index 399cad7daae7..d58a359a6622 100644
+index a363e371c470..5fa4faaa9d81 100644
 --- a/drivers/block/zram/zram_drv.c
 +++ b/drivers/block/zram/zram_drv.c
-@@ -774,18 +774,18 @@ struct zram_work {
+@@ -515,18 +515,18 @@ struct zram_work {
  	struct zram *zram;
  	unsigned long entry;
  	struct bio *bio;
@@ -53,7 +54,7 @@ index 399cad7daae7..d58a359a6622 100644
  }
  
  /*
-@@ -798,6 +798,7 @@ static int read_from_bdev_sync(struct zram *zram, struct bio_vec *bvec,
+@@ -539,6 +539,7 @@ static int read_from_bdev_sync(struct zram *zram, struct bio_vec *bvec,
  {
  	struct zram_work work;
  

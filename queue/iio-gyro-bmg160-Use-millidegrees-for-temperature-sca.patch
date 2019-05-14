@@ -1,4 +1,4 @@
-From 40a7198a4a01037003c7ca714f0d048a61e729ac Mon Sep 17 00:00:00 2001
+From 280adc6dd544b576a58350ee228de2fce619f794 Mon Sep 17 00:00:00 2001
 From: Mike Looijmans <mike.looijmans@topic.nl>
 Date: Wed, 13 Feb 2019 08:41:47 +0100
 Subject: [PATCH] iio/gyro/bmg160: Use millidegrees for temperature scale
@@ -11,6 +11,7 @@ was reporting in degrees. Fix the scale factor in the driver.
 Signed-off-by: Mike Looijmans <mike.looijmans@topic.nl>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/gyro/bmg160_core.c b/drivers/iio/gyro/bmg160_core.c
 index 63ca31628a93..92c07ab826eb 100644

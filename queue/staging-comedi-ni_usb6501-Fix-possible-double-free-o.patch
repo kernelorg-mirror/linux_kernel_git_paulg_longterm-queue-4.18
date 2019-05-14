@@ -1,4 +1,4 @@
-From af4b54a2e5ba18259ff9aac445bf546dd60d037e Mon Sep 17 00:00:00 2001
+From 951724f0cfe724db4817da1931f280b262416f6f Mon Sep 17 00:00:00 2001
 From: Ian Abbott <abbotti@mev.co.uk>
 Date: Mon, 15 Apr 2019 12:43:02 +0100
 Subject: [PATCH] staging: comedi: ni_usb6501: Fix possible double-free of
@@ -22,6 +22,7 @@ on `ni6501_detach()` to free the memory.
 Signed-off-by: Ian Abbott <abbotti@mev.co.uk>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/comedi/drivers/ni_usb6501.c b/drivers/staging/comedi/drivers/ni_usb6501.c
 index ed5e42655821..1bb1cb651349 100644

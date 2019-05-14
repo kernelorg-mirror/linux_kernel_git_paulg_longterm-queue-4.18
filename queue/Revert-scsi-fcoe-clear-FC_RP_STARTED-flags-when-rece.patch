@@ -1,4 +1,4 @@
-From 0228034d8e5915b98c33db35a98f5e909e848ae9 Mon Sep 17 00:00:00 2001
+From 0ad91d8c263d4286bd34a7bf78607f6b19af82c3 Mon Sep 17 00:00:00 2001
 From: Saurav Kashyap <skashyap@marvell.com>
 Date: Thu, 18 Apr 2019 03:40:12 -0700
 Subject: [PATCH] Revert "scsi: fcoe: clear FC_RP_STARTED flags when receiving
@@ -16,12 +16,13 @@ Cc: <stable@vger.kernel.org> # v4.18+
 Signed-off-by: Saurav Kashyap <skashyap@marvell.com>
 Reviewed-by: Hannes Reinecke <hare@#suse.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/libfc/fc_rport.c b/drivers/scsi/libfc/fc_rport.c
-index dfba4921b265..5bf61431434b 100644
+index 89b1f1af2fd4..31d31aad3de1 100644
 --- a/drivers/scsi/libfc/fc_rport.c
 +++ b/drivers/scsi/libfc/fc_rport.c
-@@ -2162,7 +2162,6 @@ static void fc_rport_recv_logo_req(struct fc_lport *lport, struct fc_frame *fp)
+@@ -2164,7 +2164,6 @@ static void fc_rport_recv_logo_req(struct fc_lport *lport, struct fc_frame *fp)
  		FC_RPORT_DBG(rdata, "Received LOGO request while in state %s\n",
  			     fc_rport_state(rdata));
  

@@ -1,4 +1,4 @@
-From 12209993e98c5fa1855c467f22a24e3d5b8be205 Mon Sep 17 00:00:00 2001
+From e3d7c49355d1257db69ef1473656cb69a328cb90 Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Thu, 29 Nov 2018 16:02:10 +0100
 Subject: [PATCH] x86/fpu: Don't export __kernel_fpu_{begin,end}()
@@ -41,9 +41,10 @@ Cc: kvm ML <kvm@vger.kernel.org>
 Cc: linux-efi <linux-efi@vger.kernel.org>
 Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/20181129150210.2k4mawt37ow6c2vq@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/efi.h b/arch/x86/include/asm/efi.h
-index eea40d52ca78..45864898f7e5 100644
+index cec5fae23eb3..baa549f8e918 100644
 --- a/arch/x86/include/asm/efi.h
 +++ b/arch/x86/include/asm/efi.h
 @@ -82,8 +82,7 @@ struct efi_scratch {

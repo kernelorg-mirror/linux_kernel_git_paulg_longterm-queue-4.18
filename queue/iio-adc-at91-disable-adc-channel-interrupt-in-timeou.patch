@@ -1,4 +1,4 @@
-From 09c6bdee51183a575bf7546890c8c137a75a2b44 Mon Sep 17 00:00:00 2001
+From 4dbad5ff4c2d6a87d841587d3123684d9a4de07c Mon Sep 17 00:00:00 2001
 From: Georg Ottinger <g.ottinger@abatec.at>
 Date: Wed, 30 Jan 2019 14:42:02 +0100
 Subject: [PATCH] iio: adc: at91: disable adc channel interrupt in timeout case
@@ -16,6 +16,7 @@ Signed-off-by: Georg Ottinger <g.ottinger@abatec.at>
 Acked-by: Ludovic Desroches <ludovic.desroches@microchip.com>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/adc/at91_adc.c b/drivers/iio/adc/at91_adc.c
 index 75d2f73582a3..596841a3c4db 100644

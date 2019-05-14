@@ -1,4 +1,4 @@
-From 70837ffe3085c9a91488b52ca13ac84424da1042 Mon Sep 17 00:00:00 2001
+From 1774dca241932de466941a08c9fa99baee87e57a Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Mon, 6 Aug 2018 22:17:35 +0300
 Subject: [PATCH] ipv4: frags: precedence bug in ip_expire()
@@ -11,9 +11,10 @@ because '!' has higher precedence than '&'.
 Fixes: fa0f527358bd ("ip: use rb trees for IP frag queue.")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index 0e8f8de77e71..7cb7ed761d8c 100644
+index c224671196b2..2cb4a0ba57b6 100644
 --- a/net/ipv4/ip_fragment.c
 +++ b/net/ipv4/ip_fragment.c
 @@ -154,7 +154,7 @@ static void ip_expire(struct timer_list *t)

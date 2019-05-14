@@ -1,4 +1,4 @@
-From 9fa246256e09dc30820524401cdbeeaadee94025 Mon Sep 17 00:00:00 2001
+From 9ea5068864c7ee60d82bcc9591fdda60e05b2f71 Mon Sep 17 00:00:00 2001
 From: Dave Airlie <airlied@redhat.com>
 Date: Wed, 24 Apr 2019 10:47:56 +1000
 Subject: [PATCH] Revert "drm/i915/fbdev: Actually configure untiled displays"
@@ -16,12 +16,13 @@ This has been reported a few times, saying it's a userspace problem is clearly a
 Bugzilla: https://bugs.freedesktop.org/show_bug.cgi?id=109806
 Signed-off-by: Dave Airlie <airlied@redhat.com>
 Cc: <stable@vger.kernel.org> # v3.19+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/intel_fbdev.c b/drivers/gpu/drm/i915/intel_fbdev.c
-index e8f694b57b8a..376ffe842e26 100644
+index 438a6bea307e..ef6b2080b249 100644
 --- a/drivers/gpu/drm/i915/intel_fbdev.c
 +++ b/drivers/gpu/drm/i915/intel_fbdev.c
-@@ -338,8 +338,8 @@ static bool intel_fb_initial_config(struct drm_fb_helper *fb_helper,
+@@ -334,8 +334,8 @@ static bool intel_fb_initial_config(struct drm_fb_helper *fb_helper,
  				    bool *enabled, int width, int height)
  {
  	struct drm_i915_private *dev_priv = to_i915(fb_helper->dev);
@@ -31,7 +32,7 @@ index e8f694b57b8a..376ffe842e26 100644
  	int i, j;
  	bool *save_enabled;
  	bool fallback = true, ret = true;
-@@ -357,9 +357,10 @@ static bool intel_fb_initial_config(struct drm_fb_helper *fb_helper,
+@@ -353,9 +353,10 @@ static bool intel_fb_initial_config(struct drm_fb_helper *fb_helper,
  		drm_modeset_backoff(&ctx);
  
  	memcpy(save_enabled, enabled, count);
@@ -43,7 +44,7 @@ index e8f694b57b8a..376ffe842e26 100644
  	for (i = 0; i < count; i++) {
  		struct drm_fb_helper_connector *fb_conn;
  		struct drm_connector *connector;
-@@ -372,8 +373,7 @@ static bool intel_fb_initial_config(struct drm_fb_helper *fb_helper,
+@@ -368,8 +369,7 @@ static bool intel_fb_initial_config(struct drm_fb_helper *fb_helper,
  		if (conn_configured & BIT(i))
  			continue;
  
@@ -53,7 +54,7 @@ index e8f694b57b8a..376ffe842e26 100644
  			continue;
  
  		if (connector->status == connector_status_connected)
-@@ -477,10 +477,8 @@ static bool intel_fb_initial_config(struct drm_fb_helper *fb_helper,
+@@ -473,10 +473,8 @@ static bool intel_fb_initial_config(struct drm_fb_helper *fb_helper,
  		conn_configured |= BIT(i);
  	}
  

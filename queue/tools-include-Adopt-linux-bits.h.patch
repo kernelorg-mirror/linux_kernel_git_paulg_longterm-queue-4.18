@@ -1,4 +1,4 @@
-From ba4aa02b417f08a0bee5e7b8ed70cac788a7c854 Mon Sep 17 00:00:00 2001
+From d066a6e4d12397eeac29328e827016c8a8d99a29 Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Tue, 25 Sep 2018 10:55:59 -0300
 Subject: [PATCH] tools include: Adopt linux/bits.h
@@ -23,6 +23,7 @@ Cc: Namhyung Kim <namhyung@kernel.org>
 Cc: Wang Nan <wangnan0@huawei.com>
 Link: https://lkml.kernel.org/n/tip-y1sqyydvfzo0bjjoj4zsl562@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/include/linux/bitops.h b/tools/include/linux/bitops.h
 index acc704bd3998..0b0ef3abc966 100644
@@ -83,10 +84,10 @@ index 000000000000..2b7b532c1d51
 +
 +#endif	/* __LINUX_BITS_H */
 diff --git a/tools/perf/check-headers.sh b/tools/perf/check-headers.sh
-index 466540ee8ea7..c72cc73a6b09 100755
+index 10f333e2e825..9dcf176d89a7 100755
 --- a/tools/perf/check-headers.sh
 +++ b/tools/perf/check-headers.sh
-@@ -14,6 +14,7 @@ include/uapi/linux/sched.h
+@@ -13,6 +13,7 @@ include/uapi/linux/sched.h
  include/uapi/linux/stat.h
  include/uapi/linux/vhost.h
  include/uapi/sound/asound.h

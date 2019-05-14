@@ -1,4 +1,4 @@
-From dd9a994fc68d196a052b73747e3366c57d14a09e Mon Sep 17 00:00:00 2001
+From 9a3c64b35fbfa4a0387226065f4eadd83279f5e0 Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Thu, 4 Apr 2019 12:20:05 +0000
 Subject: [PATCH] powerpc/vdso32: fix CLOCK_MONOTONIC on PPC64
@@ -14,9 +14,10 @@ Fixes: b5b4453e7912 ("powerpc/vdso64: Fix CLOCK_MONOTONIC inconsistencies across
 Reported-by: Christian Zigotzky <chzigotzky@xenosoft.de>
 Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/vdso32/gettimeofday.S b/arch/powerpc/kernel/vdso32/gettimeofday.S
-index 1e0bc5955a40..afd516b572f8 100644
+index 769c2624e0a6..75cff3f336b3 100644
 --- a/arch/powerpc/kernel/vdso32/gettimeofday.S
 +++ b/arch/powerpc/kernel/vdso32/gettimeofday.S
 @@ -98,7 +98,7 @@ V_FUNCTION_BEGIN(__kernel_clock_gettime)

@@ -1,4 +1,4 @@
-From 5e6da389fd45cd99a3edeca975992bc075dc29b7 Mon Sep 17 00:00:00 2001
+From 257a09491cde413eb178a4c334d8a70151483f1f Mon Sep 17 00:00:00 2001
 From: Peter Oskolkov <posk@google.com>
 Date: Tue, 22 Jan 2019 10:02:50 -0800
 Subject: [PATCH] net: IP defrag: encapsulate rbtree defrag code into callable
@@ -51,7 +51,7 @@ index 335cf7851f12..008f64823c41 100644
 +
  #endif
 diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-index 31b84893e1b7..5b6d84cbf258 100644
+index 31b84893e1b7..63f8f2ed999d 100644
 --- a/net/ipv4/inet_fragment.c
 +++ b/net/ipv4/inet_fragment.c
 @@ -24,6 +24,62 @@
@@ -366,7 +366,7 @@ index 31b84893e1b7..5b6d84cbf258 100644
 +}
 +EXPORT_SYMBOL(inet_frag_pull_head);
 diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index 03576ff7557e..5a1d39e32196 100644
+index 6b88a34737ac..8303751b8cb3 100644
 --- a/net/ipv4/ip_fragment.c
 +++ b/net/ipv4/ip_fragment.c
 @@ -57,57 +57,6 @@

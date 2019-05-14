@@ -1,4 +1,4 @@
-From 4bf780996669280171c9cd58196512849b93434e Mon Sep 17 00:00:00 2001
+From eb2e3859da8f31be0dde2f954af1a8ac538a7434 Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Thu, 15 Nov 2018 15:53:41 +0200
 Subject: [PATCH] mmc: sdhci: Fix data command CRC error handling
@@ -15,12 +15,13 @@ unmapping DMA.
 
 Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci.c b/drivers/mmc/host/sdhci.c
-index ca87424c9c8a..2409b1fa0eb4 100644
+index d3fb916c48b6..8049e2f4401e 100644
 --- a/drivers/mmc/host/sdhci.c
 +++ b/drivers/mmc/host/sdhci.c
-@@ -1191,8 +1191,7 @@ static bool sdhci_needs_reset(struct sdhci_host *host, struct mmc_request *mrq)
+@@ -1076,8 +1076,7 @@ static bool sdhci_needs_reset(struct sdhci_host *host, struct mmc_request *mrq)
  	return (!(host->flags & SDHCI_DEVICE_DEAD) &&
  		((mrq->cmd && mrq->cmd->error) ||
  		 (mrq->sbc && mrq->sbc->error) ||
@@ -30,7 +31,7 @@ index ca87424c9c8a..2409b1fa0eb4 100644
  		 (host->quirks & SDHCI_QUIRK_RESET_AFTER_REQUEST)));
  }
  
-@@ -1244,6 +1243,16 @@ static void sdhci_finish_data(struct sdhci_host *host)
+@@ -1129,6 +1128,16 @@ static void sdhci_finish_data(struct sdhci_host *host)
  	host->data = NULL;
  	host->data_cmd = NULL;
  
@@ -47,7 +48,7 @@ index ca87424c9c8a..2409b1fa0eb4 100644
  	if ((host->flags & (SDHCI_REQ_USE_DMA | SDHCI_USE_ADMA)) ==
  	    (SDHCI_REQ_USE_DMA | SDHCI_USE_ADMA))
  		sdhci_adma_table_post(host, data);
-@@ -1268,17 +1277,6 @@ static void sdhci_finish_data(struct sdhci_host *host)
+@@ -1153,17 +1162,6 @@ static void sdhci_finish_data(struct sdhci_host *host)
  	if (data->stop &&
  	    (data->error ||
  	     !data->mrq->sbc)) {
@@ -65,7 +66,7 @@ index ca87424c9c8a..2409b1fa0eb4 100644
  		/*
  		 * 'cap_cmd_during_tfr' request must not use the command line
  		 * after mmc_command_done() has been called. It is upper layer's
-@@ -2757,7 +2755,7 @@ static void sdhci_timeout_data_timer(struct timer_list *t)
+@@ -2636,7 +2634,7 @@ static void sdhci_timeout_data_timer(struct timer_list *t)
   *                                                                           *
  \*****************************************************************************/
  
@@ -74,7 +75,7 @@ index ca87424c9c8a..2409b1fa0eb4 100644
  {
  	if (!host->cmd) {
  		/*
-@@ -2780,20 +2778,12 @@ static void sdhci_cmd_irq(struct sdhci_host *host, u32 intmask)
+@@ -2659,20 +2657,12 @@ static void sdhci_cmd_irq(struct sdhci_host *host, u32 intmask)
  		else
  			host->cmd->error = -EILSEQ;
  
@@ -97,7 +98,7 @@ index ca87424c9c8a..2409b1fa0eb4 100644
  			return;
  		}
  
-@@ -3021,7 +3011,7 @@ static irqreturn_t sdhci_irq(int irq, void *dev_id)
+@@ -2900,7 +2890,7 @@ static irqreturn_t sdhci_irq(int irq, void *dev_id)
  		}
  
  		if (intmask & SDHCI_INT_CMD_MASK)

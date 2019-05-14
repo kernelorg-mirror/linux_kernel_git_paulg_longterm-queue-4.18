@@ -1,4 +1,4 @@
-From 738c06d0e4562e0acf9f2c7438a22b2d5afc67aa Mon Sep 17 00:00:00 2001
+From e875250b0dd7290fb3a4d6c0ba4cbf959576dac6 Mon Sep 17 00:00:00 2001
 From: KT Liao <kt.liao@emc.com.tw>
 Date: Tue, 26 Mar 2019 17:28:32 -0700
 Subject: [PATCH] Input: elan_i2c - add hardware ID for multiple Lenovo laptops
@@ -11,6 +11,7 @@ relevant IDs to the Elan driver so that touchpads are recognized.
 Signed-off-by: KT Liao <kt.liao@emc.com.tw>
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/mouse/elan_i2c_core.c b/drivers/input/mouse/elan_i2c_core.c
 index 628ef617bb2f..f9525d6f0bfe 100644

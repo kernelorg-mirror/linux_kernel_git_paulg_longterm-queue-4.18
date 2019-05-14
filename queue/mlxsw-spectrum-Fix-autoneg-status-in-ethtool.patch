@@ -1,4 +1,4 @@
-From 151f0dddbbfe4c35c9c5b64873115aafd436af9d Mon Sep 17 00:00:00 2001
+From b0e73865dedaaf116caa63e74beaffa286f23a63 Mon Sep 17 00:00:00 2001
 From: Amit Cohen <amitc@mellanox.com>
 Date: Thu, 18 Apr 2019 07:14:16 +0000
 Subject: [PATCH] mlxsw: spectrum: Fix autoneg status in ethtool
@@ -19,12 +19,13 @@ Signed-off-by: Amit Cohen <amitc@mellanox.com>
 Signed-off-by: Ido Schimmel <idosch@mellanox.com>
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlxsw/spectrum.c b/drivers/net/ethernet/mellanox/mlxsw/spectrum.c
-index 3745ea194632..6b8aa3761899 100644
+index cf1ae1e28682..e7a487635bc2 100644
 --- a/drivers/net/ethernet/mellanox/mlxsw/spectrum.c
 +++ b/drivers/net/ethernet/mellanox/mlxsw/spectrum.c
-@@ -3126,11 +3126,11 @@ mlxsw_sp_port_set_link_ksettings(struct net_device *dev,
+@@ -2443,11 +2443,11 @@ mlxsw_sp_port_set_link_ksettings(struct net_device *dev,
  	if (err)
  		return err;
  

@@ -1,4 +1,4 @@
-From 0ff89efb524631ac9901b81446b453c29711c376 Mon Sep 17 00:00:00 2001
+From 231d87aeb8dbad80eb6baecec2172b2513113673 Mon Sep 17 00:00:00 2001
 From: Peter Oskolkov <posk@google.com>
 Date: Tue, 28 Aug 2018 11:36:19 -0700
 Subject: [PATCH] ip: fail fast on IP defrag errors
@@ -27,9 +27,10 @@ Signed-off-by: Peter Oskolkov <posk@google.com>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
 Reviewed-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index 88281fbce88c..330f62353b11 100644
+index f686d7761acb..4ac079a2f0b6 100644
 --- a/net/ipv4/ip_fragment.c
 +++ b/net/ipv4/ip_fragment.c
 @@ -382,7 +382,7 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb)

@@ -1,4 +1,4 @@
-From 6f07e5f06c8712acc423485f657799fc8e11e56c Mon Sep 17 00:00:00 2001
+From 62c53eb91585ee6b329b80caa72f9448831a948a Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Sun, 31 Mar 2019 22:50:08 +0800
 Subject: [PATCH] tipc: check bearer name with right length in
@@ -44,12 +44,13 @@ This patch is to fix it by checking it with a right length:
 Reported-by: syzbot+8b707430713eb46e1e45@syzkaller.appspotmail.com
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/netlink_compat.c b/net/tipc/netlink_compat.c
-index 4ad3586da8f0..5f8e53cca222 100644
+index 3aadbdbf3059..248cd1591769 100644
 --- a/net/tipc/netlink_compat.c
 +++ b/net/tipc/netlink_compat.c
-@@ -397,7 +397,12 @@ static int tipc_nl_compat_bearer_enable(struct tipc_nl_compat_cmd_doit *cmd,
+@@ -400,7 +400,12 @@ static int tipc_nl_compat_bearer_enable(struct tipc_nl_compat_cmd_doit *cmd,
  	if (!bearer)
  		return -EMSGSIZE;
  

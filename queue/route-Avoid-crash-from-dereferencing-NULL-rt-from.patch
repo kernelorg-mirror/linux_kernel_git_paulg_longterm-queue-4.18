@@ -1,4 +1,4 @@
-From 9c69a13205151c0d801de9f9d83a818e6e8f60ec Mon Sep 17 00:00:00 2001
+From ed299646e2ad03aefebe641ba7b4cf2da5a14cca Mon Sep 17 00:00:00 2001
 From: Jonathan Lemon <jonathan.lemon@gmail.com>
 Date: Sun, 14 Apr 2019 14:21:29 -0700
 Subject: [PATCH] route: Avoid crash from dereferencing NULL rt->from
@@ -32,12 +32,13 @@ Reviewed-by: Eric Dumazet <edumazet@google.com>
 Reviewed-by: David Ahern <dsahern@gmail.com>
 Reviewed-by: Martin KaFai Lau <kafai@fb.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 0302e0eb07af..7178e32eb15d 100644
+index e56b132dbdbf..42fe88164df6 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -2330,6 +2330,10 @@ static void __ip6_rt_update_pmtu(struct dst_entry *dst, const struct sock *sk,
+@@ -2360,6 +2360,10 @@ static void __ip6_rt_update_pmtu(struct dst_entry *dst, const struct sock *sk,
  
  		rcu_read_lock();
  		from = rcu_dereference(rt6->from);

@@ -1,4 +1,4 @@
-From be549d49115422f846b6d96ee8fd7173a5f7ceb0 Mon Sep 17 00:00:00 2001
+From 2e17a1b412aa418e7a68f76196f6497a1066f486 Mon Sep 17 00:00:00 2001
 From: Jaesoo Lee <jalee@purestorage.com>
 Date: Tue, 9 Apr 2019 17:02:22 -0700
 Subject: [PATCH] scsi: core: set result when the command cannot be dispatched
@@ -19,12 +19,13 @@ Signed-off-by: Jaesoo Lee <jalee@purestorage.com>
 Reviewed-by: Hannes Reinecke <hare@suse.com>
 Reviewed-by: Bart Van Assche <bvanassche@acm.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/scsi_lib.c b/drivers/scsi/scsi_lib.c
-index 601b9f1de267..07dfc17d4824 100644
+index 450c1801f1c8..e315d0e0a37f 100644
 --- a/drivers/scsi/scsi_lib.c
 +++ b/drivers/scsi/scsi_lib.c
-@@ -1706,8 +1706,12 @@ static blk_status_t scsi_queue_rq(struct blk_mq_hw_ctx *hctx,
+@@ -2099,8 +2099,12 @@ static blk_status_t scsi_queue_rq(struct blk_mq_hw_ctx *hctx,
  			ret = BLK_STS_DEV_RESOURCE;
  		break;
  	default:

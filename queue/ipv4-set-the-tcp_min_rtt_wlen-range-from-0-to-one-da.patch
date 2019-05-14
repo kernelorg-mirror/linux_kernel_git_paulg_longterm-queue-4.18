@@ -1,4 +1,4 @@
-From 2fac2d93df56c690028e803d88687662ecdd55b2 Mon Sep 17 00:00:00 2001
+From 0f4f4deb7ddd3c3bfde4ce179586fd760faad3cb Mon Sep 17 00:00:00 2001
 From: ZhangXiaoxu <zhangxiaoxu5@huawei.com>
 Date: Tue, 16 Apr 2019 09:47:24 +0800
 Subject: [PATCH] ipv4: set the tcp_min_rtt_wlen range from 0 to one day
@@ -49,6 +49,7 @@ It can be reproduced by:
 Fixes: f672258391b42 ("tcp: track min RTT using windowed min-filter")
 Signed-off-by: ZhangXiaoxu <zhangxiaoxu5@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/networking/ip-sysctl.txt b/Documentation/networking/ip-sysctl.txt
 index ce8fbf5aa63c..e96e729a5364 100644

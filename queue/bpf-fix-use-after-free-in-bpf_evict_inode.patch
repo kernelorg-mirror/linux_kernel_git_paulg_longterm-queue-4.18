@@ -1,4 +1,4 @@
-From 1da6c4d9140cb7c13e87667dc4e1488d6c8fc10f Mon Sep 17 00:00:00 2001
+From dcadfe1b59976e72dc0719d348e1d30f0a86c51d Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Mon, 25 Mar 2019 15:54:43 +0100
 Subject: [PATCH] bpf: fix use after free in bpf_evict_inode
@@ -113,12 +113,13 @@ Acked-by: Alexei Starovoitov <ast@kernel.org>
 Acked-by: Linus Torvalds <torvalds@linux-foundation.org>
 Acked-by: Al Viro <viro@zeniv.linux.org.uk>
 Link: https://lore.kernel.org/lkml/0000000000006946d2057bbd0eef@google.com/T/
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/inode.c b/kernel/bpf/inode.c
-index 2ada5e21dfa6..4a8f390a2b82 100644
+index fc5b103512e7..fc8b6c9e6916 100644
 --- a/kernel/bpf/inode.c
 +++ b/kernel/bpf/inode.c
-@@ -554,19 +554,6 @@ struct bpf_prog *bpf_prog_get_type_path(const char *name, enum bpf_prog_type typ
+@@ -553,19 +553,6 @@ struct bpf_prog *bpf_prog_get_type_path(const char *name, enum bpf_prog_type typ
  }
  EXPORT_SYMBOL(bpf_prog_get_type_path);
  
@@ -138,7 +139,7 @@ index 2ada5e21dfa6..4a8f390a2b82 100644
  /*
   * Display the mount options in /proc/mounts.
   */
-@@ -579,11 +566,28 @@ static int bpf_show_options(struct seq_file *m, struct dentry *root)
+@@ -578,11 +565,28 @@ static int bpf_show_options(struct seq_file *m, struct dentry *root)
  	return 0;
  }
  

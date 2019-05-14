@@ -1,4 +1,4 @@
-From 0ed4229b08c13c84a3c301a08defdc9e7f4467e6 Mon Sep 17 00:00:00 2001
+From 75f16ebdfd2a683ec6dad108a3e690b08fa12398 Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Fri, 3 Aug 2018 02:22:20 +0200
 Subject: [PATCH] ipv6: defrag: drop non-last frags smaller than min mtu
@@ -18,12 +18,13 @@ Cc: Peter Oskolkov <posk@google.com>
 Cc: Eric Dumazet <edumazet@google.com>
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index 38d69ef516d5..2a14d8b65924 100644
+index e41220f5132b..a355769eb9cc 100644
 --- a/net/ipv6/netfilter/nf_conntrack_reasm.c
 +++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -558,6 +558,10 @@ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
+@@ -564,6 +564,10 @@ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
  	hdr = ipv6_hdr(skb);
  	fhdr = (struct frag_hdr *)skb_transport_header(skb);
  
@@ -35,10 +36,10 @@ index 38d69ef516d5..2a14d8b65924 100644
  	fq = fq_find(net, fhdr->identification, user, hdr,
  		     skb->dev ? skb->dev->ifindex : 0);
 diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
-index b4e558ab39fa..5c5b4f79296e 100644
+index 3610eccc5616..7c943392c128 100644
 --- a/net/ipv6/reassembly.c
 +++ b/net/ipv6/reassembly.c
-@@ -456,6 +456,10 @@ static int ipv6_frag_rcv(struct sk_buff *skb)
+@@ -463,6 +463,10 @@ static int ipv6_frag_rcv(struct sk_buff *skb)
  		return 1;
  	}
  

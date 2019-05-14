@@ -1,4 +1,4 @@
-From 5ee15c101f29e0093ffb5448773ccbc786eb313b Mon Sep 17 00:00:00 2001
+From 0df951fe08bcb07cda669d5e48a5ac21cc863a96 Mon Sep 17 00:00:00 2001
 From: Matteo Croce <mcroce@redhat.com>
 Date: Thu, 11 Apr 2019 12:26:32 +0200
 Subject: [PATCH] net: thunderx: raise XDP MTU to 1508
@@ -17,9 +17,10 @@ Fixes: 05c773f52b96e ("net: thunderx: Add basic XDP support")
 Signed-off-by: Matteo Croce <mcroce@redhat.com>
 Acked-by: Jesper Dangaard Brouer <brouer@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_main.c b/drivers/net/ethernet/cavium/thunder/nicvf_main.c
-index 28eac9056211..debc8c861c6b 100644
+index 4b57a84af43b..a7c17018e141 100644
 --- a/drivers/net/ethernet/cavium/thunder/nicvf_main.c
 +++ b/drivers/net/ethernet/cavium/thunder/nicvf_main.c
 @@ -32,6 +32,13 @@
@@ -36,7 +37,7 @@ index 28eac9056211..debc8c861c6b 100644
  /* Supported devices */
  static const struct pci_device_id nicvf_id_table[] = {
  	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_CAVIUM,
-@@ -1830,8 +1837,10 @@ static int nicvf_xdp_setup(struct nicvf *nic, struct bpf_prog *prog)
+@@ -1795,8 +1802,10 @@ static int nicvf_xdp_setup(struct nicvf *nic, struct bpf_prog *prog)
  	bool bpf_attached = false;
  	int ret = 0;
  

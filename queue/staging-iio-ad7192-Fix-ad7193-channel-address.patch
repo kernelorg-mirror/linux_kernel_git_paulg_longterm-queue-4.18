@@ -1,4 +1,4 @@
-From 7ce0f216221856a17fc4934b39284678a5fef2e9 Mon Sep 17 00:00:00 2001
+From 032aee34319a940ea37b70a4cc733f97d45bc690 Mon Sep 17 00:00:00 2001
 From: Mircea Caprioru <mircea.caprioru@analog.com>
 Date: Wed, 20 Feb 2019 13:08:20 +0200
 Subject: [PATCH] staging: iio: ad7192: Fix ad7193 channel address
@@ -10,9 +10,10 @@ This patch fixes the differential channels addresses for the ad7193.
 Signed-off-by: Mircea Caprioru <mircea.caprioru@analog.com>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/iio/adc/ad7192.c b/drivers/staging/iio/adc/ad7192.c
-index acdbc07fd259..2fc8bc22b57b 100644
+index df0499fc4802..6857a4bf7297 100644
 --- a/drivers/staging/iio/adc/ad7192.c
 +++ b/drivers/staging/iio/adc/ad7192.c
 @@ -109,10 +109,10 @@

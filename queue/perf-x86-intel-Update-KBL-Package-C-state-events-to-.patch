@@ -1,4 +1,4 @@
-From 82c99f7a81f28f8c1be5f701c8377d14c4075b10 Mon Sep 17 00:00:00 2001
+From 0621d4bb4d1f4d16097048542cd07fbb29b8c297 Mon Sep 17 00:00:00 2001
 From: Harry Pan <harry.pan@intel.com>
 Date: Wed, 24 Apr 2019 22:50:33 +0800
 Subject: [PATCH] perf/x86/intel: Update KBL Package C-state events to also
@@ -29,9 +29,10 @@ Cc: Vince Weaver <vincent.weaver@maine.edu>
 Cc: gs0622@gmail.com
 Link: http://lkml.kernel.org/r/20190424145033.1924-1-harry.pan@intel.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/cstate.c b/arch/x86/events/intel/cstate.c
-index 94a4b7fc75d0..d41de9af7a39 100644
+index 9f8084f18d58..6eb76106c469 100644
 --- a/arch/x86/events/intel/cstate.c
 +++ b/arch/x86/events/intel/cstate.c
 @@ -76,15 +76,15 @@
@@ -53,7 +54,7 @@ index 94a4b7fc75d0..d41de9af7a39 100644
   *			       Scope: Package (physical package)
   *
   */
-@@ -566,8 +566,8 @@ static const struct x86_cpu_id intel_cstates_match[] __initconst = {
+@@ -572,8 +572,8 @@ static const struct x86_cpu_id intel_cstates_match[] __initconst = {
  	X86_CSTATES_MODEL(INTEL_FAM6_SKYLAKE_DESKTOP, snb_cstates),
  	X86_CSTATES_MODEL(INTEL_FAM6_SKYLAKE_X, snb_cstates),
  

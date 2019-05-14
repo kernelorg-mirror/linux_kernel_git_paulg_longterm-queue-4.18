@@ -1,4 +1,4 @@
-From 99c221796a810055974b54c02e8f53297e48d146 Mon Sep 17 00:00:00 2001
+From 506bf1213faf1ab657f66aa9d3ff16c4bc96d8ec Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Wed, 3 Apr 2019 16:06:42 +0200
 Subject: [PATCH] KVM: x86: svm: make sure NMI is injected after nmi_singlestep
@@ -21,12 +21,13 @@ pending NMIs are checked and possibly injected.
 Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/svm.c b/arch/x86/kvm/svm.c
-index 933f19d840fe..c6815aef2cac 100644
+index 3b4a384ba157..9cb01c609edb 100644
 --- a/arch/x86/kvm/svm.c
 +++ b/arch/x86/kvm/svm.c
-@@ -2693,6 +2693,7 @@ static int npf_interception(struct vcpu_svm *svm)
+@@ -2680,6 +2680,7 @@ static int npf_interception(struct vcpu_svm *svm)
  static int db_interception(struct vcpu_svm *svm)
  {
  	struct kvm_run *kvm_run = svm->vcpu.run;
@@ -34,7 +35,7 @@ index 933f19d840fe..c6815aef2cac 100644
  
  	if (!(svm->vcpu.guest_debug &
  	      (KVM_GUESTDBG_SINGLESTEP | KVM_GUESTDBG_USE_HW_BP)) &&
-@@ -2703,6 +2704,8 @@ static int db_interception(struct vcpu_svm *svm)
+@@ -2690,6 +2691,8 @@ static int db_interception(struct vcpu_svm *svm)
  
  	if (svm->nmi_singlestep) {
  		disable_nmi_singlestep(svm);

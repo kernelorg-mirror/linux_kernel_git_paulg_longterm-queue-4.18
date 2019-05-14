@@ -1,4 +1,4 @@
-From 3acca1dd17060332cfab15693733cdaf9fba1c90 Mon Sep 17 00:00:00 2001
+From bf5ab910038bf7d757c2e1528260032681d016f8 Mon Sep 17 00:00:00 2001
 From: Heiner Kallweit <hkallweit1@gmail.com>
 Date: Mon, 4 Mar 2019 19:39:03 +0100
 Subject: [PATCH] net: dsa: mv88e6xxx: add call to mv88e6xxx_ports_cmode_init
@@ -15,12 +15,13 @@ Suggested-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Heiner Kallweit <hkallweit1@gmail.com>
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index cb2b9c3bc08c..47e1c24073b5 100644
+index 226e6be6097b..8b6a0be19f24 100644
 --- a/drivers/net/dsa/mv88e6xxx/chip.c
 +++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -4904,6 +4904,7 @@ static int mv88e6xxx_probe(struct mdio_device *mdiodev)
+@@ -4582,6 +4582,7 @@ static int mv88e6xxx_probe(struct mdio_device *mdiodev)
  	if (err)
  		goto out;
  

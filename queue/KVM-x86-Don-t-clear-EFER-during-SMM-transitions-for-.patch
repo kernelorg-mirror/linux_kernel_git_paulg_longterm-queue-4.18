@@ -1,4 +1,4 @@
-From 6bf8317efa4f8e64a9ca27f0daf6ca0a1a2fd2b0 Mon Sep 17 00:00:00 2001
+From 3227e8df432723748b10e57d1c73db879817d397 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Tue, 2 Apr 2019 08:10:47 -0700
 Subject: [PATCH] KVM: x86: Don't clear EFER during SMM transitions for 32-bit
@@ -27,6 +27,7 @@ Fixes: 660a5d517aaab ("KVM: x86: save/load state on SMM switch")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/emulate.c b/arch/x86/kvm/emulate.c
 index 4c4f4263420c..78ec08599b67 100644

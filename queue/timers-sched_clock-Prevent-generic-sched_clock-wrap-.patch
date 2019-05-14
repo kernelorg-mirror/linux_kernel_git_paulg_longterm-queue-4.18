@@ -1,4 +1,4 @@
-From 3f2552f7e9c5abef2775c53f7af66532f8bf65bc Mon Sep 17 00:00:00 2001
+From 7aabc1d724ff4bfc98a3eff5726e21ae697b7665 Mon Sep 17 00:00:00 2001
 From: Chang-An Chen <chang-an.chen@mediatek.com>
 Date: Fri, 29 Mar 2019 10:59:09 +0800
 Subject: [PATCH] timers/sched_clock: Prevent generic sched_clock wrap caused
@@ -53,12 +53,13 @@ Cc: <kuohong.wang@mediatek.com>
 Cc: <freddy.hsin@mediatek.com>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/1553828349-8914-1-git-send-email-chang-an.chen@mediatek.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/time/sched_clock.c b/kernel/time/sched_clock.c
-index 094b82ca95e5..930113b9799a 100644
+index 2d8f05aad442..7c789bea0a4f 100644
 --- a/kernel/time/sched_clock.c
 +++ b/kernel/time/sched_clock.c
-@@ -272,7 +272,7 @@ static u64 notrace suspended_sched_clock_read(void)
+@@ -275,7 +275,7 @@ static u64 notrace suspended_sched_clock_read(void)
  	return cd.read_data[seq & 1].epoch_cyc;
  }
  
@@ -67,7 +68,7 @@ index 094b82ca95e5..930113b9799a 100644
  {
  	struct clock_read_data *rd = &cd.read_data[0];
  
-@@ -283,7 +283,7 @@ static int sched_clock_suspend(void)
+@@ -286,7 +286,7 @@ static int sched_clock_suspend(void)
  	return 0;
  }
  
@@ -77,10 +78,10 @@ index 094b82ca95e5..930113b9799a 100644
  	struct clock_read_data *rd = &cd.read_data[0];
  
 diff --git a/kernel/time/tick-common.c b/kernel/time/tick-common.c
-index 529143b4c8d2..df401463a191 100644
+index 14de3727b18e..a02e0f6b287c 100644
 --- a/kernel/time/tick-common.c
 +++ b/kernel/time/tick-common.c
-@@ -487,6 +487,7 @@ void tick_freeze(void)
+@@ -491,6 +491,7 @@ void tick_freeze(void)
  		trace_suspend_resume(TPS("timekeeping_freeze"),
  				     smp_processor_id(), true);
  		system_state = SYSTEM_SUSPEND;
@@ -88,7 +89,7 @@ index 529143b4c8d2..df401463a191 100644
  		timekeeping_suspend();
  	} else {
  		tick_suspend_local();
-@@ -510,6 +511,7 @@ void tick_unfreeze(void)
+@@ -514,6 +515,7 @@ void tick_unfreeze(void)
  
  	if (tick_freeze_depth == num_online_cpus()) {
  		timekeeping_resume();

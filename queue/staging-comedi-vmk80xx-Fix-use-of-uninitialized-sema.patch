@@ -1,4 +1,4 @@
-From 08b7c2f9208f0e2a32159e4e7a4831b7adb10a3e Mon Sep 17 00:00:00 2001
+From 44ab00bd06708fdcda67f21a293886d90d730f8c Mon Sep 17 00:00:00 2001
 From: Ian Abbott <abbotti@mev.co.uk>
 Date: Mon, 15 Apr 2019 12:10:14 +0100
 Subject: [PATCH] staging: comedi: vmk80xx: Fix use of uninitialized semaphore
@@ -80,6 +80,7 @@ Reported-by: syzbot+54c2f58f15fe6876b6ad@syzkaller.appspotmail.com
 Signed-off-by: Ian Abbott <abbotti@mev.co.uk>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/comedi/drivers/vmk80xx.c b/drivers/staging/comedi/drivers/vmk80xx.c
 index 6234b649d887..b035d662390b 100644

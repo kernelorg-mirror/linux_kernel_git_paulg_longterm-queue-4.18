@@ -1,4 +1,4 @@
-From b44b195e99b7be6a312dadf4f728217afcf32f1d Mon Sep 17 00:00:00 2001
+From da6749d5feee89d7d12e7f9df2e65c14089c73f9 Mon Sep 17 00:00:00 2001
 From: Masami Hiramatsu <mhiramat@kernel.org>
 Date: Mon, 15 Apr 2019 15:01:25 +0900
 Subject: [PATCH] kprobes: Fix error check when reusing optimized probes
@@ -50,6 +50,7 @@ Cc: stable@vger.kernel.org # v5.0+
 Fixes: 819319fc9346 ("kprobes: Return error if we fail to reuse kprobe instead of BUG_ON()")
 Link: http://lkml.kernel.org/r/155530808559.32517.539898325433642204.stgit@devnote2
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/kprobes.c b/kernel/kprobes.c
 index 07f912b765db..381a245ee05f 100644

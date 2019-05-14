@@ -1,4 +1,4 @@
-From e6abc8caa6deb14be2a206253f7e1c5e37e9515b Mon Sep 17 00:00:00 2001
+From 37f5bb8a5d392ee2ffa78002065b221905ee96b0 Mon Sep 17 00:00:00 2001
 From: Trond Myklebust <trondmy@gmail.com>
 Date: Fri, 5 Apr 2019 08:54:37 -0700
 Subject: [PATCH] nfsd: Don't release the callback slot unless it was actually
@@ -23,12 +23,13 @@ in these 2 cases.
 Cc: stable@vger.kernel.org
 Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
-index d219159b98af..7caa3801ce72 100644
+index 1f04d2a70d25..f2d5b4233429 100644
 --- a/fs/nfsd/nfs4callback.c
 +++ b/fs/nfsd/nfs4callback.c
-@@ -1010,8 +1010,9 @@ static void nfsd4_cb_prepare(struct rpc_task *task, void *calldata)
+@@ -939,8 +939,9 @@ static void nfsd4_cb_prepare(struct rpc_task *task, void *calldata)
  	cb->cb_seq_status = 1;
  	cb->cb_status = 0;
  	if (minorversion) {
@@ -39,7 +40,7 @@ index d219159b98af..7caa3801ce72 100644
  	}
  	rpc_call_start(task);
  }
-@@ -1038,6 +1039,9 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
+@@ -967,6 +968,9 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
  		return true;
  	}
  
@@ -49,7 +50,7 @@ index d219159b98af..7caa3801ce72 100644
  	switch (cb->cb_seq_status) {
  	case 0:
  		/*
-@@ -1076,6 +1080,7 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
+@@ -1004,6 +1008,7 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
  			cb->cb_seq_status);
  	}
  
@@ -57,7 +58,7 @@ index d219159b98af..7caa3801ce72 100644
  	clear_bit(0, &clp->cl_cb_slot_busy);
  	rpc_wake_up_next(&clp->cl_cb_waitq);
  	dprintk("%s: freed slot, new seqid=%d\n", __func__,
-@@ -1283,6 +1288,7 @@ void nfsd4_init_cb(struct nfsd4_callback *cb, struct nfs4_client *clp,
+@@ -1211,6 +1216,7 @@ void nfsd4_init_cb(struct nfsd4_callback *cb, struct nfs4_client *clp,
  	cb->cb_seq_status = 1;
  	cb->cb_status = 0;
  	cb->cb_need_restart = false;
@@ -66,7 +67,7 @@ index d219159b98af..7caa3801ce72 100644
  
  void nfsd4_run_cb(struct nfsd4_callback *cb)
 diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index 396c76755b03..9d6cb246c6c5 100644
+index f3772ea8ba0d..cddc765b0633 100644
 --- a/fs/nfsd/state.h
 +++ b/fs/nfsd/state.h
 @@ -70,6 +70,7 @@ struct nfsd4_callback {

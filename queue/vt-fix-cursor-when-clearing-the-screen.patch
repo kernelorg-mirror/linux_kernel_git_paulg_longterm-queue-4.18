@@ -1,4 +1,4 @@
-From b2ecf00631362a83744e5ec249947620db5e240c Mon Sep 17 00:00:00 2001
+From 67f66cdcc81ebcb1f51d2d9395f3d6259e0d2ad7 Mon Sep 17 00:00:00 2001
 From: Mikulas Patocka <mpatocka@redhat.com>
 Date: Thu, 4 Apr 2019 20:53:28 -0400
 Subject: [PATCH] vt: fix cursor when clearing the screen
@@ -29,12 +29,13 @@ Reviewed-by: Nicolas Pitre <nico@fluxnic.net>
 Cc: stable@vger.kernel.org
 Fixes: a6dbe4427559 ("vt: perform safe console erase in the right order")
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
-index d34984aa646d..650c66886c80 100644
+index ae03a2704911..bb33b4fd77e0 100644
 --- a/drivers/tty/vt/vt.c
 +++ b/drivers/tty/vt/vt.c
-@@ -1520,7 +1520,8 @@ static void csi_J(struct vc_data *vc, int vpar)
+@@ -1193,7 +1193,8 @@ static void csi_J(struct vc_data *vc, int vpar)
  			return;
  	}
  	scr_memsetw(start, vc->vc_video_erase_char, 2 * count);

@@ -1,4 +1,4 @@
-From b561af36b1841088552464cdc3f6371d92f17710 Mon Sep 17 00:00:00 2001
+From 8bf309f0e54ca7781b8b0f4c54c647b6399e9c89 Mon Sep 17 00:00:00 2001
 From: Vinod Koul <vkoul@kernel.org>
 Date: Mon, 22 Apr 2019 15:15:32 +0530
 Subject: [PATCH] net: stmmac: move stmmac_check_ether_addr() to driver probe
@@ -17,12 +17,13 @@ Signed-off-by: Sneh Shah <snehshah@codeaurora.org>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index a26e36dbb5df..48712437d0da 100644
+index dd844c23ccc6..0cc5537b1df5 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -2616,8 +2616,6 @@ static int stmmac_open(struct net_device *dev)
+@@ -2574,8 +2574,6 @@ static int stmmac_open(struct net_device *dev)
  	u32 chan;
  	int ret;
  
@@ -31,7 +32,7 @@ index a26e36dbb5df..48712437d0da 100644
  	if (priv->hw->pcs != STMMAC_PCS_RGMII &&
  	    priv->hw->pcs != STMMAC_PCS_TBI &&
  	    priv->hw->pcs != STMMAC_PCS_RTBI) {
-@@ -4303,6 +4301,8 @@ int stmmac_dvr_probe(struct device *device,
+@@ -4258,6 +4256,8 @@ int stmmac_dvr_probe(struct device *device,
  	if (ret)
  		goto error_hw_init;
  

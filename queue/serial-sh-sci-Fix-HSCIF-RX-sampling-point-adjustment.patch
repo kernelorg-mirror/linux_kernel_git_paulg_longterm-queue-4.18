@@ -1,4 +1,4 @@
-From 6b87784b53592a90d21576be8eff688b56d93cce Mon Sep 17 00:00:00 2001
+From 1db907d216a4d8c6e251db734de61e7a8438ca7f Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Fri, 29 Mar 2019 10:10:26 +0100
 Subject: [PATCH] serial: sh-sci: Fix HSCIF RX sampling point adjustment
@@ -16,12 +16,13 @@ Acked-by: Dirk Behme <dirk.behme@de.bosch.com>
 Cc: stable <stable@vger.kernel.org>
 Reviewed-by: Simon Horman <horms+renesas@verge.net.au>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
-index 55ef6e577f46..3cd139752d3f 100644
+index 321f6f4f322f..672fbe222273 100644
 --- a/drivers/tty/serial/sh-sci.c
 +++ b/drivers/tty/serial/sh-sci.c
-@@ -2521,7 +2521,7 @@ static void sci_set_termios(struct uart_port *port, struct ktermios *termios,
+@@ -2433,7 +2433,7 @@ static void sci_set_termios(struct uart_port *port, struct ktermios *termios,
  				 * last stop bit; we can increase the error
  				 * margin by shifting the sampling point.
  				 */

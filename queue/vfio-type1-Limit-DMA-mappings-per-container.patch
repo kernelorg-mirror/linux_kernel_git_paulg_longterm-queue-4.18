@@ -1,4 +1,4 @@
-From 492855939bdb59c6f947b0b5b44af9ad82b7e38c Mon Sep 17 00:00:00 2001
+From a98837e3d752c09fb6e5fbd8b02ad46f39cfe2b1 Mon Sep 17 00:00:00 2001
 From: Alex Williamson <alex.williamson@redhat.com>
 Date: Wed, 3 Apr 2019 12:36:21 -0600
 Subject: [PATCH] vfio/type1: Limit DMA mappings per container
@@ -28,9 +28,10 @@ Tested-by: Eric Auger <eric.auger@redhat.com>
 Reviewed-by: Peter Xu <peterx@redhat.com>
 Reviewed-by: Cornelia Huck <cohuck@redhat.com>
 Signed-off-by: Alex Williamson <alex.williamson@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_type1.c
-index 73652e21efec..d0f731c9920a 100644
+index 6039181e53fe..7c23a77fd289 100644
 --- a/drivers/vfio/vfio_iommu_type1.c
 +++ b/drivers/vfio/vfio_iommu_type1.c
 @@ -58,12 +58,18 @@ module_param_named(disable_hugepages,
@@ -60,7 +61,7 @@ index 73652e21efec..d0f731c9920a 100644
  }
  
  static unsigned long vfio_pgsize_bitmap(struct vfio_iommu *iommu)
-@@ -1081,12 +1088,18 @@ static int vfio_dma_do_map(struct vfio_iommu *iommu,
+@@ -1110,12 +1117,18 @@ static int vfio_dma_do_map(struct vfio_iommu *iommu,
  		goto out_unlock;
  	}
  
@@ -79,7 +80,7 @@ index 73652e21efec..d0f731c9920a 100644
  	dma->iova = iova;
  	dma->vaddr = vaddr;
  	dma->prot = prot;
-@@ -1583,6 +1596,7 @@ static void *vfio_iommu_type1_open(unsigned long arg)
+@@ -1611,6 +1624,7 @@ static void *vfio_iommu_type1_open(unsigned long arg)
  
  	INIT_LIST_HEAD(&iommu->domain_list);
  	iommu->dma_list = RB_ROOT;

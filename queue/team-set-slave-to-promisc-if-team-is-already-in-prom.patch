@@ -1,4 +1,4 @@
-From 43c2adb9df7ddd6560fd3546d925b42cef92daa0 Mon Sep 17 00:00:00 2001
+From 189fc91d6c537b26fd7ba93a309f9d11441ba03f Mon Sep 17 00:00:00 2001
 From: Hangbin Liu <liuhangbin@gmail.com>
 Date: Mon, 8 Apr 2019 16:45:17 +0800
 Subject: [PATCH] team: set slave to promisc if team is already in promisc mode
@@ -15,12 +15,13 @@ v2: add promisc and allmulti checking when delete ports
 Fixes: 3d249d4ca7d0 ("net: introduce ethernet teaming device")
 Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/team/team.c b/drivers/net/team/team.c
-index 6ed96fdfd96d..9ce61b019aad 100644
+index fee26551499b..26a1a45e46f4 100644
 --- a/drivers/net/team/team.c
 +++ b/drivers/net/team/team.c
-@@ -1246,6 +1246,23 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
+@@ -1255,6 +1255,23 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
  		goto err_option_port_add;
  	}
  
@@ -44,7 +45,7 @@ index 6ed96fdfd96d..9ce61b019aad 100644
  	netif_addr_lock_bh(dev);
  	dev_uc_sync_multiple(port_dev, dev);
  	dev_mc_sync_multiple(port_dev, dev);
-@@ -1262,6 +1279,9 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
+@@ -1271,6 +1288,9 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
  
  	return 0;
  
@@ -54,7 +55,7 @@ index 6ed96fdfd96d..9ce61b019aad 100644
  err_option_port_add:
  	team_upper_dev_unlink(team, port);
  
-@@ -1307,6 +1327,12 @@ static int team_port_del(struct team *team, struct net_device *port_dev)
+@@ -1316,6 +1336,12 @@ static int team_port_del(struct team *team, struct net_device *port_dev)
  
  	team_port_disable(team, port);
  	list_del_rcu(&port->list);

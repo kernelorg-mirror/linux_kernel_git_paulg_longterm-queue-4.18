@@ -1,4 +1,4 @@
-From 3ff9c075cc767b3060bdac12da72fc94dd7da1b8 Mon Sep 17 00:00:00 2001
+From 2b9c2e29a41793067fc36dc45d89c449595fb87e Mon Sep 17 00:00:00 2001
 From: Masami Hiramatsu <mhiramat@kernel.org>
 Date: Sun, 24 Feb 2019 01:49:52 +0900
 Subject: [PATCH] x86/kprobes: Verify stack frame on kretprobe
@@ -24,12 +24,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: stable@vger.kernel.org
 Link: http://lkml.kernel.org/r/155094059185.6137.15527904013362842072.stgit@devbox
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/kprobes/core.c b/arch/x86/kernel/kprobes/core.c
-index a034cb808e7e..18fbe9be2d68 100644
+index 44e26dc326d5..61ede7cce59e 100644
 --- a/arch/x86/kernel/kprobes/core.c
 +++ b/arch/x86/kernel/kprobes/core.c
-@@ -569,6 +569,7 @@ void arch_prepare_kretprobe(struct kretprobe_instance *ri, struct pt_regs *regs)
+@@ -571,6 +571,7 @@ void arch_prepare_kretprobe(struct kretprobe_instance *ri, struct pt_regs *regs)
  	unsigned long *sara = stack_addr(regs);
  
  	ri->ret_addr = (kprobe_opcode_t *) *sara;
@@ -37,7 +38,7 @@ index a034cb808e7e..18fbe9be2d68 100644
  
  	/* Replace the return addr with trampoline addr */
  	*sara = (unsigned long) &kretprobe_trampoline;
-@@ -759,15 +760,21 @@ static __used void *trampoline_handler(struct pt_regs *regs)
+@@ -772,15 +773,21 @@ __visible __used void *trampoline_handler(struct pt_regs *regs)
  	unsigned long flags, orig_ret_address = 0;
  	unsigned long trampoline_address = (unsigned long)&kretprobe_trampoline;
  	kprobe_opcode_t *correct_ret_addr = NULL;
@@ -59,7 +60,7 @@ index a034cb808e7e..18fbe9be2d68 100644
  #endif
  	regs->ip = trampoline_address;
  	regs->orig_ax = ~0UL;
-@@ -789,8 +796,25 @@ static __used void *trampoline_handler(struct pt_regs *regs)
+@@ -802,8 +809,25 @@ __visible __used void *trampoline_handler(struct pt_regs *regs)
  		if (ri->task != current)
  			/* another task is sharing our hash bucket */
  			continue;
@@ -85,7 +86,7 @@ index a034cb808e7e..18fbe9be2d68 100644
  
  		if (orig_ret_address != trampoline_address)
  			/*
-@@ -808,6 +832,8 @@ static __used void *trampoline_handler(struct pt_regs *regs)
+@@ -821,6 +845,8 @@ __visible __used void *trampoline_handler(struct pt_regs *regs)
  		if (ri->task != current)
  			/* another task is sharing our hash bucket */
  			continue;
@@ -95,10 +96,10 @@ index a034cb808e7e..18fbe9be2d68 100644
  		orig_ret_address = (unsigned long)ri->ret_addr;
  		if (ri->rp && ri->rp->handler) {
 diff --git a/include/linux/kprobes.h b/include/linux/kprobes.h
-index 201f0f2683f2..9a897256e481 100644
+index 9440a2fc8893..55122b2c924c 100644
 --- a/include/linux/kprobes.h
 +++ b/include/linux/kprobes.h
-@@ -173,6 +173,7 @@ struct kretprobe_instance {
+@@ -198,6 +198,7 @@ struct kretprobe_instance {
  	struct kretprobe *rp;
  	kprobe_opcode_t *ret_addr;
  	struct task_struct *task;

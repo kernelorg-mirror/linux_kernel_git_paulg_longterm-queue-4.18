@@ -1,4 +1,4 @@
-From 813dbeb656d6c90266f251d8bd2b02d445afa63f Mon Sep 17 00:00:00 2001
+From f0175c62a51e16d66aa23d8420f52073663f3a0c Mon Sep 17 00:00:00 2001
 From: Jason Wang <jasowang@redhat.com>
 Date: Tue, 9 Apr 2019 12:10:25 +0800
 Subject: [PATCH] vhost: reject zero size iova range
@@ -13,12 +13,13 @@ Fixes: 6b1e6cc7 ("vhost: new device IOTLB API")
 Signed-off-by: Jason Wang <jasowang@redhat.com>
 Acked-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index 5ace833de746..351af88231ad 100644
+index bf65e3f5a617..90d911fb09a0 100644
 --- a/drivers/vhost/vhost.c
 +++ b/drivers/vhost/vhost.c
-@@ -911,8 +911,12 @@ static int vhost_new_umem_range(struct vhost_umem *umem,
+@@ -909,8 +909,12 @@ static int vhost_new_umem_range(struct vhost_umem *umem,
  				u64 start, u64 size, u64 end,
  				u64 userspace_addr, int perm)
  {

@@ -1,4 +1,4 @@
-From 2e1172284c907faf65a0313d9675b5a67c576b1d Mon Sep 17 00:00:00 2001
+From abab7fc39225c9a7a4918f62e9c806deebb6535a Mon Sep 17 00:00:00 2001
 From: Phil Auld <pauld@redhat.com>
 Date: Tue, 19 Mar 2019 09:00:05 -0400
 Subject: [PATCH] sched/fair: Limit sched_cfs_period_timer() loop to avoid hard
@@ -43,6 +43,7 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: https://lkml.kernel.org/r/20190319130005.25492-1-pauld@redhat.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
 index f505d9afa87b..eca8e5a56129 100644

@@ -1,4 +1,4 @@
-From 06003531502d06bc89d32528f6ec96bf978790f9 Mon Sep 17 00:00:00 2001
+From 50109439eedf5565411397daddd90926e61d1b8a Mon Sep 17 00:00:00 2001
 From: Jean-Francois Dagenais <jeff.dagenais@gmail.com>
 Date: Wed, 6 Mar 2019 15:56:06 -0500
 Subject: [PATCH] iio: dac: mcp4725: add missing powerdown bits in store eeprom
@@ -20,12 +20,13 @@ Signed-off-by: Jean-Francois Dagenais <jeff.dagenais@gmail.com>
 Acked-by: Peter Meerwald-Stadler <pmeerw@pmeerw.net>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/dac/mcp4725.c b/drivers/iio/dac/mcp4725.c
-index 6d71fd905e29..c701a45469f6 100644
+index 8b5aad4c32d9..30dc2775cbfb 100644
 --- a/drivers/iio/dac/mcp4725.c
 +++ b/drivers/iio/dac/mcp4725.c
-@@ -92,6 +92,7 @@ static ssize_t mcp4725_store_eeprom(struct device *dev,
+@@ -98,6 +98,7 @@ static ssize_t mcp4725_store_eeprom(struct device *dev,
  
  	inoutbuf[0] = 0x60; /* write EEPROM */
  	inoutbuf[0] |= data->ref_mode << 3;

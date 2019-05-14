@@ -1,4 +1,4 @@
-From 5479b2757f26fe9908fc341d105b2097fe820b6f Mon Sep 17 00:00:00 2001
+From 85862aed59f14cba68ae306fe9f28449d66ef8c6 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Wed, 13 Feb 2019 09:04:07 -0800
 Subject: [PATCH] nfit/ars: Allow root to busy-poll the ARS state machine
@@ -17,12 +17,13 @@ Cc: <stable@vger.kernel.org>
 Reported-by: Erwin Tsaur <erwin.tsaur@oracle.com>
 Reviewed-by: Toshi Kani <toshi.kani@hpe.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
-index 90312892093e..629cf91649d2 100644
+index bb62571e3117..96ec3a11d395 100644
 --- a/drivers/acpi/nfit/core.c
 +++ b/drivers/acpi/nfit/core.c
-@@ -1333,6 +1333,13 @@ static ssize_t scrub_show(struct device *dev,
+@@ -1314,6 +1314,13 @@ static ssize_t scrub_show(struct device *dev,
  	busy = test_bit(ARS_BUSY, &acpi_desc->scrub_flags)
  		&& !test_bit(ARS_CANCEL, &acpi_desc->scrub_flags);
  	rc = sprintf(buf, "%d%s", acpi_desc->scrub_count, busy ? "+\n" : "\n");
@@ -36,7 +37,7 @@ index 90312892093e..629cf91649d2 100644
  	mutex_unlock(&acpi_desc->init_mutex);
  	device_unlock(dev);
  	return rc;
-@@ -3187,6 +3194,7 @@ static void acpi_nfit_scrub(struct work_struct *work)
+@@ -3065,6 +3072,7 @@ static void acpi_nfit_scrub(struct work_struct *work)
  	else
  		notify_ars_done(acpi_desc);
  	memset(acpi_desc->ars_status, 0, acpi_desc->max_ars);
@@ -45,10 +46,10 @@ index 90312892093e..629cf91649d2 100644
  }
  
 diff --git a/drivers/acpi/nfit/nfit.h b/drivers/acpi/nfit/nfit.h
-index 897ce10192a0..d14bad687fb8 100644
+index 94710e579598..b5fd3522abc7 100644
 --- a/drivers/acpi/nfit/nfit.h
 +++ b/drivers/acpi/nfit/nfit.h
-@@ -213,6 +213,7 @@ struct nfit_mem {
+@@ -184,6 +184,7 @@ struct nfit_mem {
  enum scrub_flags {
  	ARS_BUSY,
  	ARS_CANCEL,

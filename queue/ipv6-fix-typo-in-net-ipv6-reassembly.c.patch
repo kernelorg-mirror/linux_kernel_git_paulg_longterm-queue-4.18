@@ -1,4 +1,4 @@
-From 7f334a7e1ae113212e39aafba51352ea9ab8c9f9 Mon Sep 17 00:00:00 2001
+From 7397ba189b3347d977553cb0d067a660d739365d Mon Sep 17 00:00:00 2001
 From: Su Yanjun <suyj.fnst@cn.fujitsu.com>
 Date: Sat, 29 Dec 2018 14:07:55 -0500
 Subject: [PATCH] ipv6: fix typo in net/ipv6/reassembly.c
@@ -7,9 +7,10 @@ commit 7f334a7e1ae113212e39aafba51352ea9ab8c9f9 upstream.
 
 Signed-off-by: Su Yanjun <suyj.fnst@cn.fujitsu.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
-index a5bb59ee50ac..36a3d8dc61f5 100644
+index dc51fbdf0a10..10e3f6cfc7d3 100644
 --- a/net/ipv6/reassembly.c
 +++ b/net/ipv6/reassembly.c
 @@ -210,7 +210,7 @@ static int ip6_frag_queue(struct frag_queue *fq, struct sk_buff *skb,

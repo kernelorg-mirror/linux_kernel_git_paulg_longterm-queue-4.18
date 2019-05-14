@@ -1,4 +1,4 @@
-From 3f4adbb7c2262c8a2a1f59ad3a118a089c9f9c1c Mon Sep 17 00:00:00 2001
+From 62b5143f9da0781b317af5beb3113a14d547dab3 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Wed, 13 Feb 2019 09:57:22 -0800
 Subject: [PATCH] nfit/ars: Introduce scrub_flags
@@ -12,6 +12,7 @@ to be atomically updated outside of ->init_mutex.
 
 Reviewed-by: Toshi Kani <toshi.kani@hpe.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
 index 810fbc96fd18..bb62571e3117 100644

@@ -1,4 +1,4 @@
-From 869f8a69bb3a4aec4eb914a330d4ba53a9eed495 Mon Sep 17 00:00:00 2001
+From 458070e95a689177a9ab4ed7a9a10baa40aa62e2 Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Thu, 15 Nov 2018 15:53:42 +0200
 Subject: [PATCH] mmc: sdhci: Rename SDHCI_ACMD12_ERR and SDHCI_INT_ACMD12ERR
@@ -11,12 +11,13 @@ SDHCI_AUTO_CMD_STATUS and SDHCI_INT_AUTO_CMD_ERR respectively.
 
 Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-esdhc-imx.c b/drivers/mmc/host/sdhci-esdhc-imx.c
-index f44e49014a44..3f62dae0afa5 100644
+index 9006d3cc2d03..3afe53c7d8f2 100644
 --- a/drivers/mmc/host/sdhci-esdhc-imx.c
 +++ b/drivers/mmc/host/sdhci-esdhc-imx.c
-@@ -429,7 +429,7 @@ static u16 esdhc_readw_le(struct sdhci_host *host, int reg)
+@@ -432,7 +432,7 @@ static u16 esdhc_readw_le(struct sdhci_host *host, int reg)
  				val = readl(host->ioaddr + ESDHC_MIX_CTRL);
  			else if (imx_data->socdata->flags & ESDHC_FLAG_STD_TUNING)
  				/* the std tuning bits is in ACMD12_ERR for imx6sl */
@@ -25,7 +26,7 @@ index f44e49014a44..3f62dae0afa5 100644
  		}
  
  		if (val & ESDHC_MIX_CTRL_EXE_TUNE)
-@@ -494,7 +494,7 @@ static void esdhc_writew_le(struct sdhci_host *host, u16 val, int reg)
+@@ -497,7 +497,7 @@ static void esdhc_writew_le(struct sdhci_host *host, u16 val, int reg)
  			}
  			writel(new_val , host->ioaddr + ESDHC_MIX_CTRL);
  		} else if (imx_data->socdata->flags & ESDHC_FLAG_STD_TUNING) {
@@ -34,7 +35,7 @@ index f44e49014a44..3f62dae0afa5 100644
  			u32 m = readl(host->ioaddr + ESDHC_MIX_CTRL);
  			if (val & SDHCI_CTRL_TUNED_CLK) {
  				v |= ESDHC_MIX_CTRL_SMPCLK_SEL;
-@@ -512,7 +512,7 @@ static void esdhc_writew_le(struct sdhci_host *host, u16 val, int reg)
+@@ -515,7 +515,7 @@ static void esdhc_writew_le(struct sdhci_host *host, u16 val, int reg)
  				v &= ~ESDHC_MIX_CTRL_EXE_TUNE;
  			}
  
@@ -43,7 +44,7 @@ index f44e49014a44..3f62dae0afa5 100644
  			writel(m, host->ioaddr + ESDHC_MIX_CTRL);
  		}
  		return;
-@@ -957,9 +957,9 @@ static void esdhc_reset_tuning(struct sdhci_host *host)
+@@ -960,9 +960,9 @@ static void esdhc_reset_tuning(struct sdhci_host *host)
  			writel(ctrl, host->ioaddr + ESDHC_MIX_CTRL);
  			writel(0, host->ioaddr + ESDHC_TUNE_CTRL_STATUS);
  		} else if (imx_data->socdata->flags & ESDHC_FLAG_STD_TUNING) {
@@ -55,7 +56,7 @@ index f44e49014a44..3f62dae0afa5 100644
  		}
  	}
  }
-@@ -1317,7 +1317,7 @@ static int sdhci_esdhc_imx_probe(struct platform_device *pdev)
+@@ -1326,7 +1326,7 @@ static int sdhci_esdhc_imx_probe(struct platform_device *pdev)
  
  		/* clear tuning bits in case ROM has set it already */
  		writel(0x0, host->ioaddr + ESDHC_MIX_CTRL);
@@ -65,7 +66,7 @@ index f44e49014a44..3f62dae0afa5 100644
  	}
  
 diff --git a/drivers/mmc/host/sdhci.c b/drivers/mmc/host/sdhci.c
-index 2409b1fa0eb4..1b83bf6f7515 100644
+index 8049e2f4401e..aaf6c71882be 100644
 --- a/drivers/mmc/host/sdhci.c
 +++ b/drivers/mmc/host/sdhci.c
 @@ -82,8 +82,8 @@ void sdhci_dumpregs(struct sdhci_host *host)
@@ -80,10 +81,10 @@ index 2409b1fa0eb4..1b83bf6f7515 100644
  	SDHCI_DUMP("Caps:      0x%08x | Caps_1:   0x%08x\n",
  		   sdhci_readl(host, SDHCI_CAPABILITIES),
 diff --git a/drivers/mmc/host/sdhci.h b/drivers/mmc/host/sdhci.h
-index b001cf4d3d7e..dee0656cb64c 100644
+index 23966f887da6..bda294cb2a68 100644
 --- a/drivers/mmc/host/sdhci.h
 +++ b/drivers/mmc/host/sdhci.h
-@@ -146,7 +146,7 @@
+@@ -144,7 +144,7 @@
  #define  SDHCI_INT_DATA_CRC	0x00200000
  #define  SDHCI_INT_DATA_END_BIT	0x00400000
  #define  SDHCI_INT_BUS_POWER	0x00800000
@@ -92,7 +93,7 @@ index b001cf4d3d7e..dee0656cb64c 100644
  #define  SDHCI_INT_ADMA_ERROR	0x02000000
  
  #define  SDHCI_INT_NORMAL_MASK	0x00007FFF
-@@ -168,7 +168,7 @@
+@@ -166,7 +166,7 @@
  
  #define SDHCI_CQE_INT_MASK (SDHCI_CQE_INT_ERR_MASK | SDHCI_INT_CQE)
  

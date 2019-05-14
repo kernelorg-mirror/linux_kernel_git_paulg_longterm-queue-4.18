@@ -1,4 +1,4 @@
-From fabe38ab6b2bd9418350284c63825f13b8a6abba Mon Sep 17 00:00:00 2001
+From 931dc2f383c483c3393ebd98a0fe9780256f8646 Mon Sep 17 00:00:00 2001
 From: Masami Hiramatsu <mhiramat@kernel.org>
 Date: Sun, 24 Feb 2019 01:50:20 +0900
 Subject: [PATCH] kprobes: Mark ftrace mcount handler functions nokprobe
@@ -21,9 +21,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: stable@vger.kernel.org
 Link: http://lkml.kernel.org/r/155094062044.6137.6419622920568680640.stgit@devbox
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-index 26c8ca9bd06b..b920358dd8f7 100644
+index 0165058aa574..70a35856e785 100644
 --- a/kernel/trace/ftrace.c
 +++ b/kernel/trace/ftrace.c
 @@ -33,6 +33,7 @@
@@ -34,7 +35,7 @@ index 26c8ca9bd06b..b920358dd8f7 100644
  
  #include <trace/events/sched.h>
  
-@@ -6246,7 +6247,7 @@ void ftrace_reset_array_ops(struct trace_array *tr)
+@@ -6278,7 +6279,7 @@ void ftrace_reset_array_ops(struct trace_array *tr)
  	tr->ops->func = ftrace_stub;
  }
  
@@ -43,7 +44,7 @@ index 26c8ca9bd06b..b920358dd8f7 100644
  __ftrace_ops_list_func(unsigned long ip, unsigned long parent_ip,
  		       struct ftrace_ops *ignored, struct pt_regs *regs)
  {
-@@ -6306,11 +6307,13 @@ static void ftrace_ops_list_func(unsigned long ip, unsigned long parent_ip,
+@@ -6338,11 +6339,13 @@ static void ftrace_ops_list_func(unsigned long ip, unsigned long parent_ip,
  {
  	__ftrace_ops_list_func(ip, parent_ip, NULL, regs);
  }
@@ -57,7 +58,7 @@ index 26c8ca9bd06b..b920358dd8f7 100644
  #endif
  
  /*
-@@ -6337,6 +6340,7 @@ static void ftrace_ops_assist_func(unsigned long ip, unsigned long parent_ip,
+@@ -6369,6 +6372,7 @@ static void ftrace_ops_assist_func(unsigned long ip, unsigned long parent_ip,
  	preempt_enable_notrace();
  	trace_clear_recursion(bit);
  }

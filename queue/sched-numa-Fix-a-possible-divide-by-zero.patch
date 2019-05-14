@@ -1,4 +1,4 @@
-From a860fa7b96e1a1c974556327aa1aee852d434c21 Mon Sep 17 00:00:00 2001
+From 79821415565e2f72e1480a85eb0ac986b2f94da3 Mon Sep 17 00:00:00 2001
 From: Xie XiuQi <xiexiuqi@huawei.com>
 Date: Sat, 20 Apr 2019 16:34:16 +0800
 Subject: [PATCH] sched/numa: Fix a possible divide-by-zero
@@ -30,12 +30,13 @@ Cc: cj.chengjian@huawei.com
 Cc: <stable@vger.kernel.org>
 Link: http://lkml.kernel.org/r/20190425080016.GX11158@hirez.programming.kicks-ass.net
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index a4d9e14bf138..35f3ea375084 100644
+index eca8e5a56129..198458b7f3ed 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -2007,6 +2007,10 @@ static u64 numa_get_avg_runtime(struct task_struct *p, u64 *period)
+@@ -2044,6 +2044,10 @@ static u64 numa_get_avg_runtime(struct task_struct *p, u64 *period)
  	if (p->last_task_numa_placement) {
  		delta = runtime - p->last_sum_exec_runtime;
  		*period = now - p->last_task_numa_placement;

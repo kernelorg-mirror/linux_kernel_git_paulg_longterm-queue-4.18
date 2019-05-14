@@ -1,4 +1,4 @@
-From d1841533e54876f152a30ac398a34f47ad6590b1 Mon Sep 17 00:00:00 2001
+From 18f245b053c9aa031d2bc06648a1cefe1dfc0b3b Mon Sep 17 00:00:00 2001
 From: Hoang Le <hoang.h.le@dektech.com.au>
 Date: Tue, 9 Apr 2019 14:59:24 +0700
 Subject: [PATCH] tipc: missing entries in name table of publications
@@ -22,12 +22,13 @@ the first service as initial 'type' zero.
 Acked-by: Jon Maloy <jon.maloy@ericsson.com>
 Signed-off-by: Hoang Le <hoang.h.le@dektech.com.au>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/name_table.c b/net/tipc/name_table.c
-index bff241f03525..89993afe0fbd 100644
+index ff968c7afef6..cb93f9753f66 100644
 --- a/net/tipc/name_table.c
 +++ b/net/tipc/name_table.c
-@@ -909,7 +909,8 @@ static int tipc_nl_service_list(struct net *net, struct tipc_nl_msg *msg,
+@@ -908,7 +908,8 @@ static int tipc_nl_service_list(struct net *net, struct tipc_nl_msg *msg,
  	for (; i < TIPC_NAMETBL_SIZE; i++) {
  		head = &tn->nametbl->services[i];
  

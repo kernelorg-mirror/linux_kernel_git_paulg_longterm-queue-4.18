@@ -1,4 +1,4 @@
-From 5603c9564da8a8830d86a427732810d89fc2c3a1 Mon Sep 17 00:00:00 2001
+From 965537f1c0e9700c2338e02b4bce46f31ca5452c Mon Sep 17 00:00:00 2001
 From: Ronnie Sahlberg <lsahlber@redhat.com>
 Date: Tue, 23 Apr 2019 16:39:45 +1000
 Subject: [PATCH] cifs: fix memory leak in SMB2_read
@@ -13,6 +13,7 @@ Cc: Stable <stable@vger.kernel.org>
 Signed-off-by: Ronnie Sahlberg <lsahlber@redhat.com>
 Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2pdu.c b/fs/cifs/smb2pdu.c
 index 084ec2ab055e..3984ce64c815 100644

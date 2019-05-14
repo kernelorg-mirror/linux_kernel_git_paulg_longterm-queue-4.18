@@ -1,4 +1,4 @@
-From 2475f59c618ea58e9f72ae5ded2db392ee47810d Mon Sep 17 00:00:00 2001
+From 6188900161ffea4b83f8dfc72adde11fedb6a7e9 Mon Sep 17 00:00:00 2001
 From: Peter Oskolkov <posk@google.com>
 Date: Fri, 21 Sep 2018 11:17:15 -0700
 Subject: [PATCH] ipv6: discard IP frag queue on more errors
@@ -10,9 +10,10 @@ commit 0ff89efb5246 ("ip: fail fast on IP defrag errors").
 
 Signed-off-by: Peter Oskolkov <posk@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
-index f1b1ff30fe5b..536c1d172cba 100644
+index 7c943392c128..3fb3a517e826 100644
 --- a/net/ipv6/reassembly.c
 +++ b/net/ipv6/reassembly.c
 @@ -145,7 +145,7 @@ static int ip6_frag_queue(struct frag_queue *fq, struct sk_buff *skb,
@@ -49,7 +50,7 @@ index f1b1ff30fe5b..536c1d172cba 100644
  
  	/* Find out which fragments are in front and at the back of us
  	 * in the chain of fragments so far.  We must know where to put
-@@ -418,6 +418,7 @@ static int ip6_frag_reasm(struct frag_queue *fq, struct sk_buff *prev,
+@@ -425,6 +425,7 @@ static int ip6_frag_reasm(struct frag_queue *fq, struct sk_buff *prev,
  	rcu_read_lock();
  	__IP6_INC_STATS(net, __in6_dev_get(dev), IPSTATS_MIB_REASMFAILS);
  	rcu_read_unlock();

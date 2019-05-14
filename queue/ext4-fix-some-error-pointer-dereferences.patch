@@ -1,4 +1,4 @@
-From 7159a986b4202343f6cca3bb8079ecace5816fd6 Mon Sep 17 00:00:00 2001
+From dcbad89c9333693e470737c5fd18a4f100fb4900 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Thu, 21 Feb 2019 11:17:34 -0500
 Subject: [PATCH] ext4: fix some error pointer dereferences
@@ -11,9 +11,10 @@ Fixes: fb265c9cb49e ("ext4: add ext4_sb_bread() to disambiguate ENOMEM cases")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-index 86ed9c686249..dc82e7757f67 100644
+index c0ba5206cd9d..006c277dc22e 100644
 --- a/fs/ext4/xattr.c
 +++ b/fs/ext4/xattr.c
 @@ -829,6 +829,7 @@ int ext4_get_inode_usage(struct inode *inode, qsize_t *usage)
@@ -24,7 +25,7 @@ index 86ed9c686249..dc82e7757f67 100644
  			goto out;
  		}
  
-@@ -2903,6 +2904,7 @@ int ext4_xattr_delete_inode(handle_t *handle, struct inode *inode,
+@@ -2907,6 +2908,7 @@ int ext4_xattr_delete_inode(handle_t *handle, struct inode *inode,
  			if (error == -EIO)
  				EXT4_ERROR_INODE(inode, "block %llu read error",
  						 EXT4_I(inode)->i_file_acl);
@@ -32,7 +33,7 @@ index 86ed9c686249..dc82e7757f67 100644
  			goto cleanup;
  		}
  		error = ext4_xattr_check_block(inode, bh);
-@@ -3059,6 +3061,7 @@ ext4_xattr_block_cache_find(struct inode *inode,
+@@ -3063,6 +3065,7 @@ ext4_xattr_block_cache_find(struct inode *inode,
  		if (IS_ERR(bh)) {
  			if (PTR_ERR(bh) == -ENOMEM)
  				return NULL;

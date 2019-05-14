@@ -1,4 +1,4 @@
-From 1de7edbb59c8f1b46071f66c5c97b8a59569eb51 Mon Sep 17 00:00:00 2001
+From bd521adb5b4c3202c532f29cea35008ff48163e6 Mon Sep 17 00:00:00 2001
 From: Andi Kleen <ak@linux.intel.com>
 Date: Fri, 29 Mar 2019 17:47:43 -0700
 Subject: [PATCH] x86/cpu/bugs: Use __initconst for 'const' init data
@@ -15,12 +15,13 @@ Signed-off-by: Andi Kleen <ak@linux.intel.com>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20190330004743.29541-9-andi@firstfloor.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 2da82eff0eb4..b91b3bfa5cfb 100644
+index eec398805101..469feb2de816 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
-@@ -275,7 +275,7 @@ static const struct {
+@@ -272,7 +272,7 @@ static const struct {
  	const char			*option;
  	enum spectre_v2_user_cmd	cmd;
  	bool				secure;
@@ -29,7 +30,7 @@ index 2da82eff0eb4..b91b3bfa5cfb 100644
  	{ "auto",		SPECTRE_V2_USER_CMD_AUTO,		false },
  	{ "off",		SPECTRE_V2_USER_CMD_NONE,		false },
  	{ "on",			SPECTRE_V2_USER_CMD_FORCE,		true  },
-@@ -419,7 +419,7 @@ static const struct {
+@@ -407,7 +407,7 @@ static const struct {
  	const char *option;
  	enum spectre_v2_mitigation_cmd cmd;
  	bool secure;
@@ -38,7 +39,7 @@ index 2da82eff0eb4..b91b3bfa5cfb 100644
  	{ "off",		SPECTRE_V2_CMD_NONE,		  false },
  	{ "on",			SPECTRE_V2_CMD_FORCE,		  true  },
  	{ "retpoline",		SPECTRE_V2_CMD_RETPOLINE,	  false },
-@@ -658,7 +658,7 @@ static const char * const ssb_strings[] = {
+@@ -643,7 +643,7 @@ static const char * const ssb_strings[] = {
  static const struct {
  	const char *option;
  	enum ssb_mitigation_cmd cmd;

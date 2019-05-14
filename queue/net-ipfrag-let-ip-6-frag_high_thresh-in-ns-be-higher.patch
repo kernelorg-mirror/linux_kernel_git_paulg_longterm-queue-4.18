@@ -1,4 +1,4 @@
-From 83619623929815a76fa7af49309d2cdfcf024fd3 Mon Sep 17 00:00:00 2001
+From 62729c71cd1148d52eb1993582eee43f27aa9f67 Mon Sep 17 00:00:00 2001
 From: Peter Oskolkov <posk@google.com>
 Date: Fri, 21 Sep 2018 11:17:16 -0700
 Subject: [PATCH] net/ipfrag: let ip[6]frag_high_thresh in ns be higher than in
@@ -54,12 +54,13 @@ The old behavior:
 
 Signed-off-by: Peter Oskolkov <posk@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ieee802154/6lowpan/reassembly.c b/net/ieee802154/6lowpan/reassembly.c
-index 09ffbf5ce8fa..d14226ecfde4 100644
+index ec7a5da56129..5d8e2434bd68 100644
 --- a/net/ieee802154/6lowpan/reassembly.c
 +++ b/net/ieee802154/6lowpan/reassembly.c
-@@ -463,7 +463,6 @@ static int __net_init lowpan_frags_ns_sysctl_register(struct net *net)
+@@ -468,7 +468,6 @@ static int __net_init lowpan_frags_ns_sysctl_register(struct net *net)
  
  		table[0].data = &ieee802154_lowpan->frags.high_thresh;
  		table[0].extra1 = &ieee802154_lowpan->frags.low_thresh;
@@ -68,10 +69,10 @@ index 09ffbf5ce8fa..d14226ecfde4 100644
  		table[1].extra2 = &ieee802154_lowpan->frags.high_thresh;
  		table[2].data = &ieee802154_lowpan->frags.timeout;
 diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index 13f4d189e12b..9b0158fa431f 100644
+index 4ac079a2f0b6..a8cc4b0b0601 100644
 --- a/net/ipv4/ip_fragment.c
 +++ b/net/ipv4/ip_fragment.c
-@@ -822,7 +822,6 @@ static int __net_init ip4_frags_ns_ctl_register(struct net *net)
+@@ -834,7 +834,6 @@ static int __net_init ip4_frags_ns_ctl_register(struct net *net)
  
  		table[0].data = &net->ipv4.frags.high_thresh;
  		table[0].extra1 = &net->ipv4.frags.low_thresh;
@@ -80,10 +81,10 @@ index 13f4d189e12b..9b0158fa431f 100644
  		table[1].extra2 = &net->ipv4.frags.high_thresh;
  		table[2].data = &net->ipv4.frags.timeout;
 diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
-index 536c1d172cba..5c3c92713096 100644
+index 3fb3a517e826..dc51fbdf0a10 100644
 --- a/net/ipv6/reassembly.c
 +++ b/net/ipv6/reassembly.c
-@@ -554,7 +554,6 @@ static int __net_init ip6_frags_ns_sysctl_register(struct net *net)
+@@ -561,7 +561,6 @@ static int __net_init ip6_frags_ns_sysctl_register(struct net *net)
  
  		table[0].data = &net->ipv6.frags.high_thresh;
  		table[0].extra1 = &net->ipv6.frags.low_thresh;

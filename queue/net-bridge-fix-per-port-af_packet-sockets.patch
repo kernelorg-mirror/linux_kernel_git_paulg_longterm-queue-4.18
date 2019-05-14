@@ -1,4 +1,4 @@
-From 3b2e2904deb314cc77a2192f506f2fd44e3d10d0 Mon Sep 17 00:00:00 2001
+From 05703273f68259ce86a5f773e88f5dcc559c613d Mon Sep 17 00:00:00 2001
 From: Nikolay Aleksandrov <nikolay@cumulusnetworks.com>
 Date: Thu, 11 Apr 2019 13:56:39 +0300
 Subject: [PATCH] net: bridge: fix per-port af_packet sockets
@@ -27,12 +27,13 @@ the return value from nf_hook().
 Fixes: 8626c56c8279 ("bridge: fix potential use-after-free when hook returns QUEUE or STOLEN verdict")
 Signed-off-by: Nikolay Aleksandrov <nikolay@cumulusnetworks.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
-index 5ea7e56119c1..ba303ee99b9b 100644
+index 72074276c088..fed0ff446abb 100644
 --- a/net/bridge/br_input.c
 +++ b/net/bridge/br_input.c
-@@ -197,13 +197,10 @@ static void __br_handle_local_finish(struct sk_buff *skb)
+@@ -195,13 +195,10 @@ static void __br_handle_local_finish(struct sk_buff *skb)
  /* note: already called with rcu_read_lock */
  static int br_handle_local_finish(struct net *net, struct sock *sk, struct sk_buff *skb)
  {
@@ -48,7 +49,7 @@ index 5ea7e56119c1..ba303ee99b9b 100644
  }
  
  /*
-@@ -280,10 +277,18 @@ rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
+@@ -278,10 +275,18 @@ rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
  				goto forward;
  		}
  

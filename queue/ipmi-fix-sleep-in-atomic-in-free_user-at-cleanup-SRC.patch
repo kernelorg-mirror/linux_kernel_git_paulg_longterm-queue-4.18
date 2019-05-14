@@ -1,4 +1,4 @@
-From 7b229433a1f4b8adab5ea43bbb72a2968e4c920a Mon Sep 17 00:00:00 2001
+From 4d1b1b3b9262986b11415adf6dc697683be3c13b Mon Sep 17 00:00:00 2001
 From: Corey Minyard <cminyard@mvista.com>
 Date: Wed, 3 Apr 2019 15:58:16 -0500
 Subject: [PATCH] ipmi: fix sleep-in-atomic in free_user at cleanup SRCU
@@ -44,6 +44,7 @@ Reported-by: Konstantin Khlebnikov <khlebnikov@yandex-team.ru>
 Signed-off-by: Corey Minyard <cminyard@mvista.com>
 Cc: stable@vger.kernel.org # 5.0
 Cc: Yang Yingliang <yangyingliang@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/ipmi/ipmi_msghandler.c b/drivers/char/ipmi/ipmi_msghandler.c
 index 8eca4b0dcac0..de08256983e5 100644

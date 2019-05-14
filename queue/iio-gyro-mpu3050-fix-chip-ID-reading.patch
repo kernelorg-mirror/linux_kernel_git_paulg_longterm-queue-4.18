@@ -1,4 +1,4 @@
-From 409a51e0a4a5f908763191fae2c29008632eb712 Mon Sep 17 00:00:00 2001
+From b447bb1560b56f36e48fea8ec6af38afe46f87a1 Mon Sep 17 00:00:00 2001
 From: Sergey Larin <cerg2010cerg2010@mail.ru>
 Date: Sat, 2 Mar 2019 19:54:55 +0300
 Subject: [PATCH] iio: gyro: mpu3050: fix chip ID reading
@@ -15,6 +15,7 @@ Signed-off-by: Sergey Larin <cerg2010cerg2010@mail.ru>
 Reviewed-by: Linus Walleij <linus.walleij@linaro.org>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/gyro/mpu3050-core.c b/drivers/iio/gyro/mpu3050-core.c
 index 77fac81a3adc..5ddebede31a6 100644

@@ -1,4 +1,4 @@
-From 2ac695d1d602ce00b12170242f58c3d3a8e36d04 Mon Sep 17 00:00:00 2001
+From a03113ae239b44df3af191ed1779388bab45f9cc Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Sun, 31 Mar 2019 22:50:10 +0800
 Subject: [PATCH] tipc: handle the err returned from cmd header function
@@ -48,12 +48,13 @@ function in tipc_nl_compat_dumpit().
 Reported-by: syzbot+3ce8520484b0d4e260a5@syzkaller.appspotmail.com
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/netlink_compat.c b/net/tipc/netlink_compat.c
-index 0bfd03d67fdd..340a6e7c43a7 100644
+index b3f3aa0f3ee9..3aadbdbf3059 100644
 --- a/net/tipc/netlink_compat.c
 +++ b/net/tipc/netlink_compat.c
-@@ -267,8 +267,14 @@ static int tipc_nl_compat_dumpit(struct tipc_nl_compat_cmd_dump *cmd,
+@@ -264,8 +264,14 @@ static int tipc_nl_compat_dumpit(struct tipc_nl_compat_cmd_dump *cmd,
  	if (msg->rep_type)
  		tipc_tlv_init(msg->rep, msg->rep_type);
  

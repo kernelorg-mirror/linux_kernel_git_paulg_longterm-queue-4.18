@@ -1,4 +1,4 @@
-From ace965696da2611af759f0284e26342b7b6cec89 Mon Sep 17 00:00:00 2001
+From 568cb499ead3dbc7b658a92e8283eca9e227b1a1 Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Mon, 1 Apr 2019 13:25:10 +0200
 Subject: [PATCH] serial: sh-sci: Fix HSCIF RX sampling point calculation
@@ -23,12 +23,13 @@ Reviewed-by: Mukesh Ojha <mojha@codeaurora.org>
 Cc: stable <stable@vger.kernel.org>
 Reviewed-by: Ulrich Hecht <uli+renesas@fpond.eu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
-index 2d1c626312cd..55ef6e577f46 100644
+index 672fbe222273..60a2c4211276 100644
 --- a/drivers/tty/serial/sh-sci.c
 +++ b/drivers/tty/serial/sh-sci.c
-@@ -2512,7 +2512,9 @@ static void sci_set_termios(struct uart_port *port, struct ktermios *termios,
+@@ -2426,7 +2426,9 @@ static void sci_set_termios(struct uart_port *port, struct ktermios *termios,
  			 * center of the last stop bit in sampling clocks.
  			 */
  			int last_stop = bits * 2 - 1;

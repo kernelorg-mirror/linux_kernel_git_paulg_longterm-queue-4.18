@@ -1,4 +1,4 @@
-From b98749cac4a695f084a5ff076f4510b23e353ecd Mon Sep 17 00:00:00 2001
+From e0fcc8f22e7d36e669f669be46c1d3ddff967b49 Mon Sep 17 00:00:00 2001
 From: Aurelien Aptel <aaptel@suse.com>
 Date: Fri, 29 Mar 2019 10:49:12 +0100
 Subject: [PATCH] CIFS: keep FileInfo handle live during oplock break
@@ -29,12 +29,13 @@ Signed-off-by: Aurelien Aptel <aaptel@suse.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
 CC: Stable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/cifsglob.h b/fs/cifs/cifsglob.h
-index 5b18d4585740..585ad3207cb1 100644
+index 4b45d3ef3f9d..604c60be3bea 100644
 --- a/fs/cifs/cifsglob.h
 +++ b/fs/cifs/cifsglob.h
-@@ -1333,6 +1333,7 @@ cifsFileInfo_get_locked(struct cifsFileInfo *cifs_file)
+@@ -1266,6 +1266,7 @@ cifsFileInfo_get_locked(struct cifsFileInfo *cifs_file)
  }
  
  struct cifsFileInfo *cifsFileInfo_get(struct cifsFileInfo *cifs_file);
@@ -42,7 +43,7 @@ index 5b18d4585740..585ad3207cb1 100644
  void cifsFileInfo_put(struct cifsFileInfo *cifs_file);
  
  #define CIFS_CACHE_READ_FLG	1
-@@ -1855,6 +1856,7 @@ GLOBAL_EXTERN spinlock_t gidsidlock;
+@@ -1772,6 +1773,7 @@ GLOBAL_EXTERN spinlock_t gidsidlock;
  #endif /* CONFIG_CIFS_ACL */
  
  void cifs_oplock_break(struct work_struct *work);
@@ -51,10 +52,10 @@ index 5b18d4585740..585ad3207cb1 100644
  extern const struct slow_work_ops cifs_oplock_break_ops;
  extern struct workqueue_struct *cifsiod_wq;
 diff --git a/fs/cifs/file.c b/fs/cifs/file.c
-index 89006e044973..9c0ccc06d172 100644
+index d847132ab027..d6b45682833b 100644
 --- a/fs/cifs/file.c
 +++ b/fs/cifs/file.c
-@@ -360,12 +360,30 @@ cifsFileInfo_get(struct cifsFileInfo *cifs_file)
+@@ -358,12 +358,30 @@ cifsFileInfo_get(struct cifsFileInfo *cifs_file)
  	return cifs_file;
  }
  
@@ -89,7 +90,7 @@ index 89006e044973..9c0ccc06d172 100644
  {
  	struct inode *inode = d_inode(cifs_file->dentry);
  	struct cifs_tcon *tcon = tlink_tcon(cifs_file->tlink);
-@@ -414,7 +432,8 @@ void cifsFileInfo_put(struct cifsFileInfo *cifs_file)
+@@ -411,7 +429,8 @@ void cifsFileInfo_put(struct cifsFileInfo *cifs_file)
  
  	spin_unlock(&tcon->open_file_lock);
  
@@ -99,7 +100,7 @@ index 89006e044973..9c0ccc06d172 100644
  
  	if (!tcon->need_reconnect && !cifs_file->invalidHandle) {
  		struct TCP_Server_Info *server = tcon->ses->server;
-@@ -4603,6 +4622,7 @@ void cifs_oplock_break(struct work_struct *work)
+@@ -4170,6 +4189,7 @@ void cifs_oplock_break(struct work_struct *work)
  							     cinode);
  		cifs_dbg(FYI, "Oplock release rc = %d\n", rc);
  	}
@@ -108,10 +109,10 @@ index 89006e044973..9c0ccc06d172 100644
  }
  
 diff --git a/fs/cifs/misc.c b/fs/cifs/misc.c
-index bee203055b30..1e1626a2cfc3 100644
+index 6737f54d9a34..85fdb9b8065b 100644
 --- a/fs/cifs/misc.c
 +++ b/fs/cifs/misc.c
-@@ -501,8 +501,7 @@ is_valid_oplock_break(char *buffer, struct TCP_Server_Info *srv)
+@@ -492,8 +492,7 @@ is_valid_oplock_break(char *buffer, struct TCP_Server_Info *srv)
  					   CIFS_INODE_DOWNGRADE_OPLOCK_TO_L2,
  					   &pCifsInode->flags);
  
@@ -121,7 +122,7 @@ index bee203055b30..1e1626a2cfc3 100644
  				netfile->oplock_break_cancelled = false;
  
  				spin_unlock(&tcon->open_file_lock);
-@@ -607,6 +606,28 @@ void cifs_put_writer(struct cifsInodeInfo *cinode)
+@@ -590,6 +589,28 @@ void cifs_put_writer(struct cifsInodeInfo *cinode)
  	spin_unlock(&cinode->writers_lock);
  }
  
@@ -151,10 +152,10 @@ index bee203055b30..1e1626a2cfc3 100644
  {
  	clear_bit(CIFS_INODE_PENDING_OPLOCK_BREAK, &cinode->flags);
 diff --git a/fs/cifs/smb2misc.c b/fs/cifs/smb2misc.c
-index 0e3570e40ff8..e311f58dc1c8 100644
+index a2658954d0c8..4e92ba730244 100644
 --- a/fs/cifs/smb2misc.c
 +++ b/fs/cifs/smb2misc.c
-@@ -555,7 +555,7 @@ smb2_tcon_has_lease(struct cifs_tcon *tcon, struct smb2_lease_break *rsp,
+@@ -556,7 +556,7 @@ smb2_tcon_has_lease(struct cifs_tcon *tcon, struct smb2_lease_break *rsp,
  			clear_bit(CIFS_INODE_DOWNGRADE_OPLOCK_TO_L2,
  				  &cinode->flags);
  
@@ -163,7 +164,7 @@ index 0e3570e40ff8..e311f58dc1c8 100644
  		kfree(lw);
  		return true;
  	}
-@@ -712,8 +712,8 @@ smb2_is_valid_oplock_break(char *buffer, struct TCP_Server_Info *server)
+@@ -720,8 +720,8 @@ smb2_is_valid_oplock_break(char *buffer, struct TCP_Server_Info *server)
  					   CIFS_INODE_DOWNGRADE_OPLOCK_TO_L2,
  					   &cinode->flags);
  				spin_unlock(&cfile->file_info_lock);

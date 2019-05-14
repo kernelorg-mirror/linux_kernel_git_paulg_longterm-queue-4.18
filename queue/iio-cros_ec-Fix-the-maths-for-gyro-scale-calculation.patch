@@ -1,4 +1,4 @@
-From 3d02d7082e5823598090530c3988a35f69689943 Mon Sep 17 00:00:00 2001
+From 147a72d939016822f4ec4f0bd18d09c80c33ecb4 Mon Sep 17 00:00:00 2001
 From: Gwendal Grignou <gwendal@chromium.org>
 Date: Wed, 13 Mar 2019 12:40:02 +0100
 Subject: [PATCH] iio: cros_ec: Fix the maths for gyro scale calculation
@@ -33,6 +33,7 @@ Signed-off-by: Gwendal Grignou <gwendal@chromium.org>
 Signed-off-by: Enric Balletbo i Serra <enric.balletbo@collabora.com>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
 index 89cb0066a6e0..8d76afb87d87 100644

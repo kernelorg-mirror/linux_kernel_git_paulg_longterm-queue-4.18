@@ -1,4 +1,4 @@
-From fccfb9ce70ed4ea7a145f77b86de62e38178517f Mon Sep 17 00:00:00 2001
+From 81455e9d67d830e7d78f2eec383e63cba3f97c37 Mon Sep 17 00:00:00 2001
 From: Dragos Bogdan <dragos.bogdan@analog.com>
 Date: Tue, 19 Mar 2019 12:47:00 +0200
 Subject: [PATCH] iio: ad_sigma_delta: select channel when reading register
@@ -15,9 +15,10 @@ Signed-off-by: Dragos Bogdan <dragos.bogdan@analog.com>
 Signed-off-by: Alexandru Ardelean <alexandru.ardelean@analog.com>
 Cc: <Stable@vger.kernel.org>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/adc/ad_sigma_delta.c b/drivers/iio/adc/ad_sigma_delta.c
-index ff5f2da2e1b1..54d9978b2740 100644
+index cf1b048b0665..a4ca11cc0650 100644
 --- a/drivers/iio/adc/ad_sigma_delta.c
 +++ b/drivers/iio/adc/ad_sigma_delta.c
 @@ -121,6 +121,7 @@ static int ad_sd_read_reg_raw(struct ad_sigma_delta *sigma_delta,

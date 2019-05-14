@@ -1,4 +1,4 @@
-From d08106796a78a4273e39e1bbdf538dc4334b2635 Mon Sep 17 00:00:00 2001
+From 065d724dc29efae5b7479ba9165e89a5d16a6bf1 Mon Sep 17 00:00:00 2001
 From: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Date: Fri, 1 Mar 2019 13:56:11 +0100
 Subject: [PATCH] drm/vc4: Fix memory leak during gpu reset.
@@ -14,12 +14,13 @@ Cc: <stable@vger.kernel.org> # v4.6+
 Reviewed-by: Eric Anholt <eric@anholt.net>
 Signed-off-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190301125627.7285-2-maarten.lankhorst@linux.intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
-index 730008d3da76..e7c04a9eb219 100644
+index c8650bbcbcb3..5d6ee67f47e1 100644
 --- a/drivers/gpu/drm/vc4/vc4_crtc.c
 +++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -1042,7 +1042,7 @@ static void
+@@ -917,7 +917,7 @@ static void
  vc4_crtc_reset(struct drm_crtc *crtc)
  {
  	if (crtc->state)

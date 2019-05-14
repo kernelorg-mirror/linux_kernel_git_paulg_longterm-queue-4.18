@@ -1,4 +1,4 @@
-From 660cf4ce9d0f3497cc7456eaa6d74c8b71d6282c Mon Sep 17 00:00:00 2001
+From e2ead479a6b056cb9434dd115733e306680d4be1 Mon Sep 17 00:00:00 2001
 From: Ian Abbott <abbotti@mev.co.uk>
 Date: Mon, 15 Apr 2019 12:43:01 +0100
 Subject: [PATCH] staging: comedi: ni_usb6501: Fix use of uninitialized mutex
@@ -81,6 +81,7 @@ Reported-by: syzbot+cf4f2b6c24aff0a3edf6@syzkaller.appspotmail.com
 Signed-off-by: Ian Abbott <abbotti@mev.co.uk>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/comedi/drivers/ni_usb6501.c b/drivers/staging/comedi/drivers/ni_usb6501.c
 index 808ed92ed66f..ed5e42655821 100644

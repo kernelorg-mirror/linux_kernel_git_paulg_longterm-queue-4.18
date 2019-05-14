@@ -1,4 +1,4 @@
-From 925b0c841e066b488cc3a60272472b2c56300704 Mon Sep 17 00:00:00 2001
+From 624391dec3ba8cbf89da1401efce6e328f156be0 Mon Sep 17 00:00:00 2001
 From: Hangbin Liu <liuhangbin@gmail.com>
 Date: Fri, 19 Apr 2019 14:31:00 +0800
 Subject: [PATCH] team: fix possible recursive locking when add slaves
@@ -28,12 +28,13 @@ Fixes: 3d249d4ca7d0 ("net: introduce ethernet teaming device")
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/team/team.c b/drivers/net/team/team.c
-index 9ce61b019aad..16963f7a88f7 100644
+index 26a1a45e46f4..322cbf875c9d 100644
 --- a/drivers/net/team/team.c
 +++ b/drivers/net/team/team.c
-@@ -1156,6 +1156,13 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
+@@ -1165,6 +1165,13 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
  		return -EINVAL;
  	}
  

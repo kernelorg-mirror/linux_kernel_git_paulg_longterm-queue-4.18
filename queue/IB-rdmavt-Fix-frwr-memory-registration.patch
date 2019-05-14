@@ -1,4 +1,4 @@
-From 7c39f7f671d2acc0a1f39ebbbee4303ad499bbfa Mon Sep 17 00:00:00 2001
+From 86801733a7fdab9e16089b340efda31056ebabc5 Mon Sep 17 00:00:00 2001
 From: Josh Collier <josh.d.collier@intel.com>
 Date: Mon, 15 Apr 2019 11:34:22 -0700
 Subject: [PATCH] IB/rdmavt: Fix frwr memory registration
@@ -24,12 +24,13 @@ Reviewed-by: Michael J. Ruhl <michael.j.ruhl@intel.com>
 Signed-off-by: Josh Collier <josh.d.collier@intel.com>
 Signed-off-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/sw/rdmavt/mr.c b/drivers/infiniband/sw/rdmavt/mr.c
-index 728795043496..0bb6e39dd03a 100644
+index 49c9541050d4..5819c9d6ffdc 100644
 --- a/drivers/infiniband/sw/rdmavt/mr.c
 +++ b/drivers/infiniband/sw/rdmavt/mr.c
-@@ -608,11 +608,6 @@ static int rvt_set_page(struct ib_mr *ibmr, u64 addr)
+@@ -611,11 +611,6 @@ static int rvt_set_page(struct ib_mr *ibmr, u64 addr)
  	if (unlikely(mapped_segs == mr->mr.max_segs))
  		return -ENOMEM;
  
@@ -41,7 +42,7 @@ index 728795043496..0bb6e39dd03a 100644
  	m = mapped_segs / RVT_SEGSZ;
  	n = mapped_segs % RVT_SEGSZ;
  	mr->mr.map[m]->segs[n].vaddr = (void *)addr;
-@@ -630,17 +625,24 @@ static int rvt_set_page(struct ib_mr *ibmr, u64 addr)
+@@ -633,17 +628,24 @@ static int rvt_set_page(struct ib_mr *ibmr, u64 addr)
   * @sg_nents: number of entries in sg
   * @sg_offset: offset in bytes into sg
   *
@@ -68,7 +69,7 @@ index 728795043496..0bb6e39dd03a 100644
  }
  
  /**
-@@ -671,6 +673,7 @@ int rvt_fast_reg_mr(struct rvt_qp *qp, struct ib_mr *ibmr, u32 key,
+@@ -674,6 +676,7 @@ int rvt_fast_reg_mr(struct rvt_qp *qp, struct ib_mr *ibmr, u32 key,
  	ibmr->rkey = key;
  	mr->mr.lkey = key;
  	mr->mr.access_flags = access;

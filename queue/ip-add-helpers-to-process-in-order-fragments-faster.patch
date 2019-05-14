@@ -1,4 +1,4 @@
-From 353c9cb360874e737fb000545f783df756c06f9a Mon Sep 17 00:00:00 2001
+From 7415f9b291c7f8b04f957e75b58a376a0bc32598 Mon Sep 17 00:00:00 2001
 From: Peter Oskolkov <posk@google.com>
 Date: Sat, 11 Aug 2018 20:27:24 +0000
 Subject: [PATCH] ip: add helpers to process in-order fragments faster.
@@ -33,9 +33,10 @@ Signed-off-by: Peter Oskolkov <posk@google.com>
 Cc: Eric Dumazet <edumazet@google.com>
 Cc: Florian Westphal <fw@strlen.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/inet_frag.h b/include/net/inet_frag.h
-index b86d14528188..1662cbc0b46b 100644
+index e4c71a7644be..335cf7851f12 100644
 --- a/include/net/inet_frag.h
 +++ b/include/net/inet_frag.h
 @@ -57,7 +57,9 @@ struct frag_v6_compare_key {
@@ -67,7 +68,7 @@ index b86d14528188..1662cbc0b46b 100644
  {
  	if (refcount_dec_and_test(&q->refcnt))
 diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index 7cb7ed761d8c..26ace9d2d976 100644
+index 2cb4a0ba57b6..92ab09fc0608 100644
 --- a/net/ipv4/ip_fragment.c
 +++ b/net/ipv4/ip_fragment.c
 @@ -57,6 +57,57 @@
@@ -128,7 +129,7 @@ index 7cb7ed761d8c..26ace9d2d976 100644
  /* Describe an entry in the "incomplete datagrams" queue. */
  struct ipq {
  	struct inet_frag_queue q;
-@@ -654,6 +705,28 @@ struct sk_buff *ip_check_defrag(struct net *net, struct sk_buff *skb, u32 user)
+@@ -665,6 +716,28 @@ struct sk_buff *ip_check_defrag(struct net *net, struct sk_buff *skb, u32 user)
  }
  EXPORT_SYMBOL(ip_check_defrag);
  

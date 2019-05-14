@@ -1,4 +1,4 @@
-From e17b1af96b2afc38e684aa2f1033387e2ed10029 Mon Sep 17 00:00:00 2001
+From 306c117368368a2c186fe0dc6b14e1cb4cb2d42d Mon Sep 17 00:00:00 2001
 From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Date: Fri, 12 Apr 2019 22:34:18 +0100
 Subject: [PATCH] ARM: 8857/1: efi: enable CP15 DMB instructions before
@@ -26,12 +26,13 @@ Cc: <stable@vger.kernel.org> # v4.9+
 Acked-by: Marc Zyngier <marc.zyngier@arm.com>
 Signed-off-by: Ard Biesheuvel <ard.biesheuvel@linaro.org>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/compressed/head.S b/arch/arm/boot/compressed/head.S
-index 6c7ccb428c07..7135820f76d4 100644
+index 517e0e18f0b8..e205bbbe2794 100644
 --- a/arch/arm/boot/compressed/head.S
 +++ b/arch/arm/boot/compressed/head.S
-@@ -1438,7 +1438,21 @@ ENTRY(efi_stub_entry)
+@@ -1395,7 +1395,21 @@ ENTRY(efi_stub_entry)
  
  		@ Preserve return value of efi_entry() in r4
  		mov	r4, r0

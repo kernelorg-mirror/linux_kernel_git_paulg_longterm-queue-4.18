@@ -1,4 +1,4 @@
-From 1f227d16083b2e280b7dde4ca78883d75593f2fd Mon Sep 17 00:00:00 2001
+From 90522f91de1dfb327389b33e902b668d0705a497 Mon Sep 17 00:00:00 2001
 From: Matteo Croce <mcroce@redhat.com>
 Date: Thu, 11 Apr 2019 12:26:33 +0200
 Subject: [PATCH] net: thunderx: don't allow jumbo frames with XDP
@@ -14,12 +14,13 @@ Fixes: 05c773f52b96e ("net: thunderx: Add basic XDP support")
 Signed-off-by: Matteo Croce <mcroce@redhat.com>
 Acked-by: Jesper Dangaard Brouer <brouer@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_main.c b/drivers/net/ethernet/cavium/thunder/nicvf_main.c
-index debc8c861c6b..c032bef1b776 100644
+index a7c17018e141..e8b80841f1d1 100644
 --- a/drivers/net/ethernet/cavium/thunder/nicvf_main.c
 +++ b/drivers/net/ethernet/cavium/thunder/nicvf_main.c
-@@ -1589,6 +1589,15 @@ static int nicvf_change_mtu(struct net_device *netdev, int new_mtu)
+@@ -1554,6 +1554,15 @@ static int nicvf_change_mtu(struct net_device *netdev, int new_mtu)
  	struct nicvf *nic = netdev_priv(netdev);
  	int orig_mtu = netdev->mtu;
  

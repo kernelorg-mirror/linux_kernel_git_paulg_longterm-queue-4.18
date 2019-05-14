@@ -1,4 +1,4 @@
-From 1bcb344086f3ecf8d6705f6d708441baa823beb3 Mon Sep 17 00:00:00 2001
+From d3f6ba141b21b624be44459ca32b18403734edaf Mon Sep 17 00:00:00 2001
 From: Jeff Layton <jlayton@kernel.org>
 Date: Mon, 15 Apr 2019 12:00:42 -0400
 Subject: [PATCH] ceph: only use d_name directly when parent is locked
@@ -20,12 +20,13 @@ Reported-by: Ben England <bengland@redhat.com>
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 Reviewed-by: "Yan, Zheng" <zyan@redhat.com>
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 21c33ed048ed..bc5d70d6bfe6 100644
+index dc8bc664a871..19fe41a3b870 100644
 --- a/fs/ceph/mds_client.c
 +++ b/fs/ceph/mds_client.c
-@@ -2161,10 +2161,39 @@ char *ceph_mdsc_build_path(struct dentry *dentry, int *plen, u64 *base,
+@@ -1913,10 +1913,39 @@ char *ceph_mdsc_build_path(struct dentry *dentry, int *plen, u64 *base,
  	return path;
  }
  
@@ -66,7 +67,7 @@ index 21c33ed048ed..bc5d70d6bfe6 100644
  	char *path;
  
  	rcu_read_lock();
-@@ -2173,8 +2202,15 @@ static int build_dentry_path(struct dentry *dentry, struct inode *dir,
+@@ -1925,8 +1954,15 @@ static int build_dentry_path(struct dentry *dentry, struct inode *dir,
  	if (dir && ceph_snap(dir) == CEPH_NOSNAP) {
  		*pino = ceph_ino(dir);
  		rcu_read_unlock();
@@ -84,7 +85,7 @@ index 21c33ed048ed..bc5d70d6bfe6 100644
  		return 0;
  	}
  	rcu_read_unlock();
-@@ -2182,13 +2218,13 @@ static int build_dentry_path(struct dentry *dentry, struct inode *dir,
+@@ -1934,13 +1970,13 @@ static int build_dentry_path(struct dentry *dentry, struct inode *dir,
  	if (IS_ERR(path))
  		return PTR_ERR(path);
  	*ppath = path;
@@ -100,7 +101,7 @@ index 21c33ed048ed..bc5d70d6bfe6 100644
  {
  	struct dentry *dentry;
  	char *path;
-@@ -2204,7 +2240,7 @@ static int build_inode_path(struct inode *inode,
+@@ -1956,7 +1992,7 @@ static int build_inode_path(struct inode *inode,
  	if (IS_ERR(path))
  		return PTR_ERR(path);
  	*ppath = path;
@@ -109,7 +110,7 @@ index 21c33ed048ed..bc5d70d6bfe6 100644
  	return 0;
  }
  
-@@ -2215,7 +2251,7 @@ static int build_inode_path(struct inode *inode,
+@@ -1967,7 +2003,7 @@ static int build_inode_path(struct inode *inode,
  static int set_request_path_attr(struct inode *rinode, struct dentry *rdentry,
  				  struct inode *rdiri, const char *rpath,
  				  u64 rino, const char **ppath, int *pathlen,
@@ -118,7 +119,7 @@ index 21c33ed048ed..bc5d70d6bfe6 100644
  {
  	int r = 0;
  
-@@ -2225,7 +2261,7 @@ static int set_request_path_attr(struct inode *rinode, struct dentry *rdentry,
+@@ -1977,7 +2013,7 @@ static int set_request_path_attr(struct inode *rinode, struct dentry *rdentry,
  		     ceph_snap(rinode));
  	} else if (rdentry) {
  		r = build_dentry_path(rdentry, rdiri, ppath, pathlen, ino,
@@ -127,7 +128,7 @@ index 21c33ed048ed..bc5d70d6bfe6 100644
  		dout(" dentry %p %llx/%.*s\n", rdentry, *ino, *pathlen,
  		     *ppath);
  	} else if (rpath || rino) {
-@@ -2251,7 +2287,7 @@ static struct ceph_msg *create_request_message(struct ceph_mds_client *mdsc,
+@@ -2003,7 +2039,7 @@ static struct ceph_msg *create_request_message(struct ceph_mds_client *mdsc,
  	const char *path2 = NULL;
  	u64 ino1 = 0, ino2 = 0;
  	int pathlen1 = 0, pathlen2 = 0;
@@ -136,7 +137,7 @@ index 21c33ed048ed..bc5d70d6bfe6 100644
  	int len;
  	u16 releases;
  	void *p, *end;
-@@ -2259,16 +2295,19 @@ static struct ceph_msg *create_request_message(struct ceph_mds_client *mdsc,
+@@ -2011,16 +2047,19 @@ static struct ceph_msg *create_request_message(struct ceph_mds_client *mdsc,
  
  	ret = set_request_path_attr(req->r_inode, req->r_dentry,
  			      req->r_parent, req->r_path1, req->r_ino1.ino,

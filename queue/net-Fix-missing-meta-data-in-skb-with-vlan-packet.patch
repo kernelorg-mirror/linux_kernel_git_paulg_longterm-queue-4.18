@@ -1,4 +1,4 @@
-From d85e8be2a5a02869f815dd0ac2d743deb4cd7957 Mon Sep 17 00:00:00 2001
+From 430a9c0cd68e2cb5c83d37e917945b36f2d5b36f Mon Sep 17 00:00:00 2001
 From: Yuya Kusakabe <yuya.kusakabe@gmail.com>
 Date: Tue, 16 Apr 2019 10:22:28 +0900
 Subject: [PATCH] net: Fix missing meta data in skb with vlan packet
@@ -14,12 +14,13 @@ Signed-off-by: Takeru Hayasaka <taketarou2@gmail.com>
 Co-developed-by: Takeru Hayasaka <taketarou2@gmail.com>
 Reviewed-by: Toshiaki Makita <makita.toshiaki@lab.ntt.co.jp>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index ef2cd5712098..40796b8bf820 100644
+index 999d97d7e54d..ec07bfd230b9 100644
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
-@@ -5083,7 +5083,8 @@ EXPORT_SYMBOL_GPL(skb_gso_validate_mac_len);
+@@ -5065,7 +5065,8 @@ EXPORT_SYMBOL_GPL(skb_gso_validate_mac_len);
  
  static struct sk_buff *skb_reorder_vlan_header(struct sk_buff *skb)
  {
@@ -29,7 +30,7 @@ index ef2cd5712098..40796b8bf820 100644
  
  	if (skb_cow(skb, skb_headroom(skb)) < 0) {
  		kfree_skb(skb);
-@@ -5095,6 +5096,13 @@ static struct sk_buff *skb_reorder_vlan_header(struct sk_buff *skb)
+@@ -5077,6 +5078,13 @@ static struct sk_buff *skb_reorder_vlan_header(struct sk_buff *skb)
  		memmove(skb_mac_header(skb) + VLAN_HLEN, skb_mac_header(skb),
  			mac_len - VLAN_HLEN - ETH_TLEN);
  	}

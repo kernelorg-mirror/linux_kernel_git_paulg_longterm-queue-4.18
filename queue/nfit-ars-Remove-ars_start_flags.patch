@@ -1,4 +1,4 @@
-From 317a992ab9266b86b774b9f6b0f87eb4f59879a1 Mon Sep 17 00:00:00 2001
+From cc43c13e364f4a38e97e659585314faff9e18a82 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Wed, 13 Feb 2019 09:34:00 -0800
 Subject: [PATCH] nfit/ars: Remove ars_start_flags
@@ -10,12 +10,13 @@ used since ARS_REQ_SHORT and ARS_REQ_LONG were added.
 
 Reviewed-by: Toshi Kani <toshi.kani@hpe.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
-index 934be96dc149..9a23ae74e82b 100644
+index e206e262bef4..810fbc96fd18 100644
 --- a/drivers/acpi/nfit/core.c
 +++ b/drivers/acpi/nfit/core.c
-@@ -2651,11 +2651,11 @@ static int ars_continue(struct acpi_nfit_desc *acpi_desc)
+@@ -2529,11 +2529,11 @@ static int ars_continue(struct acpi_nfit_desc *acpi_desc)
  	struct nvdimm_bus_descriptor *nd_desc = &acpi_desc->nd_desc;
  	struct nd_cmd_ars_status *ars_status = acpi_desc->ars_status;
  
@@ -33,10 +34,10 @@ index 934be96dc149..9a23ae74e82b 100644
  			sizeof(ars_start), &cmd_rc);
  	if (rc < 0)
 diff --git a/drivers/acpi/nfit/nfit.h b/drivers/acpi/nfit/nfit.h
-index 33691aecfcee..871fb3de3b30 100644
+index 02c10de50386..df31a2721573 100644
 --- a/drivers/acpi/nfit/nfit.h
 +++ b/drivers/acpi/nfit/nfit.h
-@@ -223,7 +223,6 @@ struct acpi_nfit_desc {
+@@ -194,7 +194,6 @@ struct acpi_nfit_desc {
  	struct list_head idts;
  	struct nvdimm_bus *nvdimm_bus;
  	struct device *dev;

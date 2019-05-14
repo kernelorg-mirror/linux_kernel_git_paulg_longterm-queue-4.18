@@ -1,4 +1,4 @@
-From 3fe3331bb285700ab2253dbb07f8e478fcea2f1b Mon Sep 17 00:00:00 2001
+From 22e307b81465666cbf58b56c76879f90cb4ecd94 Mon Sep 17 00:00:00 2001
 From: Kim Phillips <kim.phillips@amd.com>
 Date: Thu, 21 Mar 2019 21:15:22 +0000
 Subject: [PATCH] perf/x86/amd: Add event map for AMD Family 17h
@@ -42,9 +42,10 @@ Cc: linux-kernel@vger.kernel.org
 Fixes: e40ed1542dd7 ("perf/x86: Add perf support for AMD family-17h processors")
 [ Improved the formatting a bit. ]
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
-index 0ecfac84ba91..d45f3fbd232e 100644
+index 3e5dd85b019a..263af6312329 100644
 --- a/arch/x86/events/amd/core.c
 +++ b/arch/x86/events/amd/core.c
 @@ -117,22 +117,39 @@ static __initconst const u64 amd_hw_cache_event_ids

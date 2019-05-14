@@ -1,4 +1,4 @@
-From 5a8c446eca9643abf837575f31a9f9e0a18fd353 Mon Sep 17 00:00:00 2001
+From dd663c7f88664c27fea6e8ecc9ddf3fb89b7796d Mon Sep 17 00:00:00 2001
 From: Achim Dahlhoff <Achim.Dahlhoff@de.bosch.com>
 Date: Fri, 12 Apr 2019 07:29:14 +0200
 Subject: [PATCH] dmaengine: sh: rcar-dmac: Fix glitch in dmaengine_tx_status
@@ -17,6 +17,7 @@ Signed-off-by: Dirk Behme <dirk.behme@de.bosch.com>
 Reviewed-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
 Cc: <stable@vger.kernel.org> # v4.16+
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/sh/rcar-dmac.c b/drivers/dma/sh/rcar-dmac.c
 index 4d70db80cbc7..6ac9c0b04e19 100644

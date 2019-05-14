@@ -1,4 +1,4 @@
-From 652727bbe1b17993636346716ae5867627793647 Mon Sep 17 00:00:00 2001
+From 37f870fd624cb1d184cdb0e6adec9a2d0f90744d Mon Sep 17 00:00:00 2001
 From: Frank Sorenson <sorenson@redhat.com>
 Date: Tue, 16 Apr 2019 08:37:27 -0500
 Subject: [PATCH] cifs: do not attempt cifs operation on smb2+ rename error
@@ -15,12 +15,13 @@ Signed-off-by: Frank Sorenson <sorenson@redhat.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 CC: Stable <stable@vger.kernel.org>
 Reviewed-by: Ronnie Sahlberg <lsahlber@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/inode.c b/fs/cifs/inode.c
-index 53fdb5df0d2e..538fd7d807e4 100644
+index f5917e30f2e7..39c0d32dc39e 100644
 --- a/fs/cifs/inode.c
 +++ b/fs/cifs/inode.c
-@@ -1735,6 +1735,10 @@ cifs_do_rename(const unsigned int xid, struct dentry *from_dentry,
+@@ -1739,6 +1739,10 @@ cifs_do_rename(const unsigned int xid, struct dentry *from_dentry,
  	if (rc == 0 || rc != -EBUSY)
  		goto do_rename_exit;
  

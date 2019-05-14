@@ -1,4 +1,4 @@
-From 102bbe34b31c9159e714432afd64458f6f3876d7 Mon Sep 17 00:00:00 2001
+From 23442231b6274dc256a3cb2ef4b431b0e7b2d423 Mon Sep 17 00:00:00 2001
 From: Baolin Wang <baolin.wang@linaro.org>
 Date: Wed, 10 Apr 2019 15:47:54 +0800
 Subject: [PATCH] gpio: eic: sprd: Fix incorrect irq type setting for the sync
@@ -15,9 +15,10 @@ Fixes: 25518e024e3a ("gpio: Add Spreadtrum EIC driver support")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Baolin Wang <baolin.wang@linaro.org>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-eic-sprd.c b/drivers/gpio/gpio-eic-sprd.c
-index f0223cee9774..77092268ee95 100644
+index e41223c05f6e..6cf2e2ce4093 100644
 --- a/drivers/gpio/gpio-eic-sprd.c
 +++ b/drivers/gpio/gpio-eic-sprd.c
 @@ -414,6 +414,7 @@ static int sprd_eic_irq_set_type(struct irq_data *data, unsigned int flow_type)

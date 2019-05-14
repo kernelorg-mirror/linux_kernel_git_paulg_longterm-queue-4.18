@@ -1,4 +1,4 @@
-From 49d553bdf1c37ae993a6f483e2c54a0826786d63 Mon Sep 17 00:00:00 2001
+From ad023eb47f63f1a7e5711f85f88388479d23fb6a Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Thu, 4 Apr 2019 23:59:25 +0200
 Subject: [PATCH] tracing: Fix buffer_ref pipe ops
@@ -33,6 +33,7 @@ Cc: stable@vger.kernel.org
 Fixes: 73a757e63114d ("ring-buffer: Return reader page back into existing ring buffer")
 Signed-off-by: Jann Horn <jannh@google.com>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/splice.c b/fs/splice.c
 index 29e92b506394..c78e0e3ff6c4 100644

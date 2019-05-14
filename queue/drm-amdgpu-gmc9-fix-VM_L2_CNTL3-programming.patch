@@ -1,4 +1,4 @@
-From 1925e7d3d4677e681cc2e878c2bdbeaee988c8e2 Mon Sep 17 00:00:00 2001
+From d6e21a4e00461a622e74936dfb3434ceb31f333a Mon Sep 17 00:00:00 2001
 From: Alex Deucher <alexander.deucher@amd.com>
 Date: Thu, 11 Apr 2019 14:54:40 -0500
 Subject: [PATCH] drm/amdgpu/gmc9: fix VM_L2_CNTL3 programming
@@ -14,12 +14,13 @@ Fixes: 6a42fd6fbf534096 ("drm/amdgpu: implement 2+1 PD support for Raven v3")
 Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/mmhub_v1_0.c b/drivers/gpu/drm/amd/amdgpu/mmhub_v1_0.c
-index d0d966d6080a..1696644ec022 100644
+index 3d53c4413f13..bd40e77bb455 100644
 --- a/drivers/gpu/drm/amd/amdgpu/mmhub_v1_0.c
 +++ b/drivers/gpu/drm/amd/amdgpu/mmhub_v1_0.c
-@@ -182,6 +182,7 @@ static void mmhub_v1_0_init_cache_regs(struct amdgpu_device *adev)
+@@ -164,6 +164,7 @@ static void mmhub_v1_0_init_cache_regs(struct amdgpu_device *adev)
  		tmp = REG_SET_FIELD(tmp, VM_L2_CNTL3,
  				    L2_CACHE_BIGK_FRAGMENT_SIZE, 6);
  	}

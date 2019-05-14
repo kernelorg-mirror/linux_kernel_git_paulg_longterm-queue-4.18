@@ -1,4 +1,4 @@
-From 7969e5c40dfd04799d4341f1b7cd266b6e47f227 Mon Sep 17 00:00:00 2001
+From 5061281dbe2908f7ccacdaa9dcae0cb76fdf508b Mon Sep 17 00:00:00 2001
 From: Peter Oskolkov <posk@google.com>
 Date: Thu, 2 Aug 2018 23:34:37 +0000
 Subject: [PATCH] ip: discard IPv4 datagrams with overlapping segments.
@@ -17,9 +17,10 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Cc: Florian Westphal <fw@strlen.de>
 Acked-by: Stephen Hemminger <stephen@networkplumber.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/uapi/linux/snmp.h b/include/uapi/linux/snmp.h
-index e5ebc83827ab..f80135e5feaa 100644
+index 750d89120335..e908dd0f7577 100644
 --- a/include/uapi/linux/snmp.h
 +++ b/include/uapi/linux/snmp.h
 @@ -56,6 +56,7 @@ enum
@@ -31,7 +32,7 @@ index e5ebc83827ab..f80135e5feaa 100644
  };
  
 diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index d14d741fb05e..960bf5eab59f 100644
+index c53f898e7eeb..e42c23b5c045 100644
 --- a/net/ipv4/ip_fragment.c
 +++ b/net/ipv4/ip_fragment.c
 @@ -277,6 +277,7 @@ static int ip_frag_reinit(struct ipq *qp)
@@ -134,7 +135,7 @@ index d14d741fb05e..960bf5eab59f 100644
  	kfree_skb(skb);
  	return err;
 diff --git a/net/ipv4/proc.c b/net/ipv4/proc.c
-index b46e4cf9a55a..70289682a670 100644
+index 77350c1256ce..2194746cb037 100644
 --- a/net/ipv4/proc.c
 +++ b/net/ipv4/proc.c
 @@ -119,6 +119,7 @@ static const struct snmp_mib snmp4_ipextstats_list[] = {

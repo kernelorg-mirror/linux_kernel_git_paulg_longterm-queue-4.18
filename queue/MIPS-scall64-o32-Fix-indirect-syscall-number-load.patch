@@ -1,4 +1,4 @@
-From 79b4a9cf0e2ea8203ce777c8d5cfa86c71eae86e Mon Sep 17 00:00:00 2001
+From 557924b939cd5cb9b1893b4e4c7b31e4db06f54c Mon Sep 17 00:00:00 2001
 From: Aurelien Jarno <aurelien@aurel32.net>
 Date: Tue, 9 Apr 2019 16:53:55 +0200
 Subject: [PATCH] MIPS: scall64-o32: Fix indirect syscall number load
@@ -32,9 +32,10 @@ Cc: Ralf Baechle <ralf@linux-mips.org>
 Cc: James Hogan <jhogan@kernel.org>
 Cc: linux-mips@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/scall64-o32.S b/arch/mips/kernel/scall64-o32.S
-index f158c5894a9a..feb2653490df 100644
+index 73913f072e39..579608342ac6 100644
 --- a/arch/mips/kernel/scall64-o32.S
 +++ b/arch/mips/kernel/scall64-o32.S
 @@ -125,7 +125,7 @@ trace_a_syscall:

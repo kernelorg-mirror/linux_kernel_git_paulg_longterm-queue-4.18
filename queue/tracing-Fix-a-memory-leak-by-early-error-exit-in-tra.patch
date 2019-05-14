@@ -1,4 +1,4 @@
-From 91862cc7867bba4ee5c8fcf0ca2f1d30427b6129 Mon Sep 17 00:00:00 2001
+From d83339489b54b17e5e9d44fc79ec81d6c6186e3d Mon Sep 17 00:00:00 2001
 From: Wenwen Wang <wang6495@umn.edu>
 Date: Fri, 19 Apr 2019 21:22:59 -0500
 Subject: [PATCH] tracing: Fix a memory leak by early error exit in
@@ -21,12 +21,13 @@ Fixes: f4d34a87e9c10 ("tracing: Use pid bitmap instead of a pid array for set_ev
 Cc: stable@vger.kernel.org
 Signed-off-by: Wenwen Wang <wang6495@umn.edu>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 0cfa13a60086..46f68fad6373 100644
+index 9fd70ba1fa4a..24b9ee577f53 100644
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
-@@ -496,8 +496,10 @@ int trace_pid_write(struct trace_pid_list *filtered_pids,
+@@ -495,8 +495,10 @@ int trace_pid_write(struct trace_pid_list *filtered_pids,
  	 * not modified.
  	 */
  	pid_list = kmalloc(sizeof(*pid_list), GFP_KERNEL);
@@ -38,7 +39,7 @@ index 0cfa13a60086..46f68fad6373 100644
  
  	pid_list->pid_max = READ_ONCE(pid_max);
  
-@@ -507,6 +509,7 @@ int trace_pid_write(struct trace_pid_list *filtered_pids,
+@@ -506,6 +508,7 @@ int trace_pid_write(struct trace_pid_list *filtered_pids,
  
  	pid_list->pids = vzalloc((pid_list->pid_max + 7) >> 3);
  	if (!pid_list->pids) {

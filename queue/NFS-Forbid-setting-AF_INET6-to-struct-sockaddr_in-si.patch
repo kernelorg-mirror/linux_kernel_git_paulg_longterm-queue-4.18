@@ -1,4 +1,4 @@
-From 7c2bd9a39845bfb6d72ddb55ce737650271f6f96 Mon Sep 17 00:00:00 2001
+From e84485186577065bdce4f52f3c41e2f747e3167e Mon Sep 17 00:00:00 2001
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Date: Sat, 30 Mar 2019 10:21:07 +0900
 Subject: [PATCH] NFS: Forbid setting AF_INET6 to "struct
@@ -22,12 +22,13 @@ assuming that everybody is using AF_INET family when passing address via
 Reported-by: syzbot <syzbot+047a11c361b872896a4f@syzkaller.appspotmail.com>
 Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/super.c b/fs/nfs/super.c
-index 23790c7b2289..c27ac96a95bd 100644
+index 058708999ef1..17044d72ee94 100644
 --- a/fs/nfs/super.c
 +++ b/fs/nfs/super.c
-@@ -2041,7 +2041,8 @@ static int nfs23_validate_mount_data(void *options,
+@@ -2052,7 +2052,8 @@ static int nfs23_validate_mount_data(void *options,
  		memcpy(sap, &data->addr, sizeof(data->addr));
  		args->nfs_server.addrlen = sizeof(data->addr);
  		args->nfs_server.port = ntohs(data->addr.sin_port);

@@ -1,4 +1,4 @@
-From d6097c9e4454adf1f8f2c9547c2fa6060d55d952 Mon Sep 17 00:00:00 2001
+From 97df5735939cc10d16df007bf8f68c2012cf2bcc Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Tue, 23 Apr 2019 22:03:18 +0200
 Subject: [PATCH] trace: Fix preempt_enable_no_resched() abuse
@@ -27,12 +27,13 @@ Cc: stable@vger.kernel.org
 Fixes: 2c2d7329d8af ("tracing/ftrace: use preempt_enable_no_resched_notrace in ring_buffer_time_stamp()")
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index 41b6f96e5366..4ee8d8aa3d0f 100644
+index cab44213d42b..3707b521e2ed 100644
 --- a/kernel/trace/ring_buffer.c
 +++ b/kernel/trace/ring_buffer.c
-@@ -762,7 +762,7 @@ u64 ring_buffer_time_stamp(struct ring_buffer *buffer, int cpu)
+@@ -729,7 +729,7 @@ u64 ring_buffer_time_stamp(struct ring_buffer *buffer, int cpu)
  
  	preempt_disable_notrace();
  	time = rb_time_stamp(buffer);

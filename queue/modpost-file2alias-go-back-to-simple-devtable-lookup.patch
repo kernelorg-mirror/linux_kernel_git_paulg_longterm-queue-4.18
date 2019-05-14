@@ -1,4 +1,4 @@
-From aac384d60ba9e5d61961ccc74908f44898c943d2 Mon Sep 17 00:00:00 2001
+From 6670815cb15ff105075da38bf700403d3103c7a8 Mon Sep 17 00:00:00 2001
 From: Masahiro Yamada <yamada.masahiro@socionext.com>
 Date: Thu, 22 Nov 2018 13:28:41 +0900
 Subject: [PATCH] modpost: file2alias: go back to simple devtable lookup

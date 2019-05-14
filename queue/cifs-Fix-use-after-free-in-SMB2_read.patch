@@ -1,4 +1,4 @@
-From 088aaf17aa79300cab14dbee2569c58cfafd7d6e Mon Sep 17 00:00:00 2001
+From d2c01739b3787a70768eeaca03181bc124cec811 Mon Sep 17 00:00:00 2001
 From: ZhangXiaoxu <zhangxiaoxu5@huawei.com>
 Date: Sat, 6 Apr 2019 15:47:39 +0800
 Subject: [PATCH] cifs: Fix use-after-free in SMB2_read
@@ -17,12 +17,13 @@ Signed-off-by: ZhangXiaoxu <zhangxiaoxu5@huawei.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 CC: Stable <stable@vger.kernel.org> 4.18+
 Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2pdu.c b/fs/cifs/smb2pdu.c
-index 5d1f8d2d44e4..5d6adc63ad62 100644
+index 8ba4d7b8571d..084ec2ab055e 100644
 --- a/fs/cifs/smb2pdu.c
 +++ b/fs/cifs/smb2pdu.c
-@@ -3448,8 +3448,6 @@ SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
+@@ -3184,8 +3184,6 @@ SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
  	rqst.rq_nvec = 1;
  
  	rc = cifs_send_recv(xid, ses, &rqst, &resp_buftype, flags, &rsp_iov);
@@ -31,7 +32,7 @@ index 5d1f8d2d44e4..5d6adc63ad62 100644
  	rsp = (struct smb2_read_rsp *)rsp_iov.iov_base;
  
  	if (rc) {
-@@ -3471,6 +3469,8 @@ SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
+@@ -3204,6 +3202,8 @@ SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
  				    io_parms->tcon->tid, ses->Suid,
  				    io_parms->offset, io_parms->length);
  

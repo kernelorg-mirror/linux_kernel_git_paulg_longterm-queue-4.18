@@ -1,4 +1,4 @@
-From 5d407b071dc369c26a38398326ee2be53651cfe4 Mon Sep 17 00:00:00 2001
+From a52255c320603e250d3fc3db75a9c4b97bf7330f Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Mon, 10 Sep 2018 02:47:05 +0900
 Subject: [PATCH] ip: frags: fix crash in ip_do_fragment()
@@ -78,12 +78,13 @@ Suggested-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index 88281fbce88c..e7227128df2c 100644
+index bb11b04f88f3..f686d7761acb 100644
 --- a/net/ipv4/ip_fragment.c
 +++ b/net/ipv4/ip_fragment.c
-@@ -599,6 +599,7 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
+@@ -606,6 +606,7 @@ static int ip_frag_reasm(struct ipq *qp, struct sk_buff *skb,
  			nextp = &fp->next;
  			fp->prev = NULL;
  			memset(&fp->rbnode, 0, sizeof(fp->rbnode));
@@ -92,10 +93,10 @@ index 88281fbce88c..e7227128df2c 100644
  			head->len += fp->len;
  			if (head->ip_summed != fp->ip_summed)
 diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index 2a14d8b65924..8f68a518d9db 100644
+index a355769eb9cc..043ed8eb0ab9 100644
 --- a/net/ipv6/netfilter/nf_conntrack_reasm.c
 +++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -445,6 +445,7 @@ nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *prev,  struct net_devic
+@@ -451,6 +451,7 @@ nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *prev,  struct net_devic
  		else if (head->ip_summed == CHECKSUM_COMPLETE)
  			head->csum = csum_add(head->csum, fp->csum);
  		head->truesize += fp->truesize;

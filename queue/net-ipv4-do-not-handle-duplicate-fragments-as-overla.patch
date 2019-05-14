@@ -1,4 +1,4 @@
-From ade446403bfb79d3528d56071a84b15351a139ad Mon Sep 17 00:00:00 2001
+From 487583b22a768b58eb3b809353bcffb3d627b0e1 Mon Sep 17 00:00:00 2001
 From: Michal Kubecek <mkubecek@suse.cz>
 Date: Thu, 13 Dec 2018 17:23:32 +0100
 Subject: [PATCH] net: ipv4: do not handle duplicate fragments as overlapping
@@ -25,12 +25,13 @@ by Eric Dumazet)
 Fixes: 7969e5c40dfd ("ip: discard IPv4 datagrams with overlapping segments.")
 Signed-off-by: Michal Kubecek <mkubecek@suse.cz>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index aa0b22697998..867be8f7f1fa 100644
+index a8cc4b0b0601..6b88a34737ac 100644
 --- a/net/ipv4/ip_fragment.c
 +++ b/net/ipv4/ip_fragment.c
-@@ -346,10 +346,10 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb)
+@@ -347,10 +347,10 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb)
  	struct net *net = container_of(qp->q.net, struct net, ipv4.frags);
  	struct rb_node **rbn, *parent;
  	struct sk_buff *skb1, *prev_tail;
@@ -42,7 +43,7 @@ index aa0b22697998..867be8f7f1fa 100644
  	int err = -ENOENT;
  	u8 ecn;
  
-@@ -419,7 +419,9 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb)
+@@ -420,7 +420,9 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb)
  	 *   overlapping fragment, the entire datagram (and any constituent
  	 *   fragments) MUST be silently discarded.
  	 *
@@ -53,7 +54,7 @@ index aa0b22697998..867be8f7f1fa 100644
  	 */
  
  	err = -EINVAL;
-@@ -444,13 +446,17 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb)
+@@ -445,13 +447,17 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb)
  		do {
  			parent = *rbn;
  			skb1 = rb_to_skb(parent);

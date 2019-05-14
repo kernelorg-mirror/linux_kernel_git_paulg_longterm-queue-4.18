@@ -1,4 +1,4 @@
-From 0fcc4c8c044e117ac126ab6df4138ea9a67fa2a9 Mon Sep 17 00:00:00 2001
+From 89570a2eb09f872356347992299f40576f52da17 Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Tue, 19 Mar 2019 02:36:59 +0100
 Subject: [PATCH] device_cgroup: fix RCU imbalance in error case
@@ -21,6 +21,7 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Jann Horn <jannh@google.com>
 Acked-by: Michal Hocko <mhocko@suse.com>
 Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/device_cgroup.c b/security/device_cgroup.c
 index cd97929fac66..dc28914fa72e 100644

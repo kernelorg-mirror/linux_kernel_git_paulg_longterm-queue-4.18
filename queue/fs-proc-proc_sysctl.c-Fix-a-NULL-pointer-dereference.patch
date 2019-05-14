@@ -1,4 +1,4 @@
-From 89189557b47b35683a27c80ee78aef18248eefb4 Mon Sep 17 00:00:00 2001
+From 71b87e731eec18b3eeb96b30d1d86ec2306d73ee Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Thu, 25 Apr 2019 22:24:05 -0700
 Subject: [PATCH] fs/proc/proc_sysctl.c: Fix a NULL pointer dereference
@@ -71,6 +71,7 @@ Cc: Al Viro <viro@zeniv.linux.org.uk>
 Cc: "Eric W. Biederman" <ebiederm@xmission.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/proc/proc_sysctl.c b/fs/proc/proc_sysctl.c
 index d65390727541..7325baa8f9d4 100644

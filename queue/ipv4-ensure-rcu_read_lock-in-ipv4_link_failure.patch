@@ -1,4 +1,4 @@
-From c543cb4a5f07e09237ec0fc2c60c9f131b2c79ad Mon Sep 17 00:00:00 2001
+From f07203101e6d844735aaa383835711b9be154122 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sat, 13 Apr 2019 17:32:21 -0700
 Subject: [PATCH] ipv4: ensure rcu_read_lock() in ipv4_link_failure()
@@ -54,12 +54,13 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Cc: Stephen Suryaputra <ssuryaextr@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index 0206789bc2b7..88ce038dd495 100644
+index ccacff4ea166..c5970b69b1b0 100644
 --- a/net/ipv4/route.c
 +++ b/net/ipv4/route.c
-@@ -1185,14 +1185,20 @@ static struct dst_entry *ipv4_dst_check(struct dst_entry *dst, u32 cookie)
+@@ -1187,14 +1187,20 @@ static struct dst_entry *ipv4_dst_check(struct dst_entry *dst, u32 cookie)
  
  static void ipv4_link_failure(struct sk_buff *skb)
  {

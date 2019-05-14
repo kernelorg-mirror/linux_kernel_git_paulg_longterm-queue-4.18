@@ -1,4 +1,4 @@
-From c5b493ce192bd7a4e7bd073b5685aad121eeef82 Mon Sep 17 00:00:00 2001
+From 162524a4075a87254370c52266955c03d51fc8c4 Mon Sep 17 00:00:00 2001
 From: Nikolay Aleksandrov <nikolay@cumulusnetworks.com>
 Date: Thu, 11 Apr 2019 15:08:25 +0300
 Subject: [PATCH] net: bridge: multicast: use rcu to access port list from
@@ -13,12 +13,13 @@ the port list, so use RCU to walk over it.
 Fixes: c83b8fab06fc ("bridge: Restart queries when last querier expires")
 Signed-off-by: Nikolay Aleksandrov <nikolay@cumulusnetworks.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/bridge/br_multicast.c b/net/bridge/br_multicast.c
-index 02da21d771c9..45e7f4173bba 100644
+index 6059a47f5e0c..c159aaa462a8 100644
 --- a/net/bridge/br_multicast.c
 +++ b/net/bridge/br_multicast.c
-@@ -2031,7 +2031,8 @@ static void br_multicast_start_querier(struct net_bridge *br,
+@@ -2161,7 +2161,8 @@ static void br_multicast_start_querier(struct net_bridge *br,
  
  	__br_multicast_open(br, query);
  
@@ -28,7 +29,7 @@ index 02da21d771c9..45e7f4173bba 100644
  		if (port->state == BR_STATE_DISABLED ||
  		    port->state == BR_STATE_BLOCKING)
  			continue;
-@@ -2043,6 +2044,7 @@ static void br_multicast_start_querier(struct net_bridge *br,
+@@ -2173,6 +2174,7 @@ static void br_multicast_start_querier(struct net_bridge *br,
  			br_multicast_enable(&port->ip6_own_query);
  #endif
  	}

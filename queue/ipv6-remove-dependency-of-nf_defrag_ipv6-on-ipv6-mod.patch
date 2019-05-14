@@ -1,4 +1,4 @@
-From 70b095c84326640eeacfd69a411db8fc36e8ab1a Mon Sep 17 00:00:00 2001
+From cf44b9cf1c65eb3f0c4b28ca3dfdc22442501d2f Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Sat, 14 Jul 2018 01:14:01 +0200
 Subject: [PATCH] ipv6: remove dependency of nf_defrag_ipv6 on ipv6 module
@@ -24,12 +24,13 @@ Shared code is placed into a header, then used from both.
 
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/ipv6.h b/include/net/ipv6.h
-index aa6fd11a887c..3720958cd4e1 100644
+index 8f73be494503..24d0c74006a9 100644
 --- a/include/net/ipv6.h
 +++ b/include/net/ipv6.h
-@@ -581,34 +581,6 @@ static inline bool ipv6_prefix_equal(const struct in6_addr *addr1,
+@@ -554,34 +554,6 @@ static inline bool ipv6_prefix_equal(const struct in6_addr *addr1,
  }
  #endif
  
@@ -188,7 +189,7 @@ index 2cc224106b69..ec7a5da56129 100644
  
  #include "6lowpan_i.h"
 diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index a452d99c9f52..333ee3256964 100644
+index 4a23f25d1229..84a31f5cc6c4 100644
 --- a/net/ipv6/netfilter/nf_conntrack_reasm.c
 +++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
 @@ -33,9 +33,8 @@
@@ -211,7 +212,7 @@ index a452d99c9f52..333ee3256964 100644
  }
  
  /* Creation primitives. */
-@@ -622,16 +621,24 @@ static struct pernet_operations nf_ct_net_ops = {
+@@ -635,16 +634,24 @@ static struct pernet_operations nf_ct_net_ops = {
  	.exit = nf_ct_net_exit,
  };
  
@@ -239,7 +240,7 @@ index a452d99c9f52..333ee3256964 100644
  	if (ret)
  		goto out;
 diff --git a/net/ipv6/netfilter/nf_defrag_ipv6_hooks.c b/net/ipv6/netfilter/nf_defrag_ipv6_hooks.c
-index e631be25337e..72dd3e202375 100644
+index c87b48359e8f..9a0590bb9da0 100644
 --- a/net/ipv6/netfilter/nf_defrag_ipv6_hooks.c
 +++ b/net/ipv6/netfilter/nf_defrag_ipv6_hooks.c
 @@ -14,8 +14,7 @@
@@ -253,7 +254,7 @@ index e631be25337e..72dd3e202375 100644
  #include <linux/netfilter_ipv6.h>
  #include <linux/netfilter_bridge.h>
 diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
-index b939b94e7e91..6edd2ac8ae4b 100644
+index ee754e3d7152..4aa22123f922 100644
 --- a/net/ipv6/reassembly.c
 +++ b/net/ipv6/reassembly.c
 @@ -57,7 +57,7 @@
@@ -336,7 +337,7 @@ index b939b94e7e91..6edd2ac8ae4b 100644
  }
  
  static struct frag_queue *
-@@ -696,42 +641,19 @@ static struct pernet_operations ip6_frags_ops = {
+@@ -703,42 +648,19 @@ static struct pernet_operations ip6_frags_ops = {
  	.exit = ipv6_frags_exit_net,
  };
  
@@ -385,7 +386,7 @@ index b939b94e7e91..6edd2ac8ae4b 100644
  	ip6_frags.qsize = sizeof(struct frag_queue);
  	ip6_frags.frag_expire = ip6_frag_expire;
 diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
-index 3e33c382367f..86a75105af1a 100644
+index 284aca2a252d..fbbac6372b7e 100644
 --- a/net/openvswitch/conntrack.c
 +++ b/net/openvswitch/conntrack.c
 @@ -26,6 +26,7 @@

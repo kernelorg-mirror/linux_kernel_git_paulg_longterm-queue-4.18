@@ -1,4 +1,4 @@
-From 9d5dcc93a6ddfc78124f006ccd3637ce070ef2fc Mon Sep 17 00:00:00 2001
+From 357207636de6042ab59bffb73a9eceaf95b57b45 Mon Sep 17 00:00:00 2001
 From: Kan Liang <kan.liang@linux.intel.com>
 Date: Tue, 2 Apr 2019 12:44:58 -0700
 Subject: [PATCH] perf/x86: Fix incorrect PEBS_REGS
@@ -32,12 +32,13 @@ Fixes: 2fe1bc1f501d ("perf/x86: Enable free running PEBS for REGS_USER/INTR")
 Link: https://lkml.kernel.org/r/20190402194509.2832-2-kan.liang@linux.intel.com
 [ Renamed it to PEBS_GP_REGS - as 'GPRS' is used elsewhere ;-) ]
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index f61dcbef20ff..f9451566cd9b 100644
+index 7d02a51c9a8f..0d806adb5707 100644
 --- a/arch/x86/events/intel/core.c
 +++ b/arch/x86/events/intel/core.c
-@@ -3131,7 +3131,7 @@ static unsigned long intel_pmu_large_pebs_flags(struct perf_event *event)
+@@ -3009,7 +3009,7 @@ static unsigned long intel_pmu_large_pebs_flags(struct perf_event *event)
  		flags &= ~PERF_SAMPLE_TIME;
  	if (!event->attr.exclude_kernel)
  		flags &= ~PERF_SAMPLE_REGS_USER;
@@ -47,7 +48,7 @@ index f61dcbef20ff..f9451566cd9b 100644
  	return flags;
  }
 diff --git a/arch/x86/events/perf_event.h b/arch/x86/events/perf_event.h
-index a75955741c50..1e98a42b560a 100644
+index 960903721d5a..b07786fa61f0 100644
 --- a/arch/x86/events/perf_event.h
 +++ b/arch/x86/events/perf_event.h
 @@ -96,25 +96,25 @@ struct amd_nb {
