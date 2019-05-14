@@ -323,4 +323,8 @@ team-fix-possible-recursive-locking-when-add-slaves.patch
 # e59f5bd759b7dee57593c5b6c0441609bda5d530 -- v5.0-rc1~137^2~61
 powerpc-fsl-Add-FSL_PPC_BOOK3E-as-supported-arch-for.patch
 
+ALSA-hda-realtek-Add-new-Dell-platform-for-headset-m.patch
+ip6-fix-skb-leak-in-ip6frag_expire_frag_queue.patch
+staging-most-core-replace-strcpy-by-strscpy.patch
+
 Linux-4.18.37.patch
