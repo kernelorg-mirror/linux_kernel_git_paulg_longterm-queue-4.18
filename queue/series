@@ -196,8 +196,6 @@ ALSA-info-Fix-racy-addition-deletion-of-nodes.patch
 percpu-stop-printing-kernel-addresses.patch
 # ba4aa02b417f08a0bee5e7b8ed70cac788a7c854 -- v4.20-rc1~169^2~5^2~11
 tools-include-Adopt-linux-bits.h.patch
-# 71492580571467fb7177aade19c18ce7486267f5 -- v5.1-rc1~164^2~41
-locking-lockdep-Add-debug_locks-check-in-__lock_down.patch
 # 0ef235c71755c5f36c50282fcf2d7d08709be344 -- v4.20-rc1~14^2~125^2~28
 netfilter-nf_tables-warn-when-expr-implements-only-o.patch
 # 7caa56f006e9d712b44f27b32520c66420d5cbc6 -- v5.1-rc7~20^2~11^2~2
