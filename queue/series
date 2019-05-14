@@ -1,9 +1,9 @@
 # 1da6c4d9140cb7c13e87667dc4e1488d6c8fc10f -- v5.1-rc4~19^2~27^2~7
 bpf-fix-use-after-free-in-bpf_evict_inode.patch
 # stable specific
-mm-hide-incomplete-nr_indirectly_reclaimable-in-proc-zoneinfo.patch
+mm-hide-incomplete-nr_indirectly_reclaimable-in-proc.patch
 # stable specific
-mm-hide-incomplete-nr_indirectly_reclaimable-in-sysfs.patch
+mm-hide-incomplete-nr_indirectly_reclaimable-in-sysf.patch
 # 92480b3977fd3884649d404cbbaf839b70035699 -- v5.1-rc6~26^2~15
 bonding-fix-event-handling-for-stacked-bonds.patch
 # 8065a779f17e94536a1c4dcee4f9d88011672f97 -- v5.1-rc6~21^2~29

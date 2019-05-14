@@ -1,9 +1,8 @@
-From c29f9010a35604047f96a7e9d6cbabfa36d996d1 Mon Sep 17 00:00:00 2001
+From 41a2fc4083f6cd4186f4f683526cd29894b45f82 Mon Sep 17 00:00:00 2001
 From: Roman Gushchin <guro@fb.com>
 Date: Tue, 30 Oct 2018 17:48:25 +0000
-Subject: mm: hide incomplete nr_indirectly_reclaimable in /proc/zoneinfo
-
-From: Roman Gushchin <guro@fb.com>
+Subject: [PATCH] mm: hide incomplete nr_indirectly_reclaimable in
+ /proc/zoneinfo
 
 [fixed differently upstream, this is a work-around to resolve it for 4.19.y]
 
@@ -49,14 +48,13 @@ Cc: Vlastimil Babka <vbabka@suse.cz>
 Cc: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
----
- mm/vmstat.c |    4 ++++
- 1 file changed, 4 insertions(+)
-
+diff --git a/mm/vmstat.c b/mm/vmstat.c
+index 7878da76abf2..2878dc4e9af6 100644
 --- a/mm/vmstat.c
 +++ b/mm/vmstat.c
-@@ -1547,6 +1547,10 @@ static void zoneinfo_show_print(struct s
+@@ -1547,6 +1547,10 @@ static void zoneinfo_show_print(struct seq_file *m, pg_data_t *pgdat,
  	if (is_zone_first_populated(pgdat, zone)) {
  		seq_printf(m, "\n  per-node stats");
  		for (i = 0; i < NR_VM_NODE_STAT_ITEMS; i++) {
@@ -67,3 +65,6 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
  			seq_printf(m, "\n      %-12s %lu",
  				vmstat_text[i + NR_VM_ZONE_STAT_ITEMS +
  				NR_VM_NUMA_STAT_ITEMS],
+-- 
+2.17.1
+
