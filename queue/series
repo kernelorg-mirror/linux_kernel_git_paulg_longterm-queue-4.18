@@ -210,8 +210,6 @@ drm-rockchip-fix-for-mailbox-read-validation.patch
 powerpc-vdso32-fix-CLOCK_MONOTONIC-on-PPC64.patch
 # c97617a81a7616d49bc3700959e08c6c6f447093 -- v5.0-rc6~32^2
 ALSA-hda-ca0132-Fix-build-error-without-CONFIG_PCI.patch
-# 3acca1dd17060332cfab15693733cdaf9fba1c90 -- v5.1-rc1~178^2~5
-net-dsa-mv88e6xxx-add-call-to-mv88e6xxx_ports_cmode_.patch
 # 05fd5c2c61732152a6bddc318aae62d7e436629b -- v5.1-rc7~17^2~2
 cifs-fix-memory-leak-in-SMB2_read.patch
 # 652727bbe1b17993636346716ae5867627793647 -- v5.1-rc7~17^2~1
