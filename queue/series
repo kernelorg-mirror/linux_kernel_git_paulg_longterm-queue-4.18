@@ -1,3 +1,5 @@
+# 42e2acde1237878462b028f5a27d9cc5bea7502c -- v5.0-rc1~137^2~193
+powerpc-64s-Include-cpu-header.patch
 # 1da6c4d9140cb7c13e87667dc4e1488d6c8fc10f -- v5.1-rc4~19^2~27^2~7
 bpf-fix-use-after-free-in-bpf_evict_inode.patch
 # stable specific
