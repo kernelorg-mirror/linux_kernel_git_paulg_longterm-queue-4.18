@@ -1,4 +1,4 @@
-From 7494cec6cb3ba7385a6a223b81906384f15aae34 Mon Sep 17 00:00:00 2001
+From cf76060b792bf8afa729740e6a33a5afe79bcbd9 Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Tue, 19 Mar 2019 12:56:23 +0000
 Subject: [PATCH] KVM: arm/arm64: vgic-its: Take the srcu lock when parsing the
@@ -52,12 +52,12 @@ Reviewed-by: Eric Auger <eric.auger@redhat.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
 
 diff --git a/virt/kvm/arm/vgic/vgic-its.c b/virt/kvm/arm/vgic/vgic-its.c
-index c41e11fd841c..fcb2fceaa4a5 100644
+index 154f690397b2..3d52a206d19c 100644
 --- a/virt/kvm/arm/vgic/vgic-its.c
 +++ b/virt/kvm/arm/vgic/vgic-its.c
-@@ -754,8 +754,9 @@ static bool vgic_its_check_id(struct vgic_its *its, u64 baser, u32 id,
+@@ -753,8 +753,9 @@ static bool vgic_its_check_id(struct vgic_its *its, u64 baser, u32 id,
+ 	int l1_tbl_size = GITS_BASER_NR_PAGES(baser) * SZ_64K;
  	u64 indirect_ptr, type = GITS_BASER_TYPE(baser);
- 	phys_addr_t base = GITS_BASER_ADDR_48_to_52(baser);
  	int esz = GITS_BASER_ENTRY_SIZE(baser);
 -	int index;
 +	int index, idx;
@@ -66,7 +66,7 @@ index c41e11fd841c..fcb2fceaa4a5 100644
  
  	switch (type) {
  	case GITS_BASER_TYPE_DEVICE:
-@@ -782,7 +783,8 @@ static bool vgic_its_check_id(struct vgic_its *its, u64 baser, u32 id,
+@@ -781,7 +782,8 @@ static bool vgic_its_check_id(struct vgic_its *its, u64 baser, u32 id,
  
  		if (eaddr)
  			*eaddr = addr;
@@ -76,7 +76,7 @@ index c41e11fd841c..fcb2fceaa4a5 100644
  	}
  
  	/* calculate and check the index into the 1st level */
-@@ -812,7 +814,12 @@ static bool vgic_its_check_id(struct vgic_its *its, u64 baser, u32 id,
+@@ -815,7 +817,12 @@ static bool vgic_its_check_id(struct vgic_its *its, u64 baser, u32 id,
  
  	if (eaddr)
  		*eaddr = indirect_ptr;
