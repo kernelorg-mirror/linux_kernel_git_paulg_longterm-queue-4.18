@@ -74,6 +74,10 @@ net-tls-avoid-NULL-pointer-deref-on-nskb-sk-in-fallb.patch
 rxrpc-Fix-net-namespace-cleanup.patch
 sctp-avoid-running-the-sctp-state-machine-recursivel.patch
 selftests-fib_rule_tests-print-the-result-and-return.patch
+packet-validate-address-length.patch
+packet-validate-address-length-if-non-zero.patch
+packet-Do-not-leak-dev-refcounts-on-error-exit.patch
+af_packet-fix-raw-sockets-over-6in4-tunnel.patch
 packet-validate-msg_namelen-in-send-directly.patch
 bnxt_en-Improve-multicast-address-setup-logic.patch
 bnxt_en-Free-short-FW-command-HWRM-memory-in-error-p.patch
