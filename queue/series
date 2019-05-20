@@ -43,7 +43,6 @@ drm-Fix-drm_release-and-device-unplug.patch
 gpio-aspeed-fix-a-potential-NULL-pointer-dereference.patch
 drm-meson-Fix-invalid-pointer-in-meson_drv_unbind.patch
 drm-meson-Uninstall-IRQ-handler.patch
-ARM-davinci-fix-build-failure-with-allnoconfig.patch
 scsi-mpt3sas-Fix-kernel-panic-during-expander-reset.patch
 scsi-aacraid-Insure-we-don-t-access-PCIe-space-durin.patch
 scsi-qla4xxx-fix-a-potential-NULL-pointer-dereferenc.patch
