@@ -1,0 +1,33 @@
+From 2dbed152e2d4c3fe2442284918d14797898b1e8a Mon Sep 17 00:00:00 2001
+From: Sekhar Nori <nsekhar@ti.com>
+Date: Wed, 20 Feb 2019 16:36:52 +0530
+Subject: [PATCH] ARM: davinci: fix build failure with allnoconfig
+
+commit 2dbed152e2d4c3fe2442284918d14797898b1e8a upstream.
+
+allnoconfig build with just ARCH_DAVINCI enabled
+fails because drivers/clk/davinci/* depends on
+REGMAP being enabled.
+
+Fix it by selecting REGMAP_MMIO when building in
+DaVinci support.
+
+Signed-off-by: Sekhar Nori <nsekhar@ti.com>
+Reviewed-by: David Lechner <david@lechnology.com>
+Signed-off-by: Arnd Bergmann <arnd@arndb.de>
+
+diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
+index 054ead960f98..850b4805e2d1 100644
+--- a/arch/arm/Kconfig
++++ b/arch/arm/Kconfig
+@@ -596,6 +596,7 @@ config ARCH_DAVINCI
+ 	select HAVE_IDE
+ 	select PM_GENERIC_DOMAINS if PM
+ 	select PM_GENERIC_DOMAINS_OF if PM && OF
++	select REGMAP_MMIO
+ 	select RESET_CONTROLLER
+ 	select SPARSE_IRQ
+ 	select USE_OF
+-- 
+2.7.4
+
