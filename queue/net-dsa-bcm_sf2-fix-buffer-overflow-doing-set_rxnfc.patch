@@ -1,4 +1,4 @@
-From f949a12fd697479f68d99dc65e9bbab68ee49043 Mon Sep 17 00:00:00 2001
+From d27466f8f6090d77d2f239e1fa865d0beb000bb1 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Tue, 30 Apr 2019 13:44:19 +0300
 Subject: [PATCH] net: dsa: bcm_sf2: fix buffer overflow doing set_rxnfc
@@ -14,10 +14,10 @@ Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/dsa/bcm_sf2_cfp.c b/drivers/net/dsa/bcm_sf2_cfp.c
-index e6234d209787..4212bc4a5f31 100644
+index b89acaee12d4..50842c9e7820 100644
 --- a/drivers/net/dsa/bcm_sf2_cfp.c
 +++ b/drivers/net/dsa/bcm_sf2_cfp.c
-@@ -886,6 +886,9 @@ static int bcm_sf2_cfp_rule_set(struct dsa_switch *ds, int port,
+@@ -740,6 +740,9 @@ static int bcm_sf2_cfp_rule_set(struct dsa_switch *ds, int port,
  	     fs->m_ext.data[1]))
  		return -EINVAL;
  
@@ -27,8 +27,8 @@ index e6234d209787..4212bc4a5f31 100644
  	if (fs->location != RX_CLS_LOC_ANY &&
  	    test_bit(fs->location, priv->cfp.used))
  		return -EBUSY;
-@@ -974,6 +977,9 @@ static int bcm_sf2_cfp_rule_del(struct bcm_sf2_priv *priv, int port, u32 loc)
- 	struct cfp_rule *rule;
+@@ -827,6 +830,9 @@ static int bcm_sf2_cfp_rule_del(struct bcm_sf2_priv *priv, int port,
+ 	u32 next_loc = 0;
  	int ret;
  
 +	if (loc >= CFP_NUM_RULES)
