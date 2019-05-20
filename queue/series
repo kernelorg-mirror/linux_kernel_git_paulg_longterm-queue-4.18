@@ -10,8 +10,6 @@ s390-limit-brk-randomization-to-32MB.patch
 net-ieee802154-fix-a-potential-NULL-pointer-derefere.patch
 qlcnic-Avoid-potential-NULL-pointer-dereference.patch
 xsk-fix-umem-memory-leak-on-cleanup.patch
-staging-axis-fifo-add-CONFIG_OF-dependency.patch
-staging-mt7621-pci-fix-build-without-pci-support.patch
 netfilter-nft_set_rbtree-check-for-inactive-element-.patch
 netfilter-bridge-set-skb-transport_header-before-ent.patch
 netfilter-ip6t_srh-fix-NULL-pointer-dereferences.patch
