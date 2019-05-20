@@ -1,4 +1,4 @@
-From 776e78677f514ecddd12dba48b9040958999bd5a Mon Sep 17 00:00:00 2001
+From 47d188f32881ab5fd438cb2e50cd31455af4dd47 Mon Sep 17 00:00:00 2001
 From: Jean-Philippe Brucker <jean-philippe.brucker@arm.com>
 Date: Fri, 22 Mar 2019 15:26:56 +0000
 Subject: [PATCH] drm/meson: Fix invalid pointer in meson_drv_unbind()
@@ -24,10 +24,10 @@ Signed-off-by: Neil Armstrong <narmstrong@baylibre.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190322152657.13752-1-jean-philippe.brucker@arm.com
 
 diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
-index 2281ed3eb774..7e85802c5398 100644
+index a593295ecc98..2c891f0dd7bc 100644
 --- a/drivers/gpu/drm/meson/meson_drv.c
 +++ b/drivers/gpu/drm/meson/meson_drv.c
-@@ -356,8 +356,8 @@ static int meson_drv_bind(struct device *dev)
+@@ -312,8 +312,8 @@ static int meson_drv_bind(struct device *dev)
  
  static void meson_drv_unbind(struct device *dev)
  {
@@ -36,8 +36,8 @@ index 2281ed3eb774..7e85802c5398 100644
 +	struct meson_drm *priv = dev_get_drvdata(dev);
 +	struct drm_device *drm = priv->drm;
  
- 	if (priv->canvas) {
- 		meson_canvas_free(priv->canvas, priv->canvas_id_osd1);
+ 	drm_dev_unregister(drm);
+ 	drm_kms_helper_poll_fini(drm);
 -- 
 2.7.4
 
