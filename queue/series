@@ -9,7 +9,6 @@ ARM-dts-bcm283x-Fix-hdmi-hpd-gpio-pull.patch
 s390-limit-brk-randomization-to-32MB.patch
 net-ieee802154-fix-a-potential-NULL-pointer-derefere.patch
 ieee802154-hwsim-propagate-genlmsg_reply-return-code.patch
-net-stmmac-don-t-set-own-bit-too-early-for-jumbo-fra.patch
 qlcnic-Avoid-potential-NULL-pointer-dereference.patch
 xsk-fix-umem-memory-leak-on-cleanup.patch
 staging-axis-fifo-add-CONFIG_OF-dependency.patch
@@ -96,7 +95,6 @@ i2c-Remove-unnecessary-call-to-irq_find_mapping.patch
 i2c-Clear-client-irq-in-i2c_device_remove.patch
 i2c-Allow-recovery-of-the-initial-IRQ-by-an-I2C-clie.patch
 i2c-Prevent-runtime-suspend-of-adapter-when-Host-Not.patch
-ALSA-hda-realtek-Add-new-Dell-platform-for-headset-m.patch
 ALSA-hda-realtek-Fixed-Dell-AIO-speaker-noise.patch
 ALSA-hda-realtek-Apply-the-fixup-for-ASUS-Q325UAR.patch
 USB-yurex-Fix-protection-fault-after-device-removal.patch
@@ -106,7 +104,6 @@ usb-usbip-fix-isoc-packet-num-validation-in-get_pipe.patch
 USB-core-Fix-unterminated-string-returned-by-usb_str.patch
 USB-core-Fix-bug-caused-by-duplicate-interface-PM-us.patch
 nvme-loop-init-nvmet_ctrl-fatal_err_work-when-alloca.patch
-efi-Fix-debugobjects-warning-on-efi_rts_work.patch
 arm64-dts-rockchip-fix-rk3328-roc-cc-gmac2io-tx-rx_d.patch
 HID-logitech-check-the-return-value-of-create_single.patch
 HID-debug-fix-race-condition-with-between-rdesc_show.patch
@@ -156,7 +153,6 @@ ARM-orion-don-t-use-using-64-bit-DMA-masks.patch
 ARM-iop-don-t-use-using-64-bit-DMA-masks.patch
 block-pass-no-op-callback-to-INIT_WORK.patch
 perf-x86-amd-Update-generic-hardware-cache-events-fo.patch
-Bluetooth-btusb-request-wake-pin-with-NOAUTOEN.patch
 clk-qcom-Add-missing-freq-for-usb30_master_clk-on-89.patch
 staging-iio-adt7316-allow-adt751x-to-use-internal-vr.patch
 staging-iio-adt7316-fix-the-dac-read-calculation.patch
