@@ -1,4 +1,4 @@
-From 4cb6560514fa19d556954b88128f3846fee66a03 Mon Sep 17 00:00:00 2001
+From 8cdcb6e6790a9df66845398a102855bb6fa46736 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>
 Date: Thu, 28 Feb 2019 22:57:33 +0100
 Subject: [PATCH] leds: trigger: netdev: fix refcnt leak on interface rename
@@ -35,11 +35,11 @@ Acked-by: Pavel Machek <pavel@ucw.cz>
 Signed-off-by: Jacek Anaszewski <jacek.anaszewski@gmail.com>
 
 diff --git a/drivers/leds/trigger/ledtrig-netdev.c b/drivers/leds/trigger/ledtrig-netdev.c
-index 3dd3ed46d473..167a94c02d05 100644
+index 6df4781a6308..54db75200c94 100644
 --- a/drivers/leds/trigger/ledtrig-netdev.c
 +++ b/drivers/leds/trigger/ledtrig-netdev.c
-@@ -301,11 +301,11 @@ static int netdev_trig_notify(struct notifier_block *nb,
- 		container_of(nb, struct led_netdev_data, notifier);
+@@ -299,11 +299,11 @@ static int netdev_trig_notify(struct notifier_block *nb,
+ 							    notifier);
  
  	if (evt != NETDEV_UP && evt != NETDEV_DOWN && evt != NETDEV_CHANGE
 -	    && evt != NETDEV_REGISTER && evt != NETDEV_UNREGISTER
@@ -53,7 +53,7 @@ index 3dd3ed46d473..167a94c02d05 100644
  		return NOTIFY_DONE;
  
  	cancel_delayed_work_sync(&trigger_data->work);
-@@ -320,12 +320,9 @@ static int netdev_trig_notify(struct notifier_block *nb,
+@@ -318,12 +318,9 @@ static int netdev_trig_notify(struct notifier_block *nb,
  		dev_hold(dev);
  		trigger_data->net_dev = dev;
  		break;
