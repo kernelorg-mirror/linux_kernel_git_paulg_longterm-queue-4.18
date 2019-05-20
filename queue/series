@@ -55,7 +55,6 @@ scsi-zfcp-reduce-flood-of-fcrscn1-trace-records-on-m.patch
 x86-mm-Don-t-exceed-the-valid-physical-address-space.patch
 libata-fix-using-DMA-buffers-on-stack.patch
 gpio-of-Fix-of_gpiochip_add-error-path.patch
-nvme-multipath-relax-ANA-state-check.patch
 perf-machine-Update-kernel-map-address-and-re-order-.patch
 kconfig-mn-conf-handle-backspace-H-key.patch
 iommu-amd-Reserve-exclusion-range-in-iova-domain.patch
