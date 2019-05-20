@@ -1,4 +1,4 @@
-From daf5cc27eed99afdea8d96e71b89ba41f5406ef6 Mon Sep 17 00:00:00 2001
+From 6112459d7f6bc751e7438b0fc7ac2b1733d9bfda Mon Sep 17 00:00:00 2001
 From: Al Viro <viro@zeniv.linux.org.uk>
 Date: Tue, 26 Mar 2019 01:38:58 +0000
 Subject: [PATCH] ceph: fix use-after-free on symlink traversal
@@ -14,7 +14,7 @@ Reviewed-by: Jeff Layton <jlayton@kernel.org>
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
 
 diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
-index e3346628efe2..2d61ddda9bf5 100644
+index 4b1eda26480b..162618ad4f2b 100644
 --- a/fs/ceph/inode.c
 +++ b/fs/ceph/inode.c
 @@ -524,6 +524,7 @@ static void ceph_i_callback(struct rcu_head *head)
@@ -25,8 +25,8 @@ index e3346628efe2..2d61ddda9bf5 100644
  	kmem_cache_free(ceph_inode_cachep, ci);
  }
  
-@@ -566,7 +567,6 @@ void ceph_destroy_inode(struct inode *inode)
- 		}
+@@ -561,7 +562,6 @@ void ceph_destroy_inode(struct inode *inode)
+ 		ceph_put_snap_realm(mdsc, realm);
  	}
  
 -	kfree(ci->i_symlink);
