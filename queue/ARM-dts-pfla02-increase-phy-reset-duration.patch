@@ -1,4 +1,4 @@
-From 032f85c9360fb1a08385c584c2c4ed114b33c260 Mon Sep 17 00:00:00 2001
+From d2902879e0f60eb82c6e22d63b216f258f16e2a3 Mon Sep 17 00:00:00 2001
 From: Marco Felsch <m.felsch@pengutronix.de>
 Date: Mon, 4 Mar 2019 11:49:40 +0100
 Subject: [PATCH] ARM: dts: pfla02: increase phy reset duration
@@ -28,12 +28,12 @@ Fixes: 3180f956668e ("ARM: dts: Phytec imx6q pfla02 and pbab01 support")
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
 
 diff --git a/arch/arm/boot/dts/imx6qdl-phytec-pfla02.dtsi b/arch/arm/boot/dts/imx6qdl-phytec-pfla02.dtsi
-index 433bf09a1954..027df06c5dc7 100644
+index ed1aafd56973..fe4e89d773f5 100644
 --- a/arch/arm/boot/dts/imx6qdl-phytec-pfla02.dtsi
 +++ b/arch/arm/boot/dts/imx6qdl-phytec-pfla02.dtsi
-@@ -91,6 +91,7 @@
+@@ -89,6 +89,7 @@
+ 	pinctrl-names = "default";
  	pinctrl-0 = <&pinctrl_enet>;
- 	phy-handle = <&ethphy>;
  	phy-mode = "rgmii";
 +	phy-reset-duration = <10>; /* in msecs */
  	phy-reset-gpios = <&gpio3 23 GPIO_ACTIVE_LOW>;
