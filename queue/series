@@ -8,7 +8,6 @@ fs-prevent-page-refcount-overflow-in-pipe_buf_get.patch
 ARM-dts-bcm283x-Fix-hdmi-hpd-gpio-pull.patch
 s390-limit-brk-randomization-to-32MB.patch
 net-ieee802154-fix-a-potential-NULL-pointer-derefere.patch
-ieee802154-hwsim-propagate-genlmsg_reply-return-code.patch
 qlcnic-Avoid-potential-NULL-pointer-dereference.patch
 xsk-fix-umem-memory-leak-on-cleanup.patch
 staging-axis-fifo-add-CONFIG_OF-dependency.patch
