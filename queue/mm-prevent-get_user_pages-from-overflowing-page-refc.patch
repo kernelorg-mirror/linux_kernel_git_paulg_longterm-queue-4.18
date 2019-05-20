@@ -1,4 +1,4 @@
-From 8fde12ca79aff9b5ba951fce1a2641901b8d8e64 Mon Sep 17 00:00:00 2001
+From 7c141031606bc70e3da1a1af5c110cdeddc8b2c7 Mon Sep 17 00:00:00 2001
 From: Linus Torvalds <torvalds@linux-foundation.org>
 Date: Thu, 11 Apr 2019 10:49:19 -0700
 Subject: [PATCH] mm: prevent get_user_pages() from overflowing page refcount
@@ -16,27 +16,26 @@ Reported-by: Jann Horn <jannh@google.com>
 Acked-by: Matthew Wilcox <willy@infradead.org>
 Cc: stable@kernel.org
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+[PG: diffstat differs since 4.18 already had {} parts.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/gup.c b/mm/gup.c
-index 75029649baca..81e0bdefa2cc 100644
+index 031b244ee4c8..f2efc9d224ce 100644
 --- a/mm/gup.c
 +++ b/mm/gup.c
-@@ -157,8 +157,12 @@ retry:
- 		goto retry;
+@@ -153,7 +153,10 @@ static struct page *follow_page_pte(struct vm_area_struct *vma,
  	}
  
--	if (flags & FOLL_GET)
+ 	if (flags & FOLL_GET) {
 -		get_page(page);
-+	if (flags & FOLL_GET) {
 +		if (unlikely(!try_get_page(page))) {
 +			page = ERR_PTR(-ENOMEM);
 +			goto out;
 +		}
-+	}
- 	if (flags & FOLL_TOUCH) {
- 		if ((flags & FOLL_WRITE) &&
- 		    !pte_dirty(pte) && !PageDirty(page))
-@@ -295,7 +299,10 @@ retry_locked:
+ 
+ 		/* drop the pgmap reference now that we hold the page */
+ 		if (pgmap) {
+@@ -296,7 +299,10 @@ static struct page *follow_pmd_mask(struct vm_area_struct *vma,
  			if (pmd_trans_unstable(pmd))
  				ret = -EBUSY;
  		} else {
@@ -48,7 +47,7 @@ index 75029649baca..81e0bdefa2cc 100644
  			spin_unlock(ptl);
  			lock_page(page);
  			ret = split_huge_page(page);
-@@ -497,7 +504,10 @@ static int get_gate_page(struct mm_struct *mm, unsigned long address,
+@@ -480,7 +486,10 @@ static int get_gate_page(struct mm_struct *mm, unsigned long address,
  		if (is_device_public_page(*page))
  			goto unmap;
  	}
@@ -60,7 +59,7 @@ index 75029649baca..81e0bdefa2cc 100644
  out:
  	ret = 0;
  unmap:
-@@ -1393,6 +1403,20 @@ static void undo_dev_pagemap(int *nr, int nr_start, struct page **pages)
+@@ -1368,6 +1377,20 @@ static void undo_dev_pagemap(int *nr, int nr_start, struct page **pages)
  	}
  }
  
@@ -81,7 +80,7 @@ index 75029649baca..81e0bdefa2cc 100644
  #ifdef CONFIG_ARCH_HAS_PTE_SPECIAL
  static int gup_pte_range(pmd_t pmd, unsigned long addr, unsigned long end,
  			 int write, struct page **pages, int *nr)
-@@ -1427,9 +1451,9 @@ static int gup_pte_range(pmd_t pmd, unsigned long addr, unsigned long end,
+@@ -1402,9 +1425,9 @@ static int gup_pte_range(pmd_t pmd, unsigned long addr, unsigned long end,
  
  		VM_BUG_ON(!pfn_valid(pte_pfn(pte)));
  		page = pte_page(pte);
@@ -93,7 +92,7 @@ index 75029649baca..81e0bdefa2cc 100644
  			goto pte_unmap;
  
  		if (unlikely(pte_val(pte) != pte_val(*ptep))) {
-@@ -1568,8 +1592,8 @@ static int gup_huge_pmd(pmd_t orig, pmd_t *pmdp, unsigned long addr,
+@@ -1543,8 +1566,8 @@ static int gup_huge_pmd(pmd_t orig, pmd_t *pmdp, unsigned long addr,
  		refs++;
  	} while (addr += PAGE_SIZE, addr != end);
  
@@ -104,7 +103,7 @@ index 75029649baca..81e0bdefa2cc 100644
  		*nr -= refs;
  		return 0;
  	}
-@@ -1606,8 +1630,8 @@ static int gup_huge_pud(pud_t orig, pud_t *pudp, unsigned long addr,
+@@ -1581,8 +1604,8 @@ static int gup_huge_pud(pud_t orig, pud_t *pudp, unsigned long addr,
  		refs++;
  	} while (addr += PAGE_SIZE, addr != end);
  
@@ -115,7 +114,7 @@ index 75029649baca..81e0bdefa2cc 100644
  		*nr -= refs;
  		return 0;
  	}
-@@ -1643,8 +1667,8 @@ static int gup_huge_pgd(pgd_t orig, pgd_t *pgdp, unsigned long addr,
+@@ -1618,8 +1641,8 @@ static int gup_huge_pgd(pgd_t orig, pgd_t *pgdp, unsigned long addr,
  		refs++;
  	} while (addr += PAGE_SIZE, addr != end);
  
@@ -127,10 +126,10 @@ index 75029649baca..81e0bdefa2cc 100644
  		return 0;
  	}
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 8dfdffc34a99..c220315dc533 100644
+index 063045af1f56..75248c5975e4 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -4298,6 +4298,19 @@ long follow_hugetlb_page(struct mm_struct *mm, struct vm_area_struct *vma,
+@@ -4290,6 +4290,19 @@ long follow_hugetlb_page(struct mm_struct *mm, struct vm_area_struct *vma,
  
  		pfn_offset = (vaddr & ~huge_page_mask(h)) >> PAGE_SHIFT;
  		page = pte_page(huge_ptep_get(pte));
