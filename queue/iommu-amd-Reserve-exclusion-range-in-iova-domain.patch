@@ -1,4 +1,4 @@
-From 8aafaaf2212192012f5bae305bb31cdf7681d777 Mon Sep 17 00:00:00 2001
+From 32918bd3e01801416c0b90ae97891435bbbf670e Mon Sep 17 00:00:00 2001
 From: Joerg Roedel <jroedel@suse.de>
 Date: Thu, 28 Mar 2019 11:44:59 +0100
 Subject: [PATCH] iommu/amd: Reserve exclusion range in iova-domain
@@ -18,10 +18,10 @@ Signed-off-by: Joerg Roedel <jroedel@suse.de>
 Reviewed-by: Gary R Hook <gary.hook@amd.com>
 
 diff --git a/drivers/iommu/amd_iommu.c b/drivers/iommu/amd_iommu.c
-index 21cb088d6687..f7cdd2ab7f11 100644
+index 960ccf387ad7..5e859102de22 100644
 --- a/drivers/iommu/amd_iommu.c
 +++ b/drivers/iommu/amd_iommu.c
-@@ -3169,21 +3169,24 @@ static void amd_iommu_get_resv_regions(struct device *dev,
+@@ -3129,21 +3129,24 @@ static void amd_iommu_get_resv_regions(struct device *dev,
  		return;
  
  	list_for_each_entry(entry, &amd_iommu_unity_map, list) {
@@ -47,13 +47,13 @@ index 21cb088d6687..f7cdd2ab7f11 100644
 -						 IOMMU_RESV_DIRECT);
 +						 length, prot, type);
  		if (!region) {
- 			dev_err(dev, "Out of memory allocating dm-regions\n");
- 			return;
+ 			pr_err("Out of memory allocating dm-regions for %s\n",
+ 				dev_name(dev));
 diff --git a/drivers/iommu/amd_iommu_init.c b/drivers/iommu/amd_iommu_init.c
-index f773792d77fd..1b1378619fc9 100644
+index 9a7f42e730bc..e90252f37309 100644
 --- a/drivers/iommu/amd_iommu_init.c
 +++ b/drivers/iommu/amd_iommu_init.c
-@@ -2013,6 +2013,9 @@ static int __init init_unity_map_range(struct ivmd_header *m)
+@@ -1981,6 +1981,9 @@ static int __init init_unity_map_range(struct ivmd_header *m)
  	if (e == NULL)
  		return -ENOMEM;
  
@@ -63,7 +63,7 @@ index f773792d77fd..1b1378619fc9 100644
  	switch (m->type) {
  	default:
  		kfree(e);
-@@ -2059,9 +2062,7 @@ static int __init init_memory_definitions(struct acpi_table_header *table)
+@@ -2027,9 +2030,7 @@ static int __init init_memory_definitions(struct acpi_table_header *table)
  
  	while (p < end) {
  		m = (struct ivmd_header *)p;
@@ -75,10 +75,10 @@ index f773792d77fd..1b1378619fc9 100644
  
  		p += m->length;
 diff --git a/drivers/iommu/amd_iommu_types.h b/drivers/iommu/amd_iommu_types.h
-index eae0741f72dc..87965e4d9647 100644
+index 986cbe0cc189..56b59f6c28fd 100644
 --- a/drivers/iommu/amd_iommu_types.h
 +++ b/drivers/iommu/amd_iommu_types.h
-@@ -374,6 +374,8 @@
+@@ -372,6 +372,8 @@
  #define IOMMU_PROT_IR 0x01
  #define IOMMU_PROT_IW 0x02
  
