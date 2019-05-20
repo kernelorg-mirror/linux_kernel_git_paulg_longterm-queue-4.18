@@ -23,7 +23,6 @@ usb-gadget-net2280-Fix-overrun-of-OUT-messages.patch
 usb-gadget-net2280-Fix-net2280_dequeue.patch
 usb-gadget-net2272-Fix-net2272_dequeue.patch
 ARM-dts-pfla02-increase-phy-reset-duration.patch
-i2c-i801-Add-support-for-Intel-Comet-Lake.patch
 net-ks8851-Dequeue-RX-packets-explicitly.patch
 net-ks8851-Reassert-reset-pin-if-chip-ID-check-fails.patch
 net-ks8851-Delay-requesting-IRQ-until-opened.patch
