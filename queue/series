@@ -14,7 +14,6 @@ netfilter-nft_set_rbtree-check-for-inactive-element-.patch
 netfilter-bridge-set-skb-transport_header-before-ent.patch
 netfilter-ip6t_srh-fix-NULL-pointer-dereferences.patch
 s390-qeth-fix-race-when-initializing-the-IP-address-.patch
-ARM-imx51-fix-a-leaked-reference-by-adding-missing-o.patch
 sc16is7xx-missing-unregister-delete-driver-on-error-.patch
 serial-ar933x_uart-Fix-build-failure-with-disabled-c.patch
 KVM-arm64-Reset-the-PMU-in-preemptible-context.patch
