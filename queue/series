@@ -83,7 +83,6 @@ bnxt_en-Improve-multicast-address-setup-logic.patch
 bnxt_en-Free-short-FW-command-HWRM-memory-in-error-p.patch
 bnxt_en-Fix-uninitialized-variable-usage-in-bnxt_rx_.patch
 KVM-x86-Whitelist-port-0x7e-for-pre-incrementing-rip.patch
-ALSA-line6-use-dynamic-buffers.patch
 mac80211-don-t-attempt-to-rename-ERR_PTR-debugfs-dir.patch
 i2c-synquacer-fix-enumeration-of-slave-devices.patch
 i2c-imx-correct-the-method-of-getting-private-data-i.patch
