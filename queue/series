@@ -1,3 +1,4 @@
+Revert-perf-data-Don-t-store-auxtrace-index-for-dire.patch
 ext4-zero-out-the-unused-memory-region-in-the-extent.patch
 selinux-use-kernel-linux-socket.h-for-genheaders-and.patch
 Revert-ACPICA-Clear-status-of-GPEs-before-enabling-t.patch

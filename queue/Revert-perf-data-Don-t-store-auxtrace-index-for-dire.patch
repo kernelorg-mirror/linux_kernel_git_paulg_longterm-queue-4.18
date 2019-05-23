@@ -1,0 +1,28 @@
+From c15f85115f667d73686af16bf48a8aec00a965fc Mon Sep 17 00:00:00 2001
+From: Paul Gortmaker <paul.gortmaker@windriver.com>
+Date: Thu, 23 May 2019 09:59:41 -0400
+Subject: [PATCH] Revert "perf data: Don't store auxtrace index for directory
+ data file"
+
+This reverts commit 568f74b8e2d669ed33aa833c2468c0fb033bba0a.
+
+It was dropped from the 4.19 queue as well and causes perf build regressions.
+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+
+diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
+index f5b438486a64..22ebeb92ac51 100644
+--- a/tools/perf/builtin-record.c
++++ b/tools/perf/builtin-record.c
+@@ -178,7 +178,7 @@ static int record__process_auxtrace(struct perf_tool *tool,
+ 	size_t padding;
+ 	u8 pad[8] = {0};
+ 
+-	if (!perf_data__is_pipe(data) && !perf_data__is_dir(data)) {
++	if (!perf_data__is_pipe(data)) {
+ 		off_t file_offset;
+ 		int fd = perf_data__fd(data);
+ 		int err;
+-- 
+2.7.4
+
