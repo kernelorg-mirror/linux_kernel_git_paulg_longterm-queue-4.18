@@ -91,7 +91,6 @@ i2c-Clear-client-irq-in-i2c_device_remove.patch
 i2c-Allow-recovery-of-the-initial-IRQ-by-an-I2C-clie.patch
 i2c-Prevent-runtime-suspend-of-adapter-when-Host-Not.patch
 ALSA-hda-realtek-Fixed-Dell-AIO-speaker-noise.patch
-ALSA-hda-realtek-Apply-the-fixup-for-ASUS-Q325UAR.patch
 USB-yurex-Fix-protection-fault-after-device-removal.patch
 USB-w1-ds2490-Fix-bug-caused-by-improper-use-of-alts.patch
 USB-dummy-hcd-Fix-failure-to-give-back-unlinked-URBs.patch
