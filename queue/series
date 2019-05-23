@@ -173,3 +173,5 @@ i2c-i2c-stm32f7-Fix-SDADEL-minimum-formula.patch
 media-v4l2-i2c-ov7670-Fix-PLL-bypass-register-values.patch
 ASoC-wm_adsp-Check-for-buffer-in-trigger-stop.patch
 mm-kmemleak.c-fix-unused-function-warning.patch
+
+Linux-4.18.39.patch
