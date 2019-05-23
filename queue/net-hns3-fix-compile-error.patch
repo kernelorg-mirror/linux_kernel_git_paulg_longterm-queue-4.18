@@ -1,4 +1,4 @@
-From 669efc76b317b3aa550ffbf0b79d064cb00a5f96 Mon Sep 17 00:00:00 2001
+From 3f86c0562a20dc951eed37831fde3593dd53cbb4 Mon Sep 17 00:00:00 2001
 From: Xi Wang <wangxi11@huawei.com>
 Date: Tue, 26 Mar 2019 14:53:49 +0800
 Subject: [PATCH] net: hns3: fix compile error
@@ -20,7 +20,7 @@ Signed-off-by: Xi Wang <wangxi11@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/Makefile b/drivers/net/ethernet/hisilicon/hns3/hns3pf/Makefile
-index fffe8c1c45d3..0fb61d440d3b 100644
+index cb8ddd043476..d278fc7ea3ed 100644
 --- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/Makefile
 +++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/Makefile
 @@ -3,7 +3,7 @@
@@ -31,7 +31,7 @@ index fffe8c1c45d3..0fb61d440d3b 100644
 +ccflags-y := -I $(srctree)/drivers/net/ethernet/hisilicon/hns3
  
  obj-$(CONFIG_HNS3_HCLGE) += hclge.o
- hclge-objs = hclge_main.o hclge_cmd.o hclge_mdio.o hclge_tm.o hclge_mbx.o hclge_err.o  hclge_debugfs.o
+ hclge-objs = hclge_main.o hclge_cmd.o hclge_mdio.o hclge_tm.o hclge_mbx.o
 diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3vf/Makefile b/drivers/net/ethernet/hisilicon/hns3/hns3vf/Makefile
 index fb93bbd35845..6193f8fa7cf3 100644
 --- a/drivers/net/ethernet/hisilicon/hns3/hns3vf/Makefile
