@@ -1,4 +1,4 @@
-From 639e5eb3c7d67e407f2a71fccd95323751398f6f Mon Sep 17 00:00:00 2001
+From a030f51c020129404146946d20b298adfd928fd9 Mon Sep 17 00:00:00 2001
 From: Charles Keepax <ckeepax@opensource.cirrus.com>
 Date: Tue, 19 Mar 2019 11:52:04 +0000
 Subject: [PATCH] ASoC: wm_adsp: Correct handling of compressed streams that
@@ -20,19 +20,19 @@ Signed-off-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 
 diff --git a/sound/soc/codecs/wm_adsp.c b/sound/soc/codecs/wm_adsp.c
-index b93fdc8d2d6f..0de36b7eeeb2 100644
+index 75f31cdea55e..39e7e5d589cb 100644
 --- a/sound/soc/codecs/wm_adsp.c
 +++ b/sound/soc/codecs/wm_adsp.c
-@@ -3571,8 +3571,6 @@ int wm_adsp_compr_trigger(struct snd_compr_stream *stream, int cmd)
- 		if (ret < 0)
- 			break;
+@@ -3351,8 +3351,6 @@ int wm_adsp_compr_trigger(struct snd_compr_stream *stream, int cmd)
+ 			}
+ 		}
  
 -		wm_adsp_buffer_clear(compr->buf);
 -
  		/* Trigger the IRQ at one fragment of data */
  		ret = wm_adsp_buffer_write(compr->buf,
  					   HOST_BUFFER_FIELD(high_water_mark),
-@@ -3584,6 +3582,7 @@ int wm_adsp_compr_trigger(struct snd_compr_stream *stream, int cmd)
+@@ -3364,6 +3362,7 @@ int wm_adsp_compr_trigger(struct snd_compr_stream *stream, int cmd)
  		}
  		break;
  	case SNDRV_PCM_TRIGGER_STOP:
