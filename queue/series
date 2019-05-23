@@ -131,7 +131,6 @@ vfio-pci-use-correct-format-characters.patch
 scsi-core-add-new-RDAC-LENOVO-DE_Series-device.patch
 scsi-storvsc-Fix-calculation-of-sub-channel-count.patch
 arm-mach-at91-pm-fix-possible-object-reference-leak.patch
-arm64-fix-wrong-check-of-on_sdei_stack-in-nmi-contex.patch
 net-hns-fix-KASAN-use-after-free-in-hns_nic_net_xmit.patch
 net-hns-Use-NAPI_POLL_WEIGHT-for-hns-driver.patch
 net-hns-Fix-probabilistic-memory-overwrite-when-HNS-.patch
