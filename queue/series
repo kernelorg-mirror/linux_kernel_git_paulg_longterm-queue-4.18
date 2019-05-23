@@ -16,6 +16,7 @@ netfilter-bridge-set-skb-transport_header-before-ent.patch
 netfilter-ip6t_srh-fix-NULL-pointer-dereferences.patch
 s390-qeth-fix-race-when-initializing-the-IP-address-.patch
 sc16is7xx-missing-unregister-delete-driver-on-error-.patch
+sc16is7xx-move-label-err_spi-to-correct-section.patch
 serial-ar933x_uart-Fix-build-failure-with-disabled-c.patch
 KVM-arm64-Reset-the-PMU-in-preemptible-context.patch
 KVM-arm-arm64-vgic-its-Take-the-srcu-lock-when-writi.patch
@@ -121,6 +122,7 @@ net-stmmac-don-t-stop-NAPI-processing-when-dropping-.patch
 net-stmmac-don-t-overwrite-discard_frame-status.patch
 net-stmmac-fix-dropping-of-multi-descriptor-RX-frame.patch
 net-stmmac-don-t-log-oversized-frames.patch
+net-stmmac-Use-bfsize1-in-ndesc_init_rx_desc.patch
 jffs2-fix-use-after-free-on-symlink-traversal.patch
 debugfs-fix-use-after-free-on-symlink-traversal.patch
 mfd-twl-core-Disable-IRQ-while-suspended.patch
@@ -136,6 +138,7 @@ net-hns-Use-NAPI_POLL_WEIGHT-for-hns-driver.patch
 net-hns-Fix-probabilistic-memory-overwrite-when-HNS-.patch
 net-hns-fix-ICMP6-neighbor-solicitation-messages-dis.patch
 net-hns-Fix-WARNING-when-remove-HNS-driver-with-SMMU.patch
+net-hns-fix-unsigned-comparison-to-less-than-zero.patch
 libcxgb-fix-incorrect-ppmax-calculation.patch
 KVM-SVM-prevent-DBG_DECRYPT-and-DBG_ENCRYPT-overflow.patch
 kmemleak-powerpc-skip-scanning-holes-in-the-.bss-sec.patch
