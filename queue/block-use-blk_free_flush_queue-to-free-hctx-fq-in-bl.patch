@@ -1,4 +1,4 @@
-From b9a1ff504b9492ad6beb7d5606e0e3365d4d8499 Mon Sep 17 00:00:00 2001
+From 4acd5ae126a48bc3ae843f3a1d58eba9557dcad6 Mon Sep 17 00:00:00 2001
 From: Shenghui Wang <shhuiw@foxmail.com>
 Date: Mon, 1 Apr 2019 21:40:36 +0800
 Subject: [PATCH] block: use blk_free_flush_queue() to free hctx->fq in
@@ -13,18 +13,18 @@ Signed-off-by: Shenghui Wang <shhuiw@foxmail.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 
 diff --git a/block/blk-mq.c b/block/blk-mq.c
-index 3ff3d7b49969..f3b0d33bdf88 100644
+index 44f1a13957c2..59db9d8102e9 100644
 --- a/block/blk-mq.c
 +++ b/block/blk-mq.c
-@@ -2332,7 +2332,7 @@ static int blk_mq_init_hctx(struct request_queue *q,
+@@ -2183,7 +2183,7 @@ static int blk_mq_init_hctx(struct request_queue *q,
  	return 0;
  
   free_fq:
 -	kfree(hctx->fq);
 +	blk_free_flush_queue(hctx->fq);
+  sched_exit_hctx:
+ 	blk_mq_sched_exit_hctx(q, hctx, hctx_idx);
   exit_hctx:
- 	if (set->ops->exit_hctx)
- 		set->ops->exit_hctx(hctx, hctx_idx);
 -- 
 2.7.4
 
