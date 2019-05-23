@@ -1,4 +1,4 @@
-From 583e6361414903c5206258a30e5bd88cb03c0254 Mon Sep 17 00:00:00 2001
+From d45de20c03cc6b3d41573e419be13e79398318ae Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@nokia.com>
 Date: Wed, 27 Mar 2019 22:35:35 +0200
 Subject: [PATCH] net: stmmac: use correct DMA buffer size in the RX descriptor
@@ -14,6 +14,8 @@ Fix by using exact buffer sizes.
 
 Signed-off-by: Aaro Koskinen <aaro.koskinen@nokia.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+[PG: drop chunk for file not present in 4.18.x baseline.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
 index 40d6356a7e73..3dfb07a78952 100644
@@ -58,10 +60,10 @@ index 40d6356a7e73..3dfb07a78952 100644
  	if (end)
  		p->des1 |= cpu_to_le32(RDES1_END_RING);
 diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac4_descs.c b/drivers/net/ethernet/stmicro/stmmac/dwmac4_descs.c
-index 7fbb6a4dbf51..e061e9f5fad7 100644
+index 736e29635b77..313a58b68fee 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/dwmac4_descs.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac4_descs.c
-@@ -296,7 +296,7 @@ exit:
+@@ -296,7 +296,7 @@ static int dwmac4_wrback_get_rx_timestamp_status(void *desc, void *next_desc,
  }
  
  static void dwmac4_rd_init_rx_desc(struct dma_desc *p, int disable_rx_ic,
@@ -69,19 +71,6 @@ index 7fbb6a4dbf51..e061e9f5fad7 100644
 +				   int mode, int end, int bfsize)
  {
  	dwmac4_set_rx_owner(p, disable_rx_ic);
- }
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
-index 1d858fdec997..98fa471da7c0 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
-@@ -123,7 +123,7 @@ static int dwxgmac2_get_rx_timestamp_status(void *desc, void *next_desc,
- }
- 
- static void dwxgmac2_init_rx_desc(struct dma_desc *p, int disable_rx_ic,
--				  int mode, int end)
-+				  int mode, int end, int bfsize)
- {
- 	dwxgmac2_set_rx_owner(p, disable_rx_ic);
  }
 diff --git a/drivers/net/ethernet/stmicro/stmmac/enh_desc.c b/drivers/net/ethernet/stmicro/stmmac/enh_desc.c
 index 5ef91a790f9d..e8855e6adb48 100644
@@ -111,7 +100,7 @@ index 5ef91a790f9d..e8855e6adb48 100644
  	if (disable_rx_ic)
  		p->des1 |= cpu_to_le32(ERDES1_DISABLE_IC);
 diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.h b/drivers/net/ethernet/stmicro/stmmac/hwif.h
-index 92b8944f26e3..5bb00234d961 100644
+index fe8b536b13f8..e353c3da96e1 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/hwif.h
 +++ b/drivers/net/ethernet/stmicro/stmmac/hwif.h
 @@ -33,7 +33,7 @@ struct dma_extended_desc;
@@ -151,10 +140,10 @@ index de65bb29feba..c55a9815b394 100644
  	if (disable_rx_ic)
  		p->des1 |= cpu_to_le32(RDES1_DISABLE_IC);
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 6a2e1031a62a..4e496cf655f2 100644
+index 0cc5537b1df5..c768004df1d7 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -1136,11 +1136,13 @@ static void stmmac_clear_rx_descriptors(struct stmmac_priv *priv, u32 queue)
+@@ -1090,11 +1090,13 @@ static void stmmac_clear_rx_descriptors(struct stmmac_priv *priv, u32 queue)
  		if (priv->extend_desc)
  			stmmac_init_rx_desc(priv, &rx_q->dma_erx[i].basic,
  					priv->use_riwt, priv->mode,
