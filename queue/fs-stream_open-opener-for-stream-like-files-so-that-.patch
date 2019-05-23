@@ -1,4 +1,4 @@
-From 10dce8af34226d90fa56746a934f8da5dcdba3df Mon Sep 17 00:00:00 2001
+From 1a5fb08db3541ea22c828a9560e7f5ff4e63300a Mon Sep 17 00:00:00 2001
 From: Kirill Smelkov <kirr@nexedi.com>
 Date: Tue, 26 Mar 2019 22:20:43 +0000
 Subject: [PATCH] fs: stream_open - opener for stream-like files so that read
@@ -208,10 +208,10 @@ index c3e201025ef0..0782ff3c2273 100644
  	u = kzalloc(sizeof(*u), GFP_KERNEL);
  	if (u == NULL)
 diff --git a/fs/open.c b/fs/open.c
-index f1c2f855fd43..a00350018a47 100644
+index 2161a1c962d5..39d5d73d6b00 100644
 --- a/fs/open.c
 +++ b/fs/open.c
-@@ -1215,3 +1215,21 @@ int nonseekable_open(struct inode *inode, struct file *filp)
+@@ -1253,3 +1253,21 @@ int nonseekable_open(struct inode *inode, struct file *filp)
  }
  
  EXPORT_SYMBOL(nonseekable_open);
@@ -234,7 +234,7 @@ index f1c2f855fd43..a00350018a47 100644
 +
 +EXPORT_SYMBOL(stream_open);
 diff --git a/fs/read_write.c b/fs/read_write.c
-index 177ccc3d405a..61b43ad7608e 100644
+index 23d11874c945..3abde973770d 100644
 --- a/fs/read_write.c
 +++ b/fs/read_write.c
 @@ -560,12 +560,13 @@ ssize_t vfs_write(struct file *file, const char __user *buf, size_t count, loff_
@@ -254,12 +254,12 @@ index 177ccc3d405a..61b43ad7608e 100644
  
  ssize_t ksys_read(unsigned int fd, char __user *buf, size_t count)
 diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 8b42df09b04c..dd28e7679089 100644
+index cf23c128ac46..7ec6fc3c6ff5 100644
 --- a/include/linux/fs.h
 +++ b/include/linux/fs.h
-@@ -158,6 +158,9 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
- #define FMODE_OPENED		((__force fmode_t)0x80000)
- #define FMODE_CREATED		((__force fmode_t)0x100000)
+@@ -148,6 +148,9 @@ typedef int (dio_iodone_t)(struct kiocb *iocb, loff_t offset,
+ /* Has write method(s) */
+ #define FMODE_CAN_WRITE         ((__force fmode_t)0x40000)
  
 +/* File is stream-like */
 +#define FMODE_STREAM		((__force fmode_t)0x200000)
@@ -267,7 +267,7 @@ index 8b42df09b04c..dd28e7679089 100644
  /* File was opened by fanotify and shouldn't generate fanotify events */
  #define FMODE_NONOTIFY		((__force fmode_t)0x4000000)
  
-@@ -3074,6 +3077,7 @@ extern loff_t no_seek_end_llseek_size(struct file *, loff_t, int, loff_t);
+@@ -2995,6 +2998,7 @@ extern loff_t no_seek_end_llseek_size(struct file *, loff_t, int, loff_t);
  extern loff_t no_seek_end_llseek(struct file *, loff_t, int);
  extern int generic_file_open(struct inode * inode, struct file * filp);
  extern int nonseekable_open(struct inode * inode, struct file * filp);
