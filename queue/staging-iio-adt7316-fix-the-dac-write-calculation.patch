@@ -1,4 +1,4 @@
-From 78accaea117c1ae878774974fab91ac4a0b0e2b0 Mon Sep 17 00:00:00 2001
+From 4a363b288b9de5285298c8d3cb5cabc4b34994a2 Mon Sep 17 00:00:00 2001
 From: Jeremy Fertic <jeremyfertic@gmail.com>
 Date: Sat, 22 Dec 2018 21:57:43 -0700
 Subject: [PATCH] staging: iio: adt7316: fix the dac write calculation
@@ -19,19 +19,19 @@ Signed-off-by: Jeremy Fertic <jeremyfertic@gmail.com>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
 diff --git a/drivers/staging/iio/addac/adt7316.c b/drivers/staging/iio/addac/adt7316.c
-index d7f3d68e525b..6f7891b567b9 100644
+index 43c318a68b66..68866f552290 100644
 --- a/drivers/staging/iio/addac/adt7316.c
 +++ b/drivers/staging/iio/addac/adt7316.c
-@@ -1431,7 +1431,7 @@ static ssize_t adt7316_show_DAC(struct adt7316_chip_info *chip,
+@@ -1447,7 +1447,7 @@ static ssize_t adt7316_show_DAC(struct adt7316_chip_info *chip,
  static ssize_t adt7316_store_DAC(struct adt7316_chip_info *chip,
- 				 int channel, const char *buf, size_t len)
+ 		int channel, const char *buf, size_t len)
  {
 -	u8 msb, lsb, offset;
 +	u8 msb, lsb, lsb_reg, offset;
  	u16 data;
  	int ret;
  
-@@ -1449,9 +1449,13 @@ static ssize_t adt7316_store_DAC(struct adt7316_chip_info *chip,
+@@ -1465,9 +1465,13 @@ static ssize_t adt7316_store_DAC(struct adt7316_chip_info *chip,
  		return -EINVAL;
  
  	if (chip->dac_bits > 8) {
