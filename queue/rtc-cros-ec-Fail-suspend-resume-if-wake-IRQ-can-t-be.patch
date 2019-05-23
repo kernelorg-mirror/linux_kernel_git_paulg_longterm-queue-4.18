@@ -1,4 +1,4 @@
-From d6752e185c3168771787a02dc6a55f32260943cc Mon Sep 17 00:00:00 2001
+From 0ed5b0d3bb366159e88f626418ee56337e35300f Mon Sep 17 00:00:00 2001
 From: Stephen Boyd <swboyd@chromium.org>
 Date: Fri, 15 Mar 2019 11:51:12 -0700
 Subject: [PATCH] rtc: cros-ec: Fail suspend/resume if wake IRQ can't be
@@ -34,6 +34,7 @@ Cc: Guenter Roeck <groeck@chromium.org>
 Signed-off-by: Stephen Boyd <swboyd@chromium.org>
 Acked-By: Benson Leung <bleung@chromium.org>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/rtc/rtc-cros-ec.c b/drivers/rtc/rtc-cros-ec.c
 index e5444296075e..4d6bf9304ceb 100644

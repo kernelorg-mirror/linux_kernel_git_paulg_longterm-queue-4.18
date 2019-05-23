@@ -1,4 +1,4 @@
-From cc5a726c79158bd307150e8d4176ec79b52001ea Mon Sep 17 00:00:00 2001
+From 321c7f36ccbac6aef0360f08c5e362d477f53323 Mon Sep 17 00:00:00 2001
 From: Varun Prakash <varun@chelsio.com>
 Date: Wed, 3 Apr 2019 17:30:14 +0530
 Subject: [PATCH] libcxgb: fix incorrect ppmax calculation
@@ -14,9 +14,10 @@ issue.
 
 Signed-off-by: Varun Prakash <varun@chelsio.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/chelsio/libcxgb/libcxgb_ppm.c b/drivers/net/ethernet/chelsio/libcxgb/libcxgb_ppm.c
-index 74849be5f004..e2919005ead3 100644
+index 0ed161642371..59055ea22278 100644
 --- a/drivers/net/ethernet/chelsio/libcxgb/libcxgb_ppm.c
 +++ b/drivers/net/ethernet/chelsio/libcxgb/libcxgb_ppm.c
 @@ -354,7 +354,10 @@ static struct cxgbi_ppm_pool *ppm_alloc_cpu_pool(unsigned int *total,

@@ -1,4 +1,4 @@
-From bf2a7ca39fd3ab47ef71c621a7ee69d1813b1f97 Mon Sep 17 00:00:00 2001
+From 1945dba277bf3357b39e83e3ff738258e18f7b3f Mon Sep 17 00:00:00 2001
 From: Anson Huang <anson.huang@nxp.com>
 Date: Wed, 3 Apr 2019 15:14:44 -0700
 Subject: [PATCH] Input: snvs_pwrkey - initialize necessary driver data before
@@ -15,12 +15,13 @@ IRQ. This patch is inspired by NXP's internal kernel tree.
 Fixes: d3dc6e232215 ("input: keyboard: imx: add snvs power key driver")
 Signed-off-by: Anson Huang <Anson.Huang@nxp.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/keyboard/snvs_pwrkey.c b/drivers/input/keyboard/snvs_pwrkey.c
-index effb63205d3d..4c67cf30a5d9 100644
+index 53c768b95939..2b2643e6f41e 100644
 --- a/drivers/input/keyboard/snvs_pwrkey.c
 +++ b/drivers/input/keyboard/snvs_pwrkey.c
-@@ -148,6 +148,9 @@ static int imx_snvs_pwrkey_probe(struct platform_device *pdev)
+@@ -155,6 +155,9 @@ static int imx_snvs_pwrkey_probe(struct platform_device *pdev)
  		return error;
  	}
  
@@ -30,7 +31,7 @@ index effb63205d3d..4c67cf30a5d9 100644
  	error = devm_request_irq(&pdev->dev, pdata->irq,
  			       imx_snvs_pwrkey_interrupt,
  			       0, pdev->name, pdev);
-@@ -163,9 +166,6 @@ static int imx_snvs_pwrkey_probe(struct platform_device *pdev)
+@@ -170,9 +173,6 @@ static int imx_snvs_pwrkey_probe(struct platform_device *pdev)
  		return error;
  	}
  

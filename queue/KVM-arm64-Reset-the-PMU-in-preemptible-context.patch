@@ -1,4 +1,4 @@
-From ebff0b0e3d3c862c16c487959db5e0d879632559 Mon Sep 17 00:00:00 2001
+From a82b0168f44ba16c35b0e94feeec27c95f87da6f Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Mon, 4 Mar 2019 17:37:44 +0000
 Subject: [PATCH] KVM: arm64: Reset the PMU in preemptible context
@@ -20,12 +20,13 @@ Fixes: e761a927bc9a ("KVM: arm/arm64: Reset the VCPU without preemption and vcpu
 Reported-by: Julien Grall <julien.grall@arm.com>
 Tested-by: Julien Grall <julien.grall@arm.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kvm/reset.c b/arch/arm64/kvm/reset.c
-index f16a5f8ff2b4..e2a0500cd7a2 100644
+index dae97328b4be..e88d206ac4de 100644
 --- a/arch/arm64/kvm/reset.c
 +++ b/arch/arm64/kvm/reset.c
-@@ -123,6 +123,9 @@ int kvm_reset_vcpu(struct kvm_vcpu *vcpu)
+@@ -113,6 +113,9 @@ int kvm_reset_vcpu(struct kvm_vcpu *vcpu)
  	int ret = -EINVAL;
  	bool loaded;
  
@@ -35,7 +36,7 @@ index f16a5f8ff2b4..e2a0500cd7a2 100644
  	preempt_disable();
  	loaded = (vcpu->cpu != -1);
  	if (loaded)
-@@ -170,9 +173,6 @@ int kvm_reset_vcpu(struct kvm_vcpu *vcpu)
+@@ -160,9 +163,6 @@ int kvm_reset_vcpu(struct kvm_vcpu *vcpu)
  		vcpu->arch.reset_state.reset = false;
  	}
  

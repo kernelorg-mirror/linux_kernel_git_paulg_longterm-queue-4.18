@@ -1,4 +1,4 @@
-From d040e4e8deeaa8257d6aa260e29ad69832b5d630 Mon Sep 17 00:00:00 2001
+From 53da9ea4b8c02e5647ec6c03e27d575f983135a2 Mon Sep 17 00:00:00 2001
 From: Douglas Anderson <dianders@chromium.org>
 Date: Wed, 20 Mar 2019 13:14:00 -0700
 Subject: [PATCH] ARM: dts: rockchip: Fix gpu opp node names for rk3288
@@ -15,12 +15,13 @@ Let's match the cpu opp node names and use a dash.
 Signed-off-by: Douglas Anderson <dianders@chromium.org>
 Reviewed-by: Matthias Kaehlcke <mka@chromium.org>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/rk3288.dtsi b/arch/arm/boot/dts/rk3288.dtsi
-index 09868dcee34b..df0c5456c94f 100644
+index d7e49d29ace5..66219644284e 100644
 --- a/arch/arm/boot/dts/rk3288.dtsi
 +++ b/arch/arm/boot/dts/rk3288.dtsi
-@@ -1282,27 +1282,27 @@
+@@ -1247,27 +1247,27 @@
  	gpu_opp_table: gpu-opp-table {
  		compatible = "operating-points-v2";
  

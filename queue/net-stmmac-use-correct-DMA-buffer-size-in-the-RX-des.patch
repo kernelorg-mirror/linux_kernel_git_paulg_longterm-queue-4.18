@@ -1,4 +1,4 @@
-From d45de20c03cc6b3d41573e419be13e79398318ae Mon Sep 17 00:00:00 2001
+From 80ac8928842f5268f039d790499d83ca4b5b4dff Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@nokia.com>
 Date: Wed, 27 Mar 2019 22:35:35 +0200
 Subject: [PATCH] net: stmmac: use correct DMA buffer size in the RX descriptor

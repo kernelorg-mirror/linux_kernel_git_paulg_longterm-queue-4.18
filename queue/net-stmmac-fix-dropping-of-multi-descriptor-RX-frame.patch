@@ -1,4 +1,4 @@
-From 8ac0c24fe1c256af6644caf3d311029440ec2fbd Mon Sep 17 00:00:00 2001
+From 0512ee16527a6c611a9a80c5e7b94d7b2486658c Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@nokia.com>
 Date: Wed, 27 Mar 2019 22:35:39 +0200
 Subject: [PATCH] net: stmmac: fix dropping of multi-descriptor RX frames
@@ -16,6 +16,7 @@ time it's logging an oversized packet.
 
 Signed-off-by: Aaro Koskinen <aaro.koskinen@nokia.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/enh_desc.c b/drivers/net/ethernet/stmicro/stmmac/enh_desc.c
 index c42ef6c729c0..5202d6ad7919 100644

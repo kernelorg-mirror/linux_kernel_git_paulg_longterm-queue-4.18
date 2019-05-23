@@ -1,4 +1,4 @@
-From 6112459d7f6bc751e7438b0fc7ac2b1733d9bfda Mon Sep 17 00:00:00 2001
+From d34048f2d208cbca7e5d0b1d2e129486d6456b49 Mon Sep 17 00:00:00 2001
 From: Al Viro <viro@zeniv.linux.org.uk>
 Date: Tue, 26 Mar 2019 01:38:58 +0000
 Subject: [PATCH] ceph: fix use-after-free on symlink traversal
@@ -12,6 +12,7 @@ into freed memory.
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
 Reviewed-by: Jeff Layton <jlayton@kernel.org>
 Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
 index 4b1eda26480b..162618ad4f2b 100644

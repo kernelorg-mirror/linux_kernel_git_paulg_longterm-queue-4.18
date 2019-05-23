@@ -1,4 +1,4 @@
-From 3a28cff3bd4bf43f02be0c4e7933aebf3dc8197e Mon Sep 17 00:00:00 2001
+From 6b1ffa13a0eb4091cae5236dc82e4c1b75d9430c Mon Sep 17 00:00:00 2001
 From: Stephen Smalley <sds@tycho.nsa.gov>
 Date: Wed, 12 Dec 2018 10:10:55 -0500
 Subject: [PATCH] selinux: avoid silent denials in permissive mode under RCU
@@ -17,12 +17,13 @@ Fixes: 0dc1ba24f7fff6 ("SELINUX: Make selinux cache VFS RCU walks safe")
 Reported-by: BMK <bmktuwien@gmail.com>
 Signed-off-by: Stephen Smalley <sds@tycho.nsa.gov>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/selinux/avc.c b/security/selinux/avc.c
-index 635e5c1e3e48..5de18a6d5c3f 100644
+index f3aedf077509..a2f934f8cc16 100644
 --- a/security/selinux/avc.c
 +++ b/security/selinux/avc.c
-@@ -838,6 +838,7 @@ out:
+@@ -838,6 +838,7 @@ int __init avc_add_callback(int (*callback)(u32 event), u32 events)
   * @ssid,@tsid,@tclass : identifier of an AVC entry
   * @seqno : sequence number when decision was made
   * @xpd: extended_perms_decision to be added to the node
@@ -54,7 +55,7 @@ index 635e5c1e3e48..5de18a6d5c3f 100644
  	node = avc_alloc_node(avc);
  	if (!node) {
  		rc = -ENOMEM;
-@@ -1115,7 +1133,7 @@ decision:
+@@ -1115,7 +1133,7 @@ int avc_has_extended_perms(struct selinux_state *state,
   * @tsid: target security identifier
   * @tclass: target security class
   * @requested: requested permissions, interpreted based on @tclass
@@ -74,10 +75,10 @@ index 635e5c1e3e48..5de18a6d5c3f 100644
  
  	rc2 = avc_audit(state, ssid, tsid, tclass, requested, &avd, rc,
 diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index f0e36c3492ba..7f6068489a02 100644
+index 4dc71def4eb4..4ca49b6437e6 100644
 --- a/security/selinux/hooks.c
 +++ b/security/selinux/hooks.c
-@@ -2982,7 +2982,9 @@ static int selinux_inode_permission(struct inode *inode, int mask)
+@@ -3201,7 +3201,9 @@ static int selinux_inode_permission(struct inode *inode, int mask)
  		return PTR_ERR(isec);
  
  	rc = avc_has_perm_noaudit(&selinux_state,

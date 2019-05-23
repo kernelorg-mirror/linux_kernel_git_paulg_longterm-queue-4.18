@@ -1,4 +1,4 @@
-From 2dcb003314032c6efb13a065ffae60d164b2dd35 Mon Sep 17 00:00:00 2001
+From 9347a284a70dc8c385f10892d17dcb449490d308 Mon Sep 17 00:00:00 2001
 From: Jakub Kicinski <jakub.kicinski@netronome.com>
 Date: Mon, 29 Apr 2019 12:19:12 -0700
 Subject: [PATCH] net/tls: avoid NULL pointer deref on nskb->sk in fallback
@@ -12,12 +12,13 @@ Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
 Signed-off-by: Jakub Kicinski <jakub.kicinski@netronome.com>
 Reviewed-by: Simon Horman <simon.horman@netronome.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tls/tls_device_fallback.c b/net/tls/tls_device_fallback.c
-index a3ebd4b02714..c3a5fe624b4e 100644
+index d3aca1fb9164..52ceb1dc00b1 100644
 --- a/net/tls/tls_device_fallback.c
 +++ b/net/tls/tls_device_fallback.c
-@@ -201,13 +201,14 @@ static void complete_skb(struct sk_buff *nskb, struct sk_buff *skb, int headln)
+@@ -200,13 +200,14 @@ static void complete_skb(struct sk_buff *nskb, struct sk_buff *skb, int headln)
  
  	skb_put(nskb, skb->len);
  	memcpy(nskb->data, skb->data, headln);

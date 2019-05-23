@@ -1,4 +1,4 @@
-From a6ecfb11bf37743c1ac49b266595582b107b61d4 Mon Sep 17 00:00:00 2001
+From 3e8020ce29b641c5ceab0c77fd7d32ac2502258d Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Tue, 19 Mar 2019 12:47:11 +0000
 Subject: [PATCH] KVM: arm/arm64: vgic-its: Take the srcu lock when writing to
@@ -54,12 +54,13 @@ fixed at the same time, but hey...
 
 Fixes: bf308242ab98 ("KVM: arm/arm64: VGIC/ITS: protect kvm_read_guest() calls with SRCU lock")
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/kvm_mmu.h b/arch/arm/include/asm/kvm_mmu.h
-index 2de96a180166..31de4ab93005 100644
+index 8553d68b7c8a..34a82c8c100e 100644
 --- a/arch/arm/include/asm/kvm_mmu.h
 +++ b/arch/arm/include/asm/kvm_mmu.h
-@@ -381,6 +381,17 @@ static inline int kvm_read_guest_lock(struct kvm *kvm,
+@@ -325,6 +325,17 @@ static inline int kvm_read_guest_lock(struct kvm *kvm,
  	return ret;
  }
  
@@ -78,10 +79,10 @@ index 2de96a180166..31de4ab93005 100644
  {
  	switch(read_cpuid_part()) {
 diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-index b0742a16c6c9..ebeefcf835e8 100644
+index fb9a7127bb75..f958cfa01870 100644
 --- a/arch/arm64/include/asm/kvm_mmu.h
 +++ b/arch/arm64/include/asm/kvm_mmu.h
-@@ -445,6 +445,17 @@ static inline int kvm_read_guest_lock(struct kvm *kvm,
+@@ -375,6 +375,17 @@ static inline int kvm_read_guest_lock(struct kvm *kvm,
  	return ret;
  }
  
@@ -100,10 +101,10 @@ index b0742a16c6c9..ebeefcf835e8 100644
  /*
   * EL2 vectors can be mapped and rerouted in a number of ways,
 diff --git a/virt/kvm/arm/vgic/vgic-its.c b/virt/kvm/arm/vgic/vgic-its.c
-index ab3f47745d9c..c41e11fd841c 100644
+index 720207a74e96..154f690397b2 100644
 --- a/virt/kvm/arm/vgic/vgic-its.c
 +++ b/virt/kvm/arm/vgic/vgic-its.c
-@@ -1919,7 +1919,7 @@ static int vgic_its_save_ite(struct vgic_its *its, struct its_device *dev,
+@@ -1928,7 +1928,7 @@ static int vgic_its_save_ite(struct vgic_its *its, struct its_device *dev,
  	       ((u64)ite->irq->intid << KVM_ITS_ITE_PINTID_SHIFT) |
  		ite->collection->collection_id;
  	val = cpu_to_le64(val);
@@ -112,7 +113,7 @@ index ab3f47745d9c..c41e11fd841c 100644
  }
  
  /**
-@@ -2066,7 +2066,7 @@ static int vgic_its_save_dte(struct vgic_its *its, struct its_device *dev,
+@@ -2075,7 +2075,7 @@ static int vgic_its_save_dte(struct vgic_its *its, struct its_device *dev,
  	       (itt_addr_field << KVM_ITS_DTE_ITTADDR_SHIFT) |
  		(dev->num_eventid_bits - 1));
  	val = cpu_to_le64(val);
@@ -121,7 +122,7 @@ index ab3f47745d9c..c41e11fd841c 100644
  }
  
  /**
-@@ -2246,7 +2246,7 @@ static int vgic_its_save_cte(struct vgic_its *its,
+@@ -2255,7 +2255,7 @@ static int vgic_its_save_cte(struct vgic_its *its,
  	       ((u64)collection->target_addr << KVM_ITS_CTE_RDBASE_SHIFT) |
  	       collection->collection_id);
  	val = cpu_to_le64(val);
@@ -130,7 +131,7 @@ index ab3f47745d9c..c41e11fd841c 100644
  }
  
  static int vgic_its_restore_cte(struct vgic_its *its, gpa_t gpa, int esz)
-@@ -2317,7 +2317,7 @@ static int vgic_its_save_collection_table(struct vgic_its *its)
+@@ -2326,7 +2326,7 @@ static int vgic_its_save_collection_table(struct vgic_its *its)
  	 */
  	val = 0;
  	BUG_ON(cte_esz > sizeof(val));
@@ -140,10 +141,10 @@ index ab3f47745d9c..c41e11fd841c 100644
  }
  
 diff --git a/virt/kvm/arm/vgic/vgic-v3.c b/virt/kvm/arm/vgic/vgic-v3.c
-index 408a78eb6a97..9f87e58dbd4a 100644
+index cdce653e3c47..492050594f18 100644
 --- a/virt/kvm/arm/vgic/vgic-v3.c
 +++ b/virt/kvm/arm/vgic/vgic-v3.c
-@@ -358,7 +358,7 @@ retry:
+@@ -361,7 +361,7 @@ int vgic_v3_lpi_sync_pending_status(struct kvm *kvm, struct vgic_irq *irq)
  	if (status) {
  		/* clear consumed data */
  		val &= ~(1 << bit_nr);
@@ -152,7 +153,7 @@ index 408a78eb6a97..9f87e58dbd4a 100644
  		if (ret)
  			return ret;
  	}
-@@ -409,7 +409,7 @@ int vgic_v3_save_pending_tables(struct kvm *kvm)
+@@ -412,7 +412,7 @@ int vgic_v3_save_pending_tables(struct kvm *kvm)
  		else
  			val &= ~(1 << bit_nr);
  

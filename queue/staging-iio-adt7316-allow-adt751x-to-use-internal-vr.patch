@@ -1,4 +1,4 @@
-From 10bfe7cc1739c22f0aa296b39e53f61e9e3f4d99 Mon Sep 17 00:00:00 2001
+From 70da013bc6ee6fa25e12fc84816b1058f1d1219e Mon Sep 17 00:00:00 2001
 From: Jeremy Fertic <jeremyfertic@gmail.com>
 Date: Tue, 11 Dec 2018 17:55:00 -0700
 Subject: [PATCH] staging: iio: adt7316: allow adt751x to use internal vref for
@@ -14,9 +14,10 @@ just one or the other.
 Signed-off-by: Jeremy Fertic <jeremyfertic@gmail.com>
 Fixes: 35f6b6b86ede ("staging: iio: new ADT7316/7/8 and ADT7516/7/9 driver")
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/iio/addac/adt7316.c b/drivers/staging/iio/addac/adt7316.c
-index c1050dc678cf..ab6de60a94ae 100644
+index 3f22d1088713..4bf82e11f03e 100644
 --- a/drivers/staging/iio/addac/adt7316.c
 +++ b/drivers/staging/iio/addac/adt7316.c
 @@ -1086,7 +1086,7 @@ static ssize_t adt7316_store_DAC_internal_Vref(struct device *dev,

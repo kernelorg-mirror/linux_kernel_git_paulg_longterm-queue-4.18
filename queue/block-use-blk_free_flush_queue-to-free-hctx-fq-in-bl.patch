@@ -1,4 +1,4 @@
-From 4acd5ae126a48bc3ae843f3a1d58eba9557dcad6 Mon Sep 17 00:00:00 2001
+From b0b5bbbe0d87c1224754b68c325507b59e5e9b03 Mon Sep 17 00:00:00 2001
 From: Shenghui Wang <shhuiw@foxmail.com>
 Date: Mon, 1 Apr 2019 21:40:36 +0800
 Subject: [PATCH] block: use blk_free_flush_queue() to free hctx->fq in
@@ -11,6 +11,7 @@ kfree() can leak the hctx->fq->flush_rq field.
 Reviewed-by: Ming Lei <ming.lei@redhat.com>
 Signed-off-by: Shenghui Wang <shhuiw@foxmail.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/blk-mq.c b/block/blk-mq.c
 index 44f1a13957c2..59db9d8102e9 100644

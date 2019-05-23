@@ -1,4 +1,4 @@
-From 544e784188f1dd7c797c70b213385e67d92005b6 Mon Sep 17 00:00:00 2001
+From 3391854bd9830920c3c21e8d7309cfc9f5c7cb72 Mon Sep 17 00:00:00 2001
 From: Helen Koike <helen.koike@collabora.com>
 Date: Mon, 4 Mar 2019 18:48:37 -0300
 Subject: [PATCH] ARM: dts: bcm283x: Fix hdmi hpd gpio pull
@@ -12,6 +12,7 @@ Signed-off-by: Helen Koike <helen.koike@collabora.com>
 Fixes: 49ac67e0c39c ("ARM: bcm2835: Add VC4 to the device tree.")
 Reviewed-by: Eric Anholt <eric@anholt.net>
 Signed-off-by: Eric Anholt <eric@anholt.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/bcm2835-rpi-b-rev2.dts b/arch/arm/boot/dts/bcm2835-rpi-b-rev2.dts
 index 5641d162dfdb..28e7513ce617 100644

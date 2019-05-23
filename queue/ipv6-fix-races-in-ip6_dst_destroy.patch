@@ -1,4 +1,4 @@
-From 0e2338749192ce0e52e7174c5352f627632f478a Mon Sep 17 00:00:00 2001
+From bf9395b796866deac917591edf9f7ffbf9f7119c Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sun, 28 Apr 2019 12:22:25 -0700
 Subject: [PATCH] ipv6: fix races in ip6_dst_destroy()
@@ -91,12 +91,13 @@ Reviewed-by: David Ahern <dsahern@gmail.com>
 Acked-by: Martin KaFai Lau <kafai@fb.com>
 Acked-by: Wei Wang <weiwan@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-index 6613d8dbb0e5..91247a6fc67f 100644
+index cbe46175bb59..3e2a9bd3459c 100644
 --- a/net/ipv6/ip6_fib.c
 +++ b/net/ipv6/ip6_fib.c
-@@ -921,9 +921,7 @@ static void fib6_drop_pcpu_from(struct fib6_info *f6i,
+@@ -889,9 +889,7 @@ static void fib6_drop_pcpu_from(struct fib6_info *f6i,
  		if (pcpu_rt) {
  			struct fib6_info *from;
  
@@ -108,7 +109,7 @@ index 6613d8dbb0e5..91247a6fc67f 100644
  		}
  	}
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index b4899f0de0d0..2cc166bc978d 100644
+index 95cff359cebd..0e302191e42f 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
 @@ -379,11 +379,8 @@ static void ip6_dst_destroy(struct dst_entry *dst)
@@ -124,7 +125,7 @@ index b4899f0de0d0..2cc166bc978d 100644
  }
  
  static void ip6_dst_ifdown(struct dst_entry *dst, struct net_device *dev,
-@@ -1288,9 +1285,7 @@ static void rt6_remove_exception(struct rt6_exception_bucket *bucket,
+@@ -1289,9 +1286,7 @@ static void rt6_remove_exception(struct rt6_exception_bucket *bucket,
  	/* purge completely the exception to allow releasing the held resources:
  	 * some [sk] cache may keep the dst around for unlimited time
  	 */

@@ -1,4 +1,4 @@
-From 40ca8757291ca7a8775498112d320205b2a2e571 Mon Sep 17 00:00:00 2001
+From aff9e86373b5b9259c7f17d1ac4272d6843d950d Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bvanassche@acm.org>
 Date: Fri, 25 Jan 2019 10:34:51 -0800
 Subject: [PATCH] scsi: RDMA/srpt: Fix a credit leak for aborted commands
@@ -17,12 +17,13 @@ Cc: Christoph Hellwig <hch@lst.de>
 Fixes: 131e6abc674e ("target: Add TFO->abort_task for aborted task resources release") # v3.15
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/ulp/srpt/ib_srpt.c b/drivers/infiniband/ulp/srpt/ib_srpt.c
-index d426e01905f9..1a039f16d315 100644
+index 75cf69558735..f119a31509a5 100644
 --- a/drivers/infiniband/ulp/srpt/ib_srpt.c
 +++ b/drivers/infiniband/ulp/srpt/ib_srpt.c
-@@ -2870,8 +2870,19 @@ static void srpt_queue_tm_rsp(struct se_cmd *cmd)
+@@ -2793,8 +2793,19 @@ static void srpt_queue_tm_rsp(struct se_cmd *cmd)
  	srpt_queue_response(cmd);
  }
  

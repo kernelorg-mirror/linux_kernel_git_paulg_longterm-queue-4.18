@@ -1,4 +1,4 @@
-From cef0d4948cb0a02db37ebfdc320e127c77ab1637 Mon Sep 17 00:00:00 2001
+From 2dd55ab24c6311ca62b5d502241815c543b0fe7d Mon Sep 17 00:00:00 2001
 From: "He, Bo" <bo.he@intel.com>
 Date: Thu, 14 Mar 2019 02:28:21 +0000
 Subject: [PATCH] HID: debug: fix race condition with between rdesc_show() and
@@ -31,9 +31,10 @@ whole process of dumping the rdesc.
 Signed-off-by: he, bo <bo.he@intel.com>
 Signed-off-by: "Zhang, Jun" <jun.zhang@intel.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-debug.c b/drivers/hid/hid-debug.c
-index ac9fda1b5a72..1384e57182af 100644
+index ebc9ffde41e9..a353a011fbdf 100644
 --- a/drivers/hid/hid-debug.c
 +++ b/drivers/hid/hid-debug.c
 @@ -1060,10 +1060,15 @@ static int hid_debug_rdesc_show(struct seq_file *f, void *p)

@@ -1,4 +1,4 @@
-From 909346433064b8d840dc82af26161926b8d37558 Mon Sep 17 00:00:00 2001
+From 7a9d2dc3f8953acc43502a6d47bf3fffe3bae2a0 Mon Sep 17 00:00:00 2001
 From: Rasmus Villemoes <linux@rasmusvillemoes.dk>
 Date: Thu, 14 Mar 2019 15:06:14 +0100
 Subject: [PATCH] leds: trigger: netdev: use memcpy in device_name_store
@@ -30,12 +30,13 @@ Fixes: 06f502f57d0d ("leds: trigger: Introduce a NETDEV trigger")
 Signed-off-by: Rasmus Villemoes <linux@rasmusvillemoes.dk>
 Acked-by: Pavel Machek <pavel@ucw.cz>
 Signed-off-by: Jacek Anaszewski <jacek.anaszewski@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/leds/trigger/ledtrig-netdev.c b/drivers/leds/trigger/ledtrig-netdev.c
-index 167a94c02d05..136f86a1627d 100644
+index 54db75200c94..7ad17d366d97 100644
 --- a/drivers/leds/trigger/ledtrig-netdev.c
 +++ b/drivers/leds/trigger/ledtrig-netdev.c
-@@ -122,7 +122,8 @@ static ssize_t device_name_store(struct device *dev,
+@@ -124,7 +124,8 @@ static ssize_t device_name_store(struct device *dev,
  		trigger_data->net_dev = NULL;
  	}
  

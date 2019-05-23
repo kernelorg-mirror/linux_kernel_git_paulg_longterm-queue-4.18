@@ -1,4 +1,4 @@
-From 246f87f505695fe00ed579345fde5b2d793791c7 Mon Sep 17 00:00:00 2001
+From fe24339a2477e911ff9c15e9b122ab1cb6a27235 Mon Sep 17 00:00:00 2001
 From: Yufen Yu <yuyufen@huawei.com>
 Date: Wed, 13 Mar 2019 18:54:59 +0100
 Subject: [PATCH] nvme-loop: init nvmet_ctrl fatal_err_work when allocate
@@ -39,6 +39,7 @@ Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
 Reviewed-by: Bart Van Assche <bvanassche@acm.org>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
 index 9838103f2d62..a2c1362cba9f 100644

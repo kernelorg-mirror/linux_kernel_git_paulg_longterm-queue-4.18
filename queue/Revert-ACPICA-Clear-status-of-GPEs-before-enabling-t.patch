@@ -1,4 +1,4 @@
-From 2c2a2fb1e2a9256714338875bede6b7cbd4b9542 Mon Sep 17 00:00:00 2001
+From a8306dbb94c2e6f4ba753625aa90739d7ebecb75 Mon Sep 17 00:00:00 2001
 From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 Date: Tue, 30 Apr 2019 11:18:21 +0200
 Subject: [PATCH] Revert "ACPICA: Clear status of GPEs before enabling them"
@@ -22,9 +22,10 @@ Reported-by: Michael Hirmke <opensuse@mike.franken.de>
 Reported-by: Takashi Iwai <tiwai@suse.de>
 Cc: 4.17+ <stable@vger.kernel.org> # 4.17+
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/acpica/evgpe.c b/drivers/acpi/acpica/evgpe.c
-index 5e9d7348c16f..62d3aa74277b 100644
+index 4424997ecf30..e10fec99a182 100644
 --- a/drivers/acpi/acpica/evgpe.c
 +++ b/drivers/acpi/acpica/evgpe.c
 @@ -81,12 +81,8 @@ acpi_status acpi_ev_enable_gpe(struct acpi_gpe_event_info *gpe_event_info)

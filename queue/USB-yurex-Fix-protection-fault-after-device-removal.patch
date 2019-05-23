@@ -1,4 +1,4 @@
-From ef61eb43ada6c1d6b94668f0f514e4c268093ff3 Mon Sep 17 00:00:00 2001
+From ead06069ddfb4f8c1e46e2f73e90d1a0bfa7cac0 Mon Sep 17 00:00:00 2001
 From: Alan Stern <stern@rowland.harvard.edu>
 Date: Tue, 23 Apr 2019 14:48:29 -0400
 Subject: [PATCH] USB: yurex: Fix protection fault after device removal
@@ -21,6 +21,7 @@ Signed-off-by: Alan Stern <stern@rowland.harvard.edu>
 Reported-and-tested-by: syzbot+2eb9121678bdb36e6d57@syzkaller.appspotmail.com
 CC: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/misc/yurex.c b/drivers/usb/misc/yurex.c
 index 6d9fd5f64903..7b306aa22d25 100644

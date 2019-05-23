@@ -1,4 +1,4 @@
-From 6c0afef5fb0c27758f4d52b2210c61b6bd8b4470 Mon Sep 17 00:00:00 2001
+From 2f8d305db681d24ed49ad525bbdae25bf6e5a733 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sat, 27 Apr 2019 16:49:06 -0700
 Subject: [PATCH] ipv6/flowlabel: wait rcu grace period before put_pid()
@@ -112,9 +112,10 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Cc: Eric W. Biederman <ebiederm@xmission.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/ip6_flowlabel.c b/net/ipv6/ip6_flowlabel.c
-index a05036bc808d..be5f3d7ceb96 100644
+index 3eee7637bdfe..a2127318b514 100644
 --- a/net/ipv6/ip6_flowlabel.c
 +++ b/net/ipv6/ip6_flowlabel.c
 @@ -94,15 +94,21 @@ static struct ip6_flowlabel *fl_lookup(struct net *net, __be32 label)

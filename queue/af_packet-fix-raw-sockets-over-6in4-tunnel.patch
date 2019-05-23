@@ -1,4 +1,4 @@
-From 88a8121dc1d3d0dbddd411b79ed236b6b6ea415c Mon Sep 17 00:00:00 2001
+From 9aa2d257024138945c5ef9a7d4bb1c5d95950db4 Mon Sep 17 00:00:00 2001
 From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 Date: Thu, 17 Jan 2019 11:27:22 +0100
 Subject: [PATCH] af_packet: fix raw sockets over 6in4 tunnel
@@ -41,12 +41,13 @@ CC: Maxim Mikityanskiy <maximmi@mellanox.com>
 Signed-off-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 Acked-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index d0945253f43b..3b1a78906bc0 100644
+index e422bb18512c..6dde11509ae7 100644
 --- a/net/packet/af_packet.c
 +++ b/net/packet/af_packet.c
-@@ -2887,7 +2887,8 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+@@ -2884,7 +2884,8 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
  			goto out_free;
  	} else if (reserve) {
  		skb_reserve(skb, -reserve);

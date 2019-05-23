@@ -1,4 +1,4 @@
-From 20bb907f7dc82ecc9e135ad7067ac7eb69c81222 Mon Sep 17 00:00:00 2001
+From 2f93b19f9c36e982949e5fb0698801b19809bee3 Mon Sep 17 00:00:00 2001
 From: Andreas Kemnade <andreas@kemnade.info>
 Date: Sat, 23 Feb 2019 12:47:54 +0100
 Subject: [PATCH] mfd: twl-core: Disable IRQ while suspended
@@ -29,12 +29,13 @@ Fixes: 6e2bd956936 ("i2c: omap: Use noirq system sleep pm ops to idle device for
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 Tested-by: Tony Lindgren <tony@atomide.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mfd/twl-core.c b/drivers/mfd/twl-core.c
 index 299016bc46d9..104477b512a2 100644
 --- a/drivers/mfd/twl-core.c
 +++ b/drivers/mfd/twl-core.c
-@@ -1245,6 +1245,28 @@ free:
+@@ -1245,6 +1245,28 @@ twl_probe(struct i2c_client *client, const struct i2c_device_id *id)
  	return status;
  }
  

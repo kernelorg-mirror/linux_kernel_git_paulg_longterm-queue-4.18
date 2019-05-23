@@ -1,4 +1,4 @@
-From 886b7a50100a50f1cbd08a6f8ec5884dfbe082dc Mon Sep 17 00:00:00 2001
+From 6b4cb34bd3361bc69bd108229040dad90c1c403b Mon Sep 17 00:00:00 2001
 From: Martin KaFai Lau <kafai@fb.com>
 Date: Tue, 30 Apr 2019 10:45:12 -0700
 Subject: [PATCH] ipv6: A few fixes on dereferencing rt->from
@@ -31,12 +31,13 @@ Acked-by: Wei Wang <weiwan@google.com>
 Reviewed-by: David Ahern <dsahern@gmail.com>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 2cc166bc978d..0520aca3354b 100644
+index 42fe88164df6..95cff359cebd 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -3392,11 +3392,8 @@ static void rt6_do_redirect(struct dst_entry *dst, struct sock *sk, struct sk_bu
+@@ -3443,11 +3443,8 @@ static void rt6_do_redirect(struct dst_entry *dst, struct sock *sk, struct sk_bu
  
  	rcu_read_lock();
  	from = rcu_dereference(rt->from);
@@ -50,7 +51,7 @@ index 2cc166bc978d..0520aca3354b 100644
  
  	nrt = ip6_rt_cache_alloc(from, &msg->dest, NULL);
  	if (!nrt)
-@@ -3408,10 +3405,7 @@ static void rt6_do_redirect(struct dst_entry *dst, struct sock *sk, struct sk_bu
+@@ -3459,10 +3456,7 @@ static void rt6_do_redirect(struct dst_entry *dst, struct sock *sk, struct sk_bu
  
  	nrt->rt6i_gateway = *(struct in6_addr *)neigh->primary_key;
  
@@ -62,7 +63,7 @@ index 2cc166bc978d..0520aca3354b 100644
  	if (rt6_insert_exception(nrt, from)) {
  		dst_release_immediate(&nrt->dst);
  		goto out;
-@@ -3424,7 +3418,7 @@ static void rt6_do_redirect(struct dst_entry *dst, struct sock *sk, struct sk_bu
+@@ -3475,7 +3469,7 @@ static void rt6_do_redirect(struct dst_entry *dst, struct sock *sk, struct sk_bu
  	call_netevent_notifiers(NETEVENT_REDIRECT, &netevent);
  
  out:
@@ -71,7 +72,7 @@ index 2cc166bc978d..0520aca3354b 100644
  	neigh_release(neigh);
  }
  
-@@ -5023,16 +5017,20 @@ static int inet6_rtm_getroute(struct sk_buff *in_skb, struct nlmsghdr *nlh,
+@@ -4980,16 +4974,20 @@ static int inet6_rtm_getroute(struct sk_buff *in_skb, struct nlmsghdr *nlh,
  
  	rcu_read_lock();
  	from = rcu_dereference(rt->from);

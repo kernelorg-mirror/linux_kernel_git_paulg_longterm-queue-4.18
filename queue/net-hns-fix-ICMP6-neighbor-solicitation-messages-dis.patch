@@ -1,4 +1,4 @@
-From f058e46855dcbc28edb2ed4736f38a71fd19cadb Mon Sep 17 00:00:00 2001
+From 7a3d20e7e203cb4240c1e90836f5bc9270cdb9b5 Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Thu, 4 Apr 2019 16:46:45 +0800
 Subject: [PATCH] net: hns: fix ICMP6 neighbor solicitation messages discard
@@ -16,12 +16,13 @@ for the forwarding table.
 
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
-index ac55db065f16..f5ff07cb2b72 100644
+index e6af72842f7c..7d4abc32071c 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
-@@ -2750,6 +2750,17 @@ int hns_dsaf_get_regs_count(void)
+@@ -2756,6 +2756,17 @@ int hns_dsaf_get_regs_count(void)
  	return DSAF_DUMP_REGS_NUM;
  }
  
@@ -39,7 +40,7 @@ index ac55db065f16..f5ff07cb2b72 100644
  static void set_promisc_tcam_enable(struct dsaf_device *dsaf_dev, u32 port)
  {
  	struct dsaf_tbl_tcam_ucast_cfg tbl_tcam_ucast = {0, 1, 0, 0, 0x80};
-@@ -2815,23 +2826,33 @@ static void set_promisc_tcam_enable(struct dsaf_device *dsaf_dev, u32 port)
+@@ -2821,23 +2832,33 @@ static void set_promisc_tcam_enable(struct dsaf_device *dsaf_dev, u32 port)
  	memset(&temp_key, 0x0, sizeof(temp_key));
  	mask_entry.addr[0] = 0x01;
  	hns_dsaf_set_mac_key(dsaf_dev, &mask_key, mask_entry.in_vlan_id,

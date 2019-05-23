@@ -1,4 +1,4 @@
-From 9d6a54c1430647355a5e23434881b2ca3d192b48 Mon Sep 17 00:00:00 2001
+From 73881b6f19e03a2d08987d327f67dbd0788b1079 Mon Sep 17 00:00:00 2001
 From: Guido Kiener <guido@kiener-muenchen.de>
 Date: Tue, 19 Mar 2019 19:12:03 +0100
 Subject: [PATCH] usb: gadget: net2280: Fix overrun of OUT messages
@@ -30,9 +30,10 @@ to the last short packet.
 Acked-by: Alan Stern <stern@rowland.harvard.edu>
 Signed-off-by: Guido Kiener <guido.kiener@rohde-schwarz.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/net2280.c b/drivers/usb/gadget/udc/net2280.c
-index f63f82450bf4..e0b413e9e532 100644
+index b02ab2a8d927..c57046b1da0e 100644
 --- a/drivers/usb/gadget/udc/net2280.c
 +++ b/drivers/usb/gadget/udc/net2280.c
 @@ -866,9 +866,6 @@ static void start_queue(struct net2280_ep *ep, u32 dmactl, u32 td_dma)

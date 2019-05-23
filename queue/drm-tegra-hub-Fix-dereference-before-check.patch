@@ -1,4 +1,4 @@
-From 7cf77b273a8fc51e7de622fa6691abd4436a9a6b Mon Sep 17 00:00:00 2001
+From 0c8cce1f95cccb5034a57de67f3b9252b3f19425 Mon Sep 17 00:00:00 2001
 From: Thierry Reding <treding@nvidia.com>
 Date: Mon, 11 Feb 2019 11:51:20 +0100
 Subject: [PATCH] drm/tegra: hub: Fix dereference before check
@@ -7,9 +7,10 @@ commit 7cf77b273a8fc51e7de622fa6691abd4436a9a6b upstream.
 
 Reported-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Thierry Reding <treding@nvidia.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/tegra/hub.c b/drivers/gpu/drm/tegra/hub.c
-index ba9b3cfb8c3d..b3436c2aed68 100644
+index 8f4fcbb515fb..bb97cad1eb69 100644
 --- a/drivers/gpu/drm/tegra/hub.c
 +++ b/drivers/gpu/drm/tegra/hub.c
 @@ -378,14 +378,16 @@ static int tegra_shared_plane_atomic_check(struct drm_plane *plane,

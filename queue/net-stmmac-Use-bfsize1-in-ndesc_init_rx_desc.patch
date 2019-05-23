@@ -1,4 +1,4 @@
-From f87db4dbd52f2f8a170a2b51cb0926221ca7c9e2 Mon Sep 17 00:00:00 2001
+From c451a0cdc03135ec0b6b62c78759d8384dee213f Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Wed, 17 Apr 2019 09:49:39 +0800
 Subject: [PATCH] net: stmmac: Use bfsize1 in ndesc_init_rx_desc
@@ -17,6 +17,7 @@ Fixes: 583e63614149 ("net: stmmac: use correct DMA buffer size in the RX descrip
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Reviewed-by: Aaro Koskinen <aaro.koskinen@nokia.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
 index b7dd4e3c760d..6d690678c20e 100644

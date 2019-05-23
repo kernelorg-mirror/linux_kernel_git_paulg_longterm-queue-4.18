@@ -1,4 +1,4 @@
-From cd479eccd2e057116d504852814402a1e68ead80 Mon Sep 17 00:00:00 2001
+From f13d0ad97c5314d1d2fb9a9dbb9d19a33469c3f5 Mon Sep 17 00:00:00 2001
 From: Martin Schwidefsky <schwidefsky@de.ibm.com>
 Date: Mon, 4 Mar 2019 12:33:28 +0100
 Subject: [PATCH] s390: limit brk randomization to 32MB
@@ -14,6 +14,7 @@ keep 8MB for 31-bit.
 
 Reported-by: Stefan Liebler <stli@linux.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/include/asm/elf.h b/arch/s390/include/asm/elf.h
 index 7d22a474a040..f74639a05f0f 100644

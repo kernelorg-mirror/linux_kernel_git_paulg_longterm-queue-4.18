@@ -1,4 +1,4 @@
-From 43d147be5738a9ed6cfb25c285ac50d6dd5793be Mon Sep 17 00:00:00 2001
+From 0d9637ed67af4543fa1c541c9ffcf42b10d44da1 Mon Sep 17 00:00:00 2001
 From: Charles Keepax <ckeepax@opensource.cirrus.com>
 Date: Tue, 2 Apr 2019 13:49:14 +0100
 Subject: [PATCH] ASoC: wm_adsp: Check for buffer in trigger stop
@@ -12,12 +12,13 @@ the compressed stream or a NULL pointer may be dereferenced.
 Fixes: 639e5eb3c7d6 ("ASoC: wm_adsp: Correct handling of compressed streams that restart")
 Signed-off-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/wm_adsp.c b/sound/soc/codecs/wm_adsp.c
-index 5608ed5decca..b0b48eb9c7c9 100644
+index 39e7e5d589cb..79b0a929fab0 100644
 --- a/sound/soc/codecs/wm_adsp.c
 +++ b/sound/soc/codecs/wm_adsp.c
-@@ -3587,7 +3587,8 @@ int wm_adsp_compr_trigger(struct snd_compr_stream *stream, int cmd)
+@@ -3362,7 +3362,8 @@ int wm_adsp_compr_trigger(struct snd_compr_stream *stream, int cmd)
  		}
  		break;
  	case SNDRV_PCM_TRIGGER_STOP:

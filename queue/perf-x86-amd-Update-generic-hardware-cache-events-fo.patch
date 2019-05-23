@@ -1,4 +1,4 @@
-From 0e3b74e26280f2cf8753717a950b97d424da6046 Mon Sep 17 00:00:00 2001
+From d944b0e9084a68b648dca6189b589a68d31a765f Mon Sep 17 00:00:00 2001
 From: Kim Phillips <kim.phillips@amd.com>
 Date: Thu, 2 May 2019 15:29:47 +0000
 Subject: [PATCH] perf/x86/amd: Update generic hardware cache events for Family
@@ -140,9 +140,10 @@ Cc: linux-kernel@vger.kernel.org
 Cc: linux-perf-users@vger.kernel.org
 Fixes: e40ed1542dd7 ("perf/x86: Add perf support for AMD family-17h processors")
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
-index d45f3fbd232e..f15441b07dad 100644
+index 263af6312329..27ade3cb6482 100644
 --- a/arch/x86/events/amd/core.c
 +++ b/arch/x86/events/amd/core.c
 @@ -116,6 +116,110 @@ static __initconst const u64 amd_hw_cache_event_ids
@@ -256,7 +257,7 @@ index d45f3fbd232e..f15441b07dad 100644
  /*
   * AMD Performance Monitor K7 and later, up to and including Family 16h:
   */
-@@ -865,9 +969,10 @@ __init int amd_pmu_init(void)
+@@ -861,9 +965,10 @@ __init int amd_pmu_init(void)
  		x86_pmu.amd_nb_constraints = 0;
  	}
  

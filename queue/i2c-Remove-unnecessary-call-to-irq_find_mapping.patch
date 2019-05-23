@@ -1,4 +1,4 @@
-From b9bb3fdf4e870fb655064f5c3c81c1fee7fd89ce Mon Sep 17 00:00:00 2001
+From d52248cffa9f62cf1f680f5de4b35081a01b4186 Mon Sep 17 00:00:00 2001
 From: Charles Keepax <ckeepax@opensource.cirrus.com>
 Date: Fri, 19 Oct 2018 09:59:57 +0100
 Subject: [PATCH] i2c: Remove unnecessary call to irq_find_mapping
@@ -12,12 +12,13 @@ from i2c_smbus_host_notify_to_irq.
 Signed-off-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 Reviewed-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/i2c-core-base.c b/drivers/i2c/i2c-core-base.c
-index dc78aa7369de..656f0a6fe3ad 100644
+index 15c95aaa484c..8ec0acc7e47a 100644
 --- a/drivers/i2c/i2c-core-base.c
 +++ b/drivers/i2c/i2c-core-base.c
-@@ -306,10 +306,7 @@ static int i2c_smbus_host_notify_to_irq(const struct i2c_client *client)
+@@ -293,10 +293,7 @@ static int i2c_smbus_host_notify_to_irq(const struct i2c_client *client)
  	if (client->flags & I2C_CLIENT_TEN)
  		return -EINVAL;
  

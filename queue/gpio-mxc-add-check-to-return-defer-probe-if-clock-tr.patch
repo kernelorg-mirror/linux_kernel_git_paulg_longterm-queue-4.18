@@ -1,4 +1,4 @@
-From a329bbe707cee2cf8c660890ef2ad0d00ec7e8a3 Mon Sep 17 00:00:00 2001
+From bf37e91120db17b98d846a46dabdb4817012f916 Mon Sep 17 00:00:00 2001
 From: Anson Huang <anson.huang@nxp.com>
 Date: Sat, 23 Feb 2019 03:18:25 +0000
 Subject: [PATCH] gpio: mxc: add check to return defer probe if clock tree NOT
@@ -15,12 +15,13 @@ the clock operation.
 Fixes: 2808801aab8a ("gpio: mxc: add clock operation")
 Signed-off-by: Anson Huang <Anson.Huang@nxp.com>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-mxc.c b/drivers/gpio/gpio-mxc.c
-index 2d1dfa1e0745..e86e61dda4b7 100644
+index 2f2829966d4c..19196a73c0c5 100644
 --- a/drivers/gpio/gpio-mxc.c
 +++ b/drivers/gpio/gpio-mxc.c
-@@ -438,8 +438,11 @@ static int mxc_gpio_probe(struct platform_device *pdev)
+@@ -425,8 +425,11 @@ static int mxc_gpio_probe(struct platform_device *pdev)
  
  	/* the controller clock is optional */
  	port->clk = devm_clk_get(&pdev->dev, NULL);

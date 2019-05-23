@@ -1,4 +1,4 @@
-From 6cf4511e9729c00a7306cf94085f9cc3c52ee723 Mon Sep 17 00:00:00 2001
+From 26f01e71a36c462bf82768d9b2d6e29db8aa636e Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Sun, 24 Mar 2019 18:10:02 -0500
 Subject: [PATCH] gpio: aspeed: fix a potential NULL pointer dereference
@@ -11,12 +11,13 @@ NULL pointer dereference.
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Reviewed-by: Andrew Jeffery <andrew@aj.id.au>
 Signed-off-by: Bartosz Golaszewski <bgolaszewski@baylibre.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-aspeed.c b/drivers/gpio/gpio-aspeed.c
-index 854bce4fb9e7..217507002dbc 100644
+index b31ae16170e7..08591e8a1c6a 100644
 --- a/drivers/gpio/gpio-aspeed.c
 +++ b/drivers/gpio/gpio-aspeed.c
-@@ -1224,6 +1224,8 @@ static int __init aspeed_gpio_probe(struct platform_device *pdev)
+@@ -915,6 +915,8 @@ static int __init aspeed_gpio_probe(struct platform_device *pdev)
  
  	gpio->offset_timer =
  		devm_kzalloc(&pdev->dev, gpio->chip.ngpio, GFP_KERNEL);

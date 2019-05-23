@@ -1,4 +1,4 @@
-From b929a500d68479163c48739d809cbf4c1335db6f Mon Sep 17 00:00:00 2001
+From 75207560f6112f1082dfde6c12987cc125a6d37e Mon Sep 17 00:00:00 2001
 From: Matteo Croce <mcroce@redhat.com>
 Date: Tue, 26 Mar 2019 21:30:46 +0100
 Subject: [PATCH] x86/realmode: Don't leak the trampoline kernel address
@@ -24,6 +24,7 @@ Cc: Ingo Molnar <mingo@redhat.com>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/20190326203046.20787-1-mcroce@redhat.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/realmode/init.c b/arch/x86/realmode/init.c
 index d10105825d57..47d097946872 100644

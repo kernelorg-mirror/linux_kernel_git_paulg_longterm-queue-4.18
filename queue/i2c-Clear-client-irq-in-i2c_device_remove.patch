@@ -1,4 +1,4 @@
-From 6f108dd70d3010c391c1e9f56f3f20d1f9e75450 Mon Sep 17 00:00:00 2001
+From 29dd129330b17cc961e27c397499e5c54c9f5924 Mon Sep 17 00:00:00 2001
 From: Charles Keepax <ckeepax@opensource.cirrus.com>
 Date: Fri, 19 Oct 2018 09:59:58 +0100
 Subject: [PATCH] i2c: Clear client->irq in i2c_device_remove
@@ -15,12 +15,13 @@ forcing i2c_device_probe to lookup the mapping again.
 Signed-off-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 Reviewed-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/i2c-core-base.c b/drivers/i2c/i2c-core-base.c
-index 656f0a6fe3ad..28460f6a60cc 100644
+index 8ec0acc7e47a..c8cd5064b955 100644
 --- a/drivers/i2c/i2c-core-base.c
 +++ b/drivers/i2c/i2c-core-base.c
-@@ -430,6 +430,8 @@ static int i2c_device_remove(struct device *dev)
+@@ -417,6 +417,8 @@ static int i2c_device_remove(struct device *dev)
  	dev_pm_clear_wake_irq(&client->dev);
  	device_init_wakeup(&client->dev, false);
  

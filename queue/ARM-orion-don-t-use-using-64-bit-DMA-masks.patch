@@ -1,4 +1,4 @@
-From cd92d74d67c811dc22544430b9ac3029f5bd64c5 Mon Sep 17 00:00:00 2001
+From e6bc36d115680de2d3557006d3acc5aab378eaa6 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 25 Mar 2019 16:50:42 +0100
 Subject: [PATCH] ARM: orion: don't use using 64-bit DMA masks
@@ -19,9 +19,10 @@ to what the driver can support avoids the warning.
 
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Olof Johansson <olof@lixom.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/plat-orion/common.c b/arch/arm/plat-orion/common.c
-index a6c81ce00f52..8647cb80a93b 100644
+index a2399fd66e97..1e970873439c 100644
 --- a/arch/arm/plat-orion/common.c
 +++ b/arch/arm/plat-orion/common.c
 @@ -622,7 +622,7 @@ static struct platform_device orion_xor0_shared = {

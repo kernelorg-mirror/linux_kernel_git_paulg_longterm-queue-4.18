@@ -1,4 +1,4 @@
-From 94039d6a3270a1b9bcc0fdadc8cb17fb16b36252 Mon Sep 17 00:00:00 2001
+From 8472b56b9b848e88fd9afce54b33fe828e98533d Mon Sep 17 00:00:00 2001
 From: Julian Wiedmann <jwi@linux.ibm.com>
 Date: Mon, 18 Mar 2019 16:40:55 +0100
 Subject: [PATCH] s390/qeth: fix race when initializing the IP address table
@@ -12,6 +12,7 @@ _before_ registering the attributes.
 Fixes: ebccc7397e4a ("s390/qeth: add missing hash table initializations")
 Signed-off-by: Julian Wiedmann <jwi@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/net/qeth_l3_main.c b/drivers/s390/net/qeth_l3_main.c
 index 794f72393ee0..c5cecde5caf5 100644

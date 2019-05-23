@@ -1,4 +1,4 @@
-From 486efdc8f6ce802b27e15921d2353cc740c55451 Mon Sep 17 00:00:00 2001
+From 62f5aa88b4f1111139035c4143de00bc9d55fe2d Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Mon, 29 Apr 2019 11:53:18 -0400
 Subject: [PATCH] packet: validate msg_namelen in send directly
@@ -17,12 +17,13 @@ Fixes: 6b8d95f1795c4 ("packet: validate address length if non-zero")
 Suggested-by: David Laight <David.Laight@aculab.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 7d361cd53ad5..9b81813dd16a 100644
+index 6dde11509ae7..086251a1edba 100644
 --- a/net/packet/af_packet.c
 +++ b/net/packet/af_packet.c
-@@ -2602,8 +2602,8 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
+@@ -2600,8 +2600,8 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
  	void *ph;
  	DECLARE_SOCKADDR(struct sockaddr_ll *, saddr, msg->msg_name);
  	bool need_wait = !(msg->msg_flags & MSG_DONTWAIT);
@@ -32,7 +33,7 @@ index 7d361cd53ad5..9b81813dd16a 100644
  	void *data;
  	int len_sum = 0;
  	int status = TP_STATUS_AVAILABLE;
-@@ -2614,7 +2614,6 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
+@@ -2612,7 +2612,6 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
  	if (likely(saddr == NULL)) {
  		dev	= packet_cached_dev_get(po);
  		proto	= po->num;
@@ -40,7 +41,7 @@ index 7d361cd53ad5..9b81813dd16a 100644
  	} else {
  		err = -EINVAL;
  		if (msg->msg_namelen < sizeof(struct sockaddr_ll))
-@@ -2624,10 +2623,13 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
+@@ -2622,10 +2621,13 @@ static int tpacket_snd(struct packet_sock *po, struct msghdr *msg)
  						sll_addr)))
  			goto out;
  		proto	= saddr->sll_protocol;
@@ -57,7 +58,7 @@ index 7d361cd53ad5..9b81813dd16a 100644
  	}
  
  	err = -ENXIO;
-@@ -2799,7 +2801,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+@@ -2797,7 +2799,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
  	struct sk_buff *skb;
  	struct net_device *dev;
  	__be16 proto;
@@ -66,7 +67,7 @@ index 7d361cd53ad5..9b81813dd16a 100644
  	int err, reserve = 0;
  	struct sockcm_cookie sockc;
  	struct virtio_net_hdr vnet_hdr = { 0 };
-@@ -2816,7 +2818,6 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+@@ -2814,7 +2816,6 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
  	if (likely(saddr == NULL)) {
  		dev	= packet_cached_dev_get(po);
  		proto	= po->num;
@@ -74,7 +75,7 @@ index 7d361cd53ad5..9b81813dd16a 100644
  	} else {
  		err = -EINVAL;
  		if (msg->msg_namelen < sizeof(struct sockaddr_ll))
-@@ -2824,10 +2825,13 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+@@ -2822,10 +2823,13 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
  		if (msg->msg_namelen < (saddr->sll_halen + offsetof(struct sockaddr_ll, sll_addr)))
  			goto out;
  		proto	= saddr->sll_protocol;

@@ -1,4 +1,4 @@
-From a83d6ddaebe541570291205cb538e35ad4ff94f9 Mon Sep 17 00:00:00 2001
+From 8db2bf675e38e6251a350814385452a5bf53ff4d Mon Sep 17 00:00:00 2001
 From: Ondrej Mosnacek <omosnace@redhat.com>
 Date: Fri, 21 Dec 2018 21:18:52 +0100
 Subject: [PATCH] selinux: never allow relabeling on context mounts
@@ -18,12 +18,13 @@ Fixes: d5f3a5f6e7e7 ("selinux: add security in-core xattr support for pstore and
 Signed-off-by: Ondrej Mosnacek <omosnace@redhat.com>
 Reviewed-by: Stephen Smalley <sds@tycho.nsa.gov>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index f08a0f201967..f8931c5d252a 100644
+index 4ca49b6437e6..11fcac7ab2db 100644
 --- a/security/selinux/hooks.c
 +++ b/security/selinux/hooks.c
-@@ -534,16 +534,10 @@ static int may_context_mount_inode_relabel(u32 sid,
+@@ -497,16 +497,10 @@ static int may_context_mount_inode_relabel(u32 sid,
  	return rc;
  }
  
@@ -43,7 +44,7 @@ index f08a0f201967..f8931c5d252a 100644
  		!strcmp(sb->s_type->name, "pstore") ||
  		!strcmp(sb->s_type->name, "debugfs") ||
  		!strcmp(sb->s_type->name, "tracefs") ||
-@@ -553,6 +547,34 @@ static int selinux_is_sblabel_mnt(struct super_block *sb)
+@@ -516,6 +510,34 @@ static int selinux_is_sblabel_mnt(struct super_block *sb)
  		  !strcmp(sb->s_type->name, "cgroup2")));
  }
  

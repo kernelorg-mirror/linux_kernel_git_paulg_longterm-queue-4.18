@@ -1,4 +1,4 @@
-From e50af8332785355de3cb40d9f5e8c45dbfc86f53 Mon Sep 17 00:00:00 2001
+From 80718f6f2a99b7dc2082f50a989ae958e12a211b Mon Sep 17 00:00:00 2001
 From: Rajneesh Bhardwaj <rajneesh.bhardwaj@linux.intel.com>
 Date: Fri, 1 Feb 2019 13:02:25 +0530
 Subject: [PATCH] platform/x86: intel_pmc_core: Handle CFL regmap properly
@@ -17,12 +17,13 @@ Fixes: 661405bd817b ("platform/x86: intel_pmc_core: Special case for Coffeelake"
 Acked-by: "David E. Box" <david.e.box@linux.intel.com>
 Signed-off-by: Rajneesh Bhardwaj <rajneesh.bhardwaj@linux.intel.com>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/intel_pmc_core.c b/drivers/platform/x86/intel_pmc_core.c
-index 22dbf115782e..37f605da9333 100644
+index 9e0673e59c57..38c3d8a673af 100644
 --- a/drivers/platform/x86/intel_pmc_core.c
 +++ b/drivers/platform/x86/intel_pmc_core.c
-@@ -768,7 +768,7 @@ static int __init pmc_core_probe(void)
+@@ -562,7 +562,7 @@ static int __init pmc_core_probe(void)
  	 * Sunrisepoint PCH regmap can't be used. Use Cannonlake PCH regmap
  	 * in this case.
  	 */

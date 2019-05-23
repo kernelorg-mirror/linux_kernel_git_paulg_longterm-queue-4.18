@@ -1,4 +1,4 @@
-From 05c80c50961251a7a3c74cf734dace4a442b8864 Mon Sep 17 00:00:00 2001
+From 31c771ee7f941aad0d2f5db04d4f425135198e22 Mon Sep 17 00:00:00 2001
 From: Michael Kelley <mikelley@microsoft.com>
 Date: Mon, 1 Apr 2019 16:10:52 +0000
 Subject: [PATCH] scsi: storvsc: Fix calculation of sub-channel count
@@ -19,6 +19,7 @@ Signed-off-by: Michael Kelley <mikelley@microsoft.com>
 Reviewed-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Reviewed-by: Long Li <longli@microsoft.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
 index 33a4a4dad324..3db49f972d38 100644

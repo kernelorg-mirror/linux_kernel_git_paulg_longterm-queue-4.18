@@ -1,4 +1,4 @@
-From f276e002793cdb820862e8ea8f76769d56bba575 Mon Sep 17 00:00:00 2001
+From 253adedfd4045ffc9cde2e926c6fbbb8664473ec Mon Sep 17 00:00:00 2001
 From: Mukesh Ojha <mojha@codeaurora.org>
 Date: Tue, 26 Mar 2019 13:42:22 +0530
 Subject: [PATCH] usb: u132-hcd: fix resource leak
@@ -10,9 +10,10 @@ gracefully.
 
 Signed-off-by: Mukesh Ojha <mojha@codeaurora.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/u132-hcd.c b/drivers/usb/host/u132-hcd.c
-index 934584f0a20a..6343fbacd244 100644
+index 02f8e08b3ee8..0396edf0d4ae 100644
 --- a/drivers/usb/host/u132-hcd.c
 +++ b/drivers/usb/host/u132-hcd.c
 @@ -3204,6 +3204,9 @@ static int __init u132_hcd_init(void)

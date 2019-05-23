@@ -1,4 +1,4 @@
-From c409ca3be3c6ff3a1eeb303b191184e80d412862 Mon Sep 17 00:00:00 2001
+From 5a085287d244c1db37de45e1fc89995c0db5ccfc Mon Sep 17 00:00:00 2001
 From: Malte Leip <malte@leip.net>
 Date: Sun, 14 Apr 2019 12:00:12 +0200
 Subject: [PATCH] usb: usbip: fix isoc packet num validation in get_pipe
@@ -29,6 +29,7 @@ Signed-off-by: Malte Leip <malte@leip.net>
 Cc: stable <stable@vger.kernel.org>
 Acked-by: Shuah Khan <skhan@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/usbip/stub_rx.c b/drivers/usb/usbip/stub_rx.c
 index 97b09a42a10c..dbfb2f24d71e 100644

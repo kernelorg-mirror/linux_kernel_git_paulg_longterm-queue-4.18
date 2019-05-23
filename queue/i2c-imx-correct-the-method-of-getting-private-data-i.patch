@@ -1,4 +1,4 @@
-From d386bb9042f4629bf62cdc5952ea8aab225f24a7 Mon Sep 17 00:00:00 2001
+From 6df7f012d93f269fcf9f3d537511ba2cd45bca7c Mon Sep 17 00:00:00 2001
 From: Anson Huang <anson.huang@nxp.com>
 Date: Wed, 17 Apr 2019 01:59:34 +0000
 Subject: [PATCH] i2c: imx: correct the method of getting private data in
@@ -61,12 +61,13 @@ Signed-off-by: Anson Huang <Anson.Huang@nxp.com>
 Reviewed-by: Dong Aisheng <aisheng.dong@nxp.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-index c0c3043b5d61..fd70b110e8f4 100644
+index ad6adefb64da..e6098da4c3ba 100644
 --- a/drivers/i2c/busses/i2c-imx.c
 +++ b/drivers/i2c/busses/i2c-imx.c
-@@ -515,9 +515,9 @@ static int i2c_imx_clk_notifier_call(struct notifier_block *nb,
+@@ -506,9 +506,9 @@ static int i2c_imx_clk_notifier_call(struct notifier_block *nb,
  				     unsigned long action, void *data)
  {
  	struct clk_notifier_data *ndata = data;

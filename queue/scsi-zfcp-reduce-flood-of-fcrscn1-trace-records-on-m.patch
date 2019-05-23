@@ -1,4 +1,4 @@
-From c8206579175c34a2546de8a74262456278a7795a Mon Sep 17 00:00:00 2001
+From 075439b5b63e5fa2466d2ec56b8d1c35a0524bb7 Mon Sep 17 00:00:00 2001
 From: Steffen Maier <maier@linux.ibm.com>
 Date: Tue, 26 Mar 2019 14:37:00 +0100
 Subject: [PATCH] scsi: zfcp: reduce flood of fcrscn1 trace records on
@@ -56,9 +56,10 @@ Signed-off-by: Steffen Maier <maier@linux.ibm.com>
 Reviewed-by: Benjamin Block <bblock@linux.ibm.com>
 Reviewed-by: Jens Remus <jremus@linux.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/scsi/zfcp_fc.c b/drivers/s390/scsi/zfcp_fc.c
-index db00b5e3abbe..33eddb02ee30 100644
+index f6c415d6ef48..5eb7aabe2d8b 100644
 --- a/drivers/s390/scsi/zfcp_fc.c
 +++ b/drivers/s390/scsi/zfcp_fc.c
 @@ -239,10 +239,6 @@ static void _zfcp_fc_incoming_rscn(struct zfcp_fsf_req *fsf_req, u32 range,

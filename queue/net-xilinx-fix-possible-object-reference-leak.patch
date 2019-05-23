@@ -1,4 +1,4 @@
-From fa3a419d2f674b431d38748cb58fb7da17ee8949 Mon Sep 17 00:00:00 2001
+From 497bdc5b9a49e383fcefc7862f1f14c0a7484d0e Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Fri, 22 Mar 2019 11:04:07 +0800
 Subject: [PATCH] net: xilinx: fix possible object reference leak
@@ -21,12 +21,13 @@ Cc: netdev@vger.kernel.org
 Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-index ec7e7ec24ff9..4041c75997ba 100644
+index f24f48f33802..7cfd7ff38e86 100644
 --- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
 +++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -1575,12 +1575,14 @@ static int axienet_probe(struct platform_device *pdev)
+@@ -1574,12 +1574,14 @@ static int axienet_probe(struct platform_device *pdev)
  	ret = of_address_to_resource(np, 0, &dmares);
  	if (ret) {
  		dev_err(&pdev->dev, "unable to get DMA resource\n");

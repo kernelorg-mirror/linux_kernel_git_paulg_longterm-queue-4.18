@@ -1,4 +1,4 @@
-From 41f00e6e9e55546390031996b773e7f3c1d95928 Mon Sep 17 00:00:00 2001
+From f74baec52eda44e80980b25bae55149c82800327 Mon Sep 17 00:00:00 2001
 From: Aditya Pakki <pakki001@umn.edu>
 Date: Wed, 20 Mar 2019 10:27:11 -0500
 Subject: [PATCH] usb: usb251xb: fix to avoid potential NULL pointer
@@ -12,12 +12,13 @@ The patch avoids a potential NULL pointer dereference in this scenario.
 Signed-off-by: Aditya Pakki <pakki001@umn.edu>
 Reviewed-by: Richard Leitner <richard.leitner@skidata.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/misc/usb251xb.c b/drivers/usb/misc/usb251xb.c
-index 2c8e2cad7e10..04684849d683 100644
+index a6efb9a72939..5f7734c729b1 100644
 --- a/drivers/usb/misc/usb251xb.c
 +++ b/drivers/usb/misc/usb251xb.c
-@@ -612,7 +612,7 @@ static int usb251xb_probe(struct usb251xb *hub)
+@@ -601,7 +601,7 @@ static int usb251xb_probe(struct usb251xb *hub)
  							   dev);
  	int err;
  

@@ -1,4 +1,4 @@
-From 298a32b132087550d3fa80641ca58323c5dfd4d9 Mon Sep 17 00:00:00 2001
+From 711e13c83c8f4e8993e3d795da59243cf763c71b Mon Sep 17 00:00:00 2001
 From: Catalin Marinas <catalin.marinas@arm.com>
 Date: Fri, 5 Apr 2019 18:38:49 -0700
 Subject: [PATCH] kmemleak: powerpc: skip scanning holes in the .bss section
@@ -36,6 +36,7 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>
 Cc: Radim Krcmar <rkrcmar@redhat.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/kvm.c b/arch/powerpc/kernel/kvm.c
 index 683b5b3805bd..cd381e2291df 100644
@@ -63,10 +64,10 @@ index 683b5b3805bd..cd381e2291df 100644
  			   &kvm_tmp[ARRAY_SIZE(kvm_tmp)], -1, NULL);
  }
 diff --git a/mm/kmemleak.c b/mm/kmemleak.c
-index 707fa5579f66..6c318f5ac234 100644
+index 9a085d525bbc..046910d00133 100644
 --- a/mm/kmemleak.c
 +++ b/mm/kmemleak.c
-@@ -1529,11 +1529,6 @@ static void kmemleak_scan(void)
+@@ -1501,11 +1501,6 @@ static void kmemleak_scan(void)
  	}
  	rcu_read_unlock();
  
@@ -78,7 +79,7 @@ index 707fa5579f66..6c318f5ac234 100644
  #ifdef CONFIG_SMP
  	/* per-cpu sections scanning */
  	for_each_possible_cpu(i)
-@@ -2071,6 +2066,17 @@ void __init kmemleak_init(void)
+@@ -2036,6 +2031,17 @@ void __init kmemleak_init(void)
  	}
  	local_irq_restore(flags);
  

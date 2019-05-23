@@ -1,4 +1,4 @@
-From c2fe742ff6e77c5b4fe4ad273191ddf28fdea25e Mon Sep 17 00:00:00 2001
+From 5f5d02b82ce8e00f8024e3ba75977d47e90c8ff8 Mon Sep 17 00:00:00 2001
 From: Sreekanth Reddy <sreekanth.reddy@broadcom.com>
 Date: Mon, 4 Mar 2019 07:26:35 -0500
 Subject: [PATCH] scsi: mpt3sas: Fix kernel panic during expander reset
@@ -40,12 +40,13 @@ scmd->done function).
 
 Signed-off-by: Sreekanth Reddy <sreekanth.reddy@broadcom.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/mpt3sas_base.c
-index e57774472e75..1d8c584ec1e9 100644
+index 0043425ef7aa..a62dacf39859 100644
 --- a/drivers/scsi/mpt3sas/mpt3sas_base.c
 +++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
-@@ -3281,12 +3281,18 @@ mpt3sas_base_free_smid(struct MPT3SAS_ADAPTER *ioc, u16 smid)
+@@ -3302,12 +3302,18 @@ mpt3sas_base_free_smid(struct MPT3SAS_ADAPTER *ioc, u16 smid)
  
  	if (smid < ioc->hi_priority_smid) {
  		struct scsiio_tracker *st;
@@ -65,10 +66,10 @@ index e57774472e75..1d8c584ec1e9 100644
  		_base_recovery_check(ioc);
  		return;
 diff --git a/drivers/scsi/mpt3sas/mpt3sas_scsih.c b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-index 8bb5b8f9f4d2..1ccfbc7eebe0 100644
+index 5a68f5cf1df1..6e5b26eeb047 100644
 --- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
 +++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-@@ -1462,11 +1462,23 @@ mpt3sas_scsih_scsi_lookup_get(struct MPT3SAS_ADAPTER *ioc, u16 smid)
+@@ -1481,11 +1481,23 @@ mpt3sas_scsih_scsi_lookup_get(struct MPT3SAS_ADAPTER *ioc, u16 smid)
  {
  	struct scsi_cmnd *scmd = NULL;
  	struct scsiio_tracker *st;

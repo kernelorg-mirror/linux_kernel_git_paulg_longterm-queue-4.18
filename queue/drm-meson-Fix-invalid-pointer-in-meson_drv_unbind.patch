@@ -1,4 +1,4 @@
-From 47d188f32881ab5fd438cb2e50cd31455af4dd47 Mon Sep 17 00:00:00 2001
+From 5639d16e899de0086ad856c68977d74882d88682 Mon Sep 17 00:00:00 2001
 From: Jean-Philippe Brucker <jean-philippe.brucker@arm.com>
 Date: Fri, 22 Mar 2019 15:26:56 +0000
 Subject: [PATCH] drm/meson: Fix invalid pointer in meson_drv_unbind()
@@ -22,6 +22,7 @@ Signed-off-by: Jean-Philippe Brucker <jean-philippe.brucker@arm.com>
 Acked-by: Neil Armstrong <narmstrong@baylibre.com>
 Signed-off-by: Neil Armstrong <narmstrong@baylibre.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190322152657.13752-1-jean-philippe.brucker@arm.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
 index a593295ecc98..2c891f0dd7bc 100644

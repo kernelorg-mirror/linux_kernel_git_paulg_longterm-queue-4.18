@@ -1,4 +1,4 @@
-From d27466f8f6090d77d2f239e1fa865d0beb000bb1 Mon Sep 17 00:00:00 2001
+From d90348cd3d494ba398cb9e50a17e062d9af6d4a4 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Tue, 30 Apr 2019 13:44:19 +0300
 Subject: [PATCH] net: dsa: bcm_sf2: fix buffer overflow doing set_rxnfc
@@ -12,6 +12,7 @@ bounds access beyond the end of the bitmap.
 Fixes: 7318166cacad ("net: dsa: bcm_sf2: Add support for ethtool::rxnfc")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/bcm_sf2_cfp.c b/drivers/net/dsa/bcm_sf2_cfp.c
 index b89acaee12d4..50842c9e7820 100644

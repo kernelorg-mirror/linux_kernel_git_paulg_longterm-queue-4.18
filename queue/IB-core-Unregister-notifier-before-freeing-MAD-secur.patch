@@ -1,4 +1,4 @@
-From d60667fc398ed34b3c7456b020481c55c760e503 Mon Sep 17 00:00:00 2001
+From 485c22b0cf4368cf56497766fa700011d1c70dd1 Mon Sep 17 00:00:00 2001
 From: Daniel Jurgens <danielj@mellanox.com>
 Date: Sat, 2 Feb 2019 11:09:42 +0200
 Subject: [PATCH] IB/core: Unregister notifier before freeing MAD security
@@ -13,12 +13,13 @@ Signed-off-by: Daniel Jurgens <danielj@mellanox.com>
 Reviewed-by: Parav Pandit <parav@mellanox.com>
 Signed-off-by: Leon Romanovsky <leonro@mellanox.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/core/security.c b/drivers/infiniband/core/security.c
-index 1efadbccf394..402449d4a888 100644
+index 9b0bea8303e0..3de94b895d5b 100644
 --- a/drivers/infiniband/core/security.c
 +++ b/drivers/infiniband/core/security.c
-@@ -727,9 +727,10 @@ void ib_mad_agent_security_cleanup(struct ib_mad_agent *agent)
+@@ -728,9 +728,10 @@ void ib_mad_agent_security_cleanup(struct ib_mad_agent *agent)
  	if (!rdma_protocol_ib(agent->device, agent->port_num))
  		return;
  

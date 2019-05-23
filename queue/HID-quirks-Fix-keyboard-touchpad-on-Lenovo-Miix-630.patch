@@ -1,4 +1,4 @@
-From 2bafa1e9625400bec4c840a168d70ba52607a58d Mon Sep 17 00:00:00 2001
+From 7c03b531c66f2f411f28f3f45c4c8b9efaf022c8 Mon Sep 17 00:00:00 2001
 From: Jeffrey Hugo <jeffrey.l.hugo@gmail.com>
 Date: Tue, 26 Mar 2019 09:55:54 -0700
 Subject: [PATCH] HID: quirks: Fix keyboard + touchpad on Lenovo Miix 630
@@ -14,12 +14,13 @@ what was done for the Toshiba Click Mini.
 
 Signed-off-by: Jeffrey Hugo <jeffrey.l.hugo@gmail.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
-index 1148d8c0816a..77ffba48cc73 100644
+index 94088c0ed68a..e24790c988c0 100644
 --- a/drivers/hid/hid-quirks.c
 +++ b/drivers/hid/hid-quirks.c
-@@ -715,7 +715,6 @@ static const struct hid_device_id hid_ignore_list[] = {
+@@ -744,7 +744,6 @@ static const struct hid_device_id hid_ignore_list[] = {
  	{ HID_USB_DEVICE(USB_VENDOR_ID_DEALEXTREAME, USB_DEVICE_ID_DEALEXTREAME_RADIO_SI4701) },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_DELORME, USB_DEVICE_ID_DELORME_EARTHMATE) },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_DELORME, USB_DEVICE_ID_DELORME_EM_LT20) },
@@ -27,7 +28,7 @@ index 1148d8c0816a..77ffba48cc73 100644
  	{ HID_USB_DEVICE(USB_VENDOR_ID_ESSENTIAL_REALITY, USB_DEVICE_ID_ESSENTIAL_REALITY_P5) },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_ETT, USB_DEVICE_ID_TC5UH) },
  	{ HID_USB_DEVICE(USB_VENDOR_ID_ETT, USB_DEVICE_ID_TC4UM) },
-@@ -996,6 +995,10 @@ bool hid_ignore(struct hid_device *hdev)
+@@ -1025,6 +1024,10 @@ bool hid_ignore(struct hid_device *hdev)
  		if (hdev->product == 0x0401 &&
  		    strncmp(hdev->name, "ELAN0800", 8) != 0)
  			return true;

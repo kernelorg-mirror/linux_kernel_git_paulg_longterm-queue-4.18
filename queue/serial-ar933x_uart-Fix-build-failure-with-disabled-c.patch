@@ -1,4 +1,4 @@
-From 72ff51d8dd262d1fef25baedc2ac35116435be47 Mon Sep 17 00:00:00 2001
+From 17daaadd6dbe5afb1b991ea0571833c64608b56a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Petr=20=C5=A0tetiar?= <ynezz@true.cz>
 Date: Wed, 6 Mar 2019 17:54:03 +0100
 Subject: [PATCH] serial: ar933x_uart: Fix build failure with disabled console
@@ -29,6 +29,7 @@ Reported-by: Andrey Batyiev <batyiev@gmail.com>
 Tested-by: Andrey Batyiev <batyiev@gmail.com>
 Signed-off-by: Petr Štetiar <ynezz@true.cz>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/ar933x_uart.c b/drivers/tty/serial/ar933x_uart.c
 index db5df3d54818..3bdd56a1021b 100644

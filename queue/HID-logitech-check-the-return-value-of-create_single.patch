@@ -1,4 +1,4 @@
-From 6c44b15e1c9076d925d5236ddadf1318b0a25ce2 Mon Sep 17 00:00:00 2001
+From cbc93e0f970255097336d5512706c2b2910f2f8b Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Thu, 14 Mar 2019 00:24:02 -0500
 Subject: [PATCH] HID: logitech: check the return value of
@@ -12,12 +12,13 @@ create_singlethread_workqueue earlier to avoid resource-release issues.
 
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
-index 15ed6177a7a3..0a243247b231 100644
+index 19cc980eebce..8425d3548a41 100644
 --- a/drivers/hid/hid-logitech-hidpp.c
 +++ b/drivers/hid/hid-logitech-hidpp.c
-@@ -2111,6 +2111,13 @@ static int hidpp_ff_init(struct hidpp_device *hidpp, u8 feature_index)
+@@ -1907,6 +1907,13 @@ static int hidpp_ff_init(struct hidpp_device *hidpp, u8 feature_index)
  		kfree(data);
  		return -ENOMEM;
  	}
@@ -31,7 +32,7 @@ index 15ed6177a7a3..0a243247b231 100644
  	data->hidpp = hidpp;
  	data->feature_index = feature_index;
  	data->version = version;
-@@ -2155,7 +2162,6 @@ static int hidpp_ff_init(struct hidpp_device *hidpp, u8 feature_index)
+@@ -1951,7 +1958,6 @@ static int hidpp_ff_init(struct hidpp_device *hidpp, u8 feature_index)
  	/* ignore boost value at response.fap.params[2] */
  
  	/* init the hardware command queue */

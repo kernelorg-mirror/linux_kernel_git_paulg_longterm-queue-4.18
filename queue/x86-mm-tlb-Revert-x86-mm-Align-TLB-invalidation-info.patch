@@ -1,4 +1,4 @@
-From 3d8b9f81c214c7c4219dcf357f6ceff2bcfba9f6 Mon Sep 17 00:00:00 2001
+From 98e2d119b936eac6c568da32d110d6b5ccac33e5 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Tue, 16 Apr 2019 10:03:35 +0200
 Subject: [PATCH] x86/mm/tlb: Revert "x86/mm: Align TLB invalidation info"
@@ -28,6 +28,7 @@ Fixes: 515ab7c41306 ("x86/mm: Align TLB invalidation info")
 Link: http://lkml.kernel.org/r/20190416080335.GM7905@worktop.programming.kicks-ass.net
 [ Minor changelog edits. ]
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/mm/tlb.c b/arch/x86/mm/tlb.c
 index 3c491d2e517d..b028783c9300 100644

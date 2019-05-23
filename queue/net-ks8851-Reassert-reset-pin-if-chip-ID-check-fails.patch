@@ -1,4 +1,4 @@
-From 761cfa979a0c177d6c2d93ef5585cd79ae49a7d5 Mon Sep 17 00:00:00 2001
+From 63f10f8e617e3b5e1dc1b2002db3f082a4733685 Mon Sep 17 00:00:00 2001
 From: Lukas Wunner <lukas@wunner.de>
 Date: Wed, 20 Mar 2019 15:02:00 +0100
 Subject: [PATCH] net: ks8851: Reassert reset pin if chip ID check fails
@@ -20,12 +20,13 @@ Cc: Frank Pavlic <f.pavlic@kunbus.de>
 Cc: Stephen Boyd <sboyd@codeaurora.org>
 Cc: Nishanth Menon <nm@ti.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/micrel/ks8851.c b/drivers/net/ethernet/micrel/ks8851.c
 index a93f8e842c07..1633fa5c709c 100644
 --- a/drivers/net/ethernet/micrel/ks8851.c
 +++ b/drivers/net/ethernet/micrel/ks8851.c
-@@ -1554,9 +1554,9 @@ err_netdev:
+@@ -1554,9 +1554,9 @@ static int ks8851_probe(struct spi_device *spi)
  	free_irq(ndev->irq, ks);
  
  err_irq:

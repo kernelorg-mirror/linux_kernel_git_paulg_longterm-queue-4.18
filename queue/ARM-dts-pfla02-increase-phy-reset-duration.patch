@@ -1,4 +1,4 @@
-From d2902879e0f60eb82c6e22d63b216f258f16e2a3 Mon Sep 17 00:00:00 2001
+From 543cb30c4549d4b9a3666feaf91bd2a7626d36ac Mon Sep 17 00:00:00 2001
 From: Marco Felsch <m.felsch@pengutronix.de>
 Date: Mon, 4 Mar 2019 11:49:40 +0100
 Subject: [PATCH] ARM: dts: pfla02: increase phy reset duration
@@ -26,6 +26,7 @@ Cc: Christian Hemp <c.hemp@phytec.de>
 Signed-off-by: Marco Felsch <m.felsch@pengutronix.de>
 Fixes: 3180f956668e ("ARM: dts: Phytec imx6q pfla02 and pbab01 support")
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/imx6qdl-phytec-pfla02.dtsi b/arch/arm/boot/dts/imx6qdl-phytec-pfla02.dtsi
 index ed1aafd56973..fe4e89d773f5 100644

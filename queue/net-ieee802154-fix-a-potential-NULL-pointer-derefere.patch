@@ -1,4 +1,4 @@
-From 2795e8c251614ac0784c9d41008551109f665716 Mon Sep 17 00:00:00 2001
+From 35bc89c82ad536e845f30b4563db7aba88da5eb0 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Mon, 11 Mar 2019 02:25:17 -0500
 Subject: [PATCH] net: ieee802154: fix a potential NULL pointer dereference
@@ -11,9 +11,10 @@ sources and returns -ENOMEM to avoid NULL pointer dereference.
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Acked-by: Michael Hennerich <michael.hennerich@analog.com>
 Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ieee802154/adf7242.c b/drivers/net/ieee802154/adf7242.c
-index cd1d8faccca5..cd6b95e673a5 100644
+index 23a52b9293f3..8ba0a87d5f10 100644
 --- a/drivers/net/ieee802154/adf7242.c
 +++ b/drivers/net/ieee802154/adf7242.c
 @@ -1268,6 +1268,10 @@ static int adf7242_probe(struct spi_device *spi)

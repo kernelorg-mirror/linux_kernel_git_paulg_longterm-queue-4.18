@@ -1,4 +1,4 @@
-From d4a82ace059b8f929e3fecb558e1369e92034948 Mon Sep 17 00:00:00 2001
+From c2804ca0d108432311d6d811dc5f0e744b8b266b Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Noralf=20Tr=C3=B8nnes?= <noralf@tronnes.org>
 Date: Fri, 8 Feb 2019 15:01:02 +0100
 Subject: [PATCH] drm: Fix drm_release() and device unplug
@@ -29,6 +29,7 @@ Reviewed-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Reviewed-by: Sean Paul <sean@poorly.run>
 Signed-off-by: Dave Airlie <airlied@redhat.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190208140103.28919-2-noralf@tronnes.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_drv.c b/drivers/gpu/drm/drm_drv.c
 index 7af748ed1c58..14356b24ab21 100644

@@ -1,4 +1,4 @@
-From a030f51c020129404146946d20b298adfd928fd9 Mon Sep 17 00:00:00 2001
+From 47119cb99c38fc9500c9d508b119aab92b9c7e53 Mon Sep 17 00:00:00 2001
 From: Charles Keepax <ckeepax@opensource.cirrus.com>
 Date: Tue, 19 Mar 2019 11:52:04 +0000
 Subject: [PATCH] ASoC: wm_adsp: Correct handling of compressed streams that
@@ -18,6 +18,7 @@ wm_adsp_buffer_clear to be in trigger stop instead.
 Fixes: 61fc060c40e6 ("ASoC: wm_adsp: Support streams which can start/stop with DSP active")
 Signed-off-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/wm_adsp.c b/sound/soc/codecs/wm_adsp.c
 index 75f31cdea55e..39e7e5d589cb 100644

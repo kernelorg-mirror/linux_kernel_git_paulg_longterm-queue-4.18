@@ -1,4 +1,4 @@
-From fdfdf86720a34527f777cbe0d8599bf0528fa146 Mon Sep 17 00:00:00 2001
+From c1e182f56f8f0b4ba28b52cd175db0d34552f7ef Mon Sep 17 00:00:00 2001
 From: Andrew Lunn <andrew@lunn.ch>
 Date: Thu, 25 Apr 2019 00:33:00 +0200
 Subject: [PATCH] net: phy: marvell: Fix buffer overrun with stats counters
@@ -16,12 +16,13 @@ Fixes: 2170fef78a40 ("Marvell phy: add field to get errors from fiber link.")
 Signed-off-by: Andrew Lunn <andrew@lunn.ch>
 Reviewed-by: Florian Fainelli <f.fainelli@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/marvell.c b/drivers/net/phy/marvell.c
-index 3ccba37bd6dd..f76c4048b978 100644
+index 0aa9164b26b8..c2c60b94b427 100644
 --- a/drivers/net/phy/marvell.c
 +++ b/drivers/net/phy/marvell.c
-@@ -1489,9 +1489,10 @@ static int marvell_get_sset_count(struct phy_device *phydev)
+@@ -1525,9 +1525,10 @@ static int marvell_get_sset_count(struct phy_device *phydev)
  
  static void marvell_get_strings(struct phy_device *phydev, u8 *data)
  {
@@ -33,7 +34,7 @@ index 3ccba37bd6dd..f76c4048b978 100644
  		strlcpy(data + i * ETH_GSTRING_LEN,
  			marvell_hw_stats[i].string, ETH_GSTRING_LEN);
  	}
-@@ -1519,9 +1520,10 @@ static u64 marvell_get_stat(struct phy_device *phydev, int i)
+@@ -1555,9 +1556,10 @@ static u64 marvell_get_stat(struct phy_device *phydev, int i)
  static void marvell_get_stats(struct phy_device *phydev,
  			      struct ethtool_stats *stats, u64 *data)
  {

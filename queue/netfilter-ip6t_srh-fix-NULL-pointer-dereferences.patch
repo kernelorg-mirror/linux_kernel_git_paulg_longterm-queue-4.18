@@ -1,4 +1,4 @@
-From 6d65561f3d5ec933151939c543d006b79044e7a6 Mon Sep 17 00:00:00 2001
+From 7d037290398d43bf49fb73c3630aa5137f262f17 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Thu, 14 Mar 2019 02:58:18 -0500
 Subject: [PATCH] netfilter: ip6t_srh: fix NULL pointer dereferences
@@ -13,6 +13,7 @@ The fix inserts the checks to avoid NULL pointer dereferences.
 Fixes: 202a8ff545cc ("netfilter: add IPv6 segment routing header 'srh' match")
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/netfilter/ip6t_srh.c b/net/ipv6/netfilter/ip6t_srh.c
 index 1059894a6f4c..4cb83fb69844 100644

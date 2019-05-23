@@ -1,4 +1,4 @@
-From b4e30e8e7ea1d1e35ffd64ca46f7d9a7f227b4bf Mon Sep 17 00:00:00 2001
+From 3d10deb9f0bbfe5f17e21360a0e668931beae417 Mon Sep 17 00:00:00 2001
 From: Michael Chan <michael.chan@broadcom.com>
 Date: Thu, 25 Apr 2019 22:31:50 -0400
 Subject: [PATCH] bnxt_en: Improve multicast address setup logic.
@@ -15,12 +15,13 @@ guaranteed to succeed.
 Fixes: c0c050c58d84 ("bnxt_en: New Broadcom ethernet driver.")
 Signed-off-by: Michael Chan <michael.chan@broadcom.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 4c586ba4364b..42fd273d457e 100644
+index e2e1786f371e..110a2bd34d7a 100644
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -8961,8 +8961,15 @@ static int bnxt_cfg_rx_mode(struct bnxt *bp)
+@@ -7325,8 +7325,15 @@ static int bnxt_cfg_rx_mode(struct bnxt *bp)
  
  skip_uc:
  	rc = bnxt_hwrm_cfa_l2_set_rx_mask(bp, 0);

@@ -1,4 +1,4 @@
-From 0aab8e4df4702b31314a27ec4b0631dfad0fae0a Mon Sep 17 00:00:00 2001
+From 4c0ab9cc16e42ed0b08e66e45afffb96785f23b7 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Sat, 9 Mar 2019 00:04:11 -0600
 Subject: [PATCH] leds: pca9532: fix a potential NULL pointer dereference
@@ -11,6 +11,7 @@ NULL pointer dereference.
 Fixes: fa4191a609f2 ("leds: pca9532: Add device tree support")
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Signed-off-by: Jacek Anaszewski <jacek.anaszewski@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/leds/leds-pca9532.c b/drivers/leds/leds-pca9532.c
 index 7fea18b0c15d..7cb4d685a1f1 100644

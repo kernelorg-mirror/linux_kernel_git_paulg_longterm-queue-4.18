@@ -1,4 +1,4 @@
-From 66391b85c4f47d10ba3c087521aabf41acd8af83 Mon Sep 17 00:00:00 2001
+From 92794bcb9ca8a94e656da3e9b47d97d41cf3d25f Mon Sep 17 00:00:00 2001
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Date: Wed, 30 Jan 2019 22:21:45 +0900
 Subject: [PATCH] block: pass no-op callback to INIT_WORK().
@@ -18,9 +18,10 @@ Reported-and-tested-by: syzbot <syzbot+ba2a929dcf8e704c180e@syzkaller.appspotmai
 Cc: Tejun Heo <tj@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 [PG: rename new no-op to avoid namespace conflict.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/blk-core.c b/block/blk-core.c
-index 41b7396c8658..c9dac4c2bed6 100644
+index 41b7396c8658..7d4bf916546c 100644
 --- a/block/blk-core.c
 +++ b/block/blk-core.c
 @@ -980,6 +980,10 @@ static void blk_rq_timed_out_timer(struct timer_list *t)

@@ -1,4 +1,4 @@
-From dd08a8d9a66de4b54575c294a92630299f7e0fe7 Mon Sep 17 00:00:00 2001
+From 15252804f13dd94888de01654b6b2c093ddfe555 Mon Sep 17 00:00:00 2001
 From: raymond pang <raymondpangxd@gmail.com>
 Date: Thu, 28 Mar 2019 12:19:25 +0000
 Subject: [PATCH] libata: fix using DMA buffers on stack
@@ -10,6 +10,7 @@ a stack virtual address. Stack DMA buffers must be avoided.
 
 Signed-off-by: raymond pang <raymondpangxd@gmail.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/ata/libata-zpodd.c b/drivers/ata/libata-zpodd.c
 index b3ed8f9953a8..173e6f2dd9af 100644

@@ -1,4 +1,4 @@
-From d70d70aec9632679dd00dcc1b1e8b2517e2c7da0 Mon Sep 17 00:00:00 2001
+From d338d674c045766617cafeb75108a8334e895297 Mon Sep 17 00:00:00 2001
 From: Aditya Pakki <pakki001@umn.edu>
 Date: Wed, 20 Mar 2019 12:02:49 -0500
 Subject: [PATCH] staging: rtlwifi: rtl8822b: fix to avoid potential NULL
@@ -13,12 +13,13 @@ invocations.
 Signed-off-by: Aditya Pakki <pakki001@umn.edu>
 Reviewed-by: Mukesh Ojha <mojha@codeaurora.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/rtlwifi/rtl8822be/fw.c b/drivers/staging/rtlwifi/rtl8822be/fw.c
-index f061dd1382aa..cf6b7a80b753 100644
+index efec7281511c..5856c2d12b46 100644
 --- a/drivers/staging/rtlwifi/rtl8822be/fw.c
 +++ b/drivers/staging/rtlwifi/rtl8822be/fw.c
-@@ -743,6 +743,8 @@ void rtl8822be_set_fw_rsvdpagepkt(struct ieee80211_hw *hw, bool b_dl_finished)
+@@ -741,6 +741,8 @@ void rtl8822be_set_fw_rsvdpagepkt(struct ieee80211_hw *hw, bool b_dl_finished)
  		      u1_rsvd_page_loc, 3);
  
  	skb = dev_alloc_skb(totalpacketlen);

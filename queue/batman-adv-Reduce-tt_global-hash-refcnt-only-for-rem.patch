@@ -1,4 +1,4 @@
-From f131a56880d10932931e74773fb8702894a94a75 Mon Sep 17 00:00:00 2001
+From 865d54fee0bc2b99b3e88061070b0fc760ad4a10 Mon Sep 17 00:00:00 2001
 From: Sven Eckelmann <sven@narfation.org>
 Date: Sat, 23 Feb 2019 14:27:10 +0100
 Subject: [PATCH] batman-adv: Reduce tt_global hash refcnt only for removed
@@ -32,9 +32,10 @@ Reported-by: Martin Weinelt <martin@linuxlounge.net>
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Acked-by: Antonio Quartulli <a@unstable.cc>
 Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
-index b5cfc5068a90..26c4e2493ddf 100644
+index 696e6ddc534b..359ec1a6e822 100644
 --- a/net/batman-adv/translation-table.c
 +++ b/net/batman-adv/translation-table.c
 @@ -616,14 +616,26 @@ static void batadv_tt_global_free(struct batadv_priv *bat_priv,

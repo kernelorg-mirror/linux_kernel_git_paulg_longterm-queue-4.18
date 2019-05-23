@@ -1,4 +1,4 @@
-From 9624bafa5f6418b9ca5b3f66d1f6a6a2e8bf6d4c Mon Sep 17 00:00:00 2001
+From bb803d1e0619eff1b162d204247b9935aab8b6ec Mon Sep 17 00:00:00 2001
 From: Lukas Wunner <lukas@wunner.de>
 Date: Wed, 20 Mar 2019 15:02:00 +0100
 Subject: [PATCH] net: ks8851: Set initial carrier state to down
@@ -24,6 +24,7 @@ Cc: Frank Pavlic <f.pavlic@kunbus.de>
 Cc: Ben Dooks <ben.dooks@codethink.co.uk>
 Cc: Tristram Ha <Tristram.Ha@microchip.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/micrel/ks8851.c b/drivers/net/ethernet/micrel/ks8851.c
 index c9faec4c5b25..b83b070a9eec 100644

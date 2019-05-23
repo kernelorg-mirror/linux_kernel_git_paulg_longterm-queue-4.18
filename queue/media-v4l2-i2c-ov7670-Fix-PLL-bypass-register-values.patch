@@ -1,4 +1,4 @@
-From 61da76beef1e4f0b6ba7be4f8d0cf0dac7ce1f55 Mon Sep 17 00:00:00 2001
+From 7cc2335ff910ecff1810fac4ce007c1b5d890ced Mon Sep 17 00:00:00 2001
 From: Jacopo Mondi <jacopo+renesas@jmondi.org>
 Date: Fri, 29 Dec 2017 07:22:26 -0500
 Subject: [PATCH] media: v4l2: i2c: ov7670: Fix PLL bypass register values
@@ -33,12 +33,13 @@ Fixes: f6dd927f34d6 ("[media] media: ov7670: calculate framerate properly for ov
 Signed-off-by: Jacopo Mondi <jacopo+renesas@jmondi.org>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/ov7670.c b/drivers/media/i2c/ov7670.c
-index a70a6ff7b36e..4939a83b50e4 100644
+index 480edeebac60..ba887426fec1 100644
 --- a/drivers/media/i2c/ov7670.c
 +++ b/drivers/media/i2c/ov7670.c
-@@ -160,10 +160,10 @@ MODULE_PARM_DESC(debug, "Debug level (0-1)");
+@@ -159,10 +159,10 @@ MODULE_PARM_DESC(debug, "Debug level (0-1)");
  #define REG_GFIX	0x69	/* Fix gain control */
  
  #define REG_DBLV	0x6b	/* PLL control an debugging */
@@ -53,7 +54,7 @@ index a70a6ff7b36e..4939a83b50e4 100644
  
  #define REG_SCALING_XSC	0x70	/* Test pattern and horizontal scale factor */
  #define   TEST_PATTTERN_0 0x80
-@@ -863,7 +863,7 @@ static int ov7675_set_framerate(struct v4l2_subdev *sd,
+@@ -862,7 +862,7 @@ static int ov7675_set_framerate(struct v4l2_subdev *sd,
  	if (ret < 0)
  		return ret;
  
@@ -62,7 +63,7 @@ index a70a6ff7b36e..4939a83b50e4 100644
  }
  
  static void ov7670_get_framerate_legacy(struct v4l2_subdev *sd,
-@@ -1801,11 +1801,7 @@ static int ov7670_probe(struct i2c_client *client,
+@@ -1799,11 +1799,7 @@ static int ov7670_probe(struct i2c_client *client,
  		if (config->clock_speed)
  			info->clock_speed = config->clock_speed;
  

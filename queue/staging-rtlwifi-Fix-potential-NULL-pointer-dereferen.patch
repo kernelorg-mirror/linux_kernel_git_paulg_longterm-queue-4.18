@@ -1,4 +1,4 @@
-From 6a8ca24590a2136921439b376c926c11a6effc0e Mon Sep 17 00:00:00 2001
+From e53e59c3fb4887d5458299e24ced6b48f43a9630 Mon Sep 17 00:00:00 2001
 From: Aditya Pakki <pakki001@umn.edu>
 Date: Wed, 20 Mar 2019 10:42:32 -0500
 Subject: [PATCH] staging: rtlwifi: Fix potential NULL pointer dereference of
@@ -13,6 +13,7 @@ scenario by returning 0, consistent with the failure case.
 Signed-off-by: Aditya Pakki <pakki001@umn.edu>
 Reviewed-by: Mukesh Ojha <mojha@codeaurora.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/rtlwifi/phydm/rtl_phydm.c b/drivers/staging/rtlwifi/phydm/rtl_phydm.c
 index 9930ed954abb..4cc77b2016e1 100644

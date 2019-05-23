@@ -1,4 +1,4 @@
-From b13023421b5179413421333f602850914f6a7ad8 Mon Sep 17 00:00:00 2001
+From 16bdd9a9464859300fd8ceae4f70f4c9aedecc0f Mon Sep 17 00:00:00 2001
 From: David Howells <dhowells@redhat.com>
 Date: Tue, 30 Apr 2019 08:34:08 +0100
 Subject: [PATCH] rxrpc: Fix net namespace cleanup
@@ -31,12 +31,13 @@ calls.
 Fixes: 2baec2c3f854 ("rxrpc: Support network namespacing")
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/rxrpc/call_object.c b/net/rxrpc/call_object.c
-index 8aa2937b069f..fe96881a334d 100644
+index ed69257203c2..db209360c93d 100644
 --- a/net/rxrpc/call_object.c
 +++ b/net/rxrpc/call_object.c
-@@ -604,30 +604,30 @@ void rxrpc_destroy_all_calls(struct rxrpc_net *rxnet)
+@@ -700,30 +700,30 @@ void rxrpc_destroy_all_calls(struct rxrpc_net *rxnet)
  
  	_enter("");
  

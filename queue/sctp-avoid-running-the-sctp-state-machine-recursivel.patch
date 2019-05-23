@@ -1,4 +1,4 @@
-From fbd019737d71e405f86549fd738f81e2ff3dd073 Mon Sep 17 00:00:00 2001
+From fabb3b04dcfce8eb905e4bc4706c88bbaeb7ef05 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Mon, 29 Apr 2019 14:16:19 +0800
 Subject: [PATCH] sctp: avoid running the sctp state machine recursively
@@ -48,6 +48,7 @@ Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Acked-by: Neil Horman <nhorman@tuxdriver.com>
 Acked-by: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/sctp/command.h b/include/net/sctp/command.h
 index 6640f84fe536..6d5beac29bc1 100644
@@ -62,7 +63,7 @@ index 6640f84fe536..6d5beac29bc1 100644
  	SCTP_CMD_SET_ASOC,	 /* Restore association context */
  	SCTP_CMD_LAST
 diff --git a/net/sctp/sm_sideeffect.c b/net/sctp/sm_sideeffect.c
-index 1d143bc3f73d..4aa03588f87b 100644
+index 298112ca8c06..37839119d21b 100644
 --- a/net/sctp/sm_sideeffect.c
 +++ b/net/sctp/sm_sideeffect.c
 @@ -1112,32 +1112,6 @@ static void sctp_cmd_send_msg(struct sctp_association *asoc,
@@ -98,7 +99,7 @@ index 1d143bc3f73d..4aa03588f87b 100644
  /* These three macros allow us to pull the debugging code out of the
   * main flow of sctp_do_sm() to keep attention focused on the real
   * functionality there.
-@@ -1783,9 +1757,6 @@ static int sctp_cmd_interpreter(enum sctp_event_type event_type,
+@@ -1783,9 +1757,6 @@ static int sctp_cmd_interpreter(enum sctp_event event_type,
  			}
  			sctp_cmd_send_msg(asoc, cmd->obj.msg, gfp);
  			break;

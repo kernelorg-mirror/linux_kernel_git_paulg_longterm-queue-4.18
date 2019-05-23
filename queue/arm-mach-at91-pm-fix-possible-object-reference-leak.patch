@@ -1,4 +1,4 @@
-From 97aa61a0900c916d553ba8cfaa13dbaf1d79a2a2 Mon Sep 17 00:00:00 2001
+From 78dd5c484031c4da2377733bf5f608858b06e1e7 Mon Sep 17 00:00:00 2001
 From: Peng Hao <peng.hao2@zte.com.cn>
 Date: Tue, 2 Apr 2019 22:12:38 +0800
 Subject: [PATCH] arm/mach-at91/pm : fix possible object reference leak
@@ -12,6 +12,7 @@ call put_device.
 Reviewed-by: Mukesh Ojha <mojha@codeaurora.org>
 Signed-off-by: Peng Hao <peng.hao2@zte.com.cn>
 Signed-off-by: Ludovic Desroches <ludovic.desroches@microchip.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-at91/pm.c b/arch/arm/mach-at91/pm.c
 index 849014c01cf4..08d3ef8b6bbd 100644

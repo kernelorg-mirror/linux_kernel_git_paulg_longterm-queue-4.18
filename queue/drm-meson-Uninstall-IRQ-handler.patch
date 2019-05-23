@@ -1,4 +1,4 @@
-From 49b6541d6975052c9762a9381f234044031be879 Mon Sep 17 00:00:00 2001
+From abb26728bca74ab4ce6cb33cdc266c87efb407dc Mon Sep 17 00:00:00 2001
 From: Jean-Philippe Brucker <jean-philippe.brucker@arm.com>
 Date: Fri, 22 Mar 2019 15:26:57 +0000
 Subject: [PATCH] drm/meson: Uninstall IRQ handler
@@ -20,6 +20,7 @@ Signed-off-by: Jean-Philippe Brucker <jean-philippe.brucker@arm.com>
 Acked-by: Neil Armstrong <narmstrong@baylibre.com>
 Signed-off-by: Neil Armstrong <narmstrong@baylibre.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190322152657.13752-2-jean-philippe.brucker@arm.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
 index 2c891f0dd7bc..7c1ff5227856 100644

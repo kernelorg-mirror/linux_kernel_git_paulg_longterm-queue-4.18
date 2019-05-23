@@ -1,4 +1,4 @@
-From 41b37f4c0fa67185691bcbd30201cad566f2f0d1 Mon Sep 17 00:00:00 2001
+From 107fd61871f86bb193e4d4afd16841bfc7cb6341 Mon Sep 17 00:00:00 2001
 From: Masanari Iida <standby24x7@gmail.com>
 Date: Tue, 19 Mar 2019 01:30:09 +0900
 Subject: [PATCH] ARM: dts: imx6qdl: Fix typo in imx6qdl-icore-rqs.dtsi
@@ -10,12 +10,13 @@ This patch fixes a spelling typo.
 Signed-off-by: Masanari Iida <standby24x7@gmail.com>
 Fixes: cc42603de320 ("ARM: dts: imx6q-icore-rqs: Add Engicam IMX6 Q7 initial support")
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/imx6qdl-icore-rqs.dtsi b/arch/arm/boot/dts/imx6qdl-icore-rqs.dtsi
-index 1d1b4bd0670f..a4217f564a53 100644
+index acc3b11fba2a..cde3025d9603 100644
 --- a/arch/arm/boot/dts/imx6qdl-icore-rqs.dtsi
 +++ b/arch/arm/boot/dts/imx6qdl-icore-rqs.dtsi
-@@ -264,7 +264,7 @@
+@@ -298,7 +298,7 @@
  	pinctrl-2 = <&pinctrl_usdhc3_200mhz>;
  	vmcc-supply = <&reg_sd3_vmmc>;
  	cd-gpios = <&gpio1 1 GPIO_ACTIVE_LOW>;
@@ -24,7 +25,7 @@ index 1d1b4bd0670f..a4217f564a53 100644
  	no-1-8-v;
  	status = "okay";
  };
-@@ -275,7 +275,7 @@
+@@ -309,7 +309,7 @@
  	pinctrl-1 = <&pinctrl_usdhc4_100mhz>;
  	pinctrl-2 = <&pinctrl_usdhc4_200mhz>;
  	vmcc-supply = <&reg_sd4_vmmc>;

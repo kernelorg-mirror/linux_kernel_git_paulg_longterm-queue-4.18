@@ -1,4 +1,4 @@
-From 9c38f1f044080392603c497ecca4d7d09876ff99 Mon Sep 17 00:00:00 2001
+From 52ab7d53e710be278d5dd90df1603a43715c3284 Mon Sep 17 00:00:00 2001
 From: Changbin Du <changbin.du@gmail.com>
 Date: Mon, 25 Mar 2019 15:16:47 +0000
 Subject: [PATCH] kconfig/[mn]conf: handle backspace (^H) key
@@ -12,12 +12,13 @@ terminals.
 
 Signed-off-by: Changbin Du <changbin.du@gmail.com>
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/kconfig/lxdialog/inputbox.c b/scripts/kconfig/lxdialog/inputbox.c
-index 611945611bf8..1dcfb288ee63 100644
+index fe82ff6d744e..b15c8d1744f5 100644
 --- a/scripts/kconfig/lxdialog/inputbox.c
 +++ b/scripts/kconfig/lxdialog/inputbox.c
-@@ -113,7 +113,8 @@ do_resize:
+@@ -126,7 +126,8 @@ int dialog_inputbox(const char *title, const char *prompt, int height, int width
  			case KEY_DOWN:
  				break;
  			case KEY_BACKSPACE:
@@ -28,7 +29,7 @@ index 611945611bf8..1dcfb288ee63 100644
  					wattrset(dialog, dlg.inputbox.atr);
  					if (input_x == 0) {
 diff --git a/scripts/kconfig/nconf.c b/scripts/kconfig/nconf.c
-index a4670f4e825a..ac92c0ded6c5 100644
+index 97b78445584b..b8e678f5a062 100644
 --- a/scripts/kconfig/nconf.c
 +++ b/scripts/kconfig/nconf.c
 @@ -1048,7 +1048,7 @@ static int do_match(int key, struct match_state *state, int *ans)
@@ -41,10 +42,10 @@ index a4670f4e825a..ac92c0ded6c5 100644
  		adj_match_dir(&state->match_direction);
  	} else
 diff --git a/scripts/kconfig/nconf.gui.c b/scripts/kconfig/nconf.gui.c
-index 7be620a1fcdb..77f525a8617c 100644
+index 88874acfda36..820fc9256532 100644
 --- a/scripts/kconfig/nconf.gui.c
 +++ b/scripts/kconfig/nconf.gui.c
-@@ -439,7 +439,8 @@ int dialog_inputbox(WINDOW *main_window,
+@@ -440,7 +440,8 @@ int dialog_inputbox(WINDOW *main_window,
  		case KEY_F(F_EXIT):
  		case KEY_F(F_BACK):
  			break;

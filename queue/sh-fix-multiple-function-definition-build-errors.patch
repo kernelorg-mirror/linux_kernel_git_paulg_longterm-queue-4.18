@@ -1,4 +1,4 @@
-From acaf892ecbf5be7710ae05a61fd43c668f68ad95 Mon Sep 17 00:00:00 2001
+From 589857e61bc1b484aa2fcabf2582938d8b3d379a Mon Sep 17 00:00:00 2001
 From: Randy Dunlap <rdunlap@infradead.org>
 Date: Fri, 5 Apr 2019 18:39:30 -0700
 Subject: [PATCH] sh: fix multiple function definition build errors
@@ -30,12 +30,13 @@ Cc: Yoshinori Sato <ysato@users.sourceforge.jp>
 Cc: Rich Felker <dalias@libc.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/sh/boards/of-generic.c b/arch/sh/boards/of-generic.c
-index 958f46da3a79..d91065e81a4e 100644
+index 46b2481eec90..848abef62b3e 100644
 --- a/arch/sh/boards/of-generic.c
 +++ b/arch/sh/boards/of-generic.c
-@@ -164,10 +164,10 @@ static struct sh_machine_vector __initmv sh_of_generic_mv = {
+@@ -174,10 +174,10 @@ static struct sh_machine_vector __initmv sh_of_generic_mv = {
  
  struct sh_clk_ops;
  

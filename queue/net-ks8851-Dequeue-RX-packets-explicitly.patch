@@ -1,4 +1,4 @@
-From 536d3680fd2dab5c39857d62a3e084198fc74ff9 Mon Sep 17 00:00:00 2001
+From cf733783abd430784f392004102a3b0b7719e1f9 Mon Sep 17 00:00:00 2001
 From: Lukas Wunner <lukas@wunner.de>
 Date: Wed, 20 Mar 2019 15:02:00 +0100
 Subject: [PATCH] net: ks8851: Dequeue RX packets explicitly
@@ -40,6 +40,7 @@ Cc: Frank Pavlic <f.pavlic@kunbus.de>
 Cc: Ben Dooks <ben.dooks@codethink.co.uk>
 Cc: Tristram Ha <Tristram.Ha@microchip.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/micrel/ks8851.c b/drivers/net/ethernet/micrel/ks8851.c
 index bd6e9014bc74..a93f8e842c07 100644

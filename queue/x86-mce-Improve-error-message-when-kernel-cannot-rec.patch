@@ -1,4 +1,4 @@
-From 854a27bff4af0c5d391dcb6d4795ffa42763cfee Mon Sep 17 00:00:00 2001
+From b7365de1c2201f1f048eca6dc748831126eb76b5 Mon Sep 17 00:00:00 2001
 From: Tony Luck <tony.luck@intel.com>
 Date: Mon, 25 Feb 2019 12:59:40 -0800
 Subject: [PATCH] x86/mce: Improve error message when kernel cannot recover, p2
@@ -26,6 +26,7 @@ Cc: Pu Wen <puwen@hygon.cn>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/20190225205940.15226-1-tony.luck@intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/mcheck/mce-severity.c b/arch/x86/kernel/cpu/mcheck/mce-severity.c
 index f34d89c01edc..06f7c04a44e2 100644

@@ -1,4 +1,4 @@
-From 0b397b17a4120cb80f7bf89eb30587b3dd9b0d1d Mon Sep 17 00:00:00 2001
+From 17f9ce122f98f5bec6297d85155434e9ce86f416 Mon Sep 17 00:00:00 2001
 From: Michael Chan <michael.chan@broadcom.com>
 Date: Thu, 25 Apr 2019 22:31:55 -0400
 Subject: [PATCH] bnxt_en: Fix uninitialized variable usage in bnxt_rx_pkt().
@@ -18,12 +18,13 @@ Signed-off-by: Michael Chan <michael.chan@broadcom.com>
 Reviewed-by: Nathan Chancellor <natechancellor@gmail.com>
 Tested-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index b6cb7b8ceab9..52ade133b57c 100644
+index 36f56817bfc4..8349ca374b2b 100644
 --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -1625,7 +1625,7 @@ static int bnxt_rx_pkt(struct bnxt *bp, struct bnxt_cp_ring_info *cpr,
+@@ -1582,7 +1582,7 @@ static int bnxt_rx_pkt(struct bnxt *bp, struct bnxt_napi *bnapi, u32 *raw_cons,
  			netdev_warn(bp->dev, "RX buffer error %x\n", rx_err);
  			bnxt_sched_reset(bp, rxr);
  		}
@@ -32,7 +33,7 @@ index b6cb7b8ceab9..52ade133b57c 100644
  	}
  
  	len = le32_to_cpu(rxcmp->rx_cmp_len_flags_type) >> RX_CMP_LEN_SHIFT;
-@@ -1706,12 +1706,13 @@ static int bnxt_rx_pkt(struct bnxt *bp, struct bnxt_cp_ring_info *cpr,
+@@ -1663,12 +1663,13 @@ static int bnxt_rx_pkt(struct bnxt *bp, struct bnxt_napi *bnapi, u32 *raw_cons,
  	rc = 1;
  
  next_rx:

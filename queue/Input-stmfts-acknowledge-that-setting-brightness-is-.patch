@@ -1,4 +1,4 @@
-From 937c4e552fd1174784045684740edfcea536159d Mon Sep 17 00:00:00 2001
+From 3f6df87a4888f7b54563924f66078f64d816ea07 Mon Sep 17 00:00:00 2001
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Date: Tue, 5 Feb 2019 14:40:40 -0800
 Subject: [PATCH] Input: stmfts - acknowledge that setting brightness is a
@@ -13,6 +13,7 @@ LED's brightness_set_blocking() method.
 Fixes: 78bcac7b2ae1 ("Input: add support for the STMicroelectronics FingerTip touchscreen")
 Acked-by: Andi Shyti <andi@etezian.org>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/touchscreen/stmfts.c b/drivers/input/touchscreen/stmfts.c
 index 704e99046916..b6f95f20f924 100644

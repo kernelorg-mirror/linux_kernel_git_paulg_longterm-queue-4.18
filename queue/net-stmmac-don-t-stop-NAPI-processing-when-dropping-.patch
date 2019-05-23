@@ -1,4 +1,4 @@
-From 51a65762cd596f87182ec0d3a3da36c0763ad4a1 Mon Sep 17 00:00:00 2001
+From e8d1eecd16e4a792f6e3830c1f435004ff8e06aa Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@nokia.com>
 Date: Wed, 27 Mar 2019 22:35:37 +0200
 Subject: [PATCH] net: stmmac: don't stop NAPI processing when dropping a
@@ -16,6 +16,7 @@ the budget allows.
 
 Signed-off-by: Aaro Koskinen <aaro.koskinen@nokia.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 index d3ad82140e57..b756fc6a0532 100644

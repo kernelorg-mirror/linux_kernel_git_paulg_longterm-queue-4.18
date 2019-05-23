@@ -1,4 +1,4 @@
-From 4d1896d62d73f6916b9019a8a79335c111e7e9dd Mon Sep 17 00:00:00 2001
+From 5b7f1cc167cfcabe8ed7f99f3e51fd6a458789f6 Mon Sep 17 00:00:00 2001
 From: Vasundhara Volam <vasundhara-v.volam@broadcom.com>
 Date: Thu, 25 Apr 2019 22:31:51 -0400
 Subject: [PATCH] bnxt_en: Free short FW command HWRM memory in error path in
@@ -13,6 +13,7 @@ Fixes: e605db801bde ("bnxt_en: Support for Short Firmware Message")
 Signed-off-by: Vasundhara Volam <vasundhara-v.volam@broadcom.com>
 Signed-off-by: Michael Chan <michael.chan@broadcom.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
 index 110a2bd34d7a..36f56817bfc4 100644

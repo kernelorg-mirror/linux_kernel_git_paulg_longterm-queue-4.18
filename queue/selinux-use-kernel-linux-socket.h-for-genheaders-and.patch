@@ -1,4 +1,4 @@
-From dfbd199a7cfe3e3cd8531e1353cdbd7175bfbc5e Mon Sep 17 00:00:00 2001
+From 8765052337df7d68ada1fc565849eac76715b285 Mon Sep 17 00:00:00 2001
 From: Paulo Alcantara <paulo@paulo.ac>
 Date: Sun, 24 Feb 2019 21:55:28 -0300
 Subject: [PATCH] selinux: use kernel linux/socket.h for genheaders and mdp
@@ -26,9 +26,10 @@ Signed-off-by: Paulo Alcantara <paulo@paulo.ac>
 Acked-by: Stephen Smalley <sds@tycho.nsa.gov>
 [PM: manually merge in mdp.c, subject line tweaks]
 Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/selinux/genheaders/genheaders.c b/scripts/selinux/genheaders/genheaders.c
-index 1ceedea847dd..544ca126a8a8 100644
+index fa48fabcb330..3cc4893d98cc 100644
 --- a/scripts/selinux/genheaders/genheaders.c
 +++ b/scripts/selinux/genheaders/genheaders.c
 @@ -9,7 +9,6 @@

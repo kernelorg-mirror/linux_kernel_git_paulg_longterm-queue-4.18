@@ -1,4 +1,4 @@
-From 75eac7b5f68b0a0671e795ac636457ee27cc11d8 Mon Sep 17 00:00:00 2001
+From 2cd95f7b620f4ff0b9fd34bc94d17cadde9a926b Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Fri, 22 Mar 2019 11:04:09 +0800
 Subject: [PATCH] net: ethernet: ti: fix possible object reference leak
@@ -20,12 +20,13 @@ Cc: "David S. Miller" <davem@davemloft.net>
 Cc: netdev@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/ti/netcp_ethss.c b/drivers/net/ethernet/ti/netcp_ethss.c
-index 5174d318901e..0a920c5936b2 100644
+index 72b98e27c992..d177dfd1df89 100644
 --- a/drivers/net/ethernet/ti/netcp_ethss.c
 +++ b/drivers/net/ethernet/ti/netcp_ethss.c
-@@ -3657,12 +3657,16 @@ static int gbe_probe(struct netcp_device *netcp_device, struct device *dev,
+@@ -3655,12 +3655,16 @@ static int gbe_probe(struct netcp_device *netcp_device, struct device *dev,
  
  	ret = netcp_txpipe_init(&gbe_dev->tx_pipe, netcp_device,
  				gbe_dev->dma_chan_name, gbe_dev->tx_queue_id);

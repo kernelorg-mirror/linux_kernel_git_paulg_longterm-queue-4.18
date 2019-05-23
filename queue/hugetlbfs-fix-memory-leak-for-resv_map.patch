@@ -1,4 +1,4 @@
-From 58b6e5e8f1addd44583d61b0a03c0f5519527e35 Mon Sep 17 00:00:00 2001
+From 8c232b358d189d2a3efe0b92849dd2fb40d17650 Mon Sep 17 00:00:00 2001
 From: Mike Kravetz <mike.kravetz@oracle.com>
 Date: Fri, 5 Apr 2019 18:39:06 -0700
 Subject: [PATCH] hugetlbfs: fix memory leak for resv_map
@@ -29,12 +29,13 @@ Reported-by: Yufen Yu <yuyufen@huawei.com>
 Suggested-by: Yufen Yu <yuyufen@huawei.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index ec32fece5e1e..9285dd4f4b1c 100644
+index 19544b4813b3..885347735e5a 100644
 --- a/fs/hugetlbfs/inode.c
 +++ b/fs/hugetlbfs/inode.c
-@@ -755,11 +755,17 @@ static struct inode *hugetlbfs_get_inode(struct super_block *sb,
+@@ -743,11 +743,17 @@ static struct inode *hugetlbfs_get_inode(struct super_block *sb,
  					umode_t mode, dev_t dev)
  {
  	struct inode *inode;
@@ -56,7 +57,7 @@ index ec32fece5e1e..9285dd4f4b1c 100644
  
  	inode = new_inode(sb);
  	if (inode) {
-@@ -794,8 +800,10 @@ static struct inode *hugetlbfs_get_inode(struct super_block *sb,
+@@ -782,8 +788,10 @@ static struct inode *hugetlbfs_get_inode(struct super_block *sb,
  			break;
  		}
  		lockdep_annotate_inode_mutex_key(inode);

@@ -1,4 +1,4 @@
-From c114944d7d67f24e71562fcfc18d550ab787e4d4 Mon Sep 17 00:00:00 2001
+From c1fc6d6c89127103ee2f01dcef01d14b1f355e72 Mon Sep 17 00:00:00 2001
 From: Alan Stern <stern@rowland.harvard.edu>
 Date: Mon, 22 Apr 2019 11:16:04 -0400
 Subject: [PATCH] USB: w1 ds2490: Fix bug caused by improper use of altsetting
@@ -21,12 +21,13 @@ Signed-off-by: Alan Stern <stern@rowland.harvard.edu>
 Reported-and-tested-by: syzbot+d65f673b847a1a96cdba@syzkaller.appspotmail.com
 CC: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/w1/masters/ds2490.c b/drivers/w1/masters/ds2490.c
-index 0f4ecfcdb549..a9fb77585272 100644
+index c423bdb982bb..2ec0dfcd5b97 100644
 --- a/drivers/w1/masters/ds2490.c
 +++ b/drivers/w1/masters/ds2490.c
-@@ -1016,15 +1016,15 @@ static int ds_probe(struct usb_interface *intf,
+@@ -1018,15 +1018,15 @@ static int ds_probe(struct usb_interface *intf,
  	/* alternative 3, 1ms interrupt (greatly speeds search), 64 byte bulk */
  	alt = 3;
  	err = usb_set_interface(dev->udev,

@@ -1,4 +1,4 @@
-From f8b5032cbf578f8581b24e2e6f62e823dd2dd587 Mon Sep 17 00:00:00 2001
+From b32ab41d07f42cb977249b90063ad09d9b5680e5 Mon Sep 17 00:00:00 2001
 From: Yuval Avnery <yuvalav@mellanox.com>
 Date: Tue, 22 Jan 2019 09:02:05 +0200
 Subject: [PATCH] IB/core: Destroy QP if XRC QP fails
@@ -16,6 +16,7 @@ Reviewed-by: Parav Pandit <parav@mellanox.com>
 Reviewed-by: Daniel Jurgens <danielj@mellanox.com>
 Signed-off-by: Leon Romanovsky <leonro@mellanox.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/core/verbs.c b/drivers/infiniband/core/verbs.c
 index 9d6beb948535..c3db14b2e8f0 100644

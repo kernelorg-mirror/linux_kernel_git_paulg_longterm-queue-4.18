@@ -1,4 +1,4 @@
-From ec3937107ab43f3e8b2bc9dad95710043c462ff7 Mon Sep 17 00:00:00 2001
+From 08a774ffad4805c59ce65584d459cd28b89f0ce2 Mon Sep 17 00:00:00 2001
 From: Baoquan He <bhe@redhat.com>
 Date: Thu, 4 Apr 2019 10:03:13 +0800
 Subject: [PATCH] x86/mm/KASLR: Fix the size of the direct mapping section
@@ -67,12 +67,13 @@ Cc: thgarnie@google.com
 Cc: x86-ml <x86@kernel.org>
 Cc: yamada.masahiro@socionext.com
 Link: https://lkml.kernel.org/r/20190417083536.GE7065@MiWiFi-R3L-srv
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/mm/kaslr.c b/arch/x86/mm/kaslr.c
-index 3f452ffed7e9..d669c5e797e0 100644
+index 61db77b0eda9..0988971069c9 100644
 --- a/arch/x86/mm/kaslr.c
 +++ b/arch/x86/mm/kaslr.c
-@@ -94,7 +94,7 @@ void __init kernel_randomize_memory(void)
+@@ -93,7 +93,7 @@ void __init kernel_randomize_memory(void)
  	if (!kaslr_memory_enabled())
  		return;
  

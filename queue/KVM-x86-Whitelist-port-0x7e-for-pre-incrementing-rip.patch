@@ -1,4 +1,4 @@
-From a8c55841223e072b99c49447f3df37e6afe16388 Mon Sep 17 00:00:00 2001
+From dff8ecf41d8a41c239a15c3a8f4b39e309901273 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Mon, 29 Apr 2019 07:04:15 -0700
 Subject: [PATCH] KVM: x86: Whitelist port 0x7e for pre-incrementing %rip
@@ -32,6 +32,7 @@ Cc: Jiri Slaby <jslaby@suse.com>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/uapi/asm/kvm.h b/arch/x86/include/uapi/asm/kvm.h
 index 9bba9737ee0b..cdaa095cfc6d 100644

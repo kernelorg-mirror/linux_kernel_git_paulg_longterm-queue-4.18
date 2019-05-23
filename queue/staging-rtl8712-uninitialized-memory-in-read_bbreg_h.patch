@@ -1,4 +1,4 @@
-From 22c971db7dd4b0ad8dd88e99c407f7a1f4231a2e Mon Sep 17 00:00:00 2001
+From 457be091a9efd79f76a7d554d6514eb5e379c63e Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Thu, 21 Mar 2019 09:26:38 +0300
 Subject: [PATCH] staging: rtl8712: uninitialized memory in read_bbreg_hdl()
@@ -20,12 +20,13 @@ Fixes: 2865d42c78a9 ("staging: r8712u: Add the new driver to the mainline kernel
 Reported-by: Colin Ian King <colin.king@canonical.com>
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/rtl8712/rtl8712_cmd.c b/drivers/staging/rtl8712/rtl8712_cmd.c
-index 1920d02f7c9f..8c36acedf507 100644
+index b1dfe9f46619..63bc811681d9 100644
 --- a/drivers/staging/rtl8712/rtl8712_cmd.c
 +++ b/drivers/staging/rtl8712/rtl8712_cmd.c
-@@ -147,17 +147,9 @@ static u8 write_macreg_hdl(struct _adapter *padapter, u8 *pbuf)
+@@ -159,17 +159,9 @@ static u8 write_macreg_hdl(struct _adapter *padapter, u8 *pbuf)
  
  static u8 read_bbreg_hdl(struct _adapter *padapter, u8 *pbuf)
  {
@@ -45,10 +46,10 @@ index 1920d02f7c9f..8c36acedf507 100644
  }
  
 diff --git a/drivers/staging/rtl8712/rtl8712_cmd.h b/drivers/staging/rtl8712/rtl8712_cmd.h
-index 92fb77666d44..1ef86b8c592f 100644
+index 9181bb6b04c3..a101a0a50955 100644
 --- a/drivers/staging/rtl8712/rtl8712_cmd.h
 +++ b/drivers/staging/rtl8712/rtl8712_cmd.h
-@@ -140,7 +140,7 @@ enum rtl8712_h2c_cmd {
+@@ -152,7 +152,7 @@ enum rtl8712_h2c_cmd {
  static struct _cmd_callback	cmd_callback[] = {
  	{GEN_CMD_CODE(_Read_MACREG), NULL}, /*0*/
  	{GEN_CMD_CODE(_Write_MACREG), NULL},

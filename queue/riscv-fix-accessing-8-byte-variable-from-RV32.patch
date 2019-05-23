@@ -1,4 +1,4 @@
-From dbee9c9c45846f003ec2f819710c2f4835630a6a Mon Sep 17 00:00:00 2001
+From fa6ead1d861d6535831f9d4d0a06cc8f86d6db1e Mon Sep 17 00:00:00 2001
 From: Alan Kao <alankao@andestech.com>
 Date: Fri, 22 Mar 2019 14:37:04 +0800
 Subject: [PATCH] riscv: fix accessing 8-byte variable from RV32
@@ -15,12 +15,13 @@ Signed-off-by: Alan Kao<alankao@andestech.com>
 Cc: Greentime Hu <greentime@andestech.com>
 Cc: Vincent Chen <deanbo422@gmail.com>
 Signed-off-by: Palmer Dabbelt <palmer@sifive.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/riscv/include/asm/uaccess.h b/arch/riscv/include/asm/uaccess.h
-index a00168b980d2..fb53a8089e76 100644
+index 8c3e3e3c8be1..f0ea3156192d 100644
 --- a/arch/riscv/include/asm/uaccess.h
 +++ b/arch/riscv/include/asm/uaccess.h
-@@ -300,7 +300,7 @@ do {								\
+@@ -307,7 +307,7 @@ do {								\
  		"	.balign 4\n"				\
  		"4:\n"						\
  		"	li %0, %6\n"				\

@@ -1,4 +1,4 @@
-From 17d3069ccf06970e2db3f7cbf4335f207524279e Mon Sep 17 00:00:00 2001
+From 8b1bcc3dc1bc8c9e117431832c031fb1a30ad588 Mon Sep 17 00:00:00 2001
 From: Arnaud Pouliquen <arnaud.pouliquen@st.com>
 Date: Fri, 5 Apr 2019 11:19:11 +0200
 Subject: [PATCH] ASoC: stm32: fix sai driver name initialisation
@@ -12,12 +12,13 @@ Fixes: 3e086ed ("ASoC: stm32: add SAI driver")
 
 Signed-off-by: Arnaud Pouliquen <arnaud.pouliquen@st.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/stm/stm32_sai_sub.c b/sound/soc/stm/stm32_sai_sub.c
-index 55d802f51c15..83d8a7ac56f4 100644
+index cfeb219e1d78..2e0b896de472 100644
 --- a/sound/soc/stm/stm32_sai_sub.c
 +++ b/sound/soc/stm/stm32_sai_sub.c
-@@ -1419,7 +1419,6 @@ static int stm32_sai_sub_dais_init(struct platform_device *pdev,
+@@ -1083,7 +1083,6 @@ static int stm32_sai_sub_dais_init(struct platform_device *pdev,
  	if (!sai->cpu_dai_drv)
  		return -ENOMEM;
  
@@ -25,7 +26,7 @@ index 55d802f51c15..83d8a7ac56f4 100644
  	if (STM_SAI_IS_PLAYBACK(sai)) {
  		memcpy(sai->cpu_dai_drv, &stm32_sai_playback_dai,
  		       sizeof(stm32_sai_playback_dai));
-@@ -1429,6 +1428,7 @@ static int stm32_sai_sub_dais_init(struct platform_device *pdev,
+@@ -1093,6 +1092,7 @@ static int stm32_sai_sub_dais_init(struct platform_device *pdev,
  		       sizeof(stm32_sai_capture_dai));
  		sai->cpu_dai_drv->capture.stream_name = sai->cpu_dai_drv->name;
  	}

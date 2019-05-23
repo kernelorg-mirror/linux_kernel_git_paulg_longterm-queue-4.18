@@ -1,4 +1,4 @@
-From 057a0c5642a2ff2db7c421cdcde34294a23bf37b Mon Sep 17 00:00:00 2001
+From eacd1d2dd9ebdcd595512d70244e652ff5214205 Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@nokia.com>
 Date: Wed, 27 Mar 2019 22:35:40 +0200
 Subject: [PATCH] net: stmmac: don't log oversized frames
@@ -10,6 +10,7 @@ it.
 
 Signed-off-by: Aaro Koskinen <aaro.koskinen@nokia.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
 index c55a9815b394..b7dd4e3c760d 100644

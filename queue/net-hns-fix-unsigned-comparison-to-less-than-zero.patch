@@ -1,4 +1,4 @@
-From ea401685a20b5d631957f024bda86e1f6118eb20 Mon Sep 17 00:00:00 2001
+From 8d468d5f0578f4597e631b808c5b835d576c73bb Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Fri, 5 Apr 2019 14:59:16 +0100
 Subject: [PATCH] net: hns: fix unsigned comparison to less than zero
@@ -14,12 +14,13 @@ Addresses-Coverity: ("Operands don't affect result")
 Signed-off-by: Colin Ian King <colin.king@canonical.com>
 Reviewed-by: Mukesh Ojha <mojha@codeaurora.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
-index 61eea6ac846f..e05d2095d09b 100644
+index 7d4abc32071c..ecdcc45e4092 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_main.c
-@@ -2769,7 +2769,7 @@ static void set_promisc_tcam_enable(struct dsaf_device *dsaf_dev, u32 port)
+@@ -2783,7 +2783,7 @@ static void set_promisc_tcam_enable(struct dsaf_device *dsaf_dev, u32 port)
  	struct hns_mac_cb *mac_cb;
  	u8 addr[ETH_ALEN] = {0};
  	u8 port_num;

@@ -1,4 +1,4 @@
-From e166e4fdaced850bee3d5ee12a5740258fb30587 Mon Sep 17 00:00:00 2001
+From 746193c74913e36e708c8129272b2878d0cfeb8e Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Wed, 13 Mar 2019 16:33:29 +0800
 Subject: [PATCH] netfilter: bridge: set skb transport_header before entering
@@ -21,12 +21,13 @@ Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Acked-by: Neil Horman <nhorman@tuxdriver.com>
 Acked-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/bridge/br_netfilter_hooks.c b/net/bridge/br_netfilter_hooks.c
-index 9d34de68571b..22afa566cbce 100644
+index 499b392f4f9c..4819de08e529 100644
 --- a/net/bridge/br_netfilter_hooks.c
 +++ b/net/bridge/br_netfilter_hooks.c
-@@ -502,6 +502,7 @@ static unsigned int br_nf_pre_routing(void *priv,
+@@ -514,6 +514,7 @@ static unsigned int br_nf_pre_routing(void *priv,
  	nf_bridge->ipv4_daddr = ip_hdr(skb)->daddr;
  
  	skb->protocol = htons(ETH_P_IP);
@@ -35,7 +36,7 @@ index 9d34de68571b..22afa566cbce 100644
  	NF_HOOK(NFPROTO_IPV4, NF_INET_PRE_ROUTING, state->net, state->sk, skb,
  		skb->dev, NULL,
 diff --git a/net/bridge/br_netfilter_ipv6.c b/net/bridge/br_netfilter_ipv6.c
-index 564710f88f93..e88d6641647b 100644
+index 5811208863b7..09d5e0c7b3ba 100644
 --- a/net/bridge/br_netfilter_ipv6.c
 +++ b/net/bridge/br_netfilter_ipv6.c
 @@ -235,6 +235,8 @@ unsigned int br_nf_pre_routing_ipv6(void *priv,

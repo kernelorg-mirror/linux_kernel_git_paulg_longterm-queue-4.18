@@ -1,4 +1,4 @@
-From cd5afa91f078c0787be0a62b5ef90301c00b0271 Mon Sep 17 00:00:00 2001
+From bcbf4407d469043243f1d816443573d1dc704bcc Mon Sep 17 00:00:00 2001
 From: Harini Katakam <harini.katakam@xilinx.com>
 Date: Wed, 20 Mar 2019 19:12:22 +0530
 Subject: [PATCH] net: macb: Add null check for PCLK and HCLK
@@ -13,12 +13,13 @@ divisor which is incorrect. Hence fix the same in clock initialization.
 
 Signed-off-by: Harini Katakam <harini.katakam@xilinx.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/cadence/macb_main.c b/drivers/net/ethernet/cadence/macb_main.c
-index ad099fd01b45..1522aee81884 100644
+index 4499aaade2f6..95e1e49c1de4 100644
 --- a/drivers/net/ethernet/cadence/macb_main.c
 +++ b/drivers/net/ethernet/cadence/macb_main.c
-@@ -3370,14 +3370,20 @@ static int macb_clk_init(struct platform_device *pdev, struct clk **pclk,
+@@ -3252,14 +3252,20 @@ static int macb_clk_init(struct platform_device *pdev, struct clk **pclk,
  		*hclk = devm_clk_get(&pdev->dev, "hclk");
  	}
  

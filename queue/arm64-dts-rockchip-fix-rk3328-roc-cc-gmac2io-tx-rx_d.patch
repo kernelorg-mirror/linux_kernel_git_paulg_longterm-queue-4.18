@@ -1,4 +1,4 @@
-From 924726888f660b2a86382a5dd051ec9ca1b18190 Mon Sep 17 00:00:00 2001
+From 0d3ecfa4a642a114d0413313ae9b0d736b406297 Mon Sep 17 00:00:00 2001
 From: "Leonidas P. Papadakos" <papadakospan@gmail.com>
 Date: Fri, 1 Mar 2019 00:29:23 +0200
 Subject: [PATCH] arm64: dts: rockchip: fix rk3328-roc-cc gmac2io tx/rx_delay
@@ -17,12 +17,13 @@ link down, causing a link reset regularly.
 
 Signed-off-by: Leonidas P. Papadakos <papadakospan@gmail.com>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/boot/dts/rockchip/rk3328-roc-cc.dts b/arch/arm64/boot/dts/rockchip/rk3328-roc-cc.dts
-index 33c44e857247..0e34354b2092 100644
+index 246c317f6a68..91061d9cf78b 100644
 --- a/arch/arm64/boot/dts/rockchip/rk3328-roc-cc.dts
 +++ b/arch/arm64/boot/dts/rockchip/rk3328-roc-cc.dts
-@@ -108,8 +108,8 @@
+@@ -94,8 +94,8 @@
  	snps,reset-gpio = <&gpio1 RK_PC2 GPIO_ACTIVE_LOW>;
  	snps,reset-active-low;
  	snps,reset-delays-us = <0 10000 50000>;

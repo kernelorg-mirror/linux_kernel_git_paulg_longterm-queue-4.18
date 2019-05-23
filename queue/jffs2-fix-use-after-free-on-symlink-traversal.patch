@@ -1,4 +1,4 @@
-From 4fdcfab5b5537c21891e22e65996d4d0dd8ab4ca Mon Sep 17 00:00:00 2001
+From d31f8e7c51e67d0da29b78dfb5bd9b2cf6d0048e Mon Sep 17 00:00:00 2001
 From: Al Viro <viro@zeniv.linux.org.uk>
 Date: Tue, 26 Mar 2019 01:39:50 +0000
 Subject: [PATCH] jffs2: fix use-after-free on symlink traversal
@@ -10,6 +10,7 @@ struct inode itself, so that traversal during RCU pathwalk wouldn't step
 into freed memory.
 
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
 index 389ea53ea487..bccfc40b3a74 100644

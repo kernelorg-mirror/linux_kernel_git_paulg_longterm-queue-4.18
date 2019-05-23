@@ -1,4 +1,4 @@
-From 091dacc3cc10979ab0422f0a9f7fcc27eee97e69 Mon Sep 17 00:00:00 2001
+From 23b4ff43db5a2683caa54de794c1b85bf473d763 Mon Sep 17 00:00:00 2001
 From: Guido Kiener <guido@kiener-muenchen.de>
 Date: Mon, 18 Mar 2019 09:18:34 +0100
 Subject: [PATCH] usb: gadget: net2272: Fix net2272_dequeue()
@@ -19,6 +19,7 @@ driver. See "usb: gadget: net2280: Fix net2280_dequeue()"
 Acked-by: Alan Stern <stern@rowland.harvard.edu>
 Signed-off-by: Guido Kiener <guido.kiener@rohde-schwarz.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/net2272.c b/drivers/usb/gadget/udc/net2272.c
 index b77f3126580e..c2011cd7df8c 100644

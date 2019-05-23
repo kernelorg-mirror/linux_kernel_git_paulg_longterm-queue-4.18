@@ -1,4 +1,4 @@
-From 9144d75e22cad3c89e6b2ccab551db9ee28d250a Mon Sep 17 00:00:00 2001
+From c86104f2a925b9c911b98ed360e3fe3107630d75 Mon Sep 17 00:00:00 2001
 From: Chris Wilson <chris@chris-wilson.co.uk>
 Date: Tue, 21 Aug 2018 21:57:03 -0700
 Subject: [PATCH] include/linux/bitops.h: introduce BITS_PER_TYPE
@@ -19,6 +19,7 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Ingo Molnar <mingo@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/bitops.h b/include/linux/bitops.h
 index af419012d77d..7ddb1349394d 100644
@@ -35,7 +36,7 @@ index af419012d77d..7ddb1349394d 100644
  extern unsigned int __sw_hweight8(unsigned int w);
  extern unsigned int __sw_hweight16(unsigned int w);
 diff --git a/include/linux/net_dim.h b/include/linux/net_dim.h
-index db99240d00bd..c79e859408e6 100644
+index 761fdf79ecbe..fd458389f7d1 100644
 --- a/include/linux/net_dim.h
 +++ b/include/linux/net_dim.h
 @@ -363,7 +363,6 @@ static inline void net_dim_sample(u16 event_ctr,

@@ -1,4 +1,4 @@
-From ac0cdb3d990108df795b676cd0d0e65ac34b2273 Mon Sep 17 00:00:00 2001
+From decccfffd4a01a708084cdcd500e4d1d7068c742 Mon Sep 17 00:00:00 2001
 From: Mao Wenan <maowenan@huawei.com>
 Date: Fri, 8 Mar 2019 22:08:31 +0800
 Subject: [PATCH] sc16is7xx: missing unregister/delete driver on error in
@@ -12,12 +12,13 @@ from sc16is7xx_init() in the error handling case.
 Signed-off-by: Mao Wenan <maowenan@huawei.com>
 Reviewed-by: Vladimir Zapolskiy <vz@mleia.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/sc16is7xx.c b/drivers/tty/serial/sc16is7xx.c
-index 635178cf3eed..09a183dfc526 100644
+index 47b41159a8bc..55b178c1bd65 100644
 --- a/drivers/tty/serial/sc16is7xx.c
 +++ b/drivers/tty/serial/sc16is7xx.c
-@@ -1507,7 +1507,7 @@ static int __init sc16is7xx_init(void)
+@@ -1481,7 +1481,7 @@ static int __init sc16is7xx_init(void)
  	ret = i2c_add_driver(&sc16is7xx_i2c_uart_driver);
  	if (ret < 0) {
  		pr_err("failed to init sc16is7xx i2c --> %d\n", ret);
@@ -26,7 +27,7 @@ index 635178cf3eed..09a183dfc526 100644
  	}
  #endif
  
-@@ -1515,10 +1515,18 @@ static int __init sc16is7xx_init(void)
+@@ -1489,10 +1489,18 @@ static int __init sc16is7xx_init(void)
  	ret = spi_register_driver(&sc16is7xx_spi_uart_driver);
  	if (ret < 0) {
  		pr_err("failed to init sc16is7xx spi --> %d\n", ret);

@@ -1,4 +1,4 @@
-From fcfc2aa0185f4a731d05a21e9f359968fdfd02e7 Mon Sep 17 00:00:00 2001
+From 77ed846515b38c321d850f27f7292d8543abdac0 Mon Sep 17 00:00:00 2001
 From: Andrei Vagin <avagin@gmail.com>
 Date: Thu, 28 Mar 2019 20:44:13 -0700
 Subject: [PATCH] ptrace: take into account saved_sigmask in
@@ -27,12 +27,13 @@ Acked-by: Oleg Nesterov <oleg@redhat.com>
 Cc: "Eric W. Biederman" <ebiederm@xmission.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
-index ae5655197698..e412c092c1e8 100644
+index 113d1ad1ced7..03d606988a0c 100644
 --- a/include/linux/sched/signal.h
 +++ b/include/linux/sched/signal.h
-@@ -418,10 +418,20 @@ static inline void set_restore_sigmask(void)
+@@ -405,10 +405,20 @@ static inline void set_restore_sigmask(void)
  	set_thread_flag(TIF_RESTORE_SIGMASK);
  	WARN_ON(!test_thread_flag(TIF_SIGPENDING));
  }
@@ -53,7 +54,7 @@ index ae5655197698..e412c092c1e8 100644
  static inline bool test_restore_sigmask(void)
  {
  	return test_thread_flag(TIF_RESTORE_SIGMASK);
-@@ -439,6 +449,10 @@ static inline void set_restore_sigmask(void)
+@@ -426,6 +436,10 @@ static inline void set_restore_sigmask(void)
  	current->restore_sigmask = true;
  	WARN_ON(!test_thread_flag(TIF_SIGPENDING));
  }
@@ -64,7 +65,7 @@ index ae5655197698..e412c092c1e8 100644
  static inline void clear_restore_sigmask(void)
  {
  	current->restore_sigmask = false;
-@@ -447,6 +461,10 @@ static inline bool test_restore_sigmask(void)
+@@ -434,6 +448,10 @@ static inline bool test_restore_sigmask(void)
  {
  	return current->restore_sigmask;
  }
@@ -76,7 +77,7 @@ index ae5655197698..e412c092c1e8 100644
  {
  	if (!current->restore_sigmask)
 diff --git a/kernel/ptrace.c b/kernel/ptrace.c
-index 771e93f9c43f..6f357f4fc859 100644
+index 21fec73d45d4..fc0d667f5792 100644
 --- a/kernel/ptrace.c
 +++ b/kernel/ptrace.c
 @@ -29,6 +29,7 @@
@@ -87,7 +88,7 @@ index 771e93f9c43f..6f357f4fc859 100644
  
  /*
   * Access another process' address space via ptrace.
-@@ -924,18 +925,26 @@ int ptrace_request(struct task_struct *child, long request,
+@@ -925,18 +926,26 @@ int ptrace_request(struct task_struct *child, long request,
  			ret = ptrace_setsiginfo(child, &siginfo);
  		break;
  
@@ -116,7 +117,7 @@ index 771e93f9c43f..6f357f4fc859 100644
  
  	case PTRACE_SETSIGMASK: {
  		sigset_t new_set;
-@@ -961,6 +970,8 @@ int ptrace_request(struct task_struct *child, long request,
+@@ -962,6 +971,8 @@ int ptrace_request(struct task_struct *child, long request,
  		child->blocked = new_set;
  		spin_unlock_irq(&child->sighand->siglock);
  

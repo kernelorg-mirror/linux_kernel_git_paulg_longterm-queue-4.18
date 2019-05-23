@@ -1,4 +1,4 @@
-From 9a9b302df2bf83f1be0c89cd6562c526649c1f35 Mon Sep 17 00:00:00 2001
+From 0d756068f24e09422b93ed4b4797608ef9b7c685 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn.topel@intel.com>
 Date: Wed, 13 Mar 2019 15:15:49 +0100
 Subject: [PATCH] xsk: fix umem memory leak on cleanup
@@ -25,6 +25,7 @@ Fixes: c0c77d8fb787 ("xsk: add user memory registration support sockopt")
 Reported-by: Jiri Slaby <jslaby@suse.cz>
 Signed-off-by: Björn Töpel <bjorn.topel@intel.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/xdp_sock.h b/include/net/xdp_sock.h
 index 7161856bcf9c..c2c10cc9ffa0 100644

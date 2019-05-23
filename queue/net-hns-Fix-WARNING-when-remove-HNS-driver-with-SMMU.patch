@@ -1,4 +1,4 @@
-From 8601a99d7c0256b7a7fdd1ab14cf6c1f1dfcadc6 Mon Sep 17 00:00:00 2001
+From 91df2b97fdfa0ba48b70b7a9eddb43284bdcad9d Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Thu, 4 Apr 2019 16:46:46 +0800
 Subject: [PATCH] net: hns: Fix WARNING when remove HNS driver with SMMU
@@ -70,12 +70,13 @@ the tx ring is unmap.
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: Peng Li <lipeng321@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hnae.c b/drivers/net/ethernet/hisilicon/hns/hnae.c
 index 79d03f8ee7b1..c7fa97a7e1f4 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hnae.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hnae.c
-@@ -150,7 +150,6 @@ out_buffer_fail:
+@@ -150,7 +150,6 @@ static int hnae_alloc_buffers(struct hnae_ring *ring)
  /* free desc along with its attached buffer */
  static void hnae_free_desc(struct hnae_ring *ring)
  {

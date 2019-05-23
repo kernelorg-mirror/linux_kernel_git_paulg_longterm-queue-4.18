@@ -1,4 +1,4 @@
-From 4ba104f468bbfc27362c393815d03aa18fb7a20f Mon Sep 17 00:00:00 2001
+From df5f3386f6232019da06a80f648f0f59c2d26ba1 Mon Sep 17 00:00:00 2001
 From: Sven Eckelmann <sven@narfation.org>
 Date: Sat, 23 Feb 2019 14:27:10 +0100
 Subject: [PATCH] batman-adv: Reduce claim hash refcnt only for removed entry
@@ -29,9 +29,10 @@ this problem as:
 Fixes: 23721387c409 ("batman-adv: add basic bridge loop avoidance code")
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/batman-adv/bridge_loop_avoidance.c b/net/batman-adv/bridge_loop_avoidance.c
-index ef39aabdb694..4fb01108e5f5 100644
+index 58c093caf49e..0842080a71f4 100644
 --- a/net/batman-adv/bridge_loop_avoidance.c
 +++ b/net/batman-adv/bridge_loop_avoidance.c
 @@ -803,6 +803,8 @@ static void batadv_bla_del_claim(struct batadv_priv *bat_priv,

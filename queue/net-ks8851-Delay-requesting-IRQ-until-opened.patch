@@ -1,4 +1,4 @@
-From d268f31552794abf5b6aa5af31021643411f25f5 Mon Sep 17 00:00:00 2001
+From bfcc30479f2d53b39a5ad9f7ce9f476085b27f90 Mon Sep 17 00:00:00 2001
 From: Lukas Wunner <lukas@wunner.de>
 Date: Wed, 20 Mar 2019 15:02:00 +0100
 Subject: [PATCH] net: ks8851: Delay requesting IRQ until opened
@@ -20,6 +20,7 @@ Cc: Frank Pavlic <f.pavlic@kunbus.de>
 Cc: Ben Dooks <ben.dooks@codethink.co.uk>
 Cc: Tristram Ha <Tristram.Ha@microchip.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/micrel/ks8851.c b/drivers/net/ethernet/micrel/ks8851.c
 index 1633fa5c709c..c9faec4c5b25 100644

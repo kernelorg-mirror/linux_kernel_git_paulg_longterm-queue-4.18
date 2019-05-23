@@ -1,4 +1,4 @@
-From acb1ce15a61154aa501891d67ebf79bc9ea26818 Mon Sep 17 00:00:00 2001
+From 43bee99104f8f2c2009a209268bae6e277be529c Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Thu, 4 Apr 2019 16:46:43 +0800
 Subject: [PATCH] net: hns: Use NAPI_POLL_WEIGHT for hns driver
@@ -17,9 +17,10 @@ So use NAPI_POLL_WEIGHT to fix it.
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: Peng Li <lipeng321@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_enet.c b/drivers/net/ethernet/hisilicon/hns/hns_enet.c
-index e5a7c0761dbd..4cd86ba1f050 100644
+index 9be470e4501b..178c932140fd 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_enet.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_enet.c
 @@ -29,9 +29,6 @@
@@ -32,7 +33,7 @@ index e5a7c0761dbd..4cd86ba1f050 100644
  #define RCB_IRQ_NOT_INITED 0
  #define RCB_IRQ_INITED 1
  #define HNS_BUFFER_SIZE_2048 2048
-@@ -2153,7 +2150,7 @@ static int hns_nic_init_ring_data(struct hns_nic_priv *priv)
+@@ -2271,7 +2268,7 @@ static int hns_nic_init_ring_data(struct hns_nic_priv *priv)
  			hns_nic_tx_fini_pro_v2;
  
  		netif_napi_add(priv->netdev, &rd->napi,
@@ -41,7 +42,7 @@ index e5a7c0761dbd..4cd86ba1f050 100644
  		rd->ring->irq_init_flag = RCB_IRQ_NOT_INITED;
  	}
  	for (i = h->q_num; i < h->q_num * 2; i++) {
-@@ -2166,7 +2163,7 @@ static int hns_nic_init_ring_data(struct hns_nic_priv *priv)
+@@ -2284,7 +2281,7 @@ static int hns_nic_init_ring_data(struct hns_nic_priv *priv)
  			hns_nic_rx_fini_pro_v2;
  
  		netif_napi_add(priv->netdev, &rd->napi,

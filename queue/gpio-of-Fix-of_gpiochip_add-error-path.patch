@@ -1,4 +1,4 @@
-From f7299d441a4da8a5088e651ea55023525a793a13 Mon Sep 17 00:00:00 2001
+From 046e309a231cae7b70e1f55de34acefaf7db5fce Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Thu, 28 Mar 2019 14:13:47 +0100
 Subject: [PATCH] gpio: of: Fix of_gpiochip_add() error path
@@ -19,12 +19,13 @@ Fixes: dfbd379ba9b7431e ("gpio: of: Return error if gpio hog configuration faile
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Reviewed-by: Mukesh Ojha <mojha@codeaurora.org>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpiolib-of.c b/drivers/gpio/gpiolib-of.c
-index 0220dd6d64ed..6a3ec575a404 100644
+index a704d2e74421..0ef11a793cbe 100644
 --- a/drivers/gpio/gpiolib-of.c
 +++ b/drivers/gpio/gpiolib-of.c
-@@ -718,7 +718,13 @@ int of_gpiochip_add(struct gpio_chip *chip)
+@@ -649,7 +649,13 @@ int of_gpiochip_add(struct gpio_chip *chip)
  
  	of_node_get(chip->of_node);
  

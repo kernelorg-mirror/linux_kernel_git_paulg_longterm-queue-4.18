@@ -1,4 +1,4 @@
-From b86bc2858b389255cd44555ce4b1e427b2b770c0 Mon Sep 17 00:00:00 2001
+From 867c7f11456c141d20349d55f0622f25c04aa9b8 Mon Sep 17 00:00:00 2001
 From: David Rientjes <rientjes@google.com>
 Date: Mon, 25 Mar 2019 11:47:31 -0700
 Subject: [PATCH] KVM: SVM: prevent DBG_DECRYPT and DBG_ENCRYPT overflow
@@ -14,12 +14,13 @@ sev_unpin_memory() as a cleanup.
 Reported-by: Cfir Cohen <cfir@google.com>
 Signed-off-by: David Rientjes <rientjes@google.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/svm.c b/arch/x86/kvm/svm.c
-index 947c35a1e545..e0a791c3d4fc 100644
+index ef6eac5e4112..79b621c76a30 100644
 --- a/arch/x86/kvm/svm.c
 +++ b/arch/x86/kvm/svm.c
-@@ -6799,7 +6799,8 @@ static int sev_dbg_crypt(struct kvm *kvm, struct kvm_sev_cmd *argp, bool dec)
+@@ -6787,7 +6787,8 @@ static int sev_dbg_crypt(struct kvm *kvm, struct kvm_sev_cmd *argp, bool dec)
  	struct page **src_p, **dst_p;
  	struct kvm_sev_dbg debug;
  	unsigned long n;
@@ -29,7 +30,7 @@ index 947c35a1e545..e0a791c3d4fc 100644
  
  	if (!sev_guest(kvm))
  		return -ENOTTY;
-@@ -6807,6 +6808,11 @@ static int sev_dbg_crypt(struct kvm *kvm, struct kvm_sev_cmd *argp, bool dec)
+@@ -6795,6 +6796,11 @@ static int sev_dbg_crypt(struct kvm *kvm, struct kvm_sev_cmd *argp, bool dec)
  	if (copy_from_user(&debug, (void __user *)(uintptr_t)argp->data, sizeof(debug)))
  		return -EFAULT;
  
@@ -41,7 +42,7 @@ index 947c35a1e545..e0a791c3d4fc 100644
  	vaddr = debug.src_uaddr;
  	size = debug.len;
  	vaddr_end = vaddr + size;
-@@ -6857,8 +6863,8 @@ static int sev_dbg_crypt(struct kvm *kvm, struct kvm_sev_cmd *argp, bool dec)
+@@ -6846,8 +6852,8 @@ static int sev_dbg_crypt(struct kvm *kvm, struct kvm_sev_cmd *argp, bool dec)
  						     dst_vaddr,
  						     len, &argp->error);
  

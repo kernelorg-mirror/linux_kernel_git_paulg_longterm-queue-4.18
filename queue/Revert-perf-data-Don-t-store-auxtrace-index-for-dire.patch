@@ -1,4 +1,4 @@
-From c15f85115f667d73686af16bf48a8aec00a965fc Mon Sep 17 00:00:00 2001
+From c49dfa474eea3642768e29809f7afecfce10cf0c Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Thu, 23 May 2019 09:59:41 -0400
 Subject: [PATCH] Revert "perf data: Don't store auxtrace index for directory

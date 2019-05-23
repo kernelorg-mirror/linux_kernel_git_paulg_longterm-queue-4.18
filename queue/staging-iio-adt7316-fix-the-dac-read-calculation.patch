@@ -1,4 +1,4 @@
-From ed220702d2f5aa56613290216d9ab2519fd8988d Mon Sep 17 00:00:00 2001
+From ce2b7e23d9871af2b7adc041bfc383cc7d8920b6 Mon Sep 17 00:00:00 2001
 From: Jeremy Fertic <jeremyfertic@gmail.com>
 Date: Sat, 22 Dec 2018 21:57:42 -0700
 Subject: [PATCH] staging: iio: adt7316: fix the dac read calculation
@@ -14,6 +14,7 @@ ORed with data.
 Fixes: 35f6b6b86ede ("staging: iio: new ADT7316/7/8 and ADT7516/7/9 driver")
 Signed-off-by: Jeremy Fertic <jeremyfertic@gmail.com>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/iio/addac/adt7316.c b/drivers/staging/iio/addac/adt7316.c
 index 4bf82e11f03e..43c318a68b66 100644

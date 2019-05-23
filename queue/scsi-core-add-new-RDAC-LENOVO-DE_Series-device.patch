@@ -1,4 +1,4 @@
-From 1cb1d2c64e812928fe0a40b8f7e74523d0283dbe Mon Sep 17 00:00:00 2001
+From 79b7eed790670d74c937393f0baa476b06123d6f Mon Sep 17 00:00:00 2001
 From: Xose Vazquez Perez <xose.vazquez@gmail.com>
 Date: Sat, 30 Mar 2019 15:43:31 +0100
 Subject: [PATCH] scsi: core: add new RDAC LENOVO/DE_Series device
@@ -19,6 +19,7 @@ Cc: DM ML <dm-devel@redhat.com>
 Signed-off-by: Xose Vazquez Perez <xose.vazquez@gmail.com>
 Reviewed-by: Martin Wilck <mwilck@suse.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/scsi_devinfo.c b/drivers/scsi/scsi_devinfo.c
 index c4cbfd07b916..a08ff3bd6310 100644

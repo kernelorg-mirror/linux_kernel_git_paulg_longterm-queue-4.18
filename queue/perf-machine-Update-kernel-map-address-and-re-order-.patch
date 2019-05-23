@@ -1,4 +1,4 @@
-From 977c7a6d1e263ff1d755f28595b99e4bc0c48a9f Mon Sep 17 00:00:00 2001
+From 09b82a70eaa982b67ea9ceb6f509275684e7d877 Mon Sep 17 00:00:00 2001
 From: Wei Li <liwei391@huawei.com>
 Date: Thu, 28 Feb 2019 17:20:03 +0800
 Subject: [PATCH] perf machine: Update kernel map address and re-order properly
@@ -68,12 +68,13 @@ Cc: Li Bin <huawei.libin@huawei.com>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Link: http://lkml.kernel.org/r/20190228092003.34071-1-liwei391@huawei.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
-index 61959aba7e27..3c520baa198c 100644
+index 853e18edc65e..61c41d867a9c 100644
 --- a/tools/perf/util/machine.c
 +++ b/tools/perf/util/machine.c
-@@ -1421,6 +1421,20 @@ static void machine__set_kernel_mmap(struct machine *machine,
+@@ -1318,6 +1318,20 @@ static void machine__set_kernel_mmap(struct machine *machine,
  		machine->vmlinux_map->end = ~0ULL;
  }
  
@@ -94,7 +95,7 @@ index 61959aba7e27..3c520baa198c 100644
  int machine__create_kernel_maps(struct machine *machine)
  {
  	struct dso *kernel = machine__get_kernel(machine);
-@@ -1453,17 +1467,11 @@ int machine__create_kernel_maps(struct machine *machine)
+@@ -1350,17 +1364,11 @@ int machine__create_kernel_maps(struct machine *machine)
  			goto out_put;
  		}
  
@@ -117,7 +118,7 @@ index 61959aba7e27..3c520baa198c 100644
  	}
  
  	if (machine__create_extra_kernel_maps(machine, kernel))
-@@ -1599,7 +1607,7 @@ static int machine__process_kernel_mmap_event(struct machine *machine,
+@@ -1496,7 +1504,7 @@ static int machine__process_kernel_mmap_event(struct machine *machine,
  		if (strstr(kernel->long_name, "vmlinux"))
  			dso__set_short_name(kernel, "[kernel.vmlinux]", false);
  

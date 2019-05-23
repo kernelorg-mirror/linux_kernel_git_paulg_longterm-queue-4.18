@@ -1,4 +1,4 @@
-From 1a5fb08db3541ea22c828a9560e7f5ff4e63300a Mon Sep 17 00:00:00 2001
+From 957f5fafb134a5112b31e3a0f861774beff19ca0 Mon Sep 17 00:00:00 2001
 From: Kirill Smelkov <kirr@nexedi.com>
 Date: Tue, 26 Mar 2019 22:20:43 +0000
 Subject: [PATCH] fs: stream_open - opener for stream-like files so that read
@@ -191,6 +191,7 @@ Cc: Nikolaus Rath <Nikolaus@rath.org>
 Cc: Han-Wen Nienhuys <hanwen@google.com>
 Signed-off-by: Kirill Smelkov <kirr@nexedi.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/xen/xenbus/xenbus_dev_frontend.c b/drivers/xen/xenbus/xenbus_dev_frontend.c
 index c3e201025ef0..0782ff3c2273 100644

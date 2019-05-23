@@ -1,4 +1,4 @@
-From fe384e2fa36ca084a456fd30558cccc75b4b3fbd Mon Sep 17 00:00:00 2001
+From 6e1a8a026299f6cb51bdff406a0420e0ae887ea6 Mon Sep 17 00:00:00 2001
 From: Davide Caratti <dcaratti@redhat.com>
 Date: Wed, 20 Mar 2019 15:00:15 +0100
 Subject: [PATCH] net/sched: don't dereference a->goto_chain to read the chain
@@ -17,9 +17,10 @@ dereference 'goto_chain': just read the chain id from the control action.
 Fixes: e457d86ada27 ("net: sched: add couple of goto_chain helpers")
 Signed-off-by: Davide Caratti <dcaratti@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/tc_act/tc_gact.h b/include/net/tc_act/tc_gact.h
-index ee8d005f56fc..eb8f01c819e6 100644
+index ef8dd0db70ce..56935bf027a7 100644
 --- a/include/net/tc_act/tc_gact.h
 +++ b/include/net/tc_act/tc_gact.h
 @@ -56,7 +56,7 @@ static inline bool is_tcf_gact_goto_chain(const struct tc_action *a)

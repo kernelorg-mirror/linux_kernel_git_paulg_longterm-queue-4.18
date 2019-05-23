@@ -1,4 +1,4 @@
-From d2f0c961148f65bc73eda72b9fa3a4e80973cb49 Mon Sep 17 00:00:00 2001
+From 1b633f09df7e7d2448329664a793ba24e8a4e53e Mon Sep 17 00:00:00 2001
 From: Shmulik Ladkani <shmulik@metanetworks.com>
 Date: Mon, 29 Apr 2019 16:39:30 +0300
 Subject: [PATCH] ipv4: ip_do_fragment: Preserve skb_iif during fragmentation
@@ -23,12 +23,13 @@ Fix, by preserving skb_iif during 'ip_copy_metadata'.
 
 Signed-off-by: Shmulik Ladkani <shmulik.ladkani@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
-index c80188875f39..e8bb2e85c5a4 100644
+index 0e3edd25f881..69534bd56748 100644
 --- a/net/ipv4/ip_output.c
 +++ b/net/ipv4/ip_output.c
-@@ -519,6 +519,7 @@ static void ip_copy_metadata(struct sk_buff *to, struct sk_buff *from)
+@@ -518,6 +518,7 @@ static void ip_copy_metadata(struct sk_buff *to, struct sk_buff *from)
  	to->pkt_type = from->pkt_type;
  	to->priority = from->priority;
  	to->protocol = from->protocol;

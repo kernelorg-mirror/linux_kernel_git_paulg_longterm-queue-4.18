@@ -1,4 +1,4 @@
-From 1b746ce8b397e58f9e40ce5c63b7198de6930482 Mon Sep 17 00:00:00 2001
+From d17f8ebc9ed11310f3619f8ae3272c14f855ddb6 Mon Sep 17 00:00:00 2001
 From: Aaro Koskinen <aaro.koskinen@nokia.com>
 Date: Wed, 27 Mar 2019 22:35:38 +0200
 Subject: [PATCH] net: stmmac: don't overwrite discard_frame status
@@ -11,6 +11,7 @@ Fix by checking the COE status only if the frame is good.
 
 Signed-off-by: Aaro Koskinen <aaro.koskinen@nokia.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/enh_desc.c b/drivers/net/ethernet/stmicro/stmmac/enh_desc.c
 index e8855e6adb48..c42ef6c729c0 100644

@@ -1,4 +1,4 @@
-From 92c77f7c4d5dfaaf45b2ce19360e69977c264766 Mon Sep 17 00:00:00 2001
+From 8364dbf109ab7adb49c2ce8a0f852b5c8594dd9f Mon Sep 17 00:00:00 2001
 From: Ralph Campbell <rcampbell@nvidia.com>
 Date: Mon, 25 Mar 2019 17:18:17 -0700
 Subject: [PATCH] x86/mm: Don't exceed the valid physical address space
@@ -39,9 +39,10 @@ Cc: Sander Eikelenboom <linux@eikelenboom.it>
 Cc: Sean Young <sean@mess.org>
 
 Link: https://lkml.kernel.org/r/20190326001817.15413-2-rcampbell@nvidia.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/mm/mmap.c b/arch/x86/mm/mmap.c
-index db3165714521..dc726e07d8ba 100644
+index 1e95d57760cf..b69f7d428443 100644
 --- a/arch/x86/mm/mmap.c
 +++ b/arch/x86/mm/mmap.c
 @@ -230,7 +230,7 @@ bool mmap_address_hint_valid(unsigned long addr, unsigned long len)

@@ -1,4 +1,4 @@
-From d6827015e671cd17871c9b7a0fabe06c044f7470 Mon Sep 17 00:00:00 2001
+From 00df7edecc0016626e9f2660ca50118b27b98886 Mon Sep 17 00:00:00 2001
 From: Rajneesh Bhardwaj <rajneesh.bhardwaj@linux.intel.com>
 Date: Fri, 1 Feb 2019 13:02:27 +0530
 Subject: [PATCH] platform/x86: intel_pmc_core: Fix PCH IP name
@@ -14,12 +14,13 @@ Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 Fixes: 291101f6a735 ("platform/x86: intel_pmc_core: Add CannonLake PCH support")
 Signed-off-by: Rajneesh Bhardwaj <rajneesh.bhardwaj@linux.intel.com>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/intel_pmc_core.c b/drivers/platform/x86/intel_pmc_core.c
-index 9f143cdbea05..80936e6bdc61 100644
+index 9664f1caca52..9e0673e59c57 100644
 --- a/drivers/platform/x86/intel_pmc_core.c
 +++ b/drivers/platform/x86/intel_pmc_core.c
-@@ -203,7 +203,7 @@ static const struct pmc_bit_map cnp_pfear_map[] = {
+@@ -185,7 +185,7 @@ static const struct pmc_bit_map cnp_pfear_map[] = {
  	{"CNVI",                BIT(3)},
  	{"UFS0",                BIT(4)},
  	{"EMMC",                BIT(5)},

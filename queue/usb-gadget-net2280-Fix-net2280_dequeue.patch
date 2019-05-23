@@ -1,4 +1,4 @@
-From f1d3fba17cd4eeea20397f1324b7b9c69a6a935c Mon Sep 17 00:00:00 2001
+From cf2eb82cb0f58ac3e75f3163454d964cc85754c1 Mon Sep 17 00:00:00 2001
 From: Guido Kiener <guido@kiener-muenchen.de>
 Date: Mon, 18 Mar 2019 09:18:33 +0100
 Subject: [PATCH] usb: gadget: net2280: Fix net2280_dequeue()
@@ -17,9 +17,10 @@ This fix restores the status and does not issue an error message.
 Acked-by: Alan Stern <stern@rowland.harvard.edu>
 Signed-off-by: Guido Kiener <guido.kiener@rohde-schwarz.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/net2280.c b/drivers/usb/gadget/udc/net2280.c
-index e0b413e9e532..898339e5df10 100644
+index c57046b1da0e..ee872cad5270 100644
 --- a/drivers/usb/gadget/udc/net2280.c
 +++ b/drivers/usb/gadget/udc/net2280.c
 @@ -1273,9 +1273,9 @@ static int net2280_dequeue(struct usb_ep *_ep, struct usb_request *_req)

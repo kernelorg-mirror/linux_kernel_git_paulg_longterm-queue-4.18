@@ -1,4 +1,4 @@
-From 426b046b748d1f47e096e05bdcc6fb4172791307 Mon Sep 17 00:00:00 2001
+From ffbade30fff99c19e728b2fa680eaa8264794224 Mon Sep 17 00:00:00 2001
 From: Louis Taylor <louis@kragniz.eu>
 Date: Wed, 3 Apr 2019 12:36:20 -0600
 Subject: [PATCH] vfio/pci: use correct format characters
@@ -53,12 +53,13 @@ Link: https://github.com/ClangBuiltLinux/linux/issues/378
 Signed-off-by: Louis Taylor <louis@kragniz.eu>
 Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Alex Williamson <alex.williamson@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/vfio/pci/vfio_pci.c b/drivers/vfio/pci/vfio_pci.c
-index a25659b5a5d1..3fa20e95a6bb 100644
+index 125b58eff936..dc66b3badb19 100644
 --- a/drivers/vfio/pci/vfio_pci.c
 +++ b/drivers/vfio/pci/vfio_pci.c
-@@ -1661,11 +1661,11 @@ static void __init vfio_pci_fill_ids(void)
+@@ -1432,11 +1432,11 @@ static void __init vfio_pci_fill_ids(void)
  		rc = pci_add_dynid(&vfio_pci_driver, vendor, device,
  				   subvendor, subdevice, class, class_mask, 0);
  		if (rc)

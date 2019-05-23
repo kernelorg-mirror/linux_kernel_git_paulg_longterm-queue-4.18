@@ -1,4 +1,4 @@
-From c01c348ecdc66085e44912c97368809612231520 Mon Sep 17 00:00:00 2001
+From d4f0ce09f4feb4740dca20594e0a18b5c6675cec Mon Sep 17 00:00:00 2001
 From: Alan Stern <stern@rowland.harvard.edu>
 Date: Mon, 15 Apr 2019 11:51:38 -0400
 Subject: [PATCH] USB: core: Fix unterminated string returned by usb_string()
@@ -25,12 +25,13 @@ Signed-off-by: Alan Stern <stern@rowland.harvard.edu>
 Reported-by: syzbot+b75b85111c10b8d680f1@syzkaller.appspotmail.com
 CC: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/message.c b/drivers/usb/core/message.c
-index 82239f27c4cc..e844bb7b5676 100644
+index c21d2d6a9b5d..378efc6b1cb5 100644
 --- a/drivers/usb/core/message.c
 +++ b/drivers/usb/core/message.c
-@@ -820,9 +820,11 @@ int usb_string(struct usb_device *dev, int index, char *buf, size_t size)
+@@ -819,9 +819,11 @@ int usb_string(struct usb_device *dev, int index, char *buf, size_t size)
  
  	if (dev->state == USB_STATE_SUSPENDED)
  		return -EHOSTUNREACH;

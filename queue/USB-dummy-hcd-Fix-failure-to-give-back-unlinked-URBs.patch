@@ -1,4 +1,4 @@
-From fc834e607ae3d18e1a20bca3f9a2d7f52ea7a2be Mon Sep 17 00:00:00 2001
+From 75c4f9669ce1e7cb4edb5856f5865523b4f0cec0 Mon Sep 17 00:00:00 2001
 From: Alan Stern <stern@rowland.harvard.edu>
 Date: Thu, 18 Apr 2019 13:12:07 -0400
 Subject: [PATCH] USB: dummy-hcd: Fix failure to give back unlinked URBs
@@ -31,6 +31,7 @@ Signed-off-by: Alan Stern <stern@rowland.harvard.edu>
 Reported-and-tested-by: syzbot+d919b0f29d7b5a4994b9@syzkaller.appspotmail.com
 CC: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/gadget/udc/dummy_hcd.c b/drivers/usb/gadget/udc/dummy_hcd.c
 index baf72f95f0f1..213b52508621 100644
@@ -69,7 +70,7 @@ index baf72f95f0f1..213b52508621 100644
  	}
  
  	/* FIXME if HZ != 1000 this will probably misbehave ... */
-@@ -1828,7 +1839,7 @@ restart:
+@@ -1828,7 +1839,7 @@ static void dummy_timer(struct timer_list *t)
  
  		/* Used up this frame's bandwidth? */
  		if (total <= 0)

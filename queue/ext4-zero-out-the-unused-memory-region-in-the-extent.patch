@@ -1,4 +1,4 @@
-From 592acbf16821288ecdc4192c47e3774a4c48bb64 Mon Sep 17 00:00:00 2001
+From f226907429a3c3158d230980fe9f08697e607ecc Mon Sep 17 00:00:00 2001
 From: Sriram Rajagopalan <sriramr@arista.com>
 Date: Fri, 10 May 2019 19:28:06 -0400
 Subject: [PATCH] ext4: zero out the unused memory region in the extent tree
@@ -18,9 +18,10 @@ This fixes CVE-2019-11833.
 Signed-off-by: Sriram Rajagopalan <sriramr@arista.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index 0f89f5190cd7..f2c62e2a0c98 100644
+index 8ce6fd5b10dd..56c83e4dd0b2 100644
 --- a/fs/ext4/extents.c
 +++ b/fs/ext4/extents.c
 @@ -1035,6 +1035,7 @@ static int ext4_ext_split(handle_t *handle, struct inode *inode,

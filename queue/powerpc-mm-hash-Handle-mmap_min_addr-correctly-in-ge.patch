@@ -1,4 +1,4 @@
-From fd120479f2e0cd7a49f046392022676c652245b8 Mon Sep 17 00:00:00 2001
+From 17658ec871af8b8b92e29df692c4f90b0518ec9d Mon Sep 17 00:00:00 2001
 From: "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>
 Date: Tue, 26 Feb 2019 10:09:35 +0530
 Subject: [PATCH] powerpc/mm/hash: Handle mmap_min_addr correctly in
@@ -14,6 +14,7 @@ Fixes: fba2369e6ceb ("mm: use vm_unmapped_area() on powerpc architecture")
 Reviewed-by: Laurent Dufour <ldufour@linux.vnet.ibm.com>
 Signed-off-by: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/mm/slice.c b/arch/powerpc/mm/slice.c
 index 4f213ba33491..53e9b58e83c2 100644

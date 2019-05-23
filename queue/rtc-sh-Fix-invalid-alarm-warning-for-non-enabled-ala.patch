@@ -1,4 +1,4 @@
-From 15d82d22498784966df8e4696174a16b02cc1052 Mon Sep 17 00:00:00 2001
+From c33961ab25ca3db8dffad8cd77c465c764cc54b2 Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Wed, 20 Mar 2019 11:32:14 +0100
 Subject: [PATCH] rtc: sh: Fix invalid alarm warning for non-enabled alarm
@@ -23,12 +23,13 @@ fields.
 
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/rtc/rtc-sh.c b/drivers/rtc/rtc-sh.c
-index d417b203cbc5..1d3de2a3d1a4 100644
+index 4f98543d1ea5..cb030bc06bc2 100644
 --- a/drivers/rtc/rtc-sh.c
 +++ b/drivers/rtc/rtc-sh.c
-@@ -374,7 +374,7 @@ static int sh_rtc_set_time(struct device *dev, struct rtc_time *tm)
+@@ -460,7 +460,7 @@ static int sh_rtc_set_time(struct device *dev, struct rtc_time *tm)
  static inline int sh_rtc_read_alarm_value(struct sh_rtc *rtc, int reg_off)
  {
  	unsigned int byte;

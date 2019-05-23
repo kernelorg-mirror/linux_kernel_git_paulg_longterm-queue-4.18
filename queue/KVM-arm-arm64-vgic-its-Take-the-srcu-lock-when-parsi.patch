@@ -1,4 +1,4 @@
-From cf76060b792bf8afa729740e6a33a5afe79bcbd9 Mon Sep 17 00:00:00 2001
+From 2b7e4b4c77f5c230ad92c12f65e8701108b93022 Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Tue, 19 Mar 2019 12:56:23 +0000
 Subject: [PATCH] KVM: arm/arm64: vgic-its: Take the srcu lock when parsing the
@@ -50,6 +50,7 @@ Make sure the lock is taken when doing this.
 Fixes: bf308242ab98 ("KVM: arm/arm64: VGIC/ITS: protect kvm_read_guest() calls with SRCU lock")
 Reviewed-by: Eric Auger <eric.auger@redhat.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/kvm/arm/vgic/vgic-its.c b/virt/kvm/arm/vgic/vgic-its.c
 index 154f690397b2..3d52a206d19c 100644

@@ -1,4 +1,4 @@
-From 93b919da64c15b90953f96a536e5e61df896ca57 Mon Sep 17 00:00:00 2001
+From 686127d9d902ac4fe58d757d9a7124bd8fbcd818 Mon Sep 17 00:00:00 2001
 From: Al Viro <viro@zeniv.linux.org.uk>
 Date: Tue, 26 Mar 2019 01:43:37 +0000
 Subject: [PATCH] debugfs: fix use-after-free on symlink traversal
@@ -11,9 +11,10 @@ body in the callback.  Similar to solution for bpf, only here it's even
 more obvious that ->evict_inode() can be dropped.
 
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/debugfs/inode.c b/fs/debugfs/inode.c
-index 95b5e78c22b1..f25daa207421 100644
+index 41ef452c1fcf..e5126fad57c5 100644
 --- a/fs/debugfs/inode.c
 +++ b/fs/debugfs/inode.c
 @@ -163,19 +163,24 @@ static int debugfs_show_options(struct seq_file *m, struct dentry *root)

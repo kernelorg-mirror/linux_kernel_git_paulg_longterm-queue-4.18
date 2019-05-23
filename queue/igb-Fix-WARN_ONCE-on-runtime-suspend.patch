@@ -1,4 +1,4 @@
-From dabb8338be533c18f50255cf39ff4f66d4dabdbe Mon Sep 17 00:00:00 2001
+From e23a41bc3e89d0465e017e292193904e652d9252 Mon Sep 17 00:00:00 2001
 From: Arvind Sankar <niveditas98@gmail.com>
 Date: Sat, 2 Mar 2019 11:01:17 -0500
 Subject: [PATCH] igb: Fix WARN_ONCE on runtime suspend
@@ -24,9 +24,10 @@ Signed-off-by: Arvind Sankar <niveditas98@gmail.com>
 Reviewed-by: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Tested-by: Aaron Brown <aaron.f.brown@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/igb/e1000_defines.h b/drivers/net/ethernet/intel/igb/e1000_defines.h
-index 01fcfc6f3415..d2e2c50ce257 100644
+index 252440a418dc..eae540f46e0a 100644
 --- a/drivers/net/ethernet/intel/igb/e1000_defines.h
 +++ b/drivers/net/ethernet/intel/igb/e1000_defines.h
 @@ -194,6 +194,8 @@
@@ -39,10 +40,10 @@ index 01fcfc6f3415..d2e2c50ce257 100644
  #define E1000_CTRL_SDP1_DIR 0x00800000  /* SDP1 Data direction */
  #define E1000_CTRL_RST      0x04000000  /* Global reset */
 diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 69b230c53fed..3269d8e94744 100644
+index 1abfb59ddf2c..1ddaef252a02 100644
 --- a/drivers/net/ethernet/intel/igb/igb_main.c
 +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -8740,9 +8740,7 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+@@ -8637,9 +8637,7 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
  	struct e1000_hw *hw = &adapter->hw;
  	u32 ctrl, rctl, status;
  	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
@@ -53,7 +54,7 @@ index 69b230c53fed..3269d8e94744 100644
  
  	rtnl_lock();
  	netif_device_detach(netdev);
-@@ -8755,14 +8753,6 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+@@ -8652,14 +8650,6 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
  	igb_clear_interrupt_scheme(adapter);
  	rtnl_unlock();
  
@@ -68,7 +69,7 @@ index 69b230c53fed..3269d8e94744 100644
  	status = rd32(E1000_STATUS);
  	if (status & E1000_STATUS_LU)
  		wufc &= ~E1000_WUFC_LNKC;
-@@ -8779,10 +8769,6 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+@@ -8676,10 +8666,6 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
  		}
  
  		ctrl = rd32(E1000_CTRL);
@@ -79,7 +80,7 @@ index 69b230c53fed..3269d8e94744 100644
  		ctrl |= E1000_CTRL_ADVD3WUC;
  		wr32(E1000_CTRL, ctrl);
  
-@@ -8796,12 +8782,15 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+@@ -8693,12 +8679,15 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
  		wr32(E1000_WUFC, 0);
  	}
  
@@ -97,7 +98,7 @@ index 69b230c53fed..3269d8e94744 100644
  	/* Release control of h/w to f/w.  If f/w is AMT enabled, this
  	 * would have already happened in close and is redundant.
  	 */
-@@ -8844,22 +8833,7 @@ static void igb_deliver_wake_packet(struct net_device *netdev)
+@@ -8741,22 +8730,7 @@ static void igb_deliver_wake_packet(struct net_device *netdev)
  
  static int __maybe_unused igb_suspend(struct device *dev)
  {
@@ -121,7 +122,7 @@ index 69b230c53fed..3269d8e94744 100644
  }
  
  static int __maybe_unused igb_resume(struct device *dev)
-@@ -8930,22 +8904,7 @@ static int __maybe_unused igb_runtime_idle(struct device *dev)
+@@ -8827,22 +8801,7 @@ static int __maybe_unused igb_runtime_idle(struct device *dev)
  
  static int __maybe_unused igb_runtime_suspend(struct device *dev)
  {

@@ -1,4 +1,4 @@
-From c0b0984426814f3a9251873b689e67d34d8ccd84 Mon Sep 17 00:00:00 2001
+From e234a1e8905a6477c8539c6d8a579fa011facc69 Mon Sep 17 00:00:00 2001
 From: Yonglong Liu <liuyonglong@huawei.com>
 Date: Thu, 4 Apr 2019 16:46:44 +0800
 Subject: [PATCH] net: hns: Fix probabilistic memory overwrite when HNS driver
@@ -70,9 +70,10 @@ didn't use the io_base offset.
 
 Signed-off-by: Yonglong Liu <liuyonglong@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_xgmac.c b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_xgmac.c
-index ba4316910dea..a60f207768fc 100644
+index 51e7e9f5af49..70de7b5d28af 100644
 --- a/drivers/net/ethernet/hisilicon/hns/hns_dsaf_xgmac.c
 +++ b/drivers/net/ethernet/hisilicon/hns/hns_dsaf_xgmac.c
 @@ -129,7 +129,7 @@ static void hns_xgmac_lf_rf_control_init(struct mac_driver *mac_drv)

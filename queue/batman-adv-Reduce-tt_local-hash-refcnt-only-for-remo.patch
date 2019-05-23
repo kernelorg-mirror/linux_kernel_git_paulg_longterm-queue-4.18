@@ -1,4 +1,4 @@
-From 3d65b9accab4a7ed5038f6df403fbd5e298398c7 Mon Sep 17 00:00:00 2001
+From ca6cd45639445270218271ff8a4bab3c55d94ca1 Mon Sep 17 00:00:00 2001
 From: Sven Eckelmann <sven@narfation.org>
 Date: Sat, 23 Feb 2019 14:27:10 +0100
 Subject: [PATCH] batman-adv: Reduce tt_local hash refcnt only for removed
@@ -30,12 +30,13 @@ this problem as:
 Fixes: ef72706a0543 ("batman-adv: protect tt_local_entry from concurrent delete events")
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
-index f73d79139ae7..b5cfc5068a90 100644
+index d21624c44665..696e6ddc534b 100644
 --- a/net/batman-adv/translation-table.c
 +++ b/net/batman-adv/translation-table.c
-@@ -1337,9 +1337,10 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
+@@ -1332,9 +1332,10 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
  			   unsigned short vid, const char *message,
  			   bool roaming)
  {
@@ -47,7 +48,7 @@ index f73d79139ae7..b5cfc5068a90 100644
  
  	tt_local_entry = batadv_tt_local_hash_find(bat_priv, addr, vid);
  	if (!tt_local_entry)
-@@ -1368,15 +1369,18 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
+@@ -1363,15 +1364,18 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
  	 */
  	batadv_tt_local_event(bat_priv, tt_local_entry, BATADV_TT_CLIENT_DEL);
  

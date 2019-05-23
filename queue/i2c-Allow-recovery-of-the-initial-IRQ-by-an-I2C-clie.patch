@@ -1,4 +1,4 @@
-From 93b6604c5a669d84e45fe5129294875bf82eb1ff Mon Sep 17 00:00:00 2001
+From d37b5504b4b31c090c9872d546e3dd888645038c Mon Sep 17 00:00:00 2001
 From: Jim Broadus <jbroadus@gmail.com>
 Date: Tue, 19 Feb 2019 11:30:27 -0800
 Subject: [PATCH] i2c: Allow recovery of the initial IRQ by an I2C client
@@ -25,12 +25,13 @@ Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 [wsa: this is an easy to backport fix for the regression. We will
 refactor the code to handle irq assignments better in general.]
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/i2c-core-base.c b/drivers/i2c/i2c-core-base.c
-index 926ca0a7477f..cb6c5cb0df0b 100644
+index c8cd5064b955..180d8901b8c5 100644
 --- a/drivers/i2c/i2c-core-base.c
 +++ b/drivers/i2c/i2c-core-base.c
-@@ -430,7 +430,7 @@ static int i2c_device_remove(struct device *dev)
+@@ -417,7 +417,7 @@ static int i2c_device_remove(struct device *dev)
  	dev_pm_clear_wake_irq(&client->dev);
  	device_init_wakeup(&client->dev, false);
  
@@ -39,7 +40,7 @@ index 926ca0a7477f..cb6c5cb0df0b 100644
  
  	return status;
  }
-@@ -741,10 +741,11 @@ i2c_new_device(struct i2c_adapter *adap, struct i2c_board_info const *info)
+@@ -728,10 +728,11 @@ i2c_new_device(struct i2c_adapter *adap, struct i2c_board_info const *info)
  	client->flags = info->flags;
  	client->addr = info->addr;
  
@@ -55,10 +56,10 @@ index 926ca0a7477f..cb6c5cb0df0b 100644
  	strlcpy(client->name, info->type, sizeof(client->name));
  
 diff --git a/include/linux/i2c.h b/include/linux/i2c.h
-index 1f45331924d6..383510b4f083 100644
+index 254cd34eeae2..29791273a040 100644
 --- a/include/linux/i2c.h
 +++ b/include/linux/i2c.h
-@@ -333,6 +333,7 @@ struct i2c_client {
+@@ -334,6 +334,7 @@ struct i2c_client {
  	char name[I2C_NAME_SIZE];
  	struct i2c_adapter *adapter;	/* the adapter we sit on	*/
  	struct device dev;		/* the device structure		*/

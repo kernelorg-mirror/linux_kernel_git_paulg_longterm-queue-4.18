@@ -1,4 +1,4 @@
-From f958d7b528b1b40c44cfda5eabe2d82760d868c3 Mon Sep 17 00:00:00 2001
+From 3d9cd4b669f80039b35f0cc25242edaa7ec9f521 Mon Sep 17 00:00:00 2001
 From: Linus Torvalds <torvalds@linux-foundation.org>
 Date: Thu, 11 Apr 2019 10:06:20 -0700
 Subject: [PATCH] mm: make page ref count overflow check tighter and more
@@ -21,12 +21,13 @@ Acked-by: Matthew Wilcox <willy@infradead.org>
 Cc: Jann Horn <jannh@google.com>
 Cc: stable@kernel.org
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 80bb6408fe73..541d99b86aea 100644
+index 8fa6134d89f6..2c7b014ee49e 100644
 --- a/include/linux/mm.h
 +++ b/include/linux/mm.h
-@@ -965,6 +965,10 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
+@@ -914,6 +914,10 @@ static inline bool is_device_public_page(const struct page *page)
  }
  #endif /* CONFIG_DEV_PAGEMAP_OPS */
  
@@ -37,7 +38,7 @@ index 80bb6408fe73..541d99b86aea 100644
  static inline void get_page(struct page *page)
  {
  	page = compound_head(page);
-@@ -972,7 +976,7 @@ static inline void get_page(struct page *page)
+@@ -921,7 +925,7 @@ static inline void get_page(struct page *page)
  	 * Getting a normal page or the head of a compound page
  	 * requires to already have an elevated page->_refcount.
  	 */
