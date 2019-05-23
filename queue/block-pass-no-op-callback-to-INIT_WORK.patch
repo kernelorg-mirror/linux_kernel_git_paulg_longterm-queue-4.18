@@ -17,6 +17,7 @@ Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 Reported-and-tested-by: syzbot <syzbot+ba2a929dcf8e704c180e@syzkaller.appspotmail.com>
 Cc: Tejun Heo <tj@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[PG: rename new no-op to avoid namespace conflict.]
 
 diff --git a/block/blk-core.c b/block/blk-core.c
 index 41b7396c8658..c9dac4c2bed6 100644
@@ -26,7 +27,7 @@ index 41b7396c8658..c9dac4c2bed6 100644
  	kblockd_schedule_work(&q->timeout_work);
  }
  
-+static void blk_timeout_work(struct work_struct *work)
++static void blk_timeout_work_noop(struct work_struct *work)
 +{
 +}
 +
@@ -38,7 +39,7 @@ index 41b7396c8658..c9dac4c2bed6 100644
  		    laptop_mode_timer_fn, 0);
  	timer_setup(&q->timeout, blk_rq_timed_out_timer, 0);
 -	INIT_WORK(&q->timeout_work, NULL);
-+	INIT_WORK(&q->timeout_work, blk_timeout_work);
++	INIT_WORK(&q->timeout_work, blk_timeout_work_noop);
  	INIT_LIST_HEAD(&q->queue_head);
  	INIT_LIST_HEAD(&q->timeout_list);
  	INIT_LIST_HEAD(&q->icq_list);
