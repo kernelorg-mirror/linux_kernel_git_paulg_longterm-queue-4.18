@@ -1,4 +1,4 @@
-From 6e88e672b69f0e627acdae74a527b730ea224b6b Mon Sep 17 00:00:00 2001
+From dc1aaf39ca698da9fb8010728be8f4ab97727b02 Mon Sep 17 00:00:00 2001
 From: Daniel Jurgens <danielj@mellanox.com>
 Date: Sat, 2 Feb 2019 11:09:43 +0200
 Subject: [PATCH] IB/core: Fix potential memory leak while creating MAD agents
@@ -17,11 +17,11 @@ Signed-off-by: Leon Romanovsky <leonro@mellanox.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
 
 diff --git a/drivers/infiniband/core/security.c b/drivers/infiniband/core/security.c
-index 402449d4a888..7662e9347238 100644
+index 3de94b895d5b..b79b61bd6ee4 100644
 --- a/drivers/infiniband/core/security.c
 +++ b/drivers/infiniband/core/security.c
-@@ -710,16 +710,20 @@ int ib_mad_agent_security_setup(struct ib_mad_agent *agent,
- 						dev_name(&agent->device->dev),
+@@ -711,16 +711,20 @@ int ib_mad_agent_security_setup(struct ib_mad_agent *agent,
+ 						agent->device->name,
  						agent->port_num);
  	if (ret)
 -		return ret;
