@@ -1,4 +1,4 @@
-From f5a9ed867c83875546c9aadd4ed8e785e9adcc3c Mon Sep 17 00:00:00 2001
+From 4c89981222cbae4a107f1b1650e9a82d42038440 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Date: Thu, 18 Apr 2019 15:27:27 +0200
 Subject: [PATCH] drm/sun4i: Fix component unbinding and component master
@@ -17,19 +17,19 @@ Signed-off-by: Maxime Ripard <maxime.ripard@bootlin.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190418132727.5128-4-paul.kocialkowski@bootlin.com
 
 diff --git a/drivers/gpu/drm/sun4i/sun4i_drv.c b/drivers/gpu/drm/sun4i/sun4i_drv.c
-index 8abaabde08ab..843b86661833 100644
+index e6abc8e2138c..34ebb6b6c604 100644
 --- a/drivers/gpu/drm/sun4i/sun4i_drv.c
 +++ b/drivers/gpu/drm/sun4i/sun4i_drv.c
-@@ -151,6 +151,8 @@ static void sun4i_drv_unbind(struct device *dev)
+@@ -159,6 +159,8 @@ static void sun4i_drv_unbind(struct device *dev)
  	drm_mode_config_cleanup(drm);
  	of_reserved_mem_device_release(dev);
- 	drm_dev_put(drm);
+ 	drm_dev_unref(drm);
 +
 +	component_unbind_all(dev, NULL);
  }
  
  static const struct component_master_ops sun4i_drv_master_ops = {
-@@ -399,6 +401,8 @@ static int sun4i_drv_probe(struct platform_device *pdev)
+@@ -356,6 +358,8 @@ static int sun4i_drv_probe(struct platform_device *pdev)
  
  static int sun4i_drv_remove(struct platform_device *pdev)
  {
