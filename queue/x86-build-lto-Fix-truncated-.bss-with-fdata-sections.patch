@@ -1,4 +1,4 @@
-From 6a03469a1edc94da52b65478f1e00837add869a3 Mon Sep 17 00:00:00 2001
+From f4eebd8a02170089b3a81f476503bc5eb33aff74 Mon Sep 17 00:00:00 2001
 From: Sami Tolvanen <samitolvanen@google.com>
 Date: Mon, 15 Apr 2019 09:49:56 -0700
 Subject: [PATCH] x86/build/lto: Fix truncated .bss with -fdata-sections
@@ -31,18 +31,18 @@ Link: http://lkml.kernel.org/r/20190415164956.124067-1-samitolvanen@google.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 
 diff --git a/arch/x86/kernel/vmlinux.lds.S b/arch/x86/kernel/vmlinux.lds.S
-index bad8c51fee6e..a5127b2c195f 100644
+index 20368a62509b..ca1076975e0b 100644
 --- a/arch/x86/kernel/vmlinux.lds.S
 +++ b/arch/x86/kernel/vmlinux.lds.S
-@@ -362,7 +362,7 @@ SECTIONS
+@@ -351,7 +351,7 @@ SECTIONS
  	.bss : AT(ADDR(.bss) - LOAD_OFFSET) {
  		__bss_start = .;
  		*(.bss..page_aligned)
 -		*(.bss)
 +		*(BSS_MAIN)
- 		BSS_DECRYPTED
  		. = ALIGN(PAGE_SIZE);
  		__bss_stop = .;
+ 	}
 -- 
 2.7.4
 
