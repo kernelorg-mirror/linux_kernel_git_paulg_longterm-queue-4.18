@@ -1,4 +1,4 @@
-From 862e4644fd2d7df8998edc65e0963ea2f567bde9 Mon Sep 17 00:00:00 2001
+From cff61c5e2da16448627cdc6d4c8d056b94f444ac Mon Sep 17 00:00:00 2001
 From: Sven Van Asbroeck <thesven73@gmail.com>
 Date: Sun, 10 Mar 2019 14:58:25 -0400
 Subject: [PATCH] iio: adc: xilinx: fix potential use-after-free on probe
@@ -20,13 +20,13 @@ Signed-off-by: Sven Van Asbroeck <TheSven73@gmail.com>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
 diff --git a/drivers/iio/adc/xilinx-xadc-core.c b/drivers/iio/adc/xilinx-xadc-core.c
-index ef3afaeed194..5a1b63f9d041 100644
+index c0676982bf5b..a24c4d9b20fe 100644
 --- a/drivers/iio/adc/xilinx-xadc-core.c
 +++ b/drivers/iio/adc/xilinx-xadc-core.c
-@@ -1292,6 +1292,7 @@ static int xadc_probe(struct platform_device *pdev)
+@@ -1269,6 +1269,7 @@ static int xadc_probe(struct platform_device *pdev)
  
  err_free_irq:
- 	free_irq(xadc->irq, indio_dev);
+ 	free_irq(irq, indio_dev);
 +	cancel_delayed_work_sync(&xadc->zynq_unmask_work);
  err_clk_disable_unprepare:
  	clk_disable_unprepare(xadc->clk);
