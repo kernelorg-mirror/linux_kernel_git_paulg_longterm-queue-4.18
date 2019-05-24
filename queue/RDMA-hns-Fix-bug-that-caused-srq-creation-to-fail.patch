@@ -1,4 +1,4 @@
-From 4772e03d239484f3461e33c79d721c8ea03f7416 Mon Sep 17 00:00:00 2001
+From 8f936976f18ccce53692a337650b63a994006d18 Mon Sep 17 00:00:00 2001
 From: Lijun Ou <oulijun@huawei.com>
 Date: Sun, 7 Apr 2019 13:23:38 +0800
 Subject: [PATCH] RDMA/hns: Fix bug that caused srq creation to fail
@@ -24,10 +24,10 @@ Signed-off-by: Lijun Ou <oulijun@huawei.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
 
 diff --git a/drivers/infiniband/hw/hns/hns_roce_hem.c b/drivers/infiniband/hw/hns/hns_roce_hem.c
-index f1fec56f3ff4..8e29dbb5b5fb 100644
+index 8dc336a85128..987b490ef125 100644
 --- a/drivers/infiniband/hw/hns/hns_roce_hem.c
 +++ b/drivers/infiniband/hw/hns/hns_roce_hem.c
-@@ -792,6 +792,8 @@ void *hns_roce_table_find(struct hns_roce_dev *hr_dev,
+@@ -745,6 +745,8 @@ void *hns_roce_table_find(struct hns_roce_dev *hr_dev,
  		idx_offset = (obj & (table->num_obj - 1)) % obj_per_chunk;
  		dma_offset = offset = idx_offset * table->obj_size;
  	} else {
@@ -36,7 +36,7 @@ index f1fec56f3ff4..8e29dbb5b5fb 100644
  		hns_roce_calc_hem_mhop(hr_dev, table, &mhop_obj, &mhop);
  		/* mtt mhop */
  		i = mhop.l0_idx;
-@@ -803,8 +805,8 @@ void *hns_roce_table_find(struct hns_roce_dev *hr_dev,
+@@ -756,8 +758,8 @@ void *hns_roce_table_find(struct hns_roce_dev *hr_dev,
  			hem_idx = i;
  
  		hem = table->hem[hem_idx];
@@ -48,10 +48,10 @@ index f1fec56f3ff4..8e29dbb5b5fb 100644
  			dma_offset = offset = 0;
  	}
 diff --git a/drivers/infiniband/hw/hns/hns_roce_mr.c b/drivers/infiniband/hw/hns/hns_roce_mr.c
-index b09f1cde2ff5..08be0e4eabcd 100644
+index eb26a5f6fc58..41a538d23b80 100644
 --- a/drivers/infiniband/hw/hns/hns_roce_mr.c
 +++ b/drivers/infiniband/hw/hns/hns_roce_mr.c
-@@ -746,7 +746,6 @@ static int hns_roce_write_mtt_chunk(struct hns_roce_dev *hr_dev,
+@@ -707,7 +707,6 @@ static int hns_roce_write_mtt_chunk(struct hns_roce_dev *hr_dev,
  	struct hns_roce_hem_table *table;
  	dma_addr_t dma_handle;
  	__le64 *mtts;
@@ -59,8 +59,8 @@ index b09f1cde2ff5..08be0e4eabcd 100644
  	u32 bt_page_size;
  	u32 i;
  
-@@ -780,7 +779,8 @@ static int hns_roce_write_mtt_chunk(struct hns_roce_dev *hr_dev,
- 		return -EINVAL;
+@@ -730,7 +729,8 @@ static int hns_roce_write_mtt_chunk(struct hns_roce_dev *hr_dev,
+ 		table = &hr_dev->mr_table.mtt_cqe_table;
  
  	mtts = hns_roce_table_find(hr_dev, table,
 -				mtt->first_seg + s / hr_dev->caps.mtt_entry_sz,
