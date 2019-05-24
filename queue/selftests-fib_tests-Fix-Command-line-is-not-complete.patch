@@ -1,4 +1,4 @@
-From a5f622984a623df9a84cf43f6b098d8dd76fbe05 Mon Sep 17 00:00:00 2001
+From d16d82ed2bf265cc55de17f0f0f67227d33e4174 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsahern@gmail.com>
 Date: Tue, 9 Apr 2019 14:23:10 -0700
 Subject: [PATCH] selftests: fib_tests: Fix 'Command line is not complete'
@@ -26,10 +26,12 @@ Signed-off-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
-index 1080ff55a788..0d2a5f4f1e63 100755
+old mode 100755
+new mode 100644
+index a4ccde0e473b..2f190aa8fc5f
 --- a/tools/testing/selftests/net/fib_tests.sh
 +++ b/tools/testing/selftests/net/fib_tests.sh
-@@ -605,6 +605,39 @@ run_cmd()
+@@ -602,6 +602,39 @@ run_cmd()
  	return $rc
  }
  
@@ -69,8 +71,8 @@ index 1080ff55a788..0d2a5f4f1e63 100755
  # add route for a prefix, flushing any existing routes first
  # expected to be the first step of a test
  add_route6()
-@@ -652,31 +685,7 @@ check_route6()
- 	pfx=$1
+@@ -646,31 +679,7 @@ check_route6()
+ 	local rc=0
  
  	out=$($IP -6 ro ls match ${pfx} | sed -e 's/ pref medium//')
 -	[ "${out}" = "${expected}" ] && return 0
@@ -102,16 +104,16 @@ index 1080ff55a788..0d2a5f4f1e63 100755
  }
  
  route_cleanup()
-@@ -725,7 +734,7 @@ route_setup()
- 	ip -netns ns2 addr add 172.16.103.2/24 dev veth4
- 	ip -netns ns2 addr add 172.16.104.1/24 dev dummy1
+@@ -714,7 +723,7 @@ route_setup()
+ 	$IP addr add 172.16.103.2/24 dev veth4
+ 	$IP addr add 172.16.104.1/24 dev dummy1
  
 -	set +ex
 +	set +e
  }
  
  # assumption is that basic add of a single path route works
-@@ -960,7 +969,8 @@ ipv6_addr_metric_test()
+@@ -949,7 +958,8 @@ ipv6_addr_metric_test()
  	run_cmd "$IP li set dev dummy2 down"
  	rc=$?
  	if [ $rc -eq 0 ]; then
@@ -121,15 +123,11 @@ index 1080ff55a788..0d2a5f4f1e63 100755
  		rc=$?
  	fi
  	log_test $rc 0 "Prefix route removed on link down"
-@@ -1091,38 +1101,13 @@ check_route()
- 	local pfx
+@@ -1009,34 +1019,9 @@ check_route()
+ 	local pfx="172.16.104.0/24"
  	local expected="$1"
  	local out
 -	local rc=0
- 
- 	set -- $expected
- 	pfx=$1
- 	[ "${pfx}" = "unreachable" ] && pfx=$2
  
  	out=$($IP ro ls match ${pfx})
 -	[ "${out}" = "${expected}" ] && return 0
@@ -161,7 +159,7 @@ index 1080ff55a788..0d2a5f4f1e63 100755
  }
  
  # assumption is that basic add of a single path route works
-@@ -1387,7 +1372,8 @@ ipv4_addr_metric_test()
+@@ -1301,7 +1286,8 @@ ipv4_addr_metric_test()
  	run_cmd "$IP li set dev dummy2 down"
  	rc=$?
  	if [ $rc -eq 0 ]; then
