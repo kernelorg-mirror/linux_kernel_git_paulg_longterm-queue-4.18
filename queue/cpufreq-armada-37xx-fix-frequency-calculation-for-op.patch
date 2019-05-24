@@ -1,4 +1,4 @@
-From 8db82563451f976597ab7b282ec655e4390a4088 Mon Sep 17 00:00:00 2001
+From 114f2b334537915c07cc215383af76eb5929116e Mon Sep 17 00:00:00 2001
 From: Gregory CLEMENT <gregory.clement@bootlin.com>
 Date: Fri, 8 Mar 2019 17:47:10 +0100
 Subject: [PATCH] cpufreq: armada-37xx: fix frequency calculation for opp
@@ -19,16 +19,16 @@ Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
 Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
 
 diff --git a/drivers/cpufreq/armada-37xx-cpufreq.c b/drivers/cpufreq/armada-37xx-cpufreq.c
-index 75491fc841a6..0df16eb1eb3c 100644
+index 739da90ff3f6..aab904ce9ebe 100644
 --- a/drivers/cpufreq/armada-37xx-cpufreq.c
 +++ b/drivers/cpufreq/armada-37xx-cpufreq.c
-@@ -359,11 +359,11 @@ static int __init armada37xx_cpufreq_driver_init(void)
+@@ -215,11 +215,11 @@ static int __init armada37xx_cpufreq_driver_init(void)
  	struct armada_37xx_dvfs *dvfs;
  	struct platform_device *pdev;
  	unsigned long freq;
 -	unsigned int cur_frequency;
 +	unsigned int cur_frequency, base_frequency;
- 	struct regmap *nb_pm_base, *avs_base;
+ 	struct regmap *nb_pm_base;
  	struct device *cpu_dev;
  	int load_lvl, ret;
 -	struct clk *clk;
@@ -36,7 +36,7 @@ index 75491fc841a6..0df16eb1eb3c 100644
  
  	nb_pm_base =
  		syscon_regmap_lookup_by_compatible("marvell,armada-3700-nb-pm");
-@@ -399,6 +399,22 @@ static int __init armada37xx_cpufreq_driver_init(void)
+@@ -247,6 +247,22 @@ static int __init armada37xx_cpufreq_driver_init(void)
  		return PTR_ERR(clk);
  	}
  
@@ -59,15 +59,15 @@ index 75491fc841a6..0df16eb1eb3c 100644
  	/* Get nominal (current) CPU frequency */
  	cur_frequency = clk_get_rate(clk);
  	if (!cur_frequency) {
-@@ -431,7 +447,7 @@ static int __init armada37xx_cpufreq_driver_init(void)
+@@ -275,7 +291,7 @@ static int __init armada37xx_cpufreq_driver_init(void)
+ 
  	for (load_lvl = ARMADA_37XX_DVFS_LOAD_0; load_lvl < LOAD_LEVEL_NR;
  	     load_lvl++) {
- 		unsigned long u_volt = avs_map[dvfs->avs[load_lvl]] * 1000;
 -		freq = cur_frequency / dvfs->divider[load_lvl];
 +		freq = base_frequency / dvfs->divider[load_lvl];
- 		ret = dev_pm_opp_add(cpu_dev, freq, u_volt);
+ 
+ 		ret = dev_pm_opp_add(cpu_dev, freq, 0);
  		if (ret)
- 			goto remove_opp;
 -- 
 2.7.4
 
