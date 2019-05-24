@@ -1,4 +1,4 @@
-From f7db839fccf087664e5587966220821289b6a9cb Mon Sep 17 00:00:00 2001
+From bdfe7e8ca0bf085221ee5d64d69034a8ece1675a Mon Sep 17 00:00:00 2001
 From: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Date: Thu, 7 Mar 2019 17:37:16 +0800
 Subject: [PATCH] platform/x86: thinkpad_acpi: Disable Bluetooth for some
@@ -17,19 +17,19 @@ Signed-off-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
 diff --git a/drivers/platform/x86/thinkpad_acpi.c b/drivers/platform/x86/thinkpad_acpi.c
-index 726341f2b638..89ce14b35adc 100644
+index cae9b0595692..5d3c28269243 100644
 --- a/drivers/platform/x86/thinkpad_acpi.c
 +++ b/drivers/platform/x86/thinkpad_acpi.c
-@@ -79,7 +79,7 @@
+@@ -78,7 +78,7 @@
  #include <linux/jiffies.h>
  #include <linux/workqueue.h>
  #include <linux/acpi.h>
 -#include <linux/pci_ids.h>
 +#include <linux/pci.h>
  #include <linux/power_supply.h>
+ #include <linux/thinkpad_acpi.h>
  #include <sound/core.h>
- #include <sound/control.h>
-@@ -4501,6 +4501,74 @@ static void bluetooth_exit(void)
+@@ -4486,6 +4486,74 @@ static void bluetooth_exit(void)
  	bluetooth_shutdown();
  }
  
@@ -104,7 +104,7 @@ index 726341f2b638..89ce14b35adc 100644
  static int __init bluetooth_init(struct ibm_init_struct *iibm)
  {
  	int res;
-@@ -4513,7 +4581,7 @@ static int __init bluetooth_init(struct ibm_init_struct *iibm)
+@@ -4498,7 +4566,7 @@ static int __init bluetooth_init(struct ibm_init_struct *iibm)
  
  	/* bluetooth not supported on 570, 600e/x, 770e, 770x, A21e, A2xm/p,
  	   G4x, R30, R31, R40e, R50e, T20-22, X20-21 */
