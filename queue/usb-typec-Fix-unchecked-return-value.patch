@@ -1,4 +1,4 @@
-From e82adc1074a7356f1158233551df9e86b7ebfb82 Mon Sep 17 00:00:00 2001
+From 16a1c9e48fcef51aac32bbbea657c9932b0cff85 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Mon, 18 Mar 2019 16:18:30 -0500
 Subject: [PATCH] usb: typec: Fix unchecked return value
@@ -21,10 +21,10 @@ Reviewed-by: Guenter Roeck <linux@roeck-us.net>
 Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-diff --git a/drivers/usb/typec/tcpm/wcove.c b/drivers/usb/typec/tcpm/wcove.c
+diff --git a/drivers/usb/typec/typec_wcove.c b/drivers/usb/typec/typec_wcove.c
 index 423208e19383..6770afd40765 100644
---- a/drivers/usb/typec/tcpm/wcove.c
-+++ b/drivers/usb/typec/tcpm/wcove.c
+--- a/drivers/usb/typec/typec_wcove.c
++++ b/drivers/usb/typec/typec_wcove.c
 @@ -615,8 +615,13 @@ static int wcove_typec_probe(struct platform_device *pdev)
  	wcove->dev = &pdev->dev;
  	wcove->regmap = pmic->regmap;
