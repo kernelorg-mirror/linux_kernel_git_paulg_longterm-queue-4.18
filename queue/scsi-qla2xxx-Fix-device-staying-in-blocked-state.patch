@@ -1,4 +1,4 @@
-From 2137490f2147a8d0799b72b9a1023efb012d40c7 Mon Sep 17 00:00:00 2001
+From 4fec32ac190194405c1e8120ee04afb1306d3b34 Mon Sep 17 00:00:00 2001
 From: Quinn Tran <qtran@marvell.com>
 Date: Tue, 23 Apr 2019 14:52:35 -0700
 Subject: [PATCH] scsi: qla2xxx: Fix device staying in blocked state
@@ -19,25 +19,27 @@ Cc: stable@vger.kernel.org #4.19
 Signed-off-by: Himanshu Madhani <hmadhani@marvell.com>
 Reviewed-by: Ewan D. Milne <emilne@redhat.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+[PG: (... 0, 0) ---> (... 1, 1) for older code base of 4.18.x]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qla2xxx/qla_target.c b/drivers/scsi/qla2xxx/qla_target.c
-index 57cdd762230d..fc8914dd9dde 100644
+index 27fbd437f412..5369c087fb1b 100644
 --- a/drivers/scsi/qla2xxx/qla_target.c
 +++ b/drivers/scsi/qla2xxx/qla_target.c
-@@ -982,6 +982,8 @@ void qlt_free_session_done(struct work_struct *work)
+@@ -977,6 +977,8 @@ void qlt_free_session_done(struct work_struct *work)
  		sess->send_els_logo);
  
  	if (!IS_SW_RESV_ADDR(sess->d_id)) {
-+		qla2x00_mark_device_lost(vha, sess, 0, 0);
++		qla2x00_mark_device_lost(vha, sess, 1, 1);
 +
  		if (sess->send_els_logo) {
  			qlt_port_logo_t logo;
  
-@@ -1163,8 +1165,6 @@ void qlt_unreg_sess(struct fc_port *sess)
+@@ -1157,8 +1159,6 @@ void qlt_unreg_sess(struct fc_port *sess)
  	if (sess->se_sess)
  		vha->hw->tgt.tgt_ops->clear_nacl_from_fcport_map(sess);
  
--	qla2x00_mark_device_lost(vha, sess, 0, 0);
+-	qla2x00_mark_device_lost(vha, sess, 1, 1);
 -
  	sess->deleted = QLA_SESS_DELETION_IN_PROGRESS;
  	sess->disc_state = DSC_DELETE_PEND;
