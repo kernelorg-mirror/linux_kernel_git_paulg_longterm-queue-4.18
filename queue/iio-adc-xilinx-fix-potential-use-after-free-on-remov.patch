@@ -1,4 +1,4 @@
-From 62039b6aef63380ba7a37c113bbaeee8a55c5342 Mon Sep 17 00:00:00 2001
+From f410253f2b3090cccdf5ee223f9411f2388a0db2 Mon Sep 17 00:00:00 2001
 From: Sven Van Asbroeck <thesven73@gmail.com>
 Date: Sun, 10 Mar 2019 14:58:24 -0400
 Subject: [PATCH] iio: adc: xilinx: fix potential use-after-free on remove
@@ -17,12 +17,12 @@ Signed-off-by: Sven Van Asbroeck <TheSven73@gmail.com>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
 diff --git a/drivers/iio/adc/xilinx-xadc-core.c b/drivers/iio/adc/xilinx-xadc-core.c
-index b13c61539d46..ef3afaeed194 100644
+index d4f21d1be6c8..c0676982bf5b 100644
 --- a/drivers/iio/adc/xilinx-xadc-core.c
 +++ b/drivers/iio/adc/xilinx-xadc-core.c
-@@ -1322,7 +1322,7 @@ static int xadc_remove(struct platform_device *pdev)
+@@ -1300,7 +1300,7 @@ static int xadc_remove(struct platform_device *pdev)
  	}
- 	free_irq(xadc->irq, indio_dev);
+ 	free_irq(irq, indio_dev);
  	clk_disable_unprepare(xadc->clk);
 -	cancel_delayed_work(&xadc->zynq_unmask_work);
 +	cancel_delayed_work_sync(&xadc->zynq_unmask_work);
