@@ -5,7 +5,6 @@ staging-greybus-power_supply-fix-prop-descriptor-req.patch
 staging-most-cdev-fix-chrdev_region-leak-in-mod_exit.patch
 ASoC-tlv320aic3x-fix-reset-gpio-reference-counting.patch
 ASoC-hdmi-codec-fix-S-PDIF-DAI.patch
-ASoC-stm32-sai-fix-iec958-controls-indexation.patch
 ASoC-stm32-sai-fix-exposed-capabilities-in-spdif-mod.patch
 ASoC-soc-pcm-fix-a-codec-fixup-issue-in-TDM-case.patch
 ASoC-intel-skl-fix-a-simultaneous-playback-capture-i.patch
