@@ -1,4 +1,4 @@
-From d7c3a206e6338e4ccdf030719dec028e26a521d5 Mon Sep 17 00:00:00 2001
+From 45031262464fd085be0f525d86e05062731ec1c9 Mon Sep 17 00:00:00 2001
 From: Andy Duan <fugang.duan@nxp.com>
 Date: Tue, 9 Apr 2019 03:40:56 +0000
 Subject: [PATCH] net: fec: manage ahb clock in runtime pm
@@ -15,10 +15,10 @@ Signed-off-by: Fugang Duan <fugang.duan@nxp.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/freescale/fec_main.c b/drivers/net/ethernet/freescale/fec_main.c
-index 697c2427f2b7..a96ad20ee484 100644
+index 11f90bb2d2a9..363708e4c2e8 100644
 --- a/drivers/net/ethernet/freescale/fec_main.c
 +++ b/drivers/net/ethernet/freescale/fec_main.c
-@@ -1840,13 +1840,9 @@ static int fec_enet_clk_enable(struct net_device *ndev, bool enable)
+@@ -1849,13 +1849,9 @@ static int fec_enet_clk_enable(struct net_device *ndev, bool enable)
  	int ret;
  
  	if (enable) {
@@ -33,7 +33,7 @@ index 697c2427f2b7..a96ad20ee484 100644
  
  		if (fep->clk_ptp) {
  			mutex_lock(&fep->ptp_clk_mutex);
-@@ -1866,7 +1862,6 @@ static int fec_enet_clk_enable(struct net_device *ndev, bool enable)
+@@ -1875,7 +1871,6 @@ static int fec_enet_clk_enable(struct net_device *ndev, bool enable)
  
  		phy_reset_after_clk_enable(ndev->phydev);
  	} else {
@@ -41,7 +41,7 @@ index 697c2427f2b7..a96ad20ee484 100644
  		clk_disable_unprepare(fep->clk_enet_out);
  		if (fep->clk_ptp) {
  			mutex_lock(&fep->ptp_clk_mutex);
-@@ -1885,8 +1880,6 @@ failed_clk_ref:
+@@ -1894,8 +1889,6 @@ static int fec_enet_clk_enable(struct net_device *ndev, bool enable)
  failed_clk_ptp:
  	if (fep->clk_enet_out)
  		clk_disable_unprepare(fep->clk_enet_out);
@@ -50,7 +50,7 @@ index 697c2427f2b7..a96ad20ee484 100644
  
  	return ret;
  }
-@@ -3470,6 +3463,9 @@ fec_probe(struct platform_device *pdev)
+@@ -3485,6 +3478,9 @@ fec_probe(struct platform_device *pdev)
  	ret = clk_prepare_enable(fep->clk_ipg);
  	if (ret)
  		goto failed_clk_ipg;
@@ -58,9 +58,9 @@ index 697c2427f2b7..a96ad20ee484 100644
 +	if (ret)
 +		goto failed_clk_ahb;
  
- 	fep->reg_phy = devm_regulator_get_optional(&pdev->dev, "phy");
+ 	fep->reg_phy = devm_regulator_get(&pdev->dev, "phy");
  	if (!IS_ERR(fep->reg_phy)) {
-@@ -3563,6 +3559,9 @@ failed_reset:
+@@ -3578,6 +3574,9 @@ fec_probe(struct platform_device *pdev)
  	pm_runtime_put(&pdev->dev);
  	pm_runtime_disable(&pdev->dev);
  failed_regulator:
@@ -70,7 +70,7 @@ index 697c2427f2b7..a96ad20ee484 100644
  failed_clk_ipg:
  	fec_enet_clk_enable(ndev, false);
  failed_clk:
-@@ -3686,6 +3685,7 @@ static int __maybe_unused fec_runtime_suspend(struct device *dev)
+@@ -3701,6 +3700,7 @@ static int __maybe_unused fec_runtime_suspend(struct device *dev)
  	struct net_device *ndev = dev_get_drvdata(dev);
  	struct fec_enet_private *fep = netdev_priv(ndev);
  
@@ -78,7 +78,7 @@ index 697c2427f2b7..a96ad20ee484 100644
  	clk_disable_unprepare(fep->clk_ipg);
  
  	return 0;
-@@ -3695,8 +3695,20 @@ static int __maybe_unused fec_runtime_resume(struct device *dev)
+@@ -3710,8 +3710,20 @@ static int __maybe_unused fec_runtime_resume(struct device *dev)
  {
  	struct net_device *ndev = dev_get_drvdata(dev);
  	struct fec_enet_private *fep = netdev_priv(ndev);
