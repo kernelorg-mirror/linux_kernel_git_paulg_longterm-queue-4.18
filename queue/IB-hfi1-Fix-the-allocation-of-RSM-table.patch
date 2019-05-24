@@ -1,4 +1,4 @@
-From d0294344470e6b52d097aa7369173f32d11f2f52 Mon Sep 17 00:00:00 2001
+From 82fad146e2e1aed1ee5a4f86e0b9659260cdd559 Mon Sep 17 00:00:00 2001
 From: Kaike Wan <kaike.wan@intel.com>
 Date: Mon, 18 Mar 2019 09:55:49 -0700
 Subject: [PATCH] IB/hfi1: Fix the allocation of RSM table
@@ -33,10 +33,10 @@ Signed-off-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
 
 diff --git a/drivers/infiniband/hw/hfi1/chip.c b/drivers/infiniband/hw/hfi1/chip.c
-index 612f04190ed8..9784c6c0d2ec 100644
+index 91f94a6f2dd7..43b9a232bc8a 100644
 --- a/drivers/infiniband/hw/hfi1/chip.c
 +++ b/drivers/infiniband/hw/hfi1/chip.c
-@@ -13232,7 +13232,7 @@ static int set_up_context_variables(struct hfi1_devdata *dd)
+@@ -13431,7 +13431,7 @@ static int set_up_context_variables(struct hfi1_devdata *dd)
  	int total_contexts;
  	int ret;
  	unsigned ngroups;
@@ -44,9 +44,9 @@ index 612f04190ed8..9784c6c0d2ec 100644
 +	int rmt_count;
  	int user_rmt_reduced;
  	u32 n_usr_ctxts;
- 	u32 send_contexts = chip_send_contexts(dd);
-@@ -13294,10 +13294,20 @@ static int set_up_context_variables(struct hfi1_devdata *dd)
- 		n_usr_ctxts = rcv_contexts - total_contexts;
+ 
+@@ -13491,10 +13491,20 @@ static int set_up_context_variables(struct hfi1_devdata *dd)
+ 		n_usr_ctxts = dd->chip_rcv_contexts - total_contexts;
  	}
  
 -	/* each user context requires an entry in the RMT */
@@ -70,7 +70,7 @@ index 612f04190ed8..9784c6c0d2ec 100644
  		dd_dev_err(dd,
  			   "RMT size is reducing the number of user receive contexts from %u to %d\n",
  			   n_usr_ctxts,
-@@ -14285,9 +14295,11 @@ static void init_user_fecn_handling(struct hfi1_devdata *dd,
+@@ -14482,9 +14492,11 @@ static void init_user_fecn_handling(struct hfi1_devdata *dd,
  	u64 reg;
  	int i, idx, regoff, regidx;
  	u8 offset;
@@ -83,7 +83,7 @@ index 612f04190ed8..9784c6c0d2ec 100644
  		dd_dev_err(dd, "User FECN handling disabled - too many user contexts allocated\n");
  		return;
  	}
-@@ -14341,7 +14353,7 @@ static void init_user_fecn_handling(struct hfi1_devdata *dd,
+@@ -14538,7 +14550,7 @@ static void init_user_fecn_handling(struct hfi1_devdata *dd,
  	/* add rule 1 */
  	add_rsm_rule(dd, RSM_INS_FECN, &rrd);
  
