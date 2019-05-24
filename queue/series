@@ -82,7 +82,6 @@ mac80211-fix-memory-accounting-with-A-MSDU-aggregati.patch
 nl80211-Add-NL80211_FLAG_CLEAR_SKB-flag-for-other-NL.patch
 libnvdimm-pmem-fix-a-possible-OOB-access-when-read-a.patch
 s390-3270-fix-lockdep-false-positive-on-view-lock.patch
-drm-amd-display-extending-AUX-SW-Timeout.patch
 clocksource-drivers-npcm-select-TIMER_OF.patch
 clocksource-drivers-oxnas-Fix-OX820-compatible.patch
 selftests-fib_tests-Fix-Command-line-is-not-complete.patch
