@@ -1,4 +1,4 @@
-From eb9b64e3a9f8483e6e54f4e03b2ae14ae5db2690 Mon Sep 17 00:00:00 2001
+From 33067d4f73a4ea98765889a51ef56f9a10b445ca Mon Sep 17 00:00:00 2001
 From: Felix Fietkau <nbd@nbd.name>
 Date: Sat, 16 Mar 2019 18:06:31 +0100
 Subject: [PATCH] mac80211: fix memory accounting with A-MSDU aggregation
@@ -16,10 +16,10 @@ Acked-by: Toke Høiland-Jørgensen <toke@redhat.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 
 diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index 8a49a74c0a37..5f546de10d96 100644
+index e762f74996fb..e835069295b1 100644
 --- a/net/mac80211/tx.c
 +++ b/net/mac80211/tx.c
-@@ -3221,6 +3221,7 @@ static bool ieee80211_amsdu_aggregate(struct ieee80211_sub_if_data *sdata,
+@@ -3176,6 +3176,7 @@ static bool ieee80211_amsdu_aggregate(struct ieee80211_sub_if_data *sdata,
  	u8 max_subframes = sta->sta.max_amsdu_subframes;
  	int max_frags = local->hw.max_tx_fragments;
  	int max_amsdu_len = sta->sta.max_amsdu_len;
@@ -27,15 +27,15 @@ index 8a49a74c0a37..5f546de10d96 100644
  	__be16 len;
  	void *data;
  	bool ret = false;
-@@ -3261,6 +3262,7 @@ static bool ieee80211_amsdu_aggregate(struct ieee80211_sub_if_data *sdata,
- 	if (!head || skb_is_gso(head))
+@@ -3209,6 +3210,7 @@ static bool ieee80211_amsdu_aggregate(struct ieee80211_sub_if_data *sdata,
+ 	if (!head)
  		goto out;
  
 +	orig_truesize = head->truesize;
  	orig_len = head->len;
  
  	if (skb->len + head->len > max_amsdu_len)
-@@ -3318,6 +3320,7 @@ static bool ieee80211_amsdu_aggregate(struct ieee80211_sub_if_data *sdata,
+@@ -3263,6 +3265,7 @@ static bool ieee80211_amsdu_aggregate(struct ieee80211_sub_if_data *sdata,
  	*frag_tail = skb;
  
  out_recalc:
