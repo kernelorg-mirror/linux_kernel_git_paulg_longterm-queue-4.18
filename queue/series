@@ -43,7 +43,6 @@ drm-mediatek-fix-possible-object-reference-leak.patch
 ASoC-Intel-kbl-fix-wrong-number-of-channels.patch
 virtio-blk-limit-number-of-hw-queues-by-nr_cpu_ids.patch
 nvme-fc-correct-csn-initialization-and-increments-on.patch
-platform-x86-pmc_atom-Drop-__initconst-on-dmi-table.patch
 perf-core-Fix-perf_event_disable_inatomic-race.patch
 iommu-amd-Set-exclusion-range-correctly.patch
 genirq-Prevent-use-after-free-and-work-list-corrupti.patch
@@ -53,7 +52,6 @@ USB-cdc-acm-fix-unthrottle-races.patch
 usb-storage-Set-virt_boundary_mask-to-avoid-SG-overf.patch
 intel_th-pci-Add-Comet-Lake-support.patch
 cpufreq-armada-37xx-fix-frequency-calculation-for-op.patch
-soc-sunxi-Fix-missing-dependency-on-REGMAP_MMIO.patch
 scsi-lpfc-change-snprintf-to-scnprintf-for-possible-.patch
 scsi-qla2xxx-Fix-incorrect-region-size-setting-in-op.patch
 scsi-qla2xxx-Fix-device-staying-in-blocked-state.patch
@@ -125,22 +123,16 @@ spi-Micrel-eth-switch-declare-missing-of-table.patch
 spi-ST-ST95HF-NFC-declare-missing-of-table.patch
 drm-sun4i-Unbind-components-before-releasing-DRM-and.patch
 Input-synaptics-rmi4-fix-possible-double-free.patch
-RDMA-hns-Bugfix-for-mapping-user-db.patch
 mm-memory_hotplug.c-drop-memory-device-reference-aft.patch
-powerpc-smp-Fix-NMI-IPI-timeout.patch
-powerpc-smp-Fix-NMI-IPI-xmon-timeout.patch
-net-dsa-mv88e6xxx-fix-few-issues-in-mv88e6390x_port_.patch
 mm-memory.c-fix-modifying-of-page-protection-by-inse.patch
 usb-typec-Fix-unchecked-return-value.patch
 netfilter-nf_tables-use-after-free-in-dynamic-operat.patch
-netfilter-nf_tables-add-missing-release_ops-in-error.patch
 net-fec-manage-ahb-clock-in-runtime-pm.patch
 mlxsw-spectrum_switchdev-Add-MDB-entries-in-prepare-.patch
 mlxsw-core-Do-not-use-WQ_MEM_RECLAIM-for-EMAD-workqu.patch
 mlxsw-core-Do-not-use-WQ_MEM_RECLAIM-for-mlxsw-order.patch
 mlxsw-core-Do-not-use-WQ_MEM_RECLAIM-for-mlxsw-workq.patch
 net-tls-fix-the-IV-leaks.patch
-net-strparser-partially-revert-strparser-Call-skb_un.patch
 NFC-nci-Add-some-bounds-checking-in-nci_hci_cmd_rece.patch
 nfc-nci-Potential-off-by-one-in-pipes-array.patch
 x86-kprobes-Avoid-kretprobe-recursion-bug.patch
@@ -166,7 +158,6 @@ vlan-disable-SIOCSHWTSTAMP-in-container.patch
 vrf-sit-mtu-should-not-be-updated-when-vrf-netdev-is.patch
 tuntap-fix-dividing-by-zero-in-ebpf-queue-selection.patch
 tuntap-synchronize-through-tfiles-array-instead-of-t.patch
-isdn-bas_gigaset-use-usb_fill_int_urb-properly.patch
 tipc-fix-hanging-clients-using-poll-with-EPOLLOUT-fl.patch
 drivers-virt-fsl_hypervisor.c-dereferencing-error-po.patch
 drivers-virt-fsl_hypervisor.c-prevent-integer-overfl.patch
@@ -174,8 +165,6 @@ powerpc-book3s-64-check-for-NULL-pointer-in-pgd_allo.patch
 powerpc-powernv-idle-Restore-IAMR-after-idle.patch
 powerpc-booke64-set-RI-in-default-MSR.patch
 PCI-hv-Fix-a-memory-leak-in-hv_eject_device_work.patch
-PCI-hv-Add-hv_pci_remove_slots-when-we-unload-the-dr.patch
-PCI-hv-Add-pci_destroy_slot-in-pci_devices_present_w.patch
 locking-rwsem-Prevent-decrement-of-reader-count-befo.patch
 x86-speculation-mds-Revert-CPU-buffer-clear-on-doubl.patch
 x86-speculation-mds-Improve-CPU-buffer-clear-documen.patch
@@ -202,7 +191,6 @@ crypto-vmx-fix-copy-paste-error-in-CTR-mode.patch
 crypto-skcipher-don-t-WARN-on-unprocessed-data-after.patch
 crypto-crct10dif-generic-fix-use-via-crypto_shash_di.patch
 crypto-x86-crct10dif-pcl-fix-use-via-crypto_shash_di.patch
-crypto-arm64-gcm-aes-ce-fix-no-NEON-fallback-code.patch
 crypto-gcm-fix-incompatibility-between-gcm-and-gcm_b.patch
 crypto-rockchip-update-IV-buffer-to-contain-the-next.patch
 crypto-arm-aes-neonbs-don-t-access-already-freed-wal.patch
