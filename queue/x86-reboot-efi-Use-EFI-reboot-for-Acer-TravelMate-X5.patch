@@ -1,4 +1,4 @@
-From 0082517fa4bce073e7cf542633439f26538a14cc Mon Sep 17 00:00:00 2001
+From f5af908e1925edee3951b5bb5bdce7b20b8ec289 Mon Sep 17 00:00:00 2001
 From: Jian-Hong Pan <jian-hong@endlessm.com>
 Date: Fri, 12 Apr 2019 16:01:53 +0800
 Subject: [PATCH] x86/reboot, efi: Use EFI reboot for Acer TravelMate X514-51T
@@ -75,10 +75,10 @@ index 725624b6c0c0..8fd3cedd9acc 100644
  	/* Apple */
  	{	/* Handle problems with rebooting on Apple MacBook5 */
 diff --git a/include/linux/efi.h b/include/linux/efi.h
-index 54357a258b35..6ebc2098cfe1 100644
+index 56add823f190..b9e9dc52ca41 100644
 --- a/include/linux/efi.h
 +++ b/include/linux/efi.h
-@@ -1611,7 +1611,12 @@ efi_status_t efi_setup_gop(efi_system_table_t *sys_table_arg,
+@@ -1556,7 +1556,12 @@ efi_status_t efi_setup_gop(efi_system_table_t *sys_table_arg,
  			   struct screen_info *si, efi_guid_t *proto,
  			   unsigned long size);
  
@@ -90,8 +90,8 @@ index 54357a258b35..6ebc2098cfe1 100644
 +#endif
 +
  extern void efi_call_virt_check_flags(unsigned long flags, const char *call);
- extern unsigned long efi_call_virt_save_flags(void);
  
+ enum efi_secureboot_mode {
 -- 
 2.7.4
 
