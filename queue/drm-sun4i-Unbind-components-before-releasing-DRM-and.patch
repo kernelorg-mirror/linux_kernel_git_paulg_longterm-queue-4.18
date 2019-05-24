@@ -1,4 +1,4 @@
-From e02bc29b2cfa7806830d6da8b2322cddd67e8dfe Mon Sep 17 00:00:00 2001
+From f60f1d90e4440207a59e031be529d744fcabfd28 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Date: Wed, 24 Apr 2019 11:04:13 +0200
 Subject: [PATCH] drm/sun4i: Unbind components before releasing DRM and memory
@@ -18,20 +18,20 @@ Reviewed-by: Chen-Yu Tsai <wens@csie.org>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190424090413.6918-1-paul.kocialkowski@bootlin.com
 
 diff --git a/drivers/gpu/drm/sun4i/sun4i_drv.c b/drivers/gpu/drm/sun4i/sun4i_drv.c
-index 843b86661833..29258b404e54 100644
+index 34ebb6b6c604..6029f1fe9af1 100644
 --- a/drivers/gpu/drm/sun4i/sun4i_drv.c
 +++ b/drivers/gpu/drm/sun4i/sun4i_drv.c
-@@ -149,10 +149,11 @@ static void sun4i_drv_unbind(struct device *dev)
+@@ -157,10 +157,11 @@ static void sun4i_drv_unbind(struct device *dev)
  	drm_kms_helper_poll_fini(drm);
- 	drm_atomic_helper_shutdown(drm);
+ 	sun4i_framebuffer_free(drm);
  	drm_mode_config_cleanup(drm);
 -	of_reserved_mem_device_release(dev);
--	drm_dev_put(drm);
+-	drm_dev_unref(drm);
  
  	component_unbind_all(dev, NULL);
 +	of_reserved_mem_device_release(dev);
 +
-+	drm_dev_put(drm);
++	drm_dev_unref(drm);
  }
  
  static const struct component_master_ops sun4i_drv_master_ops = {
