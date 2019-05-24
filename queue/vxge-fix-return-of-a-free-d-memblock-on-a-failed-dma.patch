@@ -1,4 +1,4 @@
-From 0a2c34f18c94b596562bf3d019fceab998b8b584 Mon Sep 17 00:00:00 2001
+From 3f45550ddf2409bd8122eb8b35d78979f648568f Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Fri, 12 Apr 2019 14:45:12 +0100
 Subject: [PATCH] vxge: fix return of a free'd memblock on a failed dma mapping
@@ -15,13 +15,13 @@ Signed-off-by: Colin Ian King <colin.king@canonical.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/neterion/vxge/vxge-config.c b/drivers/net/ethernet/neterion/vxge/vxge-config.c
-index 7cde387e5ec6..51cd57ab3d95 100644
+index e2b54dd326cc..a0de486ebc59 100644
 --- a/drivers/net/ethernet/neterion/vxge/vxge-config.c
 +++ b/drivers/net/ethernet/neterion/vxge/vxge-config.c
-@@ -2366,6 +2366,7 @@ static void *__vxge_hw_blockpool_malloc(struct __vxge_hw_device *devh, u32 size,
- 				dma_object->addr))) {
+@@ -2381,6 +2381,7 @@ static void *__vxge_hw_blockpool_malloc(struct __vxge_hw_device *devh, u32 size,
  			vxge_os_dma_free(devh->pdev, memblock,
  				&dma_object->acc_handle);
+ 			status = VXGE_HW_ERR_OUT_OF_MEMORY;
 +			memblock = NULL;
  			goto exit;
  		}
