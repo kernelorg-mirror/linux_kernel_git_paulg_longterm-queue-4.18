@@ -1,4 +1,4 @@
-From 6b4f4bc9cb22875f97023984a625386f0c7cc1c0 Mon Sep 17 00:00:00 2001
+From 7c15ff8a392d4790e50dbb4d000bc0f5c2874833 Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Thu, 28 Feb 2019 11:58:08 +0000
 Subject: [PATCH] locking/futex: Allow low-level atomic operations to return
@@ -32,10 +32,10 @@ Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
 
 diff --git a/kernel/futex.c b/kernel/futex.c
-index 9e40cf7be606..6262f1534ac9 100644
+index f9209c8b0416..28f655d1e0f3 100644
 --- a/kernel/futex.c
 +++ b/kernel/futex.c
-@@ -1311,13 +1311,15 @@ static int lookup_pi_state(u32 __user *uaddr, u32 uval,
+@@ -1306,13 +1306,15 @@ static int lookup_pi_state(u32 __user *uaddr, u32 uval,
  
  static int lock_pi_update_atomic(u32 __user *uaddr, u32 uval, u32 newval)
  {
@@ -53,7 +53,7 @@ index 9e40cf7be606..6262f1534ac9 100644
  
  	/* If user space value changed, let the caller retry */
  	return curval != uval ? -EAGAIN : 0;
-@@ -1502,10 +1504,8 @@ static int wake_futex_pi(u32 __user *uaddr, u32 uval, struct futex_pi_state *pi_
+@@ -1498,10 +1500,8 @@ static int wake_futex_pi(u32 __user *uaddr, u32 uval, struct futex_pi_state *pi_
  	if (unlikely(should_fail_futex(true)))
  		ret = -EFAULT;
  
@@ -66,7 +66,7 @@ index 9e40cf7be606..6262f1534ac9 100644
  		/*
  		 * If a unconditional UNLOCK_PI operation (user space did not
  		 * try the TID->0 transition) raced with a waiter setting the
-@@ -1700,32 +1700,32 @@ retry_private:
+@@ -1696,32 +1696,32 @@ futex_wake_op(u32 __user *uaddr1, unsigned int flags, u32 __user *uaddr2,
  	double_lock_hb(hb1, hb2);
  	op_ret = futex_atomic_op_inuser(op, uaddr2);
  	if (unlikely(op_ret < 0)) {
@@ -114,7 +114,7 @@ index 9e40cf7be606..6262f1534ac9 100644
  		goto retry;
  	}
  
-@@ -2350,7 +2350,7 @@ static int fixup_pi_state_owner(u32 __user *uaddr, struct futex_q *q,
+@@ -2346,7 +2346,7 @@ static int fixup_pi_state_owner(u32 __user *uaddr, struct futex_q *q,
  	u32 uval, uninitialized_var(curval), newval;
  	struct task_struct *oldowner, *newowner;
  	u32 newtid;
@@ -123,7 +123,7 @@ index 9e40cf7be606..6262f1534ac9 100644
  
  	lockdep_assert_held(q->lock_ptr);
  
-@@ -2421,14 +2421,17 @@ retry:
+@@ -2417,14 +2417,17 @@ static int fixup_pi_state_owner(u32 __user *uaddr, struct futex_q *q,
  	if (!pi_state->owner)
  		newtid |= FUTEX_OWNER_DIED;
  
@@ -145,7 +145,7 @@ index 9e40cf7be606..6262f1534ac9 100644
  		if (curval == uval)
  			break;
  		uval = curval;
-@@ -2456,23 +2459,37 @@ retry:
+@@ -2452,23 +2455,37 @@ static int fixup_pi_state_owner(u32 __user *uaddr, struct futex_q *q,
  	return 0;
  
  	/*
@@ -192,7 +192,7 @@ index 9e40cf7be606..6262f1534ac9 100644
  
  	spin_lock(q->lock_ptr);
  	raw_spin_lock_irq(&pi_state->pi_mutex.wait_lock);
-@@ -3041,10 +3058,8 @@ retry:
+@@ -3037,10 +3054,8 @@ static int futex_unlock_pi(u32 __user *uaddr, unsigned int flags)
  		 * A unconditional UNLOCK_PI op raced against a waiter
  		 * setting the FUTEX_WAITERS bit. Try again.
  		 */
@@ -205,7 +205,7 @@ index 9e40cf7be606..6262f1534ac9 100644
  		/*
  		 * wake_futex_pi has detected invalid state. Tell user
  		 * space.
-@@ -3059,9 +3074,19 @@ retry:
+@@ -3055,9 +3070,19 @@ static int futex_unlock_pi(u32 __user *uaddr, unsigned int flags)
  	 * preserve the WAITERS bit not the OWNER_DIED one. We are the
  	 * owner.
  	 */
@@ -227,7 +227,7 @@ index 9e40cf7be606..6262f1534ac9 100644
  	}
  
  	/*
-@@ -3075,6 +3100,11 @@ out_putkey:
+@@ -3071,6 +3096,11 @@ static int futex_unlock_pi(u32 __user *uaddr, unsigned int flags)
  	put_futex_key(&key);
  	return ret;
  
@@ -239,15 +239,15 @@ index 9e40cf7be606..6262f1534ac9 100644
  pi_faulted:
  	put_futex_key(&key);
  
-@@ -3435,6 +3465,7 @@ err_unlock:
- static int handle_futex_death(u32 __user *uaddr, struct task_struct *curr, int pi)
+@@ -3431,6 +3461,7 @@ SYSCALL_DEFINE3(get_robust_list, int, pid,
+ int handle_futex_death(u32 __user *uaddr, struct task_struct *curr, int pi)
  {
  	u32 uval, uninitialized_var(nval), mval;
 +	int err;
  
  	/* Futex address must be 32bit aligned */
  	if ((((unsigned long)uaddr) % sizeof(*uaddr)) != 0)
-@@ -3444,42 +3475,57 @@ retry:
+@@ -3440,42 +3471,57 @@ int handle_futex_death(u32 __user *uaddr, struct task_struct *curr, int pi)
  	if (get_user(uval, uaddr))
  		return -1;
  
