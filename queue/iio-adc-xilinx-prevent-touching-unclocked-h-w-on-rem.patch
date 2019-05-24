@@ -1,4 +1,4 @@
-From 2e4b88f73966adead360e47621df0183586fac32 Mon Sep 17 00:00:00 2001
+From 152eff1340285c212068f0955403ceba4b5b2178 Mon Sep 17 00:00:00 2001
 From: Sven Van Asbroeck <thesven73@gmail.com>
 Date: Sun, 10 Mar 2019 14:58:26 -0400
 Subject: [PATCH] iio: adc: xilinx: prevent touching unclocked h/w on remove
@@ -17,13 +17,13 @@ Signed-off-by: Sven Van Asbroeck <TheSven73@gmail.com>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
 
 diff --git a/drivers/iio/adc/xilinx-xadc-core.c b/drivers/iio/adc/xilinx-xadc-core.c
-index 5a1b63f9d041..6401ca7a9a20 100644
+index a24c4d9b20fe..68c61b2c3fe2 100644
 --- a/drivers/iio/adc/xilinx-xadc-core.c
 +++ b/drivers/iio/adc/xilinx-xadc-core.c
-@@ -1322,8 +1322,8 @@ static int xadc_remove(struct platform_device *pdev)
+@@ -1300,8 +1300,8 @@ static int xadc_remove(struct platform_device *pdev)
  		iio_triggered_buffer_cleanup(indio_dev);
  	}
- 	free_irq(xadc->irq, indio_dev);
+ 	free_irq(irq, indio_dev);
 -	clk_disable_unprepare(xadc->clk);
  	cancel_delayed_work_sync(&xadc->zynq_unmask_work);
 +	clk_disable_unprepare(xadc->clk);
