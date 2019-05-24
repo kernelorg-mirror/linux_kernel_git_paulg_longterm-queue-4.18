@@ -1,4 +1,4 @@
-From e7f7b6f38a44697428f5a2e7c606de028df2b0e3 Mon Sep 17 00:00:00 2001
+From 5a64da412d488b27bda104957fa10a14a9084314 Mon Sep 17 00:00:00 2001
 From: Silvio Cesare <silvio.cesare@gmail.com>
 Date: Thu, 21 Mar 2019 09:44:32 -0700
 Subject: [PATCH] scsi: lpfc: change snprintf to scnprintf for possible
@@ -37,9 +37,12 @@ Cc: Kees Cook <keescook@chromium.org>
 Cc: Will Deacon <will.deacon@arm.com>
 Cc: Greg KH <greg@kroah.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[PG: use 4.19.x backport version here for v4.18.40]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/lpfc/lpfc_attr.c b/drivers/scsi/lpfc/lpfc_attr.c
-index 0612da04181b..786413cbb907 100644
+index de64cbb0e3d5..d9247d3292dd 100644
 --- a/drivers/scsi/lpfc/lpfc_attr.c
 +++ b/drivers/scsi/lpfc/lpfc_attr.c
 @@ -114,7 +114,7 @@ static ssize_t
@@ -63,7 +66,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  static ssize_t
-@@ -564,14 +564,15 @@ lpfc_bg_info_show(struct device *dev, struct device_attribute *attr,
+@@ -435,14 +435,15 @@ lpfc_bg_info_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -84,7 +87,7 @@ index 0612da04181b..786413cbb907 100644
  					"BlockGuard Disabled\n");
  }
  
-@@ -583,7 +584,7 @@ lpfc_bg_guard_err_show(struct device *dev, struct device_attribute *attr,
+@@ -454,7 +455,7 @@ lpfc_bg_guard_err_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -93,7 +96,7 @@ index 0612da04181b..786413cbb907 100644
  			(unsigned long long)phba->bg_guard_err_cnt);
  }
  
-@@ -595,7 +596,7 @@ lpfc_bg_apptag_err_show(struct device *dev, struct device_attribute *attr,
+@@ -466,7 +467,7 @@ lpfc_bg_apptag_err_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -102,7 +105,7 @@ index 0612da04181b..786413cbb907 100644
  			(unsigned long long)phba->bg_apptag_err_cnt);
  }
  
-@@ -607,7 +608,7 @@ lpfc_bg_reftag_err_show(struct device *dev, struct device_attribute *attr,
+@@ -478,7 +479,7 @@ lpfc_bg_reftag_err_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -111,7 +114,7 @@ index 0612da04181b..786413cbb907 100644
  			(unsigned long long)phba->bg_reftag_err_cnt);
  }
  
-@@ -625,7 +626,7 @@ lpfc_info_show(struct device *dev, struct device_attribute *attr,
+@@ -496,7 +497,7 @@ lpfc_info_show(struct device *dev, struct device_attribute *attr,
  {
  	struct Scsi_Host *host = class_to_shost(dev);
  
@@ -120,7 +123,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -644,7 +645,7 @@ lpfc_serialnum_show(struct device *dev, struct device_attribute *attr,
+@@ -515,7 +516,7 @@ lpfc_serialnum_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -129,7 +132,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -666,7 +667,7 @@ lpfc_temp_sensor_show(struct device *dev, struct device_attribute *attr,
+@@ -537,7 +538,7 @@ lpfc_temp_sensor_show(struct device *dev, struct device_attribute *attr,
  	struct Scsi_Host *shost = class_to_shost(dev);
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
@@ -138,7 +141,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -685,7 +686,7 @@ lpfc_modeldesc_show(struct device *dev, struct device_attribute *attr,
+@@ -556,7 +557,7 @@ lpfc_modeldesc_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -147,7 +150,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -704,7 +705,7 @@ lpfc_modelname_show(struct device *dev, struct device_attribute *attr,
+@@ -575,7 +576,7 @@ lpfc_modelname_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -156,7 +159,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -723,7 +724,7 @@ lpfc_programtype_show(struct device *dev, struct device_attribute *attr,
+@@ -594,7 +595,7 @@ lpfc_programtype_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -165,7 +168,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -741,7 +742,7 @@ lpfc_mlomgmt_show(struct device *dev, struct device_attribute *attr, char *buf)
+@@ -612,7 +613,7 @@ lpfc_mlomgmt_show(struct device *dev, struct device_attribute *attr, char *buf)
  	struct lpfc_vport *vport = (struct lpfc_vport *)shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -174,7 +177,7 @@ index 0612da04181b..786413cbb907 100644
  		(phba->sli.sli_flag & LPFC_MENLO_MAINT));
  }
  
-@@ -761,7 +762,7 @@ lpfc_vportnum_show(struct device *dev, struct device_attribute *attr,
+@@ -632,7 +633,7 @@ lpfc_vportnum_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -183,7 +186,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -789,10 +790,10 @@ lpfc_fwrev_show(struct device *dev, struct device_attribute *attr,
+@@ -660,10 +661,10 @@ lpfc_fwrev_show(struct device *dev, struct device_attribute *attr,
  	sli_family = phba->sli4_hba.pc_sli4_params.sli_family;
  
  	if (phba->sli_rev < LPFC_SLI_REV4)
@@ -196,7 +199,7 @@ index 0612da04181b..786413cbb907 100644
  			       fwrev, phba->sli_rev, if_type, sli_family);
  
  	return len;
-@@ -816,7 +817,7 @@ lpfc_hdw_show(struct device *dev, struct device_attribute *attr, char *buf)
+@@ -687,7 +688,7 @@ lpfc_hdw_show(struct device *dev, struct device_attribute *attr, char *buf)
  	lpfc_vpd_t *vp = &phba->vpd;
  
  	lpfc_jedec_to_ascii(vp->rev.biuRev, hdw);
@@ -205,7 +208,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -837,10 +838,11 @@ lpfc_option_rom_version_show(struct device *dev, struct device_attribute *attr,
+@@ -708,10 +709,11 @@ lpfc_option_rom_version_show(struct device *dev, struct device_attribute *attr,
  	char fwrev[FW_REV_STR_SIZE];
  
  	if (phba->sli_rev < LPFC_SLI_REV4)
@@ -219,7 +222,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -871,20 +873,20 @@ lpfc_link_state_show(struct device *dev, struct device_attribute *attr,
+@@ -742,20 +744,20 @@ lpfc_link_state_show(struct device *dev, struct device_attribute *attr,
  	case LPFC_LINK_DOWN:
  	case LPFC_HBA_ERROR:
  		if (phba->hba_flag & LINK_DISABLED)
@@ -244,7 +247,7 @@ index 0612da04181b..786413cbb907 100644
  					"Configuring Link\n");
  			break;
  		case LPFC_FDISC:
-@@ -894,38 +896,40 @@ lpfc_link_state_show(struct device *dev, struct device_attribute *attr,
+@@ -765,38 +767,40 @@ lpfc_link_state_show(struct device *dev, struct device_attribute *attr,
  		case LPFC_NS_QRY:
  		case LPFC_BUILD_DISC_LIST:
  		case LPFC_DISC_AUTH:
@@ -294,40 +297,7 @@ index 0612da04181b..786413cbb907 100644
  						"   Point-2-Point\n");
  		}
  	}
-@@ -937,28 +941,28 @@ lpfc_link_state_show(struct device *dev, struct device_attribute *attr,
- 		struct lpfc_trunk_link link = phba->trunk_link;
- 
- 		if (bf_get(lpfc_conf_trunk_port0, &phba->sli4_hba))
--			len += snprintf(buf + len, PAGE_SIZE - len,
-+			len += scnprintf(buf + len, PAGE_SIZE - len,
- 				"Trunk port 0: Link %s %s\n",
- 				(link.link0.state == LPFC_LINK_UP) ?
- 				 "Up" : "Down. ",
- 				trunk_errmsg[link.link0.fault]);
- 
- 		if (bf_get(lpfc_conf_trunk_port1, &phba->sli4_hba))
--			len += snprintf(buf + len, PAGE_SIZE - len,
-+			len += scnprintf(buf + len, PAGE_SIZE - len,
- 				"Trunk port 1: Link %s %s\n",
- 				(link.link1.state == LPFC_LINK_UP) ?
- 				 "Up" : "Down. ",
- 				trunk_errmsg[link.link1.fault]);
- 
- 		if (bf_get(lpfc_conf_trunk_port2, &phba->sli4_hba))
--			len += snprintf(buf + len, PAGE_SIZE - len,
-+			len += scnprintf(buf + len, PAGE_SIZE - len,
- 				"Trunk port 2: Link %s %s\n",
- 				(link.link2.state == LPFC_LINK_UP) ?
- 				 "Up" : "Down. ",
- 				trunk_errmsg[link.link2.fault]);
- 
- 		if (bf_get(lpfc_conf_trunk_port3, &phba->sli4_hba))
--			len += snprintf(buf + len, PAGE_SIZE - len,
-+			len += scnprintf(buf + len, PAGE_SIZE - len,
- 				"Trunk port 3: Link %s %s\n",
- 				(link.link3.state == LPFC_LINK_UP) ?
- 				 "Up" : "Down. ",
-@@ -986,15 +990,15 @@ lpfc_sli4_protocol_show(struct device *dev, struct device_attribute *attr,
+@@ -821,15 +825,15 @@ lpfc_sli4_protocol_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_hba *phba = vport->phba;
  
  	if (phba->sli_rev < LPFC_SLI_REV4)
@@ -347,7 +317,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -1014,7 +1018,7 @@ lpfc_oas_supported_show(struct device *dev, struct device_attribute *attr,
+@@ -849,7 +853,7 @@ lpfc_oas_supported_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *)shost->hostdata;
  	struct lpfc_hba *phba = vport->phba;
  
@@ -356,7 +326,7 @@ index 0612da04181b..786413cbb907 100644
  			phba->sli4_hba.pc_sli4_params.oas_supported);
  }
  
-@@ -1072,7 +1076,7 @@ lpfc_num_discovered_ports_show(struct device *dev,
+@@ -907,7 +911,7 @@ lpfc_num_discovered_ports_show(struct device *dev,
  	struct Scsi_Host  *shost = class_to_shost(dev);
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  
@@ -365,7 +335,7 @@ index 0612da04181b..786413cbb907 100644
  			vport->fc_map_cnt + vport->fc_unmap_cnt);
  }
  
-@@ -1605,7 +1609,7 @@ lpfc_nport_evt_cnt_show(struct device *dev, struct device_attribute *attr,
+@@ -1345,7 +1349,7 @@ lpfc_nport_evt_cnt_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -373,8 +343,8 @@ index 0612da04181b..786413cbb907 100644
 +	return scnprintf(buf, PAGE_SIZE, "%d\n", phba->nport_event_cnt);
  }
  
- int
-@@ -1694,7 +1698,7 @@ lpfc_board_mode_show(struct device *dev, struct device_attribute *attr,
+ /**
+@@ -1374,7 +1378,7 @@ lpfc_board_mode_show(struct device *dev, struct device_attribute *attr,
  	else
  		state = "online";
  
@@ -383,7 +353,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -1920,8 +1924,8 @@ lpfc_max_rpi_show(struct device *dev, struct device_attribute *attr,
+@@ -1587,8 +1591,8 @@ lpfc_max_rpi_show(struct device *dev, struct device_attribute *attr,
  	uint32_t cnt;
  
  	if (lpfc_get_hba_info(phba, NULL, NULL, &cnt, NULL, NULL, NULL))
@@ -394,7 +364,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -1948,8 +1952,8 @@ lpfc_used_rpi_show(struct device *dev, struct device_attribute *attr,
+@@ -1615,8 +1619,8 @@ lpfc_used_rpi_show(struct device *dev, struct device_attribute *attr,
  	uint32_t cnt, acnt;
  
  	if (lpfc_get_hba_info(phba, NULL, NULL, &cnt, &acnt, NULL, NULL))
@@ -405,7 +375,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -1976,8 +1980,8 @@ lpfc_max_xri_show(struct device *dev, struct device_attribute *attr,
+@@ -1643,8 +1647,8 @@ lpfc_max_xri_show(struct device *dev, struct device_attribute *attr,
  	uint32_t cnt;
  
  	if (lpfc_get_hba_info(phba, &cnt, NULL, NULL, NULL, NULL, NULL))
@@ -416,7 +386,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -2004,8 +2008,8 @@ lpfc_used_xri_show(struct device *dev, struct device_attribute *attr,
+@@ -1671,8 +1675,8 @@ lpfc_used_xri_show(struct device *dev, struct device_attribute *attr,
  	uint32_t cnt, acnt;
  
  	if (lpfc_get_hba_info(phba, &cnt, &acnt, NULL, NULL, NULL, NULL))
@@ -427,7 +397,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -2032,8 +2036,8 @@ lpfc_max_vpi_show(struct device *dev, struct device_attribute *attr,
+@@ -1699,8 +1703,8 @@ lpfc_max_vpi_show(struct device *dev, struct device_attribute *attr,
  	uint32_t cnt;
  
  	if (lpfc_get_hba_info(phba, NULL, NULL, NULL, NULL, &cnt, NULL))
@@ -438,7 +408,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -2060,8 +2064,8 @@ lpfc_used_vpi_show(struct device *dev, struct device_attribute *attr,
+@@ -1727,8 +1731,8 @@ lpfc_used_vpi_show(struct device *dev, struct device_attribute *attr,
  	uint32_t cnt, acnt;
  
  	if (lpfc_get_hba_info(phba, NULL, NULL, NULL, NULL, &cnt, &acnt))
@@ -449,7 +419,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -2086,10 +2090,10 @@ lpfc_npiv_info_show(struct device *dev, struct device_attribute *attr,
+@@ -1753,10 +1757,10 @@ lpfc_npiv_info_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_hba   *phba = vport->phba;
  
  	if (!(phba->max_vpi))
@@ -463,7 +433,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -2111,7 +2115,7 @@ lpfc_poll_show(struct device *dev, struct device_attribute *attr,
+@@ -1778,7 +1782,7 @@ lpfc_poll_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -472,7 +442,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -2215,7 +2219,7 @@ lpfc_fips_level_show(struct device *dev,  struct device_attribute *attr,
+@@ -1882,7 +1886,7 @@ lpfc_fips_level_show(struct device *dev,  struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -481,7 +451,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -2234,7 +2238,7 @@ lpfc_fips_rev_show(struct device *dev,  struct device_attribute *attr,
+@@ -1901,7 +1905,7 @@ lpfc_fips_rev_show(struct device *dev,  struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -490,7 +460,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -2253,7 +2257,7 @@ lpfc_dss_show(struct device *dev, struct device_attribute *attr,
+@@ -1920,7 +1924,7 @@ lpfc_dss_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -499,7 +469,7 @@ index 0612da04181b..786413cbb907 100644
  			(phba->cfg_enable_dss) ? "Enabled" : "Disabled",
  			(phba->sli3_options & LPFC_SLI3_DSS_ENABLED) ?
  				"" : "Not ");
-@@ -2282,7 +2286,7 @@ lpfc_sriov_hw_max_virtfn_show(struct device *dev,
+@@ -1949,7 +1953,7 @@ lpfc_sriov_hw_max_virtfn_show(struct device *dev,
  	uint16_t max_nr_virtfn;
  
  	max_nr_virtfn = lpfc_sli_sriov_nr_virtfn_get(phba);
@@ -508,7 +478,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  static inline bool lpfc_rangecheck(uint val, uint min, uint max)
-@@ -2342,7 +2346,7 @@ lpfc_##attr##_show(struct device *dev, struct device_attribute *attr, \
+@@ -2009,7 +2013,7 @@ lpfc_##attr##_show(struct device *dev, struct device_attribute *attr, \
  	struct Scsi_Host  *shost = class_to_shost(dev);\
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;\
  	struct lpfc_hba   *phba = vport->phba;\
@@ -517,7 +487,7 @@ index 0612da04181b..786413cbb907 100644
  			phba->cfg_##attr);\
  }
  
-@@ -2370,7 +2374,7 @@ lpfc_##attr##_show(struct device *dev, struct device_attribute *attr, \
+@@ -2037,7 +2041,7 @@ lpfc_##attr##_show(struct device *dev, struct device_attribute *attr, \
  	struct lpfc_hba   *phba = vport->phba;\
  	uint val = 0;\
  	val = phba->cfg_##attr;\
@@ -526,7 +496,7 @@ index 0612da04181b..786413cbb907 100644
  			phba->cfg_##attr);\
  }
  
-@@ -2506,7 +2510,7 @@ lpfc_##attr##_show(struct device *dev, struct device_attribute *attr, \
+@@ -2173,7 +2177,7 @@ lpfc_##attr##_show(struct device *dev, struct device_attribute *attr, \
  { \
  	struct Scsi_Host  *shost = class_to_shost(dev);\
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;\
@@ -535,7 +505,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -2531,7 +2535,7 @@ lpfc_##attr##_show(struct device *dev, struct device_attribute *attr, \
+@@ -2198,7 +2202,7 @@ lpfc_##attr##_show(struct device *dev, struct device_attribute *attr, \
  { \
  	struct Scsi_Host  *shost = class_to_shost(dev);\
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;\
@@ -544,7 +514,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -2803,7 +2807,7 @@ lpfc_soft_wwpn_show(struct device *dev, struct device_attribute *attr,
+@@ -2469,7 +2473,7 @@ lpfc_soft_wwpn_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  	struct lpfc_hba   *phba = vport->phba;
  
@@ -553,7 +523,7 @@ index 0612da04181b..786413cbb907 100644
  			(unsigned long long)phba->cfg_soft_wwpn);
  }
  
-@@ -2900,7 +2904,7 @@ lpfc_soft_wwnn_show(struct device *dev, struct device_attribute *attr,
+@@ -2566,7 +2570,7 @@ lpfc_soft_wwnn_show(struct device *dev, struct device_attribute *attr,
  {
  	struct Scsi_Host *shost = class_to_shost(dev);
  	struct lpfc_hba *phba = ((struct lpfc_vport *)shost->hostdata)->phba;
@@ -562,7 +532,7 @@ index 0612da04181b..786413cbb907 100644
  			(unsigned long long)phba->cfg_soft_wwnn);
  }
  
-@@ -2966,7 +2970,7 @@ lpfc_oas_tgt_show(struct device *dev, struct device_attribute *attr,
+@@ -2632,7 +2636,7 @@ lpfc_oas_tgt_show(struct device *dev, struct device_attribute *attr,
  	struct Scsi_Host *shost = class_to_shost(dev);
  	struct lpfc_hba *phba = ((struct lpfc_vport *)shost->hostdata)->phba;
  
@@ -571,7 +541,7 @@ index 0612da04181b..786413cbb907 100644
  			wwn_to_u64(phba->cfg_oas_tgt_wwpn));
  }
  
-@@ -3034,7 +3038,7 @@ lpfc_oas_priority_show(struct device *dev, struct device_attribute *attr,
+@@ -2700,7 +2704,7 @@ lpfc_oas_priority_show(struct device *dev, struct device_attribute *attr,
  	struct Scsi_Host *shost = class_to_shost(dev);
  	struct lpfc_hba *phba = ((struct lpfc_vport *)shost->hostdata)->phba;
  
@@ -580,7 +550,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -3097,7 +3101,7 @@ lpfc_oas_vpt_show(struct device *dev, struct device_attribute *attr,
+@@ -2763,7 +2767,7 @@ lpfc_oas_vpt_show(struct device *dev, struct device_attribute *attr,
  	struct Scsi_Host *shost = class_to_shost(dev);
  	struct lpfc_hba *phba = ((struct lpfc_vport *)shost->hostdata)->phba;
  
@@ -589,7 +559,7 @@ index 0612da04181b..786413cbb907 100644
  			wwn_to_u64(phba->cfg_oas_vpt_wwpn));
  }
  
-@@ -3168,7 +3172,7 @@ lpfc_oas_lun_state_show(struct device *dev, struct device_attribute *attr,
+@@ -2834,7 +2838,7 @@ lpfc_oas_lun_state_show(struct device *dev, struct device_attribute *attr,
  	struct Scsi_Host *shost = class_to_shost(dev);
  	struct lpfc_hba *phba = ((struct lpfc_vport *)shost->hostdata)->phba;
  
@@ -598,7 +568,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -3232,7 +3236,7 @@ lpfc_oas_lun_status_show(struct device *dev, struct device_attribute *attr,
+@@ -2898,7 +2902,7 @@ lpfc_oas_lun_status_show(struct device *dev, struct device_attribute *attr,
  	if (!(phba->cfg_oas_flags & OAS_LUN_VALID))
  		return -EFAULT;
  
@@ -607,7 +577,7 @@ index 0612da04181b..786413cbb907 100644
  }
  static DEVICE_ATTR(lpfc_xlane_lun_status, S_IRUGO,
  		   lpfc_oas_lun_status_show, NULL);
-@@ -3384,7 +3388,7 @@ lpfc_oas_lun_show(struct device *dev, struct device_attribute *attr,
+@@ -3050,7 +3054,7 @@ lpfc_oas_lun_show(struct device *dev, struct device_attribute *attr,
  	if (oas_lun != NOT_OAS_ENABLED_LUN)
  		phba->cfg_oas_flags |= OAS_LUN_VALID;
  
@@ -616,7 +586,7 @@ index 0612da04181b..786413cbb907 100644
  
  	return len;
  }
-@@ -3518,7 +3522,7 @@ lpfc_iocb_hw_show(struct device *dev, struct device_attribute *attr, char *buf)
+@@ -3184,7 +3188,7 @@ lpfc_iocb_hw_show(struct device *dev, struct device_attribute *attr, char *buf)
  	struct Scsi_Host  *shost = class_to_shost(dev);
  	struct lpfc_hba   *phba = ((struct lpfc_vport *) shost->hostdata)->phba;
  
@@ -625,7 +595,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  static DEVICE_ATTR(iocb_hw, S_IRUGO,
-@@ -3530,7 +3534,7 @@ lpfc_txq_hw_show(struct device *dev, struct device_attribute *attr, char *buf)
+@@ -3196,7 +3200,7 @@ lpfc_txq_hw_show(struct device *dev, struct device_attribute *attr, char *buf)
  	struct lpfc_hba   *phba = ((struct lpfc_vport *) shost->hostdata)->phba;
  	struct lpfc_sli_ring *pring = lpfc_phba_elsring(phba);
  
@@ -634,7 +604,7 @@ index 0612da04181b..786413cbb907 100644
  			pring ? pring->txq_max : 0);
  }
  
-@@ -3544,7 +3548,7 @@ lpfc_txcmplq_hw_show(struct device *dev, struct device_attribute *attr,
+@@ -3210,7 +3214,7 @@ lpfc_txcmplq_hw_show(struct device *dev, struct device_attribute *attr,
  	struct lpfc_hba   *phba = ((struct lpfc_vport *) shost->hostdata)->phba;
  	struct lpfc_sli_ring *pring = lpfc_phba_elsring(phba);
  
@@ -643,7 +613,7 @@ index 0612da04181b..786413cbb907 100644
  			pring ? pring->txcmplq_max : 0);
  }
  
-@@ -3580,7 +3584,7 @@ lpfc_nodev_tmo_show(struct device *dev, struct device_attribute *attr,
+@@ -3246,7 +3250,7 @@ lpfc_nodev_tmo_show(struct device *dev, struct device_attribute *attr,
  	struct Scsi_Host  *shost = class_to_shost(dev);
  	struct lpfc_vport *vport = (struct lpfc_vport *) shost->hostdata;
  
@@ -652,7 +622,7 @@ index 0612da04181b..786413cbb907 100644
  }
  
  /**
-@@ -5188,12 +5192,12 @@ lpfc_fcp_cpu_map_show(struct device *dev, struct device_attribute *attr,
+@@ -4748,19 +4752,19 @@ lpfc_fcp_cpu_map_show(struct device *dev, struct device_attribute *attr,
  
  	switch (phba->cfg_fcp_cpu_map) {
  	case 0:
@@ -665,73 +635,43 @@ index 0612da04181b..786413cbb907 100644
 -		len += snprintf(buf + len, PAGE_SIZE-len,
 +		len += scnprintf(buf + len, PAGE_SIZE-len,
  				"fcp_cpu_map: HBA centric mapping (%d): "
- 				"%d of %d CPUs online from %d possible CPUs\n",
- 				phba->cfg_fcp_cpu_map, num_online_cpus(),
-@@ -5207,12 +5211,12 @@ lpfc_fcp_cpu_map_show(struct device *dev, struct device_attribute *attr,
- 		cpup = &phba->sli4_hba.cpu_map[phba->sli4_hba.curr_disp_cpu];
+ 				"%d online CPUs\n",
+ 				phba->cfg_fcp_cpu_map,
+ 				phba->sli4_hba.num_online_cpu);
+ 		break;
+ 	case 2:
+-		len += snprintf(buf + len, PAGE_SIZE-len,
++		len += scnprintf(buf + len, PAGE_SIZE-len,
+ 				"fcp_cpu_map: Driver centric mapping (%d): "
+ 				"%d online CPUs\n",
+ 				phba->cfg_fcp_cpu_map,
+@@ -4773,14 +4777,14 @@ lpfc_fcp_cpu_map_show(struct device *dev, struct device_attribute *attr,
  
- 		if (!cpu_present(phba->sli4_hba.curr_disp_cpu))
--			len += snprintf(buf + len, PAGE_SIZE - len,
-+			len += scnprintf(buf + len, PAGE_SIZE - len,
- 					"CPU %02d not present\n",
- 					phba->sli4_hba.curr_disp_cpu);
- 		else if (cpup->irq == LPFC_VECTOR_MAP_EMPTY) {
- 			if (cpup->hdwq == LPFC_VECTOR_MAP_EMPTY)
--				len += snprintf(
-+				len += scnprintf(
- 					buf + len, PAGE_SIZE - len,
- 					"CPU %02d hdwq None "
- 					"physid %d coreid %d ht %d\n",
-@@ -5220,7 +5224,7 @@ lpfc_fcp_cpu_map_show(struct device *dev, struct device_attribute *attr,
- 					cpup->phys_id,
- 					cpup->core_id, cpup->hyper);
- 			else
--				len += snprintf(
-+				len += scnprintf(
- 					buf + len, PAGE_SIZE - len,
- 					"CPU %02d EQ %04d hdwq %04d "
- 					"physid %d coreid %d ht %d\n",
-@@ -5229,7 +5233,7 @@ lpfc_fcp_cpu_map_show(struct device *dev, struct device_attribute *attr,
- 					cpup->core_id, cpup->hyper);
- 		} else {
- 			if (cpup->hdwq == LPFC_VECTOR_MAP_EMPTY)
--				len += snprintf(
-+				len += scnprintf(
- 					buf + len, PAGE_SIZE - len,
- 					"CPU %02d hdwq None "
- 					"physid %d coreid %d ht %d IRQ %d\n",
-@@ -5237,7 +5241,7 @@ lpfc_fcp_cpu_map_show(struct device *dev, struct device_attribute *attr,
- 					cpup->phys_id,
- 					cpup->core_id, cpup->hyper, cpup->irq);
- 			else
--				len += snprintf(
-+				len += scnprintf(
- 					buf + len, PAGE_SIZE - len,
- 					"CPU %02d EQ %04d hdwq %04d "
- 					"physid %d coreid %d ht %d IRQ %d\n",
-@@ -5252,7 +5256,7 @@ lpfc_fcp_cpu_map_show(struct device *dev, struct device_attribute *attr,
+ 		/* margin should fit in this and the truncated message */
+ 		if (cpup->irq == LPFC_VECTOR_MAP_EMPTY)
+-			len += snprintf(buf + len, PAGE_SIZE-len,
++			len += scnprintf(buf + len, PAGE_SIZE-len,
+ 					"CPU %02d io_chan %02d "
+ 					"physid %d coreid %d\n",
+ 					phba->sli4_hba.curr_disp_cpu,
+ 					cpup->channel_id, cpup->phys_id,
+ 					cpup->core_id);
+ 		else
+-			len += snprintf(buf + len, PAGE_SIZE-len,
++			len += scnprintf(buf + len, PAGE_SIZE-len,
+ 					"CPU %02d io_chan %02d "
+ 					"physid %d coreid %d IRQ %d\n",
+ 					phba->sli4_hba.curr_disp_cpu,
+@@ -4793,7 +4797,7 @@ lpfc_fcp_cpu_map_show(struct device *dev, struct device_attribute *attr,
  		if (phba->sli4_hba.curr_disp_cpu <
- 				phba->sli4_hba.num_possible_cpu &&
+ 				phba->sli4_hba.num_present_cpu &&
  				(len >= (PAGE_SIZE - 64))) {
--			len += snprintf(buf + len,
-+			len += scnprintf(buf + len,
- 					PAGE_SIZE - len, "more...\n");
+-			len += snprintf(buf + len, PAGE_SIZE-len, "more...\n");
++			len += scnprintf(buf + len, PAGE_SIZE-len, "more...\n");
  			break;
  		}
-@@ -5772,10 +5776,10 @@ lpfc_sg_seg_cnt_show(struct device *dev, struct device_attribute *attr,
- 	struct lpfc_hba   *phba = vport->phba;
- 	int len;
- 
--	len = snprintf(buf, PAGE_SIZE, "SGL sz: %d  total SGEs: %d\n",
-+	len = scnprintf(buf, PAGE_SIZE, "SGL sz: %d  total SGEs: %d\n",
- 		       phba->cfg_sg_dma_buf_size, phba->cfg_total_seg_cnt);
- 
--	len += snprintf(buf + len, PAGE_SIZE, "Cfg: %d  SCSI: %d  NVME: %d\n",
-+	len += scnprintf(buf + len, PAGE_SIZE, "Cfg: %d  SCSI: %d  NVME: %d\n",
- 			phba->cfg_sg_seg_cnt, phba->cfg_scsi_seg_cnt,
- 			phba->cfg_nvme_seg_cnt);
- 	return len;
-@@ -6774,7 +6778,7 @@ lpfc_show_rport_##field (struct device *dev,				\
+ 	}
+@@ -6202,7 +6206,7 @@ lpfc_show_rport_##field (struct device *dev,				\
  {									\
  	struct fc_rport *rport = transport_class_to_rport(dev);		\
  	struct lpfc_rport_data *rdata = rport->hostdata;		\
@@ -741,10 +681,10 @@ index 0612da04181b..786413cbb907 100644
  }
  
 diff --git a/drivers/scsi/lpfc/lpfc_ct.c b/drivers/scsi/lpfc/lpfc_ct.c
-index ca99c8682ff9..3a5758aeb045 100644
+index d4a200ae5a6f..8656f3c50546 100644
 --- a/drivers/scsi/lpfc/lpfc_ct.c
 +++ b/drivers/scsi/lpfc/lpfc_ct.c
-@@ -1430,7 +1430,7 @@ lpfc_vport_symbolic_port_name(struct lpfc_vport *vport, char *symbol,
+@@ -1220,7 +1220,7 @@ lpfc_vport_symbolic_port_name(struct lpfc_vport *vport, char *symbol,
  	 * Name object.  NPIV is not in play so this integer
  	 * value is sufficient and unique per FC-ID.
  	 */
@@ -753,7 +693,7 @@ index ca99c8682ff9..3a5758aeb045 100644
  	return n;
  }
  
-@@ -1444,26 +1444,26 @@ lpfc_vport_symbolic_node_name(struct lpfc_vport *vport, char *symbol,
+@@ -1234,26 +1234,26 @@ lpfc_vport_symbolic_node_name(struct lpfc_vport *vport, char *symbol,
  
  	lpfc_decode_firmware_rev(vport->phba, fwrev, 0);
  
@@ -780,13 +720,13 @@ index ca99c8682ff9..3a5758aeb045 100644
  		return n;
  
  	/* Note :- OS name is "Linux" */
--	n += snprintf(symbol + n, size - n, " OS:%s",
-+	n += scnprintf(symbol + n, size - n, " OS:%s",
+-	n += snprintf(symbol + n, size - n, " OS:%s\n",
++	n += scnprintf(symbol + n, size - n, " OS:%s\n",
  		      init_utsname()->sysname);
  	return n;
  }
 diff --git a/drivers/scsi/lpfc/lpfc_debugfs.c b/drivers/scsi/lpfc/lpfc_debugfs.c
-index 7e74cc6e0bd1..1ee857d9d165 100644
+index aec5b10a8c85..995ba0dfbb6b 100644
 --- a/drivers/scsi/lpfc/lpfc_debugfs.c
 +++ b/drivers/scsi/lpfc/lpfc_debugfs.c
 @@ -170,7 +170,7 @@ lpfc_debugfs_disc_trc_data(struct lpfc_vport *vport, char *buf, int size)
@@ -896,45 +836,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  		}
  skipit:
  		hbqe++;
-@@ -413,14 +415,14 @@ lpfc_debugfs_commonxripools_data(struct lpfc_hba *phba, char *buf, int size)
- 			break;
- 		qp = &phba->sli4_hba.hdwq[lpfc_debugfs_last_xripool];
- 
--		len +=  snprintf(buf + len, size - len, "HdwQ %d Info ", i);
-+		len += scnprintf(buf + len, size - len, "HdwQ %d Info ", i);
- 		spin_lock_irqsave(&qp->abts_scsi_buf_list_lock, iflag);
- 		spin_lock(&qp->abts_nvme_buf_list_lock);
- 		spin_lock(&qp->io_buf_list_get_lock);
- 		spin_lock(&qp->io_buf_list_put_lock);
- 		out = qp->total_io_bufs - (qp->get_io_bufs + qp->put_io_bufs +
- 			qp->abts_scsi_io_bufs + qp->abts_nvme_io_bufs);
--		len +=  snprintf(buf + len, size - len,
-+		len += scnprintf(buf + len, size - len,
- 				 "tot:%d get:%d put:%d mt:%d "
- 				 "ABTS scsi:%d nvme:%d Out:%d\n",
- 			qp->total_io_bufs, qp->get_io_bufs, qp->put_io_bufs,
-@@ -612,9 +614,9 @@ lpfc_debugfs_lockstat_data(struct lpfc_hba *phba, char *buf, int size)
- 			break;
- 		qp = &phba->sli4_hba.hdwq[lpfc_debugfs_last_lock];
- 
--		len +=  snprintf(buf + len, size - len, "HdwQ %03d Lock ", i);
-+		len += scnprintf(buf + len, size - len, "HdwQ %03d Lock ", i);
- 		if (phba->cfg_xri_rebalancing) {
--			len +=  snprintf(buf + len, size - len,
-+			len += scnprintf(buf + len, size - len,
- 					 "get_pvt:%d mv_pvt:%d "
- 					 "mv2pub:%d mv2pvt:%d "
- 					 "put_pvt:%d put_pub:%d wq:%d\n",
-@@ -626,7 +628,7 @@ lpfc_debugfs_lockstat_data(struct lpfc_hba *phba, char *buf, int size)
- 					 qp->lock_conflict.free_pub_pool,
- 					 qp->lock_conflict.wq_access);
- 		} else {
--			len +=  snprintf(buf + len, size - len,
-+			len += scnprintf(buf + len, size - len,
- 					 "get:%d put:%d free:%d wq:%d\n",
- 					 qp->lock_conflict.alloc_xri_get,
- 					 qp->lock_conflict.alloc_xri_put,
-@@ -678,7 +680,7 @@ lpfc_debugfs_dumpHBASlim_data(struct lpfc_hba *phba, char *buf, int size)
+@@ -413,7 +415,7 @@ lpfc_debugfs_dumpHBASlim_data(struct lpfc_hba *phba, char *buf, int size)
  	off = 0;
  	spin_lock_irq(&phba->hbalock);
  
@@ -943,7 +845,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  	lpfc_memcpy_from_slim(buffer,
  		phba->MBslimaddr + lpfc_debugfs_last_hba_slim_off, 1024);
  
-@@ -692,7 +694,7 @@ lpfc_debugfs_dumpHBASlim_data(struct lpfc_hba *phba, char *buf, int size)
+@@ -427,7 +429,7 @@ lpfc_debugfs_dumpHBASlim_data(struct lpfc_hba *phba, char *buf, int size)
  
  	i = 1024;
  	while (i > 0) {
@@ -952,7 +854,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  		"%08x: %08x %08x %08x %08x %08x %08x %08x %08x\n",
  		off, *ptr, *(ptr+1), *(ptr+2), *(ptr+3), *(ptr+4),
  		*(ptr+5), *(ptr+6), *(ptr+7));
-@@ -736,11 +738,11 @@ lpfc_debugfs_dumpHostSlim_data(struct lpfc_hba *phba, char *buf, int size)
+@@ -471,11 +473,11 @@ lpfc_debugfs_dumpHostSlim_data(struct lpfc_hba *phba, char *buf, int size)
  	off = 0;
  	spin_lock_irq(&phba->hbalock);
  
@@ -966,7 +868,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  		"%08x: %08x %08x %08x %08x %08x %08x %08x %08x\n",
  		off, *ptr, *(ptr+1), *(ptr+2), *(ptr+3), *(ptr+4),
  		*(ptr+5), *(ptr+6), *(ptr+7));
-@@ -749,11 +751,11 @@ lpfc_debugfs_dumpHostSlim_data(struct lpfc_hba *phba, char *buf, int size)
+@@ -484,11 +486,11 @@ lpfc_debugfs_dumpHostSlim_data(struct lpfc_hba *phba, char *buf, int size)
  		off += (8 * sizeof(uint32_t));
  	}
  
@@ -980,7 +882,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  		"%08x: %08x %08x %08x %08x %08x %08x %08x %08x\n",
  		off, *ptr, *(ptr+1), *(ptr+2), *(ptr+3), *(ptr+4),
  		*(ptr+5), *(ptr+6), *(ptr+7));
-@@ -766,7 +768,7 @@ lpfc_debugfs_dumpHostSlim_data(struct lpfc_hba *phba, char *buf, int size)
+@@ -501,7 +503,7 @@ lpfc_debugfs_dumpHostSlim_data(struct lpfc_hba *phba, char *buf, int size)
  		for (i = 0; i < 4; i++) {
  			pgpp = &phba->port_gp[i];
  			pring = &psli->sli3_ring[i];
@@ -989,7 +891,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  					 "Ring %d: CMD GetInx:%d "
  					 "(Max:%d Next:%d "
  					 "Local:%d flg:x%x)  "
-@@ -783,7 +785,7 @@ lpfc_debugfs_dumpHostSlim_data(struct lpfc_hba *phba, char *buf, int size)
+@@ -518,7 +520,7 @@ lpfc_debugfs_dumpHostSlim_data(struct lpfc_hba *phba, char *buf, int size)
  		word1 = readl(phba->CAregaddr);
  		word2 = readl(phba->HSregaddr);
  		word3 = readl(phba->HCregaddr);
@@ -998,7 +900,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				 "HC:%08x\n", word0, word1, word2, word3);
  	}
  	spin_unlock_irq(&phba->hbalock);
-@@ -821,12 +823,12 @@ lpfc_debugfs_nodelist_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -557,12 +559,12 @@ lpfc_debugfs_nodelist_data(struct lpfc_vport *vport, char *buf, int size)
  	cnt = (LPFC_NODELIST_SIZE / LPFC_NODELIST_ENTRY_SIZE);
  	outio = 0;
  
@@ -1013,7 +915,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"Missing Nodelist Entries\n");
  			break;
  		}
-@@ -864,63 +866,63 @@ lpfc_debugfs_nodelist_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -600,62 +602,62 @@ lpfc_debugfs_nodelist_data(struct lpfc_vport *vport, char *buf, int size)
  		default:
  			statep = "UNKNOWN";
  		}
@@ -1079,9 +981,6 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  					i, ndlp->cmd_qdepth);
  			outio += i;
  		}
--		len += snprintf(buf + len, size - len, "defer:%x ",
-+		len += scnprintf(buf + len, size - len, "defer:%x ",
- 			ndlp->nlp_defer_did);
 -		len +=  snprintf(buf+len, size-len, "\n");
 +		len +=  scnprintf(buf+len, size-len, "\n");
  	}
@@ -1092,12 +991,13 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  			"\nOutstanding IO x%x\n",  outio);
  
  	if (phba->nvmet_support && phba->targetport && (vport == phba->pport)) {
+ 		tgtp = (struct lpfc_nvmet_tgtport *)phba->targetport->private;
 -		len += snprintf(buf + len, size - len,
 +		len += scnprintf(buf + len, size - len,
  				"\nNVME Targetport Entry ...\n");
  
  		/* Port state is only one of two values for now. */
-@@ -928,18 +930,18 @@ lpfc_debugfs_nodelist_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -663,18 +665,18 @@ lpfc_debugfs_nodelist_data(struct lpfc_vport *vport, char *buf, int size)
  			statep = "REGISTERED";
  		else
  			statep = "INIT";
@@ -1119,7 +1019,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"\nNVME Lport/Rport Entries ...\n");
  
  	localport = vport->localport;
-@@ -954,11 +956,11 @@ lpfc_debugfs_nodelist_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -689,11 +691,11 @@ lpfc_debugfs_nodelist_data(struct lpfc_vport *vport, char *buf, int size)
  	else
  		statep = "UNKNOWN ";
  
@@ -1133,7 +1033,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  	list_for_each_entry(ndlp, &vport->fc_nodes, nlp_listp) {
  		/* local short-hand pointer. */
  		spin_lock(&phba->hbalock);
-@@ -985,32 +987,32 @@ lpfc_debugfs_nodelist_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -718,32 +720,32 @@ lpfc_debugfs_nodelist_data(struct lpfc_vport *vport, char *buf, int size)
  		}
  
  		/* Tab in to show lport ownership. */
@@ -1174,7 +1074,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  	}
  
  	spin_unlock_irq(shost->host_lock);
-@@ -1049,35 +1051,35 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -782,35 +784,35 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
  		if (!phba->targetport)
  			return len;
  		tgtp = (struct lpfc_nvmet_tgtport *)phba->targetport->private;
@@ -1216,7 +1116,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"FCP: Rcv %08x Defer %08x Release %08x "
  				"Drop %08x\n",
  				atomic_read(&tgtp->rcv_fcp_cmd_in),
-@@ -1087,13 +1089,13 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -820,13 +822,13 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
  
  		if (atomic_read(&tgtp->rcv_fcp_cmd_in) !=
  		    atomic_read(&tgtp->rcv_fcp_cmd_out)) {
@@ -1232,7 +1132,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"FCP Rsp: read %08x readrsp %08x "
  				"write %08x rsp %08x\n",
  				atomic_read(&tgtp->xmt_fcp_read),
-@@ -1101,31 +1103,31 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -834,31 +836,31 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
  				atomic_read(&tgtp->xmt_fcp_write),
  				atomic_read(&tgtp->xmt_fcp_rsp));
  
@@ -1268,17 +1168,17 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
 +		len +=  scnprintf(buf + len, size - len, "\n");
  
  		cnt = 0;
- 		spin_lock(&phba->sli4_hba.abts_nvmet_buf_list_lock);
-@@ -1136,7 +1138,7 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
+ 		spin_lock(&phba->sli4_hba.abts_nvme_buf_list_lock);
+@@ -869,7 +871,7 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
  		}
- 		spin_unlock(&phba->sli4_hba.abts_nvmet_buf_list_lock);
+ 		spin_unlock(&phba->sli4_hba.abts_nvme_buf_list_lock);
  		if (cnt) {
 -			len += snprintf(buf + len, size - len,
 +			len += scnprintf(buf + len, size - len,
  					"ABORT: %d ctx entries\n", cnt);
- 			spin_lock(&phba->sli4_hba.abts_nvmet_buf_list_lock);
+ 			spin_lock(&phba->sli4_hba.abts_nvme_buf_list_lock);
  			list_for_each_entry_safe(ctxp, next_ctxp,
-@@ -1144,7 +1146,7 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -877,7 +879,7 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
  				    list) {
  				if (len >= (size - LPFC_DEBUG_OUT_LINE_SZ))
  					break;
@@ -1287,7 +1187,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  						"Entry: oxid %x state %x "
  						"flag %x\n",
  						ctxp->oxid, ctxp->state,
-@@ -1158,7 +1160,7 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -891,7 +893,7 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
  		tot += atomic_read(&tgtp->xmt_fcp_release);
  		tot = atomic_read(&tgtp->rcv_fcp_cmd_in) - tot;
  
@@ -1296,26 +1196,26 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"IO_CTX: %08x  WAIT: cur %08x tot %08x\n"
  				"CTX Outstanding %08llx\n",
  				phba->sli4_hba.nvmet_xri_cnt,
-@@ -1176,10 +1178,10 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -909,10 +911,10 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
  		if (!lport)
  			return len;
  
 -		len += snprintf(buf + len, size - len,
 +		len += scnprintf(buf + len, size - len,
- 				"\nNVME HDWQ Statistics\n");
+ 				"\nNVME Lport Statistics\n");
  
 -		len += snprintf(buf + len, size - len,
 +		len += scnprintf(buf + len, size - len,
  				"LS: Xmt %016x Cmpl %016x\n",
  				atomic_read(&lport->fc4NvmeLsRequests),
  				atomic_read(&lport->fc4NvmeLsCmpls));
-@@ -1199,20 +1201,20 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -936,20 +938,20 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
  			if (i >= 32)
  				continue;
  
 -			len += snprintf(buf + len, PAGE_SIZE - len,
 +			len += scnprintf(buf + len, PAGE_SIZE - len,
- 					"HDWQ (%d): Rd %016llx Wr %016llx "
+ 					"FCP (%d): Rd %016llx Wr %016llx "
  					"IO %016llx ",
  					i, data1, data2, data3);
 -			len += snprintf(buf + len, PAGE_SIZE - len,
@@ -1334,7 +1234,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"LS Xmt Err: Abrt %08x Err %08x  "
  				"Cmpl Err: xb %08x Err %08x\n",
  				atomic_read(&lport->xmt_ls_abort),
-@@ -1220,7 +1222,7 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -957,7 +959,7 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
  				atomic_read(&lport->cmpl_ls_xb),
  				atomic_read(&lport->cmpl_ls_err));
  
@@ -1343,7 +1243,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"FCP Xmt Err: noxri %06x nondlp %06x "
  				"qdepth %06x wqerr %06x err %06x Abrt %06x\n",
  				atomic_read(&lport->xmt_fcp_noxri),
-@@ -1230,7 +1232,7 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -967,7 +969,7 @@ lpfc_debugfs_nvmestat_data(struct lpfc_vport *vport, char *buf, int size)
  				atomic_read(&lport->xmt_fcp_err),
  				atomic_read(&lport->xmt_fcp_abort));
  
@@ -1352,7 +1252,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"FCP Cmpl Err: xb %08x Err %08x\n",
  				atomic_read(&lport->cmpl_fcp_xb),
  				atomic_read(&lport->cmpl_fcp_err));
-@@ -1322,58 +1324,58 @@ lpfc_debugfs_nvmektime_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -999,58 +1001,58 @@ lpfc_debugfs_nvmektime_data(struct lpfc_vport *vport, char *buf, int size)
  
  	if (phba->nvmet_support == 0) {
  		/* NVME Initiator */
@@ -1421,7 +1321,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  			buf + len, PAGE_SIZE - len,
  			"Total IO avg time: %08lld\n",
  			div_u64(phba->ktime_seg1_total +
-@@ -1385,7 +1387,7 @@ lpfc_debugfs_nvmektime_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -1062,7 +1064,7 @@ lpfc_debugfs_nvmektime_data(struct lpfc_vport *vport, char *buf, int size)
  	}
  
  	/* NVME Target */
@@ -1430,7 +1330,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  			"ktime %s: Total Samples: %lld %lld\n",
  			(phba->ktime_on ? "Enabled" : "Disabled"),
  			phba->ktime_data_samples,
-@@ -1393,46 +1395,46 @@ lpfc_debugfs_nvmektime_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -1070,46 +1072,46 @@ lpfc_debugfs_nvmektime_data(struct lpfc_vport *vport, char *buf, int size)
  	if (phba->ktime_data_samples == 0)
  		return len;
  
@@ -1487,7 +1387,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  			"avg:%08lld min:%08lld max %08lld\n",
  			div_u64(phba->ktime_seg5_total,
  				phba->ktime_data_samples),
-@@ -1440,10 +1442,10 @@ lpfc_debugfs_nvmektime_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -1117,10 +1119,10 @@ lpfc_debugfs_nvmektime_data(struct lpfc_vport *vport, char *buf, int size)
  			phba->ktime_seg5_max);
  
  	if (phba->ktime_status_samples == 0) {
@@ -1500,7 +1400,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"avg:%08lld min:%08lld "
  				"max %08lld\n",
  				div_u64(phba->ktime_seg10_total,
-@@ -1453,46 +1455,46 @@ lpfc_debugfs_nvmektime_data(struct lpfc_vport *vport, char *buf, int size)
+@@ -1130,46 +1132,46 @@ lpfc_debugfs_nvmektime_data(struct lpfc_vport *vport, char *buf, int size)
  		return len;
  	}
  
@@ -1557,7 +1457,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  			"avg:%08lld min:%08lld max %08lld\n",
  			div_u64(phba->ktime_seg10_total,
  				phba->ktime_status_samples),
-@@ -1527,7 +1529,7 @@ lpfc_debugfs_nvmeio_trc_data(struct lpfc_hba *phba, char *buf, int size)
+@@ -1204,7 +1206,7 @@ lpfc_debugfs_nvmeio_trc_data(struct lpfc_hba *phba, char *buf, int size)
  		(phba->nvmeio_trc_size - 1);
  	skip = phba->nvmeio_trc_output_idx;
  
@@ -1566,7 +1466,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  			"%s IO Trace %s: next_idx %d skip %d size %d\n",
  			(phba->nvmet_support ? "NVME" : "NVMET"),
  			(state ? "Enabled" : "Disabled"),
-@@ -1549,18 +1551,18 @@ lpfc_debugfs_nvmeio_trc_data(struct lpfc_hba *phba, char *buf, int size)
+@@ -1226,18 +1228,18 @@ lpfc_debugfs_nvmeio_trc_data(struct lpfc_hba *phba, char *buf, int size)
  		if (!dtp->fmt)
  			continue;
  
@@ -1588,7 +1488,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  					"Trace Continue (%d of %d)\n",
  					phba->nvmeio_trc_output_idx,
  					phba->nvmeio_trc_size);
-@@ -1578,18 +1580,18 @@ lpfc_debugfs_nvmeio_trc_data(struct lpfc_hba *phba, char *buf, int size)
+@@ -1255,18 +1257,18 @@ lpfc_debugfs_nvmeio_trc_data(struct lpfc_hba *phba, char *buf, int size)
  		if (!dtp->fmt)
  			continue;
  
@@ -1610,7 +1510,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  					"Trace Continue (%d of %d)\n",
  					phba->nvmeio_trc_output_idx,
  					phba->nvmeio_trc_size);
-@@ -1597,7 +1599,7 @@ lpfc_debugfs_nvmeio_trc_data(struct lpfc_hba *phba, char *buf, int size)
+@@ -1274,7 +1276,7 @@ lpfc_debugfs_nvmeio_trc_data(struct lpfc_hba *phba, char *buf, int size)
  		}
  	}
  
@@ -1619,64 +1519,62 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  			"Trace Done\n");
  out:
  	return len;
-@@ -1627,17 +1629,17 @@ lpfc_debugfs_cpucheck_data(struct lpfc_vport *vport, char *buf, int size)
- 	uint32_t tot_rcv;
- 	uint32_t tot_cmpl;
+@@ -1306,39 +1308,39 @@ lpfc_debugfs_cpucheck_data(struct lpfc_vport *vport, char *buf, int size)
  
+ 	if (phba->nvmet_support == 0) {
+ 		/* NVME Initiator */
+-		len += snprintf(buf + len, PAGE_SIZE - len,
++		len += scnprintf(buf + len, PAGE_SIZE - len,
+ 				"CPUcheck %s\n",
+ 				(phba->cpucheck_on & LPFC_CHECK_NVME_IO ?
+ 					"Enabled" : "Disabled"));
+ 		for (i = 0; i < phba->sli4_hba.num_present_cpu; i++) {
+ 			if (i >= LPFC_CHECK_CPU_CNT)
+ 				break;
+-			len += snprintf(buf + len, PAGE_SIZE - len,
++			len += scnprintf(buf + len, PAGE_SIZE - len,
+ 					"%02d: xmit x%08x cmpl x%08x\n",
+ 					i, phba->cpucheck_xmt_io[i],
+ 					phba->cpucheck_cmpl_io[i]);
+ 			tot_xmt += phba->cpucheck_xmt_io[i];
+ 			tot_cmpl += phba->cpucheck_cmpl_io[i];
+ 		}
+-		len += snprintf(buf + len, PAGE_SIZE - len,
++		len += scnprintf(buf + len, PAGE_SIZE - len,
+ 				"tot:xmit x%08x cmpl x%08x\n",
+ 				tot_xmt, tot_cmpl);
+ 		return len;
+ 	}
+ 
+ 	/* NVME Target */
 -	len += snprintf(buf + len, PAGE_SIZE - len,
 +	len += scnprintf(buf + len, PAGE_SIZE - len,
  			"CPUcheck %s ",
- 			(phba->cpucheck_on & LPFC_CHECK_NVME_IO ?
- 				"Enabled" : "Disabled"));
- 	if (phba->nvmet_support) {
+ 			(phba->cpucheck_on & LPFC_CHECK_NVMET_IO ?
+ 				"IO Enabled - " : "IO Disabled - "));
+-	len += snprintf(buf + len, PAGE_SIZE - len,
++	len += scnprintf(buf + len, PAGE_SIZE - len,
+ 			"%s\n",
+ 			(phba->cpucheck_on & LPFC_CHECK_NVMET_RCV ?
+ 				"Rcv Enabled\n" : "Rcv Disabled\n"));
+ 	for (i = 0; i < phba->sli4_hba.num_present_cpu; i++) {
+ 		if (i >= LPFC_CHECK_CPU_CNT)
+ 			break;
 -		len += snprintf(buf + len, PAGE_SIZE - len,
 +		len += scnprintf(buf + len, PAGE_SIZE - len,
- 				"%s\n",
- 				(phba->cpucheck_on & LPFC_CHECK_NVMET_RCV ?
- 					"Rcv Enabled\n" : "Rcv Disabled\n"));
- 	} else {
--		len += snprintf(buf + len, PAGE_SIZE - len, "\n");
-+		len += scnprintf(buf + len, PAGE_SIZE - len, "\n");
+ 				"%02d: xmit x%08x ccmpl x%08x "
+ 				"cmpl x%08x rcv x%08x\n",
+ 				i, phba->cpucheck_xmt_io[i],
+@@ -1350,7 +1352,7 @@ lpfc_debugfs_cpucheck_data(struct lpfc_vport *vport, char *buf, int size)
+ 		tot_cmpl += phba->cpucheck_cmpl_io[i];
+ 		tot_ccmpl += phba->cpucheck_ccmpl_io[i];
  	}
- 	max_cnt = size - LPFC_DEBUG_OUT_LINE_SZ;
- 
-@@ -1658,7 +1660,7 @@ lpfc_debugfs_cpucheck_data(struct lpfc_vport *vport, char *buf, int size)
- 		if (!tot_xmt && !tot_cmpl && !tot_rcv)
- 			continue;
- 
--		len += snprintf(buf + len, PAGE_SIZE - len,
-+		len += scnprintf(buf + len, PAGE_SIZE - len,
- 				"HDWQ %03d: ", i);
- 		for (j = 0; j < LPFC_CHECK_CPU_CNT; j++) {
- 			/* Only display non-zero counters */
-@@ -1667,22 +1669,22 @@ lpfc_debugfs_cpucheck_data(struct lpfc_vport *vport, char *buf, int size)
- 			    !qp->cpucheck_rcv_io[j])
- 				continue;
- 			if (phba->nvmet_support) {
--				len += snprintf(buf + len, PAGE_SIZE - len,
-+				len += scnprintf(buf + len, PAGE_SIZE - len,
- 						"CPU %03d: %x/%x/%x ", j,
- 						qp->cpucheck_rcv_io[j],
- 						qp->cpucheck_xmt_io[j],
- 						qp->cpucheck_cmpl_io[j]);
- 			} else {
--				len += snprintf(buf + len, PAGE_SIZE - len,
-+				len += scnprintf(buf + len, PAGE_SIZE - len,
- 						"CPU %03d: %x/%x ", j,
- 						qp->cpucheck_xmt_io[j],
- 						qp->cpucheck_cmpl_io[j]);
- 			}
- 		}
--		len += snprintf(buf + len, PAGE_SIZE - len,
-+		len += scnprintf(buf + len, PAGE_SIZE - len,
- 				"Total: %x\n", tot_xmt);
- 		if (len >= max_cnt) {
--			len += snprintf(buf + len, PAGE_SIZE - len,
-+			len += scnprintf(buf + len, PAGE_SIZE - len,
- 					"Truncated ...\n");
- 			return len;
- 		}
-@@ -2258,28 +2260,29 @@ lpfc_debugfs_dif_err_read(struct file *file, char __user *buf,
+-	len += snprintf(buf + len, PAGE_SIZE - len,
++	len += scnprintf(buf + len, PAGE_SIZE - len,
+ 			"tot:xmit x%08x ccmpl x%08x cmpl x%08x rcv x%08x\n",
+ 			tot_xmt, tot_ccmpl, tot_cmpl, tot_rcv);
+ 	return len;
+@@ -1795,28 +1797,29 @@ lpfc_debugfs_dif_err_read(struct file *file, char __user *buf,
  	int cnt = 0;
  
  	if (dent == phba->debug_writeGuard)
@@ -1716,7 +1614,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				 (uint64_t) phba->lpfc_injerr_lba);
  	} else
  		lpfc_printf_log(phba, KERN_ERR, LOG_INIT,
-@@ -3224,17 +3227,17 @@ lpfc_idiag_pcicfg_read(struct file *file, char __user *buf, size_t nbytes,
+@@ -2622,17 +2625,17 @@ lpfc_idiag_pcicfg_read(struct file *file, char __user *buf, size_t nbytes,
  	switch (count) {
  	case SIZE_U8: /* byte (8 bits) */
  		pci_read_config_byte(pdev, where, &u8val);
@@ -1737,7 +1635,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"%03x: %08x\n", where, u32val);
  		break;
  	case LPFC_PCI_CFG_BROWSE: /* browse all */
-@@ -3254,25 +3257,25 @@ pcicfg_browse:
+@@ -2652,25 +2655,25 @@ lpfc_idiag_pcicfg_read(struct file *file, char __user *buf, size_t nbytes,
  	offset = offset_label;
  
  	/* Read PCI config space */
@@ -1768,7 +1666,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  					"\n%03x: ", offset_label);
  		}
  	}
-@@ -3543,7 +3546,7 @@ lpfc_idiag_baracc_read(struct file *file, char __user *buf, size_t nbytes,
+@@ -2941,7 +2944,7 @@ lpfc_idiag_baracc_read(struct file *file, char __user *buf, size_t nbytes,
  	if (acc_range == SINGLE_WORD) {
  		offset_run = offset;
  		u32val = readl(mem_mapped_bar + offset_run);
@@ -1777,7 +1675,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"%05x: %08x\n", offset_run, u32val);
  	} else
  		goto baracc_browse;
-@@ -3557,35 +3560,35 @@ baracc_browse:
+@@ -2955,35 +2958,35 @@ lpfc_idiag_baracc_read(struct file *file, char __user *buf, size_t nbytes,
  	offset_run = offset_label;
  
  	/* Read PCI bar memory mapped space */
@@ -1819,7 +1717,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  					LPFC_PCI_BAR_RD_BUF_SIZE-len,
  					"\n%05x: ", offset_label);
  		}
-@@ -3758,19 +3761,19 @@ __lpfc_idiag_print_wq(struct lpfc_queue *qp, char *wqtype,
+@@ -3156,19 +3159,19 @@ __lpfc_idiag_print_wq(struct lpfc_queue *qp, char *wqtype,
  	if (!qp)
  		return len;
  
@@ -1834,16 +1732,16 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
 -	len += snprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
 +	len += scnprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
  			"\t\tWQID[%02d], QE-CNT[%04d], QE-SZ[%04d], "
- 			"HST-IDX[%04d], PRT-IDX[%04d], NTFI[%03d]",
+ 			"HST-IDX[%04d], PRT-IDX[%04d], PST[%03d]",
  			qp->queue_id, qp->entry_count,
  			qp->entry_size, qp->host_index,
- 			qp->hba_index, qp->notify_interval);
+ 			qp->hba_index, qp->entry_repost);
 -	len +=  snprintf(pbuffer + len,
 +	len +=  scnprintf(pbuffer + len,
  			LPFC_QUE_INFO_GET_BUF_SIZE - len, "\n");
  	return len;
  }
-@@ -3810,21 +3813,22 @@ __lpfc_idiag_print_cq(struct lpfc_queue *qp, char *cqtype,
+@@ -3206,21 +3209,21 @@ __lpfc_idiag_print_cq(struct lpfc_queue *qp, char *cqtype,
  	if (!qp)
  		return len;
  
@@ -1859,18 +1757,17 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
 -	len += snprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
 +	len += scnprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
  			"\tCQID[%02d], QE-CNT[%04d], QE-SZ[%04d], "
- 			"HST-IDX[%04d], NTFI[%03d], PLMT[%03d]",
+ 			"HST-IDX[%04d], PRT-IDX[%04d], PST[%03d]",
  			qp->queue_id, qp->entry_count,
  			qp->entry_size, qp->host_index,
- 			qp->notify_interval, qp->max_proc_limit);
+ 			qp->hba_index, qp->entry_repost);
  
 -	len +=  snprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len, "\n");
-+	len +=  scnprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
-+			"\n");
++	len +=  scnprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len, "\n");
  
  	return len;
  }
-@@ -3836,19 +3840,19 @@ __lpfc_idiag_print_rqpair(struct lpfc_queue *qp, struct lpfc_queue *datqp,
+@@ -3232,19 +3235,19 @@ __lpfc_idiag_print_rqpair(struct lpfc_queue *qp, struct lpfc_queue *datqp,
  	if (!qp || !datqp)
  		return len;
  
@@ -1886,15 +1783,15 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
 -	len += snprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
 +	len += scnprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
  			"\t\tHQID[%02d], QE-CNT[%04d], QE-SZ[%04d], "
- 			"HST-IDX[%04d], PRT-IDX[%04d], NTFI[%03d]\n",
+ 			"HST-IDX[%04d], PRT-IDX[%04d], PST[%03d]\n",
  			qp->queue_id, qp->entry_count, qp->entry_size,
- 			qp->host_index, qp->hba_index, qp->notify_interval);
+ 			qp->host_index, qp->hba_index, qp->entry_repost);
 -	len += snprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
 +	len += scnprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
  			"\t\tDQID[%02d], QE-CNT[%04d], QE-SZ[%04d], "
- 			"HST-IDX[%04d], PRT-IDX[%04d], NTFI[%03d]\n",
+ 			"HST-IDX[%04d], PRT-IDX[%04d], PST[%03d]\n",
  			datqp->queue_id, datqp->entry_count,
-@@ -3927,18 +3931,19 @@ __lpfc_idiag_print_eq(struct lpfc_queue *qp, char *eqtype,
+@@ -3329,17 +3332,17 @@ __lpfc_idiag_print_eq(struct lpfc_queue *qp, char *eqtype,
  	if (!qp)
  		return len;
  
@@ -1907,31 +1804,24 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
 -	len += snprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
 +	len += scnprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
  			"EQID[%02d], QE-CNT[%04d], QE-SZ[%04d], "
- 			"HST-IDX[%04d], NTFI[%03d], PLMT[%03d], AFFIN[%03d]",
+ 			"HST-IDX[%04d], PRT-IDX[%04d], PST[%03d]",
  			qp->queue_id, qp->entry_count, qp->entry_size,
- 			qp->host_index, qp->notify_interval,
- 			qp->max_proc_limit, qp->chann);
+ 			qp->host_index, qp->hba_index, qp->entry_repost);
 -	len +=  snprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len, "\n");
-+	len +=  scnprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
-+			"\n");
++	len +=  scnprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len, "\n");
  
  	return len;
  }
-@@ -3991,9 +3996,10 @@ lpfc_idiag_queinfo_read(struct file *file, char __user *buf, size_t nbytes,
- 		if (phba->lpfc_idiag_last_eq >= phba->cfg_hdw_queue)
- 			phba->lpfc_idiag_last_eq = 0;
+@@ -3397,7 +3400,7 @@ lpfc_idiag_queinfo_read(struct file *file, char __user *buf, size_t nbytes,
+ 			if (phba->cfg_fof == 0)
+ 				phba->lpfc_idiag_last_eq = 0;
  
 -		len += snprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
--					"HDWQ %d out of %d HBA HDWQs\n",
--					x, phba->cfg_hdw_queue);
-+		len += scnprintf(pbuffer + len,
-+				 LPFC_QUE_INFO_GET_BUF_SIZE - len,
-+				 "HDWQ %d out of %d HBA HDWQs\n",
-+				 x, phba->cfg_hdw_queue);
++		len += scnprintf(pbuffer + len, LPFC_QUE_INFO_GET_BUF_SIZE - len,
+ 					"EQ %d out of %d HBA EQs\n",
+ 					x, phba->io_channel_irqs);
  
- 		/* Fast-path EQ */
- 		qp = phba->sli4_hba.hdwq[x].hba_eq;
-@@ -4075,7 +4081,7 @@ lpfc_idiag_queinfo_read(struct file *file, char __user *buf, size_t nbytes,
+@@ -3510,7 +3513,7 @@ lpfc_idiag_queinfo_read(struct file *file, char __user *buf, size_t nbytes,
  	return simple_read_from_buffer(buf, nbytes, ppos, pbuffer, len);
  
  too_big:
@@ -1940,7 +1830,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  		LPFC_QUE_INFO_GET_BUF_SIZE - len, "Truncated ...\n");
  out:
  	spin_unlock_irq(&phba->hbalock);
-@@ -4131,22 +4137,22 @@ lpfc_idiag_queacc_read_qe(char *pbuffer, int len, struct lpfc_queue *pque,
+@@ -3566,22 +3569,22 @@ lpfc_idiag_queacc_read_qe(char *pbuffer, int len, struct lpfc_queue *pque,
  		return 0;
  
  	esize = pque->entry_size;
@@ -1949,7 +1839,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  			"QE-INDEX[%04d]:\n", index);
  
  	offset = 0;
- 	pentry = lpfc_sli4_qe(pque, index);
+ 	pentry = pque->qe[index].address;
  	while (esize > 0) {
 -		len += snprintf(pbuffer+len, LPFC_QUE_ACC_BUF_SIZE-len,
 +		len += scnprintf(pbuffer+len, LPFC_QUE_ACC_BUF_SIZE-len,
@@ -1967,7 +1857,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  
  	return len;
  }
-@@ -4526,27 +4532,27 @@ lpfc_idiag_drbacc_read_reg(struct lpfc_hba *phba, char *pbuffer,
+@@ -3987,27 +3990,27 @@ lpfc_idiag_drbacc_read_reg(struct lpfc_hba *phba, char *pbuffer,
  
  	switch (drbregid) {
  	case LPFC_DRB_EQ:
@@ -2000,7 +1890,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"RQ-DRB-REG:   0x%08x\n",
  				readl(phba->sli4_hba.RQDBregaddr));
  		break;
-@@ -4736,37 +4742,37 @@ lpfc_idiag_ctlacc_read_reg(struct lpfc_hba *phba, char *pbuffer,
+@@ -4197,37 +4200,37 @@ lpfc_idiag_ctlacc_read_reg(struct lpfc_hba *phba, char *pbuffer,
  
  	switch (ctlregid) {
  	case LPFC_CTL_PORT_SEM:
@@ -2044,7 +1934,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"PDev CtlReg:   0x%08x\n",
  				readl(phba->sli4_hba.conf_regs_memmap_p +
  				      LPFC_CTL_PDEV_CTL_OFFSET));
-@@ -4959,13 +4965,13 @@ lpfc_idiag_mbxacc_get_setup(struct lpfc_hba *phba, char *pbuffer)
+@@ -4420,13 +4423,13 @@ lpfc_idiag_mbxacc_get_setup(struct lpfc_hba *phba, char *pbuffer)
  	mbx_dump_cnt = idiag.cmd.data[IDIAG_MBXACC_DPCNT_INDX];
  	mbx_word_cnt = idiag.cmd.data[IDIAG_MBXACC_WDCNT_INDX];
  
@@ -2062,7 +1952,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  			"mbx_mbox_cmd: 0x%02x\n", mbx_mbox_cmd);
  
  	return len;
-@@ -5114,35 +5120,35 @@ lpfc_idiag_extacc_avail_get(struct lpfc_hba *phba, char *pbuffer, int len)
+@@ -4575,35 +4578,35 @@ lpfc_idiag_extacc_avail_get(struct lpfc_hba *phba, char *pbuffer, int len)
  {
  	uint16_t ext_cnt, ext_size;
  
@@ -2107,7 +1997,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  			"Count %3d, Size %3d\n", ext_cnt, ext_size);
  
  	return len;
-@@ -5166,55 +5172,55 @@ lpfc_idiag_extacc_alloc_get(struct lpfc_hba *phba, char *pbuffer, int len)
+@@ -4627,55 +4630,55 @@ lpfc_idiag_extacc_alloc_get(struct lpfc_hba *phba, char *pbuffer, int len)
  	uint16_t ext_cnt, ext_size;
  	int rc;
  
@@ -2176,7 +2066,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"N/A\n");
  
  	return len;
-@@ -5238,49 +5244,49 @@ lpfc_idiag_extacc_drivr_get(struct lpfc_hba *phba, char *pbuffer, int len)
+@@ -4699,49 +4702,49 @@ lpfc_idiag_extacc_drivr_get(struct lpfc_hba *phba, char *pbuffer, int len)
  	struct lpfc_rsrc_blks *rsrc_blks;
  	int index;
  
@@ -2235,7 +2125,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  				"\t\tBlock %3d: Start %4d, Count %4d\n",
  				index, rsrc_blks->rsrc_start,
  				rsrc_blks->rsrc_size);
-@@ -5706,11 +5712,11 @@ lpfc_idiag_mbxacc_dump_bsg_mbox(struct lpfc_hba *phba, enum nemb_type nemb_tp,
+@@ -5135,11 +5138,11 @@ lpfc_idiag_mbxacc_dump_bsg_mbox(struct lpfc_hba *phba, enum nemb_type nemb_tp,
  				if (i != 0)
  					pr_err("%s\n", line_buf);
  				len = 0;
@@ -2249,7 +2139,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  					"%08x ", (uint32_t)*pword);
  			pword++;
  		}
-@@ -5773,11 +5779,11 @@ lpfc_idiag_mbxacc_dump_issue_mbox(struct lpfc_hba *phba, MAILBOX_t *pmbox)
+@@ -5202,11 +5205,11 @@ lpfc_idiag_mbxacc_dump_issue_mbox(struct lpfc_hba *phba, MAILBOX_t *pmbox)
  					pr_err("%s\n", line_buf);
  				len = 0;
  				memset(line_buf, 0, LPFC_MBX_ACC_LBUF_SZ);
@@ -2263,7 +2153,7 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  					"%08x ",
  					((uint32_t)*pword) & 0xffffffff);
  			pword++;
-@@ -5796,18 +5802,18 @@ lpfc_idiag_mbxacc_dump_issue_mbox(struct lpfc_hba *phba, MAILBOX_t *pmbox)
+@@ -5225,18 +5228,18 @@ lpfc_idiag_mbxacc_dump_issue_mbox(struct lpfc_hba *phba, MAILBOX_t *pmbox)
  					pr_err("%s\n", line_buf);
  				len = 0;
  				memset(line_buf, 0, LPFC_MBX_ACC_LBUF_SZ);
@@ -2286,11 +2176,11 @@ index 7e74cc6e0bd1..1ee857d9d165 100644
  		}
  		if ((i - 1) % 8)
 diff --git a/drivers/scsi/lpfc/lpfc_debugfs.h b/drivers/scsi/lpfc/lpfc_debugfs.h
-index e42c1fac72cf..2322ddb085c0 100644
+index f32eaeb2225a..521a848a4afe 100644
 --- a/drivers/scsi/lpfc/lpfc_debugfs.h
 +++ b/drivers/scsi/lpfc/lpfc_debugfs.h
-@@ -348,7 +348,7 @@ lpfc_debug_dump_qe(struct lpfc_queue *q, uint32_t idx)
- 	pword = lpfc_sli4_qe(q, idx);
+@@ -342,7 +342,7 @@ lpfc_debug_dump_qe(struct lpfc_queue *q, uint32_t idx)
+ 	pword = q->qe[idx].address;
  
  	len = 0;
 -	len += snprintf(line_buf+len, LPFC_LBUF_SZ-len, "QE[%04d]: ", idx);
@@ -2298,7 +2188,7 @@ index e42c1fac72cf..2322ddb085c0 100644
  	if (qe_word_cnt > 8)
  		printk(KERN_ERR "%s\n", line_buf);
  
-@@ -359,11 +359,11 @@ lpfc_debug_dump_qe(struct lpfc_queue *q, uint32_t idx)
+@@ -353,11 +353,11 @@ lpfc_debug_dump_qe(struct lpfc_queue *q, uint32_t idx)
  			if (qe_word_cnt > 8) {
  				len = 0;
  				memset(line_buf, 0, LPFC_LBUF_SZ);
