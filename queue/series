@@ -11,7 +11,6 @@ ASoC-intel-skl-fix-a-simultaneous-playback-capture-i.patch
 ASoC-nau8824-fix-the-issue-of-the-widget-with-prefix.patch
 ASoC-nau8810-fix-the-issue-of-widget-with-prefixed-n.patch
 ASoC-samsung-odroid-Fix-clock-configuration-for-4410.patch
-ASoC-rt5682-recording-has-no-sound-after-booting.patch
 ASoC-wm_adsp-Add-locking-to-wm_adsp2_bus_error.patch
 clk-meson-gxbb-round-the-vdec-dividers-to-closest.patch
 ASoC-stm32-dfsdm-manage-multiple-prepare.patch
