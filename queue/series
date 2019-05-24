@@ -31,7 +31,6 @@ drm-amd-display-fix-cursor-black-issue.patch
 ASoC-cs35l35-Disable-regulators-on-driver-removal.patch
 objtool-Add-rewind_stack_do_exit-to-the-noreturn-lis.patch
 slab-fix-a-crash-by-reading-proc-slab_allocators.patch
-drm-sun4i-tcon-top-Fix-NULL-invalid-pointer-derefere.patch
 virtio_pci-fix-a-NULL-pointer-reference-in-vp_del_vq.patch
 RDMA-vmw_pvrdma-Fix-memory-leak-on-pvrdma_pci_remove.patch
 RDMA-hns-Fix-bug-that-caused-srq-creation-to-fail.patch
