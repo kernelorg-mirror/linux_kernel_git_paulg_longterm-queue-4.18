@@ -1,4 +1,4 @@
-From a885bcfd152f97b25005298ab2d6b741aed9b49c Mon Sep 17 00:00:00 2001
+From e11022023d9214525ef6d442410366e3856e57a5 Mon Sep 17 00:00:00 2001
 From: Tony Camuso <tcamuso@redhat.com>
 Date: Tue, 9 Apr 2019 15:20:03 -0400
 Subject: [PATCH] ipmi: ipmi_si_hardcode.c: init si_type array to fix a crash
@@ -27,12 +27,12 @@ Message-Id: <1554837603-40299-1-git-send-email-tcamuso@redhat.com>
 Signed-off-by: Corey Minyard <cminyard@mvista.com>
 
 diff --git a/drivers/char/ipmi/ipmi_si_hardcode.c b/drivers/char/ipmi/ipmi_si_hardcode.c
-index 01946cad3d13..682221eebd66 100644
+index 10219f24546b..faf6cc7de70d 100644
 --- a/drivers/char/ipmi/ipmi_si_hardcode.c
 +++ b/drivers/char/ipmi/ipmi_si_hardcode.c
-@@ -118,6 +118,8 @@ void __init ipmi_hardcode_init(void)
+@@ -79,6 +79,8 @@ int ipmi_si_hardcode_find_bmc(void)
+ 	struct si_sm_io io;
  	char *str;
- 	char *si_type[SI_MAX_PARMS];
  
 +	memset(si_type, 0, sizeof(si_type));
 +
