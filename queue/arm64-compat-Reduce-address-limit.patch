@@ -1,4 +1,4 @@
-From d263119387de9975d2acba1dfd3392f7c5979c18 Mon Sep 17 00:00:00 2001
+From ef0e34e41f73ba525495ae09c709d3399ccce209 Mon Sep 17 00:00:00 2001
 From: Vincenzo Frascino <vincenzo.frascino@arm.com>
 Date: Mon, 1 Apr 2019 12:30:14 +0100
 Subject: [PATCH] arm64: compat: Reduce address limit
@@ -26,12 +26,12 @@ Signed-off-by: Vincenzo Frascino <vincenzo.frascino@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
 
 diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/processor.h
-index 5d9ce62bdebd..228af56ece48 100644
+index a73ae1e49200..4ccdb5ce0d52 100644
 --- a/arch/arm64/include/asm/processor.h
 +++ b/arch/arm64/include/asm/processor.h
-@@ -57,7 +57,15 @@
- #define TASK_SIZE_64		(UL(1) << vabits_user)
- 
+@@ -53,7 +53,15 @@
+  * TASK_UNMAPPED_BASE - the lower boundary of the mmap VM area.
+  */
  #ifdef CONFIG_COMPAT
 +#ifdef CONFIG_ARM64_64K_PAGES
 +/*
