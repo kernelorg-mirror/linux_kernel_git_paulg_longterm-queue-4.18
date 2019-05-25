@@ -1,4 +1,4 @@
-From edaf28e996af69222b2cb40455dbb5459c2b875a Mon Sep 17 00:00:00 2001
+From 598596985765063e0d645b854d3b6a6779b27a7d Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Tue, 9 Apr 2019 23:46:30 -0700
 Subject: [PATCH] crypto: salsa20 - don't access already-freed walk.iv
@@ -25,12 +25,12 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 
 diff --git a/crypto/salsa20_generic.c b/crypto/salsa20_generic.c
-index 443fba09cbed..faed244be316 100644
+index 8c77bc78a09f..df8fc0f54374 100644
 --- a/crypto/salsa20_generic.c
 +++ b/crypto/salsa20_generic.c
-@@ -160,7 +160,7 @@ static int salsa20_crypt(struct skcipher_request *req)
+@@ -161,7 +161,7 @@ static int salsa20_crypt(struct skcipher_request *req)
  
- 	err = skcipher_walk_virt(&walk, req, false);
+ 	err = skcipher_walk_virt(&walk, req, true);
  
 -	salsa20_init(state, ctx, walk.iv);
 +	salsa20_init(state, ctx, req->iv);
