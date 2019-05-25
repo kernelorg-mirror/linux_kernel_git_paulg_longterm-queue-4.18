@@ -1,4 +1,4 @@
-From f699594d436960160f6d5ba84ed4a222f20d11cd Mon Sep 17 00:00:00 2001
+From d6f6f869e120cf1f7bff2908c683866c420c3f85 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 18 Apr 2019 14:43:02 -0700
 Subject: [PATCH] crypto: gcm - fix incompatibility between "gcm" and
@@ -34,7 +34,7 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 
 diff --git a/crypto/gcm.c b/crypto/gcm.c
-index ff498411b43f..33f45a980967 100644
+index 0ad879e1f9b2..9b0ea3ded1a4 100644
 --- a/crypto/gcm.c
 +++ b/crypto/gcm.c
 @@ -597,7 +597,6 @@ static void crypto_gcm_free(struct aead_instance *inst)
@@ -108,8 +108,8 @@ index ff498411b43f..33f45a980967 100644
 +	return crypto_gcm_create_common(tmpl, tb, ctr_name, "ghash");
  }
  
- static int crypto_gcm_base_create(struct crypto_template *tmpl,
-@@ -732,7 +726,6 @@ static int crypto_gcm_base_create(struct crypto_template *tmpl,
+ static struct crypto_template crypto_gcm_tmpl = {
+@@ -738,7 +732,6 @@ static int crypto_gcm_base_create(struct crypto_template *tmpl,
  {
  	const char *ctr_name;
  	const char *ghash_name;
@@ -117,7 +117,7 @@ index ff498411b43f..33f45a980967 100644
  
  	ctr_name = crypto_attr_alg_name(tb[1]);
  	if (IS_ERR(ctr_name))
-@@ -742,12 +735,7 @@ static int crypto_gcm_base_create(struct crypto_template *tmpl,
+@@ -748,12 +741,7 @@ static int crypto_gcm_base_create(struct crypto_template *tmpl,
  	if (IS_ERR(ghash_name))
  		return PTR_ERR(ghash_name);
  
@@ -130,7 +130,7 @@ index ff498411b43f..33f45a980967 100644
 +	return crypto_gcm_create_common(tmpl, tb, ctr_name, ghash_name);
  }
  
- static int crypto_rfc4106_setkey(struct crypto_aead *parent, const u8 *key,
+ static struct crypto_template crypto_gcm_base_tmpl = {
 -- 
 2.7.4
 
