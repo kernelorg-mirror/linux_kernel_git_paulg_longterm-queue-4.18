@@ -127,7 +127,6 @@ mlxsw-spectrum_switchdev-Add-MDB-entries-in-prepare-.patch
 mlxsw-core-Do-not-use-WQ_MEM_RECLAIM-for-EMAD-workqu.patch
 mlxsw-core-Do-not-use-WQ_MEM_RECLAIM-for-mlxsw-order.patch
 mlxsw-core-Do-not-use-WQ_MEM_RECLAIM-for-mlxsw-workq.patch
-net-tls-fix-the-IV-leaks.patch
 NFC-nci-Add-some-bounds-checking-in-nci_hci_cmd_rece.patch
 nfc-nci-Potential-off-by-one-in-pipes-array.patch
 x86-kprobes-Avoid-kretprobe-recursion-bug.patch
