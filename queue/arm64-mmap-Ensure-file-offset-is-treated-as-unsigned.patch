@@ -1,4 +1,4 @@
-From f08cae2f28db24d95be5204046b60618d8de4ddc Mon Sep 17 00:00:00 2001
+From 66ef62461a0c70033172c3d694f538aed3fcab1a Mon Sep 17 00:00:00 2001
 From: Boyang Zhou <zhouby_cn@126.com>
 Date: Mon, 29 Apr 2019 15:27:19 +0100
 Subject: [PATCH] arm64: mmap: Ensure file offset is treated as unsigned
@@ -21,15 +21,15 @@ Signed-off-by: Boyang Zhou <zhouby_cn@126.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
 
 diff --git a/arch/arm64/kernel/sys.c b/arch/arm64/kernel/sys.c
-index b44065fb1616..6f91e8116514 100644
+index 72981bae10eb..750919e083b3 100644
 --- a/arch/arm64/kernel/sys.c
 +++ b/arch/arm64/kernel/sys.c
-@@ -31,7 +31,7 @@
+@@ -29,7 +29,7 @@
  
- SYSCALL_DEFINE6(mmap, unsigned long, addr, unsigned long, len,
- 		unsigned long, prot, unsigned long, flags,
--		unsigned long, fd, off_t, off)
-+		unsigned long, fd, unsigned long, off)
+ asmlinkage long sys_mmap(unsigned long addr, unsigned long len,
+ 			 unsigned long prot, unsigned long flags,
+-			 unsigned long fd, off_t off)
++			 unsigned long fd, unsigned long off)
  {
  	if (offset_in_page(off) != 0)
  		return -EINVAL;
