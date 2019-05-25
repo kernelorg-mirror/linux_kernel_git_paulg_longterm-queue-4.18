@@ -1,4 +1,4 @@
-From b191fa96ea6dc00d331dcc28c1f7db5e075693a0 Mon Sep 17 00:00:00 2001
+From d85cbed80828484942ddf7668c917bdbeccda922 Mon Sep 17 00:00:00 2001
 From: Masami Hiramatsu <mhiramat@kernel.org>
 Date: Sun, 24 Feb 2019 01:50:49 +0900
 Subject: [PATCH] x86/kprobes: Avoid kretprobe recursion bug
@@ -40,10 +40,10 @@ Link: http://lkml.kernel.org/r/155094064889.6137.972160690963039.stgit@devbox
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 
 diff --git a/arch/x86/kernel/kprobes/core.c b/arch/x86/kernel/kprobes/core.c
-index 18fbe9be2d68..fed46ddb1eef 100644
+index 61ede7cce59e..42b74dc99308 100644
 --- a/arch/x86/kernel/kprobes/core.c
 +++ b/arch/x86/kernel/kprobes/core.c
-@@ -749,11 +749,16 @@ asm(
+@@ -762,11 +762,16 @@ asm(
  NOKPROBE_SYMBOL(kretprobe_trampoline);
  STACK_FRAME_NON_STANDARD(kretprobe_trampoline);
  
@@ -54,13 +54,13 @@ index 18fbe9be2d68..fed46ddb1eef 100644
  /*
   * Called from kretprobe_trampoline
   */
- static __used void *trampoline_handler(struct pt_regs *regs)
+ __visible __used void *trampoline_handler(struct pt_regs *regs)
  {
 +	struct kprobe_ctlblk *kcb;
  	struct kretprobe_instance *ri = NULL;
  	struct hlist_head *head, empty_rp;
  	struct hlist_node *tmp;
-@@ -763,6 +768,17 @@ static __used void *trampoline_handler(struct pt_regs *regs)
+@@ -776,6 +781,17 @@ __visible __used void *trampoline_handler(struct pt_regs *regs)
  	void *frame_pointer;
  	bool skipped = false;
  
@@ -78,7 +78,7 @@ index 18fbe9be2d68..fed46ddb1eef 100644
  	INIT_HLIST_HEAD(&empty_rp);
  	kretprobe_hash_lock(current, &head, &flags);
  	/* fixup registers */
-@@ -838,10 +854,9 @@ static __used void *trampoline_handler(struct pt_regs *regs)
+@@ -851,10 +867,9 @@ __visible __used void *trampoline_handler(struct pt_regs *regs)
  		orig_ret_address = (unsigned long)ri->ret_addr;
  		if (ri->rp && ri->rp->handler) {
  			__this_cpu_write(current_kprobe, &ri->rp->kp);
@@ -90,7 +90,7 @@ index 18fbe9be2d68..fed46ddb1eef 100644
  		}
  
  		recycle_rp_inst(ri, &empty_rp);
-@@ -857,6 +872,9 @@ static __used void *trampoline_handler(struct pt_regs *regs)
+@@ -870,6 +885,9 @@ __visible __used void *trampoline_handler(struct pt_regs *regs)
  
  	kretprobe_hash_unlock(current, &flags);
  
