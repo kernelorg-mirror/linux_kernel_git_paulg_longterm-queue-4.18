@@ -1,10 +1,10 @@
-From a9e9bcb45b1525ba7aea26ed9441e8632aeeda58 Mon Sep 17 00:00:00 2001
+From bd42048e18ec9be0568a082c76609be2138ba471 Mon Sep 17 00:00:00 2001
 From: Waiman Long <longman@redhat.com>
 Date: Sun, 28 Apr 2019 17:25:38 -0400
 Subject: [PATCH] locking/rwsem: Prevent decrement of reader count before
  increment
 
-commit a9e9bcb45b1525ba7aea26ed9441e8632aeeda58 upstream.
+[ Upstream commit a9e9bcb45b1525ba7aea26ed9441e8632aeeda58 ]
 
 During my rwsem testing, it was found that after a down_read(), the
 reader count may occasionally become 0 or even negative. Consequently,
@@ -44,9 +44,12 @@ Cc: huang ying <huang.ying.caritas@gmail.com>
 Fixes: 70800c3c0cc5 ("locking/rwsem: Scan the wait_list for readers only once")
 Link: http://lkml.kernel.org/r/20190428212557.13482-2-longman@redhat.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+[PG: use 4.19.x version already backported here in 4.18.40]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/locking/rwsem-xadd.c b/kernel/locking/rwsem-xadd.c
-index 6b3ee9948bf1..0b1f77957240 100644
+index ef909357b84e..e41e4b4b5267 100644
 --- a/kernel/locking/rwsem-xadd.c
 +++ b/kernel/locking/rwsem-xadd.c
 @@ -130,6 +130,7 @@ static void __rwsem_mark_wake(struct rw_semaphore *sem,
@@ -57,7 +60,7 @@ index 6b3ee9948bf1..0b1f77957240 100644
  
  	/*
  	 * Take a peek at the queue head waiter such that we can determine
-@@ -188,18 +189,43 @@ static void __rwsem_mark_wake(struct rw_semaphore *sem,
+@@ -188,18 +189,42 @@ static void __rwsem_mark_wake(struct rw_semaphore *sem,
  	 * of the queue. We know that woken will be at least 1 as we accounted
  	 * for above. Note we increment the 'active part' of the count by the
  	 * number of readers before waking any processes up.
@@ -86,7 +89,6 @@ index 6b3ee9948bf1..0b1f77957240 100644
 +	list_cut_before(&wlist, &sem->wait_list, &waiter->list);
 +
 +	adjustment = woken * RWSEM_ACTIVE_READ_BIAS - adjustment;
-+	lockevent_cond_inc(rwsem_wake_reader, woken);
 +	if (list_empty(&sem->wait_list)) {
 +		/* hit end of list above */
 +		adjustment -= RWSEM_WAITING_BIAS;
@@ -106,13 +108,12 @@ index 6b3ee9948bf1..0b1f77957240 100644
  		/*
  		 * Ensure calling get_task_struct() before setting the reader
  		 * waiter to nil such that rwsem_down_read_failed() cannot
-@@ -213,16 +239,6 @@ static void __rwsem_mark_wake(struct rw_semaphore *sem,
- 		 */
- 		wake_q_add_safe(wake_q, tsk);
+@@ -215,15 +240,6 @@ static void __rwsem_mark_wake(struct rw_semaphore *sem,
+ 		/* wake_q_add() already take the task ref */
+ 		put_task_struct(tsk);
  	}
 -
 -	adjustment = woken * RWSEM_ACTIVE_READ_BIAS - adjustment;
--	lockevent_cond_inc(rwsem_wake_reader, woken);
 -	if (list_empty(&sem->wait_list)) {
 -		/* hit end of list above */
 -		adjustment -= RWSEM_WAITING_BIAS;
