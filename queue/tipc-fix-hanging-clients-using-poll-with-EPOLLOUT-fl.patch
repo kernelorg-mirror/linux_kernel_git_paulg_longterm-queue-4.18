@@ -1,4 +1,4 @@
-From ff946833b70e0c7f93de9a3f5b329b5ae2287b38 Mon Sep 17 00:00:00 2001
+From 59ec72f8ae96c52782f41a83cfa8d61cca020dd4 Mon Sep 17 00:00:00 2001
 From: Parthasarathy Bhuvaragan <parthasarathy.bhuvaragan@gmail.com>
 Date: Thu, 9 May 2019 07:13:42 +0200
 Subject: [PATCH] tipc: fix hanging clients using poll with EPOLLOUT flag
@@ -23,31 +23,31 @@ Acked-by: Jon Maloy <jon.maloy@ericsson.se>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/tipc/socket.c b/net/tipc/socket.c
-index 145e4decb0c9..dd8537f988c4 100644
+index 276fd7e63045..a51e3ed63a09 100644
 --- a/net/tipc/socket.c
 +++ b/net/tipc/socket.c
-@@ -736,11 +736,11 @@ static __poll_t tipc_poll(struct file *file, struct socket *sock,
+@@ -728,11 +728,11 @@ static __poll_t tipc_poll(struct file *file, struct socket *sock,
  
  	switch (sk->sk_state) {
  	case TIPC_ESTABLISHED:
 -	case TIPC_CONNECTING:
  		if (!tsk->cong_link_cnt && !tsk_conn_cong(tsk))
  			revents |= EPOLLOUT;
- 		/* fall through */
+ 		/* fall thru' */
  	case TIPC_LISTEN:
 +	case TIPC_CONNECTING:
  		if (!skb_queue_empty(&sk->sk_receive_queue))
  			revents |= EPOLLIN | EPOLLRDNORM;
  		break;
-@@ -2043,7 +2043,7 @@ static bool tipc_sk_filter_connect(struct tipc_sock *tsk, struct sk_buff *skb)
- 			if (msg_data_sz(hdr))
- 				return true;
- 			/* Empty ACK-, - wake up sleeping connect() and drop */
--			sk->sk_data_ready(sk);
-+			sk->sk_state_change(sk);
- 			msg_set_dest_droppable(hdr, 1);
- 			return false;
- 		}
+@@ -2032,7 +2032,7 @@ static bool tipc_sk_filter_connect(struct tipc_sock *tsk, struct sk_buff *skb)
+ 			return true;
+ 
+ 		/* If empty 'ACK-' message, wake up sleeping connect() */
+-		sk->sk_data_ready(sk);
++		sk->sk_state_change(sk);
+ 
+ 		/* 'ACK-' message is neither accepted nor rejected: */
+ 		msg_set_dest_droppable(hdr, 1);
 -- 
 2.7.4
 
