@@ -1,4 +1,4 @@
-From 6a1faa4a43f5fabf9cbeaa742d916e7b5e73120f Mon Sep 17 00:00:00 2001
+From 8b33f7fa4a0477844bb8d37b683ad592867713aa Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 18 Apr 2019 14:44:27 -0700
 Subject: [PATCH] crypto: ccm - fix incompatibility between "ccm" and
@@ -35,10 +35,10 @@ Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 
 diff --git a/crypto/ccm.c b/crypto/ccm.c
-index 3d036df0f4d4..c1ef9d0b4271 100644
+index 0a083342ec8c..8104c564dd31 100644
 --- a/crypto/ccm.c
 +++ b/crypto/ccm.c
-@@ -458,7 +458,6 @@ static void crypto_ccm_free(struct aead_instance *inst)
+@@ -455,7 +455,6 @@ static void crypto_ccm_free(struct aead_instance *inst)
  
  static int crypto_ccm_create_common(struct crypto_template *tmpl,
  				    struct rtattr **tb,
@@ -46,7 +46,7 @@ index 3d036df0f4d4..c1ef9d0b4271 100644
  				    const char *ctr_name,
  				    const char *mac_name)
  {
-@@ -486,7 +485,8 @@ static int crypto_ccm_create_common(struct crypto_template *tmpl,
+@@ -483,7 +482,8 @@ static int crypto_ccm_create_common(struct crypto_template *tmpl,
  
  	mac = __crypto_hash_alg_common(mac_alg);
  	err = -EINVAL;
@@ -56,7 +56,7 @@ index 3d036df0f4d4..c1ef9d0b4271 100644
  		goto out_put_mac;
  
  	inst = kzalloc(sizeof(*inst) + sizeof(*ictx), GFP_KERNEL);
-@@ -509,23 +509,27 @@ static int crypto_ccm_create_common(struct crypto_template *tmpl,
+@@ -506,23 +506,27 @@ static int crypto_ccm_create_common(struct crypto_template *tmpl,
  
  	ctr = crypto_spawn_skcipher_alg(&ictx->ctr);
  
@@ -90,7 +90,7 @@ index 3d036df0f4d4..c1ef9d0b4271 100644
  	inst->alg.base.cra_flags = ctr->base.cra_flags & CRYPTO_ALG_ASYNC;
  	inst->alg.base.cra_priority = (mac->base.cra_priority +
  				       ctr->base.cra_priority) / 2;
-@@ -567,7 +571,6 @@ static int crypto_ccm_create(struct crypto_template *tmpl, struct rtattr **tb)
+@@ -564,7 +568,6 @@ static int crypto_ccm_create(struct crypto_template *tmpl, struct rtattr **tb)
  	const char *cipher_name;
  	char ctr_name[CRYPTO_MAX_ALG_NAME];
  	char mac_name[CRYPTO_MAX_ALG_NAME];
@@ -98,7 +98,7 @@ index 3d036df0f4d4..c1ef9d0b4271 100644
  
  	cipher_name = crypto_attr_alg_name(tb[1]);
  	if (IS_ERR(cipher_name))
-@@ -581,35 +584,24 @@ static int crypto_ccm_create(struct crypto_template *tmpl, struct rtattr **tb)
+@@ -578,12 +581,7 @@ static int crypto_ccm_create(struct crypto_template *tmpl, struct rtattr **tb)
  		     cipher_name) >= CRYPTO_MAX_ALG_NAME)
  		return -ENAMETOOLONG;
  
@@ -111,7 +111,8 @@ index 3d036df0f4d4..c1ef9d0b4271 100644
 +	return crypto_ccm_create_common(tmpl, tb, ctr_name, mac_name);
  }
  
- static int crypto_ccm_base_create(struct crypto_template *tmpl,
+ static struct crypto_template crypto_ccm_tmpl = {
+@@ -596,23 +594,17 @@ static int crypto_ccm_base_create(struct crypto_template *tmpl,
  				  struct rtattr **tb)
  {
  	const char *ctr_name;
@@ -139,7 +140,7 @@ index 3d036df0f4d4..c1ef9d0b4271 100644
 +	return crypto_ccm_create_common(tmpl, tb, ctr_name, mac_name);
  }
  
- static int crypto_rfc4309_setkey(struct crypto_aead *parent, const u8 *key,
+ static struct crypto_template crypto_ccm_base_tmpl = {
 -- 
 2.7.4
 
