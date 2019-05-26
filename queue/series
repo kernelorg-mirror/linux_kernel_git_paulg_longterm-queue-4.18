@@ -250,7 +250,6 @@ jbd2-fix-potential-double-free.patch
 KVM-x86-Skip-EFER-vs.-guest-CPUID-checks-for-host-in.patch
 KVM-lapic-Busy-wait-for-timer-to-expire-when-using-h.patch
 kbuild-turn-auto.conf.cmd-into-a-mandatory-include-f.patch
-xen-pvh-set-xen_domain_type-to-HVM-in-xen_pvh_init.patch
 libnvdimm-namespace-Fix-label-tracking-error.patch
 iov_iter-optimize-page_copy_sane.patch
 pstore-Centralize-init-exit-routines.patch
