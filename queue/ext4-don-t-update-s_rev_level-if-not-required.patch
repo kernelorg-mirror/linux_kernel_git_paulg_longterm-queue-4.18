@@ -1,4 +1,4 @@
-From c9e716eb9b3455a83ed7c5f5a81256a3da779a95 Mon Sep 17 00:00:00 2001
+From 0d0ad161cff651186b35427d263eacf68e94dff1 Mon Sep 17 00:00:00 2001
 From: Andreas Dilger <adilger@dilger.ca>
 Date: Thu, 14 Feb 2019 17:52:18 -0500
 Subject: [PATCH] ext4: don't update s_rev_level if not required
@@ -19,10 +19,10 @@ Signed-off-by: Andreas Dilger <adilger@dilger.ca>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 
 diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index 508a37ec9271..b8fde74ff76d 100644
+index d20fe18d9411..4b4ea9fa1533 100644
 --- a/fs/ext4/ext4.h
 +++ b/fs/ext4/ext4.h
-@@ -1665,6 +1665,8 @@ static inline void ext4_clear_state_flags(struct ext4_inode_info *ei)
+@@ -1656,6 +1656,8 @@ static inline void ext4_clear_state_flags(struct ext4_inode_info *ei)
  #define EXT4_FEATURE_INCOMPAT_INLINE_DATA	0x8000 /* data in inode */
  #define EXT4_FEATURE_INCOMPAT_ENCRYPT		0x10000
  
@@ -31,7 +31,7 @@ index 508a37ec9271..b8fde74ff76d 100644
  #define EXT4_FEATURE_COMPAT_FUNCS(name, flagname) \
  static inline bool ext4_has_feature_##name(struct super_block *sb) \
  { \
-@@ -1673,6 +1675,7 @@ static inline bool ext4_has_feature_##name(struct super_block *sb) \
+@@ -1664,6 +1666,7 @@ static inline bool ext4_has_feature_##name(struct super_block *sb) \
  } \
  static inline void ext4_set_feature_##name(struct super_block *sb) \
  { \
@@ -39,7 +39,7 @@ index 508a37ec9271..b8fde74ff76d 100644
  	EXT4_SB(sb)->s_es->s_feature_compat |= \
  		cpu_to_le32(EXT4_FEATURE_COMPAT_##flagname); \
  } \
-@@ -1690,6 +1693,7 @@ static inline bool ext4_has_feature_##name(struct super_block *sb) \
+@@ -1681,6 +1684,7 @@ static inline bool ext4_has_feature_##name(struct super_block *sb) \
  } \
  static inline void ext4_set_feature_##name(struct super_block *sb) \
  { \
@@ -47,7 +47,7 @@ index 508a37ec9271..b8fde74ff76d 100644
  	EXT4_SB(sb)->s_es->s_feature_ro_compat |= \
  		cpu_to_le32(EXT4_FEATURE_RO_COMPAT_##flagname); \
  } \
-@@ -1707,6 +1711,7 @@ static inline bool ext4_has_feature_##name(struct super_block *sb) \
+@@ -1698,6 +1702,7 @@ static inline bool ext4_has_feature_##name(struct super_block *sb) \
  } \
  static inline void ext4_set_feature_##name(struct super_block *sb) \
  { \
@@ -55,7 +55,7 @@ index 508a37ec9271..b8fde74ff76d 100644
  	EXT4_SB(sb)->s_es->s_feature_incompat |= \
  		cpu_to_le32(EXT4_FEATURE_INCOMPAT_##flagname); \
  } \
-@@ -2675,7 +2680,6 @@ do {									\
+@@ -2664,7 +2669,6 @@ do {									\
  
  #endif
  
@@ -64,10 +64,10 @@ index 508a37ec9271..b8fde74ff76d 100644
  					__u32 compat);
  extern int ext4_update_rocompat_feature(handle_t *handle,
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 9c3402ec85bc..2b6eefbc3b34 100644
+index 18a174d4e4b1..21337a9f3073 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -5345,7 +5345,6 @@ static int ext4_do_update_inode(handle_t *handle,
+@@ -5287,7 +5287,6 @@ static int ext4_do_update_inode(handle_t *handle,
  		err = ext4_journal_get_write_access(handle, EXT4_SB(sb)->s_sbh);
  		if (err)
  			goto out_brelse;
@@ -76,13 +76,13 @@ index 9c3402ec85bc..2b6eefbc3b34 100644
  		ext4_handle_sync(handle);
  		err = ext4_handle_dirty_super(handle, sb);
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index fb12d3c17c1b..6e4cac646345 100644
+index 0f19fce0833a..1171091e1005 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
-@@ -2249,7 +2249,6 @@ static int ext4_setup_super(struct super_block *sb, struct ext4_super_block *es,
+@@ -2240,7 +2240,6 @@ static int ext4_setup_super(struct super_block *sb, struct ext4_super_block *es,
  		es->s_max_mnt_count = cpu_to_le16(EXT4_DFL_MAX_MNT_COUNT);
  	le16_add_cpu(&es->s_mnt_count, 1);
- 	ext4_update_tstamp(es, s_mtime);
+ 	es->s_mtime = cpu_to_le32(get_seconds());
 -	ext4_update_dynamic_rev(sb);
  	if (sbi->s_journal)
  		ext4_set_feature_journal_needs_recovery(sb);
