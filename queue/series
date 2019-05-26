@@ -211,7 +211,6 @@ crypto-ccree-HOST_POWER_DOWN_EN-should-be-the-last-C.patch
 crypto-ccree-add-function-to-handle-cryptocell-tee-f.patch
 crypto-ccree-handle-tee-fips-error-during-power-mana.patch
 mm-mincore.c-make-mincore-more-conservative.patch
-mm-huge_memory-fix-vmf_insert_pfn_-pmd-pud-crash-han.patch
 mm-hugetlb.c-don-t-put_page-in-lock-of-hugetlb_lock.patch
 hugetlb-use-same-fault-hash-key-for-shared-and-priva.patch
 ocfs2-fix-ocfs2-read-inode-data-panic-in-ocfs2_iget.patch
