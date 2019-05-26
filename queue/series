@@ -257,3 +257,5 @@ pstore-Allocate-compression-during-late_initcall.patch
 pstore-Refactor-compression-initialization.patch
 ext4-fix-compile-error-when-using-BUFFER_TRACE.patch
 ext4-don-t-update-s_rev_level-if-not-required.patch
+
+Linux-4.18.40.patch
