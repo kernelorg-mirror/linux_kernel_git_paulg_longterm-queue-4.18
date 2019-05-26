@@ -1,4 +1,4 @@
-From c3f3ce049f7d97cc7ec9c01cb51d9ec74e0f37c2 Mon Sep 17 00:00:00 2001
+From 527d6f639161f2c792f354a99b0d2ed7fb57ad2b Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Tue, 14 May 2019 15:40:46 -0700
 Subject: [PATCH] userfaultfd: use RCU to free the task struct when fork fails
@@ -58,10 +58,10 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/kernel/fork.c b/kernel/fork.c
-index 737db1828437..b409e792aadc 100644
+index dcf305ec4e2b..ebe4380140a7 100644
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -955,6 +955,15 @@ static void mm_init_aio(struct mm_struct *mm)
+@@ -898,6 +898,15 @@ static void mm_init_aio(struct mm_struct *mm)
  #endif
  }
  
@@ -77,7 +77,7 @@ index 737db1828437..b409e792aadc 100644
  static void mm_init_owner(struct mm_struct *mm, struct task_struct *p)
  {
  #ifdef CONFIG_MEMCG
-@@ -1343,6 +1352,7 @@ static struct mm_struct *dup_mm(struct task_struct *tsk,
+@@ -1277,6 +1286,7 @@ static struct mm_struct *dup_mm(struct task_struct *tsk)
  free_pt:
  	/* don't put binfmt in mmput, we haven't got module yet */
  	mm->binfmt = NULL;
@@ -85,8 +85,8 @@ index 737db1828437..b409e792aadc 100644
  	mmput(mm);
  
  fail_nomem:
-@@ -1726,6 +1736,21 @@ static int pidfd_create(struct pid *pid)
- 	return fd;
+@@ -1594,6 +1604,21 @@ static inline void rcu_copy_process(struct task_struct *p)
+ #endif /* #ifdef CONFIG_TASKS_RCU */
  }
  
 +static void __delayed_free_task(struct rcu_head *rhp)
@@ -107,7 +107,7 @@ index 737db1828437..b409e792aadc 100644
  /*
   * This creates a new process as a copy of the old one,
   * but does not actually start it yet.
-@@ -2233,8 +2258,10 @@ bad_fork_cleanup_io:
+@@ -2032,8 +2057,10 @@ static __latent_entropy struct task_struct *copy_process(
  bad_fork_cleanup_namespaces:
  	exit_task_namespaces(p);
  bad_fork_cleanup_mm:
@@ -119,15 +119,15 @@ index 737db1828437..b409e792aadc 100644
  bad_fork_cleanup_signal:
  	if (!(clone_flags & CLONE_THREAD))
  		free_signal_struct(p->signal);
-@@ -2265,7 +2292,7 @@ bad_fork_cleanup_count:
+@@ -2064,7 +2091,7 @@ static __latent_entropy struct task_struct *copy_process(
  bad_fork_free:
  	p->state = TASK_DEAD;
  	put_task_stack(p);
 -	free_task(p);
 +	delayed_free_task(p);
  fork_out:
- 	spin_lock_irq(&current->sighand->siglock);
- 	hlist_del_init(&delayed.node);
+ 	return ERR_PTR(retval);
+ }
 -- 
 2.7.4
 
