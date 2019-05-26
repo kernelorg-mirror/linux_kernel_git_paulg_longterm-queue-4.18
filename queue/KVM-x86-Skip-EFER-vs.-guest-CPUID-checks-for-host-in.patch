@@ -1,4 +1,4 @@
-From 11988499e62b310f3bf6f6d0a807a06d3f9ccc96 Mon Sep 17 00:00:00 2001
+From a0b8fa7ed5a9abdd4d2f2454bf1a208c5c828168 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Tue, 2 Apr 2019 08:19:15 -0700
 Subject: [PATCH] KVM: x86: Skip EFER vs. guest CPUID checks for host-initiated
@@ -26,10 +26,10 @@ Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index a0d1fc80ac5a..5d7dcd06d08a 100644
+index e4a531cbdae8..a2085e2c2893 100644
 --- a/arch/x86/kvm/x86.c
 +++ b/arch/x86/kvm/x86.c
-@@ -1258,31 +1258,42 @@ static int do_get_msr_feature(struct kvm_vcpu *vcpu, unsigned index, u64 *data)
+@@ -1156,31 +1156,42 @@ static int do_get_msr_feature(struct kvm_vcpu *vcpu, unsigned index, u64 *data)
  	return 0;
  }
  
@@ -84,8 +84,8 @@ index a0d1fc80ac5a..5d7dcd06d08a 100644
  
  	efer &= ~EFER_LMA;
  	efer |= vcpu->arch.efer & EFER_LMA;
-@@ -2452,7 +2463,7 @@ int kvm_set_msr_common(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
- 		vcpu->arch.arch_capabilities = data;
+@@ -2345,7 +2356,7 @@ int kvm_set_msr_common(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
+ 			vcpu->arch.microcode_version = data;
  		break;
  	case MSR_EFER:
 -		return set_efer(vcpu, data);
