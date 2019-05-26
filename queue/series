@@ -197,6 +197,7 @@ ALSA-hda-realtek-EAPD-turn-on-later.patch
 ALSA-hdea-realtek-Headset-fixup-for-System76-Gazelle.patch
 ASoC-max98090-Fix-restore-of-DAPM-Muxes.patch
 ASoC-RT5677-SPI-Disable-16Bit-SPI-Transfers.patch
+ASoC-fsl_esai-Mark-expected-switch-fall-through.patch
 ASoC-fsl_esai-Fix-missing-break-in-switch-statement.patch
 ASoC-codec-hdac_hdmi-add-device_link-to-card-device.patch
 bpf-arm64-remove-prefetch-insn-in-xadd-mapping.patch
