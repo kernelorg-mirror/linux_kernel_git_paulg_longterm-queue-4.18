@@ -1,4 +1,4 @@
-From 01c8327667c249818d3712c3e25c7ad2aca7f389 Mon Sep 17 00:00:00 2001
+From cc1e697a7e3cff7b2d055145c8ca145b30739d65 Mon Sep 17 00:00:00 2001
 From: Libin Yang <libin.yang@intel.com>
 Date: Sat, 13 Apr 2019 21:18:12 +0800
 Subject: [PATCH] ASoC: codec: hdac_hdmi add device_link to card device
@@ -19,11 +19,11 @@ Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
 
 diff --git a/sound/soc/codecs/hdac_hdmi.c b/sound/soc/codecs/hdac_hdmi.c
-index 5eeb0fe836a9..4de1fbfa8827 100644
+index 84f7a7a36e4b..4554e8471664 100644
 --- a/sound/soc/codecs/hdac_hdmi.c
 +++ b/sound/soc/codecs/hdac_hdmi.c
-@@ -1855,6 +1855,17 @@ static int hdmi_codec_probe(struct snd_soc_component *component)
- 	hdmi->card = dapm->card->snd_card;
+@@ -1836,6 +1836,17 @@ static int hdmi_codec_probe(struct snd_soc_component *component)
+ 	edev->card = dapm->card->snd_card;
  
  	/*
 +	 * Setup a device_link between card device and HDMI codec device.
