@@ -17,6 +17,7 @@ Tested-by: Kai Krakow <kai@kaishome.de>
 Reported-by: Paolo Valente <paolo.valente@linaro.org>
 Fixes: f0635b8a416e ("bfq: calculate shallow depths at init time")
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[PG: ops ---> ops.mq for older 4.18.x codebase.]
 
 diff --git a/block/bfq-iosched.c b/block/bfq-iosched.c
 index dfb8cb0af13a..5ba1e0d841b4 100644
@@ -59,8 +60,8 @@ index 9516304a38ee..fc60ed7e940e 100644
  		}
  		if (ret)
  			break;
-+		if (q->elevator && q->elevator->type->ops.depth_updated)
-+			q->elevator->type->ops.depth_updated(hctx);
++		if (q->elevator && q->elevator->type->ops.mq.depth_updated)
++			q->elevator->type->ops.mq.depth_updated(hctx);
  	}
  
  	if (!ret)
