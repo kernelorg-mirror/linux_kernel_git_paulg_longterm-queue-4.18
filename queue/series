@@ -195,12 +195,10 @@ ALSA-usb-audio-Fix-a-memory-leak-bug.patch
 ALSA-hda-hdmi-Read-the-pin-sense-from-register-when-.patch
 ALSA-hda-hdmi-Consider-eld_valid-when-reporting-jack.patch
 ALSA-hda-realtek-EAPD-turn-on-later.patch
-ALSA-hdea-realtek-Headset-fixup-for-System76-Gazelle.patch
 ASoC-max98090-Fix-restore-of-DAPM-Muxes.patch
 ASoC-RT5677-SPI-Disable-16Bit-SPI-Transfers.patch
 ASoC-fsl_esai-Mark-expected-switch-fall-through.patch
 ASoC-fsl_esai-Fix-missing-break-in-switch-statement.patch
-ASoC-codec-hdac_hdmi-add-device_link-to-card-device.patch
 bpf-arm64-remove-prefetch-insn-in-xadd-mapping.patch
 crypto-ccree-remove-special-handling-of-chained-sg.patch
 crypto-ccree-fix-mem-leak-on-error-path.patch
@@ -244,7 +242,6 @@ tty-Don-t-force-RISCV-SBI-console-as-preferred-conso.patch
 ext4-fix-data-corruption-caused-by-overlapping-unali.patch
 ext4-fix-use-after-free-in-dx_release.patch
 ext4-avoid-panic-during-forced-reboot-due-to-aborted.patch
-ALSA-hda-realtek-Corrected-fixup-for-System76-Gazell.patch
 ALSA-hda-realtek-Fixup-headphone-noise-via-runtime-s.patch
 ALSA-hda-realtek-Fix-for-Lenovo-B50-70-inverted-inte.patch
 jbd2-fix-potential-double-free.patch
