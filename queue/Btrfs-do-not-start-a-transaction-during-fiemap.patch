@@ -1,4 +1,4 @@
-From 03628cdbc64db6262e50d0357960a4e9562676a1 Mon Sep 17 00:00:00 2001
+From 66bd2b3acf1a41e46a4b335e1f32d7509d1d8c6b Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Mon, 15 Apr 2019 14:50:51 +0100
 Subject: [PATCH] Btrfs: do not start a transaction during fiemap
@@ -69,12 +69,13 @@ CC: stable@vger.kernel.org # 4.14+
 Reviewed-by: Qu Wenruo <wqu@suse.com>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/backref.c b/fs/btrfs/backref.c
-index 849b8c767efb..982152d3f920 100644
+index 0a8e2e29a66b..993226aa2ea7 100644
 --- a/fs/btrfs/backref.c
 +++ b/fs/btrfs/backref.c
-@@ -1460,8 +1460,8 @@ int btrfs_find_all_roots(struct btrfs_trans_handle *trans,
+@@ -1452,8 +1452,8 @@ int btrfs_find_all_roots(struct btrfs_trans_handle *trans,
   * callers (such as fiemap) which want to know whether the extent is
   * shared but do not need a ref count.
   *
@@ -85,7 +86,7 @@ index 849b8c767efb..982152d3f920 100644
   *
   * Return: 0 if extent is not shared, 1 if it is shared, < 0 on error.
   */
-@@ -1484,13 +1484,16 @@ int btrfs_check_shared(struct btrfs_root *root, u64 inum, u64 bytenr)
+@@ -1476,13 +1476,16 @@ int btrfs_check_shared(struct btrfs_root *root, u64 inum, u64 bytenr)
  	tmp = ulist_alloc(GFP_NOFS);
  	roots = ulist_alloc(GFP_NOFS);
  	if (!tmp || !roots) {
@@ -106,7 +107,7 @@ index 849b8c767efb..982152d3f920 100644
  		trans = NULL;
  		down_read(&fs_info->commit_root_sem);
  	} else {
-@@ -1523,6 +1526,7 @@ int btrfs_check_shared(struct btrfs_root *root, u64 inum, u64 bytenr)
+@@ -1515,6 +1518,7 @@ int btrfs_check_shared(struct btrfs_root *root, u64 inum, u64 bytenr)
  	} else {
  		up_read(&fs_info->commit_root_sem);
  	}

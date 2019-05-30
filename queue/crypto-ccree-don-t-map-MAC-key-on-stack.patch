@@ -1,4 +1,4 @@
-From 874e163759f27e0a9988c5d1f4605e3f25564fd2 Mon Sep 17 00:00:00 2001
+From 1cdb2f6fda887e57a255e92c422708f368a0c986 Mon Sep 17 00:00:00 2001
 From: Gilad Ben-Yossef <gilad@benyossef.com>
 Date: Thu, 18 Apr 2019 16:39:04 +0300
 Subject: [PATCH] crypto: ccree - don't map MAC key on stack
@@ -11,12 +11,13 @@ a slab buffer before mapping to gurantee proper DMA mapping.
 Signed-off-by: Gilad Ben-Yossef <gilad@benyossef.com>
 Cc: stable@vger.kernel.org # v4.19+
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ccree/cc_hash.c b/drivers/crypto/ccree/cc_hash.c
-index 36e9fb4141f8..a6abe4e3bb0e 100644
+index e4ebde05a8a0..570d48c310ca 100644
 --- a/drivers/crypto/ccree/cc_hash.c
 +++ b/drivers/crypto/ccree/cc_hash.c
-@@ -69,6 +69,7 @@ struct cc_hash_alg {
+@@ -64,6 +64,7 @@ struct cc_hash_alg {
  struct hash_key_req_ctx {
  	u32 keylen;
  	dma_addr_t key_dma_addr;
@@ -24,7 +25,7 @@ index 36e9fb4141f8..a6abe4e3bb0e 100644
  };
  
  /* hash per-session context */
-@@ -742,13 +743,20 @@ static int cc_hash_setkey(struct crypto_ahash *ahash, const u8 *key,
+@@ -724,13 +725,20 @@ static int cc_hash_setkey(struct crypto_ahash *ahash, const u8 *key,
  	ctx->key_params.keylen = keylen;
  	ctx->key_params.key_dma_addr = 0;
  	ctx->is_hmac = true;
@@ -47,7 +48,7 @@ index 36e9fb4141f8..a6abe4e3bb0e 100644
  			return -ENOMEM;
  		}
  		dev_dbg(dev, "mapping key-buffer: key_dma_addr=%pad keylen=%u\n",
-@@ -899,6 +907,9 @@ out:
+@@ -881,6 +889,9 @@ static int cc_hash_setkey(struct crypto_ahash *ahash, const u8 *key,
  		dev_dbg(dev, "Unmapped key-buffer: key_dma_addr=%pad keylen=%u\n",
  			&ctx->key_params.key_dma_addr, ctx->key_params.keylen);
  	}
@@ -57,7 +58,7 @@ index 36e9fb4141f8..a6abe4e3bb0e 100644
  	return rc;
  }
  
-@@ -925,11 +936,16 @@ static int cc_xcbc_setkey(struct crypto_ahash *ahash,
+@@ -907,11 +918,16 @@ static int cc_xcbc_setkey(struct crypto_ahash *ahash,
  
  	ctx->key_params.keylen = keylen;
  
@@ -75,7 +76,7 @@ index 36e9fb4141f8..a6abe4e3bb0e 100644
  		return -ENOMEM;
  	}
  	dev_dbg(dev, "mapping key-buffer: key_dma_addr=%pad keylen=%u\n",
-@@ -981,6 +997,8 @@ static int cc_xcbc_setkey(struct crypto_ahash *ahash,
+@@ -963,6 +979,8 @@ static int cc_xcbc_setkey(struct crypto_ahash *ahash,
  	dev_dbg(dev, "Unmapped key-buffer: key_dma_addr=%pad keylen=%u\n",
  		&ctx->key_params.key_dma_addr, ctx->key_params.keylen);
  

@@ -1,4 +1,4 @@
-From 46ca3f735f345c9d87383dd3a09fa5d43870770e Mon Sep 17 00:00:00 2001
+From 14802349b359b949d8056e1f28830057ee813082 Mon Sep 17 00:00:00 2001
 From: Sergei Trofimovich <slyfox@gentoo.org>
 Date: Sun, 10 Mar 2019 21:24:15 +0000
 Subject: [PATCH] tty/vt: fix write/write race in ioctl(KDSKBSENT) handler
@@ -77,9 +77,10 @@ Link: https://lkml.org/lkml/2019/2/17/256
 Signed-off-by: Sergei Trofimovich <slyfox@gentoo.org>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
-index 88312c6c92cc..0617e87ab343 100644
+index d5b4a2b44ab8..5a2dc22023b3 100644
 --- a/drivers/tty/vt/keyboard.c
 +++ b/drivers/tty/vt/keyboard.c
 @@ -123,6 +123,7 @@ static const int NR_TYPES = ARRAY_SIZE(max_vals);
@@ -90,7 +91,7 @@ index 88312c6c92cc..0617e87ab343 100644
  static unsigned long key_down[BITS_TO_LONGS(KEY_CNT)];	/* keyboard key bitmap */
  static unsigned char shift_down[NR_SHIFT];		/* shift state counters.. */
  static bool dead_key_next;
-@@ -1990,11 +1991,12 @@ int vt_do_kdgkb_ioctl(int cmd, struct kbsentry __user *user_kdgkb, int perm)
+@@ -1960,11 +1961,12 @@ int vt_do_kdgkb_ioctl(int cmd, struct kbsentry __user *user_kdgkb, int perm)
  	char *p;
  	u_char *q;
  	u_char __user *up;
@@ -104,7 +105,7 @@ index 88312c6c92cc..0617e87ab343 100644
  
  	if (!capable(CAP_SYS_TTY_CONFIG))
  		perm = 0;
-@@ -2037,7 +2039,14 @@ int vt_do_kdgkb_ioctl(int cmd, struct kbsentry __user *user_kdgkb, int perm)
+@@ -2007,7 +2009,14 @@ int vt_do_kdgkb_ioctl(int cmd, struct kbsentry __user *user_kdgkb, int perm)
  			goto reterr;
  		}
  
@@ -119,7 +120,7 @@ index 88312c6c92cc..0617e87ab343 100644
  		first_free = funcbufptr + (funcbufsize - funcbufleft);
  		for (j = i+1; j < MAX_NR_FUNC && !func_table[j]; j++)
  			;
-@@ -2045,10 +2054,12 @@ int vt_do_kdgkb_ioctl(int cmd, struct kbsentry __user *user_kdgkb, int perm)
+@@ -2015,10 +2024,12 @@ int vt_do_kdgkb_ioctl(int cmd, struct kbsentry __user *user_kdgkb, int perm)
  			fj = func_table[j];
  		else
  			fj = first_free;
@@ -133,7 +134,7 @@ index 88312c6c92cc..0617e87ab343 100644
  			memmove(fj + delta, fj, first_free - fj);
  			for (k = j; k < MAX_NR_FUNC; k++)
  			    if (func_table[k])
-@@ -2061,20 +2072,28 @@ int vt_do_kdgkb_ioctl(int cmd, struct kbsentry __user *user_kdgkb, int perm)
+@@ -2031,20 +2042,28 @@ int vt_do_kdgkb_ioctl(int cmd, struct kbsentry __user *user_kdgkb, int perm)
  		    sz = 256;
  		    while (sz < funcbufsize - funcbufleft + delta)
  		      sz <<= 1;
@@ -166,7 +167,7 @@ index 88312c6c92cc..0617e87ab343 100644
  		    if (first_free > fj) {
  			memmove(fnw + (fj - funcbufptr) + delta, fj, first_free - fj);
  			for (k = j; k < MAX_NR_FUNC; k++)
-@@ -2087,7 +2106,9 @@ int vt_do_kdgkb_ioctl(int cmd, struct kbsentry __user *user_kdgkb, int perm)
+@@ -2057,7 +2076,9 @@ int vt_do_kdgkb_ioctl(int cmd, struct kbsentry __user *user_kdgkb, int perm)
  		    funcbufleft = funcbufleft - delta + sz - funcbufsize;
  		    funcbufsize = sz;
  		}

@@ -1,4 +1,4 @@
-From becf2319f320cae43e20cf179cc51a355a0deb5f Mon Sep 17 00:00:00 2001
+From 335348bf4802b9f45b0ebb983e06b4090cb1a8a2 Mon Sep 17 00:00:00 2001
 From: Florian Westphal <fw@strlen.de>
 Date: Mon, 25 Mar 2019 23:11:53 +0100
 Subject: [PATCH] selftests: netfilter: check icmp pkttoobig errors are set as
@@ -21,6 +21,7 @@ outer dst in reverse direction" check before setting related state.
 Link: https://www.synacktiv.com/posts/systems/icmp-reachable.html
 Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/netfilter/Makefile b/tools/testing/selftests/netfilter/Makefile
 index c9ff2b47bd1c..a37cb1192c6a 100644

@@ -1,4 +1,4 @@
-From ddccb6dbe780d68133191477571cb7c69e17bb8c Mon Sep 17 00:00:00 2001
+From 330c1674a56b26951558b03ca43954ebaea3c43f Mon Sep 17 00:00:00 2001
 From: "zhangyi (F)" <yi.zhang@huawei.com>
 Date: Thu, 21 Feb 2019 11:29:10 -0500
 Subject: [PATCH] ext4: fix compile error when using BUFFER_TRACE
@@ -18,12 +18,13 @@ Fixes: c03b45b853f58 ("ext4, project: expand inode extra size if possible")
 Signed-off-by: zhangyi (F) <yi.zhang@huawei.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 2b6eefbc3b34..f84cf62fd290 100644
+index e4cb79725387..18a174d4e4b1 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -5995,7 +5995,7 @@ int ext4_expand_extra_isize(struct inode *inode,
+@@ -5930,7 +5930,7 @@ int ext4_expand_extra_isize(struct inode *inode,
  
  	ext4_write_lock_xattr(inode, &no_expand);
  

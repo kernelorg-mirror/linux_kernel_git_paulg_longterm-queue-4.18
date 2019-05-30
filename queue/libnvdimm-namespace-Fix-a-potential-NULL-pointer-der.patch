@@ -1,4 +1,4 @@
-From 55c1fc0af29a6c1b92f217b7eb7581a882e0c07c Mon Sep 17 00:00:00 2001
+From fa9bf22e9b81fb760362ea7c29a57999ccf85354 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Tue, 12 Mar 2019 03:20:34 -0500
 Subject: [PATCH] libnvdimm/namespace: Fix a potential NULL pointer dereference
@@ -10,12 +10,13 @@ pointer dereference.
 
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvdimm/namespace_devs.c b/drivers/nvdimm/namespace_devs.c
-index 7849bf1812c4..f293556cbbf6 100644
+index 77ddc32e45c5..3f279854583e 100644
 --- a/drivers/nvdimm/namespace_devs.c
 +++ b/drivers/nvdimm/namespace_devs.c
-@@ -2249,9 +2249,12 @@ static struct device *create_namespace_blk(struct nd_region *nd_region,
+@@ -2228,9 +2228,12 @@ static struct device *create_namespace_blk(struct nd_region *nd_region,
  	if (!nsblk->uuid)
  		goto blk_err;
  	memcpy(name, nd_label->name, NSLABEL_NAME_LEN);

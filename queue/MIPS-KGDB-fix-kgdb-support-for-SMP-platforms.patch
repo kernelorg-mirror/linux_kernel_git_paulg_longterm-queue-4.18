@@ -1,4 +1,4 @@
-From 2bf9daaf46507d3a8cccfb2ce3a983a836aa201a Mon Sep 17 00:00:00 2001
+From 256333bccb94968114e0221b1520660ec03ea5e0 Mon Sep 17 00:00:00 2001
 From: Chong Qiao <qiaochong@loongson.cn>
 Date: Thu, 28 Mar 2019 07:08:01 +0800
 Subject: [PATCH] MIPS: KGDB: fix kgdb support for SMP platforms.
@@ -22,6 +22,7 @@ Cc: Christophe Leroy <christophe.leroy@c-s.fr>
 Cc: linux-mips@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
 Cc: QiaoChong <qiaochong@loongson.cn>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/kgdb.c b/arch/mips/kernel/kgdb.c
 index eb6c0d582626..2c1e30ca7ee4 100644

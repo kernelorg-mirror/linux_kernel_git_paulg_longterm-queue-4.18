@@ -1,4 +1,4 @@
-From 764478f41130f1b8d8057575b89e69980a0f600d Mon Sep 17 00:00:00 2001
+From ed020dba08998cb6dca3a29f66d0956f7cc99872 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 25 Apr 2019 18:05:39 +0200
 Subject: [PATCH] USB: cdc-acm: fix unthrottle races
@@ -48,12 +48,13 @@ Signed-off-by: Johan Hovold <johan@kernel.org>
 Acked-by: Oliver Neukum <oneukum@suse.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
-index ec666eb4b7b4..c03aa8550980 100644
+index 04410c0301f4..7577b888c832 100644
 --- a/drivers/usb/class/cdc-acm.c
 +++ b/drivers/usb/class/cdc-acm.c
-@@ -470,12 +470,12 @@ static void acm_read_bulk_callback(struct urb *urb)
+@@ -469,12 +469,12 @@ static void acm_read_bulk_callback(struct urb *urb)
  	struct acm *acm = rb->instance;
  	unsigned long flags;
  	int status = urb->status;
@@ -68,7 +69,7 @@ index ec666eb4b7b4..c03aa8550980 100644
  	if (!acm->dev) {
  		dev_dbg(&acm->data->dev, "%s - disconnected\n", __func__);
  		return;
-@@ -488,15 +488,16 @@ static void acm_read_bulk_callback(struct urb *urb)
+@@ -487,15 +487,16 @@ static void acm_read_bulk_callback(struct urb *urb)
  		break;
  	case -EPIPE:
  		set_bit(EVENT_RX_STALL, &acm->flags);
@@ -88,7 +89,7 @@ index ec666eb4b7b4..c03aa8550980 100644
  	default:
  		dev_dbg(&acm->data->dev,
  			"%s - nonzero urb status received: %d\n",
-@@ -505,10 +506,24 @@ static void acm_read_bulk_callback(struct urb *urb)
+@@ -504,10 +505,24 @@ static void acm_read_bulk_callback(struct urb *urb)
  	}
  
  	/*
@@ -115,7 +116,7 @@ index ec666eb4b7b4..c03aa8550980 100644
  
  	/* throttle device if requested by tty */
  	spin_lock_irqsave(&acm->read_lock, flags);
-@@ -842,6 +857,9 @@ static void acm_tty_unthrottle(struct tty_struct *tty)
+@@ -841,6 +856,9 @@ static void acm_tty_unthrottle(struct tty_struct *tty)
  	acm->throttle_req = 0;
  	spin_unlock_irq(&acm->read_lock);
  

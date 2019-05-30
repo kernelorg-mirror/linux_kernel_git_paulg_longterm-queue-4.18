@@ -1,4 +1,4 @@
-From dcf7b48212c0fab7df69e84fab22d6cb7c8c0fb9 Mon Sep 17 00:00:00 2001
+From 4514f7a6a4da0e6d27570b0f4f48d70b16d0f7ca Mon Sep 17 00:00:00 2001
 From: Daniel Axtens <dja@axtens.net>
 Date: Fri, 15 Mar 2019 13:09:01 +1100
 Subject: [PATCH] crypto: vmx - fix copy-paste error in CTR mode
@@ -26,6 +26,7 @@ Signed-off-by: Daniel Axtens <dja@axtens.net>
 Tested-by: Michael Ellerman <mpe@ellerman.id.au>
 Tested-by: Ondrej Mosnacek <omosnacek@gmail.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/vmx/aesp8-ppc.pl b/drivers/crypto/vmx/aesp8-ppc.pl
 index d6a9f63d65ba..de78282b8f44 100644

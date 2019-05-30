@@ -1,4 +1,4 @@
-From 570f18b6a8d1f0e60e8caf30e66161b6438dcc91 Mon Sep 17 00:00:00 2001
+From 52cbdb07d61d0fe96ba74f382526768e3106e7fe Mon Sep 17 00:00:00 2001
 From: Rander Wang <rander.wang@linux.intel.com>
 Date: Fri, 8 Mar 2019 16:38:57 +0800
 Subject: [PATCH] ASoC:soc-pcm:fix a codec fixup issue in TDM case
@@ -32,12 +32,13 @@ Tested on all platforms using stream_tag & HDaudio and intel I2S platforms.
 Signed-off-by: Rander Wang <rander.wang@linux.intel.com>
 Acked-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/soc-pcm.c b/sound/soc/soc-pcm.c
-index a5b40e82dea4..e70555a4ea06 100644
+index 55d6c9488d8e..3beac898fc59 100644
 --- a/sound/soc/soc-pcm.c
 +++ b/sound/soc/soc-pcm.c
-@@ -954,10 +954,13 @@ static int soc_pcm_hw_params(struct snd_pcm_substream *substream,
+@@ -923,10 +923,13 @@ static int soc_pcm_hw_params(struct snd_pcm_substream *substream,
  		codec_params = *params;
  
  		/* fixup params based on TDM slot masks */

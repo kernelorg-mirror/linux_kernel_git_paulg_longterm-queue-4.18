@@ -1,4 +1,4 @@
-From 19441e35a43b616ea6afad91ed0d9e77268d8f6a Mon Sep 17 00:00:00 2001
+From af998af9e9e1ed8d9c0b4d4d005ae90a3027029c Mon Sep 17 00:00:00 2001
 From: Olivier Moysan <olivier.moysan@st.com>
 Date: Mon, 4 Mar 2019 15:52:43 +0100
 Subject: [PATCH] ASoC: stm32: dfsdm: manage multiple prepare
@@ -11,9 +11,10 @@ to apply changes.
 
 Signed-off-by: Olivier Moysan <olivier.moysan@st.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/stm/stm32_adfsdm.c b/sound/soc/stm/stm32_adfsdm.c
-index 47901983a6ff..d77f0421e4f0 100644
+index db73fef3e500..47960284c0f7 100644
 --- a/sound/soc/stm/stm32_adfsdm.c
 +++ b/sound/soc/stm/stm32_adfsdm.c
 @@ -9,6 +9,7 @@
@@ -77,7 +78,7 @@ index 47901983a6ff..d77f0421e4f0 100644
  	return ret;
  }
  
-@@ -299,6 +313,7 @@ static int stm32_adfsdm_probe(struct platform_device *pdev)
+@@ -304,6 +318,7 @@ static int stm32_adfsdm_probe(struct platform_device *pdev)
  
  	priv->dev = &pdev->dev;
  	priv->dai_drv = stm32_adfsdm_dai;

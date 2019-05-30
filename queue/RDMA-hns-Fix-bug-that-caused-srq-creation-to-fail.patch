@@ -1,4 +1,4 @@
-From 8f936976f18ccce53692a337650b63a994006d18 Mon Sep 17 00:00:00 2001
+From fa2af9c43de38fc5c6cdab4a2950f8277264c45f Mon Sep 17 00:00:00 2001
 From: Lijun Ou <oulijun@huawei.com>
 Date: Sun, 7 Apr 2019 13:23:38 +0800
 Subject: [PATCH] RDMA/hns: Fix bug that caused srq creation to fail
@@ -22,6 +22,7 @@ Fixes: 0203b14c4f32 ("RDMA/hns: Unify the calculation for hem index in hip08")
 Signed-off-by: chenglang <chenglang@huawei.com>
 Signed-off-by: Lijun Ou <oulijun@huawei.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/hns/hns_roce_hem.c b/drivers/infiniband/hw/hns/hns_roce_hem.c
 index 8dc336a85128..987b490ef125 100644

@@ -1,4 +1,4 @@
-From dcaca01a42cc2c425154a13412b4124293a6e11e Mon Sep 17 00:00:00 2001
+From ab06eb852bdf848f46245a13c8a7ee2efab87145 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sun, 31 Mar 2019 13:04:15 -0700
 Subject: [PATCH] crypto: skcipher - don't WARN on unprocessed data after slow
@@ -29,12 +29,13 @@ Fixes: b286d8b1a690 ("crypto: skcipher - Add skcipher walk interface")
 Cc: <stable@vger.kernel.org> # v4.10+
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/skcipher.c b/crypto/skcipher.c
-index bcf13d95f54a..2e66f312e2c4 100644
+index 791767267878..4613a1e38efd 100644
 --- a/crypto/skcipher.c
 +++ b/crypto/skcipher.c
-@@ -131,8 +131,13 @@ unmap_src:
+@@ -131,8 +131,13 @@ int skcipher_walk_done(struct skcipher_walk *walk, int err)
  		memcpy(walk->dst.virt.addr, walk->page, n);
  		skcipher_unmap_dst(walk);
  	} else if (unlikely(walk->flags & SKCIPHER_WALK_SLOW)) {

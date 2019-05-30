@@ -1,4 +1,4 @@
-From 742b06b5628f2cd23cb51a034cb54dc33c6162c5 Mon Sep 17 00:00:00 2001
+From fed32856d9835fcf70f6d565ba9753635736ce33 Mon Sep 17 00:00:00 2001
 From: Jiufei Xue <jiufei.xue@linux.alibaba.com>
 Date: Sat, 6 Apr 2019 18:57:40 -0400
 Subject: [PATCH] jbd2: check superblock mapped prior to committing
@@ -26,12 +26,13 @@ Signed-off-by: Jiufei Xue <jiufei.xue@linux.alibaba.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-index 382c030cc78b..37e16d969925 100644
+index 88f2a49338a1..9e618777c699 100644
 --- a/fs/jbd2/journal.c
 +++ b/fs/jbd2/journal.c
-@@ -1350,6 +1350,10 @@ static int jbd2_write_superblock(journal_t *journal, int write_flags)
+@@ -1366,6 +1366,10 @@ static int jbd2_write_superblock(journal_t *journal, int write_flags)
  	journal_superblock_t *sb = journal->j_superblock;
  	int ret;
  

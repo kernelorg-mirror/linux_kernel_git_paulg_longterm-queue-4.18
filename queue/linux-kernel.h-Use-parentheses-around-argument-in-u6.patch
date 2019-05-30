@@ -1,4 +1,4 @@
-From a0fe2c6479aab5723239b315ef1b552673f434a3 Mon Sep 17 00:00:00 2001
+From 0aa13e76aaf5a22b27b12fef0ee38d8ab36e78a2 Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Fri, 29 Mar 2019 22:46:49 +0100
 Subject: [PATCH] linux/kernel.h: Use parentheses around argument in
@@ -46,12 +46,13 @@ Cc: Qiaowei Ren <qiaowei.ren@intel.com>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/20190329214652.258477-1-jannh@google.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/kernel.h b/include/linux/kernel.h
-index 34a5036debd3..2d14e21c16c0 100644
+index 941dc0a5a877..edf6a995ce01 100644
 --- a/include/linux/kernel.h
 +++ b/include/linux/kernel.h
-@@ -47,8 +47,8 @@
+@@ -73,8 +73,8 @@
  
  #define u64_to_user_ptr(x) (		\
  {					\

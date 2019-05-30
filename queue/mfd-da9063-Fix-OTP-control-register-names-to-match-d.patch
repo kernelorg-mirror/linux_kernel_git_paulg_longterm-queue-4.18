@@ -1,4 +1,4 @@
-From 6b4814a9451add06d457e198be418bf6a3e6a990 Mon Sep 17 00:00:00 2001
+From 24bb3e77c29abdcc30fc2dd95dd079956337417d Mon Sep 17 00:00:00 2001
 From: Steve Twiss <stwiss.opensource@diasemi.com>
 Date: Fri, 26 Apr 2019 14:33:35 +0100
 Subject: [PATCH] mfd: da9063: Fix OTP control register names to match
@@ -15,12 +15,13 @@ COUNT instead of CONT (i.e. control).
 Cc: Stable <stable@vger.kernel.org>
 Signed-off-by: Steve Twiss <stwiss.opensource@diasemi.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/mfd/da9063/registers.h b/include/linux/mfd/da9063/registers.h
-index 272f984b766d..ba706b0e28c2 100644
+index 5d42859cb441..844fc2973392 100644
 --- a/include/linux/mfd/da9063/registers.h
 +++ b/include/linux/mfd/da9063/registers.h
-@@ -210,9 +210,9 @@
+@@ -215,9 +215,9 @@
  
  /* DA9063 Configuration registers */
  /* OTP */

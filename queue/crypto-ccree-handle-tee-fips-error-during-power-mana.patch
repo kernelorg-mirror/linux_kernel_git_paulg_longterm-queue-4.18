@@ -1,4 +1,4 @@
-From 7138377ce10455b7183c6dde4b2c51b33f464c45 Mon Sep 17 00:00:00 2001
+From 904b5b4c880a76a46639650130aafa07fb877849 Mon Sep 17 00:00:00 2001
 From: Ofir Drang <ofir.drang@arm.com>
 Date: Thu, 18 Apr 2019 16:39:10 +0300
 Subject: [PATCH] crypto: ccree - handle tee fips error during power management
@@ -14,9 +14,10 @@ Signed-off-by: Ofir Drang <ofir.drang@arm.com>
 Signed-off-by: Gilad Ben-Yossef <gilad@benyossef.com>
 Cc: stable@vger.kernel.org # v4.19+
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ccree/cc_pm.c b/drivers/crypto/ccree/cc_pm.c
-index 77025da2dcb6..2dad9c9543c6 100644
+index 27e363ffb467..79fc0a37ba6e 100644
 --- a/drivers/crypto/ccree/cc_pm.c
 +++ b/drivers/crypto/ccree/cc_pm.c
 @@ -11,6 +11,7 @@

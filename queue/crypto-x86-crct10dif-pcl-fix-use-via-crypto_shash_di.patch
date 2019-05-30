@@ -1,4 +1,4 @@
-From c0bf985f1efcf5a57fedd2237fe16f77794bc126 Mon Sep 17 00:00:00 2001
+From a0bb849a1195ea048505e808428cdde81220a872 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sun, 31 Mar 2019 13:04:13 -0700
 Subject: [PATCH] crypto: x86/crct10dif-pcl - fix use via crypto_shash_digest()
@@ -19,6 +19,7 @@ Cc: <stable@vger.kernel.org> # v3.11+
 Cc: Tim Chen <tim.c.chen@linux.intel.com>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/crypto/crct10dif-pclmul_glue.c b/arch/x86/crypto/crct10dif-pclmul_glue.c
 index cd4df9322501..7bbfe7d35da7 100644

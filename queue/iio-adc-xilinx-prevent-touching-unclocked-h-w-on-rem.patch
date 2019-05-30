@@ -1,4 +1,4 @@
-From 152eff1340285c212068f0955403ceba4b5b2178 Mon Sep 17 00:00:00 2001
+From b0b337620938ae25eba1bc3b7d068bc275387030 Mon Sep 17 00:00:00 2001
 From: Sven Van Asbroeck <thesven73@gmail.com>
 Date: Sun, 10 Mar 2019 14:58:26 -0400
 Subject: [PATCH] iio: adc: xilinx: prevent touching unclocked h/w on remove
@@ -15,6 +15,7 @@ path order.
 
 Signed-off-by: Sven Van Asbroeck <TheSven73@gmail.com>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/adc/xilinx-xadc-core.c b/drivers/iio/adc/xilinx-xadc-core.c
 index a24c4d9b20fe..68c61b2c3fe2 100644

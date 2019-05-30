@@ -1,4 +1,4 @@
-From 89c02e69fc5245f8a2f34b58b42d43a737af1a5e Mon Sep 17 00:00:00 2001
+From 43326df16a9c337e89dc699b11f0c7723ad3f7da Mon Sep 17 00:00:00 2001
 From: David Hildenbrand <david@redhat.com>
 Date: Thu, 25 Apr 2019 22:23:37 -0700
 Subject: [PATCH] mm/memory_hotplug.c: drop memory device reference after
@@ -27,12 +27,13 @@ Cc: Arun KS <arunks@codeaurora.org>
 Cc: Mathieu Malaterre <malat@debian.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index 0082d699be94..b236069ff0d8 100644
+index 0c03b1f61f7a..cb7b49b9ea32 100644
 --- a/mm/memory_hotplug.c
 +++ b/mm/memory_hotplug.c
-@@ -874,6 +874,7 @@ int __ref online_pages(unsigned long pfn, unsigned long nr_pages, int online_typ
+@@ -901,6 +901,7 @@ int __ref online_pages(unsigned long pfn, unsigned long nr_pages, int online_typ
  	 */
  	mem = find_memory_block(__pfn_to_section(pfn));
  	nid = mem->nid;

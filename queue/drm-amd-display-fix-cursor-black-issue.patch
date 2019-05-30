@@ -1,4 +1,4 @@
-From c1cefe115d1cdc460014483319d440b2f0d07c68 Mon Sep 17 00:00:00 2001
+From 24209a68c72960f9c7e39cceb13edafcc9a27b8c Mon Sep 17 00:00:00 2001
 From: tiancyin <tianci.yin@amd.com>
 Date: Mon, 1 Apr 2019 10:15:31 +0800
 Subject: [PATCH] drm/amd/display: fix cursor black issue
@@ -18,12 +18,13 @@ the random value.
 Reviewed-by: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Signed-off-by: Tianci Yin <tianci.yin@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 81127f7d6ed1..3082b55b1e77 100644
+index 183337029456..5f7f7fae3cbc 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -4533,6 +4533,7 @@ static void handle_cursor_update(struct drm_plane *plane,
+@@ -3885,6 +3885,7 @@ static void handle_cursor_update(struct drm_plane *plane,
  	amdgpu_crtc->cursor_width = plane->state->crtc_w;
  	amdgpu_crtc->cursor_height = plane->state->crtc_h;
  

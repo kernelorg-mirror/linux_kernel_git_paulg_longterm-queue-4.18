@@ -1,4 +1,4 @@
-From 16bbeb2b43c3f5d69e1348477e75a24ae6d55d5a Mon Sep 17 00:00:00 2001
+From 213d71dbf0c068ffbab5486d80ae6f79d0b29456 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Fri, 3 Aug 2018 11:29:53 -0500
 Subject: [PATCH] ASoC: fsl_esai: Mark expected switch fall-through
@@ -11,12 +11,13 @@ where we are expecting to fall through.
 Addresses-Coverity-ID: 1222121 ("Missing break in switch")
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/fsl/fsl_esai.c b/sound/soc/fsl/fsl_esai.c
-index 8f43110373b8..c1d1d06783e5 100644
+index fa09a3017450..38fd32ab443c 100644
 --- a/sound/soc/fsl/fsl_esai.c
 +++ b/sound/soc/fsl/fsl_esai.c
-@@ -249,6 +249,7 @@ static int fsl_esai_set_dai_sysclk(struct snd_soc_dai *dai, int clk_id,
+@@ -251,6 +251,7 @@ static int fsl_esai_set_dai_sysclk(struct snd_soc_dai *dai, int clk_id,
  		break;
  	case ESAI_HCKT_EXTAL:
  		ecr |= ESAI_ECR_ETI;

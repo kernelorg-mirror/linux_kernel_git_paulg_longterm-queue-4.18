@@ -1,4 +1,4 @@
-From 747668dbc061b3e62bc1982767a3a1f9815fcf0e Mon Sep 17 00:00:00 2001
+From 5f0542b5e719bc2fa3fb7f3f2c83ec5fb5dbc715 Mon Sep 17 00:00:00 2001
 From: Alan Stern <stern@rowland.harvard.edu>
 Date: Mon, 15 Apr 2019 13:19:25 -0400
 Subject: [PATCH] usb-storage: Set virt_boundary_mask to avoid SG overflows
@@ -36,9 +36,10 @@ Tested-by: Seth Bollinger <Seth.Bollinger@digi.com>
 CC: Ming Lei <tom.leiming@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/storage/scsiglue.c b/drivers/usb/storage/scsiglue.c
-index a73ea495d5a7..59190d88fa9f 100644
+index 101ebac43c87..59d82b45e758 100644
 --- a/drivers/usb/storage/scsiglue.c
 +++ b/drivers/usb/storage/scsiglue.c
 @@ -65,6 +65,7 @@ static const char* host_info(struct Scsi_Host *host)

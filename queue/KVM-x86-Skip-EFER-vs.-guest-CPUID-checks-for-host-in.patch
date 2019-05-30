@@ -1,4 +1,4 @@
-From a0b8fa7ed5a9abdd4d2f2454bf1a208c5c828168 Mon Sep 17 00:00:00 2001
+From 5d1f9f083470e4b6d7db424670221b9b4f57750d Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Tue, 2 Apr 2019 08:19:15 -0700
 Subject: [PATCH] KVM: x86: Skip EFER vs. guest CPUID checks for host-initiated
@@ -24,6 +24,7 @@ Fixes: d80174745ba39 ("KVM: SVM: Only allow setting of EFER_SVME when CPUID SVM 
 Cc: stable@vger.kernel.org
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
 index e4a531cbdae8..a2085e2c2893 100644

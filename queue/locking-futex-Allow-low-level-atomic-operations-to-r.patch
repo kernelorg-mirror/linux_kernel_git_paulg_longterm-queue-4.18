@@ -1,4 +1,4 @@
-From 7c15ff8a392d4790e50dbb4d000bc0f5c2874833 Mon Sep 17 00:00:00 2001
+From 1bcb6e30ec401cf0c93cd34cb58f01ec3c128006 Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Thu, 28 Feb 2019 11:58:08 +0000
 Subject: [PATCH] locking/futex: Allow low-level atomic operations to return
@@ -30,6 +30,7 @@ back to the architecture code later on.
 Cc: <stable@kernel.org>
 Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/futex.c b/kernel/futex.c
 index f9209c8b0416..28f655d1e0f3 100644

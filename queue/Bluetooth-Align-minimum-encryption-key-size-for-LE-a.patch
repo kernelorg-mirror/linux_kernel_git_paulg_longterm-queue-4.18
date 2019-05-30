@@ -1,4 +1,4 @@
-From d5bb334a8e171b262e48f378bd2096c0ea458265 Mon Sep 17 00:00:00 2001
+From 8e4aef5e96dc02124dbe99323db5d8d84ba08181 Mon Sep 17 00:00:00 2001
 From: Marcel Holtmann <marcel@holtmann.org>
 Date: Wed, 24 Apr 2019 22:19:17 +0200
 Subject: [PATCH] Bluetooth: Align minimum encryption key size for LE and
@@ -13,12 +13,13 @@ BR/EDR connections as well.
 Signed-off-by: Marcel Holtmann <marcel@holtmann.org>
 Signed-off-by: Johan Hedberg <johan.hedberg@intel.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index 094e61e07030..05b1b96f4d9e 100644
+index 311b41076f1c..892f697ca1e9 100644
 --- a/include/net/bluetooth/hci_core.h
 +++ b/include/net/bluetooth/hci_core.h
-@@ -190,6 +190,9 @@ struct adv_info {
+@@ -178,6 +178,9 @@ struct adv_info {
  
  #define HCI_MAX_SHORT_NAME_LENGTH	10
  
@@ -29,10 +30,10 @@ index 094e61e07030..05b1b96f4d9e 100644
  #define HCI_DEFAULT_RPA_TIMEOUT		(15 * 60)
  
 diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index bd4978ce8c45..3cf0764d5793 100644
+index 45ff5dc124cc..d7be4b77bf31 100644
 --- a/net/bluetooth/hci_conn.c
 +++ b/net/bluetooth/hci_conn.c
-@@ -1276,6 +1276,14 @@ int hci_conn_check_link_mode(struct hci_conn *conn)
+@@ -1165,6 +1165,14 @@ int hci_conn_check_link_mode(struct hci_conn *conn)
  	    !test_bit(HCI_CONN_ENCRYPT, &conn->flags))
  		return 0;
  

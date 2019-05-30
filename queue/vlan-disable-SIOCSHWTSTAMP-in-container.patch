@@ -1,4 +1,4 @@
-From 873017af778439f2f8e3d87f28ddb1fcaf244a76 Mon Sep 17 00:00:00 2001
+From 324fba63fba0067a0096484576696de937543687 Mon Sep 17 00:00:00 2001
 From: Hangbin Liu <liuhangbin@gmail.com>
 Date: Thu, 9 May 2019 14:55:07 +0800
 Subject: [PATCH] vlan: disable SIOCSHWTSTAMP in container
@@ -14,12 +14,13 @@ Fixes: a6111d3c93d0 ("vlan: Pass SIOC[SG]HWTSTAMP ioctls to real device")
 Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
 Acked-by: Richard Cochran <richardcochran@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
-index f044ae56a313..2a9a60733594 100644
+index 546af0e73ac3..fce3b7eebffb 100644
 --- a/net/8021q/vlan_dev.c
 +++ b/net/8021q/vlan_dev.c
-@@ -370,10 +370,12 @@ static int vlan_dev_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
+@@ -368,10 +368,12 @@ static int vlan_dev_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
  	ifrr.ifr_ifru = ifr->ifr_ifru;
  
  	switch (cmd) {

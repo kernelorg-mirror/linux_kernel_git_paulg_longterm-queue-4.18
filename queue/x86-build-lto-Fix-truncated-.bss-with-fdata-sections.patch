@@ -1,4 +1,4 @@
-From f4eebd8a02170089b3a81f476503bc5eb33aff74 Mon Sep 17 00:00:00 2001
+From 5e25418ebaa43b4bc1240a8ec181663dbf6d857a Mon Sep 17 00:00:00 2001
 From: Sami Tolvanen <samitolvanen@google.com>
 Date: Mon, 15 Apr 2019 09:49:56 -0700
 Subject: [PATCH] x86/build/lto: Fix truncated .bss with -fdata-sections
@@ -29,6 +29,7 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: http://lkml.kernel.org/r/20190415164956.124067-1-samitolvanen@google.com
 [ Extended the changelog. ]
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/vmlinux.lds.S b/arch/x86/kernel/vmlinux.lds.S
 index 20368a62509b..ca1076975e0b 100644

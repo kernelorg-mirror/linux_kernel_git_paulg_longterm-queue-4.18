@@ -1,4 +1,4 @@
-From c47255b61129857b74b0d86eaf59335348be05e0 Mon Sep 17 00:00:00 2001
+From 1513eb8ff668a393eeff126fcd122da3727bf35c Mon Sep 17 00:00:00 2001
 From: Olivier Moysan <olivier.moysan@st.com>
 Date: Mon, 4 Mar 2019 15:52:44 +0100
 Subject: [PATCH] ASoC: stm32: dfsdm: fix debugfs warnings on entry creation
@@ -11,12 +11,13 @@ redundancy.
 
 Signed-off-by: Olivier Moysan <olivier.moysan@st.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/stm/stm32_adfsdm.c b/sound/soc/stm/stm32_adfsdm.c
-index d77f0421e4f0..78bed9734713 100644
+index 47960284c0f7..248fbb496c42 100644
 --- a/sound/soc/stm/stm32_adfsdm.c
 +++ b/sound/soc/stm/stm32_adfsdm.c
-@@ -305,6 +305,7 @@ MODULE_DEVICE_TABLE(of, stm32_adfsdm_of_match);
+@@ -310,6 +310,7 @@ MODULE_DEVICE_TABLE(of, stm32_adfsdm_of_match);
  static int stm32_adfsdm_probe(struct platform_device *pdev)
  {
  	struct stm32_adfsdm_priv *priv;
@@ -24,7 +25,7 @@ index d77f0421e4f0..78bed9734713 100644
  	int ret;
  
  	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);
-@@ -332,9 +333,15 @@ static int stm32_adfsdm_probe(struct platform_device *pdev)
+@@ -337,9 +338,15 @@ static int stm32_adfsdm_probe(struct platform_device *pdev)
  	if (IS_ERR(priv->iio_cb))
  		return PTR_ERR(priv->iio_cb);
  
@@ -43,7 +44,7 @@ index d77f0421e4f0..78bed9734713 100644
  	if (ret < 0)
  		dev_err(&pdev->dev, "%s: Failed to register PCM platform\n",
  			__func__);
-@@ -342,12 +349,20 @@ static int stm32_adfsdm_probe(struct platform_device *pdev)
+@@ -347,12 +354,20 @@ static int stm32_adfsdm_probe(struct platform_device *pdev)
  	return ret;
  }
  

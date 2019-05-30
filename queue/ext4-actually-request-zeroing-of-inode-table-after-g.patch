@@ -1,4 +1,4 @@
-From 310a997fd74de778b9a4848a64be9cda9f18764a Mon Sep 17 00:00:00 2001
+From f16dfc9d2e7ea54c046337107ba514fe4e590ff7 Mon Sep 17 00:00:00 2001
 From: Kirill Tkhai <ktkhai@virtuozzo.com>
 Date: Thu, 25 Apr 2019 13:06:18 -0400
 Subject: [PATCH] ext4: actually request zeroing of inode table after grow
@@ -16,12 +16,13 @@ Signed-off-by: Kirill Tkhai <ktkhai@virtuozzo.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index bab3da4f1e0d..20faa6a69238 100644
+index 5f24fdc140ad..53d57cdf3c4d 100644
 --- a/fs/ext4/ioctl.c
 +++ b/fs/ext4/ioctl.c
-@@ -978,7 +978,7 @@ mext_out:
+@@ -977,7 +977,7 @@ long ext4_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
  		if (err == 0)
  			err = err2;
  		mnt_drop_write_file(filp);

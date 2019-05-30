@@ -1,4 +1,4 @@
-From d16d82ed2bf265cc55de17f0f0f67227d33e4174 Mon Sep 17 00:00:00 2001
+From 9c0f9bc9c24eb278349b510e16af17d48adab1b2 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsahern@gmail.com>
 Date: Tue, 9 Apr 2019 14:23:10 -0700
 Subject: [PATCH] selftests: fib_tests: Fix 'Command line is not complete'
@@ -24,6 +24,7 @@ user managed setting.
 Fixes: d69faad76584c ("selftests: fib_tests: Add prefix route tests with metric")
 Signed-off-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
 old mode 100755

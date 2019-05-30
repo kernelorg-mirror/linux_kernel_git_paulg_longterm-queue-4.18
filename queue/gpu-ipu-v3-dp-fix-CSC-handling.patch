@@ -1,4 +1,4 @@
-From d4fad0a426c6e26f48c9a7cdd21a7fe9c198d645 Mon Sep 17 00:00:00 2001
+From 9761a0be3f26f562bebef6f98103ba3004f55fa1 Mon Sep 17 00:00:00 2001
 From: Lucas Stach <l.stach@pengutronix.de>
 Date: Fri, 12 Apr 2019 17:59:40 +0200
 Subject: [PATCH] gpu: ipu-v3: dp: fix CSC handling
@@ -15,6 +15,7 @@ the foreground flow.
 Root-caused-by: Jonathan Marek <jonathan@marek.ca>
 Signed-off-by: Lucas Stach <l.stach@pengutronix.de>
 Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/ipu-v3/ipu-dp.c b/drivers/gpu/ipu-v3/ipu-dp.c
 index 9b2b3fa479c4..5e44ff1f2085 100644

@@ -1,4 +1,4 @@
-From b7ed69d67ff0788d8463e599dd5dd1b45c701a7e Mon Sep 17 00:00:00 2001
+From 0c6882c999e0d54f0a17b7cbcde7bdb832c996bc Mon Sep 17 00:00:00 2001
 From: Stuart Menefy <stuart.menefy@mathembedded.com>
 Date: Tue, 19 Feb 2019 13:03:37 +0000
 Subject: [PATCH] ARM: dts: exynos: Fix interrupt for shared EINTs on
@@ -13,12 +13,13 @@ Fixes: 16d7ff2642e7 ("ARM: dts: add dts files for exynos5260 SoC")
 Cc: stable@vger.kernel.org
 Signed-off-by: Stuart Menefy <stuart.menefy@mathembedded.com>
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/exynos5260.dtsi b/arch/arm/boot/dts/exynos5260.dtsi
-index a8c7c6e589a0..3581b57fbbf7 100644
+index 55167850619c..33a085ffc447 100644
 --- a/arch/arm/boot/dts/exynos5260.dtsi
 +++ b/arch/arm/boot/dts/exynos5260.dtsi
-@@ -227,7 +227,7 @@
+@@ -223,7 +223,7 @@
  			wakeup-interrupt-controller {
  				compatible = "samsung,exynos4210-wakeup-eint";
  				interrupt-parent = <&gic>;

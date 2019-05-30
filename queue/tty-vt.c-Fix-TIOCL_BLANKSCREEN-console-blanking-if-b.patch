@@ -1,4 +1,4 @@
-From 75ddbc1fb11efac87b611d48e9802f6fe2bb2163 Mon Sep 17 00:00:00 2001
+From 90d2ea86006991131ba4a7efca8672b554fe95eb Mon Sep 17 00:00:00 2001
 From: Yifeng Li <tomli@tomli.me>
 Date: Tue, 5 Mar 2019 07:02:49 +0800
 Subject: [PATCH] tty: vt.c: Fix TIOCL_BLANKSCREEN console blanking if
@@ -50,12 +50,13 @@ Fixes: a4199f5eb809 ("tty: Disable default console blanking interval")
 Signed-off-by: Yifeng Li <tomli@tomli.me>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
-index d34984aa646d..721edee50234 100644
+index bb33b4fd77e0..f71b49d65ce8 100644
 --- a/drivers/tty/vt/vt.c
 +++ b/drivers/tty/vt/vt.c
-@@ -4178,8 +4178,6 @@ void do_blank_screen(int entering_gfx)
+@@ -3837,8 +3837,6 @@ void do_blank_screen(int entering_gfx)
  		return;
  	}
  

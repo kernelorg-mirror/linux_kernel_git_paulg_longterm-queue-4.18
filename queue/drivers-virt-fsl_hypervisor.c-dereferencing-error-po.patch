@@ -1,4 +1,4 @@
-From c8ea3663f7a8e6996d44500ee818c9330ac4fd88 Mon Sep 17 00:00:00 2001
+From 7ee68ed23499549ce0a1825ecc30d433368427a3 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Tue, 14 May 2019 15:47:00 -0700
 Subject: [PATCH] drivers/virt/fsl_hypervisor.c: dereferencing error pointers
@@ -19,9 +19,10 @@ Cc: Kumar Gala <galak@kernel.crashing.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/virt/fsl_hypervisor.c b/drivers/virt/fsl_hypervisor.c
-index 6446bcab4185..a41431edbf25 100644
+index 8ba726e600e9..7b7f8e9a2801 100644
 --- a/drivers/virt/fsl_hypervisor.c
 +++ b/drivers/virt/fsl_hypervisor.c
 @@ -331,8 +331,8 @@ static long ioctl_dtprop(struct fsl_hv_ioctl_prop __user *p, int set)

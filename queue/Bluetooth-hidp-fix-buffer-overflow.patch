@@ -1,4 +1,4 @@
-From a1616a5ac99ede5d605047a9012481ce7ff18b16 Mon Sep 17 00:00:00 2001
+From fc392bf4f285cd34b6729549adc6f1db37bea45a Mon Sep 17 00:00:00 2001
 From: Young Xiao <YangX92@hotmail.com>
 Date: Fri, 12 Apr 2019 15:24:30 +0800
 Subject: [PATCH] Bluetooth: hidp: fix buffer overflow
@@ -14,12 +14,13 @@ This vulnerability is similar to CVE-2011-1079.
 Signed-off-by: Young Xiao <YangX92@hotmail.com>
 Signed-off-by: Marcel Holtmann <marcel@holtmann.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/bluetooth/hidp/sock.c b/net/bluetooth/hidp/sock.c
-index 9f85a1943be9..2151913892ce 100644
+index 1eaac01f85de..7f36fa73ffee 100644
 --- a/net/bluetooth/hidp/sock.c
 +++ b/net/bluetooth/hidp/sock.c
-@@ -75,6 +75,7 @@ static int do_hidp_sock_ioctl(struct socket *sock, unsigned int cmd, void __user
+@@ -76,6 +76,7 @@ static int hidp_sock_ioctl(struct socket *sock, unsigned int cmd, unsigned long
  			sockfd_put(csock);
  			return err;
  		}

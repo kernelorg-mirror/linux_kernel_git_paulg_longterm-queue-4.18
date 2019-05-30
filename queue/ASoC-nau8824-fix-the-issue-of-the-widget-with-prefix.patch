@@ -1,4 +1,4 @@
-From 844a4a362dbec166b44d6b9b3dd45b08cb273703 Mon Sep 17 00:00:00 2001
+From b33f40bc56ca5ed47803894983224ed14c89faca Mon Sep 17 00:00:00 2001
 From: John Hsu <KCHSU0@nuvoton.com>
 Date: Mon, 11 Mar 2019 09:36:45 +0800
 Subject: [PATCH] ASoC: nau8824: fix the issue of the widget with prefix name
@@ -13,9 +13,10 @@ The patch will fix these issues caused by prefixed name added.
 
 Signed-off-by: John Hsu <KCHSU0@nuvoton.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/nau8824.c b/sound/soc/codecs/nau8824.c
-index 87ed3dc496dc..5ab05e75edea 100644
+index 6bd14453f06e..7cd30fc55e08 100644
 --- a/sound/soc/codecs/nau8824.c
 +++ b/sound/soc/codecs/nau8824.c
 @@ -681,8 +681,8 @@ static const struct snd_soc_dapm_widget nau8824_dapm_widgets[] = {

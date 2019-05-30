@@ -1,4 +1,4 @@
-From 6041186a32585fc7a1d0f6cfe2f138b05fdc3c82 Mon Sep 17 00:00:00 2001
+From fbe54e9388b24acfbb7875be1ed406396fd02c99 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Thu, 18 Apr 2019 17:50:44 -0700
 Subject: [PATCH] init: initialize jump labels before command line option
@@ -48,12 +48,13 @@ Cc: Mike Rapoport <rppt@linux.ibm.com>
 Cc: Russell King <rmk@armlinux.org.uk>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/init/main.c b/init/main.c
-index 598e278b46f7..7d4025d665eb 100644
+index be0b5f208467..42199b6c6008 100644
 --- a/init/main.c
 +++ b/init/main.c
-@@ -582,6 +582,8 @@ asmlinkage __visible void __init start_kernel(void)
+@@ -568,6 +568,8 @@ asmlinkage __visible void __init start_kernel(void)
  	page_alloc_init();
  
  	pr_notice("Kernel command line: %s\n", boot_command_line);
@@ -62,7 +63,7 @@ index 598e278b46f7..7d4025d665eb 100644
  	parse_early_param();
  	after_dashes = parse_args("Booting kernel",
  				  static_command_line, __start___param,
-@@ -591,8 +593,6 @@ asmlinkage __visible void __init start_kernel(void)
+@@ -577,8 +579,6 @@ asmlinkage __visible void __init start_kernel(void)
  		parse_args("Setting init args", after_dashes, NULL, 0, -1, -1,
  			   NULL, set_init_arg);
  

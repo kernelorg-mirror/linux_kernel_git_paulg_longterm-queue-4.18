@@ -1,4 +1,4 @@
-From 4a8108b70508df0b6c4ffa4a3974dab93dcbe851 Mon Sep 17 00:00:00 2001
+From acf08aa76b7d95247f941f03654d0638d4f58951 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Tue, 9 Apr 2019 23:46:32 -0700
 Subject: [PATCH] crypto: arm64/aes-neonbs - don't access already-freed walk.iv
@@ -20,9 +20,10 @@ Fixes: 1abee99eafab ("crypto: arm64/aes - reimplement bit-sliced ARM/NEON implem
 Cc: <stable@vger.kernel.org> # v4.11+
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/crypto/aes-neonbs-glue.c b/arch/arm64/crypto/aes-neonbs-glue.c
-index 4737b6c6c5cf..514455117733 100644
+index e7a95a566462..5cc248967387 100644
 --- a/arch/arm64/crypto/aes-neonbs-glue.c
 +++ b/arch/arm64/crypto/aes-neonbs-glue.c
 @@ -304,6 +304,8 @@ static int __xts_crypt(struct skcipher_request *req,

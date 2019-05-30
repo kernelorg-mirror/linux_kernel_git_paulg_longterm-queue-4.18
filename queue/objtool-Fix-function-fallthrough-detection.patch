@@ -1,4 +1,4 @@
-From e6f393bc939d566ce3def71232d8013de9aaadde Mon Sep 17 00:00:00 2001
+From dd3e9fe60845e1ee920e2256ea39c0a70719c906 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Mon, 13 May 2019 12:01:32 -0500
 Subject: [PATCH] objtool: Fix function fallthrough detection
@@ -37,12 +37,13 @@ Cc: <stable@vger.kernel.org>
 Fixes: 13810435b9a7 ("objtool: Support GCC 8's cold subfunctions")
 Link: http://lkml.kernel.org/r/546d143820cd08a46624ae8440d093dd6c902cae.1557766718.git.jpoimboe@redhat.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/objtool/check.c b/tools/objtool/check.c
-index 90226791df6b..7325d89ccad9 100644
+index 5933afa3e904..1c609d88800c 100644
 --- a/tools/objtool/check.c
 +++ b/tools/objtool/check.c
-@@ -1959,7 +1959,8 @@ static int validate_branch(struct objtool_file *file, struct instruction *first,
+@@ -1804,7 +1804,8 @@ static int validate_branch(struct objtool_file *file, struct instruction *first,
  			return 1;
  		}
  

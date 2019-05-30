@@ -1,4 +1,4 @@
-From 95047b0519c17a28e09df5f38750f5354e3db4c4 Mon Sep 17 00:00:00 2001
+From 83aea6d1f7a7daed796bb78a1742c60433d73f4c Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Wed, 17 Oct 2018 14:00:12 -0700
 Subject: [PATCH] pstore: Refactor compression initialization
@@ -12,12 +12,13 @@ more verbose.
 
 Signed-off-by: Kees Cook <keescook@chromium.org>
 Tested-by: Guenter Roeck <groeck@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/pstore/platform.c b/fs/pstore/platform.c
-index 578f178a695f..b821054ca3ed 100644
+index 8675d265737e..464a81409974 100644
 --- a/fs/pstore/platform.c
 +++ b/fs/pstore/platform.c
-@@ -274,36 +274,56 @@ static int pstore_decompress(void *in, void *out,
+@@ -259,36 +259,56 @@ static int pstore_decompress(void *in, void *out,
  
  static void allocate_buf_for_compression(void)
  {
@@ -86,7 +87,7 @@ index 578f178a695f..b821054ca3ed 100644
  		crypto_free_comp(tfm);
  	kfree(big_oops_buf);
  	big_oops_buf = NULL;
-@@ -774,7 +794,6 @@ void __init pstore_choose_compression(void)
+@@ -743,7 +763,6 @@ void __init pstore_choose_compression(void)
  	for (step = zbackends; step->name; step++) {
  		if (!strcmp(compress, step->name)) {
  			zbackend = step;
@@ -94,7 +95,7 @@ index 578f178a695f..b821054ca3ed 100644
  			return;
  		}
  	}
-@@ -791,8 +810,7 @@ static int __init pstore_init(void)
+@@ -760,8 +779,7 @@ static int __init pstore_init(void)
  	 * initialize compression because crypto was not ready. If so,
  	 * initialize compression now.
  	 */

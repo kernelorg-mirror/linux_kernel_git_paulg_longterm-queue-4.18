@@ -1,4 +1,4 @@
-From b8468192971807c43a80d6e2c41f83141cb7b211 Mon Sep 17 00:00:00 2001
+From de0fc910bfe68cae6a9a2189dbb4dbd71a464492 Mon Sep 17 00:00:00 2001
 From: Olivier Moysan <olivier.moysan@st.com>
 Date: Thu, 28 Feb 2019 14:19:22 +0100
 Subject: [PATCH] ASoC: stm32: sai: fix exposed capabilities in spdif mode
@@ -11,12 +11,13 @@ In S/PDIF mode only 32 bits stereo is supported.
 
 Signed-off-by: Olivier Moysan <olivier.moysan@st.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/stm/stm32_sai_sub.c b/sound/soc/stm/stm32_sai_sub.c
-index 506360b7bc01..e418f446e03b 100644
+index 2e0b896de472..2fe2bfc0cdfc 100644
 --- a/sound/soc/stm/stm32_sai_sub.c
 +++ b/sound/soc/stm/stm32_sai_sub.c
-@@ -682,6 +682,14 @@ static int stm32_sai_startup(struct snd_pcm_substream *substream,
+@@ -460,6 +460,14 @@ static int stm32_sai_startup(struct snd_pcm_substream *substream,
  
  	sai->substream = substream;
  

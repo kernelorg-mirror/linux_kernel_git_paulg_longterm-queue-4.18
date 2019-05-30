@@ -1,4 +1,4 @@
-From 37c6142c257b12b9bcb21303f257320fe83b6bd7 Mon Sep 17 00:00:00 2001
+From 74fe38acc72b5ea107e3dee608367411053d0314 Mon Sep 17 00:00:00 2001
 From: Sylwester Nawrocki <s.nawrocki@samsung.com>
 Date: Wed, 20 Mar 2019 10:59:50 +0100
 Subject: [PATCH] ARM: dts: exynos: Fix audio (microphone) routing on Odroid
@@ -13,6 +13,7 @@ on Odroid XU3.
 Cc: <stable@vger.kernel.org> # v4.14+
 Signed-off-by: Sylwester Nawrocki <s.nawrocki@samsung.com>
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/exynos5422-odroidxu3-audio.dtsi b/arch/arm/boot/dts/exynos5422-odroidxu3-audio.dtsi
 index e84544b220b9..b90cea8b7368 100644

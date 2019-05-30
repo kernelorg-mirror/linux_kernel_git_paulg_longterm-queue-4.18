@@ -1,4 +1,4 @@
-From 59c39840f5abf4a71e1810a8da71aaccd6c17d26 Mon Sep 17 00:00:00 2001
+From 304edf21fcd6c44b9fef36b362eae60950d987b2 Mon Sep 17 00:00:00 2001
 From: Prasad Sodagudi <psodagud@codeaurora.org>
 Date: Sun, 24 Mar 2019 07:57:04 -0700
 Subject: [PATCH] genirq: Prevent use-after-free and work list corruption
@@ -17,12 +17,13 @@ Signed-off-by: Prasad Sodagudi <psodagud@codeaurora.org>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Cc: marc.zyngier@arm.com
 Link: https://lkml.kernel.org/r/1553439424-6529-1-git-send-email-psodagud@codeaurora.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
-index 1401afa0d58a..53a081392115 100644
+index 152ae6fb8255..fb83dedb7e5b 100644
 --- a/kernel/irq/manage.c
 +++ b/kernel/irq/manage.c
-@@ -357,8 +357,10 @@ irq_set_affinity_notifier(unsigned int irq, struct irq_affinity_notify *notify)
+@@ -356,8 +356,10 @@ irq_set_affinity_notifier(unsigned int irq, struct irq_affinity_notify *notify)
  	desc->affinity_notify = notify;
  	raw_spin_unlock_irqrestore(&desc->lock, flags);
  

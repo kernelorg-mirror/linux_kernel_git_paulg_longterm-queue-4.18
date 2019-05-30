@@ -1,4 +1,4 @@
-From 36096f2f4fa05f7678bc87397665491700bae757 Mon Sep 17 00:00:00 2001
+From c77278d21433a4a9f9883941f4bc33ba1d06c980 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Thu, 9 May 2019 22:52:20 +0800
 Subject: [PATCH] packet: Fix error path in packet_init
@@ -41,12 +41,13 @@ packet_init to avoid possilbe issue if some error occur.
 Reported-by: Hulk Robot <hulkci@huawei.com>
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 90d4e3ce00e5..fbc775fbf712 100644
+index 086251a1edba..394fd7967b78 100644
 --- a/net/packet/af_packet.c
 +++ b/net/packet/af_packet.c
-@@ -4598,14 +4598,29 @@ static void __exit packet_exit(void)
+@@ -4574,14 +4574,29 @@ static void __exit packet_exit(void)
  
  static int __init packet_init(void)
  {

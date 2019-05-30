@@ -1,4 +1,4 @@
-From d85cbed80828484942ddf7668c917bdbeccda922 Mon Sep 17 00:00:00 2001
+From 466ab2864c9d048886ea09e1803fdac2278cc6ed Mon Sep 17 00:00:00 2001
 From: Masami Hiramatsu <mhiramat@kernel.org>
 Date: Sun, 24 Feb 2019 01:50:49 +0900
 Subject: [PATCH] x86/kprobes: Avoid kretprobe recursion bug
@@ -38,6 +38,7 @@ Cc: stable@vger.kernel.org
 Fixes: c9becf58d935 ("[PATCH] kretprobe: kretprobe-booster")
 Link: http://lkml.kernel.org/r/155094064889.6137.972160690963039.stgit@devbox
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/kprobes/core.c b/arch/x86/kernel/kprobes/core.c
 index 61ede7cce59e..42b74dc99308 100644

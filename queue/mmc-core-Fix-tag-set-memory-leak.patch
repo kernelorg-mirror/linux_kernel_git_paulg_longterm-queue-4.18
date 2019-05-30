@@ -1,4 +1,4 @@
-From 43d8dabb4074cf7f3b1404bfbaeba5aa6f3e5cfc Mon Sep 17 00:00:00 2001
+From 6b119c79979da0a1b7e9bf5f18efd7e8eeb9c55a Mon Sep 17 00:00:00 2001
 From: Raul E Rangel <rrangel@chromium.org>
 Date: Thu, 2 May 2019 13:07:14 -0600
 Subject: [PATCH] mmc: core: Fix tag set memory leak
@@ -15,12 +15,13 @@ Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Fixes: 81196976ed94 ("mmc: block: Add blk-mq support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/core/queue.c b/drivers/mmc/core/queue.c
-index 7c364a9c4eeb..b5b9c6142f08 100644
+index 6edffeed9953..18aae28845ec 100644
 --- a/drivers/mmc/core/queue.c
 +++ b/drivers/mmc/core/queue.c
-@@ -472,6 +472,7 @@ void mmc_cleanup_queue(struct mmc_queue *mq)
+@@ -494,6 +494,7 @@ void mmc_cleanup_queue(struct mmc_queue *mq)
  		blk_mq_unquiesce_queue(q);
  
  	blk_cleanup_queue(q);

@@ -1,4 +1,4 @@
-From d48668052b2603b6262459625c86108c493588dd Mon Sep 17 00:00:00 2001
+From 98827eb0031cf1ea64897e6e13610d3b4427c916 Mon Sep 17 00:00:00 2001
 From: Andrei Vagin <avagin@gmail.com>
 Date: Wed, 17 Apr 2019 09:49:44 -0700
 Subject: [PATCH] netfilter: fix nf_l4proto_log_invalid to log invalid packets
@@ -14,12 +14,13 @@ Fixes: c4f3db1595827 ("netfilter: conntrack: add and use nf_l4proto_log_invalid"
 Signed-off-by: Andrei Vagin <avagin@gmail.com>
 Acked-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_conntrack_proto.c b/net/netfilter/nf_conntrack_proto.c
-index b9403a266a2e..37bb530d848f 100644
+index d88841fbc560..d5bded366ff5 100644
 --- a/net/netfilter/nf_conntrack_proto.c
 +++ b/net/netfilter/nf_conntrack_proto.c
-@@ -55,7 +55,7 @@ void nf_l4proto_log_invalid(const struct sk_buff *skb,
+@@ -74,7 +74,7 @@ void nf_l4proto_log_invalid(const struct sk_buff *skb,
  	struct va_format vaf;
  	va_list args;
  

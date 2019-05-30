@@ -1,8 +1,9 @@
-From 1210e10e17a77b9fc7028ced89cb8075c0a4c6a1 Mon Sep 17 00:00:00 2001
+From 5ba9051210f58d7331cb150a08de4198aafe6d9b Mon Sep 17 00:00:00 2001
 From: Paul Gortmaker <paul.gortmaker@windriver.com>
 Date: Sun, 26 May 2019 10:39:46 -0400
 Subject: [PATCH] Linux 4.18.40
 
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Makefile b/Makefile
 index 5e69276d13d0..5a5ee5ca891f 100644

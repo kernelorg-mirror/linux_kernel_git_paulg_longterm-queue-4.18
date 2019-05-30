@@ -1,4 +1,4 @@
-From 68be930249d051fd54d3d99156b3dcadcb2a1f9b Mon Sep 17 00:00:00 2001
+From 35575d4e56f9849bea9915f49ea3a90c9c7cba8e Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Mon, 6 May 2019 23:25:29 +0800
 Subject: [PATCH] net: dsa: Fix error cleanup path in dsa_init_module
@@ -47,12 +47,13 @@ Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Reviewed-by: Vivien Didelot <vivien.didelot@gmail.com>
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/dsa/dsa.c b/net/dsa/dsa.c
-index 36de4f2a3366..cb080efdc7b3 100644
+index e63c554e0623..e2fae5ed8918 100644
 --- a/net/dsa/dsa.c
 +++ b/net/dsa/dsa.c
-@@ -344,15 +344,22 @@ static int __init dsa_init_module(void)
+@@ -295,15 +295,22 @@ static int __init dsa_init_module(void)
  
  	rc = dsa_slave_register_notifier();
  	if (rc)

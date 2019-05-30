@@ -1,4 +1,4 @@
-From 05f151a73ec2b23ffbff706e5203e729a995cdc2 Mon Sep 17 00:00:00 2001
+From 1e4b97e97afbc347812c5f8dbb1d67b0c15922ae Mon Sep 17 00:00:00 2001
 From: Dexuan Cui <decui@microsoft.com>
 Date: Mon, 4 Mar 2019 21:34:48 +0000
 Subject: [PATCH] PCI: hv: Fix a memory leak in hv_eject_device_work()
@@ -29,12 +29,13 @@ Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 Reviewed-by: Stephen Hemminger <stephen@networkplumber.org>
 Reviewed-by:  Michael Kelley <mikelley@microsoft.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/controller/pci-hyperv.c b/drivers/pci/controller/pci-hyperv.c
-index 95441a35eceb..30f16b882746 100644
+index c6f375e9cce7..5397088d0df0 100644
 --- a/drivers/pci/controller/pci-hyperv.c
 +++ b/drivers/pci/controller/pci-hyperv.c
-@@ -1900,6 +1900,9 @@ static void hv_eject_device_work(struct work_struct *work)
+@@ -1903,6 +1903,9 @@ static void hv_eject_device_work(struct work_struct *work)
  			 sizeof(*ejct_pkt), (unsigned long)&ctxt.pkt,
  			 VM_PKT_DATA_INBAND, 0);
  

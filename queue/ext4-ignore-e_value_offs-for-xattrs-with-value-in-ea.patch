@@ -1,4 +1,4 @@
-From e5d01196c0428a206f307e9ee5f6842964098ff0 Mon Sep 17 00:00:00 2001
+From ac1ef7f95ec2aa0de8df301ff4c7440fea67be8b Mon Sep 17 00:00:00 2001
 From: Theodore Ts'o <tytso@mit.edu>
 Date: Wed, 10 Apr 2019 00:37:36 -0400
 Subject: [PATCH] ext4: ignore e_value_offs for xattrs with value-in-ea-inode
@@ -14,12 +14,13 @@ Bugzilla: https://bugzilla.kernel.org/show_bug.cgi?id=202897
 Bugzilla: https://bugzilla.kernel.org/show_bug.cgi?id=202877
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-index dc82e7757f67..491f9ee4040e 100644
+index 006c277dc22e..f73fc90e5daa 100644
 --- a/fs/ext4/xattr.c
 +++ b/fs/ext4/xattr.c
-@@ -1696,7 +1696,7 @@ static int ext4_xattr_set_entry(struct ext4_xattr_info *i,
+@@ -1700,7 +1700,7 @@ static int ext4_xattr_set_entry(struct ext4_xattr_info *i,
  
  	/* No failures allowed past this point. */
  

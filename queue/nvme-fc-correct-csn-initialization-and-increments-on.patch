@@ -1,4 +1,4 @@
-From 67f471b6ed3b09033c4ac77ea03f92afdb1989fe Mon Sep 17 00:00:00 2001
+From db9a2d0153f6358068e1183fa4c26345e2b84d5e Mon Sep 17 00:00:00 2001
 From: James Smart <jsmart2021@gmail.com>
 Date: Mon, 8 Apr 2019 11:15:19 -0700
 Subject: [PATCH] nvme-fc: correct csn initialization and increments on error
@@ -22,12 +22,13 @@ Signed-off-by: Dick Kennedy <dick.kennedy@broadcom.com>
 Signed-off-by: James Smart <jsmart2021@gmail.com>
 Reviewed-by: Ewan D. Milne <emilne@redhat.com>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-index f3b9d91ba0df..6d8451356eac 100644
+index 484903de837d..13138043393c 100644
 --- a/drivers/nvme/host/fc.c
 +++ b/drivers/nvme/host/fc.c
-@@ -1845,7 +1845,7 @@ nvme_fc_init_queue(struct nvme_fc_ctrl *ctrl, int idx)
+@@ -1843,7 +1843,7 @@ nvme_fc_init_queue(struct nvme_fc_ctrl *ctrl, int idx)
  	memset(queue, 0, sizeof(*queue));
  	queue->ctrl = ctrl;
  	queue->qnum = idx;
@@ -36,7 +37,7 @@ index f3b9d91ba0df..6d8451356eac 100644
  	queue->dev = ctrl->dev;
  
  	if (idx > 0)
-@@ -1887,7 +1887,7 @@ nvme_fc_free_queue(struct nvme_fc_queue *queue)
+@@ -1885,7 +1885,7 @@ nvme_fc_free_queue(struct nvme_fc_queue *queue)
  	 */
  
  	queue->connection_id = 0;
@@ -45,7 +46,7 @@ index f3b9d91ba0df..6d8451356eac 100644
  }
  
  static void
-@@ -2183,7 +2183,6 @@ nvme_fc_start_fcp_op(struct nvme_fc_ctrl *ctrl, struct nvme_fc_queue *queue,
+@@ -2181,7 +2181,6 @@ nvme_fc_start_fcp_op(struct nvme_fc_ctrl *ctrl, struct nvme_fc_queue *queue,
  {
  	struct nvme_fc_cmd_iu *cmdiu = &op->cmd_iu;
  	struct nvme_command *sqe = &cmdiu->sqe;
@@ -53,7 +54,7 @@ index f3b9d91ba0df..6d8451356eac 100644
  	int ret, opstate;
  
  	/*
-@@ -2198,8 +2197,6 @@ nvme_fc_start_fcp_op(struct nvme_fc_ctrl *ctrl, struct nvme_fc_queue *queue,
+@@ -2196,8 +2195,6 @@ nvme_fc_start_fcp_op(struct nvme_fc_ctrl *ctrl, struct nvme_fc_queue *queue,
  
  	/* format the FC-NVME CMD IU and fcp_req */
  	cmdiu->connection_id = cpu_to_be64(queue->connection_id);
@@ -62,7 +63,7 @@ index f3b9d91ba0df..6d8451356eac 100644
  	cmdiu->data_len = cpu_to_be32(data_len);
  	switch (io_dir) {
  	case NVMEFC_FCP_WRITE:
-@@ -2257,11 +2254,24 @@ nvme_fc_start_fcp_op(struct nvme_fc_ctrl *ctrl, struct nvme_fc_queue *queue,
+@@ -2255,11 +2252,24 @@ nvme_fc_start_fcp_op(struct nvme_fc_ctrl *ctrl, struct nvme_fc_queue *queue,
  	if (!(op->flags & FCOP_FLAGS_AEN))
  		blk_mq_start_request(op->rq);
  

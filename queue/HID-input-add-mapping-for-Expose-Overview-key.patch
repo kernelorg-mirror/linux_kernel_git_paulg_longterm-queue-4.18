@@ -1,4 +1,4 @@
-From 96dd86871e1fffbc39e4fa61c9c75ec54ee9af0f Mon Sep 17 00:00:00 2001
+From b915043a9e8dfbb67d1fd29041d1f65fdc3fbda7 Mon Sep 17 00:00:00 2001
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Date: Fri, 18 Jan 2019 13:59:08 -0800
 Subject: [PATCH] HID: input: add mapping for Expose/Overview key
@@ -14,12 +14,13 @@ Linux defines KEY_SCALE to request Compiz Scale (Expose) mode, so let's
 add the mapping.
 
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
-index def58c6aa835..5f800e7b04f2 100644
+index 73979ca8c0f3..d6260de07c8a 100644
 --- a/drivers/hid/hid-input.c
 +++ b/drivers/hid/hid-input.c
-@@ -1030,6 +1030,8 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
+@@ -1026,6 +1026,8 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
  		case 0x2cb: map_key_clear(KEY_KBDINPUTASSIST_ACCEPT);	break;
  		case 0x2cc: map_key_clear(KEY_KBDINPUTASSIST_CANCEL);	break;
  

@@ -1,4 +1,4 @@
-From a35d310f03a692bf4798eb309a1950a06a150620 Mon Sep 17 00:00:00 2001
+From c0d7575f9f27f9c2cb6c9cb5697d6c268ba7e9ac Mon Sep 17 00:00:00 2001
 From: Jason Wang <jasowang@redhat.com>
 Date: Wed, 8 May 2019 23:20:17 -0400
 Subject: [PATCH] tuntap: fix dividing by zero in ebpf queue selection
@@ -13,12 +13,13 @@ Fixes: 96f84061620c6("tun: add eBPF based queue selection method")
 Signed-off-by: Jason Wang <jasowang@redhat.com>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index 9d72f8c76c15..a52bd47e7aa2 100644
+index df304e9118b7..fc15b3606e37 100644
 --- a/drivers/net/tun.c
 +++ b/drivers/net/tun.c
-@@ -596,13 +596,18 @@ static u16 tun_automq_select_queue(struct tun_struct *tun, struct sk_buff *skb)
+@@ -598,13 +598,18 @@ static u16 tun_automq_select_queue(struct tun_struct *tun, struct sk_buff *skb)
  static u16 tun_ebpf_select_queue(struct tun_struct *tun, struct sk_buff *skb)
  {
  	struct tun_prog *prog;

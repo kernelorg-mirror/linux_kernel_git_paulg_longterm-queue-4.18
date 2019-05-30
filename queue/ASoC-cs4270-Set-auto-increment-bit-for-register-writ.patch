@@ -1,4 +1,4 @@
-From f0f2338a9cfaf71db895fa989ea7234e8a9b471d Mon Sep 17 00:00:00 2001
+From c7c514d37769e517523db50ef3a6b24577d3aeae Mon Sep 17 00:00:00 2001
 From: Daniel Mack <daniel@zonque.org>
 Date: Wed, 20 Mar 2019 22:41:56 +0100
 Subject: [PATCH] ASoC: cs4270: Set auto-increment bit for register writes
@@ -15,9 +15,10 @@ To fix this, set the INCR bit in all cases.
 
 Signed-off-by: Daniel Mack <daniel@zonque.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/cs4270.c b/sound/soc/codecs/cs4270.c
-index 33d74f163bd7..793a14d58667 100644
+index 2a7a4168c072..478323d82a64 100644
 --- a/sound/soc/codecs/cs4270.c
 +++ b/sound/soc/codecs/cs4270.c
 @@ -642,6 +642,7 @@ static const struct regmap_config cs4270_regmap = {

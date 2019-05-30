@@ -1,4 +1,4 @@
-From 3ae62a42090f1ed48e2313ed256a1182a85fb575 Mon Sep 17 00:00:00 2001
+From 9d22bf1417b198e22fb8504ea748a3369518425a Mon Sep 17 00:00:00 2001
 From: Oliver Neukum <oneukum@suse.com>
 Date: Tue, 30 Apr 2019 12:21:45 +0200
 Subject: [PATCH] UAS: fix alignment of scatter/gather segments
@@ -19,12 +19,13 @@ Fixes: 115bb1ffa54c ("USB: Add UAS driver")
 Signed-off-by: Oliver Neukum <oneukum@suse.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/storage/uas.c b/drivers/usb/storage/uas.c
-index a6d68191c861..047c5922618f 100644
+index 1f7b401c4d04..5b1d09367475 100644
 --- a/drivers/usb/storage/uas.c
 +++ b/drivers/usb/storage/uas.c
-@@ -789,24 +789,33 @@ static int uas_slave_alloc(struct scsi_device *sdev)
+@@ -796,24 +796,33 @@ static int uas_slave_alloc(struct scsi_device *sdev)
  {
  	struct uas_dev_info *devinfo =
  		(struct uas_dev_info *)sdev->host->hostdata;

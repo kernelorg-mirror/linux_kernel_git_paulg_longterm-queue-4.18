@@ -1,4 +1,4 @@
-From 6daef95b8c914866a46247232a048447fff97279 Mon Sep 17 00:00:00 2001
+From 52949ff045b492e78fbeb166d841e3597250f8ee Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Tue, 26 Feb 2019 10:42:39 -0800
 Subject: [PATCH] iov_iter: optimize page_copy_sane()
@@ -19,12 +19,13 @@ page frags put_page()) can happen after cache lines have been evicted.
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Cc: Al Viro <viro@zeniv.linux.org.uk>
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-index be4bd627caf0..ea36dc355da1 100644
+index 8be175df3075..acd7b97c16f2 100644
 --- a/lib/iov_iter.c
 +++ b/lib/iov_iter.c
-@@ -861,8 +861,21 @@ EXPORT_SYMBOL(_copy_from_iter_full_nocache);
+@@ -817,8 +817,21 @@ EXPORT_SYMBOL(_copy_from_iter_full_nocache);
  
  static inline bool page_copy_sane(struct page *page, size_t offset, size_t n)
  {

@@ -1,4 +1,4 @@
-From 134fca9063ad4851de767d1768180e5dede9a881 Mon Sep 17 00:00:00 2001
+From c1e8c73b7e0d4acaa7d34ebe0367292ef5fb7bd9 Mon Sep 17 00:00:00 2001
 From: Jiri Kosina <jkosina@suse.cz>
 Date: Tue, 14 May 2019 15:41:38 -0700
 Subject: [PATCH] mm/mincore.c: make mincore() more conservative
@@ -45,12 +45,13 @@ Cc: Kirill A. Shutemov <kirill@shutemov.name>
 Cc: Daniel Gruss <daniel@gruss.cc>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/mincore.c b/mm/mincore.c
-index 218099b5ed31..c3f058bd0faf 100644
+index fc37afe226e6..2732c8c0764c 100644
 --- a/mm/mincore.c
 +++ b/mm/mincore.c
-@@ -169,6 +169,22 @@ out:
+@@ -169,6 +169,22 @@ static int mincore_pte_range(pmd_t *pmd, unsigned long addr, unsigned long end,
  	return 0;
  }
  

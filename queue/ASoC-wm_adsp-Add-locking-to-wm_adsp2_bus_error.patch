@@ -1,4 +1,4 @@
-From a2225a6d155fcb247fe4c6d87f7c91807462966d Mon Sep 17 00:00:00 2001
+From 7f24e2e88823fdb16d0735931b486872eb951352 Mon Sep 17 00:00:00 2001
 From: Charles Keepax <ckeepax@opensource.cirrus.com>
 Date: Tue, 19 Mar 2019 11:52:06 +0000
 Subject: [PATCH] ASoC: wm_adsp: Add locking to wm_adsp2_bus_error
@@ -10,12 +10,13 @@ change power state as we are reading the status registers.
 
 Signed-off-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/wm_adsp.c b/sound/soc/codecs/wm_adsp.c
-index b3348a213c18..c19a8a041d4d 100644
+index 79b0a929fab0..bba0652dccb6 100644
 --- a/sound/soc/codecs/wm_adsp.c
 +++ b/sound/soc/codecs/wm_adsp.c
-@@ -3922,11 +3922,13 @@ irqreturn_t wm_adsp2_bus_error(struct wm_adsp *dsp)
+@@ -3729,11 +3729,13 @@ irqreturn_t wm_adsp2_bus_error(struct wm_adsp *dsp)
  	struct regmap *regmap = dsp->regmap;
  	int ret = 0;
  
@@ -30,7 +31,7 @@ index b3348a213c18..c19a8a041d4d 100644
  	}
  
  	if (val & ADSP2_WDT_TIMEOUT_STS_MASK) {
-@@ -3945,7 +3947,7 @@ irqreturn_t wm_adsp2_bus_error(struct wm_adsp *dsp)
+@@ -3752,7 +3754,7 @@ irqreturn_t wm_adsp2_bus_error(struct wm_adsp *dsp)
  			adsp_err(dsp,
  				 "Failed to read Bus Err Addr register: %d\n",
  				 ret);
@@ -39,7 +40,7 @@ index b3348a213c18..c19a8a041d4d 100644
  		}
  
  		adsp_err(dsp, "bus error address = 0x%x\n",
-@@ -3958,7 +3960,7 @@ irqreturn_t wm_adsp2_bus_error(struct wm_adsp *dsp)
+@@ -3765,7 +3767,7 @@ irqreturn_t wm_adsp2_bus_error(struct wm_adsp *dsp)
  			adsp_err(dsp,
  				 "Failed to read Pmem Xmem Err Addr register: %d\n",
  				 ret);
@@ -48,7 +49,7 @@ index b3348a213c18..c19a8a041d4d 100644
  		}
  
  		adsp_err(dsp, "xmem error address = 0x%x\n",
-@@ -3971,6 +3973,9 @@ irqreturn_t wm_adsp2_bus_error(struct wm_adsp *dsp)
+@@ -3778,6 +3780,9 @@ irqreturn_t wm_adsp2_bus_error(struct wm_adsp *dsp)
  	regmap_update_bits(regmap, dsp->base + ADSP2_LOCK_REGION_CTRL,
  			   ADSP2_CTRL_ERR_EINT, ADSP2_CTRL_ERR_EINT);
  

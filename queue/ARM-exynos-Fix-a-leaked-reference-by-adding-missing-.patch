@@ -1,4 +1,4 @@
-From 60d82117547600ab3443162c77e5b13d7ed5a09b Mon Sep 17 00:00:00 2001
+From 7daf5a49710445ff3e445f7e22281e23f5d28bfb Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Tue, 5 Mar 2019 19:33:54 +0800
 Subject: [PATCH] ARM: exynos: Fix a leaked reference by adding missing
@@ -18,6 +18,7 @@ Detected by coccinelle with warnings like:
 Cc: stable@vger.kernel.org
 Signed-off-by: Wen Yang <wen.yang99@zte.com.cn>
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/mach-exynos/firmware.c b/arch/arm/mach-exynos/firmware.c
 index be1f20fe28f4..fbe1db61115f 100644

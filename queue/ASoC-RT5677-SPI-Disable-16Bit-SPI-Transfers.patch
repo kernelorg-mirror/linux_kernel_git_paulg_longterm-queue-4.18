@@ -1,4 +1,4 @@
-From a46eb523220e242affb9a6bc9bb8efc05f4f7459 Mon Sep 17 00:00:00 2001
+From 46bca725faf2b98804f173afc0c28f5741c0a2cc Mon Sep 17 00:00:00 2001
 From: Curtis Malainey <cujomalainey@chromium.org>
 Date: Fri, 3 May 2019 12:32:14 -0700
 Subject: [PATCH] ASoC: RT5677-SPI: Disable 16Bit SPI Transfers
@@ -20,9 +20,10 @@ Signed-off-by: Curtis Malainey <cujomalainey@chromium.org>
 Reviewed-by: Ben Zhang <benzh@chromium.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/rt5677-spi.c b/sound/soc/codecs/rt5677-spi.c
-index 167a02773a0b..84b6bd8b50e1 100644
+index bd51f3655ee3..06abcd017650 100644
 --- a/sound/soc/codecs/rt5677-spi.c
 +++ b/sound/soc/codecs/rt5677-spi.c
 @@ -58,13 +58,15 @@ static DEFINE_MUTEX(spi_mutex);

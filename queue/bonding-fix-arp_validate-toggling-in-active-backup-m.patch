@@ -1,4 +1,4 @@
-From a9b8a2b39ce65df45687cf9ef648885c2a99fe75 Mon Sep 17 00:00:00 2001
+From 5f0c174db49639ac91793d46f36cd92cee474456 Mon Sep 17 00:00:00 2001
 From: Jarod Wilson <jarod@redhat.com>
 Date: Fri, 10 May 2019 17:57:09 -0400
 Subject: [PATCH] bonding: fix arp_validate toggling in active-backup mode
@@ -53,9 +53,10 @@ CC: netdev@vger.kernel.org
 Signed-off-by: Jarod Wilson <jarod@redhat.com>
 Signed-off-by: Jay Vosburgh <jay.vosburgh@canonical.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/bonding/bond_options.c b/drivers/net/bonding/bond_options.c
-index da1fc17295d9..b996967af8d9 100644
+index 4d5d01cb8141..80867bd8f44c 100644
 --- a/drivers/net/bonding/bond_options.c
 +++ b/drivers/net/bonding/bond_options.c
 @@ -1098,13 +1098,6 @@ static int bond_option_arp_validate_set(struct bonding *bond,

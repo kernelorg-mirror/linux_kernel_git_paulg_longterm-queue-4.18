@@ -1,4 +1,4 @@
-From 19e4e768064a87b073a4b4c138b55db70e0cfb9f Mon Sep 17 00:00:00 2001
+From fa367b8bf4a59ef6869da63ea76fed087b3e7f66 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsahern@gmail.com>
 Date: Tue, 7 May 2019 20:44:59 -0700
 Subject: [PATCH] ipv4: Fix raw socket lookup for local traffic
@@ -17,12 +17,13 @@ IPv6 works fine.
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/raw.c b/net/ipv4/raw.c
-index c55a5432cf37..dc91c27bb788 100644
+index abb3c9490c55..215815644e32 100644
 --- a/net/ipv4/raw.c
 +++ b/net/ipv4/raw.c
-@@ -173,6 +173,7 @@ static int icmp_filter(const struct sock *sk, const struct sk_buff *skb)
+@@ -174,6 +174,7 @@ static int icmp_filter(const struct sock *sk, const struct sk_buff *skb)
  static int raw_v4_input(struct sk_buff *skb, const struct iphdr *iph, int hash)
  {
  	int sdif = inet_sdif(skb);
@@ -30,7 +31,7 @@ index c55a5432cf37..dc91c27bb788 100644
  	struct sock *sk;
  	struct hlist_head *head;
  	int delivered = 0;
-@@ -185,8 +186,7 @@ static int raw_v4_input(struct sk_buff *skb, const struct iphdr *iph, int hash)
+@@ -186,8 +187,7 @@ static int raw_v4_input(struct sk_buff *skb, const struct iphdr *iph, int hash)
  
  	net = dev_net(skb->dev);
  	sk = __raw_v4_lookup(net, __sk_head(head), iph->protocol,

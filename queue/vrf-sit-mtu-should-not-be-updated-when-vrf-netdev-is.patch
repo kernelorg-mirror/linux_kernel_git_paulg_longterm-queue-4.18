@@ -1,4 +1,4 @@
-From ff6ab32bd4e073976e4d8797b4d514a172cfe6cb Mon Sep 17 00:00:00 2001
+From 2e3c8bc7518dd50810f4ac56fb84222bf879c32a Mon Sep 17 00:00:00 2001
 From: Stephen Suryaputra <ssuryaextr@gmail.com>
 Date: Mon, 6 May 2019 15:00:01 -0400
 Subject: [PATCH] vrf: sit mtu should not be updated when vrf netdev is the
@@ -15,9 +15,10 @@ this case.
 Signed-off-by: Stephen Suryaputra <ssuryaextr@gmail.com>
 Reviewed-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/sit.c b/net/ipv6/sit.c
-index b2109b74857d..971d60bf9640 100644
+index 8f6cf8e6b5c1..41b3fe8ac3bc 100644
 --- a/net/ipv6/sit.c
 +++ b/net/ipv6/sit.c
 @@ -1084,7 +1084,7 @@ static void ipip6_tunnel_bind_dev(struct net_device *dev)

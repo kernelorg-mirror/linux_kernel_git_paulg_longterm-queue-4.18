@@ -1,4 +1,4 @@
-From 3c677d206210f53a4be972211066c0f1cd47fe12 Mon Sep 17 00:00:00 2001
+From 6546159363290adfa81ef424bab8c092560bf26e Mon Sep 17 00:00:00 2001
 From: Joerg Roedel <jroedel@suse.de>
 Date: Fri, 12 Apr 2019 12:50:31 +0200
 Subject: [PATCH] iommu/amd: Set exclusion range correctly
@@ -15,12 +15,13 @@ last page which is _in_ the range.
 
 Fixes: b2026aa2dce44 ('x86, AMD IOMMU: add functions for programming IOMMU MMIO space')
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/amd_iommu_init.c b/drivers/iommu/amd_iommu_init.c
-index 1b1378619fc9..ff40ba758cf3 100644
+index e90252f37309..54f8baecc996 100644
 --- a/drivers/iommu/amd_iommu_init.c
 +++ b/drivers/iommu/amd_iommu_init.c
-@@ -359,7 +359,7 @@ static void iommu_write_l2(struct amd_iommu *iommu, u8 address, u32 val)
+@@ -355,7 +355,7 @@ static void iommu_write_l2(struct amd_iommu *iommu, u8 address, u32 val)
  static void iommu_set_exclusion_range(struct amd_iommu *iommu)
  {
  	u64 start = iommu->exclusion_start & PAGE_MASK;

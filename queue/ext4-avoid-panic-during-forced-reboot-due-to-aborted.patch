@@ -1,4 +1,4 @@
-From 2c1d0e3631e5732dba98ef49ac0bec1388776793 Mon Sep 17 00:00:00 2001
+From 3d2d05faf926911ca67b7dbf579f05bb9232d03b Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Fri, 17 May 2019 17:37:18 -0400
 Subject: [PATCH] ext4: avoid panic during forced reboot due to aborted journal
@@ -14,12 +14,13 @@ Fixes: 1dc1097ff60e ("ext4: avoid panic during forced reboot")
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org # 5.1
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 5013d04b41fd..272e1881b5f8 100644
+index 1d449aeb4da4..0f19fce0833a 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
-@@ -699,7 +699,7 @@ void __ext4_abort(struct super_block *sb, const char *function,
+@@ -679,7 +679,7 @@ void __ext4_abort(struct super_block *sb, const char *function,
  			jbd2_journal_abort(EXT4_SB(sb)->s_journal, -EIO);
  		save_error_info(sb, function, line);
  	}

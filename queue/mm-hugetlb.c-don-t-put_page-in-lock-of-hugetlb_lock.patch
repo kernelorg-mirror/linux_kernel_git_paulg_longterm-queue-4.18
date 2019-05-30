@@ -1,4 +1,4 @@
-From 2bf753e64b4a702e27ce26ff520c59563c62f96b Mon Sep 17 00:00:00 2001
+From 2d5a72a10d688aab545acc8f1aa50d5e9a356899 Mon Sep 17 00:00:00 2001
 From: Kai Shen <shenkai8@huawei.com>
 Date: Mon, 13 May 2019 17:15:37 -0700
 Subject: [PATCH] mm/hugetlb.c: don't put_page in lock of hugetlb_lock
@@ -54,12 +54,13 @@ Acked-by: Michal Hocko <mhocko@suse.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 641cedfc8c0f..dffe5d9d03ae 100644
+index 75248c5975e4..b771e4bebdb1 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -1574,8 +1574,9 @@ static struct page *alloc_surplus_huge_page(struct hstate *h, gfp_t gfp_mask,
+@@ -1573,8 +1573,9 @@ static struct page *alloc_surplus_huge_page(struct hstate *h, gfp_t gfp_mask,
  	 */
  	if (h->surplus_huge_pages >= h->nr_overcommit_huge_pages) {
  		SetPageHugeTemporary(page);

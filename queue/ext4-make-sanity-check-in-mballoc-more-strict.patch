@@ -1,4 +1,4 @@
-From 31562b954b60f02acb91b7349dc6432d3f8c3c5f Mon Sep 17 00:00:00 2001
+From c00390add521caa0cf5925ab601bbe113fc53a88 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Sat, 6 Apr 2019 18:33:06 -0400
 Subject: [PATCH] ext4: make sanity check in mballoc more strict
@@ -14,9 +14,10 @@ which happened e.g. when ancient kernels have grown the filesystem.
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
-index 6fb76d408093..8ef5f12bbee2 100644
+index 8b24d3d42cb3..0118648144b3 100644
 --- a/fs/ext4/mballoc.c
 +++ b/fs/ext4/mballoc.c
 @@ -1539,7 +1539,7 @@ static int mb_find_extent(struct ext4_buddy *e4b, int block,

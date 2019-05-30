@@ -1,4 +1,4 @@
-From a8639a79e85c18c16c10089edd589c7948f19bbd Mon Sep 17 00:00:00 2001
+From cdd0fab22edf91117f4c4270ec54039d533b13c9 Mon Sep 17 00:00:00 2001
 From: Kaike Wan <kaike.wan@intel.com>
 Date: Mon, 18 Mar 2019 09:55:39 -0700
 Subject: [PATCH] IB/hfi1: Eliminate opcode tests on mr deref
@@ -20,12 +20,13 @@ Signed-off-by: Mike Marciniszyn <mike.marciniszyn@intel.com>
 Signed-off-by: Kaike Wan <kaike.wan@intel.com>
 Signed-off-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/hfi1/rc.c b/drivers/infiniband/hw/hfi1/rc.c
-index e6726c1ab866..5991211d72bd 100644
+index 5e9d1fa5e904..f0ccb9de242d 100644
 --- a/drivers/infiniband/hw/hfi1/rc.c
 +++ b/drivers/infiniband/hw/hfi1/rc.c
-@@ -3088,7 +3088,7 @@ send_last:
+@@ -2303,7 +2303,7 @@ void hfi1_rc_rcv(struct hfi1_packet *packet)
  			update_ack_queue(qp, next);
  		}
  		e = &qp->s_ack_queue[qp->r_head_ack_queue];
@@ -34,7 +35,7 @@ index e6726c1ab866..5991211d72bd 100644
  			rvt_put_mr(e->rdma_sge.mr);
  			e->rdma_sge.mr = NULL;
  		}
-@@ -3166,7 +3166,7 @@ send_last:
+@@ -2377,7 +2377,7 @@ void hfi1_rc_rcv(struct hfi1_packet *packet)
  			update_ack_queue(qp, next);
  		}
  		e = &qp->s_ack_queue[qp->r_head_ack_queue];

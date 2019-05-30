@@ -1,4 +1,4 @@
-From 40586e3fc400c00c11151804dcdc93f8c831c808 Mon Sep 17 00:00:00 2001
+From b3263ac31e91a82e3d329613d37022f522cb06bb Mon Sep 17 00:00:00 2001
 From: Felix Fietkau <nbd@nbd.name>
 Date: Wed, 13 Mar 2019 18:54:27 +0100
 Subject: [PATCH] mac80211: fix unaligned access in mesh table hash function
@@ -10,9 +10,10 @@ aligned, so we need to use __get_unaligned_cpu32 here
 
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/mesh_pathtbl.c b/net/mac80211/mesh_pathtbl.c
-index 95eb5064fa91..b76a2aefa9ec 100644
+index 88a6d5e18ccc..ac1f5db52994 100644
 --- a/net/mac80211/mesh_pathtbl.c
 +++ b/net/mac80211/mesh_pathtbl.c
 @@ -23,7 +23,7 @@ static void mesh_path_free_rcu(struct mesh_table *tbl, struct mesh_path *mpath);

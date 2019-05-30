@@ -1,4 +1,4 @@
-From 144ec97493af34efdb77c5aba146e9c7de8d0a06 Mon Sep 17 00:00:00 2001
+From 8c06ab520171095cd62802936f9a202917ef16ab Mon Sep 17 00:00:00 2001
 From: Christoph Hellwig <hch@lst.de>
 Date: Thu, 18 Apr 2019 18:13:58 +0200
 Subject: [PATCH] scsi: aic7xxx: fix EISA support
@@ -14,6 +14,7 @@ Reported-by: Matthew Whitehead <tedheadster@gmail.com>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
 Tested-by: Matthew Whitehead <tedheadster@gmail.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/aic7xxx/aic7770_osm.c b/drivers/scsi/aic7xxx/aic7770_osm.c
 index 3d401d02c019..bdd177e3d762 100644
@@ -28,10 +29,10 @@ index 3d401d02c019..bdd177e3d762 100644
  			       eisaBase);
  	if (error != 0) {
 diff --git a/drivers/scsi/aic7xxx/aic7xxx.h b/drivers/scsi/aic7xxx/aic7xxx.h
-index 5614921b4041..88b90f9806c9 100644
+index 4ce4e903a759..7f6e83296dfa 100644
 --- a/drivers/scsi/aic7xxx/aic7xxx.h
 +++ b/drivers/scsi/aic7xxx/aic7xxx.h
-@@ -943,6 +943,7 @@ struct ahc_softc {
+@@ -949,6 +949,7 @@ struct ahc_softc {
  	 * Platform specific device information.
  	 */
  	ahc_dev_softc_t		  dev_softc;
@@ -40,10 +41,10 @@ index 5614921b4041..88b90f9806c9 100644
  	/*
  	 * Bus specific device information.
 diff --git a/drivers/scsi/aic7xxx/aic7xxx_osm.c b/drivers/scsi/aic7xxx/aic7xxx_osm.c
-index 3c9c17450bb3..d5c4a0d23706 100644
+index c6be3aeb302b..306d0bf33478 100644
 --- a/drivers/scsi/aic7xxx/aic7xxx_osm.c
 +++ b/drivers/scsi/aic7xxx/aic7xxx_osm.c
-@@ -860,8 +860,8 @@ int
+@@ -861,8 +861,8 @@ int
  ahc_dmamem_alloc(struct ahc_softc *ahc, bus_dma_tag_t dmat, void** vaddr,
  		 int flags, bus_dmamap_t *mapp)
  {
@@ -54,7 +55,7 @@ index 3c9c17450bb3..d5c4a0d23706 100644
  	if (*vaddr == NULL)
  		return ENOMEM;
  	return 0;
-@@ -871,8 +871,7 @@ void
+@@ -872,8 +872,7 @@ void
  ahc_dmamem_free(struct ahc_softc *ahc, bus_dma_tag_t dmat,
  		void* vaddr, bus_dmamap_t map)
  {
@@ -64,7 +65,7 @@ index 3c9c17450bb3..d5c4a0d23706 100644
  }
  
  int
-@@ -1123,8 +1122,7 @@ ahc_linux_register_host(struct ahc_softc *ahc, struct scsi_host_template *templa
+@@ -1124,8 +1123,7 @@ ahc_linux_register_host(struct ahc_softc *ahc, struct scsi_host_template *templa
  
  	host->transportt = ahc_linux_transport_template;
  

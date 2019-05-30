@@ -1,4 +1,4 @@
-From 9f89d5de8631c7930898a601b6612e271aa2261c Mon Sep 17 00:00:00 2001
+From 30c7394c1b59e04b4de1eb863adfa3e0c6dd4bef Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Mon, 15 Apr 2019 09:29:36 +0100
 Subject: [PATCH] Btrfs: send, flush dellaloc in order to avoid data loss
@@ -73,12 +73,13 @@ A test case for fstests follows soon.
 CC: stable@vger.kernel.org # 3.19+
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/send.c b/fs/btrfs/send.c
-index 1e9caa552235..12363081f53b 100644
+index f99a8c94bb33..e8588f155d9d 100644
 --- a/fs/btrfs/send.c
 +++ b/fs/btrfs/send.c
-@@ -6593,6 +6593,38 @@ commit_trans:
+@@ -6591,6 +6591,38 @@ static int ensure_commit_roots_uptodate(struct send_ctx *sctx)
  	return btrfs_commit_transaction(trans);
  }
  
@@ -117,7 +118,7 @@ index 1e9caa552235..12363081f53b 100644
  static void btrfs_root_dec_send_in_progress(struct btrfs_root* root)
  {
  	spin_lock(&root->root_item_lock);
-@@ -6817,6 +6849,10 @@ long btrfs_ioctl_send(struct file *mnt_file, struct btrfs_ioctl_send_args *arg)
+@@ -6815,6 +6847,10 @@ long btrfs_ioctl_send(struct file *mnt_file, struct btrfs_ioctl_send_args *arg)
  			NULL);
  	sort_clone_roots = 1;
  

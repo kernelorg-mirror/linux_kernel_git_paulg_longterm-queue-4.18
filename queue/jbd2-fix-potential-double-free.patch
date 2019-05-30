@@ -1,4 +1,4 @@
-From 0d52154bb0a700abb459a2cbce0a30fc2549b67e Mon Sep 17 00:00:00 2001
+From 9342db97e60a4014b14eaa8fa6c78415dc9deb5c Mon Sep 17 00:00:00 2001
 From: Chengguang Xu <cgxu519@gmail.com>
 Date: Fri, 10 May 2019 21:15:47 -0400
 Subject: [PATCH] jbd2: fix potential double free
@@ -13,12 +13,13 @@ separate, individual function.
 Signed-off-by: Chengguang Xu <cgxu519@gmail.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-index 37e16d969925..43df0c943229 100644
+index 9e618777c699..e9cf88f0bc29 100644
 --- a/fs/jbd2/journal.c
 +++ b/fs/jbd2/journal.c
-@@ -2375,22 +2375,19 @@ static struct kmem_cache *jbd2_journal_head_cache;
+@@ -2389,22 +2389,19 @@ static struct kmem_cache *jbd2_journal_head_cache;
  static atomic_t nr_journal_heads = ATOMIC_INIT(0);
  #endif
  
@@ -45,7 +46,7 @@ index 37e16d969925..43df0c943229 100644
  }
  
  static void jbd2_journal_destroy_journal_head_cache(void)
-@@ -2636,28 +2633,38 @@ static void __exit jbd2_remove_jbd_stats_proc_entry(void)
+@@ -2650,28 +2647,38 @@ static void __exit jbd2_remove_jbd_stats_proc_entry(void)
  
  struct kmem_cache *jbd2_handle_cache, *jbd2_inode_cache;
  
@@ -93,7 +94,7 @@ index 37e16d969925..43df0c943229 100644
  }
  
  /*
-@@ -2668,21 +2675,27 @@ static int __init journal_init_caches(void)
+@@ -2682,21 +2689,27 @@ static int __init journal_init_caches(void)
  {
  	int ret;
  
@@ -182,7 +183,7 @@ index a1143e57a718..69b9bc329964 100644
  
  static struct jbd2_revoke_table_s *jbd2_journal_init_revoke_table(int hash_size)
 diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
-index f940d31c2adc..8ca4fddc705f 100644
+index 914e725c82c4..e20a6703531f 100644
 --- a/fs/jbd2/transaction.c
 +++ b/fs/jbd2/transaction.c
 @@ -42,9 +42,11 @@ int __init jbd2_journal_init_transaction_cache(void)
@@ -201,10 +202,10 @@ index f940d31c2adc..8ca4fddc705f 100644
  
  void jbd2_journal_destroy_transaction_cache(void)
 diff --git a/include/linux/jbd2.h b/include/linux/jbd2.h
-index 0f919d5fe84f..2cf6e04b08fc 100644
+index b708e5169d1d..583b82b5a1e9 100644
 --- a/include/linux/jbd2.h
 +++ b/include/linux/jbd2.h
-@@ -1318,7 +1318,7 @@ extern void		__wait_on_journal (journal_t *);
+@@ -1317,7 +1317,7 @@ extern void		__wait_on_journal (journal_t *);
  
  /* Transaction cache support */
  extern void jbd2_journal_destroy_transaction_cache(void);
@@ -213,7 +214,7 @@ index 0f919d5fe84f..2cf6e04b08fc 100644
  extern void jbd2_journal_free_transaction(transaction_t *);
  
  /*
-@@ -1446,8 +1446,10 @@ static inline void jbd2_free_inode(struct jbd2_inode *jinode)
+@@ -1445,8 +1445,10 @@ static inline void jbd2_free_inode(struct jbd2_inode *jinode)
  /* Primary revoke support */
  #define JOURNAL_REVOKE_DEFAULT_HASH 256
  extern int	   jbd2_journal_init_revoke(journal_t *, int);

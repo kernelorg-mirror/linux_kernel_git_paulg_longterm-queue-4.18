@@ -1,4 +1,4 @@
-From 583feb08e7f7ac9d533b446882eb3a54737a6dbb Mon Sep 17 00:00:00 2001
+From a04edb9e1ea983c9c14f526e38afc747014b7f5f Mon Sep 17 00:00:00 2001
 From: Stephane Eranian <eranian@google.com>
 Date: Wed, 6 Mar 2019 11:50:48 -0800
 Subject: [PATCH] perf/x86/intel: Fix handling of wakeup_events for multi-entry
@@ -37,12 +37,13 @@ Cc: Vince Weaver <vincent.weaver@maine.edu>
 Cc: kan.liang@intel.com
 Link: https://lkml.kernel.org/r/20190306195048.189514-1-eranian@google.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index 8baa441d8000..1539647ea39d 100644
+index 3324d03063b8..5bdb12c4a6b7 100644
 --- a/arch/x86/events/intel/core.c
 +++ b/arch/x86/events/intel/core.c
-@@ -3185,7 +3185,7 @@ static int intel_pmu_hw_config(struct perf_event *event)
+@@ -3063,7 +3063,7 @@ static int intel_pmu_hw_config(struct perf_event *event)
  		return ret;
  
  	if (event->attr.precise_ip) {

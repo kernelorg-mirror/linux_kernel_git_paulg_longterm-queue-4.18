@@ -1,4 +1,4 @@
-From 5c2442fd78998af60e13aba506d103f7f43f8701 Mon Sep 17 00:00:00 2001
+From 7989aebf7564ef9abaa377692d157e1ac1dc46c4 Mon Sep 17 00:00:00 2001
 From: Varun Prakash <varun@chelsio.com>
 Date: Fri, 5 Apr 2019 20:39:13 +0530
 Subject: [PATCH] scsi: csiostor: fix missing data copy in
@@ -12,9 +12,10 @@ DDP buffer to scsi cmd sglist before calling ->scsi_done().
 
 Signed-off-by: Varun Prakash <varun@chelsio.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/csiostor/csio_scsi.c b/drivers/scsi/csiostor/csio_scsi.c
-index 462560b2855e..469d0bc9f5fe 100644
+index dab0d3f9bee1..e09c7f360dbd 100644
 --- a/drivers/scsi/csiostor/csio_scsi.c
 +++ b/drivers/scsi/csiostor/csio_scsi.c
 @@ -1713,8 +1713,11 @@ csio_scsi_err_handler(struct csio_hw *hw, struct csio_ioreq *req)

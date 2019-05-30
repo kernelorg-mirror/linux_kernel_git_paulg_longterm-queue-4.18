@@ -1,4 +1,4 @@
-From e8662a6a5f8f7f2cadc0edb934aef622d96ac3ee Mon Sep 17 00:00:00 2001
+From b99942cfee634875c20ea3c92ce8cd69da4dc1d1 Mon Sep 17 00:00:00 2001
 From: Gilad Ben-Yossef <gilad@benyossef.com>
 Date: Thu, 18 Apr 2019 16:39:05 +0300
 Subject: [PATCH] crypto: ccree - don't map AEAD key and IV on stack
@@ -11,12 +11,13 @@ a slab buffer before mapping to gurantee proper DMA mapping.
 Signed-off-by: Gilad Ben-Yossef <gilad@benyossef.com>
 Cc: stable@vger.kernel.org # v4.19+
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ccree/cc_aead.c b/drivers/crypto/ccree/cc_aead.c
-index a49814d29714..7aa4cbe19a86 100644
+index e6cbc9bee3f0..a5df8194a198 100644
 --- a/drivers/crypto/ccree/cc_aead.c
 +++ b/drivers/crypto/ccree/cc_aead.c
-@@ -424,7 +424,7 @@ static int validate_keys_sizes(struct cc_aead_ctx *ctx)
+@@ -415,7 +415,7 @@ static int validate_keys_sizes(struct cc_aead_ctx *ctx)
  /* This function prepers the user key so it can pass to the hmac processing
   * (copy to intenral buffer or hash in case of key longer than block
   */
@@ -25,7 +26,7 @@ index a49814d29714..7aa4cbe19a86 100644
  				 unsigned int keylen)
  {
  	dma_addr_t key_dma_addr = 0;
-@@ -437,6 +437,7 @@ static int cc_get_plain_hmac_key(struct crypto_aead *tfm, const u8 *key,
+@@ -428,6 +428,7 @@ static int cc_get_plain_hmac_key(struct crypto_aead *tfm, const u8 *key,
  	unsigned int hashmode;
  	unsigned int idx = 0;
  	int rc = 0;
@@ -33,7 +34,7 @@ index a49814d29714..7aa4cbe19a86 100644
  	struct cc_hw_desc desc[MAX_AEAD_SETKEY_SEQ];
  	dma_addr_t padded_authkey_dma_addr =
  		ctx->auth_state.hmac.padded_authkey_dma_addr;
-@@ -455,11 +456,17 @@ static int cc_get_plain_hmac_key(struct crypto_aead *tfm, const u8 *key,
+@@ -446,11 +447,17 @@ static int cc_get_plain_hmac_key(struct crypto_aead *tfm, const u8 *key,
  	}
  
  	if (keylen != 0) {
@@ -51,7 +52,7 @@ index a49814d29714..7aa4cbe19a86 100644
  			return -ENOMEM;
  		}
  		if (keylen > blocksize) {
-@@ -542,6 +549,8 @@ static int cc_get_plain_hmac_key(struct crypto_aead *tfm, const u8 *key,
+@@ -533,6 +540,8 @@ static int cc_get_plain_hmac_key(struct crypto_aead *tfm, const u8 *key,
  	if (key_dma_addr)
  		dma_unmap_single(dev, key_dma_addr, keylen, DMA_TO_DEVICE);
  
@@ -61,10 +62,10 @@ index a49814d29714..7aa4cbe19a86 100644
  }
  
 diff --git a/drivers/crypto/ccree/cc_buffer_mgr.c b/drivers/crypto/ccree/cc_buffer_mgr.c
-index 09dceec7d828..c81ad33f9115 100644
+index 89e6eeb64ffc..55273f9cf585 100644
 --- a/drivers/crypto/ccree/cc_buffer_mgr.c
 +++ b/drivers/crypto/ccree/cc_buffer_mgr.c
-@@ -557,6 +557,7 @@ void cc_unmap_aead_request(struct device *dev, struct aead_request *req)
+@@ -564,6 +564,7 @@ void cc_unmap_aead_request(struct device *dev, struct aead_request *req)
  	if (areq_ctx->gen_ctx.iv_dma_addr) {
  		dma_unmap_single(dev, areq_ctx->gen_ctx.iv_dma_addr,
  				 hw_iv_size, DMA_BIDIRECTIONAL);
@@ -72,7 +73,7 @@ index 09dceec7d828..c81ad33f9115 100644
  	}
  
  	/* Release pool */
-@@ -607,19 +608,27 @@ static int cc_aead_chain_iv(struct cc_drvdata *drvdata,
+@@ -668,19 +669,27 @@ static int cc_aead_chain_iv(struct cc_drvdata *drvdata,
  	struct aead_req_ctx *areq_ctx = aead_request_ctx(req);
  	unsigned int hw_iv_size = areq_ctx->hw_iv_size;
  	struct device *dev = drvdata_to_dev(drvdata);
@@ -104,10 +105,10 @@ index 09dceec7d828..c81ad33f9115 100644
  		goto chain_iv_exit;
  	}
 diff --git a/drivers/crypto/ccree/cc_driver.h b/drivers/crypto/ccree/cc_driver.h
-index 695ccbd52ae4..b76181335c08 100644
+index 95f82b2d1e70..b09f008d9313 100644
 --- a/drivers/crypto/ccree/cc_driver.h
 +++ b/drivers/crypto/ccree/cc_driver.h
-@@ -199,6 +199,7 @@ struct cc_alg_template {
+@@ -163,6 +163,7 @@ struct cc_alg_template {
  
  struct async_gen_req_ctx {
  	dma_addr_t iv_dma_addr;

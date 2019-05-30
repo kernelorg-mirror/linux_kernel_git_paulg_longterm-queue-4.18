@@ -1,4 +1,4 @@
-From 5712f3301a12c0c3de9cc423484496b0464f2faf Mon Sep 17 00:00:00 2001
+From 37cd6f358f2b363ea68ff086403bb098ccdbe6dc Mon Sep 17 00:00:00 2001
 From: Martin Schwidefsky <schwidefsky@de.ibm.com>
 Date: Wed, 3 Apr 2019 09:13:34 +0200
 Subject: [PATCH] s390/3270: fix lockdep false positive on view->lock
@@ -23,6 +23,7 @@ Introduce a lockdep subclass for the view lock to distinguish bh from
 irq locks.
 
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/char/con3270.c b/drivers/s390/char/con3270.c
 index fd2146bcc0ad..e17364e13d2f 100644
@@ -38,7 +39,7 @@ index fd2146bcc0ad..e17364e13d2f 100644
  	INIT_LIST_HEAD(&condev->freemem);
  	for (i = 0; i < CON3270_STRING_PAGES; i++) {
 diff --git a/drivers/s390/char/fs3270.c b/drivers/s390/char/fs3270.c
-index 8f3a2eeb28dc..8b48ba9c598e 100644
+index 16a4e8528bbc..2f9905ee047c 100644
 --- a/drivers/s390/char/fs3270.c
 +++ b/drivers/s390/char/fs3270.c
 @@ -463,7 +463,8 @@ fs3270_open(struct inode *inode, struct file *filp)
@@ -95,7 +96,7 @@ index 114ca7cbf889..3afaa35f7351 100644
  void raw3270_del_view(struct raw3270_view *);
  void raw3270_deactivate_view(struct raw3270_view *);
 diff --git a/drivers/s390/char/tty3270.c b/drivers/s390/char/tty3270.c
-index 2b0c36c2c568..98d7fc152e32 100644
+index 5b8af2782282..81067f5bb178 100644
 --- a/drivers/s390/char/tty3270.c
 +++ b/drivers/s390/char/tty3270.c
 @@ -980,7 +980,8 @@ static int tty3270_install(struct tty_driver *driver, struct tty_struct *tty)

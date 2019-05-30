@@ -1,4 +1,4 @@
-From 08fc98a4d6424af66eb3ac4e2cedd2fc927ed436 Mon Sep 17 00:00:00 2001
+From ff915807f564617f0288233590624f50816865f7 Mon Sep 17 00:00:00 2001
 From: Sahitya Tummala <stummala@codeaurora.org>
 Date: Fri, 10 May 2019 22:00:33 -0400
 Subject: [PATCH] ext4: fix use-after-free in dx_release()
@@ -24,12 +24,13 @@ Signed-off-by: Sahitya Tummala <stummala@codeaurora.org>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Reviewed-by: Andreas Dilger <adilger@dilger.ca>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-index e917830eae84..ac7457fef9e6 100644
+index 4f8de2b9e87e..4c5aa5df6573 100644
 --- a/fs/ext4/namei.c
 +++ b/fs/ext4/namei.c
-@@ -872,12 +872,15 @@ static void dx_release(struct dx_frame *frames)
+@@ -871,12 +871,15 @@ static void dx_release(struct dx_frame *frames)
  {
  	struct dx_root_info *info;
  	int i;

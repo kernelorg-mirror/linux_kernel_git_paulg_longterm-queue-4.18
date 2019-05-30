@@ -1,4 +1,4 @@
-From 4f4fd7c5798bbdd5a03a60f6269cf1177fbd11ef Mon Sep 17 00:00:00 2001
+From 446a6bb52c8371e1b4a80d8120e1d5ed8023474b Mon Sep 17 00:00:00 2001
 From: Nigel Croxon <ncroxon@redhat.com>
 Date: Fri, 29 Mar 2019 10:46:15 -0700
 Subject: [PATCH] Don't jump to compute_result state from check_result state
@@ -72,9 +72,10 @@ Signed-off-by: David Jeffy <djeffery@redhat.com>
 Signed-off-by: Nigel Croxon <ncroxon@redhat.com>
 Signed-off-by: Song Liu <songliubraving@fb.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index c033bfcb209e..364dd2f6fa1b 100644
+index 4bb2fc1a0f25..b57de5536f60 100644
 --- a/drivers/md/raid5.c
 +++ b/drivers/md/raid5.c
 @@ -4223,26 +4223,15 @@ static void handle_parity_checks6(struct r5conf *conf, struct stripe_head *sh,

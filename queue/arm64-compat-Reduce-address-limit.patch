@@ -1,4 +1,4 @@
-From ef0e34e41f73ba525495ae09c709d3399ccce209 Mon Sep 17 00:00:00 2001
+From 0d65026eece433f9eeea767d27d4e8f35057d339 Mon Sep 17 00:00:00 2001
 From: Vincenzo Frascino <vincenzo.frascino@arm.com>
 Date: Mon, 1 Apr 2019 12:30:14 +0100
 Subject: [PATCH] arm64: compat: Reduce address limit
@@ -24,6 +24,7 @@ Reported-by: Jann Horn <jannh@google.com>
 Signed-off-by: Vincenzo Frascino <vincenzo.frascino@arm.com>
 [will: fixed typo in comment]
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/include/asm/processor.h b/arch/arm64/include/asm/processor.h
 index a73ae1e49200..4ccdb5ce0d52 100644

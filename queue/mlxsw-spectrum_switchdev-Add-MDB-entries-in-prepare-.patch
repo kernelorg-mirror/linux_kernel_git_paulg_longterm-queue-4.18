@@ -1,4 +1,4 @@
-From d4d0e40977ac450f32f2db5e4d8e23c9d2578899 Mon Sep 17 00:00:00 2001
+From ea2409f7e9f13836ab775237d15cb8f5c6cf8011 Mon Sep 17 00:00:00 2001
 From: Ido Schimmel <idosch@mellanox.com>
 Date: Wed, 10 Apr 2019 06:58:12 +0000
 Subject: [PATCH] mlxsw: spectrum_switchdev: Add MDB entries in prepare phase
@@ -46,12 +46,13 @@ Reported-by: Alex Kushnarov <alexanderk@mellanox.com>
 Tested-by: Alex Kushnarov <alexanderk@mellanox.com>
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlxsw/spectrum_switchdev.c b/drivers/net/ethernet/mellanox/mlxsw/spectrum_switchdev.c
-index f6ce386c3036..50111f228d77 100644
+index db2fdabb042d..27fa826bdf49 100644
 --- a/drivers/net/ethernet/mellanox/mlxsw/spectrum_switchdev.c
 +++ b/drivers/net/ethernet/mellanox/mlxsw/spectrum_switchdev.c
-@@ -1630,7 +1630,7 @@ static int mlxsw_sp_port_mdb_add(struct mlxsw_sp_port *mlxsw_sp_port,
+@@ -1575,7 +1575,7 @@ static int mlxsw_sp_port_mdb_add(struct mlxsw_sp_port *mlxsw_sp_port,
  	u16 fid_index;
  	int err = 0;
  

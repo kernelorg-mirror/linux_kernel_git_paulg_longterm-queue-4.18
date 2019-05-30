@@ -1,4 +1,4 @@
-From 75a19a0202db21638a1c2b424afb867e1f9a2376 Mon Sep 17 00:00:00 2001
+From 3bea51993491ada344c743d13c2eda09a1fdec4d Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Mon, 29 Apr 2019 17:26:22 +0100
 Subject: [PATCH] arm64: arch_timer: Ensure counter register reads occur with
@@ -26,6 +26,7 @@ Tested-by: Vincenzo Frascino <vincenzo.frascino@arm.com>
 Link: https://lore.kernel.org/linux-arm-kernel/alpine.DEB.2.21.1902081950260.1662@nanos.tec.linutronix.de/
 Reported-by: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/include/asm/arch_timer.h b/arch/arm64/include/asm/arch_timer.h
 index f2a234d6516c..93e07512b4b6 100644
@@ -82,7 +83,7 @@ index f2a234d6516c..93e07512b4b6 100644
  {
  	return 0;
 diff --git a/arch/arm64/kernel/vdso/gettimeofday.S b/arch/arm64/kernel/vdso/gettimeofday.S
-index 21805e416483..856fee6d3512 100644
+index c39872a7b03c..e8f60112818f 100644
 --- a/arch/arm64/kernel/vdso/gettimeofday.S
 +++ b/arch/arm64/kernel/vdso/gettimeofday.S
 @@ -73,6 +73,13 @@ x_tmp		.req	x8

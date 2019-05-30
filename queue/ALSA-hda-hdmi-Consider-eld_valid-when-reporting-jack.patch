@@ -1,4 +1,4 @@
-From 7f641e26a6df9269cb25dd7a4b0a91d6586ed441 Mon Sep 17 00:00:00 2001
+From 91722174bc855607db457b55ef33eb7d151cd30f Mon Sep 17 00:00:00 2001
 From: Hui Wang <hui.wang@canonical.com>
 Date: Mon, 6 May 2019 22:09:32 +0800
 Subject: [PATCH] ALSA: hda/hdmi - Consider eld_valid when reporting jack event
@@ -32,12 +32,13 @@ eld_valid is 0.
 Signed-off-by: Hui Wang <hui.wang@canonical.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/patch_hdmi.c b/sound/pci/hda/patch_hdmi.c
-index 380001d6e797..0c61c05503f5 100644
+index df2df7b5dbd5..b2fe42018741 100644
 --- a/sound/pci/hda/patch_hdmi.c
 +++ b/sound/pci/hda/patch_hdmi.c
-@@ -1551,9 +1551,11 @@ static bool hdmi_present_sense_via_verbs(struct hdmi_spec_per_pin *per_pin,
+@@ -1549,9 +1549,11 @@ static bool hdmi_present_sense_via_verbs(struct hdmi_spec_per_pin *per_pin,
  	ret = !repoll || !eld->monitor_present || eld->eld_valid;
  
  	jack = snd_hda_jack_tbl_get(codec, pin_nid);

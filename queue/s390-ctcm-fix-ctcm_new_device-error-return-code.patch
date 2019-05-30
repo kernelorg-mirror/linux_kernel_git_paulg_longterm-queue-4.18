@@ -1,4 +1,4 @@
-From 27b141fc234a3670d21bd742c35d7205d03cbb3a Mon Sep 17 00:00:00 2001
+From be684f1b88db53b9f24bfffb85b6a1526f95b58e Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Wed, 17 Apr 2019 18:29:13 +0200
 Subject: [PATCH] s390: ctcm: fix ctcm_new_device error return code
@@ -31,6 +31,7 @@ Reviewed-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Julian Wiedmann <jwi@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/net/ctcm_main.c b/drivers/s390/net/ctcm_main.c
 index 7617d21cb296..f63c5c871d3d 100644

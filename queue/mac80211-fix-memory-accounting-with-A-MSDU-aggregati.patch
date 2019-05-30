@@ -1,4 +1,4 @@
-From 33067d4f73a4ea98765889a51ef56f9a10b445ca Mon Sep 17 00:00:00 2001
+From feb6edba7f5d244263d9432e17b60f84e8377182 Mon Sep 17 00:00:00 2001
 From: Felix Fietkau <nbd@nbd.name>
 Date: Sat, 16 Mar 2019 18:06:31 +0100
 Subject: [PATCH] mac80211: fix memory accounting with A-MSDU aggregation
@@ -14,6 +14,7 @@ fragments. Adjust fq->memory_usage accordingly
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 Acked-by: Toke Høiland-Jørgensen <toke@redhat.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
 index e762f74996fb..e835069295b1 100644

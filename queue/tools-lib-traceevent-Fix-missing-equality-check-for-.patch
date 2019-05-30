@@ -1,4 +1,4 @@
-From f32c2877bcb068a718bb70094cd59ccc29d4d082 Mon Sep 17 00:00:00 2001
+From 5ce4745fe6ea2eb524503027ef7ca021ea94b0c2 Mon Sep 17 00:00:00 2001
 From: Rikard Falkeborn <rikard.falkeborn@gmail.com>
 Date: Tue, 9 Apr 2019 11:15:29 +0200
 Subject: [PATCH] tools lib traceevent: Fix missing equality check for strcmp
@@ -36,12 +36,13 @@ Cc: Tzvetomir Stoyanov <tstoyanov@vmware.com>
 Fixes: f7d82350e597 ("tools/events: Add files to create libtraceevent.a")
 Link: http://lkml.kernel.org/r/20190409091529.2686-1-rikard.falkeborn@gmail.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/lib/traceevent/event-parse.c b/tools/lib/traceevent/event-parse.c
-index 87494c7c619d..981c6ce2da2c 100644
+index 074d547f75fb..61919ad880e5 100644
 --- a/tools/lib/traceevent/event-parse.c
 +++ b/tools/lib/traceevent/event-parse.c
-@@ -2233,7 +2233,7 @@ eval_type_str(unsigned long long val, const char *type, int pointer)
+@@ -2206,7 +2206,7 @@ eval_type_str(unsigned long long val, const char *type, int pointer)
  		return val & 0xffffffff;
  
  	if (strcmp(type, "u64") == 0 ||

@@ -1,4 +1,4 @@
-From cb5173594d50c72b7bfa14113dfc5084b4d2f726 Mon Sep 17 00:00:00 2001
+From e8d0413d2cc44eeada6f53af14c53e17206cce77 Mon Sep 17 00:00:00 2001
 From: Wenwen Wang <wang6495@umn.edu>
 Date: Sat, 27 Apr 2019 01:06:46 -0500
 Subject: [PATCH] ALSA: usb-audio: Fix a memory leak bug
@@ -19,12 +19,13 @@ To fix the above issue, free all string pointers 'namelist[]' in a loop.
 Signed-off-by: Wenwen Wang <wang6495@umn.edu>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/usb/mixer.c b/sound/usb/mixer.c
-index c095d9751924..e003b5e7b01a 100644
+index 13c1a2e062c6..11b64d59fc42 100644
 --- a/sound/usb/mixer.c
 +++ b/sound/usb/mixer.c
-@@ -2675,6 +2675,8 @@ static int parse_audio_selector_unit(struct mixer_build *state, int unitid,
+@@ -2561,6 +2561,8 @@ static int parse_audio_selector_unit(struct mixer_build *state, int unitid,
  	kctl = snd_ctl_new1(&mixer_selectunit_ctl, cval);
  	if (! kctl) {
  		usb_audio_err(state->chip, "cannot malloc kcontrol\n");

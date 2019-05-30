@@ -1,4 +1,4 @@
-From d4c26eb6e721683a0f93e346ce55bc8dc3cbb175 Mon Sep 17 00:00:00 2001
+From c9f46eaa09b887cb4e7b614c03b41007a9f05a65 Mon Sep 17 00:00:00 2001
 From: Corentin Labbe <clabbe@baylibre.com>
 Date: Mon, 13 May 2019 13:06:39 +0000
 Subject: [PATCH] net: ethernet: stmmac: dwmac-sun8i: enable support of unicast
@@ -15,9 +15,10 @@ So since the hardware support unicast filtering, let's add IFF_UNICAST_FLT.
 Fixes: 9f93ac8d4085 ("net-next: stmmac: Add dwmac-sun8i")
 Signed-off-by: Corentin Labbe <clabbe@baylibre.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index 195669f550f0..ba124a4da793 100644
+index 0f660af01a4b..49a896a16391 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
 @@ -1015,6 +1015,8 @@ static struct mac_device_info *sun8i_dwmac_setup(void *ppriv)

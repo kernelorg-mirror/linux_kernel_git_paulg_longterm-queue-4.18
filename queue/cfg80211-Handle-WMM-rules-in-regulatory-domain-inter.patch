@@ -1,4 +1,4 @@
-From 08a75a887ee46828b54600f4bb7068d872a5edd5 Mon Sep 17 00:00:00 2001
+From a4c187989014e0b326a3ad90a36118cc9e116275 Mon Sep 17 00:00:00 2001
 From: Ilan Peer <ilan.peer@intel.com>
 Date: Fri, 15 Mar 2019 17:39:00 +0200
 Subject: [PATCH] cfg80211: Handle WMM rules in regulatory domain intersection
@@ -12,12 +12,13 @@ Signed-off-by: Ilan Peer <ilan.peer@intel.com>
 Fixes: 230ebaa189af ("cfg80211: read wmm rules from regulatory database")
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/wireless/reg.c b/net/wireless/reg.c
-index 2f1bf91eb226..0ba778f371cb 100644
+index 8002ace7c9f6..8a47297ff206 100644
 --- a/net/wireless/reg.c
 +++ b/net/wireless/reg.c
-@@ -1309,6 +1309,16 @@ reg_intersect_dfs_region(const enum nl80211_dfs_regions dfs_region1,
+@@ -1287,6 +1287,16 @@ reg_intersect_dfs_region(const enum nl80211_dfs_regions dfs_region1,
  	return dfs_region1;
  }
  
@@ -34,7 +35,7 @@ index 2f1bf91eb226..0ba778f371cb 100644
  /*
   * Helper for regdom_intersect(), this does the real
   * mathematical intersection fun
-@@ -1323,6 +1333,8 @@ static int reg_rules_intersect(const struct ieee80211_regdomain *rd1,
+@@ -1301,6 +1311,8 @@ static int reg_rules_intersect(const struct ieee80211_regdomain *rd1,
  	struct ieee80211_freq_range *freq_range;
  	const struct ieee80211_power_rule *power_rule1, *power_rule2;
  	struct ieee80211_power_rule *power_rule;
@@ -43,7 +44,7 @@ index 2f1bf91eb226..0ba778f371cb 100644
  	u32 freq_diff, max_bandwidth1, max_bandwidth2;
  
  	freq_range1 = &rule1->freq_range;
-@@ -1333,6 +1345,10 @@ static int reg_rules_intersect(const struct ieee80211_regdomain *rd1,
+@@ -1311,6 +1323,10 @@ static int reg_rules_intersect(const struct ieee80211_regdomain *rd1,
  	power_rule2 = &rule2->power_rule;
  	power_rule = &intersected_rule->power_rule;
  
@@ -54,7 +55,7 @@ index 2f1bf91eb226..0ba778f371cb 100644
  	freq_range->start_freq_khz = max(freq_range1->start_freq_khz,
  					 freq_range2->start_freq_khz);
  	freq_range->end_freq_khz = min(freq_range1->end_freq_khz,
-@@ -1376,6 +1392,29 @@ static int reg_rules_intersect(const struct ieee80211_regdomain *rd1,
+@@ -1354,6 +1370,29 @@ static int reg_rules_intersect(const struct ieee80211_regdomain *rd1,
  	intersected_rule->dfs_cac_ms = max(rule1->dfs_cac_ms,
  					   rule2->dfs_cac_ms);
  

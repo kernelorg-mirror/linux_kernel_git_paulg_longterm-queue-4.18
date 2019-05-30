@@ -1,4 +1,4 @@
-From 767f015ea0b7ab9d60432ff6cd06b664fd71f50f Mon Sep 17 00:00:00 2001
+From c25f13d95ade8ab6b52eb4d04b7df82d7364f4b1 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Tue, 9 Apr 2019 23:46:31 -0700
 Subject: [PATCH] crypto: arm/aes-neonbs - don't access already-freed walk.iv
@@ -21,6 +21,7 @@ Fixes: e4e7f10bfc40 ("ARM: add support for bit sliced AES using NEON instruction
 Cc: <stable@vger.kernel.org> # v3.13+
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/crypto/aes-neonbs-glue.c b/arch/arm/crypto/aes-neonbs-glue.c
 index 07e31941dc67..617c2c99ebfb 100644

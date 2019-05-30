@@ -1,4 +1,4 @@
-From 4c89981222cbae4a107f1b1650e9a82d42038440 Mon Sep 17 00:00:00 2001
+From c3d038c8a0d4037e9c636405c3b7181085e248e5 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Date: Thu, 18 Apr 2019 15:27:27 +0200
 Subject: [PATCH] drm/sun4i: Fix component unbinding and component master
@@ -15,6 +15,7 @@ Fixes: 9026e0d122ac ("drm: Add Allwinner A10 Display Engine support")
 Signed-off-by: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Signed-off-by: Maxime Ripard <maxime.ripard@bootlin.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190418132727.5128-4-paul.kocialkowski@bootlin.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/sun4i/sun4i_drv.c b/drivers/gpu/drm/sun4i/sun4i_drv.c
 index e6abc8e2138c..34ebb6b6c604 100644

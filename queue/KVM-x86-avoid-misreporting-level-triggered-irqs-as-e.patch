@@ -1,4 +1,4 @@
-From 7a223e06b1a411cef6c4cd7a9b9a33c8d225b10e Mon Sep 17 00:00:00 2001
+From 5dcd499558ee2795e9b4586328645ab3e0e95677 Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Wed, 27 Mar 2019 15:12:20 +0100
 Subject: [PATCH] KVM: x86: avoid misreporting level-triggered irqs as
@@ -21,9 +21,10 @@ trig_mode but this is not urgent.
 
 Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/trace.h b/arch/x86/kvm/trace.h
-index 6432d08c7de7..4d47a2631d1f 100644
+index 0f997683404f..b3f219b7c840 100644
 --- a/arch/x86/kvm/trace.h
 +++ b/arch/x86/kvm/trace.h
 @@ -438,13 +438,13 @@ TRACE_EVENT(kvm_apic_ipi,

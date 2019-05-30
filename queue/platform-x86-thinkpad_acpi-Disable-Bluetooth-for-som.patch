@@ -1,4 +1,4 @@
-From bdfe7e8ca0bf085221ee5d64d69034a8ece1675a Mon Sep 17 00:00:00 2001
+From cd719831a866cb8f37d50cce19cc982532933261 Mon Sep 17 00:00:00 2001
 From: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Date: Thu, 7 Mar 2019 17:37:16 +0800
 Subject: [PATCH] platform/x86: thinkpad_acpi: Disable Bluetooth for some
@@ -15,6 +15,7 @@ if specified Intel wireless card exist.
 Cc: stable <stable@vger.kernel.org> # 4.14+
 Signed-off-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/x86/thinkpad_acpi.c b/drivers/platform/x86/thinkpad_acpi.c
 index cae9b0595692..5d3c28269243 100644

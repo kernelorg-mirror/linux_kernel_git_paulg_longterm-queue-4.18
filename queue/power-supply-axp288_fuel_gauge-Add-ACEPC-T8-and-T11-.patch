@@ -1,4 +1,4 @@
-From 9274c78305e12c5f461bec15f49c38e0f32ca705 Mon Sep 17 00:00:00 2001
+From 6aba8a5896222500278003c406e525426fcc5729 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Mon, 22 Apr 2019 22:43:01 +0200
 Subject: [PATCH] power: supply: axp288_fuel_gauge: Add ACEPC T8 and T11 mini
@@ -20,12 +20,13 @@ BugLink: https://bugzilla.redhat.com/show_bug.cgi?id=1690852
 Cc: stable@vger.kernel.org
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/power/supply/axp288_fuel_gauge.c b/drivers/power/supply/axp288_fuel_gauge.c
-index 9ff2461820d8..368281bc0d2b 100644
+index 084c8ba9749d..ab0b6e78ca02 100644
 --- a/drivers/power/supply/axp288_fuel_gauge.c
 +++ b/drivers/power/supply/axp288_fuel_gauge.c
-@@ -686,6 +686,26 @@ intr_failed:
+@@ -696,6 +696,26 @@ static void fuel_gauge_init_irq(struct axp288_fg_info *info)
   */
  static const struct dmi_system_id axp288_fuel_gauge_blacklist[] = {
  	{

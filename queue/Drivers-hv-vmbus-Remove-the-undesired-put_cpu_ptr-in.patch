@@ -1,4 +1,4 @@
-From 8ff240c6906a2a48ec199c4261daac0c251da832 Mon Sep 17 00:00:00 2001
+From b460f3969fe2f2a0f3e3560cba835b2e388aee41 Mon Sep 17 00:00:00 2001
 From: Dexuan Cui <decui@microsoft.com>
 Date: Fri, 12 Apr 2019 23:34:45 +0000
 Subject: [PATCH] Drivers: hv: vmbus: Remove the undesired put_cpu_ptr() in
@@ -15,6 +15,7 @@ Cc: Stephen Hemminger <sthemmin@microsoft.com>
 Signed-off-by: Dexuan Cui <decui@microsoft.com>
 Reviewed-by: Michael Kelley <mikelley@microsoft.com>
 Signed-off-by: Sasha Levin (Microsoft) <sashal@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hv/hv.c b/drivers/hv/hv.c
 index 553adccb05d7..0d2b97883e63 100644

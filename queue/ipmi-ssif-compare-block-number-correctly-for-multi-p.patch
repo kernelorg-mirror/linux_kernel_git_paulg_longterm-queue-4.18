@@ -1,4 +1,4 @@
-From 55be8658c7e2feb11a5b5b33ee031791dbd23a69 Mon Sep 17 00:00:00 2001
+From f79de40345b0bebb3ea9c35d243580f6c5d53491 Mon Sep 17 00:00:00 2001
 From: Kamlakant Patel <kamlakantp@marvell.com>
 Date: Wed, 24 Apr 2019 11:50:43 +0000
 Subject: [PATCH] ipmi:ssif: compare block number correctly for multi-part
@@ -21,12 +21,13 @@ Message-Id: <1556106615-18722-1-git-send-email-kamlakantp@marvell.com>
 [Also added a debug log if the block numbers don't match.]
 Signed-off-by: Corey Minyard <cminyard@mvista.com>
 Cc: stable@vger.kernel.org # 4.4
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/ipmi/ipmi_ssif.c b/drivers/char/ipmi/ipmi_ssif.c
-index 8b5aec5430f1..aaccb0ff1ea6 100644
+index 0e83f2c8f6a4..d33a77f4c5f0 100644
 --- a/drivers/char/ipmi/ipmi_ssif.c
 +++ b/drivers/char/ipmi/ipmi_ssif.c
-@@ -727,12 +727,16 @@ static void msg_done_handler(struct ssif_info *ssif_info, int result,
+@@ -688,12 +688,16 @@ static void msg_done_handler(struct ssif_info *ssif_info, int result,
  			/* End of read */
  			len = ssif_info->multi_len;
  			data = ssif_info->data;

@@ -1,4 +1,4 @@
-From 7e92e1717e3eaf6b322c252947c696b3059f05be Mon Sep 17 00:00:00 2001
+From f8bba69cd202d219a2ae13488ff2f005db98607d Mon Sep 17 00:00:00 2001
 From: Christian Lamparter <chunkeey@gmail.com>
 Date: Mon, 22 Apr 2019 13:25:59 +0200
 Subject: [PATCH] crypto: crypto4xx - fix cfb and ofb "overran dst buffer"
@@ -34,12 +34,13 @@ Cc: stable@vger.kernel.org
 Fixes: f2a13e7cba9e ("crypto: crypto4xx - enable AES RFC3686, ECB, CFB and OFB offloads")
 Signed-off-by: Christian Lamparter <chunkeey@gmail.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/amcc/crypto4xx_core.c b/drivers/crypto/amcc/crypto4xx_core.c
-index 06574a884715..920bd5e720b2 100644
+index 05981ccd9901..cfa8cf343888 100644
 --- a/drivers/crypto/amcc/crypto4xx_core.c
 +++ b/drivers/crypto/amcc/crypto4xx_core.c
-@@ -714,7 +714,23 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
+@@ -712,7 +712,23 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
  	size_t offset_to_sr_ptr;
  	u32 gd_idx = 0;
  	int tmp;
@@ -64,7 +65,7 @@ index 06574a884715..920bd5e720b2 100644
  
  	/* figure how many gd are needed */
  	tmp = sg_nents_for_len(src, assoclen + datalen);
-@@ -732,7 +748,7 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
+@@ -730,7 +746,7 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
  	}
  
  	/* figure how many sd are needed */
@@ -73,7 +74,7 @@ index 06574a884715..920bd5e720b2 100644
  		num_sd = 0;
  	} else {
  		if (datalen > PPC4XX_SD_BUFFER_SIZE) {
-@@ -807,9 +823,10 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
+@@ -805,9 +821,10 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
  	pd->sa_len = sa_len;
  
  	pd_uinfo = &dev->pdr_uinfo[pd_entry];
@@ -85,7 +86,7 @@ index 06574a884715..920bd5e720b2 100644
  
  	if (iv_len)
  		memcpy(pd_uinfo->sr_va->save_iv, iv, iv_len);
-@@ -828,7 +845,6 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
+@@ -826,7 +843,6 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
  		/* get first gd we are going to use */
  		gd_idx = fst_gd;
  		pd_uinfo->first_gd = fst_gd;
@@ -93,7 +94,7 @@ index 06574a884715..920bd5e720b2 100644
  		gd = crypto4xx_get_gdp(dev, &gd_dma, gd_idx);
  		pd->src = gd_dma;
  		/* enable gather */
-@@ -865,17 +881,14 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
+@@ -863,17 +879,14 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
  		 * Indicate gather array is not used
  		 */
  		pd_uinfo->first_gd = 0xffffffff;
@@ -112,7 +113,7 @@ index 06574a884715..920bd5e720b2 100644
  		sa->sa_command_0.bf.scatter = 0;
  		pd->dest = (u32)dma_map_page(dev->core_dev->device,
  					     sg_page(dst), dst->offset,
-@@ -889,9 +902,7 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
+@@ -887,9 +900,7 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
  		nbytes = datalen;
  		sa->sa_command_0.bf.scatter = 1;
  		pd_uinfo->using_sd = 1;

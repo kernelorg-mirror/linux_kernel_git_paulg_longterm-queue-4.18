@@ -1,4 +1,4 @@
-From 9ca19a3a3e2482916c475b90f3d7fa2a03d8e5ed Mon Sep 17 00:00:00 2001
+From fabb0d59f079570c6f8c19b888a7a5600da2d6e6 Mon Sep 17 00:00:00 2001
 From: Ritesh Raj Sarraf <rrs@debian.org>
 Date: Thu, 20 Sep 2018 11:56:38 +0530
 Subject: [PATCH] um: Don't hardcode path as it is architecture dependent
@@ -10,6 +10,7 @@ i386
 
 Signed-off-by: Ritesh Raj Sarraf <rrs@researchut.com>
 Signed-off-by: Richard Weinberger <richard@nod.at>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/um/drivers/port_user.c b/arch/um/drivers/port_user.c
 index 9a8e1b64c22e..5f56d11b886f 100644

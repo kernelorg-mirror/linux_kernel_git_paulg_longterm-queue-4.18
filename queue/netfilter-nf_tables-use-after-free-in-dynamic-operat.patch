@@ -1,4 +1,4 @@
-From 3f3a390dbd59d236f62cff8e8b20355ef7069e3d Mon Sep 17 00:00:00 2001
+From a29fbb1fd85b31c3b522601cc5fd2369530a8b44 Mon Sep 17 00:00:00 2001
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 Date: Mon, 11 Mar 2019 13:04:16 +0100
 Subject: [PATCH] netfilter: nf_tables: use-after-free in dynamic operations
@@ -26,12 +26,13 @@ Smatch says there are three functions which free expr->ops.
 Fixes: b8e204006340 ("netfilter: nft_compat: use .release_ops and remove list of extension")
 Reported-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index ca09ef037ca5..9d8f51dfc593 100644
+index 10a4f108183c..4aef7bd25ce7 100644
 --- a/net/netfilter/nf_tables_api.c
 +++ b/net/netfilter/nf_tables_api.c
-@@ -2162,9 +2162,11 @@ err1:
+@@ -2059,9 +2059,11 @@ static int nf_tables_newexpr(const struct nft_ctx *ctx,
  static void nf_tables_expr_destroy(const struct nft_ctx *ctx,
  				   struct nft_expr *expr)
  {

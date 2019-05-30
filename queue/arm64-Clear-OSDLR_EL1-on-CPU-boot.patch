@@ -1,4 +1,4 @@
-From 6fda41bf12615ee7c3ddac88155099b1a8cf8d00 Mon Sep 17 00:00:00 2001
+From 8582ad0f910ea66c2aae36da8b147a0cca139817 Mon Sep 17 00:00:00 2001
 From: Jean-Philippe Brucker <jean-philippe.brucker@arm.com>
 Date: Mon, 8 Apr 2019 18:17:18 +0100
 Subject: [PATCH] arm64: Clear OSDLR_EL1 on CPU boot
@@ -11,9 +11,10 @@ it is unlocked, in order to use debug exceptions.
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Jean-Philippe Brucker <jean-philippe.brucker@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug-monitors.c
-index 800486cc4823..555b6bd2f3d6 100644
+index 06ca574495af..262925b98f42 100644
 --- a/arch/arm64/kernel/debug-monitors.c
 +++ b/arch/arm64/kernel/debug-monitors.c
 @@ -135,6 +135,7 @@ NOKPROBE_SYMBOL(disable_debug_monitors);

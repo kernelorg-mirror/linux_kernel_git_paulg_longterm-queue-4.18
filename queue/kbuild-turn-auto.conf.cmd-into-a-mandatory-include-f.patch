@@ -1,4 +1,4 @@
-From c902f051c1c288dc7cebee3a5b5d3409818021e4 Mon Sep 17 00:00:00 2001
+From 4e4f28f991310021da25eb24de1a0a7912baa8e5 Mon Sep 17 00:00:00 2001
 From: Masahiro Yamada <yamada.masahiro@socionext.com>
 Date: Sun, 12 May 2019 11:13:48 +0900
 Subject: [PATCH] kbuild: turn auto.conf.cmd into a mandatory include file
@@ -70,6 +70,7 @@ reason to stick auto.conf.cmd optional. Make it mandatory as well.
 Cc: linux-stable <stable@vger.kernel.org> # 5.0+
 Fixes: 9390dff66a52 ("kbuild: invoke syncconfig if include/config/auto.conf.cmd is missing")
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Makefile b/Makefile
 index 1e662e599edb..5e69276d13d0 100644

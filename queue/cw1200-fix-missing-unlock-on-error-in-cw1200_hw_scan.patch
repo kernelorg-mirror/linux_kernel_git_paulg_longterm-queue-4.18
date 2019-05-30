@@ -1,4 +1,4 @@
-From 51c8d24101c79ffce3e79137e2cee5dfeb956dd7 Mon Sep 17 00:00:00 2001
+From c7d3c008c67c2c0dd03d8776544c6f82205d61ff Mon Sep 17 00:00:00 2001
 From: Wei Yongjun <weiyongjun1@huawei.com>
 Date: Sat, 22 Dec 2018 10:34:54 +0000
 Subject: [PATCH] cw1200: fix missing unlock on error in cw1200_hw_scan()
@@ -12,6 +12,7 @@ Fixes: 4f68ef64cd7f ("cw1200: Fix concurrency use-after-free bugs in cw1200_hw_s
 Signed-off-by: Wei Yongjun <weiyongjun1@huawei.com>
 Acked-by: Jia-Ju Bai <baijiaju1990@gmail.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/st/cw1200/scan.c b/drivers/net/wireless/st/cw1200/scan.c
 index 0a9eac93dd01..71e9b91cf15b 100644

@@ -1,4 +1,4 @@
-From d574b707c873d6ef1a2a155f8cfcfecd821e9a2e Mon Sep 17 00:00:00 2001
+From 34e0c95fc3000a6578cb24b4be69fc1c1952bef7 Mon Sep 17 00:00:00 2001
 From: Gilad Ben-Yossef <gilad@benyossef.com>
 Date: Thu, 18 Apr 2019 16:38:50 +0300
 Subject: [PATCH] crypto: ccree - fix mem leak on error path
@@ -10,6 +10,7 @@ Fix a memory leak on the error path of IV generation code.
 Signed-off-by: Gilad Ben-Yossef <gilad@benyossef.com>
 Cc: stable@vger.kernel.org # v4.19+
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ccree/cc_ivgen.c b/drivers/crypto/ccree/cc_ivgen.c
 index 769458323394..1abec3896a78 100644

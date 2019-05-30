@@ -1,4 +1,4 @@
-From c63adb28f6d913310430f14c69f0a2ea55eed0cc Mon Sep 17 00:00:00 2001
+From 669bdb552d699811cb8c7da2cdf0727990ab274a Mon Sep 17 00:00:00 2001
 From: Annaliese McDermond <nh6z@nh6z.net>
 Date: Sat, 30 Mar 2019 09:02:02 -0700
 Subject: [PATCH] ASoC: tlv320aic32x4: Fix Common Pins
@@ -10,12 +10,13 @@ Adding these pins will allow valid graphs to be created.
 
 Signed-off-by: Annaliese McDermond <nh6z@nh6z.net>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/tlv320aic32x4.c b/sound/soc/codecs/tlv320aic32x4.c
-index 96f1526cb258..5520044929f4 100644
+index f03195d2ab2e..45d9f4a09044 100644
 --- a/sound/soc/codecs/tlv320aic32x4.c
 +++ b/sound/soc/codecs/tlv320aic32x4.c
-@@ -490,6 +490,8 @@ static const struct snd_soc_dapm_widget aic32x4_dapm_widgets[] = {
+@@ -462,6 +462,8 @@ static const struct snd_soc_dapm_widget aic32x4_dapm_widgets[] = {
  	SND_SOC_DAPM_INPUT("IN2_R"),
  	SND_SOC_DAPM_INPUT("IN3_L"),
  	SND_SOC_DAPM_INPUT("IN3_R"),

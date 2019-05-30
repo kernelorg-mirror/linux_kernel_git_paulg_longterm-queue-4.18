@@ -1,4 +1,4 @@
-From af708900e9a48c0aa46070c8a8cdf0608a1d2025 Mon Sep 17 00:00:00 2001
+From 345e87705a79b1e7de54708e1f206ff23b15604c Mon Sep 17 00:00:00 2001
 From: Suresh Udipi <sudipi@jp.adit-jv.com>
 Date: Wed, 24 Apr 2019 21:23:43 +0200
 Subject: [PATCH] staging: most: cdev: fix chrdev_region leak in mod_exit
@@ -20,12 +20,13 @@ Acked-by: Christian Gromm <christian.gromm@microchip.com>
 Fixes: aba258b73101 ("staging: most: cdev: fix chrdev_region leak")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/most/cdev/cdev.c b/drivers/staging/most/cdev/cdev.c
-index d98977c57a4b..d0cc0b746107 100644
+index 4569838f27a0..0b48677fa958 100644
 --- a/drivers/staging/most/cdev/cdev.c
 +++ b/drivers/staging/most/cdev/cdev.c
-@@ -555,7 +555,7 @@ static void __exit mod_exit(void)
+@@ -546,7 +546,7 @@ static void __exit mod_exit(void)
  		destroy_cdev(c);
  		destroy_channel(c);
  	}

@@ -1,4 +1,4 @@
-From c4b22bf51b815fb61a35a27fc847a88bc28ebb63 Mon Sep 17 00:00:00 2001
+From fc773b374c333ce356e41fbcda5d898ceb57ca15 Mon Sep 17 00:00:00 2001
 From: Gilad Ben-Yossef <gilad@benyossef.com>
 Date: Thu, 18 Apr 2019 16:38:48 +0300
 Subject: [PATCH] crypto: ccree - remove special handling of chained sg
@@ -16,9 +16,10 @@ to the regular sg APIs.
 Signed-off-by: Gilad Ben-Yossef <gilad@benyossef.com>
 Cc: stable@vger.kernel.org # v4.19+
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ccree/cc_buffer_mgr.c b/drivers/crypto/ccree/cc_buffer_mgr.c
-index adef3cfa1251..7c92373df351 100644
+index b97926b88d3b..89e6eeb64ffc 100644
 --- a/drivers/crypto/ccree/cc_buffer_mgr.c
 +++ b/drivers/crypto/ccree/cc_buffer_mgr.c
 @@ -83,24 +83,17 @@ static void cc_copy_mac(struct device *dev, struct aead_request *req,
@@ -62,7 +63,7 @@ index adef3cfa1251..7c92373df351 100644
  	sg_copy_buffer(sg, nents, (void *)dest, (end - to_skip + 1), to_skip,
  		       (direct == CC_SG_TO_BUF));
  }
-@@ -314,40 +307,10 @@ static void cc_add_sg_entry(struct device *dev, struct buffer_array *sgl_data,
+@@ -311,40 +304,10 @@ static void cc_add_sg_entry(struct device *dev, struct buffer_array *sgl_data,
  	sgl_data->num_of_buffers++;
  }
  
@@ -103,7 +104,7 @@ index adef3cfa1251..7c92373df351 100644
  	if (sg_is_last(sg)) {
  		/* One entry only case -set to DLLI */
  		if (dma_map_sg(dev, sg, 1, direction) != 1) {
-@@ -361,35 +324,21 @@ static int cc_map_sg(struct device *dev, struct scatterlist *sg,
+@@ -358,35 +321,21 @@ static int cc_map_sg(struct device *dev, struct scatterlist *sg,
  		*nents = 1;
  		*mapped_nents = 1;
  	} else {  /*sg_is_last*/
@@ -148,7 +149,7 @@ index adef3cfa1251..7c92373df351 100644
  		}
  	}
  
-@@ -571,7 +520,6 @@ void cc_unmap_aead_request(struct device *dev, struct aead_request *req)
+@@ -575,7 +524,6 @@ void cc_unmap_aead_request(struct device *dev, struct aead_request *req)
  	struct crypto_aead *tfm = crypto_aead_reqtfm(req);
  	struct cc_drvdata *drvdata = dev_get_drvdata(dev);
  	u32 dummy;
@@ -156,7 +157,7 @@ index adef3cfa1251..7c92373df351 100644
  	u32 size_to_unmap = 0;
  
  	if (areq_ctx->mac_buf_dma_addr) {
-@@ -636,15 +584,14 @@ void cc_unmap_aead_request(struct device *dev, struct aead_request *req)
+@@ -640,15 +588,14 @@ void cc_unmap_aead_request(struct device *dev, struct aead_request *req)
  		size_to_unmap += crypto_aead_ivsize(tfm);
  
  	dma_unmap_sg(dev, req->src,
@@ -174,7 +175,7 @@ index adef3cfa1251..7c92373df351 100644
  			     DMA_BIDIRECTIONAL);
  	}
  	if (drvdata->coherent &&
-@@ -1022,7 +969,6 @@ static int cc_aead_chain_data(struct cc_drvdata *drvdata,
+@@ -1026,7 +973,6 @@ static int cc_aead_chain_data(struct cc_drvdata *drvdata,
  	unsigned int size_for_map = req->assoclen + req->cryptlen;
  	struct crypto_aead *tfm = crypto_aead_reqtfm(req);
  	u32 sg_index = 0;
@@ -182,7 +183,7 @@ index adef3cfa1251..7c92373df351 100644
  	bool is_gcm4543 = areq_ctx->is_gcm4543;
  	u32 size_to_skip = req->assoclen;
  
-@@ -1043,7 +989,7 @@ static int cc_aead_chain_data(struct cc_drvdata *drvdata,
+@@ -1047,7 +993,7 @@ static int cc_aead_chain_data(struct cc_drvdata *drvdata,
  	size_for_map += (direct == DRV_CRYPTO_DIRECTION_ENCRYPT) ?
  			authsize : 0;
  	src_mapped_nents = cc_get_sgl_nents(dev, req->src, size_for_map,
@@ -191,7 +192,7 @@ index adef3cfa1251..7c92373df351 100644
  	sg_index = areq_ctx->src_sgl->length;
  	//check where the data starts
  	while (sg_index <= size_to_skip) {
-@@ -1083,7 +1029,7 @@ static int cc_aead_chain_data(struct cc_drvdata *drvdata,
+@@ -1089,7 +1035,7 @@ static int cc_aead_chain_data(struct cc_drvdata *drvdata,
  	}
  
  	dst_mapped_nents = cc_get_sgl_nents(dev, req->dst, size_for_map,
@@ -200,7 +201,7 @@ index adef3cfa1251..7c92373df351 100644
  	sg_index = areq_ctx->dst_sgl->length;
  	offset = size_to_skip;
  
-@@ -1484,7 +1430,7 @@ int cc_map_hash_request_update(struct cc_drvdata *drvdata, void *ctx,
+@@ -1490,7 +1436,7 @@ int cc_map_hash_request_update(struct cc_drvdata *drvdata, void *ctx,
  		dev_dbg(dev, " less than one block: curr_buff=%pK *curr_buff_cnt=0x%X copy_to=%pK\n",
  			curr_buff, *curr_buff_cnt, &curr_buff[*curr_buff_cnt]);
  		areq_ctx->in_nents =

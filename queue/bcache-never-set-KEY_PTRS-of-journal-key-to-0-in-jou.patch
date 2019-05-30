@@ -1,4 +1,4 @@
-From 1bee2addc0c8470c8aaa65ef0599eeae96dd88bc Mon Sep 17 00:00:00 2001
+From 0a4d594ff6b12d2cd3597828df48b39dadf65614 Mon Sep 17 00:00:00 2001
 From: Coly Li <colyli@suse.de>
 Date: Thu, 25 Apr 2019 00:48:33 +0800
 Subject: [PATCH] bcache: never set KEY_PTRS of journal key to 0 in
@@ -59,12 +59,13 @@ Signed-off-by: Coly Li <colyli@suse.de>
 Reviewed-by: Hannes Reinecke <hare@suse.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/journal.c b/drivers/md/bcache/journal.c
-index 6e18057d1d82..5180bed911ef 100644
+index 18f1b5239620..2504fdb81b93 100644
 --- a/drivers/md/bcache/journal.c
 +++ b/drivers/md/bcache/journal.c
-@@ -541,11 +541,11 @@ static void journal_reclaim(struct cache_set *c)
+@@ -538,11 +538,11 @@ static void journal_reclaim(struct cache_set *c)
  				  ca->sb.nr_this_dev);
  	}
  
@@ -80,7 +81,7 @@ index 6e18057d1d82..5180bed911ef 100644
  out:
  	if (!journal_full(&c->journal))
  		__closure_wake_up(&c->journal.wait);
-@@ -672,6 +672,9 @@ static void journal_write_unlocked(struct closure *cl)
+@@ -668,6 +668,9 @@ static void journal_write_unlocked(struct closure *cl)
  		ca->journal.seq[ca->journal.cur_idx] = w->data->seq;
  	}
  

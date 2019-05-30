@@ -1,4 +1,4 @@
-From 8b33f7fa4a0477844bb8d37b683ad592867713aa Mon Sep 17 00:00:00 2001
+From a7064fb7d9b324d3543002e276d4238f2f7b4fb2 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 18 Apr 2019 14:44:27 -0700
 Subject: [PATCH] crypto: ccm - fix incompatibility between "ccm" and
@@ -33,6 +33,7 @@ Fixes: 4a49b499dfa0 ("[CRYPTO] ccm: Added CCM mode")
 Cc: stable@vger.kernel.org
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/ccm.c b/crypto/ccm.c
 index 0a083342ec8c..8104c564dd31 100644

@@ -1,4 +1,4 @@
-From 25baaf8e2c93197d063b372ef7b62f2767c7ac0b Mon Sep 17 00:00:00 2001
+From 9722233f13a440e79c5cea8a6e422c592da3d58a Mon Sep 17 00:00:00 2001
 From: Christian Lamparter <chunkeey@gmail.com>
 Date: Mon, 22 Apr 2019 13:25:58 +0200
 Subject: [PATCH] crypto: crypto4xx - fix ctr-aes missing output IV
@@ -35,9 +35,10 @@ Cc: stable@vger.kernel.org
 Fixes: f2a13e7cba9e ("crypto: crypto4xx - enable AES RFC3686, ECB, CFB and OFB offloads")
 Signed-off-by: Christian Lamparter <chunkeey@gmail.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/amcc/crypto4xx_alg.c b/drivers/crypto/amcc/crypto4xx_alg.c
-index 4092c2aad8e2..3458c5a085d9 100644
+index f5c07498ea4f..0c85a5123f85 100644
 --- a/drivers/crypto/amcc/crypto4xx_alg.c
 +++ b/drivers/crypto/amcc/crypto4xx_alg.c
 @@ -141,9 +141,10 @@ static int crypto4xx_setkey_aes(struct crypto_skcipher *cipher,

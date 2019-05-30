@@ -1,4 +1,4 @@
-From 5e27f38f1f3f45a0c938299c3a34a2d2db77165a Mon Sep 17 00:00:00 2001
+From 8e147058521c0a1fe391944af818f86c11d48342 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sun, 31 Mar 2019 13:04:16 -0700
 Subject: [PATCH] crypto: chacha20poly1305 - set cra_name correctly
@@ -23,12 +23,13 @@ Cc: Martin Willi <martin@strongswan.org>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Reviewed-by: Martin Willi <martin@strongswan.org>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/chacha20poly1305.c b/crypto/chacha20poly1305.c
-index ed2e12e26dd8..279d816ab51d 100644
+index 600afa99941f..4d6f51bcdfab 100644
 --- a/crypto/chacha20poly1305.c
 +++ b/crypto/chacha20poly1305.c
-@@ -645,8 +645,8 @@ static int chachapoly_create(struct crypto_template *tmpl, struct rtattr **tb,
+@@ -647,8 +647,8 @@ static int chachapoly_create(struct crypto_template *tmpl, struct rtattr **tb,
  
  	err = -ENAMETOOLONG;
  	if (snprintf(inst->alg.base.cra_name, CRYPTO_MAX_ALG_NAME,

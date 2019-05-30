@@ -1,4 +1,4 @@
-From 50b29d8f033a7c88c5bc011abc2068b1691ab755 Mon Sep 17 00:00:00 2001
+From 47e60ade1256bb7b4e58e4cc4b2bd5f53fb02779 Mon Sep 17 00:00:00 2001
 From: Debabrata Banerjee <dbanerje@akamai.com>
 Date: Tue, 30 Apr 2019 23:08:15 -0400
 Subject: [PATCH] ext4: fix ext4_show_options for file systems w/o journal
@@ -14,12 +14,13 @@ Signed-off-by: Debabrata Banerjee <dbanerje@akamai.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index aeb6d22ea0ad..fc6fa2c93e77 100644
+index a69f52675623..1d449aeb4da4 100644
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
-@@ -4349,7 +4349,7 @@ static int ext4_fill_super(struct super_block *sb, void *data, int silent)
+@@ -4249,7 +4249,7 @@ static int ext4_fill_super(struct super_block *sb, void *data, int silent)
  				 "data=, fs mounted w/o journal");
  			goto failed_mount_wq;
  		}

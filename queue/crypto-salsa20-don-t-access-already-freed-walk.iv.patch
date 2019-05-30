@@ -1,4 +1,4 @@
-From 598596985765063e0d645b854d3b6a6779b27a7d Mon Sep 17 00:00:00 2001
+From 5c1212b9c244df9b94e213eebb17b1e8f31d72cf Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Tue, 9 Apr 2019 23:46:30 -0700
 Subject: [PATCH] crypto: salsa20 - don't access already-freed walk.iv
@@ -23,6 +23,7 @@ Fixes: 2407d60872dd ("[CRYPTO] salsa20: Salsa20 stream cipher")
 Cc: stable@vger.kernel.org
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/salsa20_generic.c b/crypto/salsa20_generic.c
 index 8c77bc78a09f..df8fc0f54374 100644

@@ -1,4 +1,4 @@
-From f39356261c265a0689d7ee568132d516e8b6cecc Mon Sep 17 00:00:00 2001
+From 3fee305a26ca8b6b43bfacbb1390b340d62af5db Mon Sep 17 00:00:00 2001
 From: Rick Lindsley <ricklind@linux.vnet.ibm.com>
 Date: Sun, 5 May 2019 17:20:43 -0700
 Subject: [PATCH] powerpc/book3s/64: check for NULL pointer in pgd_alloc()
@@ -36,12 +36,13 @@ Fixes: fc5c2f4a55a2 ("powerpc/mm/hash64: Zero PGD pages on allocation")
 Cc: stable@vger.kernel.org # v4.16+
 Signed-off-by: Rick Lindsley <ricklind@vnet.linux.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/book3s/64/pgalloc.h b/arch/powerpc/include/asm/book3s/64/pgalloc.h
-index 053a7940504e..d45e4449619f 100644
+index 76234a14b97d..39e5b697d581 100644
 --- a/arch/powerpc/include/asm/book3s/64/pgalloc.h
 +++ b/arch/powerpc/include/asm/book3s/64/pgalloc.h
-@@ -59,6 +59,9 @@ static inline pgd_t *pgd_alloc(struct mm_struct *mm)
+@@ -83,6 +83,9 @@ static inline pgd_t *pgd_alloc(struct mm_struct *mm)
  
  	pgd = kmem_cache_alloc(PGT_CACHE(PGD_INDEX_SIZE),
  			       pgtable_gfp_flags(mm, GFP_KERNEL));

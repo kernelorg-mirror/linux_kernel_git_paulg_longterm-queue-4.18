@@ -1,4 +1,4 @@
-From 5cbdae10bf11f96e30b4d14de7b08c8b490e903c Mon Sep 17 00:00:00 2001
+From c4a939bd75006bcb6c26154a801758c9d4eeeb84 Mon Sep 17 00:00:00 2001
 From: Andrew Vasquez <andrewv@marvell.com>
 Date: Tue, 2 Apr 2019 14:24:25 -0700
 Subject: [PATCH] scsi: qla2xxx: Fix incorrect region-size setting in optrom
@@ -16,12 +16,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Andrew Vasquez <andrewv@marvell.com>
 Signed-off-by: Himanshu Madhani <hmadhani@marvell.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qla2xxx/qla_attr.c b/drivers/scsi/qla2xxx/qla_attr.c
-index 8687090193dc..93058379d3c8 100644
+index c8731568f9c4..e79ab1b6d351 100644
 --- a/drivers/scsi/qla2xxx/qla_attr.c
 +++ b/drivers/scsi/qla2xxx/qla_attr.c
-@@ -376,7 +376,7 @@ qla2x00_sysfs_write_optrom_ctl(struct file *filp, struct kobject *kobj,
+@@ -345,7 +345,7 @@ qla2x00_sysfs_write_optrom_ctl(struct file *filp, struct kobject *kobj,
  		}
  
  		ha->optrom_region_start = start;
@@ -30,7 +31,7 @@ index 8687090193dc..93058379d3c8 100644
  
  		ha->optrom_state = QLA_SREADING;
  		ha->optrom_buffer = vmalloc(ha->optrom_region_size);
-@@ -449,7 +449,7 @@ qla2x00_sysfs_write_optrom_ctl(struct file *filp, struct kobject *kobj,
+@@ -418,7 +418,7 @@ qla2x00_sysfs_write_optrom_ctl(struct file *filp, struct kobject *kobj,
  		}
  
  		ha->optrom_region_start = start;

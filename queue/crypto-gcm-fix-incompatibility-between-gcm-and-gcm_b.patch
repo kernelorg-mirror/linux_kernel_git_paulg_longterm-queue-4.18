@@ -1,4 +1,4 @@
-From d6f6f869e120cf1f7bff2908c683866c420c3f85 Mon Sep 17 00:00:00 2001
+From adf05bfc0d83bc6a64d5e44141edf46642b26a81 Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Thu, 18 Apr 2019 14:43:02 -0700
 Subject: [PATCH] crypto: gcm - fix incompatibility between "gcm" and
@@ -32,6 +32,7 @@ Fixes: d00aa19b507b ("[CRYPTO] gcm: Allow block cipher parameter")
 Cc: stable@vger.kernel.org
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/gcm.c b/crypto/gcm.c
 index 0ad879e1f9b2..9b0ea3ded1a4 100644

@@ -1,4 +1,4 @@
-From 82fad146e2e1aed1ee5a4f86e0b9659260cdd559 Mon Sep 17 00:00:00 2001
+From 3fc14350d7229d90a6fe4e5afc5d3e17380260c2 Mon Sep 17 00:00:00 2001
 From: Kaike Wan <kaike.wan@intel.com>
 Date: Mon, 18 Mar 2019 09:55:49 -0700
 Subject: [PATCH] IB/hfi1: Fix the allocation of RSM table
@@ -31,6 +31,7 @@ Reviewed-by: Michael J. Ruhl <michael.j.ruhl@intel.com>
 Signed-off-by: Kaike Wan <kaike.wan@intel.com>
 Signed-off-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/hfi1/chip.c b/drivers/infiniband/hw/hfi1/chip.c
 index 91f94a6f2dd7..43b9a232bc8a 100644

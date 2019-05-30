@@ -1,4 +1,4 @@
-From 06ad3b36d8a4d7924a259360e3bd0bca0868dbd2 Mon Sep 17 00:00:00 2001
+From b71e733701d4724a238aa10954a868d66a49c6e5 Mon Sep 17 00:00:00 2001
 From: Rander Wang <rander.wang@linux.intel.com>
 Date: Fri, 8 Mar 2019 16:38:59 +0800
 Subject: [PATCH] ASoC:intel:skl:fix a simultaneous playback & capture issue on
@@ -18,6 +18,7 @@ Tested on Apollolake and Kabylake with SST driver.
 Signed-off-by: Rander Wang <rander.wang@linux.intel.com>
 Acked-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/intel/skylake/skl-pcm.c b/sound/soc/intel/skylake/skl-pcm.c
 index afa86b9e4dcf..2b6df4d835e3 100644

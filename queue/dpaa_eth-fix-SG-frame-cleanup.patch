@@ -1,4 +1,4 @@
-From 17170e6570c082717c142733d9a638bcd20551f8 Mon Sep 17 00:00:00 2001
+From 40ddbc74be1c9e8f72fde1f8319222ef0cf68afc Mon Sep 17 00:00:00 2001
 From: Laurentiu Tudor <laurentiu.tudor@nxp.com>
 Date: Fri, 3 May 2019 16:03:11 +0300
 Subject: [PATCH] dpaa_eth: fix SG frame cleanup
@@ -12,12 +12,13 @@ manifested in traffic coming to a halt.
 Signed-off-by: Laurentiu Tudor <laurentiu.tudor@nxp.com>
 Acked-by: Madalin Bucur <madalin.bucur@nxp.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c b/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c
-index dfebc30c4841..d3f2408dc9e8 100644
+index a5a3da42c78c..472d0296833d 100644
 --- a/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c
 +++ b/drivers/net/ethernet/freescale/dpaa/dpaa_eth.c
-@@ -1648,7 +1648,7 @@ static struct sk_buff *dpaa_cleanup_tx_fd(const struct dpaa_priv *priv,
+@@ -1634,7 +1634,7 @@ static struct sk_buff *dpaa_cleanup_tx_fd(const struct dpaa_priv *priv,
  				 qm_sg_entry_get_len(&sgt[0]), dma_dir);
  
  		/* remaining pages were mapped with skb_frag_dma_map() */

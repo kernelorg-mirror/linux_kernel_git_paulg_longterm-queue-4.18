@@ -1,4 +1,4 @@
-From 448de471cd4cab0cedd15770082567a69a784a11 Mon Sep 17 00:00:00 2001
+From f1f2f273de8e7e570ad926845185a430a8b20cf6 Mon Sep 17 00:00:00 2001
 From: Qu Wenruo <wqu@suse.com>
 Date: Tue, 12 Mar 2019 17:10:40 +0800
 Subject: [PATCH] btrfs: Check the first key and level for cached extent buffer
@@ -97,12 +97,13 @@ CC: stable@vger.kernel.org # 4.19+
 Signed-off-by: Qu Wenruo <wqu@suse.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/ctree.c b/fs/btrfs/ctree.c
-index 324df36d28bf..65b12963e72b 100644
+index f769aa8d8e06..7ff68d395e6c 100644
 --- a/fs/btrfs/ctree.c
 +++ b/fs/btrfs/ctree.c
-@@ -2416,6 +2416,16 @@ read_block_for_search(struct btrfs_root *root, struct btrfs_path *p,
+@@ -2439,6 +2439,16 @@ read_block_for_search(struct btrfs_root *root, struct btrfs_path *p,
  	if (tmp) {
  		/* first we do an atomic uptodate check */
  		if (btrfs_buffer_uptodate(tmp, gen, 1) > 0) {
@@ -120,10 +121,10 @@ index 324df36d28bf..65b12963e72b 100644
  			return 0;
  		}
 diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index ea44cf136131..71141ae72cc9 100644
+index 0403abd1980c..33bb6d3fdc21 100644
 --- a/fs/btrfs/disk-io.c
 +++ b/fs/btrfs/disk-io.c
-@@ -394,9 +394,9 @@ static int btrfs_check_super_csum(struct btrfs_fs_info *fs_info,
+@@ -414,9 +414,9 @@ static int btrfs_check_super_csum(struct btrfs_fs_info *fs_info,
  	return ret;
  }
  
@@ -136,7 +137,7 @@ index ea44cf136131..71141ae72cc9 100644
  {
  	int found_level;
  	struct btrfs_key found_key;
-@@ -473,8 +473,8 @@ static int btree_read_extent_buffer_pages(struct btrfs_fs_info *fs_info,
+@@ -493,8 +493,8 @@ static int btree_read_extent_buffer_pages(struct btrfs_fs_info *fs_info,
  			if (verify_parent_transid(io_tree, eb,
  						   parent_transid, 0))
  				ret = -EIO;
@@ -148,7 +149,7 @@ index ea44cf136131..71141ae72cc9 100644
  			else
  				break;
 diff --git a/fs/btrfs/disk-io.h b/fs/btrfs/disk-io.h
-index 987a64bc0c66..67a9fe2d29c7 100644
+index 1a3d277b027b..60f17aa6fefd 100644
 --- a/fs/btrfs/disk-io.h
 +++ b/fs/btrfs/disk-io.h
 @@ -39,6 +39,9 @@ static inline u64 btrfs_sb_offset(int mirror)

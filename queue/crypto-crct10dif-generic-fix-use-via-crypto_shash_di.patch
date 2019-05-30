@@ -1,4 +1,4 @@
-From 307508d1072979f4435416f87936f87eaeb82054 Mon Sep 17 00:00:00 2001
+From 8dcb3e8e1df3e94395d1f55c783bdd45c65d73bd Mon Sep 17 00:00:00 2001
 From: Eric Biggers <ebiggers@google.com>
 Date: Sun, 31 Mar 2019 13:04:12 -0700
 Subject: [PATCH] crypto: crct10dif-generic - fix use via crypto_shash_digest()
@@ -22,6 +22,7 @@ Cc: <stable@vger.kernel.org> # v3.11+
 Cc: Tim Chen <tim.c.chen@linux.intel.com>
 Signed-off-by: Eric Biggers <ebiggers@google.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/crypto/crct10dif_generic.c b/crypto/crct10dif_generic.c
 index 8e94e29dc6fc..d08048ae5552 100644

@@ -1,4 +1,4 @@
-From 57a0da28ced8707cb9f79f071a016b9d005caf5a Mon Sep 17 00:00:00 2001
+From 770e262b37e4390d4166b2c5a633e6f254817cb6 Mon Sep 17 00:00:00 2001
 From: Lukas Czerner <lczerner@redhat.com>
 Date: Fri, 10 May 2019 21:45:33 -0400
 Subject: [PATCH] ext4: fix data corruption caused by overlapping unaligned and
@@ -24,9 +24,10 @@ This problem can be reproduced by xfstest generic/538
 Signed-off-by: Lukas Czerner <lczerner@redhat.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index 98ec11f69cd4..2c5baa5e8291 100644
+index 123e0facf8b2..ea8bc08e83f3 100644
 --- a/fs/ext4/file.c
 +++ b/fs/ext4/file.c
 @@ -264,6 +264,13 @@ ext4_file_write_iter(struct kiocb *iocb, struct iov_iter *from)

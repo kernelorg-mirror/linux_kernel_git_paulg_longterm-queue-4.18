@@ -1,4 +1,4 @@
-From 9871a9e47a2646fe30ae7fd2e67668a8d30912f6 Mon Sep 17 00:00:00 2001
+From 01dadac37ca83e72f5e671b82369bc8c54b52385 Mon Sep 17 00:00:00 2001
 From: Jason Wang <jasowang@redhat.com>
 Date: Wed, 8 May 2019 23:20:18 -0400
 Subject: [PATCH] tuntap: synchronize through tfiles array instead of
@@ -25,12 +25,13 @@ Fixes: c8d68e6be1c3b ("tuntap: multiqueue support")
 Signed-off-by: Jason Wang <jasowang@redhat.com>
 Reviewed-by: Wei Yongjun <weiyongjun1@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index a52bd47e7aa2..abae165dcca5 100644
+index fc15b3606e37..0d1df32129ff 100644
 --- a/drivers/net/tun.c
 +++ b/drivers/net/tun.c
-@@ -704,6 +704,8 @@ static void __tun_detach(struct tun_file *tfile, bool clean)
+@@ -706,6 +706,8 @@ static void __tun_detach(struct tun_file *tfile, bool clean)
  				   tun->tfiles[tun->numqueues - 1]);
  		ntfile = rtnl_dereference(tun->tfiles[index]);
  		ntfile->queue_index = index;
@@ -39,7 +40,7 @@ index a52bd47e7aa2..abae165dcca5 100644
  
  		--tun->numqueues;
  		if (clean) {
-@@ -1086,7 +1088,7 @@ static netdev_tx_t tun_net_xmit(struct sk_buff *skb, struct net_device *dev)
+@@ -1089,7 +1091,7 @@ static netdev_tx_t tun_net_xmit(struct sk_buff *skb, struct net_device *dev)
  	tfile = rcu_dereference(tun->tfiles[txq]);
  
  	/* Drop packet if interface is not attached */
@@ -48,7 +49,7 @@ index a52bd47e7aa2..abae165dcca5 100644
  		goto drop;
  
  	if (!rcu_dereference(tun->steering_prog))
-@@ -1309,6 +1311,7 @@ static int tun_xdp_xmit(struct net_device *dev, int n,
+@@ -1319,6 +1321,7 @@ static int tun_xdp_xmit(struct net_device *dev, int n,
  
  	rcu_read_lock();
  
@@ -56,7 +57,7 @@ index a52bd47e7aa2..abae165dcca5 100644
  	numqueues = READ_ONCE(tun->numqueues);
  	if (!numqueues) {
  		rcu_read_unlock();
-@@ -1317,6 +1320,8 @@ static int tun_xdp_xmit(struct net_device *dev, int n,
+@@ -1327,6 +1330,8 @@ static int tun_xdp_xmit(struct net_device *dev, int n,
  
  	tfile = rcu_dereference(tun->tfiles[smp_processor_id() %
  					    numqueues]);

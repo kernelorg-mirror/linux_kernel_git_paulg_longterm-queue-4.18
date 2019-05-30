@@ -1,4 +1,4 @@
-From c85064435fe7a216ec0f0238ef2b8f7cd850a450 Mon Sep 17 00:00:00 2001
+From e6a0faf39ac48cd3f6177f248ff05ab9d9d229ca Mon Sep 17 00:00:00 2001
 From: Sugar Zhang <sugar.zhang@rock-chips.com>
 Date: Wed, 3 Apr 2019 21:40:45 +0800
 Subject: [PATCH] ASoC: rockchip: pdm: fix regmap_ops hang issue
@@ -11,6 +11,7 @@ enale PD before doing regmap_ops.
 
 Signed-off-by: Sugar Zhang <sugar.zhang@rock-chips.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/rockchip/rockchip_pdm.c b/sound/soc/rockchip/rockchip_pdm.c
 index 400e29edb1c9..8a2e3bbce3a1 100644

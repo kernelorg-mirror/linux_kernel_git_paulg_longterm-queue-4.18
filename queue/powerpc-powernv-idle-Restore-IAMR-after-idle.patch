@@ -1,4 +1,4 @@
-From a3f3072db6cad40895c585dce65e36aab997f042 Mon Sep 17 00:00:00 2001
+From 7ae658af79b7d73a0f88291f0790e6a18c1d38f8 Mon Sep 17 00:00:00 2001
 From: Russell Currey <ruscur@russell.cc>
 Date: Thu, 18 Apr 2019 16:51:16 +1000
 Subject: [PATCH] powerpc/powernv/idle: Restore IAMR after idle
@@ -26,12 +26,13 @@ Signed-off-by: Russell Currey <ruscur@russell.cc>
 Reviewed-by: Akshay Adiga <akshay.adiga@linux.vnet.ibm.com>
 Reviewed-by: Nicholas Piggin <npiggin@gmail.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/idle_book3s.S b/arch/powerpc/kernel/idle_book3s.S
-index 7f5ac2e8581b..36178000a2f2 100644
+index 689306118b48..33b6567b1f4a 100644
 --- a/arch/powerpc/kernel/idle_book3s.S
 +++ b/arch/powerpc/kernel/idle_book3s.S
-@@ -170,6 +170,9 @@ core_idle_lock_held:
+@@ -168,6 +168,9 @@ core_idle_lock_held:
  	bne-	core_idle_lock_held
  	blr
  
@@ -41,7 +42,7 @@ index 7f5ac2e8581b..36178000a2f2 100644
  /*
   * Pass requested state in r3:
   *	r3 - PNV_THREAD_NAP/SLEEP/WINKLE in POWER8
-@@ -200,6 +203,12 @@ pnv_powersave_common:
+@@ -198,6 +201,12 @@ pnv_powersave_common:
  	/* Continue saving state */
  	SAVE_GPR(2, r1)
  	SAVE_NVGPRS(r1)
@@ -54,7 +55,7 @@ index 7f5ac2e8581b..36178000a2f2 100644
  	mfcr	r5
  	std	r5,_CCR(r1)
  	std	r1,PACAR1(r13)
-@@ -924,6 +933,17 @@ BEGIN_FTR_SECTION
+@@ -972,6 +981,17 @@ BEGIN_FTR_SECTION
  END_FTR_SECTION_IFSET(CPU_FTR_HVMODE)
  	REST_NVGPRS(r1)
  	REST_GPR(2, r1)

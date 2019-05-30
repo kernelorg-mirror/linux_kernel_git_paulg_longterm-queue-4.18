@@ -1,4 +1,4 @@
-From 5d767018257fadffb7f64241b06bc01b51a588f3 Mon Sep 17 00:00:00 2001
+From 40214b10bc1227e83fa63fbf760cbdbdbc8cf4bc Mon Sep 17 00:00:00 2001
 From: "Joel Fernandes (Google)" <joel@joelfernandes.org>
 Date: Wed, 17 Oct 2018 03:13:55 -0700
 Subject: [PATCH] pstore: Allocate compression during late_initcall()
@@ -20,6 +20,7 @@ Fixes: cb3bee0369bc ("pstore: Use crypto compress API")
 [kees: trivial rebase]
 Signed-off-by: Kees Cook <keescook@chromium.org>
 Tested-by: Guenter Roeck <groeck@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/pstore/platform.c b/fs/pstore/platform.c
 index c68e0b3c5823..8675d265737e 100644

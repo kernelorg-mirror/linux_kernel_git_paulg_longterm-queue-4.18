@@ -1,4 +1,4 @@
-From 0d0ad161cff651186b35427d263eacf68e94dff1 Mon Sep 17 00:00:00 2001
+From 62e27e82f5767c6ea73726ac47e7cb8d4d9b15cc Mon Sep 17 00:00:00 2001
 From: Andreas Dilger <adilger@dilger.ca>
 Date: Thu, 14 Feb 2019 17:52:18 -0500
 Subject: [PATCH] ext4: don't update s_rev_level if not required
@@ -17,6 +17,7 @@ filesystem, as a testament of the backward compatibility of ext4.
 Fixes: 0390131ba84f ("ext4: Allow ext4 to run without a journal")
 Signed-off-by: Andreas Dilger <adilger@dilger.ca>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
 index d20fe18d9411..4b4ea9fa1533 100644

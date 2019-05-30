@@ -1,4 +1,4 @@
-From f5af908e1925edee3951b5bb5bdce7b20b8ec289 Mon Sep 17 00:00:00 2001
+From 96a83a3a0ebf0b3eb2a6ee32e190beeeae516936 Mon Sep 17 00:00:00 2001
 From: Jian-Hong Pan <jian-hong@endlessm.com>
 Date: Fri, 12 Apr 2019 16:01:53 +0800
 Subject: [PATCH] x86/reboot, efi: Use EFI reboot for Acer TravelMate X514-51T
@@ -34,6 +34,7 @@ Cc: linux@endlessm.com
 Link: http://lkml.kernel.org/r/20190412080152.3718-1-jian-hong@endlessm.com
 [ Fix !CONFIG_EFI build failure, clarify the code and the changelog a bit. ]
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/reboot.c b/arch/x86/kernel/reboot.c
 index 725624b6c0c0..8fd3cedd9acc 100644

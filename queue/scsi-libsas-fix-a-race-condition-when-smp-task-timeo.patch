@@ -1,4 +1,4 @@
-From b90cd6f2b905905fb42671009dc0e27c310a16ae Mon Sep 17 00:00:00 2001
+From 168dbd03f6910f2717af3bb3f37b59b2996f3202 Mon Sep 17 00:00:00 2001
 From: Jason Yan <yanaijie@huawei.com>
 Date: Tue, 25 Sep 2018 10:56:54 +0800
 Subject: [PATCH] scsi: libsas: fix a race condition when smp task timeout
@@ -30,9 +30,10 @@ Reviewed-by: Hannes Reinecke <hare@suse.com>
 Reviewed-by: John Garry <john.garry@huawei.com>
 Reviewed-by: Johannes Thumshirn <jthumshirn@suse.de>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/libsas/sas_expander.c b/drivers/scsi/libsas/sas_expander.c
-index 52222940d398..0d1f72752ca2 100644
+index a1551ab33616..e9ecc667e3fb 100644
 --- a/drivers/scsi/libsas/sas_expander.c
 +++ b/drivers/scsi/libsas/sas_expander.c
 @@ -48,17 +48,16 @@ static void smp_task_timedout(struct timer_list *t)

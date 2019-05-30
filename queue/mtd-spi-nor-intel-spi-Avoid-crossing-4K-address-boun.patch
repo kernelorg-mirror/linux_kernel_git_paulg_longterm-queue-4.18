@@ -1,4 +1,4 @@
-From 2b75ebeea6f4937d4d05ec4982c471cef9a29b7f Mon Sep 17 00:00:00 2001
+From befb102da8b7d798f4989d9f4b12b284c0638a2c Mon Sep 17 00:00:00 2001
 From: Alexander Sverdlin <alexander.sverdlin@nokia.com>
 Date: Tue, 19 Mar 2019 17:18:07 +0000
 Subject: [PATCH] mtd: spi-nor: intel-spi: Avoid crossing 4K address boundary
@@ -36,9 +36,10 @@ Signed-off-by: Alexander Sverdlin <alexander.sverdlin@nokia.com>
 Reviewed-by: Tudor Ambarus <tudor.ambarus@microchip.com>
 Acked-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mtd/spi-nor/intel-spi.c b/drivers/mtd/spi-nor/intel-spi.c
-index af0a22019516..d60cbf23d9aa 100644
+index d2cbfc27826e..4ac223dc060b 100644
 --- a/drivers/mtd/spi-nor/intel-spi.c
 +++ b/drivers/mtd/spi-nor/intel-spi.c
 @@ -632,6 +632,10 @@ static ssize_t intel_spi_read(struct spi_nor *nor, loff_t from, size_t len,

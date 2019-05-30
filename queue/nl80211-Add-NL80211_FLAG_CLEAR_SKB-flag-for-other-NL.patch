@@ -1,4 +1,4 @@
-From d6db02a88a4aaa1cd7105137c67ddec7f3bdbc05 Mon Sep 17 00:00:00 2001
+From fd61ff8acf6ff2b7ed03418bc8c12aa4e2976596 Mon Sep 17 00:00:00 2001
 From: Sunil Dutt <usdutt@codeaurora.org>
 Date: Mon, 25 Feb 2019 15:37:20 +0530
 Subject: [PATCH] nl80211: Add NL80211_FLAG_CLEAR_SKB flag for other NL
@@ -15,12 +15,13 @@ commands which configure the keys.
 
 Signed-off-by: Sunil Dutt <usdutt@codeaurora.org>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index 25a9e3b5c154..47e30a58566c 100644
+index 3b42f7e2048f..04e452c70734 100644
 --- a/net/wireless/nl80211.c
 +++ b/net/wireless/nl80211.c
-@@ -13650,7 +13650,8 @@ static const struct genl_ops nl80211_ops[] = {
+@@ -13286,7 +13286,8 @@ static const struct genl_ops nl80211_ops[] = {
  		.policy = nl80211_policy,
  		.flags = GENL_UNS_ADMIN_PERM,
  		.internal_flags = NL80211_FLAG_NEED_NETDEV_UP |
@@ -30,7 +31,7 @@ index 25a9e3b5c154..47e30a58566c 100644
  	},
  	{
  		.cmd = NL80211_CMD_DEAUTHENTICATE,
-@@ -13701,7 +13702,8 @@ static const struct genl_ops nl80211_ops[] = {
+@@ -13337,7 +13338,8 @@ static const struct genl_ops nl80211_ops[] = {
  		.policy = nl80211_policy,
  		.flags = GENL_UNS_ADMIN_PERM,
  		.internal_flags = NL80211_FLAG_NEED_NETDEV_UP |
@@ -40,7 +41,7 @@ index 25a9e3b5c154..47e30a58566c 100644
  	},
  	{
  		.cmd = NL80211_CMD_UPDATE_CONNECT_PARAMS,
-@@ -13709,7 +13711,8 @@ static const struct genl_ops nl80211_ops[] = {
+@@ -13345,7 +13347,8 @@ static const struct genl_ops nl80211_ops[] = {
  		.policy = nl80211_policy,
  		.flags = GENL_ADMIN_PERM,
  		.internal_flags = NL80211_FLAG_NEED_NETDEV_UP |
@@ -50,7 +51,7 @@ index 25a9e3b5c154..47e30a58566c 100644
  	},
  	{
  		.cmd = NL80211_CMD_DISCONNECT,
-@@ -13738,7 +13741,8 @@ static const struct genl_ops nl80211_ops[] = {
+@@ -13374,7 +13377,8 @@ static const struct genl_ops nl80211_ops[] = {
  		.policy = nl80211_policy,
  		.flags = GENL_UNS_ADMIN_PERM,
  		.internal_flags = NL80211_FLAG_NEED_NETDEV_UP |
@@ -60,7 +61,7 @@ index 25a9e3b5c154..47e30a58566c 100644
  	},
  	{
  		.cmd = NL80211_CMD_DEL_PMKSA,
-@@ -14090,7 +14094,8 @@ static const struct genl_ops nl80211_ops[] = {
+@@ -13726,7 +13730,8 @@ static const struct genl_ops nl80211_ops[] = {
  		.policy = nl80211_policy,
  		.flags = GENL_UNS_ADMIN_PERM,
  		.internal_flags = NL80211_FLAG_NEED_WIPHY |
@@ -70,7 +71,7 @@ index 25a9e3b5c154..47e30a58566c 100644
  	},
  	{
  		.cmd = NL80211_CMD_SET_QOS_MAP,
-@@ -14145,7 +14150,8 @@ static const struct genl_ops nl80211_ops[] = {
+@@ -13781,7 +13786,8 @@ static const struct genl_ops nl80211_ops[] = {
  		.doit = nl80211_set_pmk,
  		.policy = nl80211_policy,
  		.internal_flags = NL80211_FLAG_NEED_NETDEV_UP |

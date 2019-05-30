@@ -1,4 +1,4 @@
-From d7262457e35dbe239659e62654e56f8ddb814bed Mon Sep 17 00:00:00 2001
+From 5d77a7bb9854862d850a363b3230c93507c25086 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Thu, 21 Mar 2019 13:38:49 +0100
 Subject: [PATCH] perf/x86/intel: Initialize TFA MSR
@@ -22,12 +22,13 @@ Cc: Vince Weaver <vincent.weaver@maine.edu>
 Cc: tonyj@suse.com
 Link: https://lkml.kernel.org/r/20190321123849.GN6521@hirez.programming.kicks-ass.net
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/core.c b/arch/x86/events/intel/core.c
-index 1539647ea39d..f61dcbef20ff 100644
+index 5bdb12c4a6b7..ec5f2ef3ce85 100644
 --- a/arch/x86/events/intel/core.c
 +++ b/arch/x86/events/intel/core.c
-@@ -3575,6 +3575,12 @@ static void intel_pmu_cpu_starting(int cpu)
+@@ -3442,6 +3442,12 @@ static void intel_pmu_cpu_starting(int cpu)
  
  	cpuc->lbr_sel = NULL;
  

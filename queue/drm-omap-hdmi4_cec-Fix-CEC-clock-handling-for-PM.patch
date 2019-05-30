@@ -1,4 +1,4 @@
-From 36a1da15b5df493241b0011d2185fdd724ac1ed1 Mon Sep 17 00:00:00 2001
+From 686a025617978b55c9780ab46d1164257bc4f29f Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Tue, 26 Mar 2019 08:14:37 -0700
 Subject: [PATCH] drm/omap: hdmi4_cec: Fix CEC clock handling for PM
@@ -25,6 +25,7 @@ Signed-off-by: Tony Lindgren <tony@atomide.com>
 Reviewed-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ti.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190326151438.32414-1-tony@atomide.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/omapdrm/dss/hdmi4_cec.c b/drivers/gpu/drm/omapdrm/dss/hdmi4_cec.c
 index 340383150fb9..ebf9c96d43ee 100644

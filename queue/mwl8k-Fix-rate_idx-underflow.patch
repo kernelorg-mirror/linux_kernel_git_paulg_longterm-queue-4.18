@@ -1,4 +1,4 @@
-From 6b583201fa219b7b1b6aebd8966c8fd9357ef9f4 Mon Sep 17 00:00:00 2001
+From a264beab10a872bf567b7328493585c7b3c5018a Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Petr=20=C5=A0tetiar?= <ynezz@true.cz>
 Date: Thu, 11 Apr 2019 20:13:30 +0200
 Subject: [PATCH] mwl8k: Fix rate_idx underflow
@@ -36,9 +36,10 @@ Tested-by: Eubert Bao <bunnier@gmail.com>
 Reported-by: Eubert Bao <bunnier@gmail.com>
 Signed-off-by: Petr Štetiar <ynezz@true.cz>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/marvell/mwl8k.c b/drivers/net/wireless/marvell/mwl8k.c
-index e0df51b62e97..70e69305197a 100644
+index 8e4e9b6919e0..ffc565ac2192 100644
 --- a/drivers/net/wireless/marvell/mwl8k.c
 +++ b/drivers/net/wireless/marvell/mwl8k.c
 @@ -441,6 +441,9 @@ static const struct ieee80211_rate mwl8k_rates_50[] = {

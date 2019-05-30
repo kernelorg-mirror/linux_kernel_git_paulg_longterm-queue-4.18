@@ -1,4 +1,4 @@
-From 4af0699782e2cc7d0d89db9eb6f8844dd3df82dc Mon Sep 17 00:00:00 2001
+From 750c9b84ee1ca3edaeacffb27fdf8a876d8abbb0 Mon Sep 17 00:00:00 2001
 From: Ido Schimmel <idosch@mellanox.com>
 Date: Wed, 10 Apr 2019 06:58:14 +0000
 Subject: [PATCH] mlxsw: core: Do not use WQ_MEM_RECLAIM for mlxsw ordered
@@ -58,12 +58,13 @@ Signed-off-by: Ido Schimmel <idosch@mellanox.com>
 Reported-by: Semion Lisyansky <semionl@mellanox.com>
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlxsw/core.c b/drivers/net/ethernet/mellanox/mlxsw/core.c
-index 91cd6fa42e9a..2c0e3281bd7a 100644
+index 0eec946b8ffe..2bf5e1a802cd 100644
 --- a/drivers/net/ethernet/mellanox/mlxsw/core.c
 +++ b/drivers/net/ethernet/mellanox/mlxsw/core.c
-@@ -1961,7 +1961,7 @@ static int __init mlxsw_core_module_init(void)
+@@ -1921,7 +1921,7 @@ static int __init mlxsw_core_module_init(void)
  	mlxsw_wq = alloc_workqueue(mlxsw_core_driver_name, WQ_MEM_RECLAIM, 0);
  	if (!mlxsw_wq)
  		return -ENOMEM;

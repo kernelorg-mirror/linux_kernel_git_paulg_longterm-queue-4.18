@@ -1,4 +1,4 @@
-From 8c2e6728c2bf95765b724e07d0278ae97cd1ee0d Mon Sep 17 00:00:00 2001
+From 4475c782cb73860f47e87e96327b5bac597b4ea5 Mon Sep 17 00:00:00 2001
 From: Hui Wang <hui.wang@canonical.com>
 Date: Mon, 6 May 2019 22:09:31 +0800
 Subject: [PATCH] ALSA: hda/hdmi - Read the pin sense from register when
@@ -22,12 +22,13 @@ we set the jack_dirty to 1 in the hdmi_repoll_work().
 Signed-off-by: Hui Wang <hui.wang@canonical.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/patch_hdmi.c b/sound/pci/hda/patch_hdmi.c
-index 8b3ac690efa3..380001d6e797 100644
+index 8a49415aebac..df2df7b5dbd5 100644
 --- a/sound/pci/hda/patch_hdmi.c
 +++ b/sound/pci/hda/patch_hdmi.c
-@@ -1663,6 +1663,11 @@ static void hdmi_repoll_eld(struct work_struct *work)
+@@ -1661,6 +1661,11 @@ static void hdmi_repoll_eld(struct work_struct *work)
  	container_of(to_delayed_work(work), struct hdmi_spec_per_pin, work);
  	struct hda_codec *codec = per_pin->codec;
  	struct hdmi_spec *spec = codec->spec;

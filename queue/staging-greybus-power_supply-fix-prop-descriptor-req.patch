@@ -1,4 +1,4 @@
-From 47830c1127ef166af787caf2f871f23089610a7f Mon Sep 17 00:00:00 2001
+From 8c8915f8c50164e5e3ea07389c3542048d1c39e3 Mon Sep 17 00:00:00 2001
 From: Johan Hovold <johan@kernel.org>
 Date: Thu, 4 Apr 2019 08:53:30 +0200
 Subject: [PATCH] staging: greybus: power_supply: fix prop-descriptor request
@@ -21,6 +21,7 @@ Cc: Rui Miguel Silva <rui.silva@linaro.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
 Reviewed-by: Rui Miguel Silva <rmfrfs@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/greybus/power_supply.c b/drivers/staging/greybus/power_supply.c
 index 0529e5628c24..ae5c0285a942 100644

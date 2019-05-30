@@ -1,4 +1,4 @@
-From bce1a78423961fce676ac65540a31b6ffd179e6d Mon Sep 17 00:00:00 2001
+From 31478faa2edef23789c45bb96efefd1aff934d39 Mon Sep 17 00:00:00 2001
 From: Pan Bian <bianpan2016@163.com>
 Date: Fri, 19 Apr 2019 07:39:00 +0000
 Subject: [PATCH] Input: synaptics-rmi4 - fix possible double free
@@ -11,6 +11,7 @@ rmi_create_function, which may result in a double-free bug.
 
 Signed-off-by: Pan Bian <bianpan2016@163.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/input/rmi4/rmi_driver.c b/drivers/input/rmi4/rmi_driver.c
 index fc3ab93b7aea..7fb358f96195 100644

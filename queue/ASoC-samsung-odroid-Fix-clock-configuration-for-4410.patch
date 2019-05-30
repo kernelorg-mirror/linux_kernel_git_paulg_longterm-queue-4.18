@@ -1,4 +1,4 @@
-From 2b13bee3884926cba22061efa75bd315e871de24 Mon Sep 17 00:00:00 2001
+From 7326b7a9a9fd3d488f71fd5f3ae9ced411d40b01 Mon Sep 17 00:00:00 2001
 From: Sylwester Nawrocki <s.nawrocki@samsung.com>
 Date: Tue, 12 Mar 2019 18:40:06 +0100
 Subject: [PATCH] ASoC: samsung: odroid: Fix clock configuration for 44100
@@ -20,12 +20,13 @@ Fixes: fbeec965b8d1c ("ASoC: samsung: odroid: Fix 32000 sample rate handling")
 Reported-by: JaeChul Lee <jcsing.lee@samsung.com>
 Signed-off-by: Sylwester Nawrocki <s.nawrocki@samsung.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/samsung/odroid.c b/sound/soc/samsung/odroid.c
-index 694512f980fd..1dc54c4206f0 100644
+index e7b371b07230..45c6d7396785 100644
 --- a/sound/soc/samsung/odroid.c
 +++ b/sound/soc/samsung/odroid.c
-@@ -91,11 +91,11 @@ static int odroid_card_be_hw_params(struct snd_pcm_substream *substream,
+@@ -64,11 +64,11 @@ static int odroid_card_hw_params(struct snd_pcm_substream *substream,
  		return ret;
  
  	/*

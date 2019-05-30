@@ -1,4 +1,4 @@
-From fcf88917dd435c6a4cb2830cb086ee58605a1d85 Mon Sep 17 00:00:00 2001
+From c421d1f15de6b6cedb4fef5b4a5c2c15bc08286a Mon Sep 17 00:00:00 2001
 From: Qian Cai <cai@lca.pw>
 Date: Sat, 6 Apr 2019 18:59:01 -0400
 Subject: [PATCH] slab: fix a crash by reading /proc/slab_allocators
@@ -20,12 +20,13 @@ Reviewed-by: Tobin C. Harding <tobin@kernel.org>
 Cc: Tejun Heo <tj@kernel.org>
 Cc: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/slab.c b/mm/slab.c
-index 329bfe67f2ca..47a380a486ee 100644
+index b8e0ec74330f..018d32496e8d 100644
 --- a/mm/slab.c
 +++ b/mm/slab.c
-@@ -4308,7 +4308,8 @@ static void show_symbol(struct seq_file *m, unsigned long address)
+@@ -4305,7 +4305,8 @@ static void show_symbol(struct seq_file *m, unsigned long address)
  
  static int leaks_show(struct seq_file *m, void *p)
  {

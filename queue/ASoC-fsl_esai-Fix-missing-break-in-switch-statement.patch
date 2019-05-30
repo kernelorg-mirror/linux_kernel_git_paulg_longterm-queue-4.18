@@ -1,4 +1,4 @@
-From 987801ad818d65241d5bb1667bab80b918db7bb9 Mon Sep 17 00:00:00 2001
+From 5144e90a8ccce9f8fceccb69f939bedd4763a2d0 Mon Sep 17 00:00:00 2001
 From: "S.j. Wang" <shengjiu.wang@nxp.com>
 Date: Sun, 28 Apr 2019 02:24:27 +0000
 Subject: [PATCH] ASoC: fsl_esai: Fix missing break in switch statement
@@ -13,6 +13,7 @@ Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
 Acked-by: Nicolin Chen <nicoleotsuka@gmail.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/fsl/fsl_esai.c b/sound/soc/fsl/fsl_esai.c
 index 38fd32ab443c..ff96db91f818 100644

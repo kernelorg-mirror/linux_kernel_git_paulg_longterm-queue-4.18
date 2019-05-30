@@ -1,4 +1,4 @@
-From 3499efbeed39d114873267683b9e776bcb34b058 Mon Sep 17 00:00:00 2001
+From 9c9218ec26029950964cde929f2e3296f995a9a4 Mon Sep 17 00:00:00 2001
 From: Ofir Drang <ofir.drang@arm.com>
 Date: Thu, 18 Apr 2019 16:39:08 +0300
 Subject: [PATCH] crypto: ccree - HOST_POWER_DOWN_EN should be the last CC
@@ -15,9 +15,10 @@ Signed-off-by: Ofir Drang <ofir.drang@arm.com>
 Signed-off-by: Gilad Ben-Yossef <gilad@benyossef.com>
 Cc: stable@vger.kernel.org # v4.19+
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ccree/cc_pm.c b/drivers/crypto/ccree/cc_pm.c
-index 9a5abe406996..77025da2dcb6 100644
+index d433804dead3..27e363ffb467 100644
 --- a/drivers/crypto/ccree/cc_pm.c
 +++ b/drivers/crypto/ccree/cc_pm.c
 @@ -25,13 +25,13 @@ int cc_pm_suspend(struct device *dev)

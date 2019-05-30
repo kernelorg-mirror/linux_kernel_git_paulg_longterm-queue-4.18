@@ -1,4 +1,4 @@
-From 114f2b334537915c07cc215383af76eb5929116e Mon Sep 17 00:00:00 2001
+From e3dcf95e93513a6c58668e404ca05251000c119b Mon Sep 17 00:00:00 2001
 From: Gregory CLEMENT <gregory.clement@bootlin.com>
 Date: Fri, 8 Mar 2019 17:47:10 +0100
 Subject: [PATCH] cpufreq: armada-37xx: fix frequency calculation for opp
@@ -17,6 +17,7 @@ Cc: <stable@vger.kernel.org>
 Reported-by: Christian Neubert <christian.neubert.86@gmail.com>
 Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
 Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/cpufreq/armada-37xx-cpufreq.c b/drivers/cpufreq/armada-37xx-cpufreq.c
 index 739da90ff3f6..aab904ce9ebe 100644

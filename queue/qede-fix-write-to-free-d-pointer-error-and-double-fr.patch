@@ -1,4 +1,4 @@
-From 1dc2b3d65523780ed1972d446c76e62e13f3e8f5 Mon Sep 17 00:00:00 2001
+From 2367d95f1b71894ea58a1e6ee53d60f8806fb42c Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Fri, 12 Apr 2019 15:13:27 +0100
 Subject: [PATCH] qede: fix write to free'd pointer error and double free of
@@ -18,9 +18,10 @@ Addresses-Coverity: ("Write to pointer after free")
 Fixes: 035744975aec ("qede: Add support for PTP resource locking.")
 Signed-off-by: Colin Ian King <colin.king@canonical.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/qlogic/qede/qede_ptp.c b/drivers/net/ethernet/qlogic/qede/qede_ptp.c
-index 5f3f42a25361..bddb2b5982dc 100644
+index 013ff567283c..5e574c3b625e 100644
 --- a/drivers/net/ethernet/qlogic/qede/qede_ptp.c
 +++ b/drivers/net/ethernet/qlogic/qede/qede_ptp.c
 @@ -490,18 +490,17 @@ int qede_ptp_enable(struct qede_dev *edev, bool init_tc)

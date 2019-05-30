@@ -1,4 +1,4 @@
-From 03110a5cb2161690ae5ac04994d47ed0cd6cef75 Mon Sep 17 00:00:00 2001
+From cf26c0dae9f4b046adb1c7aa7d8d793aa36ed755 Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Mon, 8 Apr 2019 14:23:17 +0100
 Subject: [PATCH] arm64: futex: Bound number of LDXR/STXR loops in
@@ -18,9 +18,10 @@ reschedule if necessary and we'll try again later.
 Cc: <stable@kernel.org>
 Fixes: 6170a97460db ("arm64: Atomic operations")
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/include/asm/futex.h b/arch/arm64/include/asm/futex.h
-index e1d95f08f8e1..2d78ea6932b7 100644
+index fd1e722f3821..c7e30a6ed56e 100644
 --- a/arch/arm64/include/asm/futex.h
 +++ b/arch/arm64/include/asm/futex.h
 @@ -23,26 +23,34 @@

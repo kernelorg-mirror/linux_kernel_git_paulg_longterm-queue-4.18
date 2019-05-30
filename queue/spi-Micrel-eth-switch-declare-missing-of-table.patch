@@ -1,4 +1,4 @@
-From 2f23a2a768bee7ad2ff1e9527c3f7e279e794a46 Mon Sep 17 00:00:00 2001
+From 1c28f8994c6981c8f5dbcc217d0ee0fb1fb5c3cc Mon Sep 17 00:00:00 2001
 From: Daniel Gomez <dagmcr@gmail.com>
 Date: Mon, 22 Apr 2019 21:08:03 +0200
 Subject: [PATCH] spi: Micrel eth switch: declare missing of table
@@ -29,12 +29,13 @@ alias:          of:N*T*Cmicrel,ks8995
 Reported-by: Javier Martinez Canillas <javier@dowhile0.org>
 Signed-off-by: Daniel Gomez <dagmcr@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/spi_ks8995.c b/drivers/net/phy/spi_ks8995.c
-index 92b64e254b44..7475cef17cf7 100644
+index f17b3441779b..d8ea4147dfe7 100644
 --- a/drivers/net/phy/spi_ks8995.c
 +++ b/drivers/net/phy/spi_ks8995.c
-@@ -159,6 +159,14 @@ static const struct spi_device_id ks8995_id[] = {
+@@ -162,6 +162,14 @@ static const struct spi_device_id ks8995_id[] = {
  };
  MODULE_DEVICE_TABLE(spi, ks8995_id);
  
@@ -49,7 +50,7 @@ index 92b64e254b44..7475cef17cf7 100644
  static inline u8 get_chip_id(u8 val)
  {
  	return (val >> ID1_CHIPID_S) & ID1_CHIPID_M;
-@@ -526,6 +534,7 @@ static int ks8995_remove(struct spi_device *spi)
+@@ -529,6 +537,7 @@ static int ks8995_remove(struct spi_device *spi)
  static struct spi_driver ks8995_driver = {
  	.driver = {
  		.name	    = "spi-ks8995",

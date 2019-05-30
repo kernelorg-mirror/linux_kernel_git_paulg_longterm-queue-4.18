@@ -1,4 +1,4 @@
-From 5a64da412d488b27bda104957fa10a14a9084314 Mon Sep 17 00:00:00 2001
+From e48ef4d330a6bd61a847a2ef4b8688227b40f788 Mon Sep 17 00:00:00 2001
 From: Silvio Cesare <silvio.cesare@gmail.com>
 Date: Thu, 21 Mar 2019 09:44:32 -0700
 Subject: [PATCH] scsi: lpfc: change snprintf to scnprintf for possible

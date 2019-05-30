@@ -1,4 +1,4 @@
-From 897ab2316910a66bb048f1c9cefa25e6a592dcd7 Mon Sep 17 00:00:00 2001
+From 0d8a1b4d0e941a332f57196d1b39179a7d2fb38b Mon Sep 17 00:00:00 2001
 From: Ofir Drang <ofir.drang@arm.com>
 Date: Thu, 18 Apr 2019 16:39:09 +0300
 Subject: [PATCH] crypto: ccree - add function to handle cryptocell tee fips
@@ -14,12 +14,13 @@ Signed-off-by: Ofir Drang <ofir.drang@arm.com>
 Signed-off-by: Gilad Ben-Yossef <gilad@benyossef.com>
 Cc: stable@vger.kernel.org # v4.19+
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ccree/cc_fips.c b/drivers/crypto/ccree/cc_fips.c
-index 4a67248f5625..5ad3ffb7acaa 100644
+index b4d0a6d983e0..09f708f6418e 100644
 --- a/drivers/crypto/ccree/cc_fips.c
 +++ b/drivers/crypto/ccree/cc_fips.c
-@@ -70,20 +70,28 @@ static inline void tee_fips_error(struct device *dev)
+@@ -72,20 +72,28 @@ static inline void tee_fips_error(struct device *dev)
  		dev_err(dev, "TEE reported error!\n");
  }
  
@@ -54,7 +55,7 @@ index 4a67248f5625..5ad3ffb7acaa 100644
  	}
  
  	/* after verifing that there is nothing to do,
-@@ -111,8 +119,7 @@ int cc_fips_init(struct cc_drvdata *p_drvdata)
+@@ -113,8 +121,7 @@ int cc_fips_init(struct cc_drvdata *p_drvdata)
  	dev_dbg(dev, "Initializing fips tasklet\n");
  	tasklet_init(&fips_h->tasklet, fips_dsr, (unsigned long)p_drvdata);
  
@@ -65,7 +66,7 @@ index 4a67248f5625..5ad3ffb7acaa 100644
  	return 0;
  }
 diff --git a/drivers/crypto/ccree/cc_fips.h b/drivers/crypto/ccree/cc_fips.h
-index 2c287faf10ff..fc33eeb4d566 100644
+index 645e096a7a82..67d5fbfa09b5 100644
 --- a/drivers/crypto/ccree/cc_fips.h
 +++ b/drivers/crypto/ccree/cc_fips.h
 @@ -18,6 +18,7 @@ int cc_fips_init(struct cc_drvdata *p_drvdata);

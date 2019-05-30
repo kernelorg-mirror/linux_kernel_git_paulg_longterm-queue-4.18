@@ -1,4 +1,4 @@
-From 31434f563aed324fa5ff9505ec4993c28436c605 Mon Sep 17 00:00:00 2001
+From 29ba2f1b22373db83b1d2a504b75e054dae48790 Mon Sep 17 00:00:00 2001
 From: Edward Cree <ecree@solarflare.com>
 Date: Mon, 2 Jul 2018 16:13:40 +0100
 Subject: [PATCH] link-lists: add list_cut_before

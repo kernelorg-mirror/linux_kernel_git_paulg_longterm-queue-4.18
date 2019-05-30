@@ -1,4 +1,4 @@
-From a8c133b06183c529c51cd0d54eb57d6b7078370c Mon Sep 17 00:00:00 2001
+From 55b59ce671ffc1c26ce90f73cfca7404d46f28c4 Mon Sep 17 00:00:00 2001
 From: Ido Schimmel <idosch@mellanox.com>
 Date: Wed, 10 Apr 2019 06:58:13 +0000
 Subject: [PATCH] mlxsw: core: Do not use WQ_MEM_RECLAIM for EMAD workqueue
@@ -16,12 +16,13 @@ Fixes: d965465b60ba ("mlxsw: core: Fix possible deadlock")
 Signed-off-by: Ido Schimmel <idosch@mellanox.com>
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlxsw/core.c b/drivers/net/ethernet/mellanox/mlxsw/core.c
-index d23d53c0e284..91cd6fa42e9a 100644
+index eef1b9c4f860..0eec946b8ffe 100644
 --- a/drivers/net/ethernet/mellanox/mlxsw/core.c
 +++ b/drivers/net/ethernet/mellanox/mlxsw/core.c
-@@ -568,7 +568,7 @@ static int mlxsw_emad_init(struct mlxsw_core *mlxsw_core)
+@@ -601,7 +601,7 @@ static int mlxsw_emad_init(struct mlxsw_core *mlxsw_core)
  	if (!(mlxsw_core->bus->features & MLXSW_BUS_F_TXRX))
  		return 0;
  

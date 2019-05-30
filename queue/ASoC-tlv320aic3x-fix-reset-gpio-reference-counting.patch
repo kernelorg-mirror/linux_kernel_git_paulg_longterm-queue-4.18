@@ -1,4 +1,4 @@
-From 82ad759143ed77673db0d93d53c1cde7b99917ee Mon Sep 17 00:00:00 2001
+From c857c209a332edbef040f74f093208e1230dd0b9 Mon Sep 17 00:00:00 2001
 From: Philipp Puschmann <philipp.puschmann@emlix.com>
 Date: Wed, 27 Feb 2019 16:17:33 +0100
 Subject: [PATCH] ASoC: tlv320aic3x: fix reset gpio reference counting
@@ -21,12 +21,13 @@ a NULL pointer dereference.
 
 Signed-off-by: Philipp Puschmann <philipp.puschmann@emlix.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/tlv320aic3x.c b/sound/soc/codecs/tlv320aic3x.c
-index 6aa0edf8c5ef..cea3ebecdb12 100644
+index 6a271e6e6b8f..6c0a3dad44b8 100644
 --- a/sound/soc/codecs/tlv320aic3x.c
 +++ b/sound/soc/codecs/tlv320aic3x.c
-@@ -1609,7 +1609,6 @@ static int aic3x_probe(struct snd_soc_component *component)
+@@ -1599,7 +1599,6 @@ static int aic3x_probe(struct snd_soc_component *component)
  	struct aic3x_priv *aic3x = snd_soc_component_get_drvdata(component);
  	int ret, i;
  
@@ -34,7 +35,7 @@ index 6aa0edf8c5ef..cea3ebecdb12 100644
  	aic3x->component = component;
  
  	for (i = 0; i < ARRAY_SIZE(aic3x->supplies); i++) {
-@@ -1692,7 +1691,6 @@ static void aic3x_remove(struct snd_soc_component *component)
+@@ -1682,7 +1681,6 @@ static void aic3x_remove(struct snd_soc_component *component)
  	struct aic3x_priv *aic3x = snd_soc_component_get_drvdata(component);
  	int i;
  
@@ -42,7 +43,7 @@ index 6aa0edf8c5ef..cea3ebecdb12 100644
  	for (i = 0; i < ARRAY_SIZE(aic3x->supplies); i++)
  		regulator_unregister_notifier(aic3x->supplies[i].consumer,
  					      &aic3x->disable_nb[i].nb);
-@@ -1890,6 +1888,7 @@ static int aic3x_i2c_probe(struct i2c_client *i2c,
+@@ -1880,6 +1878,7 @@ static int aic3x_i2c_probe(struct i2c_client *i2c,
  	if (ret != 0)
  		goto err_gpio;
  
@@ -50,7 +51,7 @@ index 6aa0edf8c5ef..cea3ebecdb12 100644
  	list_add(&aic3x->list, &reset_list);
  
  	return 0;
-@@ -1906,6 +1905,8 @@ static int aic3x_i2c_remove(struct i2c_client *client)
+@@ -1896,6 +1895,8 @@ static int aic3x_i2c_remove(struct i2c_client *client)
  {
  	struct aic3x_priv *aic3x = i2c_get_clientdata(client);
  

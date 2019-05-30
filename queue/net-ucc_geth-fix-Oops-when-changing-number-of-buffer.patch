@@ -1,4 +1,4 @@
-From ee0df19305d9fabd9479b785918966f6e25b733b Mon Sep 17 00:00:00 2001
+From 0ee222aa48336e93f51ee86dd1daf6be3eaa7793 Mon Sep 17 00:00:00 2001
 From: Christophe Leroy <christophe.leroy@c-s.fr>
 Date: Fri, 3 May 2019 13:33:23 +0000
 Subject: [PATCH] net: ucc_geth - fix Oops when changing number of buffers in
@@ -53,6 +53,7 @@ ring while the interface is running.
 Fixes: ac421852b3a0 ("ucc_geth: add ethtool support")
 Signed-off-by: Christophe Leroy <christophe.leroy@c-s.fr>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/freescale/ucc_geth_ethtool.c b/drivers/net/ethernet/freescale/ucc_geth_ethtool.c
 index 0beee2cc2ddd..722b6de24816 100644

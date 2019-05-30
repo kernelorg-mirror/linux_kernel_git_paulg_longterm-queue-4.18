@@ -1,4 +1,4 @@
-From b442fed1b724af0de087912a5718ddde1b87acbb Mon Sep 17 00:00:00 2001
+From fa81ee4a4bba3deb860be44cf52d805ed85f7a69 Mon Sep 17 00:00:00 2001
 From: Ido Schimmel <idosch@mellanox.com>
 Date: Wed, 10 Apr 2019 06:58:15 +0000
 Subject: [PATCH] mlxsw: core: Do not use WQ_MEM_RECLAIM for mlxsw workqueue
@@ -16,12 +16,13 @@ Fixes: 3d5479e92087 ("mlxsw: core: Remove deprecated create_workqueue")
 Signed-off-by: Ido Schimmel <idosch@mellanox.com>
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlxsw/core.c b/drivers/net/ethernet/mellanox/mlxsw/core.c
-index 2c0e3281bd7a..f26a4ca29363 100644
+index 2bf5e1a802cd..f5252c7b7b58 100644
 --- a/drivers/net/ethernet/mellanox/mlxsw/core.c
 +++ b/drivers/net/ethernet/mellanox/mlxsw/core.c
-@@ -1958,7 +1958,7 @@ static int __init mlxsw_core_module_init(void)
+@@ -1918,7 +1918,7 @@ static int __init mlxsw_core_module_init(void)
  {
  	int err;
  

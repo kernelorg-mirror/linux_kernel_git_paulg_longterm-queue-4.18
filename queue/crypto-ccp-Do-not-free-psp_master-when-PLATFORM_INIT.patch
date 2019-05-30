@@ -1,4 +1,4 @@
-From f5a2aeb8b254c764772729a6e48d4e0c914bb56a Mon Sep 17 00:00:00 2001
+From 7a9a6669590380e1d8d39f55733572454de48ca4 Mon Sep 17 00:00:00 2001
 From: "Singh, Brijesh" <brijesh.singh@amd.com>
 Date: Mon, 8 Apr 2019 20:42:55 +0000
 Subject: [PATCH] crypto: ccp - Do not free psp_master when PLATFORM_INIT fails
@@ -18,12 +18,13 @@ Cc: Gary Hook <gary.hook@amd.com>
 Cc: stable@vger.kernel.org # 4.19.y
 Signed-off-by: Brijesh Singh <brijesh.singh@amd.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/ccp/psp-dev.c b/drivers/crypto/ccp/psp-dev.c
-index 80a59be9c80d..656838433f2f 100644
+index a9c85095bd56..996faeae5814 100644
 --- a/drivers/crypto/ccp/psp-dev.c
 +++ b/drivers/crypto/ccp/psp-dev.c
-@@ -1064,7 +1064,7 @@ void psp_pci_init(void)
+@@ -933,7 +933,7 @@ void psp_pci_init(void)
  	rc = sev_platform_init(&error);
  	if (rc) {
  		dev_err(sp->dev, "SEV: failed to INIT error %#x\n", error);

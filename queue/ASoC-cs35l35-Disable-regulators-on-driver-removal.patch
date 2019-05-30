@@ -1,4 +1,4 @@
-From 47c4cc08cb5b34e93ab337b924c5ede77ca3c936 Mon Sep 17 00:00:00 2001
+From a6512948adfe89299fc7e8f22d1a2884f6456cb2 Mon Sep 17 00:00:00 2001
 From: Charles Keepax <ckeepax@opensource.cirrus.com>
 Date: Thu, 4 Apr 2019 17:27:20 +0100
 Subject: [PATCH] ASoC: cs35l35: Disable regulators on driver removal
@@ -13,12 +13,13 @@ chip back into reset as well.
 
 Signed-off-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/cs35l35.c b/sound/soc/codecs/cs35l35.c
-index 9f4a59871cee..c71696146c5e 100644
+index bd6226bde45f..17e0101081ef 100644
 --- a/sound/soc/codecs/cs35l35.c
 +++ b/sound/soc/codecs/cs35l35.c
-@@ -1635,6 +1635,16 @@ err:
+@@ -1634,6 +1634,16 @@ static int cs35l35_i2c_probe(struct i2c_client *i2c_client,
  	return ret;
  }
  
@@ -35,7 +36,7 @@ index 9f4a59871cee..c71696146c5e 100644
  static const struct of_device_id cs35l35_of_match[] = {
  	{.compatible = "cirrus,cs35l35"},
  	{},
-@@ -1655,6 +1665,7 @@ static struct i2c_driver cs35l35_i2c_driver = {
+@@ -1654,6 +1664,7 @@ static struct i2c_driver cs35l35_i2c_driver = {
  	},
  	.id_table = cs35l35_id,
  	.probe = cs35l35_i2c_probe,

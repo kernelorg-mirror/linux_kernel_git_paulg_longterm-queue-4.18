@@ -1,4 +1,4 @@
-From e11022023d9214525ef6d442410366e3856e57a5 Mon Sep 17 00:00:00 2001
+From 3869fb3a8a32e56c17a476a125c8d5049a6067cf Mon Sep 17 00:00:00 2001
 From: Tony Camuso <tcamuso@redhat.com>
 Date: Tue, 9 Apr 2019 15:20:03 -0400
 Subject: [PATCH] ipmi: ipmi_si_hardcode.c: init si_type array to fix a crash
@@ -25,6 +25,7 @@ ipmi_hardcode_init_one() could properly default to the kcs interface.
 Signed-off-by: Tony Camuso <tcamuso@redhat.com>
 Message-Id: <1554837603-40299-1-git-send-email-tcamuso@redhat.com>
 Signed-off-by: Corey Minyard <cminyard@mvista.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/ipmi/ipmi_si_hardcode.c b/drivers/char/ipmi/ipmi_si_hardcode.c
 index 10219f24546b..faf6cc7de70d 100644

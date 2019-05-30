@@ -1,4 +1,4 @@
-From 1b426bac66e6cc83c9f2d92b96e4e72acf43419a Mon Sep 17 00:00:00 2001
+From cbb40fe087e1e127e16db2993d7d849f609ec007 Mon Sep 17 00:00:00 2001
 From: Mike Kravetz <mike.kravetz@oracle.com>
 Date: Mon, 13 May 2019 17:19:41 -0700
 Subject: [PATCH] hugetlb: use same fault hash key for shared and private
@@ -60,12 +60,13 @@ Cc: Michal Hocko <mhocko@kernel.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index c74ef4426282..f23237135163 100644
+index 885347735e5a..25c1ea51c304 100644
 --- a/fs/hugetlbfs/inode.c
 +++ b/fs/hugetlbfs/inode.c
-@@ -440,9 +440,7 @@ static void remove_inode_hugepages(struct inode *inode, loff_t lstart,
+@@ -427,9 +427,7 @@ static void remove_inode_hugepages(struct inode *inode, loff_t lstart,
  			u32 hash;
  
  			index = page->index;
@@ -76,7 +77,7 @@ index c74ef4426282..f23237135163 100644
  			mutex_lock(&hugetlb_fault_mutex_table[hash]);
  
  			/*
-@@ -639,8 +637,7 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
+@@ -627,8 +625,7 @@ static long hugetlbfs_fallocate(struct file *file, int mode, loff_t offset,
  		addr = index * hpage_size;
  
  		/* mutex taken here, fault path and hole punch */
@@ -87,7 +88,7 @@ index c74ef4426282..f23237135163 100644
  
  		/* See if already present in mapping to avoid alloc/free */
 diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
-index 11943b60f208..edf476c8cfb9 100644
+index 4ee95d8c8413..bf997cc9553c 100644
 --- a/include/linux/hugetlb.h
 +++ b/include/linux/hugetlb.h
 @@ -123,9 +123,7 @@ void move_hugetlb_state(struct page *oldpage, struct page *newpage, int reason);
@@ -102,10 +103,10 @@ index 11943b60f208..edf476c8cfb9 100644
  
  pte_t *huge_pmd_share(struct mm_struct *mm, unsigned long addr, pud_t *pud);
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index c33c5cbb67ff..98a3c7c224cb 100644
+index b771e4bebdb1..226f650e9a69 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -3824,8 +3824,7 @@ retry:
+@@ -3765,8 +3765,7 @@ static int hugetlb_no_page(struct mm_struct *mm, struct vm_area_struct *vma,
  			 * handling userfault.  Reacquire after handling
  			 * fault to make calling code simpler.
  			 */
@@ -115,7 +116,7 @@ index c33c5cbb67ff..98a3c7c224cb 100644
  			mutex_unlock(&hugetlb_fault_mutex_table[hash]);
  			ret = handle_userfault(&vmf, VM_UFFD_MISSING);
  			mutex_lock(&hugetlb_fault_mutex_table[hash]);
-@@ -3933,21 +3932,14 @@ backout_unlocked:
+@@ -3878,21 +3877,14 @@ static int hugetlb_no_page(struct mm_struct *mm, struct vm_area_struct *vma,
  }
  
  #ifdef CONFIG_SMP
@@ -140,7 +141,7 @@ index c33c5cbb67ff..98a3c7c224cb 100644
  
  	hash = jhash2((u32 *)&key, sizeof(key)/sizeof(u32), 0);
  
-@@ -3958,9 +3950,7 @@ u32 hugetlb_fault_mutex_hash(struct hstate *h, struct mm_struct *mm,
+@@ -3903,9 +3895,7 @@ u32 hugetlb_fault_mutex_hash(struct hstate *h, struct mm_struct *mm,
   * For uniprocesor systems we always use a single mutex, so just
   * return 0 and avoid the hashing overhead.
   */
@@ -151,7 +152,7 @@ index c33c5cbb67ff..98a3c7c224cb 100644
  			    pgoff_t idx, unsigned long address)
  {
  	return 0;
-@@ -4005,7 +3995,7 @@ vm_fault_t hugetlb_fault(struct mm_struct *mm, struct vm_area_struct *vma,
+@@ -3950,7 +3940,7 @@ int hugetlb_fault(struct mm_struct *mm, struct vm_area_struct *vma,
  	 * get spurious allocation failures if two CPUs race to instantiate
  	 * the same page in the page cache.
  	 */
@@ -161,10 +162,10 @@ index c33c5cbb67ff..98a3c7c224cb 100644
  
  	entry = huge_ptep_get(ptep);
 diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-index d59b5a73dfb3..9932d5755e4c 100644
+index 458acda96f20..7529d3fcc899 100644
 --- a/mm/userfaultfd.c
 +++ b/mm/userfaultfd.c
-@@ -271,8 +271,7 @@ retry:
+@@ -271,8 +271,7 @@ static __always_inline ssize_t __mcopy_atomic_hugetlb(struct mm_struct *dst_mm,
  		 */
  		idx = linear_page_index(dst_vma, dst_addr);
  		mapping = dst_vma->vm_file->f_mapping;

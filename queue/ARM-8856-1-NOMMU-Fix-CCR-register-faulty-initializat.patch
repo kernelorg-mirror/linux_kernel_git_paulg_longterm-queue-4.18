@@ -1,4 +1,4 @@
-From c3143967807adb1357c36b68a7563fc0c4e1f615 Mon Sep 17 00:00:00 2001
+From d5e76c530985a20e37fafac90a5bc5166baa097d Mon Sep 17 00:00:00 2001
 From: Tigran Tadevosyan <tigran.tadevosyan@arm.com>
 Date: Fri, 5 Apr 2019 14:16:13 +0100
 Subject: [PATCH] ARM: 8856/1: NOMMU: Fix CCR register faulty initialization
@@ -14,12 +14,13 @@ Fixes: 3c24121039c9da14692eb48f6e39565b28c0f3cf ("ARM: 8756/1: NOMMU: Postpone M
 Signed-off-by: Tigran Tadevosyan <tigran.tadevosyan@arm.com>
 Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/kernel/head-nommu.S b/arch/arm/kernel/head-nommu.S
-index c08d2d890f7b..b38bbd011b35 100644
+index 7a9b86978ee1..774d8440c601 100644
 --- a/arch/arm/kernel/head-nommu.S
 +++ b/arch/arm/kernel/head-nommu.S
-@@ -133,9 +133,9 @@ __secondary_data:
+@@ -125,9 +125,9 @@ __secondary_data:
   */
  	.text
  __after_proc_init:

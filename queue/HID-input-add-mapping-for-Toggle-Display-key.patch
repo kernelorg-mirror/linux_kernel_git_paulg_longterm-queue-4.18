@@ -1,4 +1,4 @@
-From c01908a14bf735b871170092807c618bb9dae654 Mon Sep 17 00:00:00 2001
+From 152517ea8ccef3bae7c428f7d157e8bd8899f7ec Mon Sep 17 00:00:00 2001
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Date: Fri, 18 Jan 2019 14:35:45 -0800
 Subject: [PATCH] HID: input: add mapping for "Toggle Display" key
@@ -10,9 +10,10 @@ for switching between external and internal display, so let's add the
 mapping.
 
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
-index ecb1b6f26853..da76358cde06 100644
+index 26a5d9e74c14..a94a3ac25517 100644
 --- a/drivers/hid/hid-input.c
 +++ b/drivers/hid/hid-input.c
 @@ -677,6 +677,14 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel

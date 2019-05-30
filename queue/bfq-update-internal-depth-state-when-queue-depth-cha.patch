@@ -1,4 +1,4 @@
-From 77f1e0a52d26242b6c2dba019f6ebebfb9ff701e Mon Sep 17 00:00:00 2001
+From 9788e0a0aebb1850b3b18d9548a6688dae08610b Mon Sep 17 00:00:00 2001
 From: Jens Axboe <axboe@kernel.dk>
 Date: Fri, 18 Jan 2019 10:34:16 -0700
 Subject: [PATCH] bfq: update internal depth state when queue depth changes
@@ -18,12 +18,13 @@ Reported-by: Paolo Valente <paolo.valente@linaro.org>
 Fixes: f0635b8a416e ("bfq: calculate shallow depths at init time")
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 [PG: ops ---> ops.mq for older 4.18.x codebase.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/bfq-iosched.c b/block/bfq-iosched.c
-index dfb8cb0af13a..5ba1e0d841b4 100644
+index c589550ce072..63d3765f22f0 100644
 --- a/block/bfq-iosched.c
 +++ b/block/bfq-iosched.c
-@@ -5396,7 +5396,7 @@ static unsigned int bfq_update_depths(struct bfq_data *bfqd,
+@@ -5111,7 +5111,7 @@ static unsigned int bfq_update_depths(struct bfq_data *bfqd,
  	return min_shallow;
  }
  
@@ -32,7 +33,7 @@ index dfb8cb0af13a..5ba1e0d841b4 100644
  {
  	struct bfq_data *bfqd = hctx->queue->elevator->elevator_data;
  	struct blk_mq_tags *tags = hctx->sched_tags;
-@@ -5404,6 +5404,11 @@ static int bfq_init_hctx(struct blk_mq_hw_ctx *hctx, unsigned int index)
+@@ -5119,6 +5119,11 @@ static int bfq_init_hctx(struct blk_mq_hw_ctx *hctx, unsigned int index)
  
  	min_shallow = bfq_update_depths(bfqd, &tags->bitmap_tags);
  	sbitmap_queue_min_shallow_depth(&tags->bitmap_tags, min_shallow);
@@ -44,7 +45,7 @@ index dfb8cb0af13a..5ba1e0d841b4 100644
  	return 0;
  }
  
-@@ -5826,6 +5831,7 @@ static struct elevator_type iosched_bfq_mq = {
+@@ -5541,6 +5546,7 @@ static struct elevator_type iosched_bfq_mq = {
  		.requests_merged	= bfq_requests_merged,
  		.request_merged		= bfq_request_merged,
  		.has_work		= bfq_has_work,
@@ -53,10 +54,10 @@ index dfb8cb0af13a..5ba1e0d841b4 100644
  		.init_sched		= bfq_init_queue,
  		.exit_sched		= bfq_exit_queue,
 diff --git a/block/blk-mq.c b/block/blk-mq.c
-index 9516304a38ee..fc60ed7e940e 100644
+index 59db9d8102e9..5f1493fc9c7f 100644
 --- a/block/blk-mq.c
 +++ b/block/blk-mq.c
-@@ -3135,6 +3135,8 @@ int blk_mq_update_nr_requests(struct request_queue *q, unsigned int nr)
+@@ -2844,6 +2844,8 @@ int blk_mq_update_nr_requests(struct request_queue *q, unsigned int nr)
  		}
  		if (ret)
  			break;
@@ -66,10 +67,10 @@ index 9516304a38ee..fc60ed7e940e 100644
  
  	if (!ret)
 diff --git a/include/linux/elevator.h b/include/linux/elevator.h
-index 2e9e2763bf47..6e8bc53740f0 100644
+index a02deea30185..a2bf4a6b9316 100644
 --- a/include/linux/elevator.h
 +++ b/include/linux/elevator.h
-@@ -31,6 +31,7 @@ struct elevator_mq_ops {
+@@ -99,6 +99,7 @@ struct elevator_mq_ops {
  	void (*exit_sched)(struct elevator_queue *);
  	int (*init_hctx)(struct blk_mq_hw_ctx *, unsigned int);
  	void (*exit_hctx)(struct blk_mq_hw_ctx *, unsigned int);

@@ -1,4 +1,4 @@
-From f0cfd57b43fec65761ca61d3892b983a71515f23 Mon Sep 17 00:00:00 2001
+From 72d0aa1fdae23ea70b4d1f7329ce7b2d35c09cdf Mon Sep 17 00:00:00 2001
 From: Zhang Zhijie <zhangzj@rock-chips.com>
 Date: Fri, 12 Apr 2019 17:16:33 +0800
 Subject: [PATCH] crypto: rockchip - update IV buffer to contain the next IV
@@ -14,12 +14,13 @@ Fixes: 433cd2c617bf ("crypto: rockchip - add crypto driver for rk3288")
 Cc: <stable@vger.kernel.org> # v4.5+
 Signed-off-by: Zhang Zhijie <zhangzj@rock-chips.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/rockchip/rk3288_crypto_ablkcipher.c b/drivers/crypto/rockchip/rk3288_crypto_ablkcipher.c
-index 7d02c97be18d..313759521a0f 100644
+index 23305f22072f..204e4ad62c38 100644
 --- a/drivers/crypto/rockchip/rk3288_crypto_ablkcipher.c
 +++ b/drivers/crypto/rockchip/rk3288_crypto_ablkcipher.c
-@@ -262,9 +262,14 @@ static int rk_set_data_start(struct rk_crypto_info *dev)
+@@ -250,9 +250,14 @@ static int rk_set_data_start(struct rk_crypto_info *dev)
  	u8 *src_last_blk = page_address(sg_page(dev->sg_src)) +
  		dev->sg_src->offset + dev->sg_src->length - ivsize;
  
@@ -36,7 +37,7 @@ index 7d02c97be18d..313759521a0f 100644
  
  	err = dev->load_data(dev, dev->sg_src, dev->sg_dst);
  	if (!err)
-@@ -300,13 +305,19 @@ static void rk_iv_copyback(struct rk_crypto_info *dev)
+@@ -288,13 +293,19 @@ static void rk_iv_copyback(struct rk_crypto_info *dev)
  	struct ablkcipher_request *req =
  		ablkcipher_request_cast(dev->async_req);
  	struct crypto_ablkcipher *tfm = crypto_ablkcipher_reqtfm(req);

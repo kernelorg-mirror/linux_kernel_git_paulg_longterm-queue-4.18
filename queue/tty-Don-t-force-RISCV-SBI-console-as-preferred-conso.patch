@@ -1,4 +1,4 @@
-From f91253a3d005796404ae0e578b3394459b5f9b71 Mon Sep 17 00:00:00 2001
+From e0ebec4e2021b5c3e3437a7ce7788108228a73fc Mon Sep 17 00:00:00 2001
 From: Anup Patel <Anup.Patel@wdc.com>
 Date: Thu, 25 Apr 2019 06:35:06 -0700
 Subject: [PATCH] tty: Don't force RISCV SBI console as preferred console
@@ -30,6 +30,7 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Anup Patel <anup.patel@wdc.com>
 Reviewed-by: Atish Patra <atish.patra@wdc.com>
 Signed-off-by: Palmer Dabbelt <palmer@sifive.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/hvc/hvc_riscv_sbi.c b/drivers/tty/hvc/hvc_riscv_sbi.c
 index 75155bde2b88..31f53fa77e4a 100644

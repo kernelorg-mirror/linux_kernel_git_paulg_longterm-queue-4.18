@@ -1,4 +1,4 @@
-From 527d6f639161f2c792f354a99b0d2ed7fb57ad2b Mon Sep 17 00:00:00 2001
+From fb099131f1cf79ba07957ac48aa314b8fd7fb93c Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Tue, 14 May 2019 15:40:46 -0700
 Subject: [PATCH] userfaultfd: use RCU to free the task struct when fork fails
@@ -56,6 +56,7 @@ Cc: syzbot+cbb52e396df3e565ab02@syzkaller.appspotmail.com
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/fork.c b/kernel/fork.c
 index dcf305ec4e2b..ebe4380140a7 100644

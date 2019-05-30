@@ -1,4 +1,4 @@
-From 84242b82d81c54e009a2aaa74d3d9eff70babf56 Mon Sep 17 00:00:00 2001
+From 2cdd079e8627bc584a995a34b589bef405b6452a Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Tue, 16 Apr 2019 10:17:22 -0500
 Subject: [PATCH] rtlwifi: rtl8723ae: Fix missing break in switch statement
@@ -17,12 +17,13 @@ Fixes: 238ad2ddf34b ("rtlwifi: rtl8723ae: Clean up the hardware info routine")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8723ae/hw.c b/drivers/net/wireless/realtek/rtlwifi/rtl8723ae/hw.c
-index 6bab162e1bb8..655460f61bbc 100644
+index 545115db507e..4dc9f4e96263 100644
 --- a/drivers/net/wireless/realtek/rtlwifi/rtl8723ae/hw.c
 +++ b/drivers/net/wireless/realtek/rtlwifi/rtl8723ae/hw.c
-@@ -1675,6 +1675,7 @@ static void _rtl8723e_read_adapter_info(struct ieee80211_hw *hw,
+@@ -1699,6 +1699,7 @@ static void _rtl8723e_read_adapter_info(struct ieee80211_hw *hw,
  					rtlhal->oem_id = RT_CID_819X_LENOVO;
  					break;
  				}

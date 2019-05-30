@@ -1,4 +1,4 @@
-From 3b991208b897f52507168374033771a984b947b1 Mon Sep 17 00:00:00 2001
+From 892f96c0c50fe51b75a8c421b3114ce91ea73e76 Mon Sep 17 00:00:00 2001
 From: Johannes Weiner <hannes@cmpxchg.org>
 Date: Thu, 18 Apr 2019 17:50:34 -0700
 Subject: [PATCH] mm: fix inactive list balancing between NUMA nodes and
@@ -30,12 +30,13 @@ Cc: Roman Gushchin <guro@fb.com>
 Cc: Michal Hocko <mhocko@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/vmscan.c b/mm/vmscan.c
-index a5ad0b35ab8e..a815f73ee4d5 100644
+index 7b94e33823b5..770cdb27e1a7 100644
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -2176,7 +2176,6 @@ static void shrink_active_list(unsigned long nr_to_scan,
+@@ -2031,7 +2031,6 @@ static void shrink_active_list(unsigned long nr_to_scan,
   *   10TB     320        32GB
   */
  static bool inactive_list_is_low(struct lruvec *lruvec, bool file,
@@ -43,7 +44,7 @@ index a5ad0b35ab8e..a815f73ee4d5 100644
  				 struct scan_control *sc, bool actual_reclaim)
  {
  	enum lru_list active_lru = file * LRU_FILE + LRU_ACTIVE;
-@@ -2197,16 +2196,12 @@ static bool inactive_list_is_low(struct lruvec *lruvec, bool file,
+@@ -2052,16 +2051,12 @@ static bool inactive_list_is_low(struct lruvec *lruvec, bool file,
  	inactive = lruvec_lru_size(lruvec, inactive_lru, sc->reclaim_idx);
  	active = lruvec_lru_size(lruvec, active_lru, sc->reclaim_idx);
  
@@ -61,7 +62,7 @@ index a5ad0b35ab8e..a815f73ee4d5 100644
  	if (file && actual_reclaim && lruvec->refaults != refaults) {
  		inactive_ratio = 0;
  	} else {
-@@ -2227,12 +2222,10 @@ static bool inactive_list_is_low(struct lruvec *lruvec, bool file,
+@@ -2082,12 +2077,10 @@ static bool inactive_list_is_low(struct lruvec *lruvec, bool file,
  }
  
  static unsigned long shrink_list(enum lru_list lru, unsigned long nr_to_scan,
@@ -76,7 +77,7 @@ index a5ad0b35ab8e..a815f73ee4d5 100644
  			shrink_active_list(nr_to_scan, lruvec, sc, lru);
  		return 0;
  	}
-@@ -2332,7 +2325,7 @@ static void get_scan_count(struct lruvec *lruvec, struct mem_cgroup *memcg,
+@@ -2187,7 +2180,7 @@ static void get_scan_count(struct lruvec *lruvec, struct mem_cgroup *memcg,
  			 * anonymous pages on the LRU in eligible zones.
  			 * Otherwise, the small LRU gets thrashed.
  			 */
@@ -85,7 +86,7 @@ index a5ad0b35ab8e..a815f73ee4d5 100644
  			    lruvec_lru_size(lruvec, LRU_INACTIVE_ANON, sc->reclaim_idx)
  					>> sc->priority) {
  				scan_balance = SCAN_ANON;
-@@ -2350,7 +2343,7 @@ static void get_scan_count(struct lruvec *lruvec, struct mem_cgroup *memcg,
+@@ -2205,7 +2198,7 @@ static void get_scan_count(struct lruvec *lruvec, struct mem_cgroup *memcg,
  	 * lruvec even if it has plenty of old anonymous pages unless the
  	 * system is under heavy pressure.
  	 */
@@ -94,7 +95,7 @@ index a5ad0b35ab8e..a815f73ee4d5 100644
  	    lruvec_lru_size(lruvec, LRU_INACTIVE_FILE, sc->reclaim_idx) >> sc->priority) {
  		scan_balance = SCAN_FILE;
  		goto out;
-@@ -2503,7 +2496,7 @@ static void shrink_node_memcg(struct pglist_data *pgdat, struct mem_cgroup *memc
+@@ -2358,7 +2351,7 @@ static void shrink_node_memcg(struct pglist_data *pgdat, struct mem_cgroup *memc
  				nr[lru] -= nr_to_scan;
  
  				nr_reclaimed += shrink_list(lru, nr_to_scan,
@@ -103,7 +104,7 @@ index a5ad0b35ab8e..a815f73ee4d5 100644
  			}
  		}
  
-@@ -2570,7 +2563,7 @@ static void shrink_node_memcg(struct pglist_data *pgdat, struct mem_cgroup *memc
+@@ -2425,7 +2418,7 @@ static void shrink_node_memcg(struct pglist_data *pgdat, struct mem_cgroup *memc
  	 * Even if we did not try to evict anon pages at all, we want to
  	 * rebalance the anon lru active/inactive ratio.
  	 */
@@ -112,7 +113,7 @@ index a5ad0b35ab8e..a815f73ee4d5 100644
  		shrink_active_list(SWAP_CLUSTER_MAX, lruvec,
  				   sc, LRU_ACTIVE_ANON);
  }
-@@ -2969,12 +2962,8 @@ static void snapshot_refaults(struct mem_cgroup *root_memcg, pg_data_t *pgdat)
+@@ -2828,12 +2821,8 @@ static void snapshot_refaults(struct mem_cgroup *root_memcg, pg_data_t *pgdat)
  		unsigned long refaults;
  		struct lruvec *lruvec;
  
@@ -126,7 +127,7 @@ index a5ad0b35ab8e..a815f73ee4d5 100644
  		lruvec->refaults = refaults;
  	} while ((memcg = mem_cgroup_iter(root_memcg, memcg, NULL)));
  }
-@@ -3339,7 +3328,7 @@ static void age_active_anon(struct pglist_data *pgdat,
+@@ -3182,7 +3171,7 @@ static void age_active_anon(struct pglist_data *pgdat,
  	do {
  		struct lruvec *lruvec = mem_cgroup_lruvec(pgdat, memcg);
  

@@ -1,4 +1,4 @@
-From bf348f9b78d413e75bb079462751a1d86b6de36c Mon Sep 17 00:00:00 2001
+From e3de4d1edb364f2a6054d4ccf3536f3d3810e43d Mon Sep 17 00:00:00 2001
 From: Dongli Zhang <dongli.zhang@oracle.com>
 Date: Wed, 27 Mar 2019 18:36:34 +0800
 Subject: [PATCH] virtio-blk: limit number of hw queues by nr_cpu_ids
@@ -21,12 +21,13 @@ by virtio-blk by nr_cpu_ids.
 Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
 Signed-off-by: Dongli Zhang <dongli.zhang@oracle.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-index 4bc083b7c9b5..2a7ca4a1e6f7 100644
+index 23752dc99b00..dd64f586679e 100644
 --- a/drivers/block/virtio_blk.c
 +++ b/drivers/block/virtio_blk.c
-@@ -513,6 +513,8 @@ static int init_vq(struct virtio_blk *vblk)
+@@ -446,6 +446,8 @@ static int init_vq(struct virtio_blk *vblk)
  	if (err)
  		num_vqs = 1;
  

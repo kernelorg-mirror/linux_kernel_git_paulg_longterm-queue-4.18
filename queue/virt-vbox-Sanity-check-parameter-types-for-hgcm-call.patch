@@ -1,4 +1,4 @@
-From cf4f2ad6b87dda2dbe0573b1ebeb0273f8d4aac6 Mon Sep 17 00:00:00 2001
+From a9fcdeef9da1bff358fb123f8729089e5abf36ac Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Thu, 4 Apr 2019 14:39:09 +0200
 Subject: [PATCH] virt: vbox: Sanity-check parameter types for hgcm-calls
@@ -18,12 +18,13 @@ ioctl for doing a hgcm-call from userspace.
 Cc: stable@vger.kernel.org
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/virt/vboxguest/vboxguest_core.c b/drivers/virt/vboxguest/vboxguest_core.c
-index 8ca333f21292..2307b0329aec 100644
+index 1475ed5ffcde..0afef60d0638 100644
 --- a/drivers/virt/vboxguest/vboxguest_core.c
 +++ b/drivers/virt/vboxguest/vboxguest_core.c
-@@ -1298,6 +1298,20 @@ static int vbg_ioctl_hgcm_disconnect(struct vbg_dev *gdev,
+@@ -1263,6 +1263,20 @@ static int vbg_ioctl_hgcm_disconnect(struct vbg_dev *gdev,
  	return ret;
  }
  
@@ -44,7 +45,7 @@ index 8ca333f21292..2307b0329aec 100644
  static int vbg_ioctl_hgcm_call(struct vbg_dev *gdev,
  			       struct vbg_session *session, bool f32bit,
  			       struct vbg_ioctl_hgcm_call *call)
-@@ -1333,6 +1347,23 @@ static int vbg_ioctl_hgcm_call(struct vbg_dev *gdev,
+@@ -1298,6 +1312,23 @@ static int vbg_ioctl_hgcm_call(struct vbg_dev *gdev,
  	}
  	call->hdr.size_out = actual_size;
  

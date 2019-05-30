@@ -1,4 +1,4 @@
-From 88640e1dcd089879530a49a8d212d1814678dfe7 Mon Sep 17 00:00:00 2001
+From be73059b32925b1a42c27e402826ea4937d54908 Mon Sep 17 00:00:00 2001
 From: Andy Lutomirski <luto@kernel.org>
 Date: Tue, 14 May 2019 13:24:39 -0700
 Subject: [PATCH] x86/speculation/mds: Revert CPU buffer clear on double fault
@@ -23,6 +23,7 @@ Cc: stable@vger.kernel.org
 Fixes: 04dcbdb80578 ("x86/speculation/mds: Clear CPU buffers on exit to user")
 Link: http://lkml.kernel.org/r/ac97612445c0a44ee10374f6ea79c222fe22a5c4.1557865329.git.luto@kernel.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/x86/mds.rst b/Documentation/x86/mds.rst
 index 534e9baa4e1d..0dc812bb9249 100644
@@ -43,7 +44,7 @@ index 534e9baa4e1d..0dc812bb9249 100644
  
       Another corner case is a #MC which hits between the CPU buffer clear
 diff --git a/arch/x86/kernel/traps.c b/arch/x86/kernel/traps.c
-index 7de466eb960b..8b6d03e55d2f 100644
+index 0a5efd764914..e6db475164ed 100644
 --- a/arch/x86/kernel/traps.c
 +++ b/arch/x86/kernel/traps.c
 @@ -58,7 +58,6 @@
@@ -54,7 +55,7 @@ index 7de466eb960b..8b6d03e55d2f 100644
  #include <asm/mpx.h>
  #include <asm/vm86.h>
  #include <asm/umip.h>
-@@ -368,13 +367,6 @@ dotraplinkage void do_double_fault(struct pt_regs *regs, long error_code)
+@@ -388,13 +387,6 @@ dotraplinkage void do_double_fault(struct pt_regs *regs, long error_code)
  		regs->ip = (unsigned long)general_protection;
  		regs->sp = (unsigned long)&gpregs->orig_ax;
  

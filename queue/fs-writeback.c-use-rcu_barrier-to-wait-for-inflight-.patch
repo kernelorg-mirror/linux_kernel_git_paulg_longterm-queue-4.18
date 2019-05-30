@@ -1,4 +1,4 @@
-From ec084de929e419e51bcdafaafe567d9e7d0273b7 Mon Sep 17 00:00:00 2001
+From cf4b779c9d7a62024559ba7c917280b5e2dc8a77 Mon Sep 17 00:00:00 2001
 From: Jiufei Xue <jiufei.xue@linux.alibaba.com>
 Date: Fri, 17 May 2019 14:31:44 -0700
 Subject: [PATCH] fs/writeback.c: use rcu_barrier() to wait for inflight wb
@@ -32,12 +32,13 @@ Suggested-by: Tejun Heo <tj@kernel.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index 36855c1f8daf..b16645b417d9 100644
+index 82ce6d4f7e31..9544e2f8b79f 100644
 --- a/fs/fs-writeback.c
 +++ b/fs/fs-writeback.c
-@@ -523,8 +523,6 @@ static void inode_switch_wbs(struct inode *inode, int new_wb_id)
+@@ -530,8 +530,6 @@ static void inode_switch_wbs(struct inode *inode, int new_wb_id)
  
  	isw->inode = inode;
  
@@ -46,7 +47,7 @@ index 36855c1f8daf..b16645b417d9 100644
  	/*
  	 * In addition to synchronizing among switchers, I_WB_SWITCH tells
  	 * the RCU protected stat update paths to grab the i_page
-@@ -532,6 +530,9 @@ static void inode_switch_wbs(struct inode *inode, int new_wb_id)
+@@ -539,6 +537,9 @@ static void inode_switch_wbs(struct inode *inode, int new_wb_id)
  	 * Let's continue after I_WB_SWITCH is guaranteed to be visible.
  	 */
  	call_rcu(&isw->rcu_head, inode_switch_wbs_rcu_fn);
@@ -56,7 +57,7 @@ index 36855c1f8daf..b16645b417d9 100644
  	goto out_unlock;
  
  out_free:
-@@ -901,7 +902,11 @@ restart:
+@@ -908,7 +909,11 @@ static void bdi_split_work_to_wbs(struct backing_dev_info *bdi,
  void cgroup_writeback_umount(void)
  {
  	if (atomic_read(&isw_nr_in_flight)) {

@@ -1,4 +1,4 @@
-From 54d1cf78b0f4ba348a7c7fb8b7d0708d71b6cc8a Mon Sep 17 00:00:00 2001
+From 63881d01881060b05ff2ae16e745d74da9206e3d Mon Sep 17 00:00:00 2001
 From: John Hsu <KCHSU0@nuvoton.com>
 Date: Wed, 13 Mar 2019 16:23:44 +0800
 Subject: [PATCH] ASoC: nau8810: fix the issue of widget with prefixed name
@@ -11,6 +11,7 @@ the stream name of DAI may not find the widgets.
 
 Signed-off-by: John Hsu <KCHSU0@nuvoton.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/nau8810.c b/sound/soc/codecs/nau8810.c
 index bfd74b86c9d2..645aa0794123 100644

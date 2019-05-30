@@ -1,4 +1,4 @@
-From ecb2795c08bc825ebd604997e5be440b060c5b18 Mon Sep 17 00:00:00 2001
+From 99ea95dd137f5d87dcabe4312bbea421c0ca067f Mon Sep 17 00:00:00 2001
 From: Jon Hunter <jonathanh@nvidia.com>
 Date: Wed, 1 May 2019 15:29:38 +0100
 Subject: [PATCH] ASoC: max98090: Fix restore of DAPM Muxes
@@ -20,12 +20,13 @@ the MAX98090 codec.
 Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/max98090.c b/sound/soc/codecs/max98090.c
-index 30c242c38d99..7619ea31ab50 100644
+index c97f21836c66..f06ae43650a3 100644
 --- a/sound/soc/codecs/max98090.c
 +++ b/sound/soc/codecs/max98090.c
-@@ -1194,14 +1194,14 @@ static const struct snd_soc_dapm_widget max98090_dapm_widgets[] = {
+@@ -1209,14 +1209,14 @@ static const struct snd_soc_dapm_widget max98090_dapm_widgets[] = {
  		&max98090_right_rcv_mixer_controls[0],
  		ARRAY_SIZE(max98090_right_rcv_mixer_controls)),
  

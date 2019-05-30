@@ -1,4 +1,4 @@
-From 7bda9482e7ed4d27d83c1f9cb5cbe3b34ddac3e8 Mon Sep 17 00:00:00 2001
+From 6f0908bfaa192be4d36173b3ec17505b5fc169f9 Mon Sep 17 00:00:00 2001
 From: Christoph Muellner <christoph.muellner@theobroma-systems.com>
 Date: Fri, 22 Mar 2019 12:38:05 +0100
 Subject: [PATCH] mmc: sdhci-of-arasan: Add DTS property to disable DCMDs.
@@ -19,12 +19,13 @@ Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Fixes: 84362d79f436 ("mmc: sdhci-of-arasan: Add CQHCI support for arasan,sdhci-5.1")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-of-arasan.c b/drivers/mmc/host/sdhci-of-arasan.c
-index c9e3e050ccc8..88dc3f00a5be 100644
+index e3332a522a5d..0157cbd9fcfd 100644
 --- a/drivers/mmc/host/sdhci-of-arasan.c
 +++ b/drivers/mmc/host/sdhci-of-arasan.c
-@@ -832,7 +832,10 @@ static int sdhci_arasan_probe(struct platform_device *pdev)
+@@ -798,7 +798,10 @@ static int sdhci_arasan_probe(struct platform_device *pdev)
  		host->mmc_host_ops.start_signal_voltage_switch =
  					sdhci_arasan_voltage_switch;
  		sdhci_arasan->has_cqe = true;

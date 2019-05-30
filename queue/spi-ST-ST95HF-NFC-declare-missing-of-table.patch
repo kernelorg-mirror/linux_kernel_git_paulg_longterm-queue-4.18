@@ -1,4 +1,4 @@
-From d04830531d0c4a99c897a44038e5da3d23331d2f Mon Sep 17 00:00:00 2001
+From beef6ac93fe77e504998aea772bb563e0c7f1dca Mon Sep 17 00:00:00 2001
 From: Daniel Gomez <dagmcr@gmail.com>
 Date: Mon, 22 Apr 2019 21:08:04 +0200
 Subject: [PATCH] spi: ST ST95HF NFC: declare missing of table
@@ -21,6 +21,7 @@ alias:          of:N*T*Cst,st95hf
 Reported-by: Javier Martinez Canillas <javier@dowhile0.org>
 Signed-off-by: Daniel Gomez <dagmcr@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nfc/st95hf/core.c b/drivers/nfc/st95hf/core.c
 index 2b26f762fbc3..01acb6e53365 100644

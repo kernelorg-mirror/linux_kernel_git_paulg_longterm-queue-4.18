@@ -1,4 +1,4 @@
-From e091eab028f9253eac5c04f9141bbc9d170acab3 Mon Sep 17 00:00:00 2001
+From cfdf5e0c137606ae56a79b576e10552efa700815 Mon Sep 17 00:00:00 2001
 From: Shuning Zhang <sunny.s.zhang@oracle.com>
 Date: Mon, 13 May 2019 17:15:56 -0700
 Subject: [PATCH] ocfs2: fix ocfs2 read inode data panic in ocfs2_iget
@@ -110,6 +110,7 @@ Cc: "Gang He" <ghe@suse.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ocfs2/export.c b/fs/ocfs2/export.c
 index 4bf8d5854b27..af2888d23de3 100644

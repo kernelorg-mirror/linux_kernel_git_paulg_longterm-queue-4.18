@@ -1,4 +1,4 @@
-From f60f1d90e4440207a59e031be529d744fcabfd28 Mon Sep 17 00:00:00 2001
+From e7418dbbedc17f4f168542773cd2e92cb90a89da Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Date: Wed, 24 Apr 2019 11:04:13 +0200
 Subject: [PATCH] drm/sun4i: Unbind components before releasing DRM and memory
@@ -16,6 +16,7 @@ Fixes: f5a9ed867c83 ("drm/sun4i: Fix component unbinding and component master de
 Signed-off-by: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Reviewed-by: Chen-Yu Tsai <wens@csie.org>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190424090413.6918-1-paul.kocialkowski@bootlin.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/sun4i/sun4i_drv.c b/drivers/gpu/drm/sun4i/sun4i_drv.c
 index 34ebb6b6c604..6029f1fe9af1 100644

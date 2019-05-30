@@ -1,4 +1,4 @@
-From 2e95f984aae4cf0608d0ba2189c756f2bd50b44a Mon Sep 17 00:00:00 2001
+From cb5298fdcecae341cd3d2ee9e40cbbd936274666 Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Thu, 28 Feb 2019 15:30:34 +0000
 Subject: [PATCH] ASoC: hdmi-codec: fix S/PDIF DAI
@@ -20,6 +20,7 @@ hdmi_codec_daifmt structure for this format.
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Reviewed-by: Jyri Sarha <jsarha@ti.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/hdmi-codec.c b/sound/soc/codecs/hdmi-codec.c
 index e5b6769b9797..d5f73c837281 100644

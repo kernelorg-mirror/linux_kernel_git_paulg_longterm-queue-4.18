@@ -1,4 +1,4 @@
-From cc1e697a7e3cff7b2d055145c8ca145b30739d65 Mon Sep 17 00:00:00 2001
+From f5b37449c7e8f23b6ff7d553a0592eff156aa3d0 Mon Sep 17 00:00:00 2001
 From: Libin Yang <libin.yang@intel.com>
 Date: Sat, 13 Apr 2019 21:18:12 +0800
 Subject: [PATCH] ASoC: codec: hdac_hdmi add device_link to card device
@@ -17,6 +17,7 @@ Reviewed-by: Takashi Iwai <tiwai@suse.de>
 Acked-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/codecs/hdac_hdmi.c b/sound/soc/codecs/hdac_hdmi.c
 index 84f7a7a36e4b..4554e8471664 100644

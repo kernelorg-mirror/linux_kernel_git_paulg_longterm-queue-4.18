@@ -1,4 +1,4 @@
-From 16a1c9e48fcef51aac32bbbea657c9932b0cff85 Mon Sep 17 00:00:00 2001
+From e72a152a992f37bbe3391dbcf51ede2924df2042 Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Mon, 18 Mar 2019 16:18:30 -0500
 Subject: [PATCH] usb: typec: Fix unchecked return value
@@ -20,6 +20,7 @@ Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Reviewed-by: Guenter Roeck <linux@roeck-us.net>
 Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/typec/typec_wcove.c b/drivers/usb/typec/typec_wcove.c
 index 423208e19383..6770afd40765 100644

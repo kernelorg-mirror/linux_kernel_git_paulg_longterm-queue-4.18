@@ -1,4 +1,4 @@
-From 351f339faa308c1c1461314a18c832239a841ca0 Mon Sep 17 00:00:00 2001
+From b09fe7c1ad8392f820be1806779f34cf054cb04b Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Tue, 12 Mar 2019 12:28:03 -0700
 Subject: [PATCH] acpi/nfit: Always dump _DSM output payload
@@ -12,12 +12,13 @@ ahead of the early return path for ND_CMD_CALL.
 Fixes: 31eca76ba2fc9 ("...whitelisted dimm command marshaling mechanism")
 Reported-by: Vishal Verma <vishal.l.verma@intel.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
-index 5a389a4f4f65..f1ed0befe303 100644
+index f0171acb3b4f..3c6409539758 100644
 --- a/drivers/acpi/nfit/core.c
 +++ b/drivers/acpi/nfit/core.c
-@@ -567,6 +567,12 @@ int acpi_nfit_ctl(struct nvdimm_bus_descriptor *nd_desc, struct nvdimm *nvdimm,
+@@ -542,6 +542,12 @@ int acpi_nfit_ctl(struct nvdimm_bus_descriptor *nd_desc, struct nvdimm *nvdimm,
  		goto out;
  	}
  
@@ -30,7 +31,7 @@ index 5a389a4f4f65..f1ed0befe303 100644
  	if (call_pkg) {
  		call_pkg->nd_fw_size = out_obj->buffer.length;
  		memcpy(call_pkg->nd_payload + call_pkg->nd_size_in,
-@@ -585,12 +591,6 @@ int acpi_nfit_ctl(struct nvdimm_bus_descriptor *nd_desc, struct nvdimm *nvdimm,
+@@ -560,12 +566,6 @@ int acpi_nfit_ctl(struct nvdimm_bus_descriptor *nd_desc, struct nvdimm *nvdimm,
  		return 0;
  	}
  

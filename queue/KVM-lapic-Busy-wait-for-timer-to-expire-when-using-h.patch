@@ -1,4 +1,4 @@
-From 0f36c7d87f2db47bc309695e666a0217c39708f6 Mon Sep 17 00:00:00 2001
+From 92c99e8c4e92c8660fbbb481b297f7c7b4bf0b01 Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <sean.j.christopherson@intel.com>
 Date: Tue, 16 Apr 2019 13:32:44 -0700
 Subject: [PATCH] KVM: lapic: Busy wait for timer to expire when using hv_timer
@@ -16,6 +16,7 @@ Cc: Wanpeng Li <wanpengli@tencent.com>
 Reviewed-by: Liran Alon <liran.alon@oracle.com>
 Signed-off-by: Sean Christopherson <sean.j.christopherson@intel.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
 index c17673fcab39..e1994ca59323 100644

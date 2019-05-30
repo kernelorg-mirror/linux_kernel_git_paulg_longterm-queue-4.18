@@ -1,4 +1,4 @@
-From 33d1c018179d0a30c39cc5f1682b77867282694b Mon Sep 17 00:00:00 2001
+From 69277851f9ff7e8652c051fce5e0b9f40a3f0529 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Sat, 6 Apr 2019 08:26:52 +0300
 Subject: [PATCH] netfilter: nf_tables: prevent shift wrap in
@@ -15,12 +15,13 @@ wrapping.  That would lead to an array overflow in nf_tables_addchain():
 Fixes: fe19c04ca137 ("netfilter: nf_tables: remove nhooks field from struct nft_af_info")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index ef7772e976cc..1606eaa5ae0d 100644
+index 26dfe923dcfb..10a4f108183c 100644
 --- a/net/netfilter/nf_tables_api.c
 +++ b/net/netfilter/nf_tables_api.c
-@@ -1545,7 +1545,7 @@ static int nft_chain_parse_hook(struct net *net,
+@@ -1432,7 +1432,7 @@ static int nft_chain_parse_hook(struct net *net,
  		if (IS_ERR(type))
  			return PTR_ERR(type);
  	}

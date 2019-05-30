@@ -1,4 +1,4 @@
-From cb095afd44768bf495894b9ad063bd078e4bb201 Mon Sep 17 00:00:00 2001
+From c6e866c22ab2a1c14fd3f431bb3c22ec8717a92f Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Thu, 18 Oct 2018 11:17:42 -0700
 Subject: [PATCH] pstore: Centralize init/exit routines
@@ -11,6 +11,7 @@ to the fs init/exit.
 
 Signed-off-by: Kees Cook <keescook@chromium.org>
 Tested-by: Guenter Roeck <groeck@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/pstore/inode.c b/fs/pstore/inode.c
 index 5fcb845b9fec..8cf2218b46a7 100644
@@ -62,10 +63,10 @@ index fb767e28aeb2..7062ea4bc57c 100644
  
  #endif
 diff --git a/fs/pstore/platform.c b/fs/pstore/platform.c
-index 15e99d5a681d..d61e26812af6 100644
+index 2c722bb8201c..c68e0b3c5823 100644
 --- a/fs/pstore/platform.c
 +++ b/fs/pstore/platform.c
-@@ -780,8 +780,31 @@ void __init pstore_choose_compression(void)
+@@ -749,8 +749,31 @@ void __init pstore_choose_compression(void)
  	}
  }
  

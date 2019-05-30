@@ -1,4 +1,4 @@
-From 6b1f16ba730d4c0cda1247568c3a1bf4fa3a2f2f Mon Sep 17 00:00:00 2001
+From cc82acdd3702a2839ab7261c4fbd75e63b005dba Mon Sep 17 00:00:00 2001
 From: Harald Freudenberger <freude@linux.ibm.com>
 Date: Fri, 12 Apr 2019 11:04:50 +0200
 Subject: [PATCH] s390/pkey: add one more argument space for debug feature
@@ -20,12 +20,13 @@ value of an debug feature entry like this:
 Signed-off-by: Harald Freudenberger <freude@linux.ibm.com>
 Reported-by: Christian Rund <Christian.Rund@de.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/crypto/pkey_api.c b/drivers/s390/crypto/pkey_api.c
-index 3e85d665c572..45eb0c14b880 100644
+index 3929c8be8098..563fd82c07e7 100644
 --- a/drivers/s390/crypto/pkey_api.c
 +++ b/drivers/s390/crypto/pkey_api.c
-@@ -51,7 +51,8 @@ static debug_info_t *debug_info;
+@@ -45,7 +45,8 @@ static debug_info_t *debug_info;
  
  static void __init pkey_debug_init(void)
  {

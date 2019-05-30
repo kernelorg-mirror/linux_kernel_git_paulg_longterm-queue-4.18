@@ -1,4 +1,4 @@
-From 998267900cee901c5d1dfa029a6304d00acbc29f Mon Sep 17 00:00:00 2001
+From c48e8b1f1fba9ba3fa7e58d4485d6aca59bd5cdb Mon Sep 17 00:00:00 2001
 From: Andrea Parri <andrea.parri@amarulasolutions.com>
 Date: Tue, 16 Apr 2019 14:17:11 +0200
 Subject: [PATCH] kernfs: fix barrier usage in __kernfs_new_node()
@@ -13,12 +13,13 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Andrea Parri <andrea.parri@amarulasolutions.com>
 Acked-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-index b84d635567d3..1e7a74b8e064 100644
+index d66cc0777303..95ce95800e12 100644
 --- a/fs/kernfs/dir.c
 +++ b/fs/kernfs/dir.c
-@@ -650,11 +650,10 @@ static struct kernfs_node *__kernfs_new_node(struct kernfs_root *root,
+@@ -649,11 +649,10 @@ static struct kernfs_node *__kernfs_new_node(struct kernfs_root *root,
  	kn->id.generation = gen;
  
  	/*
