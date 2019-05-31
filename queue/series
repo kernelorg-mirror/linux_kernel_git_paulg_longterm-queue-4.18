@@ -1,3 +1,4 @@
+Revert-kbuild-invoke-syncconfig-if-include-config-au.patch
 scsi-libsas-fix-a-race-condition-when-smp-task-timeo.patch
 Drivers-hv-vmbus-Remove-the-undesired-put_cpu_ptr-in.patch
 ubsan-Fix-nasty-Wbuiltin-declaration-mismatch-GCC-9-.patch
@@ -247,7 +248,6 @@ ALSA-hda-realtek-Fix-for-Lenovo-B50-70-inverted-inte.patch
 jbd2-fix-potential-double-free.patch
 KVM-x86-Skip-EFER-vs.-guest-CPUID-checks-for-host-in.patch
 KVM-lapic-Busy-wait-for-timer-to-expire-when-using-h.patch
-kbuild-turn-auto.conf.cmd-into-a-mandatory-include-f.patch
 libnvdimm-namespace-Fix-label-tracking-error.patch
 iov_iter-optimize-page_copy_sane.patch
 pstore-Centralize-init-exit-routines.patch

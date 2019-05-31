@@ -1,0 +1,39 @@
+From ca5ee03990a36427767556ae0cb379fd179c6426 Mon Sep 17 00:00:00 2001
+From: Paul Gortmaker <paul.gortmaker@windriver.com>
+Date: Thu, 30 May 2019 20:46:56 -0400
+Subject: [PATCH] Revert "kbuild: invoke syncconfig if
+ include/config/auto.conf.cmd is missing"
+
+This reverts commit ee94b3f4d8889b7b495808066de87038b41ec67b.
+
+It has a Fixes: tag in commit d2f8ae0e4c5c ("kbuild: turn auto.conf.cmd
+into a mandatory include file").  But if we backport that to 4.18 kbuild
+we introduce a warning on allmodconfig builds.
+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
+
+diff --git a/Makefile b/Makefile
+index d8f90da73655..7da06a916e1b 100644
+--- a/Makefile
++++ b/Makefile
+@@ -617,15 +617,12 @@ ifeq ($(may-sync-config),1)
+ -include include/config/auto.conf.cmd
+ 
+ # To avoid any implicit rule to kick in, define an empty command
+-$(KCONFIG_CONFIG): ;
++$(KCONFIG_CONFIG) include/config/auto.conf.cmd: ;
+ 
+ # The actual configuration files used during the build are stored in
+ # include/generated/ and include/config/. Update them if .config is newer than
+ # include/config/auto.conf (which mirrors .config).
+-#
+-# This exploits the 'multi-target pattern rule' trick.
+-# The syncconfig should be executed only once to make all the targets.
+-%/auto.conf %/auto.conf.cmd %/tristate.conf: $(KCONFIG_CONFIG)
++include/config/%.conf: $(KCONFIG_CONFIG) include/config/auto.conf.cmd
+ 	$(Q)$(MAKE) -f $(srctree)/Makefile syncconfig
+ else
+ # External modules and some install targets need include/generated/autoconf.h
+-- 
+2.7.4
+
