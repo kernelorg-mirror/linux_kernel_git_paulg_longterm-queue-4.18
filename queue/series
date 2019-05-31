@@ -23,15 +23,12 @@ stm-class-Fix-channel-free-in-stm-output-free-path.patch
 stm-class-Fix-channel-bitmap-on-32-bit-systems.patch
 brd-re-enable-__GFP_HIGHMEM-in-brd_insert_page.patch
 proc-prevent-changes-to-overridden-credentials.patch
-Revert-MD-fix-lock-contention-for-flush-bios.patch
-md-batch-flush-requests.patch
 md-add-mddev-pers-to-avoid-potential-NULL-pointer-de.patch
 dcache-sort-the-freeing-without-RCU-delay-mess-for-g.patch
 intel_th-msu-Fix-single-mode-with-IOMMU.patch
 p54-drop-device-reference-count-if-fails-to-enable-d.patch
 of-fix-clang-Wunsequenced-for-be32_to_cpu.patch
 cifs-fix-strcat-buffer-overflow-and-reduce-raciness-.patch
-phy-ti-pipe3-fix-missing-bit-wise-or-operator-when-a.patch
 media-ov6650-Fix-sensor-possibly-not-detected-on-pro.patch
 media-imx-csi-Allow-unknown-nearest-upstream-entitie.patch
 media-imx-Clear-fwnode-link-struct-for-each-endpoint.patch
@@ -59,7 +56,6 @@ perf-intel-pt-Fix-improved-sample-timestamp.patch
 perf-intel-pt-Fix-sample-timestamp-wrt-non-taken-bra.patch
 MIPS-perf-Fix-build-with-CONFIG_CPU_BMIPS5000-enable.patch
 objtool-Allow-AR-to-be-overridden-with-HOSTAR.patch
-fbdev-efifb-Ignore-framebuffer-memmap-entries-that-l.patch
 fbdev-sm712fb-fix-brightness-control-on-reboot-don-t.patch
 fbdev-sm712fb-fix-VRAM-detection-don-t-set-SR70-71-7.patch
 fbdev-sm712fb-fix-white-screen-of-death-on-reboot-do.patch
@@ -71,14 +67,12 @@ fbdev-sm712fb-fix-crashes-and-garbled-display-during.patch
 PCI-Mark-AMD-Stoney-Radeon-R7-GPU-ATS-as-broken.patch
 PCI-Mark-Atheros-AR9462-to-avoid-bus-reset.patch
 PCI-Init-PCIe-feature-bits-for-managed-host-bridge-a.patch
-PCI-AER-Change-pci_aer_init-stub-to-return-void.patch
 PCI-rcar-Add-the-initialization-of-PCIe-link-in-resu.patch
 PCI-Factor-out-pcie_retrain_link-function.patch
 PCI-Work-around-Pericom-PCIe-to-PCI-bridge-Retrain-L.patch
 dm-cache-metadata-Fix-loading-discard-bitset.patch
 dm-zoned-Fix-zone-report-handling.patch
 dm-delay-fix-a-crash-when-invalid-device-is-specifie.patch
-dm-integrity-correctly-calculate-the-size-of-metadat.patch
 dm-mpath-always-free-attached_handler_name-in-parse_.patch
 fuse-Add-FOPEN_STREAM-to-use-stream_open.patch
 xfrm-policy-Fix-out-of-bound-array-accesses-in-__xfr.patch
@@ -127,10 +121,8 @@ mmc-sdhci-iproc-cygnus-Set-NO_HISPD-bit-to-fix-HS50-.patch
 mmc-sdhci-iproc-Set-NO_HISPD-bit-to-fix-HS50-data-ho.patch
 kvm-svm-avic-fix-off-by-one-in-checking-host-APIC-ID.patch
 libnvdimm-pmem-Bypass-CONFIG_HARDENED_USERCOPY-overh.patch
-arm64-kernel-kaslr-reduce-module-randomization-range.patch
 arm64-iommu-handle-non-remapped-addresses-in-mmap-an.patch
 gfs2-Fix-sign-extension-bug-in-gfs2_update_stats.patch
-btrfs-don-t-double-unlock-on-error-in-btrfs_punch_ho.patch
 Btrfs-do-not-abort-transaction-at-btrfs_update_root-.patch
 Btrfs-avoid-fallback-to-transaction-commit-during-fs.patch
 Btrfs-fix-race-between-ranged-fsync-and-writeback-of.patch
@@ -335,7 +327,6 @@ kobject-Don-t-trigger-kobject_uevent-KOBJ_REMOVE-twi.patch
 media-video-mux-fix-null-pointer-dereferences.patch
 media-wl128x-prevent-two-potential-buffer-overflows.patch
 media-gspca-Kill-URBs-on-USB-device-disconnect.patch
-efifb-Omit-memory-map-check-on-legacy-boot.patch
 thunderbolt-property-Fix-a-missing-check-of-kzalloc.patch
 thunderbolt-Fix-to-check-the-return-value-of-kmemdup.patch
 timekeeping-Force-upper-bound-for-setting-CLOCK_REAL.patch
