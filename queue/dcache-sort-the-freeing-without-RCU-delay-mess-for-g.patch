@@ -1,4 +1,4 @@
-From 5467a68cbf6884c9a9d91e2a89140afb1839c835 Mon Sep 17 00:00:00 2001
+From d5f6b7055a435ea2ed4132f39b8423cc82b86c0b Mon Sep 17 00:00:00 2001
 From: Al Viro <viro@zeniv.linux.org.uk>
 Date: Fri, 15 Mar 2019 22:23:19 -0400
 Subject: [PATCH] dcache: sort the freeing-without-RCU-delay mess for good.
@@ -41,20 +41,20 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
 
 diff --git a/Documentation/filesystems/porting b/Documentation/filesystems/porting
-index cf43bc4dbf31..a60fa516d4cb 100644
+index 17bb4dc28fae..2f327eb68fa4 100644
 --- a/Documentation/filesystems/porting
 +++ b/Documentation/filesystems/porting
-@@ -638,3 +638,8 @@ in your dentry operations instead.
- 	inode to d_splice_alias() will also do the right thing (equivalent of
- 	d_add(dentry, NULL); return NULL;), so that kind of special cases
- 	also doesn't need a separate treatment.
+@@ -602,3 +602,8 @@ in your dentry operations instead.
+ 	dentry separately, and it now has request_mask and query_flags arguments
+ 	to specify the fields and sync type requested by statx.  Filesystems not
+ 	supporting any statx-specific features may ignore the new arguments.
 +--
 +[mandatory]
 +	DCACHE_RCUACCESS is gone; having an RCU delay on dentry freeing is the
 +	default.  DCACHE_NORCU opts out, and only d_alloc_pseudo() has any
 +	business doing so.
 diff --git a/fs/dcache.c b/fs/dcache.c
-index aac41adf4743..c663c602f9ef 100644
+index 25de2cc37727..325dc4276316 100644
 --- a/fs/dcache.c
 +++ b/fs/dcache.c
 @@ -344,7 +344,7 @@ static void dentry_free(struct dentry *dentry)
@@ -66,7 +66,7 @@ index aac41adf4743..c663c602f9ef 100644
  		__d_free(&dentry->d_u.d_rcu);
  	else
  		call_rcu(&dentry->d_u.d_rcu, __d_free);
-@@ -1701,7 +1701,6 @@ struct dentry *d_alloc(struct dentry * parent, const struct qstr *name)
+@@ -1694,7 +1694,6 @@ struct dentry *d_alloc(struct dentry * parent, const struct qstr *name)
  	struct dentry *dentry = __d_alloc(parent->d_sb, name);
  	if (!dentry)
  		return NULL;
@@ -74,7 +74,7 @@ index aac41adf4743..c663c602f9ef 100644
  	spin_lock(&parent->d_lock);
  	/*
  	 * don't need child lock because it is not subject
-@@ -1726,7 +1725,7 @@ struct dentry *d_alloc_cursor(struct dentry * parent)
+@@ -1719,7 +1718,7 @@ struct dentry *d_alloc_cursor(struct dentry * parent)
  {
  	struct dentry *dentry = d_alloc_anon(parent->d_sb);
  	if (dentry) {
@@ -83,7 +83,7 @@ index aac41adf4743..c663c602f9ef 100644
  		dentry->d_parent = dget(parent);
  	}
  	return dentry;
-@@ -1739,10 +1738,17 @@ struct dentry *d_alloc_cursor(struct dentry * parent)
+@@ -1732,10 +1731,17 @@ struct dentry *d_alloc_cursor(struct dentry * parent)
   *
   * For a filesystem that just pins its dentries in memory and never
   * performs lookups at all, return an unhashed IS_ROOT dentry.
@@ -102,7 +102,7 @@ index aac41adf4743..c663c602f9ef 100644
  }
  EXPORT_SYMBOL(d_alloc_pseudo);
  
-@@ -1911,12 +1917,10 @@ struct dentry *d_make_root(struct inode *root_inode)
+@@ -1926,12 +1932,10 @@ struct dentry *d_make_root(struct inode *root_inode)
  
  	if (root_inode) {
  		res = d_alloc_anon(root_inode->i_sb);
@@ -117,7 +117,7 @@ index aac41adf4743..c663c602f9ef 100644
  	}
  	return res;
  }
-@@ -2781,9 +2785,7 @@ static void __d_move(struct dentry *dentry, struct dentry *target,
+@@ -2823,9 +2827,7 @@ static void __d_move(struct dentry *dentry, struct dentry *target,
  		copy_name(dentry, target);
  		target->d_hash.pprev = NULL;
  		dentry->d_parent->d_lockref.count++;
@@ -132,7 +132,7 @@ diff --git a/fs/nsfs.c b/fs/nsfs.c
 index 60702d677bd4..30d150a4f0c6 100644
 --- a/fs/nsfs.c
 +++ b/fs/nsfs.c
-@@ -85,13 +85,12 @@ slow:
+@@ -85,13 +85,12 @@ static void *__ns_get_path(struct path *path, struct ns_common *ns)
  	inode->i_fop = &ns_file_operations;
  	inode->i_private = ns;
  
@@ -148,7 +148,7 @@ index 60702d677bd4..30d150a4f0c6 100644
  	d = atomic_long_cmpxchg(&ns->stashed, 0, (unsigned long)dentry);
  	if (d) {
 diff --git a/include/linux/dcache.h b/include/linux/dcache.h
-index 60996e64c579..6e1e8e6602c6 100644
+index 66c6e17e61e5..474cd4040c8b 100644
 --- a/include/linux/dcache.h
 +++ b/include/linux/dcache.h
 @@ -176,7 +176,6 @@ struct dentry_operations {
