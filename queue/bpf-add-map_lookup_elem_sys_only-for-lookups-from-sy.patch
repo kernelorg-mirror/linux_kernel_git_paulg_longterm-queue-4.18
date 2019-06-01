@@ -1,4 +1,4 @@
-From c6110222c6f49ea68169f353565eb865488a8619 Mon Sep 17 00:00:00 2001
+From 13fb4fc97c508f2a03459976ce3d2b04bdf68902 Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Tue, 14 May 2019 01:18:55 +0200
 Subject: [PATCH] bpf: add map_lookup_elem_sys_only for lookups from syscall
@@ -21,10 +21,10 @@ Acked-by: Martin KaFai Lau <kafai@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 
 diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 59631dd0777c..4fb3aa2dc975 100644
+index 7665e7cb9426..04344c19af5c 100644
 --- a/include/linux/bpf.h
 +++ b/include/linux/bpf.h
-@@ -36,6 +36,7 @@ struct bpf_map_ops {
+@@ -34,6 +34,7 @@ struct bpf_map_ops {
  	void (*map_free)(struct bpf_map *map);
  	int (*map_get_next_key)(struct bpf_map *map, void *key, void *next_key);
  	void (*map_release_uref)(struct bpf_map *map);
@@ -33,11 +33,11 @@ index 59631dd0777c..4fb3aa2dc975 100644
  	/* funcs callable from userspace and from eBPF programs */
  	void *(*map_lookup_elem)(struct bpf_map *map, void *key);
 diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index ad3ccf82f31d..cb5440b02e82 100644
+index 535d5d45fd68..86217ae6ceaa 100644
 --- a/kernel/bpf/syscall.c
 +++ b/kernel/bpf/syscall.c
-@@ -808,7 +808,10 @@ static int map_lookup_elem(union bpf_attr *attr)
- 		err = map->ops->map_peek_elem(map, value);
+@@ -663,7 +663,10 @@ static int map_lookup_elem(union bpf_attr *attr)
+ 		err = bpf_fd_htab_map_lookup_elem(map, key, value);
  	} else {
  		rcu_read_lock();
 -		ptr = map->ops->map_lookup_elem(map, key);
@@ -45,9 +45,9 @@ index ad3ccf82f31d..cb5440b02e82 100644
 +			ptr = map->ops->map_lookup_elem_sys_only(map, key);
 +		else
 +			ptr = map->ops->map_lookup_elem(map, key);
- 		if (IS_ERR(ptr)) {
- 			err = PTR_ERR(ptr);
- 		} else if (!ptr) {
+ 		if (ptr)
+ 			memcpy(value, ptr, value_size);
+ 		rcu_read_unlock();
 -- 
 2.7.4
 
