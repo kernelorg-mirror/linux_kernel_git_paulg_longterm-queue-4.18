@@ -1,4 +1,4 @@
-From b51ce3744f115850166f3d6c292b9c8cb849ad4f Mon Sep 17 00:00:00 2001
+From 8e115ee85242114f90a961dd397b7e591acda1ee Mon Sep 17 00:00:00 2001
 From: Gary Hook <Gary.Hook@amd.com>
 Date: Mon, 29 Apr 2019 22:22:58 +0000
 Subject: [PATCH] x86/mm/mem_encrypt: Disable all instrumentation for early SME
@@ -49,7 +49,7 @@ Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/155657657552.7116.18363762932464011367.stgit@sosrh3.amd.com
 
 diff --git a/arch/x86/lib/Makefile b/arch/x86/lib/Makefile
-index 140e61843a07..3cb3af51ec89 100644
+index 25a972c61b0a..3c19d60316a8 100644
 --- a/arch/x86/lib/Makefile
 +++ b/arch/x86/lib/Makefile
 @@ -6,6 +6,18 @@
@@ -72,7 +72,7 @@ index 140e61843a07..3cb3af51ec89 100644
  inat_tables_maps = $(srctree)/arch/x86/lib/x86-opcode-map.txt
  quiet_cmd_inat_tables = GEN     $@
 diff --git a/lib/Makefile b/lib/Makefile
-index 3b08673e8881..18c2be516ab4 100644
+index 90dc5520b784..5f4af3824412 100644
 --- a/lib/Makefile
 +++ b/lib/Makefile
 @@ -17,6 +17,17 @@ KCOV_INSTRUMENT_list_debug.o := n
@@ -91,7 +91,7 @@ index 3b08673e8881..18c2be516ab4 100644
 +endif
 +
  lib-y := ctype.o string.o vsprintf.o cmdline.o \
- 	 rbtree.o radix-tree.o timerqueue.o xarray.o \
+ 	 rbtree.o radix-tree.o timerqueue.o\
  	 idr.o int_sqrt.o extable.o \
 -- 
 2.7.4
