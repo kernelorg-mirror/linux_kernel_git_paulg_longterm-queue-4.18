@@ -96,7 +96,6 @@ ufs-fix-braino-in-ufs_get_inode_gid-for-solaris-UFS-.patch
 perf-bench-numa-Add-define-for-RUSAGE_THREAD-if-not-.patch
 Revert-Don-t-jump-to-compute_result-state-from-check.patch
 md-raid-raid5-preserve-the-writeback-action-after-th.patch
-selftests-bpf-skip-verifier-tests-for-unsupported-pr.patch
 bpf-relax-inode-permission-check-for-retrieving-bpf-.patch
 bpf-add-map_lookup_elem_sys_only-for-lookups-from-sy.patch
 bpf-lru-avoid-messing-with-eviction-heuristics-upon-.patch
