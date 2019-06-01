@@ -1,4 +1,4 @@
-From bd86b6c5c60711dbd4fa21bdb497a188ecb6cf63 Mon Sep 17 00:00:00 2001
+From ef8402506d5129a1718ef7e9f1a44ff036665573 Mon Sep 17 00:00:00 2001
 From: Mikulas Patocka <mpatocka@redhat.com>
 Date: Mon, 1 Apr 2019 17:46:56 +0200
 Subject: [PATCH] udlfb: delete the unused parameter for dlfb_handle_damage
@@ -14,10 +14,10 @@ Cc: <stable@vger.kernel.org>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
 
 diff --git a/drivers/video/fbdev/udlfb.c b/drivers/video/fbdev/udlfb.c
-index 1d034dddc556..cf4e9928001c 100644
+index 80186b3ecfe6..8b904e24417a 100644
 --- a/drivers/video/fbdev/udlfb.c
 +++ b/drivers/video/fbdev/udlfb.c
-@@ -594,10 +594,9 @@ static int dlfb_render_hline(struct dlfb_data *dlfb, struct urb **urb_ptr,
+@@ -572,10 +572,9 @@ static int dlfb_render_hline(struct dlfb_data *dlfb, struct urb **urb_ptr,
  	return 0;
  }
  
@@ -30,7 +30,7 @@ index 1d034dddc556..cf4e9928001c 100644
  	char *cmd;
  	cycles_t start_cycles, end_cycles;
  	int bytes_sent = 0;
-@@ -641,7 +640,7 @@ static int dlfb_handle_damage(struct dlfb_data *dlfb, int x, int y,
+@@ -619,7 +618,7 @@ static int dlfb_handle_damage(struct dlfb_data *dlfb, int x, int y,
  			*cmd++ = 0xAF;
  		/* Send partial buffer remaining before exiting */
  		len = cmd - (char *) urb->transfer_buffer;
@@ -39,7 +39,7 @@ index 1d034dddc556..cf4e9928001c 100644
  		bytes_sent += len;
  	} else
  		dlfb_urb_completion(urb);
-@@ -679,7 +678,7 @@ static ssize_t dlfb_ops_write(struct fb_info *info, const char __user *buf,
+@@ -657,7 +656,7 @@ static ssize_t dlfb_ops_write(struct fb_info *info, const char __user *buf,
  				(u32)info->var.yres);
  
  		dlfb_handle_damage(dlfb, 0, start, info->var.xres,
@@ -48,7 +48,7 @@ index 1d034dddc556..cf4e9928001c 100644
  	}
  
  	return result;
-@@ -695,7 +694,7 @@ static void dlfb_ops_copyarea(struct fb_info *info,
+@@ -673,7 +672,7 @@ static void dlfb_ops_copyarea(struct fb_info *info,
  	sys_copyarea(info, area);
  
  	dlfb_handle_damage(dlfb, area->dx, area->dy,
@@ -57,7 +57,7 @@ index 1d034dddc556..cf4e9928001c 100644
  }
  
  static void dlfb_ops_imageblit(struct fb_info *info,
-@@ -706,7 +705,7 @@ static void dlfb_ops_imageblit(struct fb_info *info,
+@@ -684,7 +683,7 @@ static void dlfb_ops_imageblit(struct fb_info *info,
  	sys_imageblit(info, image);
  
  	dlfb_handle_damage(dlfb, image->dx, image->dy,
@@ -66,7 +66,7 @@ index 1d034dddc556..cf4e9928001c 100644
  }
  
  static void dlfb_ops_fillrect(struct fb_info *info,
-@@ -717,7 +716,7 @@ static void dlfb_ops_fillrect(struct fb_info *info,
+@@ -695,7 +694,7 @@ static void dlfb_ops_fillrect(struct fb_info *info,
  	sys_fillrect(info, rect);
  
  	dlfb_handle_damage(dlfb, rect->dx, rect->dy, rect->width,
@@ -75,7 +75,7 @@ index 1d034dddc556..cf4e9928001c 100644
  }
  
  /*
-@@ -859,8 +858,7 @@ static int dlfb_ops_ioctl(struct fb_info *info, unsigned int cmd,
+@@ -837,8 +836,7 @@ static int dlfb_ops_ioctl(struct fb_info *info, unsigned int cmd,
  		if (area.y > info->var.yres)
  			area.y = info->var.yres;
  
@@ -85,16 +85,16 @@ index 1d034dddc556..cf4e9928001c 100644
  	}
  
  	return 0;
-@@ -1065,8 +1063,7 @@ static int dlfb_ops_set_par(struct fb_info *info)
+@@ -1035,8 +1033,7 @@ static int dlfb_ops_set_par(struct fb_info *info)
+ 		for (i = 0; i < info->fix.smem_len / 2; i++)
  			pix_framebuffer[i] = 0x37e6;
+ 
+-		dlfb_handle_damage(dlfb, 0, 0, info->var.xres, info->var.yres,
+-				   info->screen_base);
++		dlfb_handle_damage(dlfb, 0, 0, info->var.xres, info->var.yres);
  	}
  
--	dlfb_handle_damage(dlfb, 0, 0, info->var.xres, info->var.yres,
--			   info->screen_base);
-+	dlfb_handle_damage(dlfb, 0, 0, info->var.xres, info->var.yres);
- 
  	return 0;
- }
 -- 
 2.7.4
 
