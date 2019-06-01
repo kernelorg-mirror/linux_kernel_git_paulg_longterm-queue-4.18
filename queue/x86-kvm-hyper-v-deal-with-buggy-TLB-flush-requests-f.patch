@@ -1,4 +1,4 @@
-From da66761c2d93a46270d69001abb5692717495a68 Mon Sep 17 00:00:00 2001
+From 049c53b8441f66d42712883f25274d48a5f0a062 Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Wed, 20 Mar 2019 18:43:20 +0100
 Subject: [PATCH] x86: kvm: hyper-v: deal with buggy TLB flush requests from
@@ -31,12 +31,12 @@ Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 
 diff --git a/arch/x86/kvm/hyperv.c b/arch/x86/kvm/hyperv.c
-index 421899f6ad7b..cc24b3a32c44 100644
+index 01d209ab5481..229d99605165 100644
 --- a/arch/x86/kvm/hyperv.c
 +++ b/arch/x86/kvm/hyperv.c
-@@ -1371,7 +1371,16 @@ static u64 kvm_hv_flush_tlb(struct kvm_vcpu *current_vcpu, u64 ingpa,
+@@ -1291,7 +1291,16 @@ static u64 kvm_hv_flush_tlb(struct kvm_vcpu *current_vcpu, u64 ingpa,
+ 				       flush.address_space, flush.flags);
  
- 		valid_bank_mask = BIT_ULL(0);
  		sparse_banks[0] = flush.processor_mask;
 -		all_cpus = flush.flags & HV_FLUSH_ALL_PROCESSORS;
 +
