@@ -1,4 +1,4 @@
-From cb07d915bf278a7a3938b983bbcb4921366b5eff Mon Sep 17 00:00:00 2001
+From bd2b18eda2cb4551fcdcf8ee8a6ecfb75a08ceb7 Mon Sep 17 00:00:00 2001
 From: Pieter Jansen van Vuuren <pieter.jansenvanvuuren@netronome.com>
 Date: Tue, 14 May 2019 14:28:19 -0700
 Subject: [PATCH] nfp: flower: add rcu locks when accessing netdev for tunnels
@@ -16,10 +16,10 @@ Reviewed-by: John Hurley <john.hurley@netronome.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/netronome/nfp/flower/tunnel_conf.c b/drivers/net/ethernet/netronome/nfp/flower/tunnel_conf.c
-index faa06edf95ac..8c67505865a4 100644
+index 382bb93cb090..ff5c74120c12 100644
 --- a/drivers/net/ethernet/netronome/nfp/flower/tunnel_conf.c
 +++ b/drivers/net/ethernet/netronome/nfp/flower/tunnel_conf.c
-@@ -168,6 +168,7 @@ void nfp_tunnel_keep_alive(struct nfp_app *app, struct sk_buff *skb)
+@@ -194,6 +194,7 @@ void nfp_tunnel_keep_alive(struct nfp_app *app, struct sk_buff *skb)
  		return;
  	}
  
@@ -27,27 +27,27 @@ index faa06edf95ac..8c67505865a4 100644
  	for (i = 0; i < count; i++) {
  		ipv4_addr = payload->tun_info[i].ipv4;
  		port = be32_to_cpu(payload->tun_info[i].egress_port);
-@@ -183,6 +184,7 @@ void nfp_tunnel_keep_alive(struct nfp_app *app, struct sk_buff *skb)
+@@ -209,6 +210,7 @@ void nfp_tunnel_keep_alive(struct nfp_app *app, struct sk_buff *skb)
  		neigh_event_send(n, NULL);
  		neigh_release(n);
  	}
 +	rcu_read_unlock();
  }
  
- static int
-@@ -367,9 +369,10 @@ void nfp_tunnel_request_route(struct nfp_app *app, struct sk_buff *skb)
+ static bool nfp_tun_is_netdev_to_offload(struct net_device *netdev)
+@@ -404,9 +406,10 @@ void nfp_tunnel_request_route(struct nfp_app *app, struct sk_buff *skb)
  
  	payload = nfp_flower_cmsg_get_data(skb);
  
 +	rcu_read_lock();
- 	netdev = nfp_app_dev_get(app, be32_to_cpu(payload->ingress_port), NULL);
+ 	netdev = nfp_app_repr_get(app, be32_to_cpu(payload->ingress_port));
  	if (!netdev)
 -		goto route_fail_warning;
 +		goto fail_rcu_unlock;
  
  	flow.daddr = payload->ipv4_addr;
  	flow.flowi4_proto = IPPROTO_UDP;
-@@ -379,21 +382,23 @@ void nfp_tunnel_request_route(struct nfp_app *app, struct sk_buff *skb)
+@@ -416,21 +419,23 @@ void nfp_tunnel_request_route(struct nfp_app *app, struct sk_buff *skb)
  	rt = ip_route_output_key(dev_net(netdev), &flow);
  	err = PTR_ERR_OR_ZERO(rt);
  	if (err)
