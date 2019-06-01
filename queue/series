@@ -94,7 +94,6 @@ sched-cpufreq-Fix-kobject-memleak.patch
 x86-mm-mem_encrypt-Disable-all-instrumentation-for-e.patch
 ufs-fix-braino-in-ufs_get_inode_gid-for-solaris-UFS-.patch
 perf-bench-numa-Add-define-for-RUSAGE_THREAD-if-not-.patch
-perf-x86-intel-Fix-race-in-intel_pmu_disable_event.patch
 Revert-Don-t-jump-to-compute_result-state-from-check.patch
 md-raid-raid5-preserve-the-writeback-action-after-th.patch
 driver-core-Postpone-DMA-tear-down-until-after-devre.patch
