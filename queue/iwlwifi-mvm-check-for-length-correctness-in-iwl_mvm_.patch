@@ -1,4 +1,4 @@
-From de1887c064b9996ac03120d90d0a909a3f678f98 Mon Sep 17 00:00:00 2001
+From d350ea462f718d5b40ca4dacb12d81ef3d7cf617 Mon Sep 17 00:00:00 2001
 From: Luca Coelho <luciano.coelho@intel.com>
 Date: Tue, 16 Apr 2019 12:57:21 +0300
 Subject: [PATCH] iwlwifi: mvm: check for length correctness in
@@ -47,10 +47,10 @@ to show that we have received wrong data.
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c b/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
-index 1e03acf30762..b516fd1867ec 100644
+index 129c4c09648d..ce6c0c919189 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
 +++ b/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
-@@ -169,9 +169,9 @@ static inline int iwl_mvm_check_pn(struct iwl_mvm *mvm, struct sk_buff *skb,
+@@ -141,9 +141,9 @@ static inline int iwl_mvm_check_pn(struct iwl_mvm *mvm, struct sk_buff *skb,
  }
  
  /* iwl_mvm_create_skb Adds the rxb to a new skb */
@@ -63,7 +63,7 @@ index 1e03acf30762..b516fd1867ec 100644
  {
  	struct iwl_rx_packet *pkt = rxb_addr(rxb);
  	struct iwl_rx_mpdu_desc *desc = (void *)pkt->data;
-@@ -204,6 +204,20 @@ static void iwl_mvm_create_skb(struct sk_buff *skb, struct ieee80211_hdr *hdr,
+@@ -176,6 +176,20 @@ static void iwl_mvm_create_skb(struct sk_buff *skb, struct ieee80211_hdr *hdr,
  	 * present before copying packet data.
  	 */
  	hdrlen += crypt_len;
@@ -84,7 +84,7 @@ index 1e03acf30762..b516fd1867ec 100644
  	skb_put_data(skb, hdr, hdrlen);
  	skb_put_data(skb, (u8 *)hdr + hdrlen + pad_len, headlen - hdrlen);
  
-@@ -216,6 +230,8 @@ static void iwl_mvm_create_skb(struct sk_buff *skb, struct ieee80211_hdr *hdr,
+@@ -188,6 +202,8 @@ static void iwl_mvm_create_skb(struct sk_buff *skb, struct ieee80211_hdr *hdr,
  		skb_add_rx_frag(skb, 0, rxb_steal_page(rxb), offset,
  				fraglen, rxb->truesize);
  	}
@@ -92,8 +92,8 @@ index 1e03acf30762..b516fd1867ec 100644
 +	return 0;
  }
  
- static void iwl_mvm_add_rtap_sniffer_config(struct iwl_mvm *mvm,
-@@ -1671,7 +1687,11 @@ void iwl_mvm_rx_mpdu_mq(struct iwl_mvm *mvm, struct napi_struct *napi,
+ /* iwl_mvm_pass_packet_to_mac80211 - passes the packet for mac80211 */
+@@ -1099,7 +1115,11 @@ void iwl_mvm_rx_mpdu_mq(struct iwl_mvm *mvm, struct napi_struct *napi,
  			rx_status->boottime_ns = ktime_get_boot_ns();
  	}
  
@@ -104,8 +104,8 @@ index 1e03acf30762..b516fd1867ec 100644
 +	}
 +
  	if (!iwl_mvm_reorder(mvm, napi, queue, sta, skb, desc))
- 		iwl_mvm_pass_packet_to_mac80211(mvm, napi, skb, queue,
- 						sta, csi);
+ 		iwl_mvm_pass_packet_to_mac80211(mvm, napi, skb, queue, sta);
+ out:
 -- 
 2.7.4
 
