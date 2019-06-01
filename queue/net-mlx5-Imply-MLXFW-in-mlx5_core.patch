@@ -1,4 +1,4 @@
-From bad861f31bb15a99becef31aab59640eaeb247e2 Mon Sep 17 00:00:00 2001
+From 694ae1b2832d5e5d9a7fd7d3df4525e78846b337 Mon Sep 17 00:00:00 2001
 From: Saeed Mahameed <saeedm@mellanox.com>
 Date: Tue, 7 May 2019 13:15:20 -0700
 Subject: [PATCH] net/mlx5: Imply MLXFW in mlx5_core
@@ -15,13 +15,13 @@ Fixes: 3ffaabecd1a1 ("net/mlx5e: Support the flash device ethtool callback")
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/Kconfig b/drivers/net/ethernet/mellanox/mlx5/core/Kconfig
-index 9aca8086ee01..88ccfcfcd128 100644
+index 2545296a0c08..2da133830b43 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/Kconfig
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/Kconfig
-@@ -8,6 +8,7 @@ config MLX5_CORE
- 	select NET_DEVLINK
+@@ -7,6 +7,7 @@ config MLX5_CORE
+ 	depends on MAY_USE_DEVLINK
+ 	depends on PCI
  	imply PTP_1588_CLOCK
- 	imply VXLAN
 +	imply MLXFW
  	default n
  	---help---
