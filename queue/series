@@ -14,7 +14,6 @@ vsock-virtio-free-packets-during-the-socket-release.patch
 tipc-fix-modprobe-tipc-failed-after-switch-order-of-.patch
 vsock-virtio-Initialize-core-virtio-vsock-before-reg.patch
 net-mlx5-Imply-MLXFW-in-mlx5_core.patch
-net-mlx5e-Fix-ethtool-rxfh-commands-when-CONFIG_MLX5.patch
 parisc-Export-running_on_qemu-symbol-for-modules.patch
 parisc-Skip-registering-LED-when-running-in-QEMU.patch
 parisc-Use-PA_ASM_LEVEL-in-boot-code.patch
@@ -43,7 +42,6 @@ udlfb-fix-sleeping-inside-spinlock.patch
 udlfb-introduce-a-rendering-mutex.patch
 fuse-fix-writepages-on-32bit.patch
 fuse-honor-RLIMIT_FSIZE-in-fuse_file_fallocate.patch
-ovl-fix-missing-upper-fs-freeze-protection-on-copy-u.patch
 iommu-tegra-smmu-Fix-invalid-ASID-bits-on-Tegra30-11.patch
 ceph-flush-dirty-inodes-before-proceeding-with-remou.patch
 x86_64-Add-gap-to-int3-to-allow-for-call-emulation.patch
@@ -73,14 +71,12 @@ PCI-Work-around-Pericom-PCIe-to-PCI-bridge-Retrain-L.patch
 dm-cache-metadata-Fix-loading-discard-bitset.patch
 dm-zoned-Fix-zone-report-handling.patch
 dm-delay-fix-a-crash-when-invalid-device-is-specifie.patch
-dm-mpath-always-free-attached_handler_name-in-parse_.patch
 fuse-Add-FOPEN_STREAM-to-use-stream_open.patch
 xfrm-policy-Fix-out-of-bound-array-accesses-in-__xfr.patch
 xfrm6_tunnel-Fix-potential-panic-when-unloading-xfrm.patch
 vti4-ipip-tunnel-deregistration-fixes.patch
 xfrm-clean-up-xfrm-protocol-checks.patch
 esp4-add-length-check-for-UDP-encapsulation.patch
-xfrm-Honor-original-L3-slave-device-in-xfrmi-policy-.patch
 xfrm4-Fix-uninitialized-memory-read-in-_decode_sessi.patch
 clk-sunxi-ng-nkmp-Avoid-GENMASK-1-0.patch
 power-supply-cpcap-battery-Fix-division-by-zero.patch
@@ -130,7 +126,6 @@ btrfs-sysfs-Fix-error-path-kobject-memory-leak.patch
 btrfs-sysfs-don-t-leak-memory-when-failing-add-fsid.patch
 udlfb-fix-some-inconsistent-NULL-checking.patch
 fbdev-fix-divide-error-in-fb_var_to_videomode.patch
-NFSv4.2-fix-unnecessary-retry-in-nfs4_copy_file_rang.patch
 NFSv4.1-fix-incorrect-return-value-in-copy_file_rang.patch
 bpf-add-bpf_jit_limit-knob-to-restrict-unpriv-alloca.patch
 brcmfmac-assure-SSID-length-from-firmware-is-limited.patch
@@ -216,7 +211,6 @@ vfio-ccw-Do-not-call-flush_workqueue-while-holding-t.patch
 vfio-ccw-Release-any-channel-program-when-releasing-.patch
 x86-build-Move-_etext-to-actual-end-of-.text.patch
 smpboot-Place-the-__percpu-annotation-correctly.patch
-x86-mm-Remove-in_nmi-warning-from-64-bit-implementat.patch
 mm-uaccess-Use-unsigned-long-to-placate-UBSAN-warnin.patch
 Bluetooth-hci_qca-Give-enough-time-to-ROME-controlle.patch
 HID-logitech-hidpp-use-RAP-instead-of-FAP-to-get-the.patch
@@ -237,7 +231,6 @@ iio-adc-stm32-dfsdm-fix-unmet-direct-dependencies-de.patch
 block-fix-use-after-free-on-gendisk.patch
 powerpc-numa-improve-control-of-topology-updates.patch
 powerpc-64-Fix-booting-large-kernels-with-STRICT_KER.patch
-random-fix-CRNG-initialization-when-random.trust_cpu.patch
 random-add-a-spinlock_t-to-struct-batched_entropy.patch
 cgroup-protect-cgroup-nr_-dying_-descendants-by-css_.patch
 sched-core-Check-quota-and-period-overflow-at-usec-t.patch
@@ -333,7 +326,6 @@ timekeeping-Force-upper-bound-for-setting-CLOCK_REAL.patch
 scsi-qedf-Add-missing-return-in-qedf_post_io_req-in-.patch
 virtio_console-initialize-vtermno-value-for-ports.patch
 tty-ipwireless-fix-missing-checks-for-ioremap.patch
-overflow-Fix-Wtype-limits-compilation-warnings.patch
 x86-mce-Fix-machine_check_poll-tests-for-error-types.patch
 rcutorture-Fix-cleanup-path-for-invalid-torture_type.patch
 x86-mce-Handle-varying-MCA-bank-counts.patch
