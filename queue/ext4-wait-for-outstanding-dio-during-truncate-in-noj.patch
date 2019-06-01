@@ -1,4 +1,4 @@
-From 82a25b027ca48d7ef197295846b352345853dfa8 Mon Sep 17 00:00:00 2001
+From 65a901c631c16cc2997bd2aab35912417fc597db Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 23 May 2019 23:07:08 -0400
 Subject: [PATCH] ext4: wait for outstanding dio during truncate in nojournal
@@ -19,10 +19,10 @@ Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 82298c63ea6d..9bcb7f2b86dd 100644
+index ea71bd4e6f3d..80cacfdeea95 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -5630,20 +5630,17 @@ int ext4_setattr(struct dentry *dentry, struct iattr *attr)
+@@ -5568,20 +5568,17 @@ int ext4_setattr(struct dentry *dentry, struct iattr *attr)
  				goto err_out;
  			}
  		}
@@ -50,8 +50,8 @@ index 82298c63ea6d..9bcb7f2b86dd 100644
 +		if (orphan && ext4_should_journal_data(inode))
 +			ext4_wait_for_tail_page_commit(inode);
  		down_write(&EXT4_I(inode)->i_mmap_sem);
- 
- 		rc = ext4_break_layouts(inode);
+ 		/*
+ 		 * Truncate pagecache after we've waited for commit
 -- 
 2.7.4
 
