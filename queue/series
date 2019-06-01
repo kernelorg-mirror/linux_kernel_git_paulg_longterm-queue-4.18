@@ -82,7 +82,6 @@ clk-sunxi-ng-nkmp-Avoid-GENMASK-1-0.patch
 power-supply-cpcap-battery-Fix-division-by-zero.patch
 securityfs-fix-use-after-free-on-symlink-traversal.patch
 apparmorfs-fix-use-after-free-on-symlink-traversal.patch
-PCI-Fix-issue-with-pci-disable_acs_redir-parameter-b.patch
 x86-kvm-hyper-v-deal-with-buggy-TLB-flush-requests-f.patch
 mac80211-Fix-kernel-panic-due-to-use-of-txq-after-fr.patch
 net-ieee802154-fix-missing-checks-for-regmap_update_.patch
@@ -199,7 +198,6 @@ mwifiex-prevent-an-array-overflow.patch
 rsi-Fix-NULL-pointer-dereference-in-kmalloc.patch
 net-cw1200-fix-a-NULL-pointer-dereference.patch
 nvme-set-0-capacity-if-namespace-block-size-exceeds-.patch
-nvme-rdma-fix-a-NULL-deref-when-an-admin-connect-tim.patch
 crypto-sun4i-ss-Fix-invalid-calculation-of-hash-end.patch
 bcache-avoid-potential-memleak-of-list-of-journal_re.patch
 bcache-return-error-immediately-in-bch_journal_repla.patch
