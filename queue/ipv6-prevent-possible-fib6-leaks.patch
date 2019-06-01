@@ -1,4 +1,4 @@
-From 61fb0d01680771f72cc9d39783fb2c122aaad51e Mon Sep 17 00:00:00 2001
+From 1ca5611fe0585b93c849a81a0854871cb4d331c2 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 15 May 2019 19:39:52 -0700
 Subject: [PATCH] ipv6: prevent possible fib6 leaks
@@ -34,10 +34,10 @@ Reviewed-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/include/net/ip6_fib.h b/include/net/ip6_fib.h
-index 40105738e2f6..525f701653ca 100644
+index 2d31e22babd8..983f7a1a3f1d 100644
 --- a/include/net/ip6_fib.h
 +++ b/include/net/ip6_fib.h
-@@ -167,7 +167,8 @@ struct fib6_info {
+@@ -171,7 +171,8 @@ struct fib6_info {
  					dst_nocount:1,
  					dst_nopolicy:1,
  					dst_host:1,
@@ -48,10 +48,10 @@ index 40105738e2f6..525f701653ca 100644
  	struct fib6_nh			fib6_nh;
  	struct rcu_head			rcu;
 diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-index 08e0390e001c..008421b550c6 100644
+index 3e2a9bd3459c..a6c0479c1d55 100644
 --- a/net/ipv6/ip6_fib.c
 +++ b/net/ipv6/ip6_fib.c
-@@ -904,6 +904,12 @@ static void fib6_drop_pcpu_from(struct fib6_info *f6i,
+@@ -877,6 +877,12 @@ static void fib6_drop_pcpu_from(struct fib6_info *f6i,
  {
  	int cpu;
  
@@ -64,17 +64,17 @@ index 08e0390e001c..008421b550c6 100644
  	/* release the reference to this fib entry from
  	 * all of its cached pcpu routes
  	 */
-@@ -927,6 +933,9 @@ static void fib6_purge_rt(struct fib6_info *rt, struct fib6_node *fn,
+@@ -900,6 +906,9 @@ static void fib6_purge_rt(struct fib6_info *rt, struct fib6_node *fn,
  {
  	struct fib6_table *table = rt->fib6_table;
  
 +	if (rt->rt6i_pcpu)
 +		fib6_drop_pcpu_from(rt, table);
 +
- 	if (refcount_read(&rt->fib6_ref) != 1) {
+ 	if (atomic_read(&rt->fib6_ref) != 1) {
  		/* This route is used as dummy address holder in some split
  		 * nodes. It is not leaked, but it still holds other resources,
-@@ -948,9 +957,6 @@ static void fib6_purge_rt(struct fib6_info *rt, struct fib6_node *fn,
+@@ -921,9 +930,6 @@ static void fib6_purge_rt(struct fib6_info *rt, struct fib6_node *fn,
  			fn = rcu_dereference_protected(fn->parent,
  				    lockdep_is_held(&table->tb6_lock));
  		}
@@ -85,10 +85,10 @@ index 08e0390e001c..008421b550c6 100644
  }
  
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 23a20d62daac..27c0cc5d9d30 100644
+index f0a0f9768755..e80c5cc788ee 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -1295,6 +1295,13 @@ static struct rt6_info *rt6_make_pcpu_route(struct net *net,
+@@ -1261,6 +1261,13 @@ static struct rt6_info *rt6_make_pcpu_route(struct net *net,
  	prev = cmpxchg(p, NULL, pcpu_rt);
  	BUG_ON(prev);
  
