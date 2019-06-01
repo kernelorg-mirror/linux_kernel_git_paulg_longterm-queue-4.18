@@ -1,9 +1,9 @@
-From 510e2ceda031eed97a7a0f9aad65d271a58b460d Mon Sep 17 00:00:00 2001
+From 6dc17af2a9f80794c45f54561328b123b7df6b67 Mon Sep 17 00:00:00 2001
 From: Wei Wang <weiwan@google.com>
 Date: Thu, 16 May 2019 13:30:54 -0700
 Subject: [PATCH] ipv6: fix src addr routing with the exception table
 
-commit 510e2ceda031eed97a7a0f9aad65d271a58b460d upstream.
+[ Upstream commit 510e2ceda031eed97a7a0f9aad65d271a58b460d ]
 
 When inserting route cache into the exception table, the key is
 generated with both src_addr and dest_addr with src addr routing.
@@ -28,15 +28,18 @@ Cc: Martin Lau <kafai@fb.com>
 Cc: Eric Dumazet <edumazet@google.com>
 Acked-by: Martin KaFai Lau <kafai@fb.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[PG: use 4.19.46 stable version for the 4.18.x baseline here.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 27c0cc5d9d30..7a014ca877ed 100644
+index 0e302191e42f..f0a0f9768755 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -111,8 +111,8 @@ static int rt6_fill_node(struct net *net, struct sk_buff *skb,
+@@ -110,8 +110,8 @@ static int rt6_fill_node(struct net *net, struct sk_buff *skb,
  			 int iif, int type, u32 portid, u32 seq,
  			 unsigned int flags);
- static struct rt6_info *rt6_find_cached_rt(const struct fib6_result *res,
+ static struct rt6_info *rt6_find_cached_rt(struct fib6_info *rt,
 -					   struct in6_addr *daddr,
 -					   struct in6_addr *saddr);
 +					   const struct in6_addr *daddr,
@@ -44,10 +47,10 @@ index 27c0cc5d9d30..7a014ca877ed 100644
  
  #ifdef CONFIG_IPV6_ROUTE_INFO
  static struct fib6_info *rt6_add_route_info(struct net *net,
-@@ -1573,31 +1573,44 @@ out:
+@@ -1535,31 +1535,44 @@ void rt6_flush_exceptions(struct fib6_info *rt)
   * Caller has to hold rcu_read_lock()
   */
- static struct rt6_info *rt6_find_cached_rt(const struct fib6_result *res,
+ static struct rt6_info *rt6_find_cached_rt(struct fib6_info *rt,
 -					   struct in6_addr *daddr,
 -					   struct in6_addr *saddr)
 +					   const struct in6_addr *daddr,
@@ -57,16 +60,16 @@ index 27c0cc5d9d30..7a014ca877ed 100644
  	struct rt6_exception_bucket *bucket;
 -	struct in6_addr *src_key = NULL;
  	struct rt6_exception *rt6_ex;
- 	struct rt6_info *ret = NULL;
+ 	struct rt6_info *res = NULL;
  
--	bucket = rcu_dereference(res->f6i->rt6i_exception_bucket);
+-	bucket = rcu_dereference(rt->rt6i_exception_bucket);
 -
  #ifdef CONFIG_IPV6_SUBTREES
- 	/* fib6i_src.plen != 0 indicates f6i is in subtree
+ 	/* rt6i_src.plen != 0 indicates rt is in subtree
  	 * and exception table is indexed by a hash of
- 	 * both fib6_dst and fib6_src.
+ 	 * both rt6i_dst and rt6i_src.
 -	 * Otherwise, the exception table is indexed by
--	 * a hash of only fib6_dst.
+-	 * a hash of only rt6i_dst.
 +	 * However, the src addr used to create the hash
 +	 * might not be exactly the passed in saddr which
 +	 * is a /128 addr from the flow.
@@ -75,42 +78,40 @@ index 27c0cc5d9d30..7a014ca877ed 100644
 +	 * (See the logic in ip6_rt_cache_alloc() on how
 +	 * rt->rt6i_src is updated.)
  	 */
- 	if (res->f6i->fib6_src.plen)
+ 	if (rt->fib6_src.plen)
  		src_key = saddr;
 +find_ex:
  #endif
-+	bucket = rcu_dereference(res->f6i->rt6i_exception_bucket);
++	bucket = rcu_dereference(rt->rt6i_exception_bucket);
  	rt6_ex = __rt6_find_exception_rcu(&bucket, daddr, src_key);
  
  	if (rt6_ex && !rt6_check_expired(rt6_ex->rt6i))
- 		ret = rt6_ex->rt6i;
+ 		res = rt6_ex->rt6i;
  
 +#ifdef CONFIG_IPV6_SUBTREES
 +	/* Use fib6_src as src_key and redo lookup */
-+	if (!ret && src_key && src_key != &res->f6i->fib6_src.addr) {
-+		src_key = &res->f6i->fib6_src.addr;
++	if (!res && src_key && src_key != &rt->fib6_src.addr) {
++		src_key = &rt->fib6_src.addr;
 +		goto find_ex;
 +	}
 +#endif
 +
- 	return ret;
+ 	return res;
  }
  
-@@ -2672,12 +2685,10 @@ u32 ip6_mtu_from_fib6(const struct fib6_result *res,
- 		      const struct in6_addr *daddr,
- 		      const struct in6_addr *saddr)
+@@ -2643,10 +2656,8 @@ static unsigned int ip6_mtu(const struct dst_entry *dst)
+ u32 ip6_mtu_from_fib6(struct fib6_info *f6i, struct in6_addr *daddr,
+ 		      struct in6_addr *saddr)
  {
 -	struct rt6_exception_bucket *bucket;
- 	const struct fib6_nh *nh = res->nh;
- 	struct fib6_info *f6i = res->f6i;
--	const struct in6_addr *src_key;
 -	struct rt6_exception *rt6_ex;
+-	struct in6_addr *src_key;
  	struct inet6_dev *idev;
 +	struct rt6_info *rt;
  	u32 mtu = 0;
  
  	if (unlikely(fib6_metric_locked(f6i, RTAX_MTU))) {
-@@ -2686,18 +2697,10 @@ u32 ip6_mtu_from_fib6(const struct fib6_result *res,
+@@ -2655,18 +2666,10 @@ u32 ip6_mtu_from_fib6(struct fib6_info *f6i, struct in6_addr *daddr,
  			goto out;
  	}
  
@@ -126,11 +127,11 @@ index 27c0cc5d9d30..7a014ca877ed 100644
 -		mtu = dst_metric_raw(&rt6_ex->rt6i->dst, RTAX_MTU);
 -
 -	if (likely(!mtu)) {
-+	rt = rt6_find_cached_rt(res, daddr, saddr);
++	rt = rt6_find_cached_rt(f6i, daddr, saddr);
 +	if (unlikely(rt)) {
 +		mtu = dst_metric_raw(&rt->dst, RTAX_MTU);
 +	} else {
- 		struct net_device *dev = nh->fib_nh_dev;
+ 		struct net_device *dev = fib6_info_nh_dev(f6i);
  
  		mtu = IPV6_MIN_MTU;
 -- 
