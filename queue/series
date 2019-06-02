@@ -119,7 +119,6 @@ Btrfs-avoid-fallback-to-transaction-commit-during-fs.patch
 Btrfs-fix-race-between-ranged-fsync-and-writeback-of.patch
 btrfs-sysfs-Fix-error-path-kobject-memory-leak.patch
 btrfs-sysfs-don-t-leak-memory-when-failing-add-fsid.patch
-udlfb-fix-some-inconsistent-NULL-checking.patch
 fbdev-fix-divide-error-in-fb_var_to_videomode.patch
 NFSv4.1-fix-incorrect-return-value-in-copy_file_rang.patch
 bpf-add-bpf_jit_limit-knob-to-restrict-unpriv-alloca.patch
