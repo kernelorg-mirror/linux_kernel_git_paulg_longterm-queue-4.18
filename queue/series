@@ -104,7 +104,6 @@ x86-Hide-the-int3_emulate_call-jmp-functions-from-UM.patch
 ext4-do-not-delete-unlinked-inode-from-orphan-list-o.patch
 ext4-wait-for-outstanding-dio-during-truncate-in-noj.patch
 f2fs-Fix-use-of-number-of-devices.patch
-KVM-x86-fix-return-value-for-reserved-EFER.patch
 bio-fix-improper-use-of-smp_mb__before_atomic.patch
 sbitmap-fix-improper-use-of-smp_mb__before_atomic.patch
 Revert-scsi-sd-Keep-disk-read-only-when-re-reading-p.patch
