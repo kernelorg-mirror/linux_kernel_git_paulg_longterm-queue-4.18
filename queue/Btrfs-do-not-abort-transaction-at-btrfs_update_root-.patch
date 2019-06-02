@@ -1,4 +1,4 @@
-From 72bd2323ec87722c115a5906bc6a1b31d11e8f54 Mon Sep 17 00:00:00 2001
+From 3d0306a86d9cb327c833c7dbf1256f9f519f906d Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Mon, 29 Apr 2019 13:08:14 +0100
 Subject: [PATCH] Btrfs: do not abort transaction at btrfs_update_root() after
@@ -33,7 +33,7 @@ Reviewed-by: Anand Jain <anand.jain@oracle.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 
 diff --git a/fs/btrfs/root-tree.c b/fs/btrfs/root-tree.c
-index 1b9a5d0de139..22124122728c 100644
+index c451285976ac..787e2bcd96c8 100644
 --- a/fs/btrfs/root-tree.c
 +++ b/fs/btrfs/root-tree.c
 @@ -132,10 +132,8 @@ int btrfs_update_root(struct btrfs_trans_handle *trans, struct btrfs_root
@@ -46,8 +46,8 @@ index 1b9a5d0de139..22124122728c 100644
  		goto out;
 -	}
  
- 	if (ret > 0) {
- 		btrfs_crit(fs_info,
+ 	if (ret != 0) {
+ 		btrfs_print_leaf(path->nodes[0]);
 -- 
 2.7.4
 
