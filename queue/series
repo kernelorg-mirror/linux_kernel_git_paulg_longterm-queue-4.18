@@ -124,7 +124,6 @@ NFSv4.1-fix-incorrect-return-value-in-copy_file_rang.patch
 bpf-add-bpf_jit_limit-knob-to-restrict-unpriv-alloca.patch
 brcmfmac-assure-SSID-length-from-firmware-is-limited.patch
 brcmfmac-add-subtype-check-for-event-handling-in-dat.patch
-arm64-errata-Add-workaround-for-Cortex-A76-erratum-1.patch
 btrfs-honor-path-skip_locking-in-backref-code.patch
 ovl-relax-WARN_ON-for-overlapping-layers-use-case.patch
 fbdev-fix-WARNING-in-__alloc_pages_nodemask-bug.patch
