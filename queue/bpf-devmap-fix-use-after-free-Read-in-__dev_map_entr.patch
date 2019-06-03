@@ -1,4 +1,4 @@
-From 2baae3545327632167c0180e9ca1d467416f1919 Mon Sep 17 00:00:00 2001
+From 53ea6ecfc9840fc77d3c7e7f4b37679eba13231b Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Mon, 13 May 2019 09:59:16 -0700
 Subject: [PATCH] bpf: devmap: fix use-after-free Read in __dev_map_entry_free
@@ -103,11 +103,11 @@ Acked-by: Jesper Dangaard Brouer <brouer@redhat.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 
 diff --git a/kernel/bpf/devmap.c b/kernel/bpf/devmap.c
-index 191b79948424..1e525d70f833 100644
+index 750d45edae79..929b1df0b7fe 100644
 --- a/kernel/bpf/devmap.c
 +++ b/kernel/bpf/devmap.c
-@@ -164,6 +164,9 @@ static void dev_map_free(struct bpf_map *map)
- 	bpf_clear_redirect_map(map);
+@@ -163,6 +163,9 @@ static void dev_map_free(struct bpf_map *map)
+ 
  	synchronize_rcu();
  
 +	/* Make sure prior __dev_map_entry_free() have completed. */
