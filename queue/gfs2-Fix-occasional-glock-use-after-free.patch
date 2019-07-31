@@ -1,4 +1,4 @@
-From 9287c6452d2b1f24ea8e84bd3cf6f3c6f267f712 Mon Sep 17 00:00:00 2001
+From 8351d7901fd05e859c6ae0ee99e9a0dbe4776036 Mon Sep 17 00:00:00 2001
 From: Andreas Gruenbacher <agruenba@redhat.com>
 Date: Thu, 4 Apr 2019 21:11:11 +0100
 Subject: [PATCH] gfs2: Fix occasional glock use-after-free
@@ -44,7 +44,7 @@ Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
 Signed-off-by: Bob Peterson <rpeterso@redhat.com>
 
 diff --git a/fs/gfs2/glock.c b/fs/gfs2/glock.c
-index e4f6d39500bc..71c28ff98b56 100644
+index 775256141e9f..ccdd8c821abd 100644
 --- a/fs/gfs2/glock.c
 +++ b/fs/gfs2/glock.c
 @@ -140,6 +140,7 @@ void gfs2_glock_free(struct gfs2_glock *gl)
@@ -56,12 +56,12 @@ index e4f6d39500bc..71c28ff98b56 100644
  	smp_mb();
  	wake_up_glock(gl);
 diff --git a/fs/gfs2/log.c b/fs/gfs2/log.c
-index ebbc68dca145..7ba94b66c91b 100644
+index 0248835625f1..20c97fdfdde1 100644
 --- a/fs/gfs2/log.c
 +++ b/fs/gfs2/log.c
-@@ -606,7 +606,8 @@ void gfs2_add_revoke(struct gfs2_sbd *sdp, struct gfs2_bufdata *bd)
- 	gfs2_remove_from_ail(bd); /* drops ref on bh */
+@@ -592,7 +592,8 @@ void gfs2_add_revoke(struct gfs2_sbd *sdp, struct gfs2_bufdata *bd)
  	bd->bd_bh = NULL;
+ 	bd->bd_ops = &gfs2_revoke_lops;
  	sdp->sd_log_num_revoke++;
 -	atomic_inc(&gl->gl_revokes);
 +	if (atomic_inc_return(&gl->gl_revokes) == 1)
@@ -70,10 +70,10 @@ index ebbc68dca145..7ba94b66c91b 100644
  	list_add(&bd->bd_list, &sdp->sd_log_le_revoke);
  }
 diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
-index aef21b6a608f..b4f0a6a3ba59 100644
+index 4d6567990baf..fb2468cc3a53 100644
 --- a/fs/gfs2/lops.c
 +++ b/fs/gfs2/lops.c
-@@ -669,8 +669,10 @@ static void revoke_lo_after_commit(struct gfs2_sbd *sdp, struct gfs2_trans *tr)
+@@ -662,8 +662,10 @@ static void revoke_lo_after_commit(struct gfs2_sbd *sdp, struct gfs2_trans *tr)
  		bd = list_entry(head->next, struct gfs2_bufdata, bd_list);
  		list_del_init(&bd->bd_list);
  		gl = bd->bd_gl;
