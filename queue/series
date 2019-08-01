@@ -164,7 +164,6 @@ media-stm32-dcmi-return-appropriate-error-codes-duri.patch
 ARM-vdso-Remove-dependency-with-the-arch_timer-drive.patch
 arm64-Fix-compiler-warning-from-pte_unmap-with-Wunus.patch
 powerpc-watchdog-Use-hrtimers-for-per-CPU-heartbeat.patch
-sched-cpufreq-Fix-kobject-memleak.patch
 scsi-qla2xxx-Fix-a-qla24xx_enable_msix-error-path.patch
 scsi-qla2xxx-Fix-abort-handling-in-tcm_qla2xxx_write.patch
 scsi-qla2xxx-Avoid-that-lockdep-complains-about-unsa.patch
