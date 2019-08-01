@@ -1,4 +1,4 @@
-From 300ec7415c1fed5c73660f50c8e14a67e236dc0a Mon Sep 17 00:00:00 2001
+From 2c26098927f08969d03d5bf17370f8c63d5dff8e Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bvanassche@acm.org>
 Date: Wed, 17 Apr 2019 14:44:41 -0700
 Subject: [PATCH] scsi: qla2xxx: Fix hardirq-unsafe locking
@@ -225,10 +225,10 @@ Acked-by: Himanshu Madhani <hmadhani@marvell.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
 
 diff --git a/drivers/scsi/qla2xxx/qla_target.c b/drivers/scsi/qla2xxx/qla_target.c
-index 739a48301429..ee27166d1030 100644
+index 5369c087fb1b..ba1b14e2bc46 100644
 --- a/drivers/scsi/qla2xxx/qla_target.c
 +++ b/drivers/scsi/qla2xxx/qla_target.c
-@@ -682,7 +682,6 @@ done:
+@@ -684,7 +684,6 @@ int qla24xx_async_notify_ack(scsi_qla_host_t *vha, fc_port_t *fcport,
  void qla24xx_do_nack_work(struct scsi_qla_host *vha, struct qla_work_evt *e)
  {
  	fc_port_t *t;
@@ -236,7 +236,7 @@ index 739a48301429..ee27166d1030 100644
  
  	switch (e->u.nack.type) {
  	case SRB_NACK_PRLI:
-@@ -695,10 +694,8 @@ void qla24xx_do_nack_work(struct scsi_qla_host *vha, struct qla_work_evt *e)
+@@ -694,10 +693,8 @@ void qla24xx_do_nack_work(struct scsi_qla_host *vha, struct qla_work_evt *e)
  		if (t) {
  			ql_log(ql_log_info, vha, 0xd034,
  			    "%s create sess success %p", __func__, t);
@@ -247,7 +247,7 @@ index 739a48301429..ee27166d1030 100644
  		}
  		break;
  	}
-@@ -710,9 +707,6 @@ void qla24xx_delete_sess_fn(struct work_struct *work)
+@@ -709,9 +706,6 @@ void qla24xx_delete_sess_fn(struct work_struct *work)
  {
  	fc_port_t *fcport = container_of(work, struct fc_port, del_work);
  	struct qla_hw_data *ha = fcport->vha->hw;
@@ -257,7 +257,7 @@ index 739a48301429..ee27166d1030 100644
  
  	if (fcport->se_sess) {
  		ha->tgt.tgt_ops->shutdown_sess(fcport);
-@@ -720,7 +714,6 @@ void qla24xx_delete_sess_fn(struct work_struct *work)
+@@ -719,7 +713,6 @@ void qla24xx_delete_sess_fn(struct work_struct *work)
  	} else {
  		qlt_unreg_sess(fcport);
  	}
@@ -265,7 +265,7 @@ index 739a48301429..ee27166d1030 100644
  }
  
  /*
-@@ -789,8 +782,9 @@ void qlt_fc_port_added(struct scsi_qla_host *vha, fc_port_t *fcport)
+@@ -788,8 +781,9 @@ void qlt_fc_port_added(struct scsi_qla_host *vha, fc_port_t *fcport)
  		    fcport->port_name, sess->loop_id);
  		sess->local = 0;
  	}
@@ -276,9 +276,9 @@ index 739a48301429..ee27166d1030 100644
  }
  
  /*
-@@ -4175,9 +4169,7 @@ static void __qlt_do_work(struct qla_tgt_cmd *cmd)
+@@ -4131,9 +4125,7 @@ static void __qlt_do_work(struct qla_tgt_cmd *cmd)
  	/*
- 	 * Drop extra session reference from qlt_handle_cmd_for_atio().
+ 	 * Drop extra session reference from qla_tgt_handle_cmd_for_atio*(
  	 */
 -	spin_lock_irqsave(&ha->tgt.sess_lock, flags);
  	ha->tgt.tgt_ops->put_sess(sess);
@@ -286,8 +286,8 @@ index 739a48301429..ee27166d1030 100644
  	return;
  
  out_term:
-@@ -4194,9 +4186,7 @@ out_term:
- 	target_free_tag(sess->se_sess, &cmd->se_cmd);
+@@ -4150,9 +4142,7 @@ static void __qlt_do_work(struct qla_tgt_cmd *cmd)
+ 	percpu_ida_free(&sess->se_sess->sess_tag_pool, cmd->se_cmd.map_tag);
  	spin_unlock_irqrestore(qpair->qp_lock_ptr, flags);
  
 -	spin_lock_irqsave(&ha->tgt.sess_lock, flags);
@@ -296,7 +296,7 @@ index 739a48301429..ee27166d1030 100644
  }
  
  static void qlt_do_work(struct work_struct *work)
-@@ -4405,9 +4395,7 @@ static int qlt_handle_cmd_for_atio(struct scsi_qla_host *vha,
+@@ -4360,9 +4350,7 @@ static int qlt_handle_cmd_for_atio(struct scsi_qla_host *vha,
  	if (!cmd) {
  		ql_dbg(ql_dbg_io, vha, 0x3062,
  		    "qla_target(%d): Allocation of cmd failed\n", vha->vp_idx);
@@ -306,7 +306,7 @@ index 739a48301429..ee27166d1030 100644
  		return -EBUSY;
  	}
  
-@@ -6258,17 +6246,19 @@ static void qlt_abort_work(struct qla_tgt *tgt,
+@@ -6095,17 +6083,19 @@ static void qlt_abort_work(struct qla_tgt *tgt,
  	}
  
  	rc = __qlt_24xx_handle_abts(vha, &prm->abts, sess);
@@ -328,7 +328,7 @@ index 739a48301429..ee27166d1030 100644
  
  out_term:
  	spin_lock_irqsave(&ha->hardware_lock, flags);
-@@ -6326,9 +6316,10 @@ static void qlt_tmr_work(struct qla_tgt *tgt,
+@@ -6165,9 +6155,10 @@ static void qlt_tmr_work(struct qla_tgt *tgt,
  	    scsilun_to_int((struct scsi_lun *)&a->u.isp24.fcp_cmnd.lun);
  
  	rc = qlt_issue_task_mgmt(sess, unpacked_lun, fn, iocb, 0);
@@ -341,10 +341,10 @@ index 739a48301429..ee27166d1030 100644
  		goto out_term;
  	return;
 diff --git a/drivers/scsi/qla2xxx/tcm_qla2xxx.c b/drivers/scsi/qla2xxx/tcm_qla2xxx.c
-index ffcfca1e94b4..3e96252eb088 100644
+index 436d74585604..f1ec3057cf5b 100644
 --- a/drivers/scsi/qla2xxx/tcm_qla2xxx.c
 +++ b/drivers/scsi/qla2xxx/tcm_qla2xxx.c
-@@ -340,7 +340,6 @@ static void tcm_qla2xxx_put_sess(struct fc_port *sess)
+@@ -350,7 +350,6 @@ static void tcm_qla2xxx_put_sess(struct fc_port *sess)
  	if (!sess)
  		return;
  
@@ -352,7 +352,7 @@ index ffcfca1e94b4..3e96252eb088 100644
  	kref_put(&sess->sess_kref, tcm_qla2xxx_release_session);
  }
  
-@@ -798,7 +797,6 @@ static void tcm_qla2xxx_clear_nacl_from_fcport_map(struct fc_port *sess)
+@@ -832,7 +831,6 @@ static void tcm_qla2xxx_clear_nacl_from_fcport_map(struct fc_port *sess)
  
  static void tcm_qla2xxx_shutdown_sess(struct fc_port *sess)
  {
