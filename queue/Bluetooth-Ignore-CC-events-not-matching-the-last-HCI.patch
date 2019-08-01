@@ -1,4 +1,4 @@
-From f80c5dad7b6467b884c445ffea45985793b4b2d0 Mon Sep 17 00:00:00 2001
+From 4db84a4886d5a57df99e417f7ad51e92635678e6 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Jo=C3=A3o=20Paulo=20Rechi=20Vita?= <jprvita@gmail.com>
 Date: Thu, 2 May 2019 10:01:52 +0800
 Subject: [PATCH] Bluetooth: Ignore CC events not matching the last HCI command
@@ -90,22 +90,22 @@ Signed-off-by: João Paulo Rechi Vita <jprvita@endlessm.com>
 Signed-off-by: Marcel Holtmann <marcel@holtmann.org>
 
 diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
-index fbba43e9bef5..9a5330eed794 100644
+index 1668211297a9..d433e06989d5 100644
 --- a/include/net/bluetooth/hci.h
 +++ b/include/net/bluetooth/hci.h
-@@ -282,6 +282,7 @@ enum {
+@@ -260,6 +260,7 @@ enum {
+ 	HCI_VENDOR_DIAG,
  	HCI_FORCE_BREDR_SMP,
  	HCI_FORCE_STATIC_ADDR,
- 	HCI_LL_RPA_RESOLUTION,
 +	HCI_CMD_PENDING,
  
  	__HCI_NUM_FLAGS,
  };
 diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 3d9175f130b3..b81bf53c5ac4 100644
+index 0712aa91c32f..719a1202004a 100644
 --- a/net/bluetooth/hci_core.c
 +++ b/net/bluetooth/hci_core.c
-@@ -4381,6 +4381,9 @@ void hci_req_cmd_complete(struct hci_dev *hdev, u16 opcode, u8 status,
+@@ -4184,6 +4184,9 @@ void hci_req_cmd_complete(struct hci_dev *hdev, u16 opcode, u8 status,
  		return;
  	}
  
@@ -115,7 +115,7 @@ index 3d9175f130b3..b81bf53c5ac4 100644
  	/* If the command succeeded and there's still more commands in
  	 * this request the request is not yet complete.
  	 */
-@@ -4491,6 +4494,8 @@ static void hci_cmd_work(struct work_struct *work)
+@@ -4294,6 +4297,8 @@ static void hci_cmd_work(struct work_struct *work)
  
  		hdev->sent_cmd = skb_clone(skb, GFP_KERNEL);
  		if (hdev->sent_cmd) {
@@ -125,10 +125,10 @@ index 3d9175f130b3..b81bf53c5ac4 100644
  			hci_send_frame(hdev, skb);
  			if (test_bit(HCI_RESET, &hdev->flags))
 diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 66b631ab0d35..9e4fcf406d9c 100644
+index 844f54eea98d..77c6f8a14750 100644
 --- a/net/bluetooth/hci_event.c
 +++ b/net/bluetooth/hci_event.c
-@@ -3404,6 +3404,12 @@ static void hci_cmd_complete_evt(struct hci_dev *hdev, struct sk_buff *skb,
+@@ -3053,6 +3053,12 @@ static void hci_cmd_complete_evt(struct hci_dev *hdev, struct sk_buff *skb,
  	hci_req_cmd_complete(hdev, *opcode, *status, req_complete,
  			     req_complete_skb);
  
@@ -141,7 +141,7 @@ index 66b631ab0d35..9e4fcf406d9c 100644
  	if (atomic_read(&hdev->cmd_cnt) && !skb_queue_empty(&hdev->cmd_q))
  		queue_work(hdev->workqueue, &hdev->cmd_work);
  }
-@@ -3511,6 +3517,12 @@ static void hci_cmd_status_evt(struct hci_dev *hdev, struct sk_buff *skb,
+@@ -3156,6 +3162,12 @@ static void hci_cmd_status_evt(struct hci_dev *hdev, struct sk_buff *skb,
  		hci_req_cmd_complete(hdev, *opcode, ev->status, req_complete,
  				     req_complete_skb);
  
@@ -155,7 +155,7 @@ index 66b631ab0d35..9e4fcf406d9c 100644
  		queue_work(hdev->workqueue, &hdev->cmd_work);
  }
 diff --git a/net/bluetooth/hci_request.c b/net/bluetooth/hci_request.c
-index ca73d36cc149..e9a95ed65491 100644
+index e44d34734834..790be5149b03 100644
 --- a/net/bluetooth/hci_request.c
 +++ b/net/bluetooth/hci_request.c
 @@ -46,6 +46,11 @@ void hci_req_purge(struct hci_request *req)
@@ -171,7 +171,7 @@ index ca73d36cc149..e9a95ed65491 100644
  		   hci_req_complete_skb_t complete_skb)
  {
 diff --git a/net/bluetooth/hci_request.h b/net/bluetooth/hci_request.h
-index 692cc8b13368..55b2050cc9ff 100644
+index 702beb140d9f..1d4363c6f540 100644
 --- a/net/bluetooth/hci_request.h
 +++ b/net/bluetooth/hci_request.h
 @@ -37,6 +37,7 @@ struct hci_request {
