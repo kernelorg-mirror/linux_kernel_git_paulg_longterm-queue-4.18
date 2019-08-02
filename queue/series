@@ -205,3 +205,11 @@ tcp-tcp_fragment-should-apply-sane-memory-limits.patch
 tcp-add-tcp_min_snd_mss-sysctl.patch
 tcp-enforce-tcp_min_snd_mss-in-tcp_mtu_probing.patch
 tcp-refine-memory-limit-test-in-tcp_fragment.patch
+bcache-make-is_discard_enabled-static.patch
+bcache-remove-redundant-LIST_HEAD-journal-from-run_c.patch
+bpf-fix-bpf_jit_limit-knob-for-PAGE_SIZE-64K.patch
+fuse-fallocate-fix-return-with-locked-inode.patch
+intel_th-msu-Fix-single-mode-with-disabled-IOMMU.patch
+media-stm32-dcmi-fix-irq-0-case.patch
+modules-fix-BUG-when-load-module-with-rodata-n.patch
+NFS-Cleanup-if-nfs_match_client-is-interrupted.patch
