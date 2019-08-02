@@ -1,4 +1,4 @@
-From 7ac1e464c4d473b517bb784f30d40da1f842482e Mon Sep 17 00:00:00 2001
+From 315dd07c94f5ba5cebc05cbb2dd66eddc7a44e06 Mon Sep 17 00:00:00 2001
 From: Qu Wenruo <wqu@suse.com>
 Date: Tue, 26 Feb 2019 16:33:56 +0800
 Subject: [PATCH] btrfs: Don't panic when we can't find a root key
@@ -19,12 +19,12 @@ Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 
 diff --git a/fs/btrfs/root-tree.c b/fs/btrfs/root-tree.c
-index 893d12fbfda0..1b9a5d0de139 100644
+index 787e2bcd96c8..481c4a08a98b 100644
 --- a/fs/btrfs/root-tree.c
 +++ b/fs/btrfs/root-tree.c
-@@ -137,11 +137,14 @@ int btrfs_update_root(struct btrfs_trans_handle *trans, struct btrfs_root
+@@ -135,11 +135,14 @@ int btrfs_update_root(struct btrfs_trans_handle *trans, struct btrfs_root
+ 	if (ret < 0)
  		goto out;
- 	}
  
 -	if (ret != 0) {
 -		btrfs_print_leaf(path->nodes[0]);
