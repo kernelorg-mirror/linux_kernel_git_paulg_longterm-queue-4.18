@@ -168,6 +168,7 @@ scsi-qla2xxx-Fix-a-qla24xx_enable_msix-error-path.patch
 scsi-qla2xxx-Fix-abort-handling-in-tcm_qla2xxx_write.patch
 scsi-qla2xxx-Avoid-that-lockdep-complains-about-unsa.patch
 scsi-qla2xxx-Fix-hardirq-unsafe-locking.patch
+x86-alternatives-jumplabel-Use-text_poke_early-befor.patch
 x86-modules-Avoid-breaking-W-X-while-loading-modules.patch
 Btrfs-fix-data-bytes_may_use-underflow-with-fallocat.patch
 btrfs-fix-panic-during-relocation-after-ENOSPC-befor.patch
