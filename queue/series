@@ -21,7 +21,6 @@ parisc-Rename-LEVEL-to-PA_ASM_LEVEL-to-avoid-name-cl.patch
 stm-class-Fix-channel-free-in-stm-output-free-path.patch
 stm-class-Fix-channel-bitmap-on-32-bit-systems.patch
 brd-re-enable-__GFP_HIGHMEM-in-brd_insert_page.patch
-proc-prevent-changes-to-overridden-credentials.patch
 md-add-mddev-pers-to-avoid-potential-NULL-pointer-de.patch
 dcache-sort-the-freeing-without-RCU-delay-mess-for-g.patch
 intel_th-msu-Fix-single-mode-with-IOMMU.patch
