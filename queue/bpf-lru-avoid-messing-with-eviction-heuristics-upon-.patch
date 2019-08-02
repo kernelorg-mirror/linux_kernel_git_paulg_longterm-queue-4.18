@@ -1,4 +1,4 @@
-From 50b045a8c0ccf44f76640ac3eea8d80ca53979a3 Mon Sep 17 00:00:00 2001
+From 9b7c527e3e564e6384032e6815ad383bad154620 Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Tue, 14 May 2019 01:18:56 +0200
 Subject: [PATCH] bpf, lru: avoid messing with eviction heuristics upon syscall
@@ -34,12 +34,13 @@ Fixes: 8f8449384ec3 ("bpf: Add BPF_MAP_TYPE_LRU_PERCPU_HASH")
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Martin KaFai Lau <kafai@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
-index 192d32e77db3..0f2708fde5f7 100644
+index 7135a7da8155..792b4d23e167 100644
 --- a/kernel/bpf/hashtab.c
 +++ b/kernel/bpf/hashtab.c
-@@ -527,18 +527,30 @@ static u32 htab_map_gen_lookup(struct bpf_map *map, struct bpf_insn *insn_buf)
+@@ -513,18 +513,30 @@ static u32 htab_map_gen_lookup(struct bpf_map *map, struct bpf_insn *insn_buf)
  	return insn - insn_buf;
  }
  
@@ -72,7 +73,7 @@ index 192d32e77db3..0f2708fde5f7 100644
  static u32 htab_lru_map_gen_lookup(struct bpf_map *map,
  				   struct bpf_insn *insn_buf)
  {
-@@ -1250,6 +1262,7 @@ const struct bpf_map_ops htab_lru_map_ops = {
+@@ -1179,6 +1191,7 @@ const struct bpf_map_ops htab_lru_map_ops = {
  	.map_free = htab_map_free,
  	.map_get_next_key = htab_map_get_next_key,
  	.map_lookup_elem = htab_lru_map_lookup_elem,
@@ -80,7 +81,7 @@ index 192d32e77db3..0f2708fde5f7 100644
  	.map_update_elem = htab_lru_map_update_elem,
  	.map_delete_elem = htab_lru_map_delete_elem,
  	.map_gen_lookup = htab_lru_map_gen_lookup,
-@@ -1281,7 +1294,6 @@ static void *htab_lru_percpu_map_lookup_elem(struct bpf_map *map, void *key)
+@@ -1209,7 +1222,6 @@ static void *htab_lru_percpu_map_lookup_elem(struct bpf_map *map, void *key)
  
  int bpf_percpu_hash_copy(struct bpf_map *map, void *key, void *value)
  {
@@ -88,7 +89,7 @@ index 192d32e77db3..0f2708fde5f7 100644
  	struct htab_elem *l;
  	void __percpu *pptr;
  	int ret = -ENOENT;
-@@ -1297,8 +1309,9 @@ int bpf_percpu_hash_copy(struct bpf_map *map, void *key, void *value)
+@@ -1225,8 +1237,9 @@ int bpf_percpu_hash_copy(struct bpf_map *map, void *key, void *value)
  	l = __htab_map_lookup_elem(map, key);
  	if (!l)
  		goto out;

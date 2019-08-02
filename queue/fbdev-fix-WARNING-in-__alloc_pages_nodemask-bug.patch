@@ -1,4 +1,4 @@
-From 8c40292be9169a9cbe19aadd1a6fc60cbd1af82f Mon Sep 17 00:00:00 2001
+From 0a8d77f7f627d1d7ec3b60e98a03f97216c52cda Mon Sep 17 00:00:00 2001
 From: Jiufei Xue <jiufei.xue@linux.alibaba.com>
 Date: Thu, 11 Apr 2019 19:25:12 +0200
 Subject: [PATCH] fbdev: fix WARNING in __alloc_pages_nodemask bug
@@ -30,6 +30,7 @@ userspace ioctl. Add flag __NOWARN to silence this warning.
 
 Signed-off-by: Jiufei Xue <jiufei.xue@linux.alibaba.com>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/core/fbcmap.c b/drivers/video/fbdev/core/fbcmap.c
 index 68a113594808..2811c4afde01 100644

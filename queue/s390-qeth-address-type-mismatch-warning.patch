@@ -1,4 +1,4 @@
-From 46b83629dede262315aa82179d105581f11763b6 Mon Sep 17 00:00:00 2001
+From 2807673e8c06a46908989375a02f4a1c46158dd3 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Thu, 25 Apr 2019 18:25:54 +0200
 Subject: [PATCH] s390: qeth: address type mismatch warning
@@ -24,12 +24,13 @@ Reviewed-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Julian Wiedmann <jwi@linux.ibm.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/net/qeth_core.h b/drivers/s390/net/qeth_core.h
-index fbaf434e2e34..86cae5e8e2c2 100644
+index 6af09e9b918f..386bebf3d2fb 100644
 --- a/drivers/s390/net/qeth_core.h
 +++ b/drivers/s390/net/qeth_core.h
-@@ -165,6 +165,12 @@ struct qeth_vnicc_info {
+@@ -201,6 +201,12 @@ struct qeth_vnicc_info {
  	bool rx_bcast_enabled;
  };
  
@@ -42,7 +43,7 @@ index fbaf434e2e34..86cae5e8e2c2 100644
  static inline int qeth_is_ipa_supported(struct qeth_ipa_info *ipa,
  		enum qeth_ipa_funcs func)
  {
-@@ -178,9 +184,7 @@ static inline int qeth_is_ipa_enabled(struct qeth_ipa_info *ipa,
+@@ -214,9 +220,7 @@ static inline int qeth_is_ipa_enabled(struct qeth_ipa_info *ipa,
  }
  
  #define qeth_adp_supported(c, f) \

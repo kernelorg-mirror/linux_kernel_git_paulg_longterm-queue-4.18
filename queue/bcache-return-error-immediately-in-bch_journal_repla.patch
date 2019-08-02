@@ -1,4 +1,4 @@
-From 68d10e6979a3b59e3cd2e90bfcafed79c4cf180a Mon Sep 17 00:00:00 2001
+From 316c139e867552abf067f1962002d1b270c8e49d Mon Sep 17 00:00:00 2001
 From: Coly Li <colyli@suse.de>
 Date: Thu, 25 Apr 2019 00:48:36 +0800
 Subject: [PATCH] bcache: return error immediately in bch_journal_replay()
@@ -22,12 +22,13 @@ can detect such failure and handle it in synchrnozied way.
 Signed-off-by: Coly Li <colyli@suse.de>
 Reviewed-by: Hannes Reinecke <hare@suse.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/journal.c b/drivers/md/bcache/journal.c
-index 5180bed911ef..828ab474696a 100644
+index 2504fdb81b93..ab5c9d7cb5a8 100644
 --- a/drivers/md/bcache/journal.c
 +++ b/drivers/md/bcache/journal.c
-@@ -331,9 +331,12 @@ int bch_journal_replay(struct cache_set *s, struct list_head *list)
+@@ -328,9 +328,12 @@ int bch_journal_replay(struct cache_set *s, struct list_head *list)
  	list_for_each_entry(i, list, list) {
  		BUG_ON(i->pin && atomic_read(i->pin) != 1);
  

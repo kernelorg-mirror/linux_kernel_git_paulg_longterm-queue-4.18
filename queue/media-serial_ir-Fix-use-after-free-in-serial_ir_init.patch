@@ -1,4 +1,4 @@
-From 56cd26b618855c9af48c8301aa6754ced8dd0beb Mon Sep 17 00:00:00 2001
+From 4aa521b2a94991c9075d3cb71d420a8b6e13c764 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Tue, 5 Mar 2019 00:40:26 -0500
 Subject: [PATCH] media: serial_ir: Fix use-after-free in serial_ir_init_module
@@ -105,9 +105,10 @@ Reported-by: Hulk Robot <hulkci@huawei.com>
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Signed-off-by: Sean Young <sean@mess.org>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/rc/serial_ir.c b/drivers/media/rc/serial_ir.c
-index ffe2c672d105..3998ba29beb6 100644
+index 8bf5637b3a69..e613c0175591 100644
 --- a/drivers/media/rc/serial_ir.c
 +++ b/drivers/media/rc/serial_ir.c
 @@ -773,8 +773,6 @@ static void serial_ir_exit(void)

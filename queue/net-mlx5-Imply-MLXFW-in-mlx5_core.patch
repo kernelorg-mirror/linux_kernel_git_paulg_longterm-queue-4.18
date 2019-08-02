@@ -1,4 +1,4 @@
-From 694ae1b2832d5e5d9a7fd7d3df4525e78846b337 Mon Sep 17 00:00:00 2001
+From 2e9f8215954dfb9740c22bb25c32430afdace833 Mon Sep 17 00:00:00 2001
 From: Saeed Mahameed <saeedm@mellanox.com>
 Date: Tue, 7 May 2019 13:15:20 -0700
 Subject: [PATCH] net/mlx5: Imply MLXFW in mlx5_core
@@ -13,6 +13,7 @@ imply it in mlx5_core to make it always reachable if it was enabled.
 
 Fixes: 3ffaabecd1a1 ("net/mlx5e: Support the flash device ethtool callback")
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/Kconfig b/drivers/net/ethernet/mellanox/mlx5/core/Kconfig
 index 2545296a0c08..2da133830b43 100644

@@ -1,4 +1,4 @@
-From 315dd07c94f5ba5cebc05cbb2dd66eddc7a44e06 Mon Sep 17 00:00:00 2001
+From b6ed96262a5d755158e2de4390afb5d8dbc11092 Mon Sep 17 00:00:00 2001
 From: Qu Wenruo <wqu@suse.com>
 Date: Tue, 26 Feb 2019 16:33:56 +0800
 Subject: [PATCH] btrfs: Don't panic when we can't find a root key
@@ -17,6 +17,7 @@ Reviewed-by: Johannes Thumshirn <jthumshirn@suse.de>
 Signed-off-by: Qu Wenruo <wqu@suse.com>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/root-tree.c b/fs/btrfs/root-tree.c
 index 787e2bcd96c8..481c4a08a98b 100644

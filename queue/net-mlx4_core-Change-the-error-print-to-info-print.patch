@@ -1,4 +1,4 @@
-From 00f9fec48157f3734e52130a119846e67a12314b Mon Sep 17 00:00:00 2001
+From bfe911724050e947a0bc118a5a52bffd79eb3717 Mon Sep 17 00:00:00 2001
 From: Yunjian Wang <wangyunjian@huawei.com>
 Date: Tue, 14 May 2019 19:03:19 +0800
 Subject: [PATCH] net/mlx4_core: Change the error print to info print
@@ -12,12 +12,13 @@ Fixes: 592e49dda812 ('net/mlx4: Implement promiscuous mode with device managed f
 Signed-off-by: Yunjian Wang <wangyunjian@huawei.com>
 Reviewed-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/mcg.c b/drivers/net/ethernet/mellanox/mlx4/mcg.c
-index ffed2d4c9403..9c481823b3e8 100644
+index 4c5306dbcf11..71fdd23147ea 100644
 --- a/drivers/net/ethernet/mellanox/mlx4/mcg.c
 +++ b/drivers/net/ethernet/mellanox/mlx4/mcg.c
-@@ -1492,7 +1492,7 @@ int mlx4_flow_steer_promisc_add(struct mlx4_dev *dev, u8 port,
+@@ -1490,7 +1490,7 @@ int mlx4_flow_steer_promisc_add(struct mlx4_dev *dev, u8 port,
  	rule.port = port;
  	rule.qpn = qpn;
  	INIT_LIST_HEAD(&rule.list);

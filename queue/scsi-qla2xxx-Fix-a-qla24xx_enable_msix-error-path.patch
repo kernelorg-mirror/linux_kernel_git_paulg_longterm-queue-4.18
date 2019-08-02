@@ -1,4 +1,4 @@
-From 24afabdbd0b3553963a2bbf465895492b14d1107 Mon Sep 17 00:00:00 2001
+From 77e71dcdd45ce91490734a91031f64a0baff59db Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bvanassche@acm.org>
 Date: Wed, 17 Apr 2019 14:44:24 -0700
 Subject: [PATCH] scsi: qla2xxx: Fix a qla24xx_enable_msix() error path
@@ -13,12 +13,13 @@ Cc: Giridhar Malavali <gmalavali@marvell.com>
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 Acked-by: Himanshu Madhani <hmadhani@marvell.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qla2xxx/qla_isr.c b/drivers/scsi/qla2xxx/qla_isr.c
-index 489c8d0cfc1d..78aec50abe0f 100644
+index 7756106d4555..0418e86d47a7 100644
 --- a/drivers/scsi/qla2xxx/qla_isr.c
 +++ b/drivers/scsi/qla2xxx/qla_isr.c
-@@ -3499,7 +3499,7 @@ qla24xx_enable_msix(struct qla_hw_data *ha, struct rsp_que *rsp)
+@@ -3448,7 +3448,7 @@ qla24xx_enable_msix(struct qla_hw_data *ha, struct rsp_que *rsp)
  		ql_log(ql_log_fatal, vha, 0x00c8,
  		    "Failed to allocate memory for ha->msix_entries.\n");
  		ret = -ENOMEM;
@@ -27,7 +28,7 @@ index 489c8d0cfc1d..78aec50abe0f 100644
  	}
  	ha->flags.msix_enabled = 1;
  
-@@ -3582,6 +3582,10 @@ msix_register_fail:
+@@ -3531,6 +3531,10 @@ qla24xx_enable_msix(struct qla_hw_data *ha, struct rsp_que *rsp)
  
  msix_out:
  	return ret;

@@ -1,4 +1,4 @@
-From f030e419501cb95e961e9ed35c493b5d46a04eca Mon Sep 17 00:00:00 2001
+From e5e7c070e931efee7ecdc14614ff6324b2202b94 Mon Sep 17 00:00:00 2001
 From: Sameer Pujar <spujar@nvidia.com>
 Date: Thu, 2 May 2019 18:25:16 +0530
 Subject: [PATCH] dmaengine: tegra210-dma: free dma controller in remove()
@@ -65,12 +65,13 @@ Fixes: f46b195799b5 ("dmaengine: tegra-adma: Add support for Tegra210 ADMA")
 Signed-off-by: Sameer Pujar <spujar@nvidia.com>
 Reviewed-by: Jon Hunter <jonathanh@nvidia.com>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/tegra210-adma.c b/drivers/dma/tegra210-adma.c
-index f26c458d584e..953669d35479 100644
+index b26256f23d67..08b10274284a 100644
 --- a/drivers/dma/tegra210-adma.c
 +++ b/drivers/dma/tegra210-adma.c
-@@ -888,6 +888,7 @@ static int tegra_adma_remove(struct platform_device *pdev)
+@@ -786,6 +786,7 @@ static int tegra_adma_remove(struct platform_device *pdev)
  	struct tegra_adma *tdma = platform_get_drvdata(pdev);
  	int i;
  

@@ -1,4 +1,4 @@
-From a25d8c327bb41742dbd59f8c545f59f3b9c39983 Mon Sep 17 00:00:00 2001
+From b050f06b5b72f6d7d50dff55539dcfb063cf7351 Mon Sep 17 00:00:00 2001
 From: Song Liu <songliubraving@fb.com>
 Date: Tue, 16 Apr 2019 09:34:21 -0700
 Subject: [PATCH] Revert "Don't jump to compute_result state from check_result
@@ -12,12 +12,13 @@ Cc: Dan Williams <dan.j.williams@intel.com>
 Cc: Nigel Croxon <ncroxon@redhat.com>
 Cc: Xiao Ni <xni@redhat.com>
 Signed-off-by: Song Liu <songliubraving@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 2b0a715e70c9..b5742d07662d 100644
+index b57de5536f60..4bb2fc1a0f25 100644
 --- a/drivers/md/raid5.c
 +++ b/drivers/md/raid5.c
-@@ -4227,15 +4227,26 @@ static void handle_parity_checks6(struct r5conf *conf, struct stripe_head *sh,
+@@ -4223,15 +4223,26 @@ static void handle_parity_checks6(struct r5conf *conf, struct stripe_head *sh,
  	case check_state_check_result:
  		sh->check_state = check_state_idle;
  

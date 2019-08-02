@@ -1,4 +1,4 @@
-From f848bfd8e167210a29374e8a678892bed591684f Mon Sep 17 00:00:00 2001
+From 971fa336710366e4bc095a6a56eb8e47ca9697e0 Mon Sep 17 00:00:00 2001
 From: Manish Rangankar <mrangankar@marvell.com>
 Date: Fri, 26 Apr 2019 03:55:45 -0700
 Subject: [PATCH] scsi: qedi: Abort ep termination if offload not scheduled
@@ -50,12 +50,13 @@ kernel: entry_SYSCALL_64_after_hwframe+0x44/0xa9
 
 Signed-off-by: Manish Rangankar <mrangankar@marvell.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qedi/qedi_iscsi.c b/drivers/scsi/qedi/qedi_iscsi.c
-index e4391ee2c27a..e27c7a4ef7fe 100644
+index d4821b9dea45..4130b9117055 100644
 --- a/drivers/scsi/qedi/qedi_iscsi.c
 +++ b/drivers/scsi/qedi/qedi_iscsi.c
-@@ -1000,6 +1000,9 @@ static void qedi_ep_disconnect(struct iscsi_endpoint *ep)
+@@ -1001,6 +1001,9 @@ static void qedi_ep_disconnect(struct iscsi_endpoint *ep)
  	qedi_ep = ep->dd_data;
  	qedi = qedi_ep->qedi;
  

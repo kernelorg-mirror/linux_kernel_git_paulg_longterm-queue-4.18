@@ -1,4 +1,4 @@
-From babc250e278eac7b0e671bdaedf833759b43bb78 Mon Sep 17 00:00:00 2001
+From d84fe97a93dba6a9df4025d02af139684f85a17b Mon Sep 17 00:00:00 2001
 From: Mikulas Patocka <mpatocka@redhat.com>
 Date: Mon, 1 Apr 2019 17:46:57 +0200
 Subject: [PATCH] udlfb: introduce a rendering mutex
@@ -19,12 +19,13 @@ Cc: Ladislav Michl <ladis@linux-mips.org>
 Cc: <stable@vger.kernel.org>
 [b.zolnierkie: replace "dlfb:" with "uldfb:" in the patch summary]
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/udlfb.c b/drivers/video/fbdev/udlfb.c
-index ce30fa710244..5a0d6fb02bbc 100644
+index 89879468b71a..8cd330195143 100644
 --- a/drivers/video/fbdev/udlfb.c
 +++ b/drivers/video/fbdev/udlfb.c
-@@ -596,7 +596,7 @@ static int dlfb_render_hline(struct dlfb_data *dlfb, struct urb **urb_ptr,
+@@ -574,7 +574,7 @@ static int dlfb_render_hline(struct dlfb_data *dlfb, struct urb **urb_ptr,
  
  static int dlfb_handle_damage(struct dlfb_data *dlfb, int x, int y, int width, int height)
  {
@@ -33,7 +34,7 @@ index ce30fa710244..5a0d6fb02bbc 100644
  	char *cmd;
  	cycles_t start_cycles, end_cycles;
  	int bytes_sent = 0;
-@@ -606,21 +606,29 @@ static int dlfb_handle_damage(struct dlfb_data *dlfb, int x, int y, int width, i
+@@ -584,21 +584,29 @@ static int dlfb_handle_damage(struct dlfb_data *dlfb, int x, int y, int width, i
  
  	start_cycles = get_cycles();
  
@@ -69,7 +70,7 @@ index ce30fa710244..5a0d6fb02bbc 100644
  	cmd = urb->transfer_buffer;
  
  	for (i = y; i < y + height ; i++) {
-@@ -654,7 +662,11 @@ error:
+@@ -632,7 +640,11 @@ static int dlfb_handle_damage(struct dlfb_data *dlfb, int x, int y, int width, i
  		    >> 10)), /* Kcycles */
  		   &dlfb->cpu_kcycles_used);
  
@@ -82,7 +83,7 @@ index ce30fa710244..5a0d6fb02bbc 100644
  }
  
  static void dlfb_init_damage(struct dlfb_data *dlfb)
-@@ -782,17 +794,19 @@ static void dlfb_dpy_deferred_io(struct fb_info *info,
+@@ -760,17 +772,19 @@ static void dlfb_dpy_deferred_io(struct fb_info *info,
  	int bytes_identical = 0;
  	int bytes_rendered = 0;
  
@@ -105,7 +106,7 @@ index ce30fa710244..5a0d6fb02bbc 100644
  
  	cmd = urb->transfer_buffer;
  
-@@ -825,6 +839,8 @@ error:
+@@ -803,6 +817,8 @@ static void dlfb_dpy_deferred_io(struct fb_info *info,
  	atomic_add(((unsigned int) ((end_cycles - start_cycles)
  		    >> 10)), /* Kcycles */
  		   &dlfb->cpu_kcycles_used);
@@ -114,7 +115,7 @@ index ce30fa710244..5a0d6fb02bbc 100644
  }
  
  static int dlfb_get_edid(struct dlfb_data *dlfb, char *edid, int len)
-@@ -986,6 +1002,8 @@ static void dlfb_ops_destroy(struct fb_info *info)
+@@ -964,6 +980,8 @@ static void dlfb_ops_destroy(struct fb_info *info)
  
  	cancel_work_sync(&dlfb->damage_work);
  
@@ -123,7 +124,7 @@ index ce30fa710244..5a0d6fb02bbc 100644
  	if (info->cmap.len != 0)
  		fb_dealloc_cmap(&info->cmap);
  	if (info->monspecs.modedb)
-@@ -1682,6 +1700,7 @@ static int dlfb_usb_probe(struct usb_interface *intf,
+@@ -1645,6 +1663,7 @@ static int dlfb_usb_probe(struct usb_interface *intf,
  	dlfb->ops = dlfb_ops;
  	info->fbops = &dlfb->ops;
  
@@ -132,7 +133,7 @@ index ce30fa710244..5a0d6fb02bbc 100644
  	spin_lock_init(&dlfb->damage_lock);
  	INIT_WORK(&dlfb->damage_work, dlfb_damage_work);
 diff --git a/include/video/udlfb.h b/include/video/udlfb.h
-index a3724f1fca1c..58fb5732831a 100644
+index cd82e087116c..74e2f17c2f23 100644
 --- a/include/video/udlfb.h
 +++ b/include/video/udlfb.h
 @@ -48,6 +48,7 @@ struct dlfb_data {

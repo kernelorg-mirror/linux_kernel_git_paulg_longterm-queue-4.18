@@ -1,4 +1,4 @@
-From 631207314d88e9091be02fbdd1fdadb1ae2ed79a Mon Sep 17 00:00:00 2001
+From a879d6aa5299cabc3eaeaf03815dc9efbab2f61c Mon Sep 17 00:00:00 2001
 From: Tang Junhui <tang.junhui.linux@gmail.com>
 Date: Thu, 25 Apr 2019 00:48:41 +0800
 Subject: [PATCH] bcache: fix failure in journal relplay
@@ -35,12 +35,13 @@ Signed-off-by: Tang Junhui <tang.junhui.linux@gmail.com>
 Tested-by: Dennis Schridde <devurandom@gmx.net>
 Signed-off-by: Coly Li <colyli@suse.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/journal.c b/drivers/md/bcache/journal.c
-index 828ab474696a..f9afb164b887 100644
+index ab5c9d7cb5a8..08d8319f6430 100644
 --- a/drivers/md/bcache/journal.c
 +++ b/drivers/md/bcache/journal.c
-@@ -318,6 +318,18 @@ void bch_journal_mark(struct cache_set *c, struct list_head *list)
+@@ -315,6 +315,18 @@ void bch_journal_mark(struct cache_set *c, struct list_head *list)
  	}
  }
  
@@ -59,7 +60,7 @@ index 828ab474696a..f9afb164b887 100644
  int bch_journal_replay(struct cache_set *s, struct list_head *list)
  {
  	int ret = 0, keys = 0, entries = 0;
-@@ -332,10 +344,15 @@ int bch_journal_replay(struct cache_set *s, struct list_head *list)
+@@ -329,10 +341,15 @@ int bch_journal_replay(struct cache_set *s, struct list_head *list)
  		BUG_ON(i->pin && atomic_read(i->pin) != 1);
  
  		if (n != i->j.seq) {

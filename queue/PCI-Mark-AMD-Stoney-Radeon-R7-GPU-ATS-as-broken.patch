@@ -1,4 +1,4 @@
-From d28ca864c493637f3c957f4ed9348a94fca6de60 Mon Sep 17 00:00:00 2001
+From fe5bb50330b04d305740adaf0bec8c56348c32d7 Mon Sep 17 00:00:00 2001
 From: Nikolai Kostrigin <nickel@altlinux.org>
 Date: Mon, 8 Apr 2019 13:37:25 +0300
 Subject: [PATCH] PCI: Mark AMD Stoney Radeon R7 GPU ATS as broken
@@ -24,12 +24,13 @@ Signed-off-by: Nikolai Kostrigin <nickel@altlinux.org>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Acked-by: Joerg Roedel <jroedel@suse.de>
 CC: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index a59ad09ce911..68bee35fcafa 100644
+index d3317c994511..cb93c1ca255d 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -4903,6 +4903,7 @@ static void quirk_no_ats(struct pci_dev *pdev)
+@@ -4706,6 +4706,7 @@ static void quirk_no_ats(struct pci_dev *pdev)
  
  /* AMD Stoney platform GPU */
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_ATI, 0x98e4, quirk_no_ats);

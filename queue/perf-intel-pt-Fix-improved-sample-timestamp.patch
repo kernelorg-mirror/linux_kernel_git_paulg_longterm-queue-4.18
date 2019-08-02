@@ -1,4 +1,4 @@
-From 61b6e08dc8e3ea80b7485c9b3f875ddd45c8466b Mon Sep 17 00:00:00 2001
+From 08bcd0ca40fa95e6ede1b0cc032d887df74030d2 Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Fri, 10 May 2019 15:41:42 +0300
 Subject: [PATCH] perf intel-pt: Fix improved sample timestamp
@@ -35,9 +35,10 @@ Cc: stable@vger.kernel.org # v4.4+
 Fixes: 3f04d98e972b5 ("perf intel-pt: Improve sample timestamp")
 Link: http://lkml.kernel.org/r/20190510124143.27054-3-adrian.hunter@intel.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c b/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c
-index 26dbf11e071a..9cbd587489bf 100644
+index 76f75b9aa26b..8b987416fe6d 100644
 --- a/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c
 +++ b/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c
 @@ -58,6 +58,7 @@ enum intel_pt_pkt_state {
@@ -59,7 +60,7 @@ index 26dbf11e071a..9cbd587489bf 100644
  	case INTEL_PT_STATE_TIP:
  	case INTEL_PT_STATE_TIP_PGD:
  	case INTEL_PT_STATE_FUP:
-@@ -1261,7 +1263,9 @@ static int intel_pt_walk_tnt(struct intel_pt_decoder *decoder)
+@@ -1256,7 +1258,9 @@ static int intel_pt_walk_tnt(struct intel_pt_decoder *decoder)
  				return -ENOENT;
  			}
  			decoder->tnt.count -= 1;
@@ -70,7 +71,7 @@ index 26dbf11e071a..9cbd587489bf 100644
  				decoder->pkt_state = INTEL_PT_STATE_IN_SYNC;
  			decoder->tnt.payload <<= 1;
  			decoder->state.from_ip = decoder->ip;
-@@ -1292,7 +1296,9 @@ static int intel_pt_walk_tnt(struct intel_pt_decoder *decoder)
+@@ -1287,7 +1291,9 @@ static int intel_pt_walk_tnt(struct intel_pt_decoder *decoder)
  
  		if (intel_pt_insn.branch == INTEL_PT_BR_CONDITIONAL) {
  			decoder->tnt.count -= 1;
@@ -81,7 +82,7 @@ index 26dbf11e071a..9cbd587489bf 100644
  				decoder->pkt_state = INTEL_PT_STATE_IN_SYNC;
  			if (decoder->tnt.payload & BIT63) {
  				decoder->tnt.payload <<= 1;
-@@ -2372,6 +2378,7 @@ const struct intel_pt_state *intel_pt_decode(struct intel_pt_decoder *decoder)
+@@ -2356,6 +2362,7 @@ const struct intel_pt_state *intel_pt_decode(struct intel_pt_decoder *decoder)
  			err = intel_pt_walk_trace(decoder);
  			break;
  		case INTEL_PT_STATE_TNT:

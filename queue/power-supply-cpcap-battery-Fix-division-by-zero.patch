@@ -1,4 +1,4 @@
-From dbe7208c6c4aec083571f2ec742870a0d0edbea3 Mon Sep 17 00:00:00 2001
+From de25e6a054198aac98ae6690dd1e89d97bb4a42e Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Sun, 7 Apr 2019 11:12:48 -0700
 Subject: [PATCH] power: supply: cpcap-battery: Fix division by zero
@@ -20,9 +20,10 @@ Fixes: 874b2adbed12 ("power: supply: cpcap-battery: Add a battery driver")
 Signed-off-by: Tony Lindgren <tony@atomide.com>
 Acked-by: Pavel Machek <pavel@ucw.cz>
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/power/supply/cpcap-battery.c b/drivers/power/supply/cpcap-battery.c
-index 08d5037fd052..6887870ba32c 100644
+index 98ba07869c3b..3bae02380bb2 100644
 --- a/drivers/power/supply/cpcap-battery.c
 +++ b/drivers/power/supply/cpcap-battery.c
 @@ -221,6 +221,9 @@ static int cpcap_battery_cc_raw_div(struct cpcap_battery_ddata *ddata,

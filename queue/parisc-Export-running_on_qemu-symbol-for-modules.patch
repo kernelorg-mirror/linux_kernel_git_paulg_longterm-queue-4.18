@@ -1,4 +1,4 @@
-From 3e1120f4b57bc12437048494ab56648edaa5b57d Mon Sep 17 00:00:00 2001
+From bcc5f15aa7c9e5fdcd5599cd00ce5715dea83dc7 Mon Sep 17 00:00:00 2001
 From: Helge Deller <deller@gmx.de>
 Date: Sat, 6 Apr 2019 16:45:14 +0200
 Subject: [PATCH] parisc: Export running_on_qemu symbol for modules
@@ -7,9 +7,10 @@ commit 3e1120f4b57bc12437048494ab56648edaa5b57d upstream.
 
 Signed-off-by: Helge Deller <deller@gmx.de>
 CC: stable@vger.kernel.org # v4.9+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/parisc/kernel/process.c b/arch/parisc/kernel/process.c
-index 841db71958cd..97c206734e24 100644
+index 01ce24deaa4b..d53c20e42091 100644
 --- a/arch/parisc/kernel/process.c
 +++ b/arch/parisc/kernel/process.c
 @@ -193,6 +193,7 @@ int dump_task_fpu (struct task_struct *tsk, elf_fpregset_t *r)

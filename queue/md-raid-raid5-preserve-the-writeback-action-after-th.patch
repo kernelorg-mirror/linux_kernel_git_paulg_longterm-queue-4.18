@@ -1,4 +1,4 @@
-From b2176a1dfb518d870ee073445d27055fea64dfb8 Mon Sep 17 00:00:00 2001
+From 88c856279bad77b9be021e59a197ab3f2de28913 Mon Sep 17 00:00:00 2001
 From: Nigel Croxon <ncroxon@redhat.com>
 Date: Tue, 16 Apr 2019 09:50:09 -0700
 Subject: [PATCH] md/raid: raid5 preserve the writeback action after the parity
@@ -17,12 +17,13 @@ Note: fixed warning reported by kbuild test robot <lkp@intel.com>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
 Signed-off-by: Nigel Croxon <ncroxon@redhat.com>
 Signed-off-by: Song Liu <songliubraving@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index b5742d07662d..7fde645d2e90 100644
+index 4bb2fc1a0f25..e3da8a13d643 100644
 --- a/drivers/md/raid5.c
 +++ b/drivers/md/raid5.c
-@@ -4191,7 +4191,7 @@ static void handle_parity_checks6(struct r5conf *conf, struct stripe_head *sh,
+@@ -4187,7 +4187,7 @@ static void handle_parity_checks6(struct r5conf *conf, struct stripe_head *sh,
  		/* now write out any block on a failed drive,
  		 * or P or Q if they were recomputed
  		 */
@@ -31,7 +32,7 @@ index b5742d07662d..7fde645d2e90 100644
  		if (s->failed == 2) {
  			dev = &sh->dev[s->failed_num[1]];
  			s->locked++;
-@@ -4216,6 +4216,14 @@ static void handle_parity_checks6(struct r5conf *conf, struct stripe_head *sh,
+@@ -4212,6 +4212,14 @@ static void handle_parity_checks6(struct r5conf *conf, struct stripe_head *sh,
  			set_bit(R5_LOCKED, &dev->flags);
  			set_bit(R5_Wantwrite, &dev->flags);
  		}

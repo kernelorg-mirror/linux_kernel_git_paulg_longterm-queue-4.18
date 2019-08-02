@@ -1,4 +1,4 @@
-From 23583f7795025e3c783b680d906509366b0906ad Mon Sep 17 00:00:00 2001
+From 311770027c483dd6ab69312af1fdf37fc5b18aa9 Mon Sep 17 00:00:00 2001
 From: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Date: Tue, 30 Apr 2019 10:52:29 -0500
 Subject: [PATCH] ACPI / property: fix handling of data_nodes in
@@ -27,12 +27,13 @@ this should probably go to linux-stable all the way to 4.12
 Signed-off-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.intel.com>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/property.c b/drivers/acpi/property.c
-index 8832d0e13a72..9d460a859be0 100644
+index 5815356ea6ad..d18213d206af 100644
 --- a/drivers/acpi/property.c
 +++ b/drivers/acpi/property.c
-@@ -1032,6 +1032,14 @@ struct fwnode_handle *acpi_get_next_subnode(const struct fwnode_handle *fwnode,
+@@ -943,6 +943,14 @@ struct fwnode_handle *acpi_get_next_subnode(const struct fwnode_handle *fwnode,
  		const struct acpi_data_node *data = to_acpi_data_node(fwnode);
  		struct acpi_data_node *dn;
  

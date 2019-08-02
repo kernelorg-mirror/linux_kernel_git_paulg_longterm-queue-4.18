@@ -1,4 +1,4 @@
-From ba95e5dfd36647622d8897a2a0470dde60e59ffd Mon Sep 17 00:00:00 2001
+From 21ec3cc1d5c24c927d677e9c66cf6c5fe1923cdd Mon Sep 17 00:00:00 2001
 From: "Jorge E. Moreira" <jemoreira@google.com>
 Date: Thu, 16 May 2019 13:51:07 -0700
 Subject: [PATCH] vsock/virtio: Initialize core virtio vsock before registering
@@ -63,6 +63,7 @@ Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
 Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
 Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
 index 15eb5d3d4750..96ab344f17bb 100644

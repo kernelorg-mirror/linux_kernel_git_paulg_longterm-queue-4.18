@@ -1,4 +1,4 @@
-From e28adc3bf34e434b30e8d063df4823ba0f3e0529 Mon Sep 17 00:00:00 2001
+From 7c1751a8907f463b6907ddde4c930c6791141c10 Mon Sep 17 00:00:00 2001
 From: Nikos Tsironis <ntsironis@arrikto.com>
 Date: Wed, 17 Apr 2019 17:19:18 +0300
 Subject: [PATCH] dm cache metadata: Fix loading discard bitset
@@ -15,6 +15,7 @@ Fixes: ae4a46a1f6 ("dm cache metadata: use bitset cursor api to load discard bit
 Cc: stable@vger.kernel.org
 Signed-off-by: Nikos Tsironis <ntsironis@arrikto.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-cache-metadata.c b/drivers/md/dm-cache-metadata.c
 index 6fc93834da44..151aa95775be 100644

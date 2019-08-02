@@ -1,4 +1,4 @@
-From 811328fc3222f7b55846de0cd0404339e2e1e6d7 Mon Sep 17 00:00:00 2001
+From 22935aa7fdf7322cf1d91589b4d46eda63a4bd33 Mon Sep 17 00:00:00 2001
 From: Andrew Jones <drjones@redhat.com>
 Date: Thu, 4 Apr 2019 19:42:30 +0200
 Subject: [PATCH] KVM: arm/arm64: Ensure vcpu target is unset on reset failure
@@ -15,12 +15,13 @@ while we're at it.
 Signed-off-by: Andrew Jones <drjones@redhat.com>
 [maz: Simplified patch, completed commit message]
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/virt/kvm/arm/arm.c b/virt/kvm/arm/arm.c
-index 99c37384ba7b..f412ebc90610 100644
+index 512fadec6111..bbc74c6a1522 100644
 --- a/virt/kvm/arm/arm.c
 +++ b/virt/kvm/arm/arm.c
-@@ -934,7 +934,7 @@ int kvm_vm_ioctl_irq_line(struct kvm *kvm, struct kvm_irq_level *irq_level,
+@@ -943,7 +943,7 @@ int kvm_vm_ioctl_irq_line(struct kvm *kvm, struct kvm_irq_level *irq_level,
  static int kvm_vcpu_set_target(struct kvm_vcpu *vcpu,
  			       const struct kvm_vcpu_init *init)
  {
@@ -29,7 +30,7 @@ index 99c37384ba7b..f412ebc90610 100644
  	int phys_target = kvm_target_cpu();
  
  	if (init->target != phys_target)
-@@ -969,9 +969,14 @@ static int kvm_vcpu_set_target(struct kvm_vcpu *vcpu,
+@@ -978,9 +978,14 @@ static int kvm_vcpu_set_target(struct kvm_vcpu *vcpu,
  	vcpu->arch.target = phys_target;
  
  	/* Now we know what it is, we can reset it. */

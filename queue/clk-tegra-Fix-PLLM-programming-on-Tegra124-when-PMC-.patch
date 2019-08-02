@@ -1,4 +1,4 @@
-From 40db569d6769ffa3864fd1b89616b1a7323568a8 Mon Sep 17 00:00:00 2001
+From 15bdbd5828ed9e77beaa774a7e5d1e3a585b4ba0 Mon Sep 17 00:00:00 2001
 From: Dmitry Osipenko <digetx@gmail.com>
 Date: Fri, 12 Apr 2019 00:48:34 +0300
 Subject: [PATCH] clk: tegra: Fix PLLM programming on Tegra124+ when PMC
@@ -17,12 +17,13 @@ Tested-by: Steev Klimaszewski <steev@kali.org>
 Signed-off-by: Dmitry Osipenko <digetx@gmail.com>
 Acked-By: Peter De Schrijver <pdeschrijver@nvidia.com>
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/tegra/clk-pll.c b/drivers/clk/tegra/clk-pll.c
-index ebc8481a2122..6b976b2514f7 100644
+index 830d1c87fa7c..dc87866233b9 100644
 --- a/drivers/clk/tegra/clk-pll.c
 +++ b/drivers/clk/tegra/clk-pll.c
-@@ -666,8 +666,8 @@ static void _update_pll_mnp(struct tegra_clk_pll *pll,
+@@ -662,8 +662,8 @@ static void _update_pll_mnp(struct tegra_clk_pll *pll,
  		pll_override_writel(val, params->pmc_divp_reg, pll);
  
  		val = pll_override_readl(params->pmc_divnm_reg, pll);

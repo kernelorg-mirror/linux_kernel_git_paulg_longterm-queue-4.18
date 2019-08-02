@@ -1,4 +1,4 @@
-From 46883e9ad46dd8b39f2e587c51401927dc968f5e Mon Sep 17 00:00:00 2001
+From dc5f17e1590e80eaa9203b58996484eff2566d36 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Fri, 30 Nov 2018 12:39:17 -0600
 Subject: [PATCH] x86_64: Add gap to int3 to allow for call emulation
@@ -25,6 +25,7 @@ Reviewed-by: Nicolai Stange <nstange@suse.de>
 Reviewed-by: Masami Hiramatsu <mhiramat@kernel.org>
 Signed-off-by: Josh Poimboeuf <jpoimboe@redhat.com>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
 index 84084b3f0eed..6962318015f7 100644

@@ -1,4 +1,4 @@
-From a3147770bea76c8dbad73eca3a24c2118da5e719 Mon Sep 17 00:00:00 2001
+From 24cb6ffdbd897387d811e9a486fe3e655a3035da Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Mon, 6 May 2019 23:57:54 +0800
 Subject: [PATCH] cxgb4: Fix error path in cxgb4_init_module
@@ -43,12 +43,13 @@ pointless. This patch fix the error path in cxgb4_init_module.
 Fixes: b5a02f503caa ("cxgb4 : Update ipv6 address handling api")
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-index 89179e316687..4bc0c357cb8e 100644
+index c5d387be6cfe..77775f2e0719 100644
 --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
 +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-@@ -6161,15 +6161,24 @@ static int __init cxgb4_init_module(void)
+@@ -5953,15 +5953,24 @@ static int __init cxgb4_init_module(void)
  
  	ret = pci_register_driver(&cxgb4_driver);
  	if (ret < 0)

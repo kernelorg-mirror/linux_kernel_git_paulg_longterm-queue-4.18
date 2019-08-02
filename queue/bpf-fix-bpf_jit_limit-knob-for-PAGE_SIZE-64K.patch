@@ -1,4 +1,4 @@
-From fdadd04931c2d7cd294dc5b2b342863f94be53a3 Mon Sep 17 00:00:00 2001
+From 3dbeec7710e928ce79a7aab7a044646924f03eed Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Tue, 11 Dec 2018 12:14:12 +0100
 Subject: [PATCH] bpf: fix bpf_jit_limit knob for PAGE_SIZE >= 64K
@@ -55,12 +55,13 @@ Reported-by: Michael Roth <mdroth@linux.vnet.ibm.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Tested-by: Michael Roth <mdroth@linux.vnet.ibm.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 795ff0b869bb..a8b9d90a8042 100644
+index 2f7975ea1806..b1d70db5eb16 100644
 --- a/include/linux/filter.h
 +++ b/include/linux/filter.h
-@@ -861,7 +861,7 @@ bpf_run_sk_reuseport(struct sock_reuseport *reuse, struct sock *sk,
+@@ -785,7 +785,7 @@ struct sock *do_msg_redirect_map(struct sk_msg_buff *md);
  extern int bpf_jit_enable;
  extern int bpf_jit_harden;
  extern int bpf_jit_kallsyms;
@@ -70,10 +71,10 @@ index 795ff0b869bb..a8b9d90a8042 100644
  typedef void (*bpf_jit_fill_hole_t)(void *area, unsigned int size);
  
 diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index b1a3545d0ec8..b2890c268cb3 100644
+index b1915d5fba37..a4efb6b52f1e 100644
 --- a/kernel/bpf/core.c
 +++ b/kernel/bpf/core.c
-@@ -365,13 +365,11 @@ void bpf_prog_kallsyms_del_all(struct bpf_prog *fp)
+@@ -366,13 +366,11 @@ void bpf_prog_kallsyms_del_all(struct bpf_prog *fp)
  }
  
  #ifdef CONFIG_BPF_JIT
@@ -88,7 +89,7 @@ index b1a3545d0ec8..b2890c268cb3 100644
  
  static __always_inline void
  bpf_get_prog_addr_region(const struct bpf_prog *prog,
-@@ -580,16 +578,27 @@ int bpf_get_kallsym(unsigned int symnum, unsigned long *value, char *type,
+@@ -583,16 +581,27 @@ int bpf_get_kallsym(unsigned int symnum, unsigned long *value, char *type,
  
  static atomic_long_t bpf_jit_current;
  

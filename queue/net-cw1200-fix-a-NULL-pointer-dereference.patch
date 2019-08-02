@@ -1,4 +1,4 @@
-From 0ed2a005347400500a39ea7c7318f1fea57fb3ca Mon Sep 17 00:00:00 2001
+From 6cfa50db48b7d8e1a683f4e46ba260b85b0e9764 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Tue, 12 Mar 2019 03:05:02 -0500
 Subject: [PATCH] net: cw1200: fix a NULL pointer dereference
@@ -10,6 +10,7 @@ hardware and returns NULL to avoid NULL pointer dereference.
 
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/st/cw1200/main.c b/drivers/net/wireless/st/cw1200/main.c
 index 90dc979f260b..c1608f0bf6d0 100644

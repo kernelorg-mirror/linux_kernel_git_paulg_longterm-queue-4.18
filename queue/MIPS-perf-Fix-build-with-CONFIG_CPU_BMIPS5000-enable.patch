@@ -1,4 +1,4 @@
-From 1b1f01b653b408ebe58fec78c566d1075d285c64 Mon Sep 17 00:00:00 2001
+From b623083dd39dc8e6e6bf96588c3ef3f4966b7863 Mon Sep 17 00:00:00 2001
 From: Florian Fainelli <f.fainelli@gmail.com>
 Date: Thu, 9 May 2019 11:30:47 -0700
 Subject: [PATCH] MIPS: perf: Fix build with CONFIG_CPU_BMIPS5000 enabled
@@ -28,6 +28,7 @@ Cc: James Hogan <jhogan@kernel.org>
 Cc: linux-kernel@vger.kernel.org
 Cc: linux-mips@vger.kernel.org
 Cc: stable@vger.kernel.org # v4.18+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/perf_event_mipsxx.c b/arch/mips/kernel/perf_event_mipsxx.c
 index 413863508f6f..d67fb64e908c 100644

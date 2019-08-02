@@ -1,4 +1,4 @@
-From 9a4f26cc98d81b67ecc23b890c28e2df324e29f3 Mon Sep 17 00:00:00 2001
+From 948962c351fd6e5728322c8bdbc21ffd77754c1e Mon Sep 17 00:00:00 2001
 From: "Tobin C. Harding" <tobin@kernel.org>
 Date: Tue, 30 Apr 2019 10:11:44 +1000
 Subject: [PATCH] sched/cpufreq: Fix kobject memleak
@@ -23,12 +23,13 @@ Cc: Vincent Guittot <vincent.guittot@linaro.org>
 Cc: Viresh Kumar <viresh.kumar@linaro.org>
 Link: http://lkml.kernel.org/r/20190430001144.24890-1-tobin@kernel.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sched/cpufreq_schedutil.c b/kernel/sched/cpufreq_schedutil.c
-index 5c41ea367422..3638d2377e3c 100644
+index c907fde01eaa..5099a1e9911c 100644
 --- a/kernel/sched/cpufreq_schedutil.c
 +++ b/kernel/sched/cpufreq_schedutil.c
-@@ -771,6 +771,7 @@ out:
+@@ -709,6 +709,7 @@ static int sugov_init(struct cpufreq_policy *policy)
  	return 0;
  
  fail:

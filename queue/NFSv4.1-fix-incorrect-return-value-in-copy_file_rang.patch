@@ -1,4 +1,4 @@
-From a5b9de1b247702156d89492f7f9e3b0f8b8c4f02 Mon Sep 17 00:00:00 2001
+From e1c2f75150d448e6468f01a39af0edf0aa8d6c4b Mon Sep 17 00:00:00 2001
 From: Olga Kornievskaia <kolga@netapp.com>
 Date: Thu, 11 Apr 2019 14:34:18 -0400
 Subject: [PATCH] NFSv4.1 fix incorrect return value in copy_file_range
@@ -19,6 +19,7 @@ for all NFSv4.x versions.
 
 Signed-off-by: Olga Kornievskaia <kolga@netapp.com>
 Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/nfs42proc.c b/fs/nfs/nfs42proc.c
 index 5f59b6f65a42..573f2837f72f 100644

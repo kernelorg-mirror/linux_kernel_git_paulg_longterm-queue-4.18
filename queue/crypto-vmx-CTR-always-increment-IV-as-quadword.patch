@@ -1,4 +1,4 @@
-From 009b30ac7444c17fae34c4f435ebce8e8e2b3250 Mon Sep 17 00:00:00 2001
+From 0456ff8cf6d22738e11b5b95dd6e77edc347aa64 Mon Sep 17 00:00:00 2001
 From: Daniel Axtens <dja@axtens.net>
 Date: Wed, 15 May 2019 20:24:50 +1000
 Subject: [PATCH] crypto: vmx - CTR: always increment IV as quadword
@@ -36,6 +36,7 @@ Signed-off-by: Daniel Axtens <dja@axtens.net>
 Acked-by: Nayna Jain <nayna@linux.ibm.com>
 Tested-by: Nayna Jain <nayna@linux.ibm.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/crypto/vmx/aesp8-ppc.pl b/drivers/crypto/vmx/aesp8-ppc.pl
 index de78282b8f44..9c6b5c1d6a1a 100644

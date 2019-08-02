@@ -1,4 +1,4 @@
-From 4e9036042fedaffcd868d7f7aa948756c48c637d Mon Sep 17 00:00:00 2001
+From d881ba0065e52591b13b1ad6857848153a560406 Mon Sep 17 00:00:00 2001
 From: Al Viro <viro@zeniv.linux.org.uk>
 Date: Wed, 1 May 2019 22:46:11 -0400
 Subject: [PATCH] ufs: fix braino in ufs_get_inode_gid() for solaris UFS
@@ -13,9 +13,10 @@ code in ufs_get_inode_uid().
 
 Fixes: 252e211e90ce
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ufs/util.h b/fs/ufs/util.h
-index 1fd3011ea623..7fd4802222b8 100644
+index 1907be6d5808..f3092d513551 100644
 --- a/fs/ufs/util.h
 +++ b/fs/ufs/util.h
 @@ -229,7 +229,7 @@ ufs_get_inode_gid(struct super_block *sb, struct ufs_inode *inode)

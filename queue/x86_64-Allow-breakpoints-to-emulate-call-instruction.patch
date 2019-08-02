@@ -1,4 +1,4 @@
-From 88c05dac97f7d37e67538a3cc2c6a34074a3f528 Mon Sep 17 00:00:00 2001
+From a81bb2e8c51c31b6d9acb719cc30ce53766003d9 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 1 May 2019 15:11:17 +0200
 Subject: [PATCH] x86_64: Allow breakpoints to emulate call instructions
@@ -49,6 +49,7 @@ Reviewed-by: Masami Hiramatsu <mhiramat@kernel.org>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 [ Modified to only work for x86_64 and added comment to int3_emulate_push() ]
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/text-patching.h b/arch/x86/include/asm/text-patching.h
 index 2ecd34e2d46c..ab3b9887e140 100644

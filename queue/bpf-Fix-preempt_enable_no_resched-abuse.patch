@@ -1,4 +1,4 @@
-From 0edd6b64d1939e9e9168ff27947995bb7751db5d Mon Sep 17 00:00:00 2001
+From 238be99656d241af52c5c4297ef28b1391f4e260 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Tue, 23 Apr 2019 21:55:59 +0200
 Subject: [PATCH] bpf: Fix preempt_enable_no_resched() abuse
@@ -14,12 +14,13 @@ Cc: Alexei Starovoitov <ast@kernel.org>
 Cc: Daniel Borkmann <daniel@iogearbox.net>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index f02367faa58d..944ccc310201 100644
+index 8827e797ff97..7665e7cb9426 100644
 --- a/include/linux/bpf.h
 +++ b/include/linux/bpf.h
-@@ -510,7 +510,7 @@ int bpf_prog_array_copy(struct bpf_prog_array __rcu *old_array,
+@@ -385,7 +385,7 @@ int bpf_prog_array_copy(struct bpf_prog_array __rcu *old_array,
  		}					\
  _out:							\
  		rcu_read_unlock();			\

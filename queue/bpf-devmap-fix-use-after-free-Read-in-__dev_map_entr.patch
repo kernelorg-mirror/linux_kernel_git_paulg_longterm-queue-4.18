@@ -1,4 +1,4 @@
-From 53ea6ecfc9840fc77d3c7e7f4b37679eba13231b Mon Sep 17 00:00:00 2001
+From 991b04a555975ba9d4aae8a8550c7fb5e11d5533 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Mon, 13 May 2019 09:59:16 -0700
 Subject: [PATCH] bpf: devmap: fix use-after-free Read in __dev_map_entry_free
@@ -101,6 +101,7 @@ Reported-by: syzbot+457d3e2ffbcf31aee5c0@syzkaller.appspotmail.com
 Acked-by: Toke Høiland-Jørgensen <toke@redhat.com>
 Acked-by: Jesper Dangaard Brouer <brouer@redhat.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/devmap.c b/kernel/bpf/devmap.c
 index 750d45edae79..929b1df0b7fe 100644

@@ -1,4 +1,4 @@
-From 049c53b8441f66d42712883f25274d48a5f0a062 Mon Sep 17 00:00:00 2001
+From c297f386aee5a654d9907ff141d404b213768944 Mon Sep 17 00:00:00 2001
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 Date: Wed, 20 Mar 2019 18:43:20 +0100
 Subject: [PATCH] x86: kvm: hyper-v: deal with buggy TLB flush requests from
@@ -29,6 +29,7 @@ flush request, over-flushing doesn't hurt.
 
 Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kvm/hyperv.c b/arch/x86/kvm/hyperv.c
 index 01d209ab5481..229d99605165 100644

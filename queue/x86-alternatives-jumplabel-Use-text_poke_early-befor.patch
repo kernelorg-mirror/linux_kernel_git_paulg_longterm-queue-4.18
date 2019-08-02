@@ -1,4 +1,4 @@
-From 0859f66e61ed7b36f3b7e5b255aaff1ca7fc6e56 Mon Sep 17 00:00:00 2001
+From 2fd5eedf59b969cdf998a27a19efdf1e39825c25 Mon Sep 17 00:00:00 2001
 From: Pavel Tatashin <pasha.tatashin@oracle.com>
 Date: Thu, 19 Jul 2018 16:55:27 -0400
 Subject: [PATCH] x86/alternatives, jumplabel: Use text_poke_early() before
@@ -69,6 +69,7 @@ Cc: boris.ostrovsky@oracle.com
 Cc: jgross@suse.com
 Cc: pbonzini@redhat.com
 Link: https://lkml.kernel.org/r/20180719205545.16512-9-pasha.tatashin@oracle.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/text-patching.h b/arch/x86/include/asm/text-patching.h
 index 12dd61dc3c79..0bbb07eaed6b 100644

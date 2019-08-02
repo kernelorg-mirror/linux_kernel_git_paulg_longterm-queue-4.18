@@ -1,4 +1,4 @@
-From 5dc8cdce1d722c733f8c7af14c5fb595cfedbfa8 Mon Sep 17 00:00:00 2001
+From 42cd1ea785443c88d586513bf136a91e3d418124 Mon Sep 17 00:00:00 2001
 From: Sergey Matyukevich <sergey.matyukevich.os@quantenna.com>
 Date: Tue, 26 Mar 2019 09:27:37 +0000
 Subject: [PATCH] mac80211/cfg80211: update bss channel on channel switch
@@ -27,12 +27,13 @@ and to update current bss channel in cfg80211_ch_switch_notify.
 
 Signed-off-by: Sergey Matyukevich <sergey.matyukevich.os@quantenna.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
-index 2dbcf5d5512e..b7a9fe3d5fcb 100644
+index b046bf95eb3c..329c2cae0f5a 100644
 --- a/net/mac80211/mlme.c
 +++ b/net/mac80211/mlme.c
-@@ -1188,9 +1188,6 @@ static void ieee80211_chswitch_work(struct work_struct *work)
+@@ -1061,9 +1061,6 @@ static void ieee80211_chswitch_work(struct work_struct *work)
  		goto out;
  	}
  
@@ -43,10 +44,10 @@ index 2dbcf5d5512e..b7a9fe3d5fcb 100644
  
  	ieee80211_sta_reset_beacon_monitor(sdata);
 diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index ab9b095f6094..e7984f025bc7 100644
+index 04e452c70734..69c3456e6095 100644
 --- a/net/wireless/nl80211.c
 +++ b/net/wireless/nl80211.c
-@@ -15731,6 +15731,11 @@ void cfg80211_ch_switch_notify(struct net_device *dev,
+@@ -15335,6 +15335,11 @@ void cfg80211_ch_switch_notify(struct net_device *dev,
  
  	wdev->chandef = *chandef;
  	wdev->preset_chandef = *chandef;

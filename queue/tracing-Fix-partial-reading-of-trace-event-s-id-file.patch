@@ -1,4 +1,4 @@
-From cbe08bcbbe787315c425dde284dcb715cfbf3f39 Mon Sep 17 00:00:00 2001
+From d2d9dd62f8e6b3337508881db0b287fb1d056a4c Mon Sep 17 00:00:00 2001
 From: Elazar Leibovich <elazar@lightbitslabs.com>
 Date: Mon, 31 Dec 2018 13:58:37 +0200
 Subject: [PATCH] tracing: Fix partial reading of trace event's id file
@@ -55,12 +55,13 @@ Cc: stable@vger.kernel.org
 Fixes: 23725aeeab10b ("ftrace: provide an id file for each event")
 Signed-off-by: Elazar Leibovich <elazar@lightbitslabs.com>
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 81c038ed6cee..0ce3db67f556 100644
+index 14ff4ff3caab..93c2af760faf 100644
 --- a/kernel/trace/trace_events.c
 +++ b/kernel/trace/trace_events.c
-@@ -1319,9 +1319,6 @@ event_id_read(struct file *filp, char __user *ubuf, size_t cnt, loff_t *ppos)
+@@ -1317,9 +1317,6 @@ event_id_read(struct file *filp, char __user *ubuf, size_t cnt, loff_t *ppos)
  	char buf[32];
  	int len;
  

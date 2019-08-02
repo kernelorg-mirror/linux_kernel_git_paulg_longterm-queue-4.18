@@ -1,4 +1,4 @@
-From b438749044356dd1329c45e9b5a9377b6ea13eb2 Mon Sep 17 00:00:00 2001
+From 04d340c002e0139994e9afd3b2ca64c43a3d80a8 Mon Sep 17 00:00:00 2001
 From: Helge Deller <deller@gmx.de>
 Date: Tue, 2 Apr 2019 12:17:08 +0200
 Subject: [PATCH] parisc: Skip registering LED when running in QEMU
@@ -9,6 +9,7 @@ No need to spend CPU cycles when we run on QEMU.
 
 Signed-off-by: Helge Deller <deller@gmx.de>
 CC: stable@vger.kernel.org # v4.9+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/parisc/led.c b/drivers/parisc/led.c
 index 0c6e8b44b4ed..c60b465f6fe4 100644

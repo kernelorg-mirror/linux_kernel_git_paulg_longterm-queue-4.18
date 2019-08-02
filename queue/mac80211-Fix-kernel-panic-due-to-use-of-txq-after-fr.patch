@@ -1,4 +1,4 @@
-From f1267cf3c01b12e0f843fb6a7450a7f0b2efab8a Mon Sep 17 00:00:00 2001
+From 1a10d3b64c5e0d57a8a201c6c535edd6efd8f71a Mon Sep 17 00:00:00 2001
 From: Bhagavathi Perumal S <bperumal@codeaurora.org>
 Date: Tue, 16 Apr 2019 12:54:40 +0530
 Subject: [PATCH] mac80211: Fix kernel panic due to use of txq after free
@@ -20,12 +20,13 @@ from active_txqs list before free the object.
 Signed-off-by: Bhagavathi Perumal S <bperumal@codeaurora.org>
 Acked-by: Toke Høiland-Jørgensen <toke@redhat.com>
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/mac80211/iface.c b/net/mac80211/iface.c
-index 4a6ff1482a9f..02d2e6f11e93 100644
+index d5392b4e9f1b..9b1502402049 100644
 --- a/net/mac80211/iface.c
 +++ b/net/mac80211/iface.c
-@@ -1908,6 +1908,9 @@ void ieee80211_if_remove(struct ieee80211_sub_if_data *sdata)
+@@ -1909,6 +1909,9 @@ void ieee80211_if_remove(struct ieee80211_sub_if_data *sdata)
  	list_del_rcu(&sdata->list);
  	mutex_unlock(&sdata->local->iflist_mtx);
  

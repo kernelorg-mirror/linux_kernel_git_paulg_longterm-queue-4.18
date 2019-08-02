@@ -1,4 +1,4 @@
-From 6ee02a54ef990a71bf542b6f0a4e3321de9d9c66 Mon Sep 17 00:00:00 2001
+From e2bd73e0269d05da6372e398d1ad04bc8bc2cd66 Mon Sep 17 00:00:00 2001
 From: Su Yanjun <suyj.fnst@cn.fujitsu.com>
 Date: Thu, 14 Mar 2019 14:59:42 +0800
 Subject: [PATCH] xfrm6_tunnel: Fix potential panic when unloading xfrm6_tunnel
@@ -14,6 +14,7 @@ Fixes: 91cc3bb0b04ff("xfrm6_tunnel: RCU conversion")
 Signed-off-by: Su Yanjun <suyj.fnst@cn.fujitsu.com>
 Acked-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/xfrm6_tunnel.c b/net/ipv6/xfrm6_tunnel.c
 index bc65db782bfb..12cb3aa990af 100644

@@ -1,4 +1,4 @@
-From 8ea58f1e8b11cca3087b294779bf5959bf89cc10 Mon Sep 17 00:00:00 2001
+From a8c363e4578fd6d5e8253de4f44be06055241e18 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Thu, 16 May 2019 12:49:42 -0500
 Subject: [PATCH] objtool: Allow AR to be overridden with HOSTAR
@@ -31,9 +31,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: http://lkml.kernel.org/r/80822a9353926c38fd7a152991c6292491a9d0e8.1558028966.git.jpoimboe@redhat.com
 Link: https://github.com/ClangBuiltLinux/linux/issues/481
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/objtool/Makefile b/tools/objtool/Makefile
-index 53f8be0f4a1f..88158239622b 100644
+index fa6d3db7a7e8..93c3aae13c9b 100644
 --- a/tools/objtool/Makefile
 +++ b/tools/objtool/Makefile
 @@ -7,11 +7,12 @@ ARCH := x86

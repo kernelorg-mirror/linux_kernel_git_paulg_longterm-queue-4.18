@@ -1,4 +1,4 @@
-From ff612ba7849964b1898fd3ccd1f56941129c6aab Mon Sep 17 00:00:00 2001
+From da652a81ff4255edd84f2faed8a38a27a4ebcd91 Mon Sep 17 00:00:00 2001
 From: Josef Bacik <josef@toxicpanda.com>
 Date: Mon, 25 Feb 2019 11:14:45 -0500
 Subject: [PATCH] btrfs: fix panic during relocation after ENOSPC before
@@ -59,12 +59,13 @@ Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Reviewed-by: Filipe Manana <fdmanana@suse.com>
 [ add note from Filipe ]
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
-index 1af2bdf5c877..25fc6a4f3ecf 100644
+index 9fdee0f7063d..23f5bab9a087 100644
 --- a/fs/btrfs/relocation.c
 +++ b/fs/btrfs/relocation.c
-@@ -4331,27 +4331,36 @@ int btrfs_relocate_block_group(struct btrfs_fs_info *fs_info, u64 group_start)
+@@ -4422,27 +4422,36 @@ int btrfs_relocate_block_group(struct btrfs_fs_info *fs_info, u64 group_start)
  		mutex_lock(&fs_info->cleaner_mutex);
  		ret = relocate_block_group(rc);
  		mutex_unlock(&fs_info->cleaner_mutex);

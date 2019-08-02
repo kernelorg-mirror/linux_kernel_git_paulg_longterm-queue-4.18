@@ -1,4 +1,4 @@
-From 7de7ee37b88aef9982d82e5afcf10b134b93a9e9 Mon Sep 17 00:00:00 2001
+From dea15291a746bb2853b8cddd036ecabff54886e0 Mon Sep 17 00:00:00 2001
 From: Farhan Ali <alifm@linux.ibm.com>
 Date: Mon, 8 Apr 2019 17:05:33 -0400
 Subject: [PATCH] vfio-ccw: Release any channel program when releasing/removing
@@ -52,6 +52,7 @@ Signed-off-by: Farhan Ali <alifm@linux.ibm.com>
 Message-Id: <ae9f20dc8873f2027f7b3c5d2aaa0bdfe06850b8.1554756534.git.alifm@linux.ibm.com>
 Acked-by: Eric Farman <farman@linux.ibm.com>
 Signed-off-by: Cornelia Huck <cohuck@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/cio/vfio_ccw_ops.c b/drivers/s390/cio/vfio_ccw_ops.c
 index 41eeb57d68a3..560013c8d2a4 100644

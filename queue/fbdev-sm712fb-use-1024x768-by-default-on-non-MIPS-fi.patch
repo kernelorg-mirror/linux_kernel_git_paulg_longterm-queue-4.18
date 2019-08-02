@@ -1,4 +1,4 @@
-From 4ed7d2ccb7684510ec5f7a8f7ef534bc6a3d55b2 Mon Sep 17 00:00:00 2001
+From 5d2f7dd6b4ab52bba3e6bf17c35f35053bbdce23 Mon Sep 17 00:00:00 2001
 From: Yifeng Li <tomli@tomli.me>
 Date: Mon, 1 Apr 2019 17:46:59 +0200
 Subject: [PATCH] fbdev: sm712fb: use 1024x768 by default on non-MIPS, fix
@@ -22,6 +22,7 @@ Tested-by: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
 Cc: Teddy Wang <teddy.wang@siliconmotion.com>
 Cc: <stable@vger.kernel.org>  # v4.4+
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/sm712.h b/drivers/video/fbdev/sm712.h
 index 2cba1e73ed24..c7ebf03b8d53 100644
@@ -42,10 +43,10 @@ index 2cba1e73ed24..c7ebf03b8d53 100644
  #define dac_reg	(0x3c8)
  #define dac_val	(0x3c9)
 diff --git a/drivers/video/fbdev/sm712fb.c b/drivers/video/fbdev/sm712fb.c
-index c39a2641182a..1e2503b52c6f 100644
+index c772c08db294..0d03ea09849f 100644
 --- a/drivers/video/fbdev/sm712fb.c
 +++ b/drivers/video/fbdev/sm712fb.c
-@@ -1475,6 +1475,43 @@ static u_long sm7xx_vram_probe(struct smtcfb_info *sfb)
+@@ -1463,6 +1463,43 @@ static u_long sm7xx_vram_probe(struct smtcfb_info *sfb)
  	return 0;  /* unknown hardware */
  }
  
@@ -89,7 +90,7 @@ index c39a2641182a..1e2503b52c6f 100644
  static int smtcfb_pci_probe(struct pci_dev *pdev,
  			    const struct pci_device_id *ent)
  {
-@@ -1520,19 +1557,6 @@ static int smtcfb_pci_probe(struct pci_dev *pdev,
+@@ -1508,19 +1545,6 @@ static int smtcfb_pci_probe(struct pci_dev *pdev,
  
  	sm7xx_init_hw();
  
@@ -109,7 +110,7 @@ index c39a2641182a..1e2503b52c6f 100644
  	/* Map address and memory detection */
  	mmio_base = pci_resource_start(pdev, 0);
  	pci_read_config_byte(pdev, PCI_REVISION_ID, &sfb->chip_rev_id);
-@@ -1594,6 +1618,9 @@ static int smtcfb_pci_probe(struct pci_dev *pdev,
+@@ -1582,6 +1606,9 @@ static int smtcfb_pci_probe(struct pci_dev *pdev,
  		goto failed_fb;
  	}
  

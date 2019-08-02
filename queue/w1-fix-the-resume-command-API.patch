@@ -1,4 +1,4 @@
-From 62909da8aca048ecf9fbd7e484e5100608f40a63 Mon Sep 17 00:00:00 2001
+From 9e59fae3dbd8bdffa032fb3f26d74dfacc5e64d1 Mon Sep 17 00:00:00 2001
 From: Mariusz Bialonczyk <manio@skyboo.net>
 Date: Thu, 21 Mar 2019 11:52:55 +0100
 Subject: [PATCH] w1: fix the resume command API
@@ -27,6 +27,7 @@ Refs:
 Signed-off-by: Mariusz Bialonczyk <manio@skyboo.net>
 Reviewed-by: Jean-Francois Dagenais <jeff.dagenais@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/w1/w1_io.c b/drivers/w1/w1_io.c
 index 0364d3329c52..3516ce6718d9 100644

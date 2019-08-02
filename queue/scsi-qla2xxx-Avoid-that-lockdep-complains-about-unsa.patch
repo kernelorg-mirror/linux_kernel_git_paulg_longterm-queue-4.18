@@ -1,4 +1,4 @@
-From d4023db71108375e4194e92730ba0d32d7f07813 Mon Sep 17 00:00:00 2001
+From 1533319814087693ba235ad8528da73fcf0c3408 Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bvanassche@acm.org>
 Date: Wed, 17 Apr 2019 14:44:43 -0700
 Subject: [PATCH] scsi: qla2xxx: Avoid that lockdep complains about unsafe
@@ -236,12 +236,13 @@ Cc: Giridhar Malavali <gmalavali@marvell.com>
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 Acked-by: Himanshu Madhani <hmadhani@marvell.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qla2xxx/tcm_qla2xxx.c b/drivers/scsi/qla2xxx/tcm_qla2xxx.c
-index 3e96252eb088..ec9f1996b417 100644
+index 27247ab21d83..436d74585604 100644
 --- a/drivers/scsi/qla2xxx/tcm_qla2xxx.c
 +++ b/drivers/scsi/qla2xxx/tcm_qla2xxx.c
-@@ -354,8 +354,9 @@ static void tcm_qla2xxx_close_session(struct se_session *se_sess)
+@@ -365,8 +365,9 @@ static void tcm_qla2xxx_close_session(struct se_session *se_sess)
  
  	spin_lock_irqsave(&vha->hw->tgt.sess_lock, flags);
  	target_sess_cmd_list_set_waiting(se_sess);

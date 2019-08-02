@@ -1,4 +1,4 @@
-From f381c6a4bd0ae0fde2d6340f1b9bb0f58d915de6 Mon Sep 17 00:00:00 2001
+From 1aab25f44bdcc710e009d1242b4c0df950a10d3f Mon Sep 17 00:00:00 2001
 From: Andrea Parri <andrea.parri@amarulasolutions.com>
 Date: Mon, 20 May 2019 19:23:56 +0200
 Subject: [PATCH] bio: fix improper use of smp_mb__before_atomic()
@@ -22,12 +22,13 @@ Cc: linux-block@vger.kernel.org
 Cc: "Paul E. McKenney" <paulmck@linux.ibm.com>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/bio.h b/include/linux/bio.h
-index ea73df36529a..0f23b5682640 100644
+index f08f5fe7bd08..db5b1bef74af 100644
 --- a/include/linux/bio.h
 +++ b/include/linux/bio.h
-@@ -210,7 +210,7 @@ static inline void bio_cnt_set(struct bio *bio, unsigned int count)
+@@ -257,7 +257,7 @@ static inline void bio_cnt_set(struct bio *bio, unsigned int count)
  {
  	if (count != 1) {
  		bio->bi_flags |= (1 << BIO_REFFED);

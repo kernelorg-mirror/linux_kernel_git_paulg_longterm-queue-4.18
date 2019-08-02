@@ -1,4 +1,4 @@
-From bf561d3c13423fc54daa19b5d49dc15fafdb7acc Mon Sep 17 00:00:00 2001
+From de0db6ed7adbd75db7ff86c20cb9777e3a45f0d0 Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Thu, 25 Apr 2019 18:36:51 -0300
 Subject: [PATCH] perf bench numa: Add define for RUSAGE_THREAD if not present
@@ -44,12 +44,13 @@ Cc: Namhyung Kim <namhyung@kernel.org>
 Cc: Vineet Gupta <Vineet.Gupta1@synopsys.com>
 Link: https://lkml.kernel.org/n/tip-2wb4r1gir9xrevbpq7qp0amk@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/bench/numa.c b/tools/perf/bench/numa.c
-index 98ad783efc69..a7784554a80d 100644
+index 44195514b19e..fa56fde6e8d8 100644
 --- a/tools/perf/bench/numa.c
 +++ b/tools/perf/bench/numa.c
-@@ -39,6 +39,10 @@
+@@ -38,6 +38,10 @@
  #include <numa.h>
  #include <numaif.h>
  

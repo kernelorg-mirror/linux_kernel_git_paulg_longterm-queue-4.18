@@ -1,4 +1,4 @@
-From d65842f7126aa1a87fb44b7c9980c12630ed4f33 Mon Sep 17 00:00:00 2001
+From 0b94bd78dd855c69a5013d3df692ab691c14e859 Mon Sep 17 00:00:00 2001
 From: Hans Verkuil <hverkuil@xs4all.nl>
 Date: Mon, 19 Nov 2018 06:09:00 -0500
 Subject: [PATCH] media: vb2: add waiting_in_dqbuf flag
@@ -26,12 +26,13 @@ Reported-by: Syzbot <syzbot+4180ff9ca6810b06c1e9@syzkaller.appspotmail.com>
 Reviewed-by: Tomasz Figa <tfiga@chromium.org>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
-index b98ec6e1a222..7ebd58a1c431 100644
+index 6889c25c62cb..9226dca44e90 100644
 --- a/drivers/media/common/videobuf2/videobuf2-core.c
 +++ b/drivers/media/common/videobuf2/videobuf2-core.c
-@@ -672,6 +672,11 @@ int vb2_core_reqbufs(struct vb2_queue *q, enum vb2_memory memory,
+@@ -668,6 +668,11 @@ int vb2_core_reqbufs(struct vb2_queue *q, enum vb2_memory memory,
  		return -EBUSY;
  	}
  
@@ -43,7 +44,7 @@ index b98ec6e1a222..7ebd58a1c431 100644
  	if (*count == 0 || q->num_buffers != 0 ||
  	    (q->memory != VB2_MEMORY_UNKNOWN && q->memory != memory)) {
  		/*
-@@ -807,6 +812,10 @@ int vb2_core_create_bufs(struct vb2_queue *q, enum vb2_memory memory,
+@@ -797,6 +802,10 @@ int vb2_core_create_bufs(struct vb2_queue *q, enum vb2_memory memory,
  	}
  
  	if (!q->num_buffers) {
@@ -54,7 +55,7 @@ index b98ec6e1a222..7ebd58a1c431 100644
  		memset(q->alloc_devs, 0, sizeof(q->alloc_devs));
  		q->memory = memory;
  		q->waiting_for_buffers = !q->is_output;
-@@ -1656,6 +1665,11 @@ static int __vb2_wait_for_done_vb(struct vb2_queue *q, int nonblocking)
+@@ -1466,6 +1475,11 @@ static int __vb2_wait_for_done_vb(struct vb2_queue *q, int nonblocking)
  	for (;;) {
  		int ret;
  
@@ -66,7 +67,7 @@ index b98ec6e1a222..7ebd58a1c431 100644
  		if (!q->streaming) {
  			dprintk(1, "streaming off, will not wait for buffers\n");
  			return -EINVAL;
-@@ -1683,6 +1697,7 @@ static int __vb2_wait_for_done_vb(struct vb2_queue *q, int nonblocking)
+@@ -1493,6 +1507,7 @@ static int __vb2_wait_for_done_vb(struct vb2_queue *q, int nonblocking)
  			return -EAGAIN;
  		}
  
@@ -74,7 +75,7 @@ index b98ec6e1a222..7ebd58a1c431 100644
  		/*
  		 * We are streaming and blocking, wait for another buffer to
  		 * become ready or for streamoff. Driver's lock is released to
-@@ -1703,6 +1718,7 @@ static int __vb2_wait_for_done_vb(struct vb2_queue *q, int nonblocking)
+@@ -1513,6 +1528,7 @@ static int __vb2_wait_for_done_vb(struct vb2_queue *q, int nonblocking)
  		 * the locks or return an error if one occurred.
  		 */
  		call_void_qop(q, wait_finish, q);
@@ -82,7 +83,7 @@ index b98ec6e1a222..7ebd58a1c431 100644
  		if (ret) {
  			dprintk(1, "sleep was interrupted\n");
  			return ret;
-@@ -2585,6 +2601,12 @@ static size_t __vb2_perform_fileio(struct vb2_queue *q, char __user *data, size_
+@@ -2361,6 +2377,12 @@ static size_t __vb2_perform_fileio(struct vb2_queue *q, char __user *data, size_
  	if (!data)
  		return -EINVAL;
  
@@ -96,10 +97,10 @@ index b98ec6e1a222..7ebd58a1c431 100644
  	 * Initialize emulator on first call.
  	 */
 diff --git a/include/media/videobuf2-core.h b/include/media/videobuf2-core.h
-index fe010ad62b90..22f3ff76a8b5 100644
+index f6818f732f34..bddd86c11f5f 100644
 --- a/include/media/videobuf2-core.h
 +++ b/include/media/videobuf2-core.h
-@@ -596,6 +596,7 @@ struct vb2_queue {
+@@ -551,6 +551,7 @@ struct vb2_queue {
  	unsigned int			start_streaming_called:1;
  	unsigned int			error:1;
  	unsigned int			waiting_for_buffers:1;

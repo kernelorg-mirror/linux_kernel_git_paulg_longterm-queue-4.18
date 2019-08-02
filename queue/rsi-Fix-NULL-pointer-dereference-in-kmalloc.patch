@@ -1,4 +1,4 @@
-From 51e7ad1b8bf0236f26a218b1b7770dca283b834a Mon Sep 17 00:00:00 2001
+From 6611150c56c5779fde7b9ddc98a893ccc974dfe3 Mon Sep 17 00:00:00 2001
 From: Aditya Pakki <pakki001@umn.edu>
 Date: Sat, 23 Mar 2019 15:49:16 -0500
 Subject: [PATCH] rsi: Fix NULL pointer dereference in kmalloc
@@ -11,6 +11,7 @@ passes the error upstream.
 
 Signed-off-by: Aditya Pakki <pakki001@umn.edu>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/rsi/rsi_91x_mac80211.c b/drivers/net/wireless/rsi/rsi_91x_mac80211.c
 index 2ca7464b7fa3..4a4f810e582b 100644

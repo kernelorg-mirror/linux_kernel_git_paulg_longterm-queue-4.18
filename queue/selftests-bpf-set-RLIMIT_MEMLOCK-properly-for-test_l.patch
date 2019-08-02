@@ -1,4 +1,4 @@
-From 6cea33701eb024bc6c920ab83940ee22afd29139 Mon Sep 17 00:00:00 2001
+From 0415afa607fcebc7a815090a5c3c83c89a7824a1 Mon Sep 17 00:00:00 2001
 From: Yonghong Song <yhs@fb.com>
 Date: Mon, 29 Apr 2019 16:59:38 -0700
 Subject: [PATCH] selftests/bpf: set RLIMIT_MEMLOCK properly for
@@ -21,9 +21,10 @@ to infinity, which fixed the issue.
 
 Signed-off-by: Yonghong Song <yhs@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/bpf/test_libbpf_open.c b/tools/testing/selftests/bpf/test_libbpf_open.c
-index 65cbd30704b5..9e9db202d218 100644
+index 8fcd1c076add..cbd55f5f8d59 100644
 --- a/tools/testing/selftests/bpf/test_libbpf_open.c
 +++ b/tools/testing/selftests/bpf/test_libbpf_open.c
 @@ -11,6 +11,8 @@ static const char *__doc__ =

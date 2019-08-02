@@ -1,4 +1,4 @@
-From f51dcd0f621caac5380ce90fbbeafc32ce4517ae Mon Sep 17 00:00:00 2001
+From 5c5fe6dc3fd7cb722ede009f5e283f070cd61155 Mon Sep 17 00:00:00 2001
 From: Al Viro <viro@zeniv.linux.org.uk>
 Date: Wed, 10 Apr 2019 14:04:34 -0400
 Subject: [PATCH] apparmorfs: fix use-after-free on symlink traversal
@@ -10,9 +10,10 @@ to ->destroy_inode() and use of call_rcu(); free both the inode and symlink
 body in the callback.
 
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/apparmor/apparmorfs.c b/security/apparmor/apparmorfs.c
-index fefee040bf79..b9298d2e8165 100644
+index 949dd8a48164..d29ca19d055c 100644
 --- a/security/apparmor/apparmorfs.c
 +++ b/security/apparmor/apparmorfs.c
 @@ -123,17 +123,22 @@ static int aafs_show_path(struct seq_file *seq, struct dentry *dentry)

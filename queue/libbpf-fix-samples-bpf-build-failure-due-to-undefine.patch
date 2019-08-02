@@ -1,4 +1,4 @@
-From 11412b1d7f5413fa20f30970fa27b0d9bc5583ff Mon Sep 17 00:00:00 2001
+From df5c4198135fd62862873b5024909df02757bb6b Mon Sep 17 00:00:00 2001
 From: "Daniel T. Lee" <danieltimlee@gmail.com>
 Date: Wed, 24 Apr 2019 05:24:56 +0900
 Subject: [PATCH] libbpf: fix samples/bpf build failure due to undefined
@@ -42,6 +42,7 @@ to fix this problem.
 Signed-off-by: Daniel T. Lee <danieltimlee@gmail.com>
 Acked-by: Yonghong Song <yhs@fb.com>
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/lib/bpf/bpf.h b/tools/lib/bpf/bpf.h
 index 0639a30a457d..325552cb264f 100644

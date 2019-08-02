@@ -1,4 +1,4 @@
-From f02f3755dbd14fb935d24b14650fff9ba92243b8 Mon Sep 17 00:00:00 2001
+From e3281378a517c14b80d4d2393b5c42aa3ea9f5f7 Mon Sep 17 00:00:00 2001
 From: ZhangXiaoxu <zhangxiaoxu5@huawei.com>
 Date: Mon, 6 May 2019 11:57:03 +0800
 Subject: [PATCH] NFS4: Fix v4.0 client state corruption when mount
@@ -24,9 +24,10 @@ ip trunking.
 Signed-off-by: ZhangXiaoxu <zhangxiaoxu5@huawei.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
-index 3de36479ed7a..f502f1c054cf 100644
+index 33192f6e6d56..b0cae6ba9316 100644
 --- a/fs/nfs/nfs4state.c
 +++ b/fs/nfs/nfs4state.c
 @@ -159,6 +159,10 @@ int nfs40_discover_server_trunking(struct nfs_client *clp,

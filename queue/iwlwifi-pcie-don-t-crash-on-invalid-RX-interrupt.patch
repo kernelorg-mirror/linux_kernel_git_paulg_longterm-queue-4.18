@@ -1,4 +1,4 @@
-From 30f24eabab8cd801064c5c37589d803cb4341929 Mon Sep 17 00:00:00 2001
+From b2553f8bef7e0f9a62d02a794a8c42d12ae7a894 Mon Sep 17 00:00:00 2001
 From: Johannes Berg <johannes.berg@intel.com>
 Date: Tue, 5 Mar 2019 10:31:11 +0100
 Subject: [PATCH] iwlwifi: pcie: don't crash on invalid RX interrupt
@@ -14,12 +14,13 @@ were properly allocated.
 
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/rx.c b/drivers/net/wireless/intel/iwlwifi/pcie/rx.c
-index 69fcfa930791..413937824764 100644
+index 7ac713a22a52..c74b37376b1f 100644
 --- a/drivers/net/wireless/intel/iwlwifi/pcie/rx.c
 +++ b/drivers/net/wireless/intel/iwlwifi/pcie/rx.c
-@@ -1429,10 +1429,15 @@ out_err:
+@@ -1253,10 +1253,15 @@ static void iwl_pcie_rx_handle_rb(struct iwl_trans *trans,
  static void iwl_pcie_rx_handle(struct iwl_trans *trans, int queue)
  {
  	struct iwl_trans_pcie *trans_pcie = IWL_TRANS_GET_PCIE_TRANS(trans);

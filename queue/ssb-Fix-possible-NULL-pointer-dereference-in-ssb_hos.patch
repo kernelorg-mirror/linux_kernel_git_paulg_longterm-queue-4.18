@@ -1,4 +1,4 @@
-From b2c01aab9646ed8ffb7c549afe55d5349c482425 Mon Sep 17 00:00:00 2001
+From ae34c804fd9b01263d872166f27b44944b2cdf39 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Wed, 6 Mar 2019 19:56:58 +0800
 Subject: [PATCH] ssb: Fix possible NULL pointer dereference in
@@ -59,9 +59,10 @@ Reported-by: Hulk Robot <hulkci@huawei.com>
 Fixes: 399500da18f7 ("ssb: pick PCMCIA host code support from b43 driver")
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/ssb/bridge_pcmcia_80211.c b/drivers/ssb/bridge_pcmcia_80211.c
-index f51f150307df..ffa379efff83 100644
+index d70568ea02d5..2ff7d90e166a 100644
 --- a/drivers/ssb/bridge_pcmcia_80211.c
 +++ b/drivers/ssb/bridge_pcmcia_80211.c
 @@ -113,16 +113,21 @@ static struct pcmcia_driver ssb_host_pcmcia_driver = {

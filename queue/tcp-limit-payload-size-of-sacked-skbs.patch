@@ -1,4 +1,4 @@
-From 3b4929f65b0d8249f19a50245cd88ed1a2f78cff Mon Sep 17 00:00:00 2001
+From 1955289263bb27b5e9e5a8653654bc797242d190 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Fri, 17 May 2019 17:17:22 -0700
 Subject: [PATCH] tcp: limit payload size of sacked skbs
@@ -35,12 +35,13 @@ Cc: Yuchung Cheng <ycheng@google.com>
 Cc: Bruce Curtis <brucec@netflix.com>
 Cc: Jonathan Lemon <jonathan.lemon@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/tcp.h b/include/linux/tcp.h
-index 711361af9ce0..9a478a0cd3a2 100644
+index 450c1515d0e6..8c66475339ed 100644
 --- a/include/linux/tcp.h
 +++ b/include/linux/tcp.h
-@@ -484,4 +484,8 @@ static inline u16 tcp_mss_clamp(const struct tcp_sock *tp, u16 mss)
+@@ -475,4 +475,8 @@ static inline u16 tcp_mss_clamp(const struct tcp_sock *tp, u16 mss)
  
  	return (user_mss && user_mss < mss) ? user_mss : mss;
  }
@@ -50,10 +51,10 @@ index 711361af9ce0..9a478a0cd3a2 100644
 +
  #endif	/* _LINUX_TCP_H */
 diff --git a/include/net/tcp.h b/include/net/tcp.h
-index ac2f53fbfa6b..582c0caa9811 100644
+index 106e01c721e6..7d26b2057121 100644
 --- a/include/net/tcp.h
 +++ b/include/net/tcp.h
-@@ -51,6 +51,8 @@ void tcp_time_wait(struct sock *sk, int state, int timeo);
+@@ -54,6 +54,8 @@ void tcp_time_wait(struct sock *sk, int state, int timeo);
  
  #define MAX_TCP_HEADER	(128 + MAX_HEADER)
  #define MAX_TCP_OPTION_SPACE 40
@@ -63,10 +64,10 @@ index ac2f53fbfa6b..582c0caa9811 100644
  /*
   * Never offer a window over 32767 without using window scaling. Some
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index f12d500ec85c..79666ef8c2e2 100644
+index 24f32576038f..2d10174cef34 100644
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c
-@@ -3868,6 +3868,7 @@ void __init tcp_init(void)
+@@ -3796,6 +3796,7 @@ void __init tcp_init(void)
  	unsigned long limit;
  	unsigned int i;
  
@@ -75,10 +76,10 @@ index f12d500ec85c..79666ef8c2e2 100644
  		     FIELD_SIZEOF(struct sk_buff, cb));
  
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 38dfc308c0fb..d95ee40df6c2 100644
+index f903fcc55fd8..eaf8cf6b08d6 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
-@@ -1302,7 +1302,7 @@ static bool tcp_shifted_skb(struct sock *sk, struct sk_buff *prev,
+@@ -1310,7 +1310,7 @@ static bool tcp_shifted_skb(struct sock *sk, struct sk_buff *prev,
  	TCP_SKB_CB(skb)->seq += shifted;
  
  	tcp_skb_pcount_add(prev, pcount);
@@ -87,7 +88,7 @@ index 38dfc308c0fb..d95ee40df6c2 100644
  	tcp_skb_pcount_add(skb, -pcount);
  
  	/* When we're adding to gso_segs == 1, gso_size will be zero,
-@@ -1368,6 +1368,21 @@ static int skb_can_shift(const struct sk_buff *skb)
+@@ -1376,6 +1376,21 @@ static int skb_can_shift(const struct sk_buff *skb)
  	return !skb_headlen(skb) && skb_is_nonlinear(skb);
  }
  
@@ -109,7 +110,7 @@ index 38dfc308c0fb..d95ee40df6c2 100644
  /* Try collapsing SACK blocks spanning across multiple skbs to a single
   * skb.
   */
-@@ -1473,7 +1488,7 @@ static struct sk_buff *tcp_shift_skb_data(struct sock *sk, struct sk_buff *skb,
+@@ -1481,7 +1496,7 @@ static struct sk_buff *tcp_shift_skb_data(struct sock *sk, struct sk_buff *skb,
  	if (!after(TCP_SKB_CB(skb)->seq + len, tp->snd_una))
  		goto fallback;
  
@@ -118,7 +119,7 @@ index 38dfc308c0fb..d95ee40df6c2 100644
  		goto fallback;
  	if (!tcp_shifted_skb(sk, prev, skb, state, pcount, len, mss, dup_sack))
  		goto out;
-@@ -1491,11 +1506,10 @@ static struct sk_buff *tcp_shift_skb_data(struct sock *sk, struct sk_buff *skb,
+@@ -1499,11 +1514,10 @@ static struct sk_buff *tcp_shift_skb_data(struct sock *sk, struct sk_buff *skb,
  		goto out;
  
  	len = skb->len;
@@ -134,10 +135,10 @@ index 38dfc308c0fb..d95ee40df6c2 100644
  out:
  	return prev;
 diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index f429e856e263..b8e3bbb85211 100644
+index 835bc3789916..ce2c3e5c607d 100644
 --- a/net/ipv4/tcp_output.c
 +++ b/net/ipv4/tcp_output.c
-@@ -1454,8 +1454,8 @@ static inline int __tcp_mtu_to_mss(struct sock *sk, int pmtu)
+@@ -1470,8 +1470,8 @@ static inline int __tcp_mtu_to_mss(struct sock *sk, int pmtu)
  	mss_now -= icsk->icsk_ext_hdr_len;
  
  	/* Then reserve room for full set of TCP options and 8 bytes of data */
@@ -148,7 +149,7 @@ index f429e856e263..b8e3bbb85211 100644
  	return mss_now;
  }
  
-@@ -2747,7 +2747,7 @@ static bool tcp_collapse_retrans(struct sock *sk, struct sk_buff *skb)
+@@ -2725,7 +2725,7 @@ static bool tcp_collapse_retrans(struct sock *sk, struct sk_buff *skb)
  		if (next_skb_size <= skb_availroom(skb))
  			skb_copy_bits(next_skb, 0, skb_put(skb, next_skb_size),
  				      next_skb_size);

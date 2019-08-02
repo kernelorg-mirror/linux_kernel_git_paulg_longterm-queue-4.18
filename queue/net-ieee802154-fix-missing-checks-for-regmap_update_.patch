@@ -1,4 +1,4 @@
-From 22e8860cf8f777fbf6a83f2fb7127f682a8e9de4 Mon Sep 17 00:00:00 2001
+From dde53adc5a8ea43d3871ffd18e08bd21d48b108f Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Sun, 24 Mar 2019 18:18:56 -0500
 Subject: [PATCH] net: ieee802154: fix missing checks for regmap_update_bits
@@ -13,12 +13,13 @@ code upstream.
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Reviewed-by: Mukesh Ojha <mojha@codeaurora.org>
 Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ieee802154/mcr20a.c b/drivers/net/ieee802154/mcr20a.c
-index c589f5ae75bb..8bb53ec8d9cf 100644
+index e428277781ac..0901c76e1e47 100644
 --- a/drivers/net/ieee802154/mcr20a.c
 +++ b/drivers/net/ieee802154/mcr20a.c
-@@ -533,6 +533,8 @@ mcr20a_start(struct ieee802154_hw *hw)
+@@ -539,6 +539,8 @@ mcr20a_start(struct ieee802154_hw *hw)
  	dev_dbg(printdev(lp), "no slotted operation\n");
  	ret = regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL1,
  				 DAR_PHY_CTRL1_SLOTTED, 0x0);
@@ -27,7 +28,7 @@ index c589f5ae75bb..8bb53ec8d9cf 100644
  
  	/* enable irq */
  	enable_irq(lp->spi->irq);
-@@ -540,11 +542,15 @@ mcr20a_start(struct ieee802154_hw *hw)
+@@ -546,11 +548,15 @@ mcr20a_start(struct ieee802154_hw *hw)
  	/* Unmask SEQ interrupt */
  	ret = regmap_update_bits(lp->regmap_dar, DAR_PHY_CTRL2,
  				 DAR_PHY_CTRL2_SEQMSK, 0x0);

@@ -1,4 +1,4 @@
-From 46c874419652bbefdfed17420fd6e88d8a31d9ec Mon Sep 17 00:00:00 2001
+From da348457f92a3a4e1e051921cae8b3c818171c9c Mon Sep 17 00:00:00 2001
 From: Al Viro <viro@zeniv.linux.org.uk>
 Date: Wed, 10 Apr 2019 14:03:45 -0400
 Subject: [PATCH] securityfs: fix use-after-free on symlink traversal
@@ -10,12 +10,13 @@ to ->destroy_inode() and use of call_rcu(); free both the inode and symlink
 body in the callback.
 
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/inode.c b/security/inode.c
-index b7772a9b315e..421dd72b5876 100644
+index 8dd9ca8848e4..829f15672e01 100644
 --- a/security/inode.c
 +++ b/security/inode.c
-@@ -27,17 +27,22 @@
+@@ -26,17 +26,22 @@
  static struct vfsmount *mount;
  static int mount_count;
  

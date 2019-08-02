@@ -1,4 +1,4 @@
-From 933c1320847f5ed6b61a7d10f0a948aa98ccd7b0 Mon Sep 17 00:00:00 2001
+From ece1b0ce15df706883cef0dd6a484826cd4106d6 Mon Sep 17 00:00:00 2001
 From: Janusz Krzysztofik <jmkrzyszt@gmail.com>
 Date: Sun, 24 Mar 2019 20:21:12 -0400
 Subject: [PATCH] media: ov6650: Fix sensor possibly not detected on probe
@@ -26,12 +26,13 @@ Signed-off-by: Janusz Krzysztofik <jmkrzyszt@gmail.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/ov6650.c b/drivers/media/i2c/ov6650.c
-index c33fd584cb44..f9359b11fa5c 100644
+index 17a34b4a819d..a9264d515e54 100644
 --- a/drivers/media/i2c/ov6650.c
 +++ b/drivers/media/i2c/ov6650.c
-@@ -814,6 +814,8 @@ static int ov6650_video_probe(struct i2c_client *client)
+@@ -815,6 +815,8 @@ static int ov6650_video_probe(struct i2c_client *client)
  	if (ret < 0)
  		return ret;
  

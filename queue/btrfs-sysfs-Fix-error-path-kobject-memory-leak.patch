@@ -1,4 +1,4 @@
-From 450ff8348808a89cc27436771aa05c2b90c0eef1 Mon Sep 17 00:00:00 2001
+From 704b554b50fdc34e1e3fdce41f6a788c8bfef5c9 Mon Sep 17 00:00:00 2001
 From: "Tobin C. Harding" <tobin@kernel.org>
 Date: Mon, 13 May 2019 13:39:11 +1000
 Subject: [PATCH] btrfs: sysfs: Fix error path kobject memory leak
@@ -20,12 +20,13 @@ Reviewed-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Tobin C. Harding <tobin@kernel.org>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/extent-tree.c b/fs/btrfs/extent-tree.c
-index f79e477a378e..9bcb3570750e 100644
+index 1afd2f623ec2..a9cd57212f0c 100644
 --- a/fs/btrfs/extent-tree.c
 +++ b/fs/btrfs/extent-tree.c
-@@ -3882,8 +3882,7 @@ static int create_space_info(struct btrfs_fs_info *info, u64 flags)
+@@ -4040,8 +4040,7 @@ static int create_space_info(struct btrfs_fs_info *info, u64 flags)
  				    info->space_info_kobj, "%s",
  				    alloc_name(space_info->flags));
  	if (ret) {

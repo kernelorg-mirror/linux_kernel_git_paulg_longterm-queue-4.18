@@ -1,4 +1,4 @@
-From 96919b6d22af6a667d69e0a1b4d384e823191681 Mon Sep 17 00:00:00 2001
+From 6ceaab2e3e5f52432a96cf4d80ffbb7dc0423176 Mon Sep 17 00:00:00 2001
 From: Coly Li <colyli@suse.de>
 Date: Thu, 25 Apr 2019 00:48:34 +0800
 Subject: [PATCH] bcache: add failure check to run_cache_set() for journal
@@ -29,6 +29,7 @@ in same time.
 
 Signed-off-by: Coly Li <colyli@suse.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
 index f78916eb95af..cdc432db330c 100644

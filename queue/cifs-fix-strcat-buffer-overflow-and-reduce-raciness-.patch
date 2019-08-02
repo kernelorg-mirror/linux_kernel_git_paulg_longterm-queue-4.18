@@ -1,4 +1,4 @@
-From 6a54b2e002c9d00b398d35724c79f9fe0d9b38fb Mon Sep 17 00:00:00 2001
+From 5769cf19d2721caa487091695a537a2382d1950e Mon Sep 17 00:00:00 2001
 From: Christoph Probst <kernel@probst.it>
 Date: Tue, 7 May 2019 17:16:40 +0200
 Subject: [PATCH] cifs: fix strcat buffer overflow and reduce raciness in
@@ -16,12 +16,13 @@ Signed-off-by: Christoph Probst <kernel@probst.it>
 Reviewed-by: Pavel Shilovsky <pshilov@microsoft.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 CC: Stable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2ops.c b/fs/cifs/smb2ops.c
-index 860dd1696830..4313cb04549e 100644
+index 0c1d6fed4eba..27931cab4a16 100644
 --- a/fs/cifs/smb2ops.c
 +++ b/fs/cifs/smb2ops.c
-@@ -2974,26 +2974,28 @@ smb21_set_oplock_level(struct cifsInodeInfo *cinode, __u32 oplock,
+@@ -2216,26 +2216,28 @@ smb21_set_oplock_level(struct cifsInodeInfo *cinode, __u32 oplock,
  		       unsigned int epoch, bool *purge_cache)
  {
  	char message[5] = {0};

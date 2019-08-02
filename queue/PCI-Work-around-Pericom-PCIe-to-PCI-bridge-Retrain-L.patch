@@ -1,4 +1,4 @@
-From 4ec73791a64bab25cabf16a6067ee478692e506d Mon Sep 17 00:00:00 2001
+From 182a7ce2636b7450098d7912b0c41a2fa70c2051 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Stefan=20M=C3=A4tje?= <stefan.maetje@esd.eu>
 Date: Fri, 29 Mar 2019 18:07:35 +0100
 Subject: [PATCH] PCI: Work around Pericom PCIe-to-PCI bridge Retrain Link
@@ -35,12 +35,13 @@ Signed-off-by: Stefan Mätje <stefan.maetje@esd.eu>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 CC: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
-index 4fa37622ad66..38e7017478b5 100644
+index 131cf75632b5..50ee40870811 100644
 --- a/drivers/pci/pcie/aspm.c
 +++ b/drivers/pci/pcie/aspm.c
-@@ -205,6 +205,15 @@ static bool pcie_retrain_link(struct pcie_link_state *link)
+@@ -207,6 +207,15 @@ static bool pcie_retrain_link(struct pcie_link_state *link)
  	pcie_capability_read_word(parent, PCI_EXP_LNKCTL, &reg16);
  	reg16 |= PCI_EXP_LNKCTL_RL;
  	pcie_capability_write_word(parent, PCI_EXP_LNKCTL, reg16);
@@ -57,10 +58,10 @@ index 4fa37622ad66..38e7017478b5 100644
  	/* Wait for link training end. Break out after waiting for timeout */
  	start_jiffies = jiffies;
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index a59ad09ce911..6f34e17c98f4 100644
+index 17d10d299e2e..70366add1794 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -2245,6 +2245,23 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x10f1, quirk_disable_aspm_l0s);
+@@ -2210,6 +2210,23 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x10f1, quirk_disable_aspm_l0s);
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x10f4, quirk_disable_aspm_l0s);
  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x1508, quirk_disable_aspm_l0s);
  
@@ -85,10 +86,10 @@ index a59ad09ce911..6f34e17c98f4 100644
  {
  	u32 class = dev->class;
 diff --git a/include/linux/pci.h b/include/linux/pci.h
-index 77448215ef5b..2c056a7a728a 100644
+index c133ccfa002e..282c32144858 100644
 --- a/include/linux/pci.h
 +++ b/include/linux/pci.h
-@@ -348,6 +348,8 @@ struct pci_dev {
+@@ -342,6 +342,8 @@ struct pci_dev {
  	unsigned int	hotplug_user_indicators:1; /* SlotCtl indicators
  						      controlled exclusively by
  						      user sysfs */

@@ -1,4 +1,4 @@
-From ee37e62191a59d253fc916b9fc763deb777211e2 Mon Sep 17 00:00:00 2001
+From 893387c433bda0bedf3478085f054fb341e73083 Mon Sep 17 00:00:00 2001
 From: Yufen Yu <yuyufen@huawei.com>
 Date: Tue, 2 Apr 2019 14:22:14 +0800
 Subject: [PATCH] md: add mddev->pers to avoid potential NULL pointer
@@ -17,12 +17,13 @@ Cc: <stable@vger.kernel.org> # 4.4+
 Reviewed-by: NeilBrown <neilb@suse.com>
 Signed-off-by: Yufen Yu <yuyufen@huawei.com>
 Signed-off-by: Song Liu <songliubraving@fb.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 1fa2682951f1..664b77ceaf2d 100644
+index 71665e2c30eb..889a6eedfd46 100644
 --- a/drivers/md/md.c
 +++ b/drivers/md/md.c
-@@ -2850,8 +2850,10 @@ state_store(struct md_rdev *rdev, const char *buf, size_t len)
+@@ -2866,8 +2866,10 @@ state_store(struct md_rdev *rdev, const char *buf, size_t len)
  			err = 0;
  		}
  	} else if (cmd_match(buf, "re-add")) {

@@ -1,4 +1,4 @@
-From b4e467c82f8c12af78b6f6fa5730cb7dea7af1b4 Mon Sep 17 00:00:00 2001
+From 1d2ccb47c35b647e8d76ae81bdd8e53ff32e9fca Mon Sep 17 00:00:00 2001
 From: Daniele Palmas <dnlplm@gmail.com>
 Date: Wed, 15 May 2019 17:29:43 +0200
 Subject: [PATCH] net: usb: qmi_wwan: add Telit 0x1260 and 0x1261 compositions
@@ -13,12 +13,13 @@ Added support for Telit LE910Cx 0x1260 and 0x1261 compositions.
 Signed-off-by: Daniele Palmas <dnlplm@gmail.com>
 Acked-by: Bjørn Mork <bjorn@mork.no>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
-index 5c3ac97519b7..d9a6699abe59 100644
+index 7682748caec9..a7db139ea1b4 100644
 --- a/drivers/net/usb/qmi_wwan.c
 +++ b/drivers/net/usb/qmi_wwan.c
-@@ -1259,6 +1259,8 @@ static const struct usb_device_id products[] = {
+@@ -1226,6 +1226,8 @@ static const struct usb_device_id products[] = {
  	{QMI_FIXED_INTF(0x1bc7, 0x1101, 3)},	/* Telit ME910 dual modem */
  	{QMI_FIXED_INTF(0x1bc7, 0x1200, 5)},	/* Telit LE920 */
  	{QMI_QUIRK_SET_DTR(0x1bc7, 0x1201, 2)},	/* Telit LE920, LE920A4 */

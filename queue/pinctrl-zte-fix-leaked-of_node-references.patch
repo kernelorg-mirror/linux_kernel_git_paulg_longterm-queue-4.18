@@ -1,4 +1,4 @@
-From 02d15f0d80720545f1f4922a1550ea4aaad4e152 Mon Sep 17 00:00:00 2001
+From ce59bd4e006d9d59e95aeeda799abe3fe9978fa9 Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Fri, 12 Apr 2019 14:02:23 +0800
 Subject: [PATCH] pinctrl: zte: fix leaked of_node references
@@ -24,6 +24,7 @@ Cc: linux-gpio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
 Acked-by: Shawn Guo <shawnguo@kernel.org>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pinctrl/zte/pinctrl-zx.c b/drivers/pinctrl/zte/pinctrl-zx.c
 index caa44dd2880a..3cb69309912b 100644

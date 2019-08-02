@@ -1,4 +1,4 @@
-From 88ef66a28391ea7b624bfb7508a5b015c13b28f3 Mon Sep 17 00:00:00 2001
+From 8e509122a13ec076d6114f5154fc3f43dffc54f7 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Bj=C3=B8rn=20Mork?= <bjorn@mork.no>
 Date: Wed, 24 Apr 2019 19:12:46 +0200
 Subject: [PATCH] qmi_wwan: new Wistron, ZTE and D-Link devices
@@ -79,12 +79,13 @@ MI_04 ZTE Composite ADB Interface
 Reported-by: Lars Melin <larsm17@gmail.com>
 Signed-off-by: Bjørn Mork <bjorn@mork.no>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/qmi_wwan.c b/drivers/net/usb/qmi_wwan.c
-index 9195f3476b1d..679e404a5224 100644
+index a7db139ea1b4..f10937ca20f6 100644
 --- a/drivers/net/usb/qmi_wwan.c
 +++ b/drivers/net/usb/qmi_wwan.c
-@@ -1122,9 +1122,16 @@ static const struct usb_device_id products[] = {
+@@ -1108,9 +1108,16 @@ static const struct usb_device_id products[] = {
  	{QMI_FIXED_INTF(0x0846, 0x68d3, 8)},	/* Netgear Aircard 779S */
  	{QMI_FIXED_INTF(0x12d1, 0x140c, 1)},	/* Huawei E173 */
  	{QMI_FIXED_INTF(0x12d1, 0x14ac, 1)},	/* Huawei E1820 */
@@ -101,7 +102,7 @@ index 9195f3476b1d..679e404a5224 100644
  	{QMI_FIXED_INTF(0x1435, 0xd191, 4)},	/* Wistron NeWeb D19Q1 */
  	{QMI_QUIRK_SET_DTR(0x1508, 0x1001, 4)},	/* Fibocom NL668 series */
  	{QMI_FIXED_INTF(0x16d8, 0x6003, 0)},	/* CMOTech 6003 */
-@@ -1180,6 +1187,7 @@ static const struct usb_device_id products[] = {
+@@ -1166,6 +1173,7 @@ static const struct usb_device_id products[] = {
  	{QMI_FIXED_INTF(0x19d2, 0x0265, 4)},	/* ONDA MT8205 4G LTE */
  	{QMI_FIXED_INTF(0x19d2, 0x0284, 4)},	/* ZTE MF880 */
  	{QMI_FIXED_INTF(0x19d2, 0x0326, 4)},	/* ZTE MF821D */
@@ -109,7 +110,7 @@ index 9195f3476b1d..679e404a5224 100644
  	{QMI_FIXED_INTF(0x19d2, 0x0412, 4)},	/* Telewell TW-LTE 4G */
  	{QMI_FIXED_INTF(0x19d2, 0x1008, 4)},	/* ZTE (Vodafone) K3570-Z */
  	{QMI_FIXED_INTF(0x19d2, 0x1010, 4)},	/* ZTE (Vodafone) K3571-Z */
-@@ -1200,7 +1208,9 @@ static const struct usb_device_id products[] = {
+@@ -1186,7 +1194,9 @@ static const struct usb_device_id products[] = {
  	{QMI_FIXED_INTF(0x19d2, 0x1425, 2)},
  	{QMI_FIXED_INTF(0x19d2, 0x1426, 2)},	/* ZTE MF91 */
  	{QMI_FIXED_INTF(0x19d2, 0x1428, 2)},	/* Telewell TW-LTE 4G v2 */

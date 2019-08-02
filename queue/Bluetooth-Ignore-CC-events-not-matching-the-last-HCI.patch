@@ -1,4 +1,4 @@
-From 4db84a4886d5a57df99e417f7ad51e92635678e6 Mon Sep 17 00:00:00 2001
+From 8a8b6a33277f0c05355a2adb2cf79754793b4815 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Jo=C3=A3o=20Paulo=20Rechi=20Vita?= <jprvita@gmail.com>
 Date: Thu, 2 May 2019 10:01:52 +0800
 Subject: [PATCH] Bluetooth: Ignore CC events not matching the last HCI command
@@ -88,6 +88,7 @@ Bluetooth monitor ver 5.50
 
 Signed-off-by: João Paulo Rechi Vita <jprvita@endlessm.com>
 Signed-off-by: Marcel Holtmann <marcel@holtmann.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
 index 1668211297a9..d433e06989d5 100644

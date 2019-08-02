@@ -1,4 +1,4 @@
-From d350ea462f718d5b40ca4dacb12d81ef3d7cf617 Mon Sep 17 00:00:00 2001
+From 765faf7f06bfab4b386249893bd1873ef37a725d Mon Sep 17 00:00:00 2001
 From: Luca Coelho <luciano.coelho@intel.com>
 Date: Tue, 16 Apr 2019 12:57:21 +0300
 Subject: [PATCH] iwlwifi: mvm: check for length correctness in
@@ -45,6 +45,7 @@ Fix that by checking the lengths for correctness and trigger a warning
 to show that we have received wrong data.
 
 Signed-off-by: Luca Coelho <luciano.coelho@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c b/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
 index 129c4c09648d..ce6c0c919189 100644

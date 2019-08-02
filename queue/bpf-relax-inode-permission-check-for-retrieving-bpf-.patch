@@ -1,4 +1,4 @@
-From e547ff3f803e779a3898f1f48447b29f43c54085 Mon Sep 17 00:00:00 2001
+From 18df6ff15083b5bfed08acc557645f0647aaef2c Mon Sep 17 00:00:00 2001
 From: Chenbo Feng <fengc@google.com>
 Date: Tue, 14 May 2019 19:42:57 -0700
 Subject: [PATCH] bpf: relax inode permission check for retrieving bpf program
@@ -16,12 +16,13 @@ processes that flush and restore iptables rules.
 
 Signed-off-by: Chenbo Feng <fengc@google.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/bpf/inode.c b/kernel/bpf/inode.c
-index bc53e5b20ddc..84a80b02db99 100644
+index fc8b6c9e6916..2ebc5bfea762 100644
 --- a/kernel/bpf/inode.c
 +++ b/kernel/bpf/inode.c
-@@ -518,7 +518,7 @@ out:
+@@ -517,7 +517,7 @@ int bpf_obj_get_user(const char __user *pathname, int flags)
  static struct bpf_prog *__get_prog_inode(struct inode *inode, enum bpf_prog_type type)
  {
  	struct bpf_prog *prog;

@@ -1,4 +1,4 @@
-From ee0ed02ca93ef1ecf8963ad96638795d55af2c14 Mon Sep 17 00:00:00 2001
+From 3ca06a25f5044ea17bc7aea0ba2e56ba5cddf9e1 Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 23 May 2019 23:35:28 -0400
 Subject: [PATCH] ext4: do not delete unlinked inode from orphan list on failed
@@ -17,12 +17,13 @@ Reviewed-by: Ira Weiny <ira.weiny@intel.com>
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 9bcb7f2b86dd..c7f77c643008 100644
+index 21337a9f3073..ea71bd4e6f3d 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -5625,7 +5625,7 @@ int ext4_setattr(struct dentry *dentry, struct iattr *attr)
+@@ -5563,7 +5563,7 @@ int ext4_setattr(struct dentry *dentry, struct iattr *attr)
  			up_write(&EXT4_I(inode)->i_data_sem);
  			ext4_journal_stop(handle);
  			if (error) {

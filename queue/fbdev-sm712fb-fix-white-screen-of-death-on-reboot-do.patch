@@ -1,4 +1,4 @@
-From 8069053880e0ee3a75fd6d7e0a30293265fe3de4 Mon Sep 17 00:00:00 2001
+From 2782a06a0bfaf3856fdb3cfe5aa651439dce5281 Mon Sep 17 00:00:00 2001
 From: Yifeng Li <tomli@tomli.me>
 Date: Mon, 1 Apr 2019 17:46:58 +0200
 Subject: [PATCH] fbdev: sm712fb: fix white screen of death on reboot, don't
@@ -26,12 +26,13 @@ Tested-by: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
 Cc: Teddy Wang <teddy.wang@siliconmotion.com>
 Cc: <stable@vger.kernel.org>  # v4.4+
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/sm712fb.c b/drivers/video/fbdev/sm712fb.c
-index 502d0de2feec..d05379affa32 100644
+index 1199895f5c34..1a3d232c2916 100644
 --- a/drivers/video/fbdev/sm712fb.c
 +++ b/drivers/video/fbdev/sm712fb.c
-@@ -1171,8 +1171,12 @@ static void sm7xx_set_timing(struct smtcfb_info *sfb)
+@@ -1173,8 +1173,12 @@ static void sm7xx_set_timing(struct smtcfb_info *sfb)
  			smtc_crtcw(i, vgamode[j].init_cr00_cr18[i]);
  
  		/* init CRTC register CR30 - CR4D */

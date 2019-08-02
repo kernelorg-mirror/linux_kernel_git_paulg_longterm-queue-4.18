@@ -1,4 +1,4 @@
-From 3d0306a86d9cb327c833c7dbf1256f9f519f906d Mon Sep 17 00:00:00 2001
+From a0572cc86a579345b9310e38a180d80316785e4d Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Mon, 29 Apr 2019 13:08:14 +0100
 Subject: [PATCH] Btrfs: do not abort transaction at btrfs_update_root() after
@@ -31,6 +31,7 @@ Cc: stable@vger.kernel.org # 4.4+
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Reviewed-by: Anand Jain <anand.jain@oracle.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/root-tree.c b/fs/btrfs/root-tree.c
 index c451285976ac..787e2bcd96c8 100644

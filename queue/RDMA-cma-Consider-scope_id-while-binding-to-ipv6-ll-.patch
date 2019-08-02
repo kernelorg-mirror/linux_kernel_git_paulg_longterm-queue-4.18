@@ -1,4 +1,4 @@
-From 5d7ed2f27bbd482fd29e6b2e204b1a1ee8a0b268 Mon Sep 17 00:00:00 2001
+From 630d3a9bf87d48032ca684b8c84bad33b9423ded Mon Sep 17 00:00:00 2001
 From: Parav Pandit <parav@mellanox.com>
 Date: Wed, 10 Apr 2019 11:23:04 +0300
 Subject: [PATCH] RDMA/cma: Consider scope_id while binding to ipv6 ll address
@@ -30,12 +30,13 @@ Signed-off-by: Parav Pandit <parav@mellanox.com>
 Reviewed-by: Daniel Jurgens <danielj@mellanox.com>
 Signed-off-by: Leon Romanovsky <leonro@mellanox.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
-index 7e139b3839dc..088b5495e199 100644
+index 23338307faf8..f882cdd9e94d 100644
 --- a/drivers/infiniband/core/cma.c
 +++ b/drivers/infiniband/core/cma.c
-@@ -1177,18 +1177,31 @@ static inline bool cma_any_addr(const struct sockaddr *addr)
+@@ -1071,18 +1071,31 @@ static inline int cma_any_addr(struct sockaddr *addr)
  	return cma_zero_addr(addr) || cma_loopback_addr(addr);
  }
  

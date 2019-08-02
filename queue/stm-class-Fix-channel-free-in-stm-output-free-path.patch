@@ -1,4 +1,4 @@
-From ee496da4c3915de3232b5f5cd20e21ae3e46fe8d Mon Sep 17 00:00:00 2001
+From cd6b784195f2aa03692f0ca2dd1e486643af7480 Mon Sep 17 00:00:00 2001
 From: Tingwei Zhang <tingwei@codeaurora.org>
 Date: Wed, 17 Apr 2019 10:35:34 +0300
 Subject: [PATCH] stm class: Fix channel free in stm output free path
@@ -19,9 +19,10 @@ Signed-off-by: Sai Prakash Ranjan <saiprakash.ranjan@codeaurora.org>
 Cc: stable@vger.kernel.org # v4.4
 Signed-off-by: Alexander Shishkin <alexander.shishkin@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwtracing/stm/core.c b/drivers/hwtracing/stm/core.c
-index c7ba8acfd4d5..5b5807cbcf7c 100644
+index 9d55e104400c..1caca7376e74 100644
 --- a/drivers/hwtracing/stm/core.c
 +++ b/drivers/hwtracing/stm/core.c
 @@ -218,8 +218,8 @@ stm_output_disclaim(struct stm_device *stm, struct stm_output *output)

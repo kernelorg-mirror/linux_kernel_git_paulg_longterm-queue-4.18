@@ -1,4 +1,4 @@
-From 2aa02187dcd386f1fb6d2f71f659ac1d5fb752d9 Mon Sep 17 00:00:00 2001
+From e5eaef7562a0ce62bb9747fd701fc1f693292b2c Mon Sep 17 00:00:00 2001
 From: Yang Yingliang <yangyingliang@huawei.com>
 Date: Thu, 20 Jun 2019 10:18:14 +0800
 Subject: [PATCH] modules: fix BUG when load module with rodata=n
@@ -50,6 +50,7 @@ Suggested-by: Jian Cheng <cj.chengjian@huawei.com>
 Reviewed-by: Nadav Amit <namit@vmware.com>
 Signed-off-by: Yang Yingliang <yangyingliang@huawei.com>
 Signed-off-by: Jessica Yu <jeyu@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/module.c b/kernel/module.c
 index e0419d730034..4f754a06ea95 100644

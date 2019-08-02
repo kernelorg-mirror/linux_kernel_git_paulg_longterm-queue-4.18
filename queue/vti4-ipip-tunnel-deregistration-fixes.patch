@@ -1,4 +1,4 @@
-From 5483844c3fc18474de29f5d6733003526e0a9f78 Mon Sep 17 00:00:00 2001
+From 7967c0d78d6e2639665a3385bdf9c649d31ef30d Mon Sep 17 00:00:00 2001
 From: Jeremy Sowden <jeremy@azazel.net>
 Date: Tue, 19 Mar 2019 15:39:20 +0000
 Subject: [PATCH] vti4: ipip tunnel deregistration fixes.
@@ -14,9 +14,10 @@ The tunnel was not deregistered during module-exit.
 Fixes: dd9ee3444014e ("vti4: Fix a ipip packet processing bug in 'IPCOMP' virtual tunnel")
 Signed-off-by: Jeremy Sowden <jeremy@azazel.net>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/ip_vti.c b/net/ipv4/ip_vti.c
-index 68a21bf75dd0..b6235ca09fa5 100644
+index 40a7cd56e008..808f8d15c519 100644
 --- a/net/ipv4/ip_vti.c
 +++ b/net/ipv4/ip_vti.c
 @@ -659,9 +659,9 @@ static int __init vti_init(void)
@@ -31,7 +32,7 @@ index 68a21bf75dd0..b6235ca09fa5 100644
  xfrm_proto_comp_failed:
  	xfrm4_protocol_deregister(&vti_ah4_protocol, IPPROTO_AH);
  xfrm_proto_ah_failed:
-@@ -676,6 +676,7 @@ pernet_dev_failed:
+@@ -676,6 +676,7 @@ static int __init vti_init(void)
  static void __exit vti_fini(void)
  {
  	rtnl_link_unregister(&vti_link_ops);

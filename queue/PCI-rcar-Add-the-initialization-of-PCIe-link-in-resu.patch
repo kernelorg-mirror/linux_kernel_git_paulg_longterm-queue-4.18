@@ -1,4 +1,4 @@
-From be20bbcb0a8cb5597cc62b3e28d275919f3431df Mon Sep 17 00:00:00 2001
+From 325ee39d4c6878f8776df44893b4c68e0ae82904 Mon Sep 17 00:00:00 2001
 From: Kazufumi Ikeda <kaz-ikeda@xc.jp.nec.com>
 Date: Mon, 25 Mar 2019 20:43:19 +0100
 Subject: [PATCH] PCI: rcar: Add the initialization of PCIe link in
@@ -27,6 +27,7 @@ Cc: Phil Edworthy <phil.edworthy@renesas.com>
 Cc: Simon Horman <horms+renesas@verge.net.au>
 Cc: Wolfram Sang <wsa@the-dreams.de>
 Cc: linux-renesas-soc@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/controller/pcie-rcar.c b/drivers/pci/controller/pcie-rcar.c
 index c8febb009454..6a4e435bd35f 100644
@@ -56,7 +57,7 @@ index c8febb009454..6a4e435bd35f 100644
  
  	err = pci_parse_request_of_pci_ranges(dev, &pcie->resources, NULL);
  	if (err)
-@@ -1221,10 +1224,28 @@ err_free_bridge:
+@@ -1221,10 +1224,28 @@ static int rcar_pcie_probe(struct platform_device *pdev)
  	return err;
  }
  

@@ -1,4 +1,4 @@
-From 65a901c631c16cc2997bd2aab35912417fc597db Mon Sep 17 00:00:00 2001
+From 3b9c6e42e434997019ac60e794fdae6ef93b043e Mon Sep 17 00:00:00 2001
 From: Jan Kara <jack@suse.cz>
 Date: Thu, 23 May 2019 23:07:08 -0400
 Subject: [PATCH] ext4: wait for outstanding dio during truncate in nojournal
@@ -17,6 +17,7 @@ Fixes: 1c9114f9c0f1 ("ext4: serialize unlocked dio reads with truncate")
 Reviewed-by: Ira Weiny <ira.weiny@intel.com>
 Signed-off-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
 index ea71bd4e6f3d..80cacfdeea95 100644

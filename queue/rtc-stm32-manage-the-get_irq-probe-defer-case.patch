@@ -1,4 +1,4 @@
-From cf612c5949aca2bd81a1e28688957c8149ea2693 Mon Sep 17 00:00:00 2001
+From 456eaa13872d6d636f2079f620e9a585e9c12c9c Mon Sep 17 00:00:00 2001
 From: Fabien Dessenne <fabien.dessenne@st.com>
 Date: Wed, 24 Apr 2019 14:26:48 +0200
 Subject: [PATCH] rtc: stm32: manage the get_irq probe defer case
@@ -10,6 +10,7 @@ Manage the -EPROBE_DEFER error case for the wake IRQ.
 Signed-off-by: Fabien Dessenne <fabien.dessenne@st.com>
 Acked-by: Amelie Delaunay <amelie.delaunay@st.com>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/rtc/rtc-stm32.c b/drivers/rtc/rtc-stm32.c
 index c5908cfea234..8e6c9b3bcc29 100644

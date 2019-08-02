@@ -1,4 +1,4 @@
-From ea751227c813ab833609afecfeedaf0aa26f327e Mon Sep 17 00:00:00 2001
+From 792770eb078e8c768184f8fc18a89339dc25624f Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Tue, 16 Apr 2019 15:12:23 +0200
 Subject: [PATCH] ASoC: imx: fix fiq dependencies
@@ -31,12 +31,13 @@ one of its potential users is built-in.
 Fixes: ff40260f79dc ("ASoC: fsl: refine DMA/FIQ dependencies")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/fsl/Kconfig b/sound/soc/fsl/Kconfig
-index d87c842806bd..55ed47c599e2 100644
+index 2e75b5bc5f1d..f721cd4e3f97 100644
 --- a/sound/soc/fsl/Kconfig
 +++ b/sound/soc/fsl/Kconfig
-@@ -189,16 +189,17 @@ config SND_MPC52xx_SOC_EFIKA
+@@ -173,16 +173,17 @@ config SND_MPC52xx_SOC_EFIKA
  
  endif # SND_POWERPC_SOC
  

@@ -1,4 +1,4 @@
-From f6b50160a06d4a0d6a3999ab0c5aec4f52dba248 Mon Sep 17 00:00:00 2001
+From a1c8137a81d89cd5d6fbfb47dfe5e42ea6ea2f94 Mon Sep 17 00:00:00 2001
 From: Hou Tao <houtao1@huawei.com>
 Date: Mon, 22 Apr 2019 21:23:21 +0800
 Subject: [PATCH] brd: re-enable __GFP_HIGHMEM in brd_insert_page()
@@ -16,9 +16,10 @@ Cc: stable@vger.kernel.org
 Fixes: 7a862fbbdec6 ("brd: remove dax support")
 Signed-off-by: Hou Tao <houtao1@huawei.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/brd.c b/drivers/block/brd.c
-index c18586fccb6f..17defbf4f332 100644
+index 739f8dfd6fd7..49f143206868 100644
 --- a/drivers/block/brd.c
 +++ b/drivers/block/brd.c
 @@ -96,13 +96,8 @@ static struct page *brd_insert_page(struct brd_device *brd, sector_t sector)

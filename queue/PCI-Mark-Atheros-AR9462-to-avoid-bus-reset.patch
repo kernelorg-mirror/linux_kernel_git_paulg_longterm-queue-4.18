@@ -1,4 +1,4 @@
-From 6afb7e26978da5e86e57e540fdce65c8b04f398a Mon Sep 17 00:00:00 2001
+From 972d58b1f3dbed8fb86277da34655bf300a55ba7 Mon Sep 17 00:00:00 2001
 From: James Prestwood <james.prestwood@linux.intel.com>
 Date: Mon, 7 Jan 2019 13:32:48 -0800
 Subject: [PATCH] PCI: Mark Atheros AR9462 to avoid bus reset
@@ -14,12 +14,13 @@ Link: https://lore.kernel.org/linux-pci/20190107213248.3034-1-james.prestwood@li
 Signed-off-by: James Prestwood <james.prestwood@linux.intel.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 CC: stable@vger.kernel.org	# v3.14+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 68bee35fcafa..9b9e28854a58 100644
+index cb93c1ca255d..17d10d299e2e 100644
 --- a/drivers/pci/quirks.c
 +++ b/drivers/pci/quirks.c
-@@ -3408,6 +3408,7 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATHEROS, 0x0030, quirk_no_bus_reset);
+@@ -3370,6 +3370,7 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATHEROS, 0x0030, quirk_no_bus_reset);
  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATHEROS, 0x0032, quirk_no_bus_reset);
  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATHEROS, 0x003c, quirk_no_bus_reset);
  DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATHEROS, 0x0033, quirk_no_bus_reset);

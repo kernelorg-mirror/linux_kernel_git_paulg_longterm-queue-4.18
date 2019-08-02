@@ -1,4 +1,4 @@
-From 8149069db81853570a665f5e5648c0e526dc0e43 Mon Sep 17 00:00:00 2001
+From 677314d011c67f847ccf2464e96649f22771878c Mon Sep 17 00:00:00 2001
 From: Pan Bian <bianpan2016@163.com>
 Date: Wed, 17 Apr 2019 17:41:23 +0800
 Subject: [PATCH] p54: drop device reference count if fails to enable device
@@ -13,6 +13,7 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Pan Bian <bianpan2016@163.com>
 Acked-by: Christian Lamparter <chunkeey@gmail.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/intersil/p54/p54pci.c b/drivers/net/wireless/intersil/p54/p54pci.c
 index 27a49068d32d..57ad56435dda 100644

@@ -1,4 +1,4 @@
-From a823742631667af77db040d47773a99ea3cc1616 Mon Sep 17 00:00:00 2001
+From 6c59f864ffa876575c16c59bba40fe07565d0fa9 Mon Sep 17 00:00:00 2001
 From: Sagi Grimberg <sagi@grimberg.me>
 Date: Mon, 11 Mar 2019 15:02:25 -0700
 Subject: [PATCH] nvme: set 0 capacity if namespace block size exceeds
@@ -14,6 +14,7 @@ This issue encountered when the nvmet namespace was backed by a tempfile.
 Signed-off-by: Sagi Grimberg <sagi@grimberg.me>
 Reviewed-by: Keith Busch <keith.busch@intel.com>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
 index 9ba161293046..0dae0fca9a23 100644

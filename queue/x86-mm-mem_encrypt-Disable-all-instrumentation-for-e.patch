@@ -1,4 +1,4 @@
-From 8e115ee85242114f90a961dd397b7e591acda1ee Mon Sep 17 00:00:00 2001
+From 9e7e881154e120515940b23bcdb832ba21de3574 Mon Sep 17 00:00:00 2001
 From: Gary Hook <Gary.Hook@amd.com>
 Date: Mon, 29 Apr 2019 22:22:58 +0000
 Subject: [PATCH] x86/mm/mem_encrypt: Disable all instrumentation for early SME
@@ -47,6 +47,7 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/155657657552.7116.18363762932464011367.stgit@sosrh3.amd.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/lib/Makefile b/arch/x86/lib/Makefile
 index 25a972c61b0a..3c19d60316a8 100644

@@ -1,4 +1,4 @@
-From e209783d66bca04b5fce4429e59338517ffc1a0b Mon Sep 17 00:00:00 2001
+From 10b94cddb19f5d639382d03303274bb14f2c2c4a Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bvanassche@acm.org>
 Date: Wed, 17 Apr 2019 14:44:28 -0700
 Subject: [PATCH] scsi: qla2xxx: Fix abort handling in
@@ -20,12 +20,13 @@ Fixes: a07100e00ac4 ("qla2xxx: Fix TMR ABORT interaction issue between qla2xxx a
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 Acked-by: Himanshu Madhani <hmadhani@marvell.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qla2xxx/tcm_qla2xxx.c b/drivers/scsi/qla2xxx/tcm_qla2xxx.c
-index b1cf2aa03de7..aa2de81e2dcc 100644
+index edfcb98aa4ef..27247ab21d83 100644
 --- a/drivers/scsi/qla2xxx/tcm_qla2xxx.c
 +++ b/drivers/scsi/qla2xxx/tcm_qla2xxx.c
-@@ -393,6 +393,8 @@ static int tcm_qla2xxx_write_pending(struct se_cmd *se_cmd)
+@@ -390,6 +390,8 @@ static int tcm_qla2xxx_write_pending(struct se_cmd *se_cmd)
  			cmd->se_cmd.transport_state,
  			cmd->se_cmd.t_state,
  			cmd->se_cmd.se_cmd_flags);

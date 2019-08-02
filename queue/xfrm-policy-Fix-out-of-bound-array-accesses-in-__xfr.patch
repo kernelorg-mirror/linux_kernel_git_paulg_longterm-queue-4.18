@@ -1,4 +1,4 @@
-From b805d78d300bcf2c83d6df7da0c818b0fee41427 Mon Sep 17 00:00:00 2001
+From 60611844555fb2dbbe4a0ee6c85d98da1ad25f08 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Thu, 28 Feb 2019 15:18:59 +0800
 Subject: [PATCH] xfrm: policy: Fix out-of-bound array accesses in
@@ -67,12 +67,13 @@ Fixes: e682adf021be ("xfrm: Try to honor policy index if it's supplied by user")
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Acked-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index a131f9ff979e..8d4d52fd457b 100644
+index 5730076f6fe0..005f395f57dc 100644
 --- a/net/xfrm/xfrm_user.c
 +++ b/net/xfrm/xfrm_user.c
-@@ -1424,7 +1424,7 @@ static int verify_newpolicy_info(struct xfrm_userpolicy_info *p)
+@@ -1387,7 +1387,7 @@ static int verify_newpolicy_info(struct xfrm_userpolicy_info *p)
  	ret = verify_policy_dir(p->dir);
  	if (ret)
  		return ret;

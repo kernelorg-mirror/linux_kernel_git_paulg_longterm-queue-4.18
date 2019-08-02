@@ -1,4 +1,4 @@
-From ede95a63b5e84ddeea6b0c473b36ab8bfd8c6ce3 Mon Sep 17 00:00:00 2001
+From bac880923c088cfaa934451b72f5774312ca69da Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Tue, 23 Oct 2018 01:11:04 +0200
 Subject: [PATCH] bpf: add bpf_jit_limit knob to restrict unpriv allocations
@@ -31,6 +31,7 @@ Cc: Jann Horn <jannh@google.com>
 Cc: Kees Cook <keescook@chromium.org>
 Cc: LKML <linux-kernel@vger.kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/sysctl/net.txt b/Documentation/sysctl/net.txt
 index 9ecde517728c..2793d4eac55f 100644
@@ -52,10 +53,10 @@ index 9ecde517728c..2793d4eac55f 100644
  --------------
  
 diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 91b4c934f02e..de629b706d1d 100644
+index aa9760a77259..c9e5c514845c 100644
 --- a/include/linux/filter.h
 +++ b/include/linux/filter.h
-@@ -854,6 +854,7 @@ bpf_run_sk_reuseport(struct sock_reuseport *reuse, struct sock *sk,
+@@ -784,6 +784,7 @@ struct sock *do_msg_redirect_map(struct sk_msg_buff *md);
  extern int bpf_jit_enable;
  extern int bpf_jit_harden;
  extern int bpf_jit_kallsyms;
@@ -64,10 +65,10 @@ index 91b4c934f02e..de629b706d1d 100644
  typedef void (*bpf_jit_fill_hole_t)(void *area, unsigned int size);
  
 diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 7c7eeea8cffc..6377225b2082 100644
+index ae7cfee1e2d2..b1915d5fba37 100644
 --- a/kernel/bpf/core.c
 +++ b/kernel/bpf/core.c
-@@ -365,10 +365,13 @@ void bpf_prog_kallsyms_del_all(struct bpf_prog *fp)
+@@ -366,10 +366,13 @@ void bpf_prog_kallsyms_del_all(struct bpf_prog *fp)
  }
  
  #ifdef CONFIG_BPF_JIT
@@ -81,7 +82,7 @@ index 7c7eeea8cffc..6377225b2082 100644
  
  static __always_inline void
  bpf_get_prog_addr_region(const struct bpf_prog *prog,
-@@ -577,27 +580,64 @@ int bpf_get_kallsym(unsigned int symnum, unsigned long *value, char *type,
+@@ -578,27 +581,64 @@ int bpf_get_kallsym(unsigned int symnum, unsigned long *value, char *type,
  	return ret;
  }
  
@@ -149,7 +150,7 @@ index 7c7eeea8cffc..6377225b2082 100644
  	hole = min_t(unsigned int, size - (proglen + sizeof(*hdr)),
  		     PAGE_SIZE - sizeof(*hdr));
  	start = (get_random_int() % hole) & ~(alignment - 1);
-@@ -610,7 +650,10 @@ bpf_jit_binary_alloc(unsigned int proglen, u8 **image_ptr,
+@@ -611,7 +651,10 @@ bpf_jit_binary_alloc(unsigned int proglen, u8 **image_ptr,
  
  void bpf_jit_binary_free(struct bpf_binary_header *hdr)
  {

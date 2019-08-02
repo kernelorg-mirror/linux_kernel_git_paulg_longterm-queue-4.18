@@ -1,4 +1,4 @@
-From bdca5d64ee92abeacd6dada0bc6f6f8e6350dd67 Mon Sep 17 00:00:00 2001
+From 5d6f485f96050196d697a78739192643ee9282aa Mon Sep 17 00:00:00 2001
 From: Helge Deller <deller@gmx.de>
 Date: Sun, 5 May 2019 23:55:02 +0200
 Subject: [PATCH] parisc: Use PA_ASM_LEVEL in boot code
@@ -10,6 +10,7 @@ The LEVEL define clashed with the DRBD code.
 Reported-by: kbuild test robot <lkp@intel.com>
 Signed-off-by: Helge Deller <deller@gmx.de>
 Cc: <stable@vger.kernel.org> # v4.14+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/parisc/boot/compressed/head.S b/arch/parisc/boot/compressed/head.S
 index 5aba20fa48aa..e8b798fd0cf0 100644

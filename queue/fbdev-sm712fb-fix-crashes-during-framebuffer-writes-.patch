@@ -1,4 +1,4 @@
-From 9e0e59993df0601cddb95c4f6c61aa3d5e753c00 Mon Sep 17 00:00:00 2001
+From 5efca64ce10f58e4abb9e67412cbbafd818c3544 Mon Sep 17 00:00:00 2001
 From: Yifeng Li <tomli@tomli.me>
 Date: Mon, 1 Apr 2019 17:46:59 +0200
 Subject: [PATCH] fbdev: sm712fb: fix crashes during framebuffer writes by
@@ -35,6 +35,7 @@ Tested-by: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
 Cc: Teddy Wang <teddy.wang@siliconmotion.com>
 Cc: <stable@vger.kernel.org>  # v4.4+
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/sm712.h b/drivers/video/fbdev/sm712.h
 index aad1cc4be34a..2cba1e73ed24 100644

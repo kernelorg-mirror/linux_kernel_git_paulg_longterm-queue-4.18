@@ -1,4 +1,4 @@
-From 13fb4fc97c508f2a03459976ce3d2b04bdf68902 Mon Sep 17 00:00:00 2001
+From f3c18e5fc70db1be818c9a9f4044728ab6518ca5 Mon Sep 17 00:00:00 2001
 From: Daniel Borkmann <daniel@iogearbox.net>
 Date: Tue, 14 May 2019 01:18:55 +0200
 Subject: [PATCH] bpf: add map_lookup_elem_sys_only for lookups from syscall
@@ -19,6 +19,7 @@ the callback to simplify and clean up the latter.
 Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
 Acked-by: Martin KaFai Lau <kafai@fb.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/bpf.h b/include/linux/bpf.h
 index 7665e7cb9426..04344c19af5c 100644

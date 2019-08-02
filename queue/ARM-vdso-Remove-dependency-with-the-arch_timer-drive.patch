@@ -1,4 +1,4 @@
-From 1f5b62f09f6b314c8d70b9de5182dae4de1f94da Mon Sep 17 00:00:00 2001
+From beeccd7ed27d77748a1e5ceeadd86f97d89579ef Mon Sep 17 00:00:00 2001
 From: Marc Zyngier <marc.zyngier@arm.com>
 Date: Mon, 8 Apr 2019 16:49:01 +0100
 Subject: [PATCH] ARM: vdso: Remove dependency with the arch_timer driver
@@ -17,6 +17,7 @@ the start, a proper system register access.
 Reviewed-by: Mark Rutland <mark.rutland@arm.com>
 Signed-off-by: Marc Zyngier <marc.zyngier@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/cp15.h b/arch/arm/include/asm/cp15.h
 index 07e27f212dc7..d2453e2d3f1f 100644

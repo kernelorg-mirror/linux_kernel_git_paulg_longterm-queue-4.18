@@ -1,4 +1,4 @@
-From a913e5e8b43be1d3897a141ce61c1ec071cad89c Mon Sep 17 00:00:00 2001
+From 36aed2fde64be5063a88fdf8432b80251efec63d Mon Sep 17 00:00:00 2001
 From: Anju T Sudhakar <anju@linux.vnet.ibm.com>
 Date: Tue, 27 Nov 2018 13:54:52 +0530
 Subject: [PATCH] powerpc/perf: Return accordingly on invalid chip-id in
@@ -15,12 +15,13 @@ Fixes: 885dcd709ba91 ("powerpc/perf: Add nest IMC PMU support")
 Reviewed-by: Madhavan Srinivasan <maddy@linux.vnet.ibm.com>
 Signed-off-by: Anju T Sudhakar <anju@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/perf/imc-pmu.c b/arch/powerpc/perf/imc-pmu.c
-index b1c37cc3fa98..6159e9edddfd 100644
+index d1977b61f827..87fd0681e85e 100644
 --- a/arch/powerpc/perf/imc-pmu.c
 +++ b/arch/powerpc/perf/imc-pmu.c
-@@ -487,6 +487,11 @@ static int nest_imc_event_init(struct perf_event *event)
+@@ -496,6 +496,11 @@ static int nest_imc_event_init(struct perf_event *event)
  	 * Get the base memory addresss for this cpu.
  	 */
  	chip_id = cpu_to_chip_id(event->cpu);

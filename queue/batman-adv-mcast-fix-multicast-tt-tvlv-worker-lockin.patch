@@ -1,4 +1,4 @@
-From a3c7cd0cdf1107f891aff847ad481e34df727055 Mon Sep 17 00:00:00 2001
+From 3fc71c1c7e48c23592dca27b76846b7156a5aafd Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Linus=20L=C3=BCssing?= <linus.luessing@c0d3.blue>
 Date: Wed, 24 Apr 2019 03:19:14 +0200
 Subject: [PATCH] batman-adv: mcast: fix multicast tt/tvlv worker locking
@@ -26,12 +26,13 @@ Fixes: cbebd363b2e9 ("batman-adv: Use own timer for multicast TT and TVLV update
 Signed-off-by: Linus Lüssing <linus.luessing@c0d3.blue>
 Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Simon Wunderlich <sw@simonwunderlich.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/batman-adv/main.c b/net/batman-adv/main.c
-index 75750870cf04..f8725786b596 100644
+index 69c0d85bceb3..79b8a2d8793e 100644
 --- a/net/batman-adv/main.c
 +++ b/net/batman-adv/main.c
-@@ -161,6 +161,7 @@ int batadv_mesh_init(struct net_device *soft_iface)
+@@ -160,6 +160,7 @@ int batadv_mesh_init(struct net_device *soft_iface)
  	spin_lock_init(&bat_priv->tt.commit_lock);
  	spin_lock_init(&bat_priv->gw.list_lock);
  #ifdef CONFIG_BATMAN_ADV_MCAST
@@ -40,7 +41,7 @@ index 75750870cf04..f8725786b596 100644
  #endif
  	spin_lock_init(&bat_priv->tvlv.container_list_lock);
 diff --git a/net/batman-adv/multicast.c b/net/batman-adv/multicast.c
-index f91b1b6265cf..1b985ab89c08 100644
+index 86725d792e15..b90fe25d6b0b 100644
 --- a/net/batman-adv/multicast.c
 +++ b/net/batman-adv/multicast.c
 @@ -325,8 +325,6 @@ static void batadv_mcast_mla_list_free(struct hlist_head *mcast_list)
@@ -91,10 +92,10 @@ index f91b1b6265cf..1b985ab89c08 100644
  }
  
 diff --git a/net/batman-adv/types.h b/net/batman-adv/types.h
-index a21b34ed6548..ed0f6a519de5 100644
+index 360357f83f20..fb4551e7db8a 100644
 --- a/net/batman-adv/types.h
 +++ b/net/batman-adv/types.h
-@@ -1224,6 +1224,11 @@ struct batadv_priv_mcast {
+@@ -1215,6 +1215,11 @@ struct batadv_priv_mcast {
  	unsigned char bridged:1;
  
  	/**

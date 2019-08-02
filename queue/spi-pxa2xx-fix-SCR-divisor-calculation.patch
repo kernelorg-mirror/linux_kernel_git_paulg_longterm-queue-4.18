@@ -1,4 +1,4 @@
-From 29f2133717c527f492933b0622a4aafe0b3cbe9e Mon Sep 17 00:00:00 2001
+From 67b6ee443ba64b63d132bc3df44f8be1671d5503 Mon Sep 17 00:00:00 2001
 From: Flavio Suligoi <f.suligoi@asem.it>
 Date: Fri, 12 Apr 2019 09:32:19 +0200
 Subject: [PATCH] spi: pxa2xx: fix SCR (divisor) calculation
@@ -30,12 +30,13 @@ Signed-off-by: Flavio Suligoi <f.suligoi@asem.it>
 Reviewed-by: Jarkko Nikula <jarkko.nikula@linux.intel.com>
 Reviewed-by: Jarkko Nikula <jarkko.nikula@linux.intel.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/spi/spi-pxa2xx.c b/drivers/spi/spi-pxa2xx.c
-index b6ddba833d02..d2076f2f468f 100644
+index b624f6fb04ce..729be74621e3 100644
 --- a/drivers/spi/spi-pxa2xx.c
 +++ b/drivers/spi/spi-pxa2xx.c
-@@ -884,10 +884,14 @@ static unsigned int ssp_get_clk_div(struct driver_data *drv_data, int rate)
+@@ -876,10 +876,14 @@ static unsigned int ssp_get_clk_div(struct driver_data *drv_data, int rate)
  
  	rate = min_t(int, ssp_clk, rate);
  

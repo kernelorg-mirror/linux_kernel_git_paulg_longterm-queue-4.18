@@ -1,4 +1,4 @@
-From 860b7d2286236170a36f94946d03ca9888d32571 Mon Sep 17 00:00:00 2001
+From 27aaf9bba1ad4314dee82d3e95fed3b08618be93 Mon Sep 17 00:00:00 2001
 From: Anju T Sudhakar <anju@linux.vnet.ibm.com>
 Date: Tue, 18 Dec 2018 11:50:41 +0530
 Subject: [PATCH] powerpc/perf: Fix loop exit condition in nest_imc_event_init
@@ -23,12 +23,13 @@ Fixes: 885dcd709ba91 ("powerpc/perf: Add nest IMC PMU support")
 Signed-off-by: Anju T Sudhakar <anju@linux.vnet.ibm.com>
 Reviewed-by: Madhavan Srinivasan <maddy@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/perf/imc-pmu.c b/arch/powerpc/perf/imc-pmu.c
-index 6159e9edddfd..2d12f0037e3a 100644
+index 87fd0681e85e..9404985cbfd5 100644
 --- a/arch/powerpc/perf/imc-pmu.c
 +++ b/arch/powerpc/perf/imc-pmu.c
-@@ -499,7 +499,7 @@ static int nest_imc_event_init(struct perf_event *event)
+@@ -508,7 +508,7 @@ static int nest_imc_event_init(struct perf_event *event)
  			break;
  		}
  		pcni++;

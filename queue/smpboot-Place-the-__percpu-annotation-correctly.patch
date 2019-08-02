@@ -1,4 +1,4 @@
-From d4645d30b50d1691c26ff0f8fa4e718b08f8d3bb Mon Sep 17 00:00:00 2001
+From dcd8dd8262ce11042cf345c4fe3f1a1c5644afac Mon Sep 17 00:00:00 2001
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 Date: Wed, 24 Apr 2019 10:52:53 +0200
 Subject: [PATCH] smpboot: Place the __percpu annotation correctly
@@ -24,12 +24,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Fixes: f97f8f06a49fe ("smpboot: Provide infrastructure for percpu hotplug threads")
 Link: http://lkml.kernel.org/r/20190424085253.12178-1-bigeasy@linutronix.de
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/smpboot.h b/include/linux/smpboot.h
-index d0884b525001..9d1bc65d226c 100644
+index c174844cf663..585e777a7f6e 100644
 --- a/include/linux/smpboot.h
 +++ b/include/linux/smpboot.h
-@@ -29,7 +29,7 @@ struct smpboot_thread_data;
+@@ -31,7 +31,7 @@ struct smpboot_thread_data;
   * @thread_comm:	The base name of the thread
   */
  struct smp_hotplug_thread {

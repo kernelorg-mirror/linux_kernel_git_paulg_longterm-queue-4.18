@@ -1,4 +1,4 @@
-From 9dc20113988b9a75ea6b3abd68dc45e2d73ccdab Mon Sep 17 00:00:00 2001
+From a9990d71cc25554c9c7820ff357afb3e99d15328 Mon Sep 17 00:00:00 2001
 From: Yifeng Li <tomli@tomli.me>
 Date: Tue, 2 Apr 2019 17:14:10 +0200
 Subject: [PATCH] fbdev: sm712fb: fix memory frequency by avoiding a
@@ -27,6 +27,7 @@ Cc: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
 Cc: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Cc: Kees Cook <keescook@chromium.org>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/sm712fb.c b/drivers/video/fbdev/sm712fb.c
 index 1e2503b52c6f..f1dcc6766d1e 100644

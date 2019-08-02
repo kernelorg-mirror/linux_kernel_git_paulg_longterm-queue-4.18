@@ -1,4 +1,4 @@
-From 93aa4792c3908eac87ddd368ee0fe0564148232b Mon Sep 17 00:00:00 2001
+From 20f66c70abef0ec549cc5b856dbe1508c552adf2 Mon Sep 17 00:00:00 2001
 From: Haiyang Zhang <haiyangz@microsoft.com>
 Date: Tue, 30 Apr 2019 19:29:07 +0000
 Subject: [PATCH] hv_netvsc: fix race that may miss tx queue wakeup
@@ -17,12 +17,13 @@ necessary.
 Reported-and-tested-by: Stephan Klein <stephan.klein@wegfinder.at>
 Signed-off-by: Haiyang Zhang <haiyangz@microsoft.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
-index e0dce373cdd9..3d4a166a49d5 100644
+index f9d8f3a5d2f6..abd8a04497bb 100644
 --- a/drivers/net/hyperv/netvsc.c
 +++ b/drivers/net/hyperv/netvsc.c
-@@ -875,12 +875,6 @@ static inline int netvsc_send_pkt(
+@@ -872,12 +872,6 @@ static inline int netvsc_send_pkt(
  	} else if (ret == -EAGAIN) {
  		netif_tx_stop_queue(txq);
  		ndev_ctx->eth_stats.stop_queue++;
@@ -35,7 +36,7 @@ index e0dce373cdd9..3d4a166a49d5 100644
  	} else {
  		netdev_err(ndev,
  			   "Unable to send packet pages %u len %u, ret %d\n",
-@@ -888,6 +882,15 @@ static inline int netvsc_send_pkt(
+@@ -885,6 +879,15 @@ static inline int netvsc_send_pkt(
  			   ret);
  	}
  

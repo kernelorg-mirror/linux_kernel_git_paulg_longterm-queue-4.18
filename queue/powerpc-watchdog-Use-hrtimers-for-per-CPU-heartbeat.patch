@@ -1,4 +1,4 @@
-From 7ae3f6e130e8dc6188b59e3b4ebc2f16e9c8d053 Mon Sep 17 00:00:00 2001
+From cf1d729791d084d834c860994ab5fe212657ebc7 Mon Sep 17 00:00:00 2001
 From: Nicholas Piggin <npiggin@gmail.com>
 Date: Tue, 9 Apr 2019 14:40:05 +1000
 Subject: [PATCH] powerpc/watchdog: Use hrtimers for per-CPU heartbeat
@@ -22,9 +22,10 @@ Tested-by: Ravi Bangoria <ravi.bangoria@linux.ibm.com>
 Reported-by: Ravi Bangoria <ravi.bangoria@linux.ibm.com>
 Reviewed-by: Gautham R. Shenoy <ego@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/watchdog.c b/arch/powerpc/kernel/watchdog.c
-index 3c6ab22a0c4e..af3c15a1d41e 100644
+index 1d82274f7e9f..2c741073d25c 100644
 --- a/arch/powerpc/kernel/watchdog.c
 +++ b/arch/powerpc/kernel/watchdog.c
 @@ -77,7 +77,7 @@ static u64 wd_smp_panic_timeout_tb __read_mostly; /* panic other CPUs */
@@ -36,7 +37,7 @@ index 3c6ab22a0c4e..af3c15a1d41e 100644
  static DEFINE_PER_CPU(u64, wd_timer_tb);
  
  /* SMP checker bits */
-@@ -293,21 +293,21 @@ out:
+@@ -294,21 +294,21 @@ void soft_nmi_interrupt(struct pt_regs *regs)
  	nmi_exit();
  }
  
@@ -68,7 +69,7 @@ index 3c6ab22a0c4e..af3c15a1d41e 100644
  }
  
  void arch_touch_nmi_watchdog(void)
-@@ -323,37 +323,22 @@ void arch_touch_nmi_watchdog(void)
+@@ -324,37 +324,22 @@ void arch_touch_nmi_watchdog(void)
  }
  EXPORT_SYMBOL(arch_touch_nmi_watchdog);
  
@@ -112,7 +113,7 @@ index 3c6ab22a0c4e..af3c15a1d41e 100644
  
  	wd_smp_lock(&flags);
  	cpumask_set_cpu(cpu, &wd_cpus_enabled);
-@@ -363,27 +348,40 @@ static int start_wd_on_cpu(unsigned int cpu)
+@@ -364,27 +349,40 @@ static int start_wd_on_cpu(unsigned int cpu)
  	}
  	wd_smp_unlock(&flags);
  
@@ -159,7 +160,7 @@ index 3c6ab22a0c4e..af3c15a1d41e 100644
  }
  
  static void watchdog_calc_timeouts(void)
-@@ -402,7 +400,7 @@ void watchdog_nmi_stop(void)
+@@ -403,7 +401,7 @@ void watchdog_nmi_stop(void)
  	int cpu;
  
  	for_each_cpu(cpu, &wd_cpus_enabled)
@@ -168,7 +169,7 @@ index 3c6ab22a0c4e..af3c15a1d41e 100644
  }
  
  void watchdog_nmi_start(void)
-@@ -411,7 +409,7 @@ void watchdog_nmi_start(void)
+@@ -412,7 +410,7 @@ void watchdog_nmi_start(void)
  
  	watchdog_calc_timeouts();
  	for_each_cpu_and(cpu, cpu_online_mask, &watchdog_cpumask)
@@ -177,7 +178,7 @@ index 3c6ab22a0c4e..af3c15a1d41e 100644
  }
  
  /*
-@@ -423,7 +421,8 @@ int __init watchdog_nmi_probe(void)
+@@ -424,7 +422,8 @@ int __init watchdog_nmi_probe(void)
  
  	err = cpuhp_setup_state_nocalls(CPUHP_AP_ONLINE_DYN,
  					"powerpc/watchdog:online",

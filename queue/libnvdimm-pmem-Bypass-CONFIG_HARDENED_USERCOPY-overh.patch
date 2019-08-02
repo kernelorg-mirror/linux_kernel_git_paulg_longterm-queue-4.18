@@ -1,4 +1,4 @@
-From 52f476a323f9efc959be1c890d0cdcf12e1582e0 Mon Sep 17 00:00:00 2001
+From 8bf5d9e99eeb1a27ec7c1c27e7a2f6f768cdde53 Mon Sep 17 00:00:00 2001
 From: Dan Williams <dan.j.williams@intel.com>
 Date: Thu, 16 May 2019 17:05:21 -0700
 Subject: [PATCH] libnvdimm/pmem: Bypass CONFIG_HARDENED_USERCOPY overhead
@@ -42,12 +42,13 @@ Reported-and-tested-by: Jeff Smits <jeff.smits@intel.com>
 Acked-by: Kees Cook <keescook@chromium.org>
 Acked-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvdimm/pmem.c b/drivers/nvdimm/pmem.c
-index 845c5b430cdd..d9d845077b8b 100644
+index b507e19028b3..8f64224b2f41 100644
 --- a/drivers/nvdimm/pmem.c
 +++ b/drivers/nvdimm/pmem.c
-@@ -281,16 +281,22 @@ static long pmem_dax_direct_access(struct dax_device *dax_dev,
+@@ -253,16 +253,22 @@ static long pmem_dax_direct_access(struct dax_device *dax_dev,
  	return __pmem_direct_access(pmem, pgoff, nr_pages, kaddr, pfn);
  }
  

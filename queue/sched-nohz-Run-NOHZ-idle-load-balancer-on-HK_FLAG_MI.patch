@@ -1,4 +1,4 @@
-From 9b019acb72e4b5741d88e8936d6f200ed44b66b2 Mon Sep 17 00:00:00 2001
+From 1d5c0168dbcd98486222b16ae9cacbc7ef973394 Mon Sep 17 00:00:00 2001
 From: Nicholas Piggin <npiggin@gmail.com>
 Date: Fri, 12 Apr 2019 14:26:13 +1000
 Subject: [PATCH] sched/nohz: Run NOHZ idle load balancer on HK_FLAG_MISC CPUs
@@ -25,12 +25,13 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: https://lkml.kernel.org/r/20190412042613.28930-1-npiggin@gmail.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 13bafe350abf..7b0da7007da3 100644
+index 198458b7f3ed..687140c45d28 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -9519,22 +9519,26 @@ static inline int on_null_domain(struct rq *rq)
+@@ -9378,22 +9378,26 @@ static inline int on_null_domain(struct rq *rq)
   * - When one of the busy CPUs notice that there may be an idle rebalancing
   *   needed, they will kick the idle load balancer, which then does idle
   *   load balancing for all the idle CPUs.

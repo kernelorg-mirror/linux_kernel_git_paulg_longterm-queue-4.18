@@ -1,4 +1,4 @@
-From 44ec5e516bb859f9de23099a5dc81b291528eaf2 Mon Sep 17 00:00:00 2001
+From 88f6c5b35b54dd43c148a8e53163a249119590a2 Mon Sep 17 00:00:00 2001
 From: Fabien Dessenne <fabien.dessenne@st.com>
 Date: Wed, 24 Apr 2019 09:25:44 -0400
 Subject: [PATCH] media: stm32-dcmi: return appropriate error codes during
@@ -13,6 +13,7 @@ Signed-off-by: Fabien Dessenne <fabien.dessenne@st.com>
 Acked-by: Hugues Fruchet <hugues.fruchet@st.com>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/stm32/stm32-dcmi.c b/drivers/media/platform/stm32/stm32-dcmi.c
 index 2e1933d872ee..fccc1b964e9e 100644

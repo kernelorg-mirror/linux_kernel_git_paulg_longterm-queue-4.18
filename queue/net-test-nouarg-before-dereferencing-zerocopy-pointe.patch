@@ -1,4 +1,4 @@
-From 185ce5c38ea76f29b6bd9c7c8c7a5e5408834920 Mon Sep 17 00:00:00 2001
+From b057ad8b9f4f54da72715ad1a824f2c78cb2858d Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Wed, 15 May 2019 13:29:16 -0400
 Subject: [PATCH] net: test nouarg before dereferencing zerocopy pointers
@@ -20,12 +20,13 @@ Before deferencing skb_uarg(skb), verify that it is a real pointer.
 Fixes: 5cd8d46ea1562 ("packet: copy user buffers before orphan or clone")
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index 6d58fa8a65fd..2ee5e63195c0 100644
+index fd3a4e1462b7..d403fef62f91 100644
 --- a/include/linux/skbuff.h
 +++ b/include/linux/skbuff.h
-@@ -1434,10 +1434,12 @@ static inline void skb_zcopy_clear(struct sk_buff *skb, bool zerocopy)
+@@ -1327,10 +1327,12 @@ static inline void skb_zcopy_clear(struct sk_buff *skb, bool zerocopy)
  	struct ubuf_info *uarg = skb_zcopy(skb);
  
  	if (uarg) {
@@ -40,7 +41,7 @@ index 6d58fa8a65fd..2ee5e63195c0 100644
  			uarg->callback(uarg, zerocopy);
  		}
  
-@@ -2691,7 +2693,8 @@ static inline int skb_orphan_frags(struct sk_buff *skb, gfp_t gfp_mask)
+@@ -2570,7 +2572,8 @@ static inline int skb_orphan_frags(struct sk_buff *skb, gfp_t gfp_mask)
  {
  	if (likely(!skb_zcopy(skb)))
  		return 0;

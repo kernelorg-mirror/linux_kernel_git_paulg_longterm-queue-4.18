@@ -1,4 +1,4 @@
-From cdca22bcbc64fc83dadb8d927df400a8d86ddabb Mon Sep 17 00:00:00 2001
+From 08ff9f74ed3317a5551a7e7e6c9ba192499c71d8 Mon Sep 17 00:00:00 2001
 From: Coly Li <colyli@suse.de>
 Date: Tue, 30 Apr 2019 22:02:25 +0800
 Subject: [PATCH] bcache: remove redundant LIST_HEAD(journal) from
@@ -18,12 +18,13 @@ Reported-by: Juha Aatrokoski <juha.aatrokoski@aalto.fi>
 Cc: Shenghui Wang <shhuiw@foxmail.com>
 Signed-off-by: Coly Li <colyli@suse.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
-index 0ffe9acee9d8..1b63ac876169 100644
+index cdc432db330c..120ba752fd01 100644
 --- a/drivers/md/bcache/super.c
 +++ b/drivers/md/bcache/super.c
-@@ -1800,7 +1800,6 @@ static int run_cache_set(struct cache_set *c)
+@@ -1761,7 +1761,6 @@ static int run_cache_set(struct cache_set *c)
  	set_gc_sectors(c);
  
  	if (CACHE_SYNC(&c->sb)) {

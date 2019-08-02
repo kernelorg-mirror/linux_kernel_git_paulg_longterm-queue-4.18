@@ -1,4 +1,4 @@
-From 8742dc86d0c7a9628117a989c11f04a9b6b898f3 Mon Sep 17 00:00:00 2001
+From 992163584162797db1a8c4562f5348db81540585 Mon Sep 17 00:00:00 2001
 From: Steffen Klassert <steffen.klassert@secunet.com>
 Date: Tue, 26 Feb 2019 07:04:50 +0100
 Subject: [PATCH] xfrm4: Fix uninitialized memory read in _decode_session4
@@ -14,6 +14,7 @@ after doing pskb_may_pull().
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/xfrm4_policy.c b/net/ipv4/xfrm4_policy.c
 index d73a6d6652f6..2b144b92ae46 100644

@@ -1,4 +1,4 @@
-From cea5dde42a83b5f0a039da672f8686455936b8d8 Mon Sep 17 00:00:00 2001
+From e243bbed3a8d540d2e6d6b28c0793eadff75e935 Mon Sep 17 00:00:00 2001
 From: Farhan Ali <alifm@linux.ibm.com>
 Date: Mon, 8 Apr 2019 17:05:31 -0400
 Subject: [PATCH] vfio-ccw: Do not call flush_workqueue while holding the
@@ -45,12 +45,13 @@ Reviewed-by: Eric Farman <farman@linux.ibm.com>
 Reviewed-by: Pierre Morel <pmorel@linux.ibm.com>
 Message-Id: <626bab8bb2958ae132452e1ddaf1b20882ad5a9d.1554756534.git.alifm@linux.ibm.com>
 Signed-off-by: Cornelia Huck <cohuck@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/cio/vfio_ccw_drv.c b/drivers/s390/cio/vfio_ccw_drv.c
-index c39d01943a6a..d72aa8c760c5 100644
+index 423f2c1320cd..d64540369e96 100644
 --- a/drivers/s390/cio/vfio_ccw_drv.c
 +++ b/drivers/s390/cio/vfio_ccw_drv.c
-@@ -57,9 +57,9 @@ int vfio_ccw_sch_quiesce(struct subchannel *sch)
+@@ -53,9 +53,9 @@ int vfio_ccw_sch_quiesce(struct subchannel *sch)
  
  			wait_for_completion_timeout(&completion, 3*HZ);
  

@@ -1,4 +1,4 @@
-From bd2b18eda2cb4551fcdcf8ee8a6ecfb75a08ceb7 Mon Sep 17 00:00:00 2001
+From b52fce0d9380aa6ab8ada49e685f56f65424e185 Mon Sep 17 00:00:00 2001
 From: Pieter Jansen van Vuuren <pieter.jansenvanvuuren@netronome.com>
 Date: Tue, 14 May 2019 14:28:19 -0700
 Subject: [PATCH] nfp: flower: add rcu locks when accessing netdev for tunnels
@@ -14,6 +14,7 @@ Signed-off-by: Pieter Jansen van Vuuren <pieter.jansenvanvuuren@netronome.com>
 Reviewed-by: Jakub Kicinski <jakub.kicinski@netronome.com>
 Reviewed-by: John Hurley <john.hurley@netronome.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/netronome/nfp/flower/tunnel_conf.c b/drivers/net/ethernet/netronome/nfp/flower/tunnel_conf.c
 index 382bb93cb090..ff5c74120c12 100644

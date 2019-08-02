@@ -1,4 +1,4 @@
-From 2abc330c514fe56c570bb1a6318b054b06a4f72e Mon Sep 17 00:00:00 2001
+From ba0d611202feefb168e90a5904eb4367c9cf720f Mon Sep 17 00:00:00 2001
 From: Jernej Skrabec <jernej.skrabec@siol.net>
 Date: Tue, 2 Apr 2019 23:06:21 +0200
 Subject: [PATCH] clk: sunxi-ng: nkmp: Avoid GENMASK(-1, 0)
@@ -93,12 +93,13 @@ GENMASK() macro is used as before.
 Fixes: d897ef56faf9 ("clk: sunxi-ng: Mask nkmp factors when setting register")
 Signed-off-by: Jernej Skrabec <jernej.skrabec@siol.net>
 Signed-off-by: Maxime Ripard <maxime.ripard@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/sunxi-ng/ccu_nkmp.c b/drivers/clk/sunxi-ng/ccu_nkmp.c
-index 9b49adb20d07..69dfc6de1c4e 100644
+index ebd9436d2c7c..1ad53d1016a3 100644
 --- a/drivers/clk/sunxi-ng/ccu_nkmp.c
 +++ b/drivers/clk/sunxi-ng/ccu_nkmp.c
-@@ -167,7 +167,7 @@ static int ccu_nkmp_set_rate(struct clk_hw *hw, unsigned long rate,
+@@ -160,7 +160,7 @@ static int ccu_nkmp_set_rate(struct clk_hw *hw, unsigned long rate,
  			   unsigned long parent_rate)
  {
  	struct ccu_nkmp *nkmp = hw_to_ccu_nkmp(hw);
@@ -107,7 +108,7 @@ index 9b49adb20d07..69dfc6de1c4e 100644
  	struct _ccu_nkmp _nkmp;
  	unsigned long flags;
  	u32 reg;
-@@ -186,10 +186,18 @@ static int ccu_nkmp_set_rate(struct clk_hw *hw, unsigned long rate,
+@@ -179,10 +179,18 @@ static int ccu_nkmp_set_rate(struct clk_hw *hw, unsigned long rate,
  
  	ccu_nkmp_find_best(parent_rate, rate, &_nkmp);
  

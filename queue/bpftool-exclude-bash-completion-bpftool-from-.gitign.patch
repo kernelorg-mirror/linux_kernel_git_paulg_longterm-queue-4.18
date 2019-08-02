@@ -1,4 +1,4 @@
-From 7a9180e23c03863d797238aaa9507ea59b28d156 Mon Sep 17 00:00:00 2001
+From 66a3510318cd3aee3ff70807f281e5dbc26cf89b Mon Sep 17 00:00:00 2001
 From: Masahiro Yamada <yamada.masahiro@socionext.com>
 Date: Wed, 1 May 2019 22:45:59 +0900
 Subject: [PATCH] bpftool: exclude bash-completion/bpftool from .gitignore
@@ -37,6 +37,7 @@ means the specified pattern is relative to the current directory.
 Signed-off-by: Masahiro Yamada <yamada.masahiro@socionext.com>
 Reviewed-by: Quentin Monnet <quentin.monnet@netronome.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/bpf/bpftool/.gitignore b/tools/bpf/bpftool/.gitignore
 index d7e678c2d396..c2054a83eb2c 100644

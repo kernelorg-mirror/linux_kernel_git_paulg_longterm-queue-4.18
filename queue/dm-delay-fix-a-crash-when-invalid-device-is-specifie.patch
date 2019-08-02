@@ -1,4 +1,4 @@
-From 8dedd9b599705e17f00533a280685c2f6b010dda Mon Sep 17 00:00:00 2001
+From a21465a7a8b99850726c66d54ebb77be56db369c Mon Sep 17 00:00:00 2001
 From: Mikulas Patocka <mpatocka@redhat.com>
 Date: Thu, 25 Apr 2019 12:07:54 -0400
 Subject: [PATCH] dm delay: fix a crash when invalid device is specified
@@ -12,6 +12,7 @@ workqueue causes a crash.
 Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-delay.c b/drivers/md/dm-delay.c
 index 8e9923d1b6fc..9f82587bb6f5 100644

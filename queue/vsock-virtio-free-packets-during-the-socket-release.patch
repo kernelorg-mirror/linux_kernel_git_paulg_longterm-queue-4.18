@@ -1,4 +1,4 @@
-From ac03046ece2b158ebd204dfc4896fd9f39f0e6c8 Mon Sep 17 00:00:00 2001
+From a504178d6b042aadf2fd4846689155682f0d9ea4 Mon Sep 17 00:00:00 2001
 From: Stefano Garzarella <sgarzare@redhat.com>
 Date: Fri, 17 May 2019 16:45:43 +0200
 Subject: [PATCH] vsock/virtio: free packets during the socket release
@@ -11,6 +11,7 @@ leak.
 
 Signed-off-by: Stefano Garzarella <sgarzare@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
 index 602715fc9a75..f3f3d06cb6d8 100644

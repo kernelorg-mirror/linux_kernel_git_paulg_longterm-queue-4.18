@@ -1,4 +1,4 @@
-From dea37a97265588da604c6ba80160a287b72c7bfd Mon Sep 17 00:00:00 2001
+From 32be677703a61ead94166072b2ab92e858a9ed5f Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Wed, 6 Mar 2019 07:45:08 -0500
 Subject: [PATCH] media: cpia2: Fix use-after-free in cpia2_exit
@@ -102,12 +102,13 @@ Reported-by: Hulk Robot <hulkci@huawei.com>
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/cpia2/cpia2_v4l.c b/drivers/media/usb/cpia2/cpia2_v4l.c
-index 95c0bd4a19dc..45caf78119c4 100644
+index 99f106b13280..d47318958fe5 100644
 --- a/drivers/media/usb/cpia2/cpia2_v4l.c
 +++ b/drivers/media/usb/cpia2/cpia2_v4l.c
-@@ -1240,8 +1240,7 @@ static int __init cpia2_init(void)
+@@ -1244,8 +1244,7 @@ static int __init cpia2_init(void)
  	LOG("%s v%s\n",
  	    ABOUT, CPIA_VERSION);
  	check_parameters();

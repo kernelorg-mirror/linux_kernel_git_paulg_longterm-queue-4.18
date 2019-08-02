@@ -1,4 +1,4 @@
-From 9e4be8d03f50d1b25c38e2b59e73b194c130df7d Mon Sep 17 00:00:00 2001
+From 745d66769e0c5fd236d2d3459a24b8dd312c1e84 Mon Sep 17 00:00:00 2001
 From: Raul E Rangel <rrangel@chromium.org>
 Date: Mon, 29 Apr 2019 11:32:39 -0600
 Subject: [PATCH] mmc: core: Verify SD bus width
@@ -26,12 +26,13 @@ mounting the card.
 Reviewed-by: Avri Altman <avri.altman@wdc.com>
 Signed-off-by: Raul E Rangel <rrangel@chromium.org>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/core/sd.c b/drivers/mmc/core/sd.c
-index 265e1aeeb9d8..d3d32f9a2cb1 100644
+index d0d9f90e7cdf..cfb8ee24eaba 100644
 --- a/drivers/mmc/core/sd.c
 +++ b/drivers/mmc/core/sd.c
-@@ -221,6 +221,14 @@ static int mmc_decode_scr(struct mmc_card *card)
+@@ -216,6 +216,14 @@ static int mmc_decode_scr(struct mmc_card *card)
  
  	if (scr->sda_spec3)
  		scr->cmds = UNSTUFF_BITS(resp, 32, 2);

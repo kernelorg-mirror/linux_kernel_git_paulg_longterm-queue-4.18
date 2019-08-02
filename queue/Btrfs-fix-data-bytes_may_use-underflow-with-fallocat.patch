@@ -1,4 +1,4 @@
-From 39ad317315887c2cb9a4347a93a8859326ddf136 Mon Sep 17 00:00:00 2001
+From 612a92516a6590a01d26f6faa2cd20d071229939 Mon Sep 17 00:00:00 2001
 From: Robbie Ko <robbieko@synology.com>
 Date: Tue, 26 Mar 2019 11:56:11 +0800
 Subject: [PATCH] Btrfs: fix data bytes_may_use underflow with fallocate due to
@@ -29,12 +29,13 @@ Fixes: 18513091af94 ("btrfs: update btrfs_space_info's bytes_may_use timely")
 Reviewed-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: Robbie Ko <robbieko@synology.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
-index 15cc3b861346..c857a884a90f 100644
+index 0721e2c33c84..70a22e58d685 100644
 --- a/fs/btrfs/file.c
 +++ b/fs/btrfs/file.c
-@@ -3131,6 +3131,7 @@ static long btrfs_fallocate(struct file *file, int mode,
+@@ -3225,6 +3225,7 @@ static long btrfs_fallocate(struct file *file, int mode,
  			ret = btrfs_qgroup_reserve_data(inode, &data_reserved,
  					cur_offset, last_byte - cur_offset);
  			if (ret < 0) {
@@ -42,7 +43,7 @@ index 15cc3b861346..c857a884a90f 100644
  				free_extent_map(em);
  				break;
  			}
-@@ -3180,7 +3181,7 @@ out:
+@@ -3274,7 +3275,7 @@ static long btrfs_fallocate(struct file *file, int mode,
  	/* Let go of our reservation. */
  	if (ret != 0 && !(mode & FALLOC_FL_ZERO_RANGE))
  		btrfs_free_reserved_data_space(inode, data_reserved,

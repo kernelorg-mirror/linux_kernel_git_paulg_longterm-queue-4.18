@@ -1,4 +1,4 @@
-From 729829d775c9a5217abc784b2f16087d79c4eec8 Mon Sep 17 00:00:00 2001
+From 7f70cc1b4f4b352fe407cd375399cdfd9342ec19 Mon Sep 17 00:00:00 2001
 From: Philipp Rudo <prudo@linux.ibm.com>
 Date: Mon, 1 Apr 2019 12:48:43 +0200
 Subject: [PATCH] s390/kexec_file: Fix detection of text segment in ELF loader
@@ -14,9 +14,10 @@ within the segment.
 
 Signed-off-by: Philipp Rudo <prudo@linux.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kernel/kexec_elf.c b/arch/s390/kernel/kexec_elf.c
-index 1d1c77c647d2..5cf340b778f1 100644
+index 5a286b012043..602e7cc26d11 100644
 --- a/arch/s390/kernel/kexec_elf.c
 +++ b/arch/s390/kernel/kexec_elf.c
 @@ -19,10 +19,15 @@ static int kexec_file_add_elf_kernel(struct kimage *image,

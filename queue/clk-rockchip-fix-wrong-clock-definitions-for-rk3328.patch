@@ -1,4 +1,4 @@
-From fb903392131a324a243c7731389277db1cd9f8df Mon Sep 17 00:00:00 2001
+From 770baa99b328b110e0b9f68cd3d6b4e7c1ba13d0 Mon Sep 17 00:00:00 2001
 From: Jonas Karlman <jonas@kwiboo.se>
 Date: Sun, 10 Mar 2019 12:00:45 +0000
 Subject: [PATCH] clk: rockchip: fix wrong clock definitions for rk3328
@@ -24,9 +24,10 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
 Tested-by: Peter Geis <pgwipeout@gmail.com>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/rockchip/clk-rk3328.c b/drivers/clk/rockchip/clk-rk3328.c
-index 65ab5c2f48b0..f12142d9cea2 100644
+index e431661fe874..ecbae8acd05b 100644
 --- a/drivers/clk/rockchip/clk-rk3328.c
 +++ b/drivers/clk/rockchip/clk-rk3328.c
 @@ -458,7 +458,7 @@ static struct rockchip_clk_branch rk3328_clk_branches[] __initdata = {

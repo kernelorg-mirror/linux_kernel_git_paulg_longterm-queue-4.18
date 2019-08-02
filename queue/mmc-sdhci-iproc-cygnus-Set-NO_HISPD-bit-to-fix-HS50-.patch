@@ -1,4 +1,4 @@
-From b7dfa695afc40d5396ed84b9f25aa3754de23e39 Mon Sep 17 00:00:00 2001
+From c046527374356d418e8f41b451437176254250df Mon Sep 17 00:00:00 2001
 From: Trac Hoang <trac.hoang@broadcom.com>
 Date: Thu, 9 May 2019 10:24:26 -0700
 Subject: [PATCH] mmc: sdhci-iproc: cygnus: Set NO_HISPD bit to fix HS50 data
@@ -25,12 +25,13 @@ Signed-off-by: Trac Hoang <trac.hoang@broadcom.com>
 Signed-off-by: Scott Branden <scott.branden@broadcom.com>
 Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-iproc.c b/drivers/mmc/host/sdhci-iproc.c
-index 9d12c06c7fd6..9d4071c41c94 100644
+index 94eeed2a1b53..7b51314d2958 100644
 --- a/drivers/mmc/host/sdhci-iproc.c
 +++ b/drivers/mmc/host/sdhci-iproc.c
-@@ -196,7 +196,8 @@ static const struct sdhci_ops sdhci_iproc_32only_ops = {
+@@ -185,7 +185,8 @@ static const struct sdhci_ops sdhci_iproc_32only_ops = {
  };
  
  static const struct sdhci_pltfm_data sdhci_iproc_cygnus_pltfm_data = {

@@ -1,4 +1,4 @@
-From dcf9070595e100942c539e229dde4770aaeaa4e9 Mon Sep 17 00:00:00 2001
+From 3d36fa75434c22eb9a41e0c468108047ffb4c02c Mon Sep 17 00:00:00 2001
 From: Yifeng Li <tomli@tomli.me>
 Date: Mon, 1 Apr 2019 17:46:58 +0200
 Subject: [PATCH] fbdev: sm712fb: fix VRAM detection, don't set SR70/71/74/75
@@ -21,9 +21,10 @@ Tested-by: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
 Cc: Teddy Wang <teddy.wang@siliconmotion.com>
 Cc: <stable@vger.kernel.org>  # v4.4+
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/sm712fb.c b/drivers/video/fbdev/sm712fb.c
-index a19655babf67..1a3d232c2916 100644
+index 1fd7ae6cffd3..1199895f5c34 100644
 --- a/drivers/video/fbdev/sm712fb.c
 +++ b/drivers/video/fbdev/sm712fb.c
 @@ -1146,7 +1146,9 @@ static void sm7xx_set_timing(struct smtcfb_info *sfb)

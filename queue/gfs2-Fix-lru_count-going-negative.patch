@@ -1,4 +1,4 @@
-From 7881ef3f33bb80f459ea6020d1e021fc524a6348 Mon Sep 17 00:00:00 2001
+From f360739460818c04e4607a4f4ab934bebef00089 Mon Sep 17 00:00:00 2001
 From: Ross Lagerwall <ross.lagerwall@citrix.com>
 Date: Wed, 27 Mar 2019 17:09:17 +0000
 Subject: [PATCH] gfs2: Fix lru_count going negative
@@ -29,9 +29,10 @@ is added/removed precisely when the glock is added/removed from lru_list.
 
 Signed-off-by: Ross Lagerwall <ross.lagerwall@citrix.com>
 Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/gfs2/glock.c b/fs/gfs2/glock.c
-index d32964cd1117..e4f6d39500bc 100644
+index 9d566e62684c..775256141e9f 100644
 --- a/fs/gfs2/glock.c
 +++ b/fs/gfs2/glock.c
 @@ -183,15 +183,19 @@ static int demote_ok(const struct gfs2_glock *gl)
@@ -68,7 +69,7 @@ index d32964cd1117..e4f6d39500bc 100644
  		list_del_init(&gl->gl_lru);
  		atomic_dec(&lru_count);
  		clear_bit(GLF_LRU, &gl->gl_flags);
-@@ -1159,8 +1163,7 @@ void gfs2_glock_dq(struct gfs2_holder *gh)
+@@ -1158,8 +1162,7 @@ void gfs2_glock_dq(struct gfs2_holder *gh)
  		    !test_bit(GLF_DEMOTE, &gl->gl_flags))
  			fast_path = 1;
  	}
@@ -78,7 +79,7 @@ index d32964cd1117..e4f6d39500bc 100644
  		gfs2_glock_add_to_lru(gl);
  
  	trace_gfs2_glock_queue(gh, 0);
-@@ -1456,6 +1459,7 @@ __acquires(&lru_lock)
+@@ -1455,6 +1458,7 @@ __acquires(&lru_lock)
  		if (!spin_trylock(&gl->gl_lockref.lock)) {
  add_back_to_lru:
  			list_add(&gl->gl_lru, &lru_list);
@@ -86,7 +87,7 @@ index d32964cd1117..e4f6d39500bc 100644
  			atomic_inc(&lru_count);
  			continue;
  		}
-@@ -1463,7 +1467,6 @@ add_back_to_lru:
+@@ -1462,7 +1466,6 @@ __acquires(&lru_lock)
  			spin_unlock(&gl->gl_lockref.lock);
  			goto add_back_to_lru;
  		}
@@ -94,7 +95,7 @@ index d32964cd1117..e4f6d39500bc 100644
  		gl->gl_lockref.count++;
  		if (demote_ok(gl))
  			handle_callback(gl, LM_ST_UNLOCKED, 0, false);
-@@ -1498,6 +1501,7 @@ static long gfs2_scan_glock_lru(int nr)
+@@ -1497,6 +1500,7 @@ static long gfs2_scan_glock_lru(int nr)
  		if (!test_bit(GLF_LOCK, &gl->gl_flags)) {
  			list_move(&gl->gl_lru, &dispose);
  			atomic_dec(&lru_count);

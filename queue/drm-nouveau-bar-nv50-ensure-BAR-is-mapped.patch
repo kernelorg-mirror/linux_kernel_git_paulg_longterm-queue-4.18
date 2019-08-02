@@ -1,4 +1,4 @@
-From f10b83de1fd49216a4c657816f48001437e4bdd5 Mon Sep 17 00:00:00 2001
+From b0dac23886f6bb6b19d999890cc2f8188602e23b Mon Sep 17 00:00:00 2001
 From: Jon Derrick <jonathan.derrick@intel.com>
 Date: Fri, 15 Mar 2019 18:05:16 -0600
 Subject: [PATCH] drm/nouveau/bar/nv50: ensure BAR is mapped
@@ -11,9 +11,10 @@ use it.
 
 Signed-off-by: Jon Derrick <jonathan.derrick@intel.com>
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/bar/nv50.c b/drivers/gpu/drm/nouveau/nvkm/subdev/bar/nv50.c
-index 8e64b19f3f8a..f23a0ccc2bec 100644
+index 157b076a1272..38c9c086754b 100644
 --- a/drivers/gpu/drm/nouveau/nvkm/subdev/bar/nv50.c
 +++ b/drivers/gpu/drm/nouveau/nvkm/subdev/bar/nv50.c
 @@ -109,7 +109,7 @@ nv50_bar_oneinit(struct nvkm_bar *base)

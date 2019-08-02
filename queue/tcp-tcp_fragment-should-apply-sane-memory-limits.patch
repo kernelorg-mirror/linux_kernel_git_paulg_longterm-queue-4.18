@@ -1,4 +1,4 @@
-From d1608603eb531e08d4e03ae007aa48a5e27f0e23 Mon Sep 17 00:00:00 2001
+From 01480067a8082e642e0552a3fa6bd52b55538334 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sat, 18 May 2019 05:12:05 -0700
 Subject: [PATCH] tcp: tcp_fragment() should apply sane memory limits
@@ -30,6 +30,7 @@ Reviewed-by: Tyler Hicks <tyhicks@canonical.com>
 Cc: Bruce Curtis <brucec@netflix.com>
 Cc: Jonathan Lemon <jonathan.lemon@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/uapi/linux/snmp.h b/include/uapi/linux/snmp.h
 index e908dd0f7577..4d56ceaa65ec 100644

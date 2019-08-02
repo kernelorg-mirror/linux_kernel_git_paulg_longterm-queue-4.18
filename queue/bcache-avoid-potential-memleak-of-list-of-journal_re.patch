@@ -1,4 +1,4 @@
-From 2839ea3bda642cb97c4221dfec800c16f53a1f40 Mon Sep 17 00:00:00 2001
+From fdfcab29e6d69a2dd97980b7a2ad351e2d283e84 Mon Sep 17 00:00:00 2001
 From: Shenghui Wang <shhuiw@foxmail.com>
 Date: Thu, 25 Apr 2019 00:48:43 +0800
 Subject: [PATCH] bcache: avoid potential memleak of list of journal_replay(s)
@@ -25,6 +25,7 @@ v1 -> v2:
 Signed-off-by: Shenghui Wang <shhuiw@foxmail.com>
 Signed-off-by: Coly Li <colyli@suse.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
 index 035267a73ff4..f78916eb95af 100644

@@ -1,4 +1,4 @@
-From feadc4b6cf42a53a8a93c918a569a0b7e62bd350 Mon Sep 17 00:00:00 2001
+From 2d5411f738f6f6046ef5221821195c890d360c5c Mon Sep 17 00:00:00 2001
 From: Sabrina Dubroca <sd@queasysnail.net>
 Date: Tue, 14 May 2019 15:12:19 +0200
 Subject: [PATCH] rtnetlink: always put IFLA_LINK for links with a link-netnsid
@@ -33,12 +33,13 @@ Fixes: d8a5ec672768 ("[NET]: netlink support for moving devices between network 
 Signed-off-by: Sabrina Dubroca <sd@queasysnail.net>
 Acked-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
-index 2bd12afb9297..adcc045952c2 100644
+index 5d7288b6e0da..603b6ab889a0 100644
 --- a/net/core/rtnetlink.c
 +++ b/net/core/rtnetlink.c
-@@ -1496,14 +1496,15 @@ static int put_master_ifindex(struct sk_buff *skb, struct net_device *dev)
+@@ -1450,14 +1450,15 @@ static int put_master_ifindex(struct sk_buff *skb, struct net_device *dev)
  	return ret;
  }
  
@@ -58,7 +59,7 @@ index 2bd12afb9297..adcc045952c2 100644
  }
  
  static noinline_for_stack int nla_put_ifalias(struct sk_buff *skb,
-@@ -1520,6 +1521,8 @@ static int rtnl_fill_link_netnsid(struct sk_buff *skb,
+@@ -1474,6 +1475,8 @@ static int rtnl_fill_link_netnsid(struct sk_buff *skb,
  				  const struct net_device *dev,
  				  struct net *src_net)
  {
@@ -67,7 +68,7 @@ index 2bd12afb9297..adcc045952c2 100644
  	if (dev->rtnl_link_ops && dev->rtnl_link_ops->get_link_net) {
  		struct net *link_net = dev->rtnl_link_ops->get_link_net(dev);
  
-@@ -1528,10 +1531,12 @@ static int rtnl_fill_link_netnsid(struct sk_buff *skb,
+@@ -1482,10 +1485,12 @@ static int rtnl_fill_link_netnsid(struct sk_buff *skb,
  
  			if (nla_put_s32(skb, IFLA_LINK_NETNSID, id))
  				return -EMSGSIZE;
@@ -81,7 +82,7 @@ index 2bd12afb9297..adcc045952c2 100644
  }
  
  static int rtnl_fill_link_af(struct sk_buff *skb,
-@@ -1617,7 +1622,6 @@ static int rtnl_fill_ifinfo(struct sk_buff *skb,
+@@ -1569,7 +1574,6 @@ static int rtnl_fill_ifinfo(struct sk_buff *skb,
  #ifdef CONFIG_RPS
  	    nla_put_u32(skb, IFLA_NUM_RX_QUEUES, dev->num_rx_queues) ||
  #endif

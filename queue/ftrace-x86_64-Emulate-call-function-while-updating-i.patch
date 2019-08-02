@@ -1,4 +1,4 @@
-From 7fc23929173db79dbbb6623e903d8961d5426e05 Mon Sep 17 00:00:00 2001
+From 71daf0dc796c7dda7009eb364a83d6f5517f0ebc Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 1 May 2019 15:11:17 +0200
 Subject: [PATCH] ftrace/x86_64: Emulate call function while updating in
@@ -65,6 +65,7 @@ Reviewed-by: Masami Hiramatsu <mhiramat@kernel.org>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 [ Changed to only implement emulated calls for x86_64 ]
 Signed-off-by: Steven Rostedt (VMware) <rostedt@goodmis.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/ftrace.c b/arch/x86/kernel/ftrace.c
 index 7ee8067cbf45..4d2a401c178b 100644

@@ -1,4 +1,4 @@
-From f22b1ba15ee5785aa028384ebf77dd39e8e47b70 Mon Sep 17 00:00:00 2001
+From 91c7f5ac0af1735cb742d20bc10640e986dd957a Mon Sep 17 00:00:00 2001
 From: Sven Van Asbroeck <thesven73@gmail.com>
 Date: Fri, 26 Apr 2019 14:36:35 -0400
 Subject: [PATCH] rtc: 88pm860x: prevent use-after-free on device remove
@@ -21,12 +21,13 @@ This issue was detected with the help of Coccinelle.
 
 Signed-off-by: Sven Van Asbroeck <TheSven73@gmail.com>
 Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/rtc/rtc-88pm860x.c b/drivers/rtc/rtc-88pm860x.c
-index d25282b4a7dd..73697e4b18a9 100644
+index 01ffc0ef8033..fbcf13bbbd8d 100644
 --- a/drivers/rtc/rtc-88pm860x.c
 +++ b/drivers/rtc/rtc-88pm860x.c
-@@ -421,7 +421,7 @@ static int pm860x_rtc_remove(struct platform_device *pdev)
+@@ -414,7 +414,7 @@ static int pm860x_rtc_remove(struct platform_device *pdev)
  	struct pm860x_rtc_info *info = platform_get_drvdata(pdev);
  
  #ifdef VRTC_CALIBRATION

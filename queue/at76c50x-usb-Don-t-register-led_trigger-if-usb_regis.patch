@@ -1,4 +1,4 @@
-From 09ac2694b0475f96be895848687ebcbba97eeecf Mon Sep 17 00:00:00 2001
+From 6a3a33f4f559d00ccada1dfccce17eeb6b501284 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Mon, 8 Apr 2019 11:45:29 +0800
 Subject: [PATCH] at76c50x-usb: Don't register led_trigger if
@@ -67,6 +67,7 @@ Reported-by: Hulk Robot <hulkci@huawei.com>
 Fixes: 1264b951463a ("at76c50x-usb: add driver")
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/atmel/at76c50x-usb.c b/drivers/net/wireless/atmel/at76c50x-usb.c
 index e99e766a3028..1cabae424839 100644

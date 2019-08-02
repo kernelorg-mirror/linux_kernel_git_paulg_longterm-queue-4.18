@@ -1,4 +1,4 @@
-From 6302bf3ef78dd210b5ff4a922afcb7d8eff8a211 Mon Sep 17 00:00:00 2001
+From 67448a51b21c23e4953b44e66f09b4b2842f0f3b Mon Sep 17 00:00:00 2001
 From: Jean-Philippe Brucker <jean-philippe.brucker@arm.com>
 Date: Mon, 18 Mar 2019 16:07:18 +0000
 Subject: [PATCH] PCI: Init PCIe feature bits for managed host bridge alloc
@@ -15,12 +15,13 @@ Fixes: 02bfeb484230 ("PCI/portdrv: Simplify PCIe feature permission checking")
 Signed-off-by: Jean-Philippe Brucker <jean-philippe.brucker@arm.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 CC: stable@vger.kernel.org	# v4.17+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index 2ec0df04e0dc..012250a78da7 100644
+index d5c152b8e3c2..dee6d5d2c510 100644
 --- a/drivers/pci/probe.c
 +++ b/drivers/pci/probe.c
-@@ -586,16 +586,9 @@ static void pci_release_host_bridge_dev(struct device *dev)
+@@ -536,16 +536,9 @@ static void pci_release_host_bridge_dev(struct device *dev)
  	kfree(to_pci_host_bridge(dev));
  }
  
@@ -38,7 +39,7 @@ index 2ec0df04e0dc..012250a78da7 100644
  
  	/*
  	 * We assume we can manage these PCIe features.  Some systems may
-@@ -608,6 +601,18 @@ struct pci_host_bridge *pci_alloc_host_bridge(size_t priv)
+@@ -558,6 +551,18 @@ struct pci_host_bridge *pci_alloc_host_bridge(size_t priv)
  	bridge->native_shpc_hotplug = 1;
  	bridge->native_pme = 1;
  	bridge->native_ltr = 1;
@@ -57,7 +58,7 @@ index 2ec0df04e0dc..012250a78da7 100644
  
  	return bridge;
  }
-@@ -622,7 +627,7 @@ struct pci_host_bridge *devm_pci_alloc_host_bridge(struct device *dev,
+@@ -572,7 +577,7 @@ struct pci_host_bridge *devm_pci_alloc_host_bridge(struct device *dev,
  	if (!bridge)
  		return NULL;
  

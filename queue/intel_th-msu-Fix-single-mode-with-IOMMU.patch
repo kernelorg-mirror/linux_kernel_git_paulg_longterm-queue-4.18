@@ -1,4 +1,4 @@
-From 4e0eaf239fb33ebc671303e2b736fa043462e2f4 Mon Sep 17 00:00:00 2001
+From d1bcd3cf9a6493e0d9d4c554248ee7f10df5fce0 Mon Sep 17 00:00:00 2001
 From: Alexander Shishkin <alexander.shishkin@linux.intel.com>
 Date: Fri, 3 May 2019 11:44:34 +0300
 Subject: [PATCH] intel_th: msu: Fix single mode with IOMMU
@@ -17,9 +17,10 @@ Signed-off-by: Alexander Shishkin <alexander.shishkin@linux.intel.com>
 Fixes: ba82664c134e ("intel_th: Add Memory Storage Unit driver")
 Cc: stable@vger.kernel.org # v4.4+
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwtracing/intel_th/msu.c b/drivers/hwtracing/intel_th/msu.c
-index ba7aaf421f36..8ff326c0c406 100644
+index b2361c1c6c1c..de8deeab46d1 100644
 --- a/drivers/hwtracing/intel_th/msu.c
 +++ b/drivers/hwtracing/intel_th/msu.c
 @@ -84,6 +84,7 @@ struct msc_iter {

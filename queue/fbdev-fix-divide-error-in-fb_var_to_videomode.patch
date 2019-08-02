@@ -1,4 +1,4 @@
-From cf84807f6dd0be5214378e66460cfc9187f532f9 Mon Sep 17 00:00:00 2001
+From 4a81024e39687481b8113a3a3e2218a420e203b7 Mon Sep 17 00:00:00 2001
 From: Shile Zhang <shile.zhang@linux.alibaba.com>
 Date: Mon, 1 Apr 2019 17:47:00 +0200
 Subject: [PATCH] fbdev: fix divide error in fb_var_to_videomode
@@ -59,12 +59,13 @@ Cc: Fredrik Noring <noring@nocrew.org>
 Cc: Daniel Vetter <daniel.vetter@ffwll.ch>
 Reviewed-by: Mukesh Ojha <mojha@codeaurora.org>
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/core/modedb.c b/drivers/video/fbdev/core/modedb.c
-index 283d9307df21..ac049871704d 100644
+index de119f11b78f..455a15f70172 100644
 --- a/drivers/video/fbdev/core/modedb.c
 +++ b/drivers/video/fbdev/core/modedb.c
-@@ -935,6 +935,9 @@ void fb_var_to_videomode(struct fb_videomode *mode,
+@@ -933,6 +933,9 @@ void fb_var_to_videomode(struct fb_videomode *mode,
  	if (var->vmode & FB_VMODE_DOUBLE)
  		vtotal *= 2;
  

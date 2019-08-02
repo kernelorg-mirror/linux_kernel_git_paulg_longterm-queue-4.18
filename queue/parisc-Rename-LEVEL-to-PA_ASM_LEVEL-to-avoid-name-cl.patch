@@ -1,4 +1,4 @@
-From 1829dda0e87f4462782ca81be474c7890efe31ce Mon Sep 17 00:00:00 2001
+From 8540c48070f785d3b25ba2e07dc3289a871d5205 Mon Sep 17 00:00:00 2001
 From: Helge Deller <deller@gmx.de>
 Date: Sun, 5 May 2019 23:54:34 +0200
 Subject: [PATCH] parisc: Rename LEVEL to PA_ASM_LEVEL to avoid name clash with
@@ -13,12 +13,13 @@ Rename it to PA_ASM_LEVEL instead.
 Reported-by: kbuild test robot <lkp@intel.com>
 Signed-off-by: Helge Deller <deller@gmx.de>
 Cc: <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/parisc/include/asm/assembly.h b/arch/parisc/include/asm/assembly.h
-index c17ec0ee6e7c..d85738a7bbe6 100644
+index 60e6f07b7e32..eb83d65153b8 100644
 --- a/arch/parisc/include/asm/assembly.h
 +++ b/arch/parisc/include/asm/assembly.h
-@@ -61,14 +61,14 @@
+@@ -59,14 +59,14 @@
  #define LDCW		ldcw,co
  #define BL		b,l
  # ifdef CONFIG_64BIT
@@ -37,7 +38,7 @@ index c17ec0ee6e7c..d85738a7bbe6 100644
  
  #ifdef __ASSEMBLY__
 diff --git a/arch/parisc/kernel/head.S b/arch/parisc/kernel/head.S
-index fefaba2097b5..d12de2a13753 100644
+index fbb4e43fda05..f56cbab64ac1 100644
 --- a/arch/parisc/kernel/head.S
 +++ b/arch/parisc/kernel/head.S
 @@ -22,7 +22,7 @@
@@ -59,7 +60,7 @@ index fefaba2097b5..d12de2a13753 100644
  	load32		PA(fault_vector_20),%r10
  
 diff --git a/arch/parisc/kernel/syscall.S b/arch/parisc/kernel/syscall.S
-index e2b4c8d81275..e54d5e4d3489 100644
+index 5f7e57fcaeef..0cf379acb5ed 100644
 --- a/arch/parisc/kernel/syscall.S
 +++ b/arch/parisc/kernel/syscall.S
 @@ -48,7 +48,7 @@ registers).

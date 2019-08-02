@@ -1,4 +1,4 @@
-From 361a55856dcb5110d9c72aeb643651b683c097c3 Mon Sep 17 00:00:00 2001
+From 57b123972d6bea366292f9b3ce81dcda1ae2ccca Mon Sep 17 00:00:00 2001
 From: Sameeh Jubran <sameehj@amazon.com>
 Date: Wed, 1 May 2019 16:47:10 +0300
 Subject: [PATCH] net: ena: gcc 8: fix compilation warning
@@ -24,6 +24,7 @@ https://elixir.bootlin.com/linux/latest/source/lib/string.c#L141
 Fixes: 1738cd3ed342 ("net: ena: Add a driver for Amazon Elastic Network Adapters (ENA)")
 Signed-off-by: Sameeh Jubran <sameehj@amazon.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
 index 30356ea1fbce..aaeecf3f3c1a 100644

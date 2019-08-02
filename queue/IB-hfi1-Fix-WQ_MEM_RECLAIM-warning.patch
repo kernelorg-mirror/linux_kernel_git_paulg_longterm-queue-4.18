@@ -1,4 +1,4 @@
-From 4c4b1996b5db688e2dcb8242b0a3bf7b1e845e42 Mon Sep 17 00:00:00 2001
+From 4fb7e4ea197cfc8015ef187461c04813cdb21d9e Mon Sep 17 00:00:00 2001
 From: Mike Marciniszyn <mike.marciniszyn@intel.com>
 Date: Mon, 18 Mar 2019 09:55:09 -0700
 Subject: [PATCH] IB/hfi1: Fix WQ_MEM_RECLAIM warning
@@ -38,12 +38,13 @@ Reviewed-by: Michael J. Ruhl <michael.j.ruhl@intel.com>
 Signed-off-by: Mike Marciniszyn <mike.marciniszyn@intel.com>
 Signed-off-by: Dennis Dalessandro <dennis.dalessandro@intel.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/hfi1/init.c b/drivers/infiniband/hw/hfi1/init.c
-index e4c2ae4f1cb3..71cb9525c074 100644
+index e4d9e4505f04..c4223f5ea62a 100644
 --- a/drivers/infiniband/hw/hfi1/init.c
 +++ b/drivers/infiniband/hw/hfi1/init.c
-@@ -805,7 +805,8 @@ static int create_workqueues(struct hfi1_devdata *dd)
+@@ -796,7 +796,8 @@ static int create_workqueues(struct hfi1_devdata *dd)
  			ppd->hfi1_wq =
  				alloc_workqueue(
  				    "hfi%d_%d",

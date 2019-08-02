@@ -1,4 +1,4 @@
-From 54f37f56631747075f1f9a2f0edf6ba405e3e66c Mon Sep 17 00:00:00 2001
+From a6cc9e65ed11623aea1d4c735be6008819815feb Mon Sep 17 00:00:00 2001
 From: Minas Harutyunyan <minas.harutyunyan@synopsys.com>
 Date: Mon, 18 Mar 2019 14:24:30 +0400
 Subject: [PATCH] usb: dwc2: gadget: Increase descriptors count for ISOC's
@@ -12,12 +12,13 @@ only.
 
 Signed-off-by: Minas Harutyunyan <hminas@synopsys.com>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-index 5f314a10a116..fafd9cc9c8b2 100644
+index cefc99ae69b2..59912613cf2f 100644
 --- a/drivers/usb/dwc2/gadget.c
 +++ b/drivers/usb/dwc2/gadget.c
-@@ -716,13 +716,11 @@ static unsigned int dwc2_gadget_get_chain_limit(struct dwc2_hsotg_ep *hs_ep)
+@@ -674,13 +674,11 @@ static unsigned int dwc2_gadget_get_chain_limit(struct dwc2_hsotg_ep *hs_ep)
  	unsigned int maxsize;
  
  	if (is_isoc)
@@ -35,7 +36,7 @@ index 5f314a10a116..fafd9cc9c8b2 100644
  
  	return maxsize;
  }
-@@ -934,7 +932,7 @@ static int dwc2_gadget_fill_isoc_desc(struct dwc2_hsotg_ep *hs_ep,
+@@ -863,7 +861,7 @@ static int dwc2_gadget_fill_isoc_desc(struct dwc2_hsotg_ep *hs_ep,
  
  	/* Update index of last configured entry in the chain */
  	hs_ep->next_desc++;
@@ -44,7 +45,7 @@ index 5f314a10a116..fafd9cc9c8b2 100644
  		hs_ep->next_desc = 0;
  
  	return 0;
-@@ -966,7 +964,7 @@ static void dwc2_gadget_start_isoc_ddma(struct dwc2_hsotg_ep *hs_ep)
+@@ -895,7 +893,7 @@ static void dwc2_gadget_start_isoc_ddma(struct dwc2_hsotg_ep *hs_ep)
  	}
  
  	/* Initialize descriptor chain by Host Busy status */
@@ -53,7 +54,7 @@ index 5f314a10a116..fafd9cc9c8b2 100644
  		desc = &hs_ep->desc_list[i];
  		desc->status = 0;
  		desc->status |= (DEV_DMA_BUFF_STS_HBUSY
-@@ -2173,7 +2171,7 @@ static void dwc2_gadget_complete_isoc_request_ddma(struct dwc2_hsotg_ep *hs_ep)
+@@ -2082,7 +2080,7 @@ static void dwc2_gadget_complete_isoc_request_ddma(struct dwc2_hsotg_ep *hs_ep)
  		dwc2_hsotg_complete_request(hsotg, hs_ep, hs_req, 0);
  
  		hs_ep->compl_desc++;
@@ -62,7 +63,7 @@ index 5f314a10a116..fafd9cc9c8b2 100644
  			hs_ep->compl_desc = 0;
  		desc_sts = hs_ep->desc_list[hs_ep->compl_desc].status;
  	}
-@@ -3915,6 +3913,7 @@ static int dwc2_hsotg_ep_enable(struct usb_ep *ep,
+@@ -3790,6 +3788,7 @@ static int dwc2_hsotg_ep_enable(struct usb_ep *ep,
  	unsigned int i, val, size;
  	int ret = 0;
  	unsigned char ep_type;
@@ -70,7 +71,7 @@ index 5f314a10a116..fafd9cc9c8b2 100644
  
  	dev_dbg(hsotg->dev,
  		"%s: ep %s: a 0x%02x, attr 0x%02x, mps 0x%04x, intr %d\n",
-@@ -3961,11 +3960,15 @@ static int dwc2_hsotg_ep_enable(struct usb_ep *ep,
+@@ -3836,11 +3835,15 @@ static int dwc2_hsotg_ep_enable(struct usb_ep *ep,
  	dev_dbg(hsotg->dev, "%s: read DxEPCTL=0x%08x from 0x%08x\n",
  		__func__, epctrl, epctrl_reg);
  
@@ -88,7 +89,7 @@ index 5f314a10a116..fafd9cc9c8b2 100644
  			&hs_ep->desc_list_dma, GFP_ATOMIC);
  		if (!hs_ep->desc_list) {
  			ret = -ENOMEM;
-@@ -4108,7 +4111,7 @@ error1:
+@@ -3982,7 +3985,7 @@ static int dwc2_hsotg_ep_enable(struct usb_ep *ep,
  
  error2:
  	if (ret && using_desc_dma(hsotg) && hs_ep->desc_list) {

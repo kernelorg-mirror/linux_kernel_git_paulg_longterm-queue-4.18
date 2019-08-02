@@ -1,4 +1,4 @@
-From eb2f3fa34fc3f8acb06627d0141e93ac91d05a19 Mon Sep 17 00:00:00 2001
+From edebf2366bd20c89d2140474475137fb7c2c5fa2 Mon Sep 17 00:00:00 2001
 From: Damien Le Moal <damien.lemoal@wdc.com>
 Date: Sat, 16 Mar 2019 09:13:06 +0900
 Subject: [PATCH] f2fs: Fix use of number of devices

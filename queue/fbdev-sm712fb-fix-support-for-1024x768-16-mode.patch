@@ -1,4 +1,4 @@
-From 6053d3a4793e5bde6299ac5388e76a3bf679ff65 Mon Sep 17 00:00:00 2001
+From 580198df14daf6a6c78f293b0a7fce2a7a5c9765 Mon Sep 17 00:00:00 2001
 From: Yifeng Li <tomli@tomli.me>
 Date: Mon, 1 Apr 2019 17:46:59 +0200
 Subject: [PATCH] fbdev: sm712fb: fix support for 1024x768-16 mode
@@ -17,9 +17,10 @@ Tested-by: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
 Cc: Teddy Wang <teddy.wang@siliconmotion.com>
 Cc: <stable@vger.kernel.org>  # v4.4+
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/sm712fb.c b/drivers/video/fbdev/sm712fb.c
-index a40d0ae7cb66..c39a2641182a 100644
+index 52234c57be02..c772c08db294 100644
 --- a/drivers/video/fbdev/sm712fb.c
 +++ b/drivers/video/fbdev/sm712fb.c
 @@ -530,6 +530,65 @@ static const struct modeinit vgamode[] = {

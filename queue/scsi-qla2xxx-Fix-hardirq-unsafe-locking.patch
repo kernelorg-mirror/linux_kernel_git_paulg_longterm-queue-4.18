@@ -1,4 +1,4 @@
-From 2c26098927f08969d03d5bf17370f8c63d5dff8e Mon Sep 17 00:00:00 2001
+From dce05cde5f2e8f2007476fb5e5a3c22554131cdb Mon Sep 17 00:00:00 2001
 From: Bart Van Assche <bvanassche@acm.org>
 Date: Wed, 17 Apr 2019 14:44:41 -0700
 Subject: [PATCH] scsi: qla2xxx: Fix hardirq-unsafe locking
@@ -223,6 +223,7 @@ Cc: Giridhar Malavali <gmalavali@marvell.com>
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 Acked-by: Himanshu Madhani <hmadhani@marvell.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qla2xxx/qla_target.c b/drivers/scsi/qla2xxx/qla_target.c
 index 5369c087fb1b..ba1b14e2bc46 100644

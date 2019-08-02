@@ -1,4 +1,4 @@
-From 29da93fea3ea39ab9b12270cc6be1b70ef201c9e Mon Sep 17 00:00:00 2001
+From 0539e1adefad0c4f32b38da6b536629c6a9eb8c3 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 24 Apr 2019 09:19:25 +0200
 Subject: [PATCH] mm/uaccess: Use 'unsigned long' to placate UBSAN warnings on
@@ -26,9 +26,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: luto@kernel.org
 Link: http://lkml.kernel.org/r/20190424072208.754094071@infradead.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/strncpy_from_user.c b/lib/strncpy_from_user.c
-index 58eacd41526c..023ba9f3b99f 100644
+index b53e1b5d80f4..e304b54c9c7d 100644
 --- a/lib/strncpy_from_user.c
 +++ b/lib/strncpy_from_user.c
 @@ -23,10 +23,11 @@
@@ -46,7 +47,7 @@ index 58eacd41526c..023ba9f3b99f 100644
  	/*
  	 * Truncate 'max' to the user-specified limit, so that
 diff --git a/lib/strnlen_user.c b/lib/strnlen_user.c
-index 1c1a1b0e38a5..7f2db3fe311f 100644
+index 60d0bbda8f5e..184f80f7bacf 100644
 --- a/lib/strnlen_user.c
 +++ b/lib/strnlen_user.c
 @@ -28,7 +28,7 @@

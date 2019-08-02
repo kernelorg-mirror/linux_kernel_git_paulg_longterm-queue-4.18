@@ -1,4 +1,4 @@
-From 1b6599a9d8e6c9f7e9b0476012383b1777f7fc93 Mon Sep 17 00:00:00 2001
+From 25de389248aa802121bc4dc9db99c29212c76e22 Mon Sep 17 00:00:00 2001
 From: Adrian Hunter <adrian.hunter@intel.com>
 Date: Fri, 10 May 2019 15:41:43 +0300
 Subject: [PATCH] perf intel-pt: Fix sample timestamp wrt non-taken branches
@@ -22,12 +22,13 @@ Cc: stable@vger.kernel.org # v4.4+
 Fixes: 3f04d98e972b ("perf intel-pt: Improve sample timestamp")
 Link: http://lkml.kernel.org/r/20190510124143.27054-4-adrian.hunter@intel.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c b/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c
-index 9cbd587489bf..f4c3c84b090f 100644
+index 8b987416fe6d..4357141c7c92 100644
 --- a/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c
 +++ b/tools/perf/util/intel-pt-decoder/intel-pt-decoder.c
-@@ -1318,8 +1318,11 @@ static int intel_pt_walk_tnt(struct intel_pt_decoder *decoder)
+@@ -1313,8 +1313,11 @@ static int intel_pt_walk_tnt(struct intel_pt_decoder *decoder)
  				return 0;
  			}
  			decoder->ip += intel_pt_insn.length;

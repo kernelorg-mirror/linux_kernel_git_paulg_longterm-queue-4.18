@@ -1,4 +1,4 @@
-From 8351d7901fd05e859c6ae0ee99e9a0dbe4776036 Mon Sep 17 00:00:00 2001
+From 6f2aea1711bfc392c66f6ffa70866d8dd2728ab3 Mon Sep 17 00:00:00 2001
 From: Andreas Gruenbacher <agruenba@redhat.com>
 Date: Thu, 4 Apr 2019 21:11:11 +0100
 Subject: [PATCH] gfs2: Fix occasional glock use-after-free
@@ -42,6 +42,7 @@ glock after it has been freed.
 Reported-by: Ross Lagerwall <ross.lagerwall@citrix.com>
 Signed-off-by: Andreas Gruenbacher <agruenba@redhat.com>
 Signed-off-by: Bob Peterson <rpeterso@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/gfs2/glock.c b/fs/gfs2/glock.c
 index 775256141e9f..ccdd8c821abd 100644

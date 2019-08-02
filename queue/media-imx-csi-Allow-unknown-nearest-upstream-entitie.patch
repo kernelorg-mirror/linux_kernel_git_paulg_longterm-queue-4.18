@@ -1,4 +1,4 @@
-From 904371f90b2c0c749a5ab75478c129a4682ac3d8 Mon Sep 17 00:00:00 2001
+From f0f2d0d87121153c64b16d25cf882692f8b7589b Mon Sep 17 00:00:00 2001
 From: Steve Longerbeam <slongerbeam@gmail.com>
 Date: Wed, 20 Feb 2019 18:53:29 -0500
 Subject: [PATCH] media: imx: csi: Allow unknown nearest upstream entities
@@ -19,12 +19,13 @@ Signed-off-by: Steve Longerbeam <slongerbeam@gmail.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/media/imx/imx-media-csi.c b/drivers/staging/media/imx/imx-media-csi.c
-index 3b7517348666..41965d8b56c4 100644
+index 129d88a40b1d..153fe6141f82 100644
 --- a/drivers/staging/media/imx/imx-media-csi.c
 +++ b/drivers/staging/media/imx/imx-media-csi.c
-@@ -154,9 +154,10 @@ static inline bool requires_passthrough(struct v4l2_fwnode_endpoint *ep,
+@@ -130,9 +130,10 @@ static inline bool is_parallel_16bit_bus(struct v4l2_fwnode_endpoint *ep)
  /*
   * Parses the fwnode endpoint from the source pad of the entity
   * connected to this CSI. This will either be the entity directly
@@ -38,7 +39,7 @@ index 3b7517348666..41965d8b56c4 100644
   */
  static int csi_get_upstream_endpoint(struct csi_priv *priv,
  				     struct v4l2_fwnode_endpoint *ep)
-@@ -172,7 +173,8 @@ static int csi_get_upstream_endpoint(struct csi_priv *priv,
+@@ -145,7 +146,8 @@ static int csi_get_upstream_endpoint(struct csi_priv *priv,
  	if (!priv->src_sd)
  		return -EPIPE;
  
@@ -48,7 +49,7 @@ index 3b7517348666..41965d8b56c4 100644
  
  	if (src->function == MEDIA_ENT_F_VID_MUX) {
  		/*
-@@ -186,6 +188,14 @@ static int csi_get_upstream_endpoint(struct csi_priv *priv,
+@@ -159,6 +161,14 @@ static int csi_get_upstream_endpoint(struct csi_priv *priv,
  			src = &sd->entity;
  	}
  

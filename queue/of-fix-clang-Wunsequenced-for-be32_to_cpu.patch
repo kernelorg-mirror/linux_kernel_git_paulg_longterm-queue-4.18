@@ -1,4 +1,4 @@
-From 440868661f36071886ed360d91de83bd67c73b4f Mon Sep 17 00:00:00 2001
+From 780536e8c6d0af584567c3346d6b8f722472b43a Mon Sep 17 00:00:00 2001
 From: Phong Tran <tranmanphong@gmail.com>
 Date: Tue, 30 Apr 2019 21:56:24 +0700
 Subject: [PATCH] of: fix clang -Wunsequenced for be32_to_cpu()
@@ -33,12 +33,13 @@ Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 Cc: stable@vger.kernel.org
 [robh: fix up whitespace]
 Signed-off-by: Rob Herring <robh@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/of.h b/include/linux/of.h
-index 28797e1a9982..0cf857012f11 100644
+index 22d8497739a1..e7f096a6d602 100644
 --- a/include/linux/of.h
 +++ b/include/linux/of.h
-@@ -234,8 +234,8 @@ extern struct device_node *of_find_all_nodes(struct device_node *prev);
+@@ -236,8 +236,8 @@ extern struct device_node *of_find_all_nodes(struct device_node *prev);
  static inline u64 of_read_number(const __be32 *cell, int size)
  {
  	u64 r = 0;

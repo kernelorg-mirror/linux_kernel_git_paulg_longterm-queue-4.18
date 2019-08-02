@@ -1,4 +1,4 @@
-From ebb929060aeb162417b4c1307e63daee47b208d9 Mon Sep 17 00:00:00 2001
+From 1be700aa7902e43ad235941c933a0ef79d19d521 Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Mon, 6 May 2019 16:43:51 +0100
 Subject: [PATCH] Btrfs: avoid fallback to transaction commit during fsync of
@@ -65,12 +65,13 @@ Cc: stable@vger.kernel.org # 4.14+
 Reviewed-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index 6adcd8a2c5c7..6c47f6ed3e94 100644
+index d5a37a34fec4..bc1bfb934dbd 100644
 --- a/fs/btrfs/tree-log.c
 +++ b/fs/btrfs/tree-log.c
-@@ -4182,6 +4182,7 @@ fill_holes:
+@@ -4144,6 +4144,7 @@ static noinline int copy_items(struct btrfs_trans_handle *trans,
  							       *last_extent, 0,
  							       0, len, 0, len,
  							       0, 0, 0);

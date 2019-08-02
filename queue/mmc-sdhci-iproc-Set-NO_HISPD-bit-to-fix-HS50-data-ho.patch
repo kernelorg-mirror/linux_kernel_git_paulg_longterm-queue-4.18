@@ -1,4 +1,4 @@
-From ec0970e0a1b2c807c908d459641a9f9a1be3e130 Mon Sep 17 00:00:00 2001
+From 7265738b96f5c489bba8266f3b234a44b2cc1aa0 Mon Sep 17 00:00:00 2001
 From: Trac Hoang <trac.hoang@broadcom.com>
 Date: Thu, 9 May 2019 10:24:27 -0700
 Subject: [PATCH] mmc: sdhci-iproc: Set NO_HISPD bit to fix HS50 data hold time
@@ -23,12 +23,13 @@ Signed-off-by: Trac Hoang <trac.hoang@broadcom.com>
 Signed-off-by: Scott Branden <scott.branden@broadcom.com>
 Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-iproc.c b/drivers/mmc/host/sdhci-iproc.c
-index 9d4071c41c94..2feb4ef32035 100644
+index 7b51314d2958..f903ab96aa21 100644
 --- a/drivers/mmc/host/sdhci-iproc.c
 +++ b/drivers/mmc/host/sdhci-iproc.c
-@@ -220,7 +220,8 @@ static const struct sdhci_iproc_data iproc_cygnus_data = {
+@@ -209,7 +209,8 @@ static const struct sdhci_iproc_data iproc_cygnus_data = {
  
  static const struct sdhci_pltfm_data sdhci_iproc_pltfm_data = {
  	.quirks = SDHCI_QUIRK_DATA_TIMEOUT_USES_SDCLK |

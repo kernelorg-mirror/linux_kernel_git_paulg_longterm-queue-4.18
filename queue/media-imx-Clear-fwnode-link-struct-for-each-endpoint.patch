@@ -1,4 +1,4 @@
-From 107927fa597c99eaeee4f51865ca0956ec71b6a2 Mon Sep 17 00:00:00 2001
+From 03d9612bfd6b9d24ad44d2d9ad5a4030bc2208e2 Mon Sep 17 00:00:00 2001
 From: Steve Longerbeam <slongerbeam@gmail.com>
 Date: Wed, 20 Feb 2019 18:53:30 -0500
 Subject: [PATCH] media: imx: Clear fwnode link struct for each endpoint
@@ -19,12 +19,13 @@ Signed-off-by: Steve Longerbeam <slongerbeam@gmail.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/media/imx/imx-media-of.c b/drivers/staging/media/imx/imx-media-of.c
-index 03446335ac03..a26bdeb1af34 100644
+index acde372c6795..1647da216bf9 100644
 --- a/drivers/staging/media/imx/imx-media-of.c
 +++ b/drivers/staging/media/imx/imx-media-of.c
-@@ -145,15 +145,18 @@ int imx_media_create_csi_of_links(struct imx_media_dev *imxmd,
+@@ -233,15 +233,18 @@ int imx_media_create_csi_of_links(struct imx_media_dev *imxmd,
  				  struct v4l2_subdev *csi)
  {
  	struct device_node *csi_np = csi->dev->of_node;

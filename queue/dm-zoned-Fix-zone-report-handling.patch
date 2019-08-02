@@ -1,4 +1,4 @@
-From 7aedf75ff740a98f3683439449cd91c8662d03b2 Mon Sep 17 00:00:00 2001
+From 629bcf3b0729913a13013ebf58e288e8bfa6864c Mon Sep 17 00:00:00 2001
 From: Damien Le Moal <damien.lemoal@wdc.com>
 Date: Thu, 18 Apr 2019 18:03:07 +0900
 Subject: [PATCH] dm zoned: Fix zone report handling
@@ -26,6 +26,7 @@ Signed-off-by: Damien Le Moal <damien.lemoal@wdc.com>
 Reviewed-by: Shaun Tancheff <shaun@tancheff.com>
 Signed-off-by: Damien Le Moal <damien.lemoal@wdc.com>
 Signed-off-by: Mike Snitzer <snitzer@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/dm-zoned-metadata.c b/drivers/md/dm-zoned-metadata.c
 index fa68336560c3..d8334cd45d7c 100644

@@ -1,4 +1,4 @@
-From a4176ec356c73a46c07c181c6d04039fafa34a9f Mon Sep 17 00:00:00 2001
+From 5ce05c0733bda1277919f9e97777b51e0a3bddd2 Mon Sep 17 00:00:00 2001
 From: Arend van Spriel <arend.vanspriel@broadcom.com>
 Date: Thu, 14 Feb 2019 13:43:48 +0100
 Subject: [PATCH] brcmfmac: add subtype check for event handling in data path
@@ -16,12 +16,13 @@ Reviewed-by: Pieter-Paul Giesberts <pieter-paul.giesberts@broadcom.com>
 Reviewed-by: Franky Lin <franky.lin@broadcom.com>
 Signed-off-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-index e772c0845638..a368ba6e7344 100644
+index cd3ae4dfd154..6d1ff9fc278b 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-@@ -519,7 +519,8 @@ void brcmf_rx_frame(struct device *dev, struct sk_buff *skb, bool handle_event)
+@@ -439,7 +439,8 @@ void brcmf_rx_frame(struct device *dev, struct sk_buff *skb, bool handle_event)
  	} else {
  		/* Process special event packets */
  		if (handle_event)
@@ -31,7 +32,7 @@ index e772c0845638..a368ba6e7344 100644
  
  		brcmf_netif_rx(ifp, skb);
  	}
-@@ -536,7 +537,7 @@ void brcmf_rx_event(struct device *dev, struct sk_buff *skb)
+@@ -456,7 +457,7 @@ void brcmf_rx_event(struct device *dev, struct sk_buff *skb)
  	if (brcmf_rx_hdrpull(drvr, skb, &ifp))
  		return;
  
@@ -41,7 +42,7 @@ index e772c0845638..a368ba6e7344 100644
  }
  
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.h
-index 31f3e8e83a21..7027243db17e 100644
+index 816f80ea925b..ebd66fe0d949 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.h
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.h
 @@ -211,7 +211,7 @@ enum brcmf_fweh_event_code {
@@ -85,10 +86,10 @@ index 31f3e8e83a21..7027243db17e 100644
  		   sizeof(event_packet->hdr.oui)))
  		return;
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
-index 4e8397a0cbc8..ee922b052561 100644
+index c40ba8855cd5..a3fbfea04d2e 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
-@@ -1116,7 +1116,7 @@ static void brcmf_msgbuf_process_event(struct brcmf_msgbuf *msgbuf, void *buf)
+@@ -1114,7 +1114,7 @@ static void brcmf_msgbuf_process_event(struct brcmf_msgbuf *msgbuf, void *buf)
  
  	skb->protocol = eth_type_trans(skb, ifp->ndev);
  

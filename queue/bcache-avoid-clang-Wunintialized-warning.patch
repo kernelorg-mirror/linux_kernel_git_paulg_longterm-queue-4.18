@@ -1,4 +1,4 @@
-From 78d4eb8ad9e1d413449d1b7a060f50b6efa81ebd Mon Sep 17 00:00:00 2001
+From 260577d0882f5aacd053890216024f5ea7c1c4e0 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Thu, 25 Apr 2019 00:48:28 +0800
 Subject: [PATCH] bcache: avoid clang -Wunintialized warning
@@ -47,12 +47,13 @@ Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Reviewed-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Coly Li <colyli@suse.de>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/alloc.c b/drivers/md/bcache/alloc.c
-index 5002838ea476..f8986effcb50 100644
+index 7fa2631b422c..371de4aa95fa 100644
 --- a/drivers/md/bcache/alloc.c
 +++ b/drivers/md/bcache/alloc.c
-@@ -327,10 +327,11 @@ static int bch_allocator_thread(void *arg)
+@@ -326,10 +326,11 @@ static int bch_allocator_thread(void *arg)
  		 * possibly issue discards to them, then we add the bucket to
  		 * the free list:
  		 */

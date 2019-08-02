@@ -1,4 +1,4 @@
-From 967c05aee439e6e5d7d805e195b3a20ef5c433d6 Mon Sep 17 00:00:00 2001
+From 9afc4803edd70c2af7775692974fe9ef5e978560 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sat, 8 Jun 2019 10:22:49 -0700
 Subject: [PATCH] tcp: enforce tcp_min_snd_mss in tcp_mtu_probing()
@@ -21,12 +21,13 @@ Cc: Yuchung Cheng <ycheng@google.com>
 Cc: Tyler Hicks <tyhicks@canonical.com>
 Cc: Bruce Curtis <brucec@netflix.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/tcp_timer.c b/net/ipv4/tcp_timer.c
-index 5bad937ce779..c801cd37cc2a 100644
+index dedc4b52f10d..b9fd8cbb0812 100644
 --- a/net/ipv4/tcp_timer.c
 +++ b/net/ipv4/tcp_timer.c
-@@ -155,6 +155,7 @@ static void tcp_mtu_probing(struct inet_connection_sock *icsk, struct sock *sk)
+@@ -137,6 +137,7 @@ static void tcp_mtu_probing(struct inet_connection_sock *icsk, struct sock *sk)
  		mss = tcp_mtu_to_mss(sk, icsk->icsk_mtup.search_low) >> 1;
  		mss = min(net->ipv4.sysctl_tcp_base_mss, mss);
  		mss = max(mss, 68 - tcp_sk(sk)->tcp_header_len);
