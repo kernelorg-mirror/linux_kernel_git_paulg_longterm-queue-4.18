@@ -1,4 +1,4 @@
-From d5414c2355b20ea8201156d2e874265f1cb0d775 Mon Sep 17 00:00:00 2001
+From 51e7ad1b8bf0236f26a218b1b7770dca283b834a Mon Sep 17 00:00:00 2001
 From: Aditya Pakki <pakki001@umn.edu>
 Date: Sat, 23 Mar 2019 15:49:16 -0500
 Subject: [PATCH] rsi: Fix NULL pointer dereference in kmalloc
@@ -13,7 +13,7 @@ Signed-off-by: Aditya Pakki <pakki001@umn.edu>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
 
 diff --git a/drivers/net/wireless/rsi/rsi_91x_mac80211.c b/drivers/net/wireless/rsi/rsi_91x_mac80211.c
-index 831046e760f8..49df3bb08d41 100644
+index 2ca7464b7fa3..4a4f810e582b 100644
 --- a/drivers/net/wireless/rsi/rsi_91x_mac80211.c
 +++ b/drivers/net/wireless/rsi/rsi_91x_mac80211.c
 @@ -188,27 +188,27 @@ bool rsi_is_cipher_wep(struct rsi_common *common)
@@ -61,8 +61,8 @@ index 831046e760f8..49df3bb08d41 100644
 +	return 0;
  }
  
- static int rsi_mac80211_hw_scan_start(struct ieee80211_hw *hw,
-@@ -2064,11 +2065,16 @@ int rsi_mac80211_attach(struct rsi_common *common)
+ /**
+@@ -1984,11 +1985,16 @@ int rsi_mac80211_attach(struct rsi_common *common)
  	wiphy->available_antennas_rx = 1;
  	wiphy->available_antennas_tx = 1;
  
