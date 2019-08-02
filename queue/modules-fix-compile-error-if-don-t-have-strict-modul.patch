@@ -1,4 +1,4 @@
-From 93651f80dcb616b8c9115cdafc8e57a781af22d0 Mon Sep 17 00:00:00 2001
+From 151684cca3892e3dfb427739493a6326a542efe5 Mon Sep 17 00:00:00 2001
 From: Yang Yingliang <yangyingliang@huawei.com>
 Date: Tue, 25 Jun 2019 17:40:28 +0800
 Subject: [PATCH] modules: fix compile error if don't have strict module rwx
@@ -18,12 +18,13 @@ because it is needed anyway.
 Fixes: 2eef1399a866 ("modules: fix BUG when load module with rodata=n")
 Signed-off-by: Yang Yingliang <yangyingliang@huawei.com>
 Signed-off-by: Jessica Yu <jeyu@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/module.c b/kernel/module.c
-index 537c456ce3ee..b51838325d08 100644
+index 4f754a06ea95..8e4cda9b624e 100644
 --- a/kernel/module.c
 +++ b/kernel/module.c
-@@ -1898,7 +1898,7 @@ static void mod_sysfs_teardown(struct module *mod)
+@@ -1879,7 +1879,7 @@ static void mod_sysfs_teardown(struct module *mod)
  	mod_sysfs_fini(mod);
  }
  
@@ -32,7 +33,7 @@ index 537c456ce3ee..b51838325d08 100644
  /*
   * LKM RO/NX protection: protect module's text/ro-data
   * from modification and any data from execution.
-@@ -1921,6 +1921,7 @@ static void frob_text(const struct module_layout *layout,
+@@ -1902,6 +1902,7 @@ static void frob_text(const struct module_layout *layout,
  		   layout->text_size >> PAGE_SHIFT);
  }
  
@@ -40,13 +41,15 @@ index 537c456ce3ee..b51838325d08 100644
  static void frob_rodata(const struct module_layout *layout,
  			int (*set_memory)(unsigned long start, int num_pages))
  {
-@@ -2033,15 +2034,19 @@ void set_all_modules_text_ro(void)
- 	}
- 	mutex_unlock(&module_mutex);
+@@ -2034,17 +2035,23 @@ static void disable_ro_nx(const struct module_layout *layout)
+ 	frob_writable_data(layout, set_memory_x);
  }
+ 
 -#else
 +#else /* !CONFIG_STRICT_MODULE_RWX */
+ static void disable_ro_nx(const struct module_layout *layout) { }
  static void module_enable_nx(const struct module *mod) { }
+ static void module_disable_nx(const struct module *mod) { }
 -#endif
 -
 +#endif /*  CONFIG_STRICT_MODULE_RWX */
@@ -56,7 +59,9 @@ index 537c456ce3ee..b51838325d08 100644
  	frob_text(&mod->init_layout, set_memory_x);
  }
 +#else /* !CONFIG_ARCH_HAS_STRICT_MODULE_RWX */
++static void disable_ro_nx(const struct module_layout *layout) { }
 +static void module_enable_nx(const struct module *mod) { }
++static void module_disable_nx(const struct module *mod) { }
 +static void module_enable_x(const struct module *mod) { }
 +#endif /* CONFIG_ARCH_HAS_STRICT_MODULE_RWX */
 +
