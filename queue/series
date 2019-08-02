@@ -184,7 +184,6 @@ s390-qeth-address-type-mismatch-warning.patch
 dmaengine-pl330-_stop-clear-interrupt-status.patch
 mac80211-cfg80211-update-bss-channel-on-channel-swit.patch
 libbpf-fix-samples-bpf-build-failure-due-to-undefine.patch
-slimbus-fix-a-potential-NULL-pointer-dereference-in-.patch
 ASoC-fsl_sai-Update-is_slave_mode-with-correct-value.patch
 mwifiex-prevent-an-array-overflow.patch
 rsi-Fix-NULL-pointer-dereference-in-kmalloc.patch
