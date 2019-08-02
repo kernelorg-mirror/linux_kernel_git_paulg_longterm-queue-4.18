@@ -92,7 +92,7 @@ index f0a0f9768755..e80c5cc788ee 100644
  	prev = cmpxchg(p, NULL, pcpu_rt);
  	BUG_ON(prev);
  
-+	if (res->f6i->fib6_destroying) {
++	if (rt->fib6_destroying) {
 +		struct fib6_info *from;
 +
 +		from = xchg((__force struct fib6_info **)&pcpu_rt->from, NULL);
