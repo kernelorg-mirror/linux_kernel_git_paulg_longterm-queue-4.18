@@ -1,4 +1,4 @@
-From 01fa017484ad98fccdeaab32db0077c574b6bd6f Mon Sep 17 00:00:00 2001
+From a823742631667af77db040d47773a99ea3cc1616 Mon Sep 17 00:00:00 2001
 From: Sagi Grimberg <sagi@grimberg.me>
 Date: Mon, 11 Mar 2019 15:02:25 -0700
 Subject: [PATCH] nvme: set 0 capacity if namespace block size exceeds
@@ -16,11 +16,11 @@ Reviewed-by: Keith Busch <keith.busch@intel.com>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
 
 diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 248ff3b48041..3dd043aa6d1f 100644
+index 9ba161293046..0dae0fca9a23 100644
 --- a/drivers/nvme/host/core.c
 +++ b/drivers/nvme/host/core.c
-@@ -1591,6 +1591,10 @@ static void nvme_update_disk_info(struct gendisk *disk,
- 	sector_t capacity = le64_to_cpu(id->nsze) << (ns->lba_shift - 9);
+@@ -1468,6 +1468,10 @@ static void nvme_update_disk_info(struct gendisk *disk,
+ 	sector_t capacity = le64_to_cpup(&id->nsze) << (ns->lba_shift - 9);
  	unsigned short bs = 1 << ns->lba_shift;
  
 +	if (ns->lba_shift > PAGE_SHIFT) {
@@ -30,7 +30,7 @@ index 248ff3b48041..3dd043aa6d1f 100644
  	blk_mq_freeze_queue(disk->queue);
  	blk_integrity_unregister(disk);
  
-@@ -1601,7 +1605,8 @@ static void nvme_update_disk_info(struct gendisk *disk,
+@@ -1478,7 +1482,8 @@ static void nvme_update_disk_info(struct gendisk *disk,
  	if (ns->ms && !ns->ext &&
  	    (ns->ctrl->ops->flags & NVME_F_METADATA_SUPPORTED))
  		nvme_init_integrity(disk, ns->ms, ns->pi_type);
