@@ -1,4 +1,4 @@
-From 6fffacb30349e0903602d664f7ab6fc87e85162e Mon Sep 17 00:00:00 2001
+From 0859f66e61ed7b36f3b7e5b255aaff1ca7fc6e56 Mon Sep 17 00:00:00 2001
 From: Pavel Tatashin <pasha.tatashin@oracle.com>
 Date: Thu, 19 Jul 2018 16:55:27 -0400
 Subject: [PATCH] x86/alternatives, jumplabel: Use text_poke_early() before
@@ -71,16 +71,17 @@ Cc: pbonzini@redhat.com
 Link: https://lkml.kernel.org/r/20180719205545.16512-9-pasha.tatashin@oracle.com
 
 diff --git a/arch/x86/include/asm/text-patching.h b/arch/x86/include/asm/text-patching.h
-index 2ecd34e2d46c..e85ff65c43c3 100644
+index 12dd61dc3c79..0bbb07eaed6b 100644
 --- a/arch/x86/include/asm/text-patching.h
 +++ b/arch/x86/include/asm/text-patching.h
-@@ -37,5 +37,6 @@ extern void *text_poke_early(void *addr, const void *opcode, size_t len);
+@@ -37,6 +37,7 @@ extern void *text_poke_early(void *addr, const void *opcode, size_t len);
  extern void *text_poke(void *addr, const void *opcode, size_t len);
  extern int poke_int3_handler(struct pt_regs *regs);
  extern void *text_poke_bp(void *addr, const void *opcode, size_t len, void *handler);
 +extern int after_bootmem;
  
- #endif /* _ASM_X86_TEXT_PATCHING_H */
+ #ifndef CONFIG_UML_X86
+ static inline void int3_emulate_jmp(struct pt_regs *regs, unsigned long ip)
 diff --git a/arch/x86/kernel/alternative.c b/arch/x86/kernel/alternative.c
 index a481763a3776..014f214da581 100644
 --- a/arch/x86/kernel/alternative.c
