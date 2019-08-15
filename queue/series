@@ -69,7 +69,6 @@ drm-pl111-fix-possible-object-reference-leak.patch
 iio-ad_sigma_delta-Properly-handle-SPI-bus-locking-v.patch
 iio-hmc5843-fix-potential-NULL-pointer-dereferences.patch
 iio-common-ssp_sensors-Initialize-calculated_time-in.patch
-iio-adc-ti-ads7950-Fix-improper-use-of-mlock.patch
 selftests-bpf-ksym_search-won-t-check-symbols-exists.patch
 rtlwifi-fix-a-potential-NULL-pointer-dereference.patch
 mwifiex-Fix-mem-leak-in-mwifiex_tm_cmd.patch
