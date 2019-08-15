@@ -1,4 +1,4 @@
-From faf5a744f4f8d76e7c03912b5cd381ac8045f6ec Mon Sep 17 00:00:00 2001
+From 85fce46b4f999ab94af2f28c80cc6cf8de271ac0 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Fri, 22 Mar 2019 15:25:49 +0100
 Subject: [PATCH] scsi: lpfc: avoid uninitialized variable warning
@@ -30,12 +30,12 @@ Acked-by: James Smart <james.smart@broadcom.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
 
 diff --git a/drivers/scsi/lpfc/lpfc_nvme.c b/drivers/scsi/lpfc/lpfc_nvme.c
-index 08a013e704f2..b476394b5da9 100644
+index ecb922241287..b4920f83ebb2 100644
 --- a/drivers/scsi/lpfc/lpfc_nvme.c
 +++ b/drivers/scsi/lpfc/lpfc_nvme.c
-@@ -2082,15 +2082,15 @@ lpfc_nvme_create_localport(struct lpfc_vport *vport)
- 		lpfc_nvme_template.max_hw_queues =
- 			phba->sli4_hba.num_present_cpu;
+@@ -2475,15 +2475,15 @@ lpfc_nvme_create_localport(struct lpfc_vport *vport)
+ 	if (!cstat)
+ 		return -ENOMEM;
  
 +	if (!IS_ENABLED(CONFIG_NVME_FC))
 +		return ret;
