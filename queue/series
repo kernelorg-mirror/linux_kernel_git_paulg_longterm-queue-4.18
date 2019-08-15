@@ -1,5 +1,4 @@
 vhost-vsock-fix-vhost-vsock-cid-hashing-inconsistent.patch
-Bluetooth-hci_qca-Give-enough-time-to-ROME-controlle.patch
 HID-logitech-hidpp-use-RAP-instead-of-FAP-to-get-the.patch
 pinctrl-pistachio-fix-leaked-of_node-references.patch
 pinctrl-samsung-fix-leaked-of_node-references.patch
