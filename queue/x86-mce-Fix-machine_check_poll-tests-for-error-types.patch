@@ -1,4 +1,4 @@
-From f19501aa07f18268ab14f458b51c1c6b7f72a134 Mon Sep 17 00:00:00 2001
+From 1679f99a49bec98c8999235ec2dd955678cbf137 Mon Sep 17 00:00:00 2001
 From: Tony Luck <tony.luck@intel.com>
 Date: Tue, 12 Mar 2019 10:09:38 -0700
 Subject: [PATCH] x86/mce: Fix machine_check_poll() tests for error types
@@ -35,12 +35,14 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: x86-ml <x86@kernel.org>
 Cc: Yazen Ghannam <Yazen.Ghannam@amd.com>
 Link: https://lkml.kernel.org/r/20190312170938.GA23035@agluck-desk
+[PG: update for older file paths in 4.18.x code base.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
-diff --git a/arch/x86/kernel/cpu/mce/core.c b/arch/x86/kernel/cpu/mce/core.c
-index b7fb541a4873..e558ca77cfe8 100644
---- a/arch/x86/kernel/cpu/mce/core.c
-+++ b/arch/x86/kernel/cpu/mce/core.c
-@@ -712,19 +712,49 @@ bool machine_check_poll(enum mcp_flags flags, mce_banks_t *b)
+diff --git a/arch/x86/kernel/cpu/mcheck/mce.c b/arch/x86/kernel/cpu/mcheck/mce.c
+index 3f4aebfc2f15..253e5390bb12 100644
+--- a/arch/x86/kernel/cpu/mcheck/mce.c
++++ b/arch/x86/kernel/cpu/mcheck/mce.c
+@@ -715,19 +715,49 @@ bool machine_check_poll(enum mcp_flags flags, mce_banks_t *b)
  
  		barrier();
  		m.status = mce_rdmsrl(msr_ops.status(i));
