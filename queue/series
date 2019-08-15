@@ -59,7 +59,6 @@ s390-zcrypt-initialize-variables-before_use.patch
 x86-microcode-Fix-the-ancient-deprecated-microcode-l.patch
 s390-cio-fix-cio_irb-declaration.patch
 selftests-cgroup-fix-cleanup-path-in-test_memcg_subt.patch
-qmi_wwan-Add-quirk-for-Quectel-dynamic-config.patch
 cpufreq-ppc_cbe-fix-possible-object-reference-leak.patch
 cpufreq-pasemi-fix-possible-object-reference-leak.patch
 cpufreq-pmac32-fix-possible-object-reference-leak.patch
