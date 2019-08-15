@@ -1,4 +1,4 @@
-From 096377525cdb8251e4656085efc988bdf733fb4c Mon Sep 17 00:00:00 2001
+From 20f2155c7c1f2ecb3b200d5b22b47ba48b53da53 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Sat, 20 Apr 2019 13:22:10 +0200
 Subject: [PATCH] HID: logitech-hidpp: use RAP instead of FAP to get the
@@ -29,10 +29,10 @@ Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
 
 diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
-index b0da186ef5e7..243426097c51 100644
+index 8425d3548a41..edf224ad1336 100644
 --- a/drivers/hid/hid-logitech-hidpp.c
 +++ b/drivers/hid/hid-logitech-hidpp.c
-@@ -837,13 +837,16 @@ static int hidpp_root_get_feature(struct hidpp_device *hidpp, u16 feature,
+@@ -725,13 +725,16 @@ static int hidpp_root_get_feature(struct hidpp_device *hidpp, u16 feature,
  
  static int hidpp_root_get_protocol_version(struct hidpp_device *hidpp)
  {
@@ -51,7 +51,7 @@ index b0da186ef5e7..243426097c51 100644
  
  	if (ret == HIDPP_ERROR_INVALID_SUBID) {
  		hidpp->protocol_major = 1;
-@@ -863,8 +866,14 @@ static int hidpp_root_get_protocol_version(struct hidpp_device *hidpp)
+@@ -751,8 +754,14 @@ static int hidpp_root_get_protocol_version(struct hidpp_device *hidpp)
  	if (ret)
  		return ret;
  
@@ -66,8 +66,8 @@ index b0da186ef5e7..243426097c51 100644
 +	hidpp->protocol_major = response.rap.params[0];
 +	hidpp->protocol_minor = response.rap.params[1];
  
- print_version:
- 	hid_info(hidpp->hid_dev, "HID++ %u.%u device connected.\n",
+ 	return ret;
+ }
 -- 
 2.7.4
 
