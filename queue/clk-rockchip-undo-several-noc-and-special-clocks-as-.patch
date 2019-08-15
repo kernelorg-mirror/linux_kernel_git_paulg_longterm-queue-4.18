@@ -1,4 +1,4 @@
-From f4033db5b84ebe4b32c25ba2ed65ab20b628996a Mon Sep 17 00:00:00 2001
+From 6f2df8d3790e9515613468b3339f14811b0c9bea Mon Sep 17 00:00:00 2001
 From: Douglas Anderson <dianders@chromium.org>
 Date: Fri, 12 Apr 2019 09:17:47 -0700
 Subject: [PATCH] clk: rockchip: undo several noc and special clocks as
@@ -63,10 +63,10 @@ Reviewed-by: Elaine Zhang <zhangqing@rock-chips.com>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
 
 diff --git a/drivers/clk/rockchip/clk-rk3288.c b/drivers/clk/rockchip/clk-rk3288.c
-index e8b5a6bfcc8a..24baeb56a1b3 100644
+index 450de24a1b42..45cd2897e586 100644
 --- a/drivers/clk/rockchip/clk-rk3288.c
 +++ b/drivers/clk/rockchip/clk-rk3288.c
-@@ -313,13 +313,13 @@ static struct rockchip_clk_branch rk3288_clk_branches[] __initdata = {
+@@ -292,13 +292,13 @@ static struct rockchip_clk_branch rk3288_clk_branches[] __initdata = {
  	COMPOSITE_NOMUX(0, "aclk_core_mp", "armclk", CLK_IGNORE_UNUSED,
  			RK3288_CLKSEL_CON(0), 4, 4, DFLAGS | CLK_DIVIDER_READ_ONLY,
  			RK3288_CLKGATE_CON(12), 6, GFLAGS),
@@ -82,7 +82,7 @@ index e8b5a6bfcc8a..24baeb56a1b3 100644
  			RK3288_CLKGATE_CON(12), 9, GFLAGS),
  	GATE(0, "cs_dbg", "pclk_dbg_pre", CLK_IGNORE_UNUSED,
  			RK3288_CLKGATE_CON(12), 10, GFLAGS),
-@@ -647,7 +647,7 @@ static struct rockchip_clk_branch rk3288_clk_branches[] __initdata = {
+@@ -626,7 +626,7 @@ static struct rockchip_clk_branch rk3288_clk_branches[] __initdata = {
  	INVERTER(SCLK_HSADC, "sclk_hsadc", "sclk_hsadc_out",
  			RK3288_CLKSEL_CON(22), 7, IFLAGS),
  
@@ -91,7 +91,7 @@ index e8b5a6bfcc8a..24baeb56a1b3 100644
  			RK3288_CLKGATE_CON(4), 14, GFLAGS),
  
  	COMPOSITE_NODIV(SCLK_USBPHY480M_SRC, "usbphy480m_src", mux_usbphy480m_p, 0,
-@@ -656,7 +656,7 @@ static struct rockchip_clk_branch rk3288_clk_branches[] __initdata = {
+@@ -635,7 +635,7 @@ static struct rockchip_clk_branch rk3288_clk_branches[] __initdata = {
  	COMPOSITE_NODIV(SCLK_HSICPHY480M, "sclk_hsicphy480m", mux_hsicphy480m_p, 0,
  			RK3288_CLKSEL_CON(29), 0, 2, MFLAGS,
  			RK3288_CLKGATE_CON(3), 6, GFLAGS),
@@ -100,7 +100,7 @@ index e8b5a6bfcc8a..24baeb56a1b3 100644
  			RK3288_CLKGATE_CON(13), 9, GFLAGS),
  	DIV(0, "hsicphy12m_usbphy", "sclk_hsicphy480m", 0,
  			RK3288_CLKSEL_CON(11), 8, 6, DFLAGS),
-@@ -837,11 +837,6 @@ static const char *const rk3288_critical_clocks[] __initconst = {
+@@ -816,11 +816,6 @@ static const char *const rk3288_critical_clocks[] __initconst = {
  	"pclk_alive_niu",
  	"pclk_pd_pmu",
  	"pclk_pmu_niu",
@@ -110,8 +110,8 @@ index e8b5a6bfcc8a..24baeb56a1b3 100644
 -	"pclk_ddrupctl1",
 -	"pclk_publ1",
  	"pmu_hclk_otg0",
- 	/* pwm-regulators on some boards, so handoff-critical later */
- 	"pclk_rkpwm",
+ };
+ 
 -- 
 2.7.4
 
