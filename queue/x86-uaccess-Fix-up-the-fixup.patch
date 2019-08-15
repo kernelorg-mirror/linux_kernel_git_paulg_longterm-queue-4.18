@@ -1,4 +1,4 @@
-From b69656fa7ea2f75e47d7bd5b9430359fa46488af Mon Sep 17 00:00:00 2001
+From 849af6157e34ed536560ab3fe8f724986925039b Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 3 Apr 2019 09:39:45 +0200
 Subject: [PATCH] x86/uaccess: Fix up the fixup
@@ -24,13 +24,13 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 
 diff --git a/arch/x86/lib/memcpy_64.S b/arch/x86/lib/memcpy_64.S
-index 3b24dc05251c..9d05572370ed 100644
+index 298ef1479240..4c9f7692f6ec 100644
 --- a/arch/x86/lib/memcpy_64.S
 +++ b/arch/x86/lib/memcpy_64.S
 @@ -257,6 +257,7 @@ ENTRY(__memcpy_mcsafe)
  	/* Copy successful. Return zero */
  .L_done_memcpy_trap:
- 	xorl %eax, %eax
+ 	xorq %rax, %rax
 +.L_done:
  	ret
  ENDPROC(__memcpy_mcsafe)
