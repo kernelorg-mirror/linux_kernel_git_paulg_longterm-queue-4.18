@@ -1,4 +1,4 @@
-From dfe7fb21cd9e730230d55a79bc72cf2ece67cdd5 Mon Sep 17 00:00:00 2001
+From b9d2781126dffedf3d662f03f6d3100316cf61a2 Mon Sep 17 00:00:00 2001
 From: Douglas Anderson <dianders@chromium.org>
 Date: Tue, 9 Apr 2019 13:47:06 -0700
 Subject: [PATCH] clk: rockchip: Make rkpwm a critical clock on rk3288
@@ -24,10 +24,10 @@ Signed-off-by: Douglas Anderson <dianders@chromium.org>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
 
 diff --git a/drivers/clk/rockchip/clk-rk3288.c b/drivers/clk/rockchip/clk-rk3288.c
-index 5a67b7869960..f47d514cba36 100644
+index c6cd6d28af56..64191694ff6e 100644
 --- a/drivers/clk/rockchip/clk-rk3288.c
 +++ b/drivers/clk/rockchip/clk-rk3288.c
-@@ -697,7 +697,7 @@ static struct rockchip_clk_branch rk3288_clk_branches[] __initdata = {
+@@ -676,7 +676,7 @@ static struct rockchip_clk_branch rk3288_clk_branches[] __initdata = {
  	GATE(PCLK_TZPC, "pclk_tzpc", "pclk_cpu", 0, RK3288_CLKGATE_CON(11), 3, GFLAGS),
  	GATE(PCLK_UART2, "pclk_uart2", "pclk_cpu", 0, RK3288_CLKGATE_CON(11), 9, GFLAGS),
  	GATE(PCLK_EFUSE256, "pclk_efuse_256", "pclk_cpu", 0, RK3288_CLKGATE_CON(11), 10, GFLAGS),
@@ -36,9 +36,9 @@ index 5a67b7869960..f47d514cba36 100644
  
  	/* ddrctrl [DDR Controller PHY clock] gates */
  	GATE(0, "nclk_ddrupctl0", "ddrphy", CLK_IGNORE_UNUSED, RK3288_CLKGATE_CON(11), 4, GFLAGS),
-@@ -843,6 +843,8 @@ static const char *const rk3288_critical_clocks[] __initconst = {
- 	"pclk_ddrupctl1",
- 	"pclk_publ1",
+@@ -817,6 +817,8 @@ static const char *const rk3288_critical_clocks[] __initconst = {
+ 	"pclk_pd_pmu",
+ 	"pclk_pmu_niu",
  	"pmu_hclk_otg0",
 +	/* pwm-regulators on some boards, so handoff-critical later */
 +	"pclk_rkpwm",
