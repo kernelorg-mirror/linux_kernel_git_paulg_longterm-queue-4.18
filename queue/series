@@ -26,7 +26,6 @@ staging-vc04_services-handle-kzalloc-failure.patch
 drm-msm-a5xx-fix-possible-object-reference-leak.patch
 irq_work-Do-not-raise-an-IPI-when-queueing-work-on-t.patch
 thunderbolt-Take-domain-lock-in-switch-sysfs-attribu.patch
-s390-qeth-handle-error-from-qeth_update_from_chp_des.patch
 USB-core-Don-t-unbind-interfaces-following-device-re.patch
 x86-irq-64-Limit-IST-stack-overflow-check-to-DB-stac.patch
 drm-etnaviv-avoid-DMA-API-warning-when-importing-buf.patch
