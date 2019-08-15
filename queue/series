@@ -57,7 +57,6 @@ extcon-arizona-Disable-mic-detect-if-running-when-dr.patch
 clk-rockchip-Make-rkpwm-a-critical-clock-on-rk3288.patch
 s390-zcrypt-initialize-variables-before_use.patch
 x86-microcode-Fix-the-ancient-deprecated-microcode-l.patch
-s390-mm-silence-compiler-warning-when-compiling-with.patch
 s390-cio-fix-cio_irb-declaration.patch
 selftests-cgroup-fix-cleanup-path-in-test_memcg_subt.patch
 qmi_wwan-Add-quirk-for-Quectel-dynamic-config.patch
