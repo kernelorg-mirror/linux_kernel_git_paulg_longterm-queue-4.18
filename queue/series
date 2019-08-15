@@ -84,7 +84,6 @@ scsi-ufs-Fix-regulator-load-and-icc-level-configurat.patch
 scsi-ufs-Avoid-configuring-regulator-with-undefined-.patch
 drm-panel-otm8009a-Add-delay-at-the-end-of-initializ.patch
 arm64-cpu_ops-fix-a-leaked-reference-by-adding-missi.patch
-wil6210-fix-return-code-of-wmi_mgmt_tx-and-wmi_mgmt_.patch
 x86-uaccess-ftrace-Fix-ftrace_likely_update-vs.-SMAP.patch
 x86-uaccess-signal-Fix-AC-1-bloat.patch
 x86-ia32-Fix-ia32_restore_sigcontext-AC-leak.patch
