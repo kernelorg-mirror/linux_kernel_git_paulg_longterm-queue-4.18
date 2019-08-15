@@ -103,7 +103,6 @@ media-wl128x-prevent-two-potential-buffer-overflows.patch
 media-gspca-Kill-URBs-on-USB-device-disconnect.patch
 thunderbolt-property-Fix-a-missing-check-of-kzalloc.patch
 thunderbolt-Fix-to-check-the-return-value-of-kmemdup.patch
-timekeeping-Force-upper-bound-for-setting-CLOCK_REAL.patch
 scsi-qedf-Add-missing-return-in-qedf_post_io_req-in-.patch
 virtio_console-initialize-vtermno-value-for-ports.patch
 tty-ipwireless-fix-missing-checks-for-ioremap.patch
