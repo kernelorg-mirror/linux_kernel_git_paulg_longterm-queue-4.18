@@ -130,7 +130,6 @@ media-m88ds3103-serialize-reset-messages-in-m88ds310.patch
 media-staging-davinci_vpfe-disallow-building-with-CO.patch
 drm-amd-display-Fix-Divide-by-0-in-memory-calculatio.patch
 drm-amd-display-Set-stream-mode_changed-when-connect.patch
-media-vimc-stream-fix-thread-state-before-sleep.patch
 media-gspca-do-not-resubmit-URBs-when-streaming-has-.patch
 media-go7007-avoid-clang-frame-overflow-warning-with.patch
 media-vimc-zero-the-media_device-on-probe.patch
