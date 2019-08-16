@@ -133,7 +133,6 @@ drm-amd-display-Set-stream-mode_changed-when-connect.patch
 media-gspca-do-not-resubmit-URBs-when-streaming-has-.patch
 media-go7007-avoid-clang-frame-overflow-warning-with.patch
 media-vimc-zero-the-media_device-on-probe.patch
-scsi-lpfc-Fix-FDMI-manufacturer-attribute-value.patch
 scsi-lpfc-Fix-fc4type-information-for-FDMI.patch
 media-saa7146-avoid-high-stack-usage-with-clang.patch
 scsi-lpfc-Fix-SLI3-commands-being-issued-on-SLI4-dev.patch
