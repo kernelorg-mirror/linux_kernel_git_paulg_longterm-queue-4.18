@@ -1,4 +1,4 @@
-From a89bfc5d9a0732d84b4de311e27133daa0586316 Mon Sep 17 00:00:00 2001
+From 1225d33c810f2420d849fbd0e3f6378cd63c55a1 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Noralf=20Tr=C3=B8nnes?= <noralf@tronnes.org>
 Date: Fri, 22 Feb 2019 13:43:29 +0100
 Subject: [PATCH] tinydrm/mipi-dbi: Use dma-safe buffers for all SPI transfers
@@ -47,10 +47,10 @@ Acked-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190222124329.23046-1-noralf@tronnes.org
 
 diff --git a/drivers/gpu/drm/tinydrm/ili9225.c b/drivers/gpu/drm/tinydrm/ili9225.c
-index 0e9fde47b53b..e9116ef4b5bc 100644
+index 841c69aba059..0b7d5a16f3ae 100644
 --- a/drivers/gpu/drm/tinydrm/ili9225.c
 +++ b/drivers/gpu/drm/tinydrm/ili9225.c
-@@ -317,7 +317,7 @@ static void ili9225_pipe_disable(struct drm_simple_display_pipe *pipe)
+@@ -278,7 +278,7 @@ static void ili9225_pipe_disable(struct drm_simple_display_pipe *pipe)
  	mipi->enabled = false;
  }
  
@@ -59,7 +59,7 @@ index 0e9fde47b53b..e9116ef4b5bc 100644
  			       size_t num)
  {
  	struct spi_device *spi = mipi->spi;
-@@ -327,11 +327,11 @@ static int ili9225_dbi_command(struct mipi_dbi *mipi, u8 cmd, u8 *par,
+@@ -288,11 +288,11 @@ static int ili9225_dbi_command(struct mipi_dbi *mipi, u8 cmd, u8 *par,
  
  	gpiod_set_value_cansleep(mipi->dc, 0);
  	speed_hz = mipi_dbi_spi_cmd_max_speed(spi, 1);
@@ -74,10 +74,10 @@ index 0e9fde47b53b..e9116ef4b5bc 100644
  
  	gpiod_set_value_cansleep(mipi->dc, 1);
 diff --git a/drivers/gpu/drm/tinydrm/mipi-dbi.c b/drivers/gpu/drm/tinydrm/mipi-dbi.c
-index 34d544f6e52d..869c8f56da3b 100644
+index 4d1fb31a781f..ab1776b73fb1 100644
 --- a/drivers/gpu/drm/tinydrm/mipi-dbi.c
 +++ b/drivers/gpu/drm/tinydrm/mipi-dbi.c
-@@ -153,16 +153,42 @@ EXPORT_SYMBOL(mipi_dbi_command_read);
+@@ -144,16 +144,42 @@ EXPORT_SYMBOL(mipi_dbi_command_read);
   */
  int mipi_dbi_command_buf(struct mipi_dbi *mipi, u8 cmd, u8 *data, size_t len)
  {
@@ -121,7 +121,7 @@ index 34d544f6e52d..869c8f56da3b 100644
  /**
   * mipi_dbi_buf_copy - Copy a framebuffer, transforming it if necessary
   * @dst: The destination buffer
-@@ -809,18 +835,18 @@ static int mipi_dbi_spi1_transfer(struct mipi_dbi *mipi, int dc,
+@@ -739,18 +765,18 @@ static int mipi_dbi_spi1_transfer(struct mipi_dbi *mipi, int dc,
  	return 0;
  }
  
@@ -145,7 +145,7 @@ index 34d544f6e52d..869c8f56da3b 100644
  	if (ret || !num)
  		return ret;
  
-@@ -829,7 +855,7 @@ static int mipi_dbi_typec1_command(struct mipi_dbi *mipi, u8 cmd,
+@@ -759,7 +785,7 @@ static int mipi_dbi_typec1_command(struct mipi_dbi *mipi, u8 cmd,
  
  /* MIPI DBI Type C Option 3 */
  
@@ -154,7 +154,7 @@ index 34d544f6e52d..869c8f56da3b 100644
  					u8 *data, size_t len)
  {
  	struct spi_device *spi = mipi->spi;
-@@ -838,7 +864,7 @@ static int mipi_dbi_typec3_command_read(struct mipi_dbi *mipi, u8 cmd,
+@@ -768,7 +794,7 @@ static int mipi_dbi_typec3_command_read(struct mipi_dbi *mipi, u8 cmd,
  	struct spi_transfer tr[2] = {
  		{
  			.speed_hz = speed_hz,
@@ -163,7 +163,7 @@ index 34d544f6e52d..869c8f56da3b 100644
  			.len = 1,
  		}, {
  			.speed_hz = speed_hz,
-@@ -856,8 +882,8 @@ static int mipi_dbi_typec3_command_read(struct mipi_dbi *mipi, u8 cmd,
+@@ -786,8 +812,8 @@ static int mipi_dbi_typec3_command_read(struct mipi_dbi *mipi, u8 cmd,
  	 * Support non-standard 24-bit and 32-bit Nokia read commands which
  	 * start with a dummy clock, so we need to read an extra byte.
  	 */
@@ -174,7 +174,7 @@ index 34d544f6e52d..869c8f56da3b 100644
  		if (!(len == 3 || len == 4))
  			return -EINVAL;
  
-@@ -887,7 +913,7 @@ static int mipi_dbi_typec3_command_read(struct mipi_dbi *mipi, u8 cmd,
+@@ -817,7 +843,7 @@ static int mipi_dbi_typec3_command_read(struct mipi_dbi *mipi, u8 cmd,
  			data[i] = (buf[i] << 1) | !!(buf[i + 1] & BIT(7));
  	}
  
@@ -183,7 +183,7 @@ index 34d544f6e52d..869c8f56da3b 100644
  
  err_free:
  	kfree(buf);
-@@ -895,7 +921,7 @@ err_free:
+@@ -825,7 +851,7 @@ static int mipi_dbi_typec3_command_read(struct mipi_dbi *mipi, u8 cmd,
  	return ret;
  }
  
@@ -192,7 +192,7 @@ index 34d544f6e52d..869c8f56da3b 100644
  				   u8 *par, size_t num)
  {
  	struct spi_device *spi = mipi->spi;
-@@ -903,18 +929,18 @@ static int mipi_dbi_typec3_command(struct mipi_dbi *mipi, u8 cmd,
+@@ -833,18 +859,18 @@ static int mipi_dbi_typec3_command(struct mipi_dbi *mipi, u8 cmd,
  	u32 speed_hz;
  	int ret;
  
@@ -216,10 +216,10 @@ index 34d544f6e52d..869c8f56da3b 100644
  
  	gpiod_set_value_cansleep(mipi->dc, 1);
 diff --git a/include/drm/tinydrm/mipi-dbi.h b/include/drm/tinydrm/mipi-dbi.h
-index 301b2c34cd08..af203b37d87a 100644
+index b8ba58861986..bcc98bd447f7 100644
 --- a/include/drm/tinydrm/mipi-dbi.h
 +++ b/include/drm/tinydrm/mipi-dbi.h
-@@ -53,7 +53,7 @@ struct mipi_dbi {
+@@ -42,7 +42,7 @@ struct mipi_dbi {
  	struct spi_device *spi;
  	bool enabled;
  	struct mutex cmdlock;
@@ -228,15 +228,15 @@ index 301b2c34cd08..af203b37d87a 100644
  	const u8 *read_commands;
  	struct gpio_desc *dc;
  	u16 *tx_buf;
-@@ -91,6 +91,7 @@ u32 mipi_dbi_spi_cmd_max_speed(struct spi_device *spi, size_t len);
+@@ -79,6 +79,7 @@ u32 mipi_dbi_spi_cmd_max_speed(struct spi_device *spi, size_t len);
  
  int mipi_dbi_command_read(struct mipi_dbi *mipi, u8 cmd, u8 *val);
  int mipi_dbi_command_buf(struct mipi_dbi *mipi, u8 cmd, u8 *data, size_t len);
 +int mipi_dbi_command_stackbuf(struct mipi_dbi *mipi, u8 cmd, u8 *data, size_t len);
  int mipi_dbi_buf_copy(void *dst, struct drm_framebuffer *fb,
- 		      struct drm_rect *clip, bool swap);
+ 		      struct drm_clip_rect *clip, bool swap);
  /**
-@@ -108,7 +109,7 @@ int mipi_dbi_buf_copy(void *dst, struct drm_framebuffer *fb,
+@@ -96,7 +97,7 @@ int mipi_dbi_buf_copy(void *dst, struct drm_framebuffer *fb,
  #define mipi_dbi_command(mipi, cmd, seq...) \
  ({ \
  	u8 d[] = { seq }; \
