@@ -149,3 +149,5 @@ drm-sun4i-dsi-Change-the-start-delay-calculation.patch
 vfio-ccw-Prevent-quiesce-function-going-into-an-infi.patch
 drm-sun4i-dsi-Enforce-boundaries-on-the-start-delay.patch
 NFS-Fix-a-double-unlock-from-nfs_match-get_client.patch
+
+Linux-4.18.42.patch
