@@ -1,4 +1,4 @@
-From 523dbbd1f8441c1aea34817bfa6fd343fe09f295 Mon Sep 17 00:00:00 2001
+From fbfbadd6436cea2a0290d4a0ec1746f96916f95e Mon Sep 17 00:00:00 2001
 From: Mika Westerberg <mika.westerberg@linux.intel.com>
 Date: Tue, 19 Mar 2019 16:48:41 +0200
 Subject: [PATCH] thunderbolt: Take domain lock in switch sysfs attribute
@@ -58,6 +58,7 @@ progress before the write is restarted and eventually fail when the
 attribute is removed.
 
 Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
 index 25758671ddf4..a63da422638d 100644

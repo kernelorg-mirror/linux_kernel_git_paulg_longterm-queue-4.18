@@ -1,4 +1,4 @@
-From 3b141e8cfd54ba3e5c610717295b2a02aab26a05 Mon Sep 17 00:00:00 2001
+From e98f06d7796de1fa9e66fb23c36e121319b1f294 Mon Sep 17 00:00:00 2001
 From: Stanley Chu <stanley.chu@mediatek.com>
 Date: Thu, 28 Mar 2019 17:16:24 +0800
 Subject: [PATCH] scsi: ufs: Avoid configuring regulator with undefined voltage
@@ -25,12 +25,13 @@ Signed-off-by: Stanley Chu <stanley.chu@mediatek.com>
 Reviewed-by: Avri Altman <avri.altman@wdc.com>
 Acked-by: Alim Akhtar <alim.akhtar@samsung.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
-index e040f9dd9ff3..81d99aebb867 100644
+index 55e374bbfca4..83a229d3a39d 100644
 --- a/drivers/scsi/ufs/ufshcd.c
 +++ b/drivers/scsi/ufs/ufshcd.c
-@@ -7039,12 +7039,15 @@ static int ufshcd_config_vreg(struct device *dev,
+@@ -6800,12 +6800,15 @@ static int ufshcd_config_vreg(struct device *dev,
  	name = vreg->name;
  
  	if (regulator_count_voltages(reg) > 0) {

@@ -1,4 +1,4 @@
-From de36e16d1557a0b6eb328bc3516359a12ba5c25c Mon Sep 17 00:00:00 2001
+From af06b1b59b980aab15ad2bdf603031f839196378 Mon Sep 17 00:00:00 2001
 From: Chengguang Xu <cgxu519@gmx.com>
 Date: Fri, 15 Feb 2019 20:27:11 +0800
 Subject: [PATCH] chardev: add additional check for minor range overlap
@@ -11,6 +11,7 @@ baseminor + minorct > existing baseminor + minorct.
 
 Signed-off-by: Chengguang Xu <cgxu519@gmx.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/char_dev.c b/fs/char_dev.c
 index a279c58fe360..8a63cfa29005 100644

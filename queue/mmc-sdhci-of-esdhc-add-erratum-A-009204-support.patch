@@ -1,4 +1,4 @@
-From 5dd195522562542bc6ebe6e7bd47890d8b7ca93c Mon Sep 17 00:00:00 2001
+From 004683680d507e8cb11f741aafc13361b3c8dfea Mon Sep 17 00:00:00 2001
 From: Yinbo Zhu <yinbo.zhu@nxp.com>
 Date: Mon, 11 Mar 2019 02:16:44 +0000
 Subject: [PATCH] mmc: sdhci-of-esdhc: add erratum A-009204 support
@@ -18,12 +18,13 @@ erratum is to fix this issue.
 Signed-off-by: Yinbo Zhu <yinbo.zhu@nxp.com>
 Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-of-esdhc.c b/drivers/mmc/host/sdhci-of-esdhc.c
-index 04d7d95e9bba..57a44896668a 100644
+index 9207820514ce..e26efda46b99 100644
 --- a/drivers/mmc/host/sdhci-of-esdhc.c
 +++ b/drivers/mmc/host/sdhci-of-esdhc.c
-@@ -694,6 +694,9 @@ static void esdhc_reset(struct sdhci_host *host, u8 mask)
+@@ -610,6 +610,9 @@ static void esdhc_reset(struct sdhci_host *host, u8 mask)
  	sdhci_writel(host, host->ier, SDHCI_INT_ENABLE);
  	sdhci_writel(host, host->ier, SDHCI_SIGNAL_ENABLE);
  

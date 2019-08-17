@@ -1,4 +1,4 @@
-From 981fbe3da20a6f35f17977453bce7dfc1664d74f Mon Sep 17 00:00:00 2001
+From 28e2e72efdba6cd283d4e0f0d381a65d926d924d Mon Sep 17 00:00:00 2001
 From: James Hutchinson <jahutchinson99@googlemail.com>
 Date: Sun, 13 Jan 2019 16:13:47 -0500
 Subject: [PATCH] media: m88ds3103: serialize reset messages in
@@ -66,9 +66,10 @@ Signed-off-by: James Hutchinson <jahutchinson99@googlemail.com>
 Reviewed-by: Antti Palosaari <crope@iki.fi>
 Signed-off-by: Sean Young <sean@mess.org>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/dvb-frontends/m88ds3103.c b/drivers/media/dvb-frontends/m88ds3103.c
-index 123f2a33738b..403f42806455 100644
+index 65d157fe76d1..b4bd1af34745 100644
 --- a/drivers/media/dvb-frontends/m88ds3103.c
 +++ b/drivers/media/dvb-frontends/m88ds3103.c
 @@ -309,6 +309,9 @@ static int m88ds3103_set_frontend(struct dvb_frontend *fe)

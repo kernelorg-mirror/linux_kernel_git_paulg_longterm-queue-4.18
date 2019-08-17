@@ -1,4 +1,4 @@
-From 2b0845576ddd299d91117d5766eb48e99f17db22 Mon Sep 17 00:00:00 2001
+From 59060aa3cfe87cae4ca829c1276f7f81f3905d76 Mon Sep 17 00:00:00 2001
 From: Aditya Pakki <pakki001@umn.edu>
 Date: Wed, 20 Mar 2019 10:57:54 -0500
 Subject: [PATCH] thunderbolt: Fix to check for kmemdup failure
@@ -12,6 +12,7 @@ error upstream.
 Signed-off-by: Aditya Pakki <pakki001@umn.edu>
 Reviewed-by: Mukesh Ojha <mojha@codeaurora.org>
 Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
 index a63da422638d..551d01f6465c 100644

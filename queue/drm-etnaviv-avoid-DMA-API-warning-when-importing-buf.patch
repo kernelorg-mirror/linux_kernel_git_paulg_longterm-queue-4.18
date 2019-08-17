@@ -1,4 +1,4 @@
-From 1262cc8893ecb0eb2c21e042d0d268cc180edb61 Mon Sep 17 00:00:00 2001
+From e2fb3eb4714179ae8604fe5896c1ac28a6272372 Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Mon, 25 Feb 2019 10:51:30 +0000
 Subject: [PATCH] drm: etnaviv: avoid DMA API warning when importing buffers
@@ -46,12 +46,13 @@ is set to 2GiB to cover the window found in MMUv1 GPUs.
 
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Signed-off-by: Lucas Stach <l.stach@pengutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/etnaviv/etnaviv_drv.c b/drivers/gpu/drm/etnaviv/etnaviv_drv.c
-index 18c27f795cf6..3156450723ba 100644
+index 540b59fb4103..a6babcf5c8f1 100644
 --- a/drivers/gpu/drm/etnaviv/etnaviv_drv.c
 +++ b/drivers/gpu/drm/etnaviv/etnaviv_drv.c
-@@ -515,6 +515,9 @@ static int etnaviv_bind(struct device *dev)
+@@ -528,6 +528,9 @@ static int etnaviv_bind(struct device *dev)
  	}
  	drm->dev_private = priv;
  
@@ -61,7 +62,7 @@ index 18c27f795cf6..3156450723ba 100644
  	mutex_init(&priv->gem_lock);
  	INIT_LIST_HEAD(&priv->gem_list);
  	priv->num_gpus = 0;
-@@ -552,6 +555,8 @@ static void etnaviv_unbind(struct device *dev)
+@@ -565,6 +568,8 @@ static void etnaviv_unbind(struct device *dev)
  
  	component_unbind_all(dev, drm);
  
@@ -71,7 +72,7 @@ index 18c27f795cf6..3156450723ba 100644
  	kfree(priv);
  
 diff --git a/drivers/gpu/drm/etnaviv/etnaviv_drv.h b/drivers/gpu/drm/etnaviv/etnaviv_drv.h
-index a6a7ded37ef1..6a4ea127c4f1 100644
+index d36c7bbe66db..6a02661c9e4f 100644
 --- a/drivers/gpu/drm/etnaviv/etnaviv_drv.h
 +++ b/drivers/gpu/drm/etnaviv/etnaviv_drv.h
 @@ -42,6 +42,7 @@ struct etnaviv_file_private {

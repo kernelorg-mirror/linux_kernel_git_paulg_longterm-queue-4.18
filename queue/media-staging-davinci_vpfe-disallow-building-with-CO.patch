@@ -1,4 +1,4 @@
-From 49dc762cffd8305a861ca649e82dc5533b3e3344 Mon Sep 17 00:00:00 2001
+From 0d595f441c52c840fee10e9e737d8806c3c74ad5 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Tue, 5 Mar 2019 08:29:48 -0500
 Subject: [PATCH] media: staging: davinci_vpfe: disallow building with
@@ -41,6 +41,7 @@ Fixes: 4907c73deefe ("media: staging: davinci_vpfe: allow building with COMPILE_
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/media/davinci_vpfe/Kconfig b/drivers/staging/media/davinci_vpfe/Kconfig
 index aea449a8dbf8..76818cc48ddc 100644

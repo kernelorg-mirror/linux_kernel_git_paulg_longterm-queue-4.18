@@ -1,4 +1,4 @@
-From 913140e221567b3ecd21b4242257a7e3fa279026 Mon Sep 17 00:00:00 2001
+From c606d82f7e36c741478018d38a32ebaf33373fee Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 8 Apr 2019 23:26:18 +0200
 Subject: [PATCH] s390: zcrypt: initialize variables before_use
@@ -28,12 +28,13 @@ and make the warning output consistent.
 
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/crypto/zcrypt_api.c b/drivers/s390/crypto/zcrypt_api.c
-index 689c2af7026a..c31b2d31cd83 100644
+index febcdb5135bf..e520dd119c94 100644
 --- a/drivers/s390/crypto/zcrypt_api.c
 +++ b/drivers/s390/crypto/zcrypt_api.c
-@@ -659,6 +659,7 @@ static long zcrypt_rsa_modexpo(struct ap_perms *perms,
+@@ -222,6 +222,7 @@ static long zcrypt_rsa_modexpo(struct ica_rsa_modexpo *mex)
  	trace_s390_zcrypt_req(mex, TP_ICARSAMODEXPO);
  
  	if (mex->outputdatalength < mex->inputdatalength) {
@@ -41,7 +42,7 @@ index 689c2af7026a..c31b2d31cd83 100644
  		rc = -EINVAL;
  		goto out;
  	}
-@@ -742,6 +743,7 @@ static long zcrypt_rsa_crt(struct ap_perms *perms,
+@@ -296,6 +297,7 @@ static long zcrypt_rsa_crt(struct ica_rsa_modexpo_crt *crt)
  	trace_s390_zcrypt_req(crt, TP_ICARSACRT);
  
  	if (crt->outputdatalength < crt->inputdatalength) {
@@ -49,7 +50,7 @@ index 689c2af7026a..c31b2d31cd83 100644
  		rc = -EINVAL;
  		goto out;
  	}
-@@ -951,6 +953,7 @@ static long zcrypt_send_ep11_cprb(struct ap_perms *perms,
+@@ -481,6 +483,7 @@ static long zcrypt_send_ep11_cprb(struct ep11_urb *xcrb)
  
  		targets = kcalloc(target_num, sizeof(*targets), GFP_KERNEL);
  		if (!targets) {
@@ -57,7 +58,7 @@ index 689c2af7026a..c31b2d31cd83 100644
  			rc = -ENOMEM;
  			goto out;
  		}
-@@ -958,6 +961,7 @@ static long zcrypt_send_ep11_cprb(struct ap_perms *perms,
+@@ -488,6 +491,7 @@ static long zcrypt_send_ep11_cprb(struct ep11_urb *xcrb)
  		uptr = (struct ep11_target_dev __force __user *) xcrb->targets;
  		if (copy_from_user(targets, uptr,
  				   target_num * sizeof(*targets))) {

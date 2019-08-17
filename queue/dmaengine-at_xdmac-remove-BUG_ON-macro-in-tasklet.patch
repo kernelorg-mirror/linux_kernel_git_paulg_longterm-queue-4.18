@@ -1,4 +1,4 @@
-From e2c114c06da2d9ffad5b16690abf008d6696f689 Mon Sep 17 00:00:00 2001
+From df50058c66806fc2b1d454d5b8b8ef016d27650e Mon Sep 17 00:00:00 2001
 From: Nicolas Ferre <nicolas.ferre@microchip.com>
 Date: Wed, 3 Apr 2019 12:23:57 +0200
 Subject: [PATCH] dmaengine: at_xdmac: remove BUG_ON macro in tasklet
@@ -13,9 +13,10 @@ just finish the tasklet call.
 Signed-off-by: Nicolas Ferre <nicolas.ferre@microchip.com>
 Acked-by: Ludovic Desroches <ludovic.desroches@microchip.com>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/at_xdmac.c b/drivers/dma/at_xdmac.c
-index fe69dccfa0c0..37a269420435 100644
+index a75b95fac3bd..db5b8fe1dd4a 100644
 --- a/drivers/dma/at_xdmac.c
 +++ b/drivers/dma/at_xdmac.c
 @@ -1606,7 +1606,11 @@ static void at_xdmac_tasklet(unsigned long data)

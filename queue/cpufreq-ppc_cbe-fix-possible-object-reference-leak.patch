@@ -1,4 +1,4 @@
-From 233298032803f2802fe99892d0de4ab653bfece4 Mon Sep 17 00:00:00 2001
+From bfcc8db2b5f357286e99a6a0925687dec5931bb6 Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Mon, 1 Apr 2019 09:37:54 +0800
 Subject: [PATCH] cpufreq: ppc_cbe: fix possible object reference leak
@@ -19,6 +19,7 @@ Cc: Viresh Kumar <viresh.kumar@linaro.org>
 Cc: linux-pm@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/cpufreq/ppc_cbe_cpufreq.c b/drivers/cpufreq/ppc_cbe_cpufreq.c
 index 41a0f0be3f9f..8414c3a4ea08 100644

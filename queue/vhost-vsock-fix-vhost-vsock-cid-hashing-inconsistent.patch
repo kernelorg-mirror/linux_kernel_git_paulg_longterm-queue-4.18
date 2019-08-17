@@ -1,4 +1,4 @@
-From c455a7d62352d7e0cf2e9f13c84b937bd9bf24ed Mon Sep 17 00:00:00 2001
+From e2ca97c3c66a89a981460d4865fc8f0dd6a73c60 Mon Sep 17 00:00:00 2001
 From: Zha Bin <zhabin@linux.alibaba.com>
 Date: Tue, 8 Jan 2019 16:07:03 +0800
 Subject: [PATCH] vhost/vsock: fix vhost vsock cid hashing inconsistent
@@ -36,6 +36,7 @@ Reviewed-by: Liu Jiang <gerry@linux.alibaba.com>
 Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
 Acked-by: Jason Wang <jasowang@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
 index 98ed5be132c6..64b96f426768 100644

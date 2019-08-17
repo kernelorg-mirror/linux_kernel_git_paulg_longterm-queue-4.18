@@ -1,4 +1,4 @@
-From db3b9e2e1d58080d0754bdf9293dabf8c6491b67 Mon Sep 17 00:00:00 2001
+From ba20efd951cbbf21dbd77caa1984ae04f69b0c86 Mon Sep 17 00:00:00 2001
 From: Piotr Figiel <p.figiel@camlintechnologies.com>
 Date: Fri, 8 Mar 2019 15:25:04 +0000
 Subject: [PATCH] brcmfmac: fix race during disconnect when USB completion is
@@ -57,12 +57,13 @@ arrays of requests instead of linked lists.
 
 Signed-off-by: Piotr Figiel <p.figiel@camlintechnologies.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
-index e9cbfd077710..a7754092ef6a 100644
+index 5aeb401d9a02..44ead0fea7c6 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
-@@ -682,12 +682,18 @@ static int brcmf_usb_up(struct device *dev)
+@@ -684,12 +684,18 @@ static int brcmf_usb_up(struct device *dev)
  
  static void brcmf_cancel_all_urbs(struct brcmf_usbdev_info *devinfo)
  {

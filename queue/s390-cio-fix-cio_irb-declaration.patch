@@ -1,4 +1,4 @@
-From e91012ee855ad9f5ef2ab106a3de51db93fe4d0c Mon Sep 17 00:00:00 2001
+From 01aa3b7f4dd2ccb241fb05bb453f95ba44bd11d5 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 8 Apr 2019 23:26:20 +0200
 Subject: [PATCH] s390: cio: fix cio_irb declaration
@@ -38,9 +38,10 @@ Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Reviewed-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Sebastian Ott <sebott@linux.ibm.com>
 Signed-off-by: Martin Schwidefsky <schwidefsky@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/cio/cio.h b/drivers/s390/cio/cio.h
-index 9811fd8a0c73..92eabbb5f18d 100644
+index 94cd813bdcfe..d23d43cf9cbc 100644
 --- a/drivers/s390/cio/cio.h
 +++ b/drivers/s390/cio/cio.h
 @@ -115,7 +115,7 @@ struct subchannel {

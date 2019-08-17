@@ -1,4 +1,4 @@
-From 06b6e2a2333eb3581567a7ac43ca465ef45f4daa Mon Sep 17 00:00:00 2001
+From 898348be7a4e92298fab658663842e09ce3a7125 Mon Sep 17 00:00:00 2001
 From: Adam Ludkiewicz <adam.ludkiewicz@intel.com>
 Date: Wed, 6 Feb 2019 15:08:25 -0800
 Subject: [PATCH] i40e: Able to add up to 16 MAC filters on an untrusted VF
@@ -14,12 +14,13 @@ broadcast).
 Signed-off-by: Adam Ludkiewicz <adam.ludkiewicz@intel.com>
 Tested-by: Andrew Bowers <andrewx.bowers@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c b/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
-index 831d52bc3c9a..71cd159e7902 100644
+index c6d24eaede18..d86f3fa7aa6a 100644
 --- a/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
 +++ b/drivers/net/ethernet/intel/i40e/i40e_virtchnl_pf.c
-@@ -2454,8 +2454,10 @@ error_param:
+@@ -2399,8 +2399,10 @@ static int i40e_vc_get_stats_msg(struct i40e_vf *vf, u8 *msg, u16 msglen)
  				      (u8 *)&stats, sizeof(stats));
  }
  

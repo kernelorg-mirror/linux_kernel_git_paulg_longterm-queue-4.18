@@ -1,4 +1,4 @@
-From 536cc27deade8f1ec3c1beefa60d5fbe0f6fcb28 Mon Sep 17 00:00:00 2001
+From dc7528b55784f2f7c5d5439d9ad41e9298267773 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Sat, 16 Mar 2019 17:08:33 -0500
 Subject: [PATCH] iio: hmc5843: fix potential NULL pointer dereferences
@@ -10,6 +10,7 @@ the error when it fails.
 
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/magnetometer/hmc5843_i2c.c b/drivers/iio/magnetometer/hmc5843_i2c.c
 index 3de7f4426ac4..86abba5827a2 100644

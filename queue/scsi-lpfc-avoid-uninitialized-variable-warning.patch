@@ -1,4 +1,4 @@
-From 85fce46b4f999ab94af2f28c80cc6cf8de271ac0 Mon Sep 17 00:00:00 2001
+From 239867d11decf9b8b8b477ffe3db5507b4401b75 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Fri, 22 Mar 2019 15:25:49 +0100
 Subject: [PATCH] scsi: lpfc: avoid uninitialized variable warning
@@ -28,6 +28,7 @@ makes the code more readable and gets rid of the warning.
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Acked-by: James Smart <james.smart@broadcom.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/lpfc/lpfc_nvme.c b/drivers/scsi/lpfc/lpfc_nvme.c
 index ecb922241287..b4920f83ebb2 100644

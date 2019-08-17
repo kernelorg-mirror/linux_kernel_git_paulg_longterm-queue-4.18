@@ -1,4 +1,4 @@
-From 002ee28e8b322d4d4b7b83234b5d0f4ebd428eda Mon Sep 17 00:00:00 2001
+From 74ba8ef5609127096c26ba69255816c981d765f0 Mon Sep 17 00:00:00 2001
 From: Andrea Merello <andrea.merello@gmail.com>
 Date: Fri, 5 Apr 2019 10:34:58 +0200
 Subject: [PATCH] mmc: core: make pwrseq_emmc (partially) support sleepy GPIO
@@ -39,6 +39,7 @@ otherwise. Maybe worth to RFT.
 
 Signed-off-by: Andrea Merello <andrea.merello@gmail.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/core/pwrseq_emmc.c b/drivers/mmc/core/pwrseq_emmc.c
 index efb8a7965dd4..154f4204d58c 100644

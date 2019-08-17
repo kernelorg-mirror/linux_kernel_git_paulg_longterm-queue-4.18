@@ -1,4 +1,4 @@
-From 84566eb10bec2c039cf33dfde4b73d6d86abdd35 Mon Sep 17 00:00:00 2001
+From 8c079705a6fd30e32a2ec7facb05b3c4c194cf1f Mon Sep 17 00:00:00 2001
 From: Piotr Figiel <p.figiel@camlintechnologies.com>
 Date: Wed, 13 Mar 2019 09:52:01 +0000
 Subject: [PATCH] brcmfmac: fix Oops when bringing up interface during USB
@@ -85,6 +85,7 @@ Code: e5970328 eb002021 e1a02006 e3a01002 (e5909008)
 
 Signed-off-by: Piotr Figiel <p.figiel@camlintechnologies.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
 index 6d1ff9fc278b..c2ed9ceb7b34 100644

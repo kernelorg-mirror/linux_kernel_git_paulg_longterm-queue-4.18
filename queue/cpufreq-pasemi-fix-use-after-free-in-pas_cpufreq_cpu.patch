@@ -1,4 +1,4 @@
-From 325a6980ed331fcabe7dd5bd074267d8bb6f9805 Mon Sep 17 00:00:00 2001
+From 42fdd84bfc1ac3c0f3b724e62d77b0a193e67bd8 Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Wed, 17 Jul 2019 11:55:04 +0800
 Subject: [PATCH] cpufreq/pasemi: fix use-after-free in pas_cpufreq_cpu_init()

@@ -1,4 +1,4 @@
-From 208d3423ee463ab257908456f6bbca4024ab63f7 Mon Sep 17 00:00:00 2001
+From 09ab94b81e6529995a17ec9d8faab94903f3e9ed Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 4 Mar 2019 21:23:58 +0100
 Subject: [PATCH] phy: mapphone-mdm6600: add gpiolib dependency
@@ -19,6 +19,7 @@ Fixes: 5d1ebbda0318 ("phy: mapphone-mdm6600: Add USB PHY driver for MDM6600 on D
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Acked-by: Tony Lindgren <tony@atomide.com>
 Signed-off-by: Kishon Vijay Abraham I <kishon@ti.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/phy/motorola/Kconfig b/drivers/phy/motorola/Kconfig
 index 82651524ffb9..718f8729701d 100644

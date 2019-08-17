@@ -1,4 +1,4 @@
-From ba7ecfe43d6bf12e2aa76705c45f7d187ae3d7c0 Mon Sep 17 00:00:00 2001
+From 37aefb5750ba48df60cc8290f1520338680fda1c Mon Sep 17 00:00:00 2001
 From: Fabrice Gasnier <fabrice.gasnier@st.com>
 Date: Mon, 15 Apr 2019 15:00:50 +0200
 Subject: [PATCH] iio: adc: stm32-dfsdm: fix unmet direct dependencies detected
@@ -18,12 +18,13 @@ Fixes: e2e6771c6462 ("IIO: ADC: add STM32 DFSDM sigma delta ADC support")
 
 Signed-off-by: Fabrice Gasnier <fabrice.gasnier@st.com>
 Signed-off-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-index e3e068480ff7..28965093ce28 100644
+index 9da79070357c..b491678283c8 100644
 --- a/drivers/iio/adc/Kconfig
 +++ b/drivers/iio/adc/Kconfig
-@@ -821,6 +821,7 @@ config STM32_DFSDM_ADC
+@@ -688,6 +688,7 @@ config STM32_DFSDM_ADC
  	depends on (ARCH_STM32 && OF) || COMPILE_TEST
  	select STM32_DFSDM_CORE
  	select REGMAP_MMIO

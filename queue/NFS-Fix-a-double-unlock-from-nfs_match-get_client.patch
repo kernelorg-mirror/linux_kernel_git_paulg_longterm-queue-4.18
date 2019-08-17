@@ -1,4 +1,4 @@
-From c260121a97a3e4df6536edbc2f26e166eff370ce Mon Sep 17 00:00:00 2001
+From bddad37c5d23d99b4624152d2a062dbc2e1f1b2a Mon Sep 17 00:00:00 2001
 From: Benjamin Coddington <bcodding@redhat.com>
 Date: Thu, 9 May 2019 07:25:21 -0400
 Subject: [PATCH] NFS: Fix a double unlock from nfs_match,get_client
@@ -13,12 +13,13 @@ Fixes: 950a578c6128 ("NFS: make nfs_match_client killable")
 Reported-by: syzbot+228a82b263b5da91883d@syzkaller.appspotmail.com
 Signed-off-by: Benjamin Coddington <bcodding@redhat.com>
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/client.c b/fs/nfs/client.c
-index 06e8719655f0..da74c4c4a244 100644
+index f256c2165e8c..9adfb51e702d 100644
 --- a/fs/nfs/client.c
 +++ b/fs/nfs/client.c
-@@ -299,9 +299,9 @@ again:
+@@ -305,9 +305,9 @@ static struct nfs_client *nfs_match_client(const struct nfs_client_initdata *dat
  			spin_unlock(&nn->nfs_client_lock);
  			error = nfs_wait_client_init_complete(clp);
  			nfs_put_client(clp);

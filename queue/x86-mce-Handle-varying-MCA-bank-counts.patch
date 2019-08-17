@@ -1,4 +1,4 @@
-From 7fd85dda57c112ccb20767374aaa70bd2a726f57 Mon Sep 17 00:00:00 2001
+From d9b0dbf32742cd9079d6595a2100137bd99160ef Mon Sep 17 00:00:00 2001
 From: Yazen Ghannam <yazen.ghannam@amd.com>
 Date: Fri, 27 Jul 2018 16:40:09 -0500
 Subject: [PATCH] x86/mce: Handle varying MCA bank counts

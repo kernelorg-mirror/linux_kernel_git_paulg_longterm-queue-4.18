@@ -1,4 +1,4 @@
-From 6cd5235c3135ea84b32469ea51b2aae384eda8af Mon Sep 17 00:00:00 2001
+From 01d22f1b54f54479262210187318fc4fe089e061 Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Thu, 4 Apr 2019 00:04:11 +0800
 Subject: [PATCH] drm/msm: a5xx: fix possible object reference leak
@@ -33,12 +33,13 @@ Cc: linux-kernel@vger.kernel.org (open list)
 Reviewed-by: Jordan Crouse <jcrouse@codeaurora.org>
 Signed-off-by: Rob Clark <robdclark@gmail.com>
 Signed-off-by: Rob Clark <robdclark@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-index d5f5e56422f5..270da14cba67 100644
+index d39400e5bc42..06cda44cb064 100644
 --- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
 +++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-@@ -34,7 +34,7 @@ static int zap_shader_load_mdt(struct msm_gpu *gpu, const char *fwname)
+@@ -32,7 +32,7 @@ static int zap_shader_load_mdt(struct msm_gpu *gpu, const char *fwname)
  {
  	struct device *dev = &gpu->pdev->dev;
  	const struct firmware *fw;
@@ -47,7 +48,7 @@ index d5f5e56422f5..270da14cba67 100644
  	struct resource r;
  	phys_addr_t mem_phys;
  	ssize_t mem_size;
-@@ -48,11 +48,13 @@ static int zap_shader_load_mdt(struct msm_gpu *gpu, const char *fwname)
+@@ -46,11 +46,13 @@ static int zap_shader_load_mdt(struct msm_gpu *gpu, const char *fwname)
  	if (!np)
  		return -ENODEV;
  

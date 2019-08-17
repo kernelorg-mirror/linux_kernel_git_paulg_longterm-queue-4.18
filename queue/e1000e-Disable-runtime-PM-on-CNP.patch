@@ -1,4 +1,4 @@
-From 459d69c407f9ba122f12216555c3012284dc9fd7 Mon Sep 17 00:00:00 2001
+From 2b6f516d05799998638b4f40cad3c53e4b0cd4ef Mon Sep 17 00:00:00 2001
 From: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Date: Sun, 3 Feb 2019 01:40:16 +0800
 Subject: [PATCH] e1000e: Disable runtime PM on CNP+
@@ -21,12 +21,13 @@ Bugzilla: https://bugzilla.kernel.org/attachment.cgi?id=280819
 Signed-off-by: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Tested-by: Aaron Brown <aaron.f.brown@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index ae68d5685c10..745c1242a2d9 100644
+index 8b11682ebba2..8cd339c92c1a 100644
 --- a/drivers/net/ethernet/intel/e1000e/netdev.c
 +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -7350,7 +7350,7 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+@@ -7329,7 +7329,7 @@ static int e1000_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
  
  	dev_pm_set_driver_flags(&pdev->dev, DPM_FLAG_NEVER_SKIP);
  

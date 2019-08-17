@@ -1,4 +1,4 @@
-From 6734b2973565e36659e97e12ab0d0faf1d9f3fbe Mon Sep 17 00:00:00 2001
+From af404396235f3b24971c8804d36afaae1a27597a Mon Sep 17 00:00:00 2001
 From: Leon Romanovsky <leonro@mellanox.com>
 Date: Tue, 19 Mar 2019 11:10:08 +0200
 Subject: [PATCH] RDMA/hns: Fix bad endianess of port_pd variable
@@ -18,12 +18,13 @@ Signed-off-by: Leon Romanovsky <leonro@mellanox.com>
 Reviewed-by: Gal Pressman <galpress@amazon.com>
 Reviewed-by: Lijun Ou <ouliun@huawei.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/hns/hns_roce_ah.c b/drivers/infiniband/hw/hns/hns_roce_ah.c
-index 42067325ae5e..6ba505bc7cce 100644
+index d74928621559..f6d30a21079b 100644
 --- a/drivers/infiniband/hw/hns/hns_roce_ah.c
 +++ b/drivers/infiniband/hw/hns/hns_roce_ah.c
-@@ -70,7 +70,7 @@ struct ib_ah *hns_roce_create_ah(struct ib_pd *ibpd,
+@@ -77,7 +77,7 @@ struct ib_ah *hns_roce_create_ah(struct ib_pd *ibpd,
  			     HNS_ROCE_VLAN_SL_BIT_MASK) <<
  			     HNS_ROCE_VLAN_SL_SHIFT;
  

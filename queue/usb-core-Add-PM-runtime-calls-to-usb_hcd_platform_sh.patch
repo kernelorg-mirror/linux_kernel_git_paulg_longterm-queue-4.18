@@ -1,4 +1,4 @@
-From 8ead7e817224d7832fe51a19783cb8fcadc79467 Mon Sep 17 00:00:00 2001
+From e8bcb9a93b259b651fab905864c19e6d5a5c6a30 Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Fri, 22 Mar 2019 14:54:05 -0700
 Subject: [PATCH] usb: core: Add PM runtime calls to usb_hcd_platform_shutdown
@@ -14,9 +14,10 @@ Let's fix this by adding PM runtime support to usb_hcd_platform_shutdown.
 Signed-off-by: Tony Lindgren <tony@atomide.com>
 Acked-by: Alan Stern <stern@rowland.harvard.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/hcd.c b/drivers/usb/core/hcd.c
-index 3189181bb628..b227a2651e7c 100644
+index 1c21955fe7c0..b82a7d787add 100644
 --- a/drivers/usb/core/hcd.c
 +++ b/drivers/usb/core/hcd.c
 @@ -3017,6 +3017,9 @@ usb_hcd_platform_shutdown(struct platform_device *dev)

@@ -1,4 +1,4 @@
-From ed713a4a1367aca5c0f2f329579465db00c17995 Mon Sep 17 00:00:00 2001
+From 97d96d878e258c96ec901dde6bf68bd715964a60 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Tue, 19 Feb 2019 12:01:58 -0500
 Subject: [PATCH] media: go7007: avoid clang frame overflow warning with KASAN
@@ -20,6 +20,7 @@ Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 [hverkuil-cisco@xs4all.nl: fix checkpatch warning]
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/go7007/go7007-fw.c b/drivers/media/usb/go7007/go7007-fw.c
 index 24f5b615dc7a..dfa9f899d0c2 100644

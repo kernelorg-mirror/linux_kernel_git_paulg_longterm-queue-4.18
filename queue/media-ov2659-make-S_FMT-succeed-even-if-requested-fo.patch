@@ -1,4 +1,4 @@
-From bccb89cf9cd07a0690d519696a00c00a973b3fe4 Mon Sep 17 00:00:00 2001
+From f8c57282bbe2dee04cb7a1a543fbc32d9855f7a8 Mon Sep 17 00:00:00 2001
 From: Akinobu Mita <akinobu.mita@gmail.com>
 Date: Sat, 30 Mar 2019 10:01:31 -0400
 Subject: [PATCH] media: ov2659: make S_FMT succeed even if requested format
@@ -24,9 +24,10 @@ Signed-off-by: Akinobu Mita <akinobu.mita@gmail.com>
 Acked-by: Lad, Prabhakar <prabhakar.csengg@gmail.com>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/ov2659.c b/drivers/media/i2c/ov2659.c
-index 799acce803fe..a1e9a980a445 100644
+index 4715edc8ca33..e6a8b5669b9c 100644
 --- a/drivers/media/i2c/ov2659.c
 +++ b/drivers/media/i2c/ov2659.c
 @@ -1117,8 +1117,10 @@ static int ov2659_set_fmt(struct v4l2_subdev *sd,

@@ -1,4 +1,4 @@
-From 5027cf118c236abb25ff8d7aa7468737d9aecaf3 Mon Sep 17 00:00:00 2001
+From 2b523a89140fcd7225a621f2fe58757cdbcd2ef9 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Sat, 9 Mar 2019 02:20:56 -0500
 Subject: [PATCH] media: video-mux: fix null pointer dereferences
@@ -12,6 +12,7 @@ Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/video-mux.c b/drivers/media/platform/video-mux.c
 index 1fb887293337..8de4506ae263 100644

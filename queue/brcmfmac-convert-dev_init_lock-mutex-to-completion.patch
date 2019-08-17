@@ -1,4 +1,4 @@
-From a9fd0953fa4a62887306be28641b4b0809f3b2fd Mon Sep 17 00:00:00 2001
+From 087ef583739340af8f1847535323f40a8d128767 Mon Sep 17 00:00:00 2001
 From: Piotr Figiel <p.figiel@camlintechnologies.com>
 Date: Wed, 13 Mar 2019 09:52:42 +0000
 Subject: [PATCH] brcmfmac: convert dev_init_lock mutex to completion
@@ -112,9 +112,10 @@ Exception stack(0xed1d9fb0 to 0xed1d9ff8)
 
 Signed-off-by: Piotr Figiel <p.figiel@camlintechnologies.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
-index c00b9fd8876b..75fcd6752edc 100644
+index a4308c6e72d7..5aeb401d9a02 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c
 @@ -160,7 +160,7 @@ struct brcmf_usbdev_info {
@@ -126,7 +127,7 @@ index c00b9fd8876b..75fcd6752edc 100644
  
  	int ctl_in_pipe, ctl_out_pipe;
  	struct urb *ctl_urb; /* URB for control endpoint */
-@@ -1194,11 +1194,11 @@ static void brcmf_usb_probe_phase2(struct device *dev, int ret,
+@@ -1195,11 +1195,11 @@ static void brcmf_usb_probe_phase2(struct device *dev, int ret,
  	if (ret)
  		goto error;
  
@@ -140,7 +141,7 @@ index c00b9fd8876b..75fcd6752edc 100644
  	device_release_driver(dev);
  }
  
-@@ -1266,7 +1266,7 @@ static int brcmf_usb_probe_cb(struct brcmf_usbdev_info *devinfo)
+@@ -1267,7 +1267,7 @@ static int brcmf_usb_probe_cb(struct brcmf_usbdev_info *devinfo)
  		if (ret)
  			goto fail;
  		/* we are done */
@@ -149,7 +150,7 @@ index c00b9fd8876b..75fcd6752edc 100644
  		return 0;
  	}
  	bus->chip = bus_pub->devid;
-@@ -1326,11 +1326,10 @@ brcmf_usb_probe(struct usb_interface *intf, const struct usb_device_id *id)
+@@ -1327,11 +1327,10 @@ brcmf_usb_probe(struct usb_interface *intf, const struct usb_device_id *id)
  
  	devinfo->usbdev = usb;
  	devinfo->dev = &usb->dev;
@@ -163,7 +164,7 @@ index c00b9fd8876b..75fcd6752edc 100644
  
  	usb_set_intfdata(intf, devinfo);
  
-@@ -1408,7 +1407,7 @@ brcmf_usb_probe(struct usb_interface *intf, const struct usb_device_id *id)
+@@ -1409,7 +1408,7 @@ brcmf_usb_probe(struct usb_interface *intf, const struct usb_device_id *id)
  	return 0;
  
  fail:
@@ -172,7 +173,7 @@ index c00b9fd8876b..75fcd6752edc 100644
  	kfree(devinfo);
  	usb_set_intfdata(intf, NULL);
  	return ret;
-@@ -1423,7 +1422,7 @@ brcmf_usb_disconnect(struct usb_interface *intf)
+@@ -1424,7 +1423,7 @@ brcmf_usb_disconnect(struct usb_interface *intf)
  	devinfo = (struct brcmf_usbdev_info *)usb_get_intfdata(intf);
  
  	if (devinfo) {

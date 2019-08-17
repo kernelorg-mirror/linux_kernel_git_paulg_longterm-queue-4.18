@@ -1,4 +1,4 @@
-From c5e06ba2f76809ad1492fdad312e81335df46bc5 Mon Sep 17 00:00:00 2001
+From c801599898b93981ec6e07312b1bfbd4cc95a168 Mon Sep 17 00:00:00 2001
 From: Chad Dupuis <cdupuis@marvell.com>
 Date: Tue, 26 Mar 2019 00:38:35 -0700
 Subject: [PATCH] scsi: qedf: Add missing return in qedf_post_io_req() in the
@@ -58,9 +58,10 @@ invalid task which can lead to the crash:
 Signed-off-by: Chad Dupuis <cdupuis@marvell.com>
 Signed-off-by: Saurav Kashyap <skashyap@marvell.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qedf/qedf_io.c b/drivers/scsi/qedf/qedf_io.c
-index 7c2ecf35036b..da728d2e17b3 100644
+index 6bbc38b1b465..a17c13846d1e 100644
 --- a/drivers/scsi/qedf/qedf_io.c
 +++ b/drivers/scsi/qedf/qedf_io.c
 @@ -902,6 +902,7 @@ int qedf_post_io_req(struct qedf_rport *fcport, struct qedf_ioreq *io_req)

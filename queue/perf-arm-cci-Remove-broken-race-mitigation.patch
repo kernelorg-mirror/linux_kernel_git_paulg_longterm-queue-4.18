@@ -1,4 +1,4 @@
-From 0d2e2a82d4de298d006bf8eddc86829e3c7da820 Mon Sep 17 00:00:00 2001
+From a0bb10478fa1dfdadb09b47083ade09c629799ba Mon Sep 17 00:00:00 2001
 From: Robin Murphy <robin.murphy@arm.com>
 Date: Tue, 16 Apr 2019 16:24:24 +0100
 Subject: [PATCH] perf/arm-cci: Remove broken race mitigation
@@ -52,12 +52,13 @@ Tested-by: Corentin Labbe <clabbe.montjoie@gmail.com>
 Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/perf/arm-cci.c b/drivers/perf/arm-cci.c
-index bfd03e023308..8f8606b9bc9e 100644
+index 0d09d8e669cd..5ab26aacae3e 100644
 --- a/drivers/perf/arm-cci.c
 +++ b/drivers/perf/arm-cci.c
-@@ -1684,21 +1684,24 @@ static int cci_pmu_probe(struct platform_device *pdev)
+@@ -1678,21 +1678,24 @@ static int cci_pmu_probe(struct platform_device *pdev)
  	raw_spin_lock_init(&cci_pmu->hw_events.pmu_lock);
  	mutex_init(&cci_pmu->reserve_mutex);
  	atomic_set(&cci_pmu->active_events, 0);

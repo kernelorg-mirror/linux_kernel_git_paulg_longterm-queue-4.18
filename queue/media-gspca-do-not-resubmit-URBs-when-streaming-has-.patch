@@ -1,4 +1,4 @@
-From e6f8bd59c28f758feea403a70d6c3ef28c50959f Mon Sep 17 00:00:00 2001
+From e27298151fda3657e813714498181018cdf32e83 Mon Sep 17 00:00:00 2001
 From: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Date: Tue, 26 Feb 2019 07:54:22 -0500
 Subject: [PATCH] media: gspca: do not resubmit URBs when streaming has stopped
@@ -19,9 +19,10 @@ Fixes: 6992effe5344 ("gspca: Kill all URBs before releasing any of them")
 
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/gspca/gspca.c b/drivers/media/usb/gspca/gspca.c
-index ac70b36d67b7..9448ac0b8bc9 100644
+index fd4a1456b6ca..b12356c533a6 100644
 --- a/drivers/media/usb/gspca/gspca.c
 +++ b/drivers/media/usb/gspca/gspca.c
 @@ -314,6 +314,8 @@ static void fill_frame(struct gspca_dev *gspca_dev,

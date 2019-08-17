@@ -1,4 +1,4 @@
-From 5442dcaa0d90fc376bdfc179a018931a8f43dea4 Mon Sep 17 00:00:00 2001
+From efe1b9b397c1153ebae09430f4e4a61b09cbac56 Mon Sep 17 00:00:00 2001
 From: Chris Lesiak <chris.lesiak@licor.com>
 Date: Thu, 7 Mar 2019 20:39:00 +0000
 Subject: [PATCH] spi: Fix zero length xfer bug
@@ -25,12 +25,13 @@ the xfer length is zero.
 
 Signed-off-by: Chris Lesiak <chris.lesiak@licor.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-index 93986f879b09..2be394d3bc59 100644
+index 9da0bc5a036c..88a8a8edd44b 100644
 --- a/drivers/spi/spi.c
 +++ b/drivers/spi/spi.c
-@@ -1039,6 +1039,8 @@ static int spi_map_msg(struct spi_controller *ctlr, struct spi_message *msg)
+@@ -982,6 +982,8 @@ static int spi_map_msg(struct spi_controller *ctlr, struct spi_message *msg)
  		if (max_tx || max_rx) {
  			list_for_each_entry(xfer, &msg->transfers,
  					    transfer_list) {

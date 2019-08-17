@@ -1,4 +1,4 @@
-From 8c0826756744c0ac1df600a5e4cca1a341b13101 Mon Sep 17 00:00:00 2001
+From abc836c6050b7523fa6bd79f4470f7a1ab840ec5 Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Thu, 4 Apr 2019 11:22:42 -0700
 Subject: [PATCH] hwmon: (smsc47b397) Use request_muxed_region for Super-IO
@@ -21,9 +21,10 @@ Reported-by: John Garry <john.garry@huawei.com>
 Cc: John Garry <john.garry@huawei.com>
 Acked-by: John Garry <john.garry@huawei.com>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/smsc47b397.c b/drivers/hwmon/smsc47b397.c
-index c0775084dde0..60e193f2e970 100644
+index 6bd200756560..cbdb5c4991ae 100644
 --- a/drivers/hwmon/smsc47b397.c
 +++ b/drivers/hwmon/smsc47b397.c
 @@ -72,14 +72,19 @@ static inline void superio_select(int ld)

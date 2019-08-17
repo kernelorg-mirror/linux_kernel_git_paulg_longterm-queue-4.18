@@ -1,4 +1,4 @@
-From 70dee19627a5fd2a16cb7d422a5ca0d400f5b13e Mon Sep 17 00:00:00 2001
+From 63440ba77d4f93b0016d7eaa5f5b5192e3d10cb3 Mon Sep 17 00:00:00 2001
 From: Aditya Pakki <pakki001@umn.edu>
 Date: Mon, 25 Mar 2019 16:25:22 -0500
 Subject: [PATCH] thunderbolt: Fix to check the return value of kmemdup
@@ -11,6 +11,7 @@ logs the error and cleans up the allocated memory for switch.
 Signed-off-by: Aditya Pakki <pakki001@umn.edu>
 Reviewed-by: Mukesh Ojha <mojha@codeaurora.org>
 Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thunderbolt/icm.c b/drivers/thunderbolt/icm.c
 index 5bad9fdec5f8..4a393edd3049 100644

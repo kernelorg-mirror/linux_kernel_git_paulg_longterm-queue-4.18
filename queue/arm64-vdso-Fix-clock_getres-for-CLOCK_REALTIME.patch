@@ -1,4 +1,4 @@
-From 81fb8736dd81da3fe94f28968dac60f392ec6746 Mon Sep 17 00:00:00 2001
+From 3d4b8dc29eeb10ecdb1b5648c6745930beb1fbf5 Mon Sep 17 00:00:00 2001
 From: Vincenzo Frascino <vincenzo.frascino@arm.com>
 Date: Tue, 16 Apr 2019 17:14:30 +0100
 Subject: [PATCH] arm64: vdso: Fix clock_getres() for CLOCK_REALTIME
@@ -24,6 +24,7 @@ Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Vincenzo Frascino <vincenzo.frascino@arm.com>
 [will: Use WRITE_ONCE(), move adr off COARSE path, renumber labels, use 'w' reg]
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/include/asm/vdso_datapage.h b/arch/arm64/include/asm/vdso_datapage.h
 index 2b9a63771eda..f89263c8e11a 100644
@@ -38,10 +39,10 @@ index 2b9a63771eda..f89263c8e11a 100644
  
  #endif /* !__ASSEMBLY__ */
 diff --git a/arch/arm64/kernel/asm-offsets.c b/arch/arm64/kernel/asm-offsets.c
-index 7f40dcbdd51d..e10e2a5d9ddc 100644
+index 323aeb5f2fe6..92fba851ce53 100644
 --- a/arch/arm64/kernel/asm-offsets.c
 +++ b/arch/arm64/kernel/asm-offsets.c
-@@ -94,7 +94,7 @@ int main(void)
+@@ -99,7 +99,7 @@ int main(void)
    DEFINE(CLOCK_REALTIME,	CLOCK_REALTIME);
    DEFINE(CLOCK_MONOTONIC,	CLOCK_MONOTONIC);
    DEFINE(CLOCK_MONOTONIC_RAW,	CLOCK_MONOTONIC_RAW);
@@ -51,10 +52,10 @@ index 7f40dcbdd51d..e10e2a5d9ddc 100644
    DEFINE(CLOCK_MONOTONIC_COARSE,CLOCK_MONOTONIC_COARSE);
    DEFINE(CLOCK_COARSE_RES,	LOW_RES_NSEC);
 diff --git a/arch/arm64/kernel/vdso.c b/arch/arm64/kernel/vdso.c
-index 9fb0c0c95a85..42b7082029e1 100644
+index 2d419006ad43..ec0bb588d755 100644
 --- a/arch/arm64/kernel/vdso.c
 +++ b/arch/arm64/kernel/vdso.c
-@@ -230,6 +230,9 @@ void update_vsyscall(struct timekeeper *tk)
+@@ -232,6 +232,9 @@ void update_vsyscall(struct timekeeper *tk)
  	vdso_data->wtm_clock_sec		= tk->wall_to_monotonic.tv_sec;
  	vdso_data->wtm_clock_nsec		= tk->wall_to_monotonic.tv_nsec;
  
@@ -65,10 +66,10 @@ index 9fb0c0c95a85..42b7082029e1 100644
  		/* tkr_mono.cycle_last == tkr_raw.cycle_last */
  		vdso_data->cs_cycle_last	= tk->tkr_mono.cycle_last;
 diff --git a/arch/arm64/kernel/vdso/gettimeofday.S b/arch/arm64/kernel/vdso/gettimeofday.S
-index c39872a7b03c..21805e416483 100644
+index e8f60112818f..856fee6d3512 100644
 --- a/arch/arm64/kernel/vdso/gettimeofday.S
 +++ b/arch/arm64/kernel/vdso/gettimeofday.S
-@@ -301,13 +301,14 @@ ENTRY(__kernel_clock_getres)
+@@ -308,13 +308,14 @@ ENTRY(__kernel_clock_getres)
  	ccmp	w0, #CLOCK_MONOTONIC_RAW, #0x4, ne
  	b.ne	1f
  
@@ -85,7 +86,7 @@ index c39872a7b03c..21805e416483 100644
  2:
  	cbz	x1, 3f
  	stp	xzr, x2, [x1]
-@@ -321,8 +322,6 @@ ENTRY(__kernel_clock_getres)
+@@ -328,8 +329,6 @@ ENTRY(__kernel_clock_getres)
  	svc	#0
  	ret
  5:

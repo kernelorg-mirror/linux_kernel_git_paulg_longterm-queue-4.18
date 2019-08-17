@@ -1,4 +1,4 @@
-From 8e31d2ea8c200d244d6c1ab57f09ca335d6b4d46 Mon Sep 17 00:00:00 2001
+From 9481cd3064cef63033b2f3bfd9a082319f6147f0 Mon Sep 17 00:00:00 2001
 From: Eric Anholt <eric@anholt.net>
 Date: Fri, 8 Mar 2019 09:43:35 -0800
 Subject: [PATCH] drm/v3d: Handle errors from IRQ setup.
@@ -10,6 +10,7 @@ Noted in review by Dave Emett for V3D 4.2 support.
 Signed-off-by: Eric Anholt <eric@anholt.net>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190308174336.7866-1-eric@anholt.net
 Reviewed-by: Dave Emett <david.emett@broadcom.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/v3d/v3d_drv.c b/drivers/gpu/drm/v3d/v3d_drv.c
 index cdb582043b4f..7d3da9638cac 100644

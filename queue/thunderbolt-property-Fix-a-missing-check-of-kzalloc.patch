@@ -1,4 +1,4 @@
-From 6183d5a51866f3acdeeb66b75e87d44025b01a55 Mon Sep 17 00:00:00 2001
+From d346309756247bff321b71fd6bb7749b95f9ee2d Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Mon, 25 Mar 2019 15:23:08 -0500
 Subject: [PATCH] thunderbolt: property: Fix a missing check of kzalloc
@@ -13,12 +13,13 @@ The patch fixes this issue.
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Reviewed-by: Mukesh Ojha <mojha@codeaurora.org>
 Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thunderbolt/property.c b/drivers/thunderbolt/property.c
-index 841314deb446..d5b0cdb8f0b1 100644
+index 8fe913a95b4a..67fd0b5551de 100644
 --- a/drivers/thunderbolt/property.c
 +++ b/drivers/thunderbolt/property.c
-@@ -587,7 +587,12 @@ int tb_property_add_text(struct tb_property_dir *parent, const char *key,
+@@ -581,7 +581,12 @@ int tb_property_add_text(struct tb_property_dir *parent, const char *key,
  		return -ENOMEM;
  
  	property->length = size / 4;

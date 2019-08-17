@@ -1,4 +1,4 @@
-From c80d26e81ef1802f30364b4ad1955c1443a592b9 Mon Sep 17 00:00:00 2001
+From 51ab89977d38367a15ed1d3ce0a465bdd347fd7d Mon Sep 17 00:00:00 2001
 From: Piotr Figiel <p.figiel@camlintechnologies.com>
 Date: Mon, 4 Mar 2019 15:42:49 +0000
 Subject: [PATCH] brcmfmac: fix WARNING during USB disconnect in case of
@@ -55,12 +55,13 @@ dfe0: 00000000 00000000 00000000 00000000 00000013 00000000
 
 Signed-off-by: Piotr Figiel <p.figiel@camlintechnologies.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwsignal.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwsignal.c
-index abeb305492e0..d48b8b2d946f 100644
+index f3cbf78c8899..5a0a29c4cdea 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwsignal.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwsignal.c
-@@ -580,24 +580,6 @@ static bool brcmf_fws_ifidx_match(struct sk_buff *skb, void *arg)
+@@ -579,24 +579,6 @@ static bool brcmf_fws_ifidx_match(struct sk_buff *skb, void *arg)
  	return ifidx == *(int *)arg;
  }
  
@@ -85,7 +86,7 @@ index abeb305492e0..d48b8b2d946f 100644
  static void brcmf_fws_hanger_init(struct brcmf_fws_hanger *hanger)
  {
  	int i;
-@@ -669,6 +651,28 @@ static inline int brcmf_fws_hanger_poppkt(struct brcmf_fws_hanger *h,
+@@ -668,6 +650,28 @@ static inline int brcmf_fws_hanger_poppkt(struct brcmf_fws_hanger *h,
  	return 0;
  }
  
@@ -114,7 +115,7 @@ index abeb305492e0..d48b8b2d946f 100644
  static int brcmf_fws_hanger_mark_suppressed(struct brcmf_fws_hanger *h,
  					    u32 slot_id)
  {
-@@ -2200,6 +2204,8 @@ void brcmf_fws_del_interface(struct brcmf_if *ifp)
+@@ -2168,6 +2172,8 @@ void brcmf_fws_del_interface(struct brcmf_if *ifp)
  	brcmf_fws_lock(fws);
  	ifp->fws_desc = NULL;
  	brcmf_dbg(TRACE, "deleting %s\n", entry->name);

@@ -1,4 +1,4 @@
-From 00053de52231117ddc154042549f2256183ffb86 Mon Sep 17 00:00:00 2001
+From fb6120e4deacfe1c8205d1e73451f42912baafb5 Mon Sep 17 00:00:00 2001
 From: Charles Keepax <ckeepax@opensource.cirrus.com>
 Date: Thu, 4 Apr 2019 17:33:56 +0100
 Subject: [PATCH] extcon: arizona: Disable mic detect if running when driver is
@@ -18,6 +18,7 @@ runtime reference that was currently held.
 
 Signed-off-by: Charles Keepax <ckeepax@opensource.cirrus.com>
 Signed-off-by: Chanwoo Choi <cw00.choi@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/extcon/extcon-arizona.c b/drivers/extcon/extcon-arizona.c
 index da0e9bc4262f..9327479c719c 100644

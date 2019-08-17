@@ -1,4 +1,4 @@
-From dc351d4c5f4fe4d0f274d6d660227be0c3a03317 Mon Sep 17 00:00:00 2001
+From c9fc2c636edf60db73b428c55ffd41c45363d7e4 Mon Sep 17 00:00:00 2001
 From: Ulf Hansson <ulf.hansson@linaro.org>
 Date: Wed, 10 Apr 2019 11:55:16 +0200
 Subject: [PATCH] PM / core: Propagate dev->power.wakeup_path when no callbacks
@@ -22,9 +22,10 @@ Reported-by: Loic Pallardy <loic.pallardy@st.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
 [ rjw: Comment cleanup ]
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
-index 9b8c829798f1..43e863cc0c1b 100644
+index a690fd400260..4abd7c6531d9 100644
 --- a/drivers/base/power/main.c
 +++ b/drivers/base/power/main.c
 @@ -1736,6 +1736,10 @@ static int __device_suspend(struct device *dev, pm_message_t state, bool async)

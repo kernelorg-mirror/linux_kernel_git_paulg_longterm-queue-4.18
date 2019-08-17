@@ -1,4 +1,4 @@
-From 8d10dc28a9ea6e8c02e825dab28699f3c72b02d9 Mon Sep 17 00:00:00 2001
+From 8041bc8fabafa4fa5d1aacb262dc0f15915b1bbe Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Mon, 1 Apr 2019 09:37:53 +0800
 Subject: [PATCH] cpufreq: pmac32: fix possible object reference leak
@@ -24,9 +24,10 @@ Cc: linux-pm@vger.kernel.org
 Cc: linuxppc-dev@lists.ozlabs.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/cpufreq/pmac32-cpufreq.c b/drivers/cpufreq/pmac32-cpufreq.c
-index 52f0d91d30c1..9b4ce2eb8222 100644
+index 61ae06ca008e..e225edb5c359 100644
 --- a/drivers/cpufreq/pmac32-cpufreq.c
 +++ b/drivers/cpufreq/pmac32-cpufreq.c
 @@ -552,6 +552,7 @@ static int pmac_cpufreq_init_7447A(struct device_node *cpunode)

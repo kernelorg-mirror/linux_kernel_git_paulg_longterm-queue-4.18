@@ -1,4 +1,4 @@
-From bc2193992b00488f5734613ac95b78ef2d2803ab Mon Sep 17 00:00:00 2001
+From e28204147f6b8dfafa1f1d602a690f04746d6214 Mon Sep 17 00:00:00 2001
 From: Dmytro Laktyushkin <Dmytro.Laktyushkin@amd.com>
 Date: Thu, 7 Mar 2019 13:26:13 -0500
 Subject: [PATCH] drm/amd/display: fix releasing planes when exiting odm
@@ -13,12 +13,13 @@ Signed-off-by: Dmytro Laktyushkin <Dmytro.Laktyushkin@amd.com>
 Reviewed-by: Tony Cheng <Tony.Cheng@amd.com>
 Acked-by: Bhawanpreet Lakha <Bhawanpreet.Lakha@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_resource.c b/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
-index 79e760ac3600..ec0e2ad5f1c3 100644
+index b2c98871e90c..a1048ccde708 100644
 --- a/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
 +++ b/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
-@@ -1293,10 +1293,12 @@ bool dc_remove_plane_from_context(
+@@ -1242,10 +1242,12 @@ bool dc_remove_plane_from_context(
  			 * For head pipe detach surfaces from pipe for tail
  			 * pipe just zero it out
  			 */

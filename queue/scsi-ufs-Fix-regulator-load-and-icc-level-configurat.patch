@@ -1,4 +1,4 @@
-From 0487fff76632ec023d394a05b82e87a971db8c03 Mon Sep 17 00:00:00 2001
+From 72018b160d582118db4766efd6b9e0f64f2f3c90 Mon Sep 17 00:00:00 2001
 From: Stanley Chu <stanley.chu@mediatek.com>
 Date: Thu, 28 Mar 2019 17:16:25 +0800
 Subject: [PATCH] scsi: ufs: Fix regulator load and icc-level configuration
@@ -23,12 +23,13 @@ Signed-off-by: Stanley Chu <stanley.chu@mediatek.com>
 Reviewed-by: Avri Altman <avri.altman@wdc.com>
 Acked-by: Alim Akhtar <alim.akhtar@samsung.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/ufs/ufshcd.c b/drivers/scsi/ufs/ufshcd.c
-index 81d99aebb867..5ba49c8cd2a3 100644
+index 200d2797a17e..55e374bbfca4 100644
 --- a/drivers/scsi/ufs/ufshcd.c
 +++ b/drivers/scsi/ufs/ufshcd.c
-@@ -6294,19 +6294,19 @@ static u32 ufshcd_find_max_sup_active_icc_level(struct ufs_hba *hba,
+@@ -6108,19 +6108,19 @@ static u32 ufshcd_find_max_sup_active_icc_level(struct ufs_hba *hba,
  		goto out;
  	}
  
@@ -51,7 +52,7 @@ index 81d99aebb867..5ba49c8cd2a3 100644
  		icc_level = ufshcd_get_max_icc_level(
  				hba->vreg_info.vccq2->max_uA,
  				icc_level,
-@@ -7004,6 +7004,15 @@ static int ufshcd_config_vreg_load(struct device *dev, struct ufs_vreg *vreg,
+@@ -6745,6 +6745,15 @@ static int ufshcd_config_vreg_load(struct device *dev, struct ufs_vreg *vreg,
  	if (!vreg)
  		return 0;
  

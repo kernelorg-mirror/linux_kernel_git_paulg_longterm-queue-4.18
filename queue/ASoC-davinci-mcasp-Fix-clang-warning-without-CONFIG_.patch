@@ -1,4 +1,4 @@
-From dd456b80f0210459b8ee18133ceccf3b5b18cfcd Mon Sep 17 00:00:00 2001
+From 81566f6aa4966694c7c2e3c95ce7d0a520c5ea1b Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Thu, 7 Mar 2019 11:11:30 +0100
 Subject: [PATCH] ASoC: davinci-mcasp: Fix clang warning without CONFIG_PM
@@ -19,6 +19,7 @@ Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Acked-by: Peter Ujfalusi <peter.ujfalusi@ti.com>
 Reviewed-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/davinci/davinci-mcasp.c b/sound/soc/davinci/davinci-mcasp.c
 index 47c0c821d325..d7bd77ec88e1 100644

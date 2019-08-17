@@ -1,4 +1,4 @@
-From 88e4718275c1bddca6f61f300688b4553dc8584b Mon Sep 17 00:00:00 2001
+From f13a9731aa72faa837f579738c576f1d72c0d08d Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 3 Apr 2019 09:39:48 +0200
 Subject: [PATCH] x86/uaccess, signal: Fix AC=1 bloat
@@ -22,9 +22,10 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/signal.c b/arch/x86/kernel/signal.c
-index 08dfd4c1a4f9..c8aa58a2bab9 100644
+index 92a3b312a53c..44e647a65de8 100644
 --- a/arch/x86/kernel/signal.c
 +++ b/arch/x86/kernel/signal.c
 @@ -132,16 +132,6 @@ static int restore_sigcontext(struct pt_regs *regs,

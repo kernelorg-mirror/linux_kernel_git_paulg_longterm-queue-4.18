@@ -1,4 +1,4 @@
-From bfb0ebed53857cfc57f11c63fa3689940d71c1c8 Mon Sep 17 00:00:00 2001
+From 71d1baa09fd937501c1b8acbb443971bc23fc548 Mon Sep 17 00:00:00 2001
 From: Nicholas Nunley <nicholas.d.nunley@intel.com>
 Date: Wed, 6 Feb 2019 15:08:17 -0800
 Subject: [PATCH] i40e: don't allow changes to HW VLAN stripping on active port
@@ -12,12 +12,13 @@ so don't allow this.
 
 Signed-off-by: Nicholas Nunley <nicholas.d.nunley@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/i40e/i40e_main.c b/drivers/net/ethernet/intel/i40e/i40e_main.c
-index 9de18aa8fa86..ba6c65555235 100644
+index 2fb430f78e9a..8da9d58b9a25 100644
 --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
 +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-@@ -2654,6 +2654,10 @@ void i40e_vlan_stripping_enable(struct i40e_vsi *vsi)
+@@ -2653,6 +2653,10 @@ void i40e_vlan_stripping_enable(struct i40e_vsi *vsi)
  	struct i40e_vsi_context ctxt;
  	i40e_status ret;
  
@@ -28,7 +29,7 @@ index 9de18aa8fa86..ba6c65555235 100644
  	if ((vsi->info.valid_sections &
  	     cpu_to_le16(I40E_AQ_VSI_PROP_VLAN_VALID)) &&
  	    ((vsi->info.port_vlan_flags & I40E_AQ_VSI_PVLAN_MODE_MASK) == 0))
-@@ -2684,6 +2688,10 @@ void i40e_vlan_stripping_disable(struct i40e_vsi *vsi)
+@@ -2683,6 +2687,10 @@ void i40e_vlan_stripping_disable(struct i40e_vsi *vsi)
  	struct i40e_vsi_context ctxt;
  	i40e_status ret;
  

@@ -1,4 +1,4 @@
-From dbd28ebc4a819ab9eacc96c30b40adb2d60333ed Mon Sep 17 00:00:00 2001
+From b3adbb291fbd2d3e085213935b7cca03acd8a943 Mon Sep 17 00:00:00 2001
 From: "Paul E. McKenney" <paulmck@linux.ibm.com>
 Date: Thu, 21 Mar 2019 10:26:41 -0700
 Subject: [PATCH] rcuperf: Fix cleanup path for invalid perf_type strings
@@ -19,6 +19,7 @@ inserts a check near the beginning of rcu_perf_cleanup(), thus avoiding
 relying on an irrelevant cur_ops value.
 
 Signed-off-by: Paul E. McKenney <paulmck@linux.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/rcu/rcuperf.c b/kernel/rcu/rcuperf.c
 index e232846516b3..3d2a93f16bcd 100644

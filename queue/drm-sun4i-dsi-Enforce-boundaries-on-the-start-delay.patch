@@ -1,4 +1,4 @@
-From efa31801203ac2f5c6a82a28cb991c7163ee0f1d Mon Sep 17 00:00:00 2001
+From 3d0828f5d5a243bcbdc9b638ebf36ae9e953efdf Mon Sep 17 00:00:00 2001
 From: Maxime Ripard <maxime.ripard@bootlin.com>
 Date: Mon, 11 Feb 2019 15:41:24 +0100
 Subject: [PATCH] drm/sun4i: dsi: Enforce boundaries on the start delay
@@ -14,9 +14,10 @@ so make sure we enforce the same boundaries.
 Signed-off-by: Maxime Ripard <maxime.ripard@bootlin.com>
 Reviewed-by: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/c9889cf5f7a3d101ef380905900b45a182596f56.1549896081.git-series.maxime.ripard@bootlin.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c b/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c
-index 25d8cb9f9266..869e0aedf343 100644
+index 7072221bd008..3439c2479f8c 100644
 --- a/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c
 +++ b/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c
 @@ -359,8 +359,12 @@ static u16 sun6i_dsi_get_video_start_delay(struct sun6i_dsi *dsi,

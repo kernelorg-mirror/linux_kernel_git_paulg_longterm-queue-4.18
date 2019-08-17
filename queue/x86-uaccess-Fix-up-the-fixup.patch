@@ -1,4 +1,4 @@
-From 849af6157e34ed536560ab3fe8f724986925039b Mon Sep 17 00:00:00 2001
+From 2bc8c78aedf0db8f7d5e0a22687f76d675ef4c21 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Wed, 3 Apr 2019 09:39:45 +0200
 Subject: [PATCH] x86/uaccess: Fix up the fixup
@@ -22,6 +22,7 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/lib/memcpy_64.S b/arch/x86/lib/memcpy_64.S
 index 298ef1479240..4c9f7692f6ec 100644

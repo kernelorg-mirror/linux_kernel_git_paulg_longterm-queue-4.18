@@ -1,4 +1,4 @@
-From 0ab34a08812a3334350dbaf69a018ee0ab3d2ddd Mon Sep 17 00:00:00 2001
+From f29a8e8619f76609a3ea8308022b1bc11830e83b Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Thu, 20 Dec 2018 23:54:03 -0500
 Subject: [PATCH] media: si2165: fix a missing check of return value
@@ -17,9 +17,10 @@ Reviewed-by: Matthias Schwarzott <zzam@gentoo.org>
 Tested-by: Matthias Schwarzott <zzam@gentoo.org>
 Signed-off-by: Sean Young <sean@mess.org>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/dvb-frontends/si2165.c b/drivers/media/dvb-frontends/si2165.c
-index feacd8da421d..d55d8f169dca 100644
+index 2dd336f95cbf..5e2b1b945c9d 100644
 --- a/drivers/media/dvb-frontends/si2165.c
 +++ b/drivers/media/dvb-frontends/si2165.c
 @@ -275,18 +275,20 @@ static u32 si2165_get_fe_clk(struct si2165_state *state)

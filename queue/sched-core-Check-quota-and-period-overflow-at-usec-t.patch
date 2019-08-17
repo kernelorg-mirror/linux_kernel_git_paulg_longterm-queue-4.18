@@ -1,4 +1,4 @@
-From 1a8b4540db732ca16c9e43ac7c08b1b8f0b252d8 Mon Sep 17 00:00:00 2001
+From 98609290e8f53f23401539931b161fec405b61a8 Mon Sep 17 00:00:00 2001
 From: Konstantin Khlebnikov <khlebnikov@yandex-team.ru>
 Date: Wed, 27 Feb 2019 11:10:20 +0300
 Subject: [PATCH] sched/core: Check quota and period overflow at usec to nsec
@@ -25,12 +25,13 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: http://lkml.kernel.org/r/155125502079.293431.3947497929372138600.stgit@buzz
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 685b1541ce51..de8ab411826c 100644
+index c59b5e8e8f14..2d332a87cb7e 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -6611,8 +6611,10 @@ static int tg_set_cfs_quota(struct task_group *tg, long cfs_quota_us)
+@@ -6632,8 +6632,10 @@ int tg_set_cfs_quota(struct task_group *tg, long cfs_quota_us)
  	period = ktime_to_ns(tg->cfs_bandwidth.period);
  	if (cfs_quota_us < 0)
  		quota = RUNTIME_INF;
@@ -42,7 +43,7 @@ index 685b1541ce51..de8ab411826c 100644
  
  	return tg_set_cfs_bandwidth(tg, period, quota);
  }
-@@ -6634,6 +6636,9 @@ static int tg_set_cfs_period(struct task_group *tg, long cfs_period_us)
+@@ -6655,6 +6657,9 @@ int tg_set_cfs_period(struct task_group *tg, long cfs_period_us)
  {
  	u64 quota, period;
  

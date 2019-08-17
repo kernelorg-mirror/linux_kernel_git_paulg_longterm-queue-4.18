@@ -1,4 +1,4 @@
-From 44b9f86cd41db6c522effa5aec251d664a52fbc0 Mon Sep 17 00:00:00 2001
+From 6219b98f43c2f2cc17a249568338fe9491803447 Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Fri, 12 Apr 2019 14:02:22 +0800
 Subject: [PATCH] pinctrl: samsung: fix leaked of_node references
@@ -23,9 +23,10 @@ Cc: linux-gpio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
 Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pinctrl/samsung/pinctrl-exynos-arm.c b/drivers/pinctrl/samsung/pinctrl-exynos-arm.c
-index 44c6b753f692..85ddf49a5188 100644
+index d82820fc349a..7f293ea6814d 100644
 --- a/drivers/pinctrl/samsung/pinctrl-exynos-arm.c
 +++ b/drivers/pinctrl/samsung/pinctrl-exynos-arm.c
 @@ -71,6 +71,7 @@ s5pv210_retention_init(struct samsung_pinctrl_drv_data *drvdata,

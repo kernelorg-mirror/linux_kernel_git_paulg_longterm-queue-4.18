@@ -1,4 +1,4 @@
-From 73e6ff71a7ea924fb7121d576a2d41e3be3fc6b5 Mon Sep 17 00:00:00 2001
+From cb33b5c0891cd301e0344b2129c3f5a5cf818be4 Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Thu, 4 Apr 2019 10:52:43 -0700
 Subject: [PATCH] hwmon: (f71805f) Use request_muxed_region for Super-IO
@@ -31,6 +31,7 @@ Reported-by: John Garry <john.garry@huawei.com>
 Cc: John Garry <john.garry@huawei.com>
 Acked-by: John Garry <john.garry@huawei.com>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/f71805f.c b/drivers/hwmon/f71805f.c
 index 73c681162653..623736d2a7c1 100644
@@ -61,7 +62,7 @@ index 73c681162653..623736d2a7c1 100644
  }
  
  /*
-@@ -1561,7 +1567,7 @@ exit:
+@@ -1561,7 +1567,7 @@ static int __init f71805f_device_add(unsigned short address,
  static int __init f71805f_find(int sioaddr, unsigned short *address,
  			       struct f71805f_sio_data *sio_data)
  {

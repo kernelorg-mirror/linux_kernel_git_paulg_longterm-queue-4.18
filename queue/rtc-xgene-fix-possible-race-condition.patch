@@ -1,4 +1,4 @@
-From a652e00ee1233e251a337c28e18a1da59224e5ce Mon Sep 17 00:00:00 2001
+From 90734d5a6d9d539524f003ea73ca81d654430386 Mon Sep 17 00:00:00 2001
 From: Alexandre Belloni <alexandre.belloni@bootlin.com>
 Date: Wed, 20 Mar 2019 13:32:27 +0100
 Subject: [PATCH] rtc: xgene: fix possible race condition
@@ -13,6 +13,7 @@ Switch to devm_rtc_allocate_device/rtc_register_device to allocate the rtc
 struct before requesting the IRQ.
 
 Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/rtc/rtc-xgene.c b/drivers/rtc/rtc-xgene.c
 index 153820876a82..2f741f455c30 100644

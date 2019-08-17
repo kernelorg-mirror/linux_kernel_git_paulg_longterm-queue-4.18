@@ -1,4 +1,4 @@
-From e6f32efb1b128344a2c7df9875bc1a1abaa1d395 Mon Sep 17 00:00:00 2001
+From ebbb195e6db3da296ed5c803db7c617fd8325a16 Mon Sep 17 00:00:00 2001
 From: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Date: Thu, 14 Mar 2019 14:05:18 +0100
 Subject: [PATCH] phy: sun4i-usb: Make sure to disable PHY0 passby for
@@ -17,12 +17,13 @@ Fixes: ba4bdc9e1dc0 ("PHY: sunxi: Add driver for sunxi usb phy")
 
 Signed-off-by: Paul Kocialkowski <paul.kocialkowski@bootlin.com>
 Signed-off-by: Kishon Vijay Abraham I <kishon@ti.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
-index 5163097b43df..7b23920e0068 100644
+index 15c8fc2abf01..1f8809bab002 100644
 --- a/drivers/phy/allwinner/phy-sun4i-usb.c
 +++ b/drivers/phy/allwinner/phy-sun4i-usb.c
-@@ -551,6 +551,7 @@ static void sun4i_usb_phy0_id_vbus_det_scan(struct work_struct *work)
+@@ -550,6 +550,7 @@ static void sun4i_usb_phy0_id_vbus_det_scan(struct work_struct *work)
  	struct sun4i_usb_phy_data *data =
  		container_of(work, struct sun4i_usb_phy_data, detect.work);
  	struct phy *phy0 = data->phys[0].phy;
@@ -30,7 +31,7 @@ index 5163097b43df..7b23920e0068 100644
  	bool force_session_end, id_notify = false, vbus_notify = false;
  	int id_det, vbus_det;
  
-@@ -607,6 +608,9 @@ static void sun4i_usb_phy0_id_vbus_det_scan(struct work_struct *work)
+@@ -606,6 +607,9 @@ static void sun4i_usb_phy0_id_vbus_det_scan(struct work_struct *work)
  			mutex_unlock(&phy0->mutex);
  		}
  

@@ -1,4 +1,4 @@
-From fdfa59cd63b184e1e96d51ff170fcac739bc6f6f Mon Sep 17 00:00:00 2001
+From f4ed13e61d41a6032aafb713a321f5b2bd8af302 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Stefan=20Br=C3=BCns?= <stefan.bruens@rwth-aachen.de>
 Date: Sat, 19 Jan 2019 20:30:04 -0500
 Subject: [PATCH] media: dvbsky: Avoid leaking dvb frontend
@@ -44,6 +44,7 @@ unregistration identically, apply the change for all device types.
 Signed-off-by: Stefan Brüns <stefan.bruens@rwth-aachen.de>
 Signed-off-by: Sean Young <sean@mess.org>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/dvb-usb-v2/dvbsky.c b/drivers/media/usb/dvb-usb-v2/dvbsky.c
 index e28bd8836751..ae0814dd202a 100644

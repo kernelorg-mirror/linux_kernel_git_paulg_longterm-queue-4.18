@@ -1,4 +1,4 @@
-From 4a6c91fbdef846ec7250b82f2eeeb87ac5f18cf9 Mon Sep 17 00:00:00 2001
+From d3697916e458ad5b5b20e73e021a50ff38cfd212 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Thu, 7 Mar 2019 11:09:13 +0100
 Subject: [PATCH] x86/uaccess, ftrace: Fix ftrace_likely_update() vs. SMAP
@@ -19,6 +19,7 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Steven Rostedt <rostedt@goodmis.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/trace/trace_branch.c b/kernel/trace/trace_branch.c
 index 4ad967453b6f..3ea65cdff30d 100644

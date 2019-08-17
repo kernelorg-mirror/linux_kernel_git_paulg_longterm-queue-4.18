@@ -1,4 +1,4 @@
-From 019194933339b3e9b486639c8cb3692020844d65 Mon Sep 17 00:00:00 2001
+From 353c644858c32b8d1fe437d4a1271c46c367b654 Mon Sep 17 00:00:00 2001
 From: Sowjanya Komatineni <skomatineni@nvidia.com>
 Date: Tue, 26 Mar 2019 22:56:32 -0700
 Subject: [PATCH] spi: tegra114: reset controller on probe
@@ -10,12 +10,13 @@ on probe to make sure it is in valid state before initiating transfer.
 
 Signed-off-by: Sowjanya Komatineni <skomatineni@nvidia.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/spi/spi-tegra114.c b/drivers/spi/spi-tegra114.c
-index 05bb2f9bff3c..09cfae3abce2 100644
+index a76acedd7e2f..a1888dc6a938 100644
 --- a/drivers/spi/spi-tegra114.c
 +++ b/drivers/spi/spi-tegra114.c
-@@ -1136,27 +1136,19 @@ static int tegra_spi_probe(struct platform_device *pdev)
+@@ -1067,27 +1067,19 @@ static int tegra_spi_probe(struct platform_device *pdev)
  
  	spi_irq = platform_get_irq(pdev, 0);
  	tspi->irq = spi_irq;
@@ -45,7 +46,7 @@ index 05bb2f9bff3c..09cfae3abce2 100644
  	}
  
  	tspi->max_buf_size = SPI_FIFO_DEPTH << 2;
-@@ -1164,7 +1156,7 @@ static int tegra_spi_probe(struct platform_device *pdev)
+@@ -1095,7 +1087,7 @@ static int tegra_spi_probe(struct platform_device *pdev)
  
  	ret = tegra_spi_init_dma_param(tspi, true);
  	if (ret < 0)
@@ -54,7 +55,7 @@ index 05bb2f9bff3c..09cfae3abce2 100644
  	ret = tegra_spi_init_dma_param(tspi, false);
  	if (ret < 0)
  		goto exit_rx_dma_free;
-@@ -1186,18 +1178,32 @@ static int tegra_spi_probe(struct platform_device *pdev)
+@@ -1117,18 +1109,32 @@ static int tegra_spi_probe(struct platform_device *pdev)
  		dev_err(&pdev->dev, "pm runtime get failed, e = %d\n", ret);
  		goto exit_pm_disable;
  	}
@@ -88,7 +89,7 @@ index 05bb2f9bff3c..09cfae3abce2 100644
  exit_pm_disable:
  	pm_runtime_disable(&pdev->dev);
  	if (!pm_runtime_status_suspended(&pdev->dev))
-@@ -1205,8 +1211,6 @@ exit_pm_disable:
+@@ -1136,8 +1142,6 @@ static int tegra_spi_probe(struct platform_device *pdev)
  	tegra_spi_deinit_dma_param(tspi, false);
  exit_rx_dma_free:
  	tegra_spi_deinit_dma_param(tspi, true);

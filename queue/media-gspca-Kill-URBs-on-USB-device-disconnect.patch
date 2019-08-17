@@ -1,4 +1,4 @@
-From 9b9ea7c2b57a0c9c3341fc6db039d1f7971a432e Mon Sep 17 00:00:00 2001
+From 930ea8b9ae1c18fa1ba58c92660bad0e5b38f1e6 Mon Sep 17 00:00:00 2001
 From: Ezequiel Garcia <ezequiel@collabora.com>
 Date: Thu, 28 Feb 2019 10:28:34 -0500
 Subject: [PATCH] media: gspca: Kill URBs on USB device disconnect
@@ -17,9 +17,10 @@ from the URB completion handler.
 Signed-off-by: Ezequiel Garcia <ezequiel@collabora.com>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/gspca/gspca.c b/drivers/media/usb/gspca/gspca.c
-index 9448ac0b8bc9..4d7517411cc2 100644
+index 405a6a76d820..fd4a1456b6ca 100644
 --- a/drivers/media/usb/gspca/gspca.c
 +++ b/drivers/media/usb/gspca/gspca.c
 @@ -294,7 +294,7 @@ static void fill_frame(struct gspca_dev *gspca_dev,
@@ -31,7 +32,7 @@ index 9448ac0b8bc9..4d7517411cc2 100644
  			       i, len, st);
  			gspca_dev->last_packet_type = DISCARD_PACKET;
  			continue;
-@@ -1642,6 +1642,8 @@ void gspca_disconnect(struct usb_interface *intf)
+@@ -1630,6 +1630,8 @@ void gspca_disconnect(struct usb_interface *intf)
  
  	mutex_lock(&gspca_dev->usb_lock);
  	gspca_dev->present = false;

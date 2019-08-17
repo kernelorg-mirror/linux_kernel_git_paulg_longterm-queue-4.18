@@ -1,4 +1,4 @@
-From 9c2ccc324b3a6cbc865ab8b3e1a09e93d3c8ade9 Mon Sep 17 00:00:00 2001
+From 235576c02c1b25e5de851bdf02ebd341c79bb826 Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Tue, 26 Mar 2019 01:12:07 -0400
 Subject: [PATCH] media: wl128x: prevent two potential buffer overflows
@@ -20,9 +20,10 @@ Fixes: e8454ff7b9a4 ("[media] drivers:media:radio: wl128x: FM Driver Common sour
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/radio/wl128x/fmdrv_common.c b/drivers/media/radio/wl128x/fmdrv_common.c
-index 1614809f7d35..a1fcb80a2191 100644
+index 800d69c3f80b..1cf4019689a5 100644
 --- a/drivers/media/radio/wl128x/fmdrv_common.c
 +++ b/drivers/media/radio/wl128x/fmdrv_common.c
 @@ -489,7 +489,8 @@ int fmc_send_cmd(struct fmdev *fmdev, u8 fm_op, u16 type, void *payload,
@@ -44,7 +45,7 @@ index 1614809f7d35..a1fcb80a2191 100644
  
  	/* Skip header info and copy only response data */
  	skb_pull(skb, sizeof(struct fm_event_msg_hdr));
-@@ -1309,7 +1312,7 @@ static int load_default_rx_configuration(struct fmdev *fmdev)
+@@ -1308,7 +1311,7 @@ static int load_default_rx_configuration(struct fmdev *fmdev)
  static int fm_power_up(struct fmdev *fmdev, u8 mode)
  {
  	u16 payload;

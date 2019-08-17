@@ -1,4 +1,4 @@
-From 14b97ba5c20056102b3dd22696bf17b057e60976 Mon Sep 17 00:00:00 2001
+From 9df2c51ed1de87d9f6dd7e0d6108a8699d0b872c Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Fri, 5 Apr 2019 08:53:08 -0700
 Subject: [PATCH] hwmon: (vt1211) Use request_muxed_region for Super-IO
@@ -17,6 +17,7 @@ is synchronized.
 
 Fixes: 2219cd81a6cd ("hwmon/vt1211: Add probing of alternate config index port")
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/vt1211.c b/drivers/hwmon/vt1211.c
 index 3a6bfa51cb94..95d5e8ec8b7f 100644
@@ -45,7 +46,7 @@ index 3a6bfa51cb94..95d5e8ec8b7f 100644
  }
  
  /* ---------------------------------------------------------------------
-@@ -1282,11 +1288,14 @@ EXIT:
+@@ -1282,11 +1288,14 @@ static int __init vt1211_device_add(unsigned short address)
  
  static int __init vt1211_find(int sio_cip, unsigned short *address)
  {

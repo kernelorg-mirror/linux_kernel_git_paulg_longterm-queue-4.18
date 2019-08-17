@@ -1,4 +1,4 @@
-From 7840e7b2bc4d5ae079adfe5f88c18d2fe8bc06af Mon Sep 17 00:00:00 2001
+From 80312f60d4d05116e169aad4c3961cd5b49d7b49 Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Thu, 7 Feb 2019 07:45:16 -0800
 Subject: [PATCH] drm/omap: dsi: Fix PM for display blank with paired dss_pll
@@ -35,6 +35,7 @@ slight renumbering of the error path for dsi_display_init_dsi().
 Suggested-by: Tomi Valkeinen <tomi.valkeinen@ti.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ti.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/omapdrm/dss/dsi.c b/drivers/gpu/drm/omapdrm/dss/dsi.c
 index d4a680629825..516a7cca75e8 100644

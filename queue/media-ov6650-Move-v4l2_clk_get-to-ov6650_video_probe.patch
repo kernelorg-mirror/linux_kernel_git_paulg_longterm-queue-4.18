@@ -1,4 +1,4 @@
-From ccdd85d518d8b9320ace1d87271f0ba2175f21fa Mon Sep 17 00:00:00 2001
+From e490b6c2f6ede7d954fe40dadd42acce54d163ba Mon Sep 17 00:00:00 2001
 From: Janusz Krzysztofik <jmkrzyszt@gmail.com>
 Date: Fri, 29 Mar 2019 21:06:09 -0400
 Subject: [PATCH] media: ov6650: Move v4l2_clk_get() to ov6650_video_probe()
@@ -16,12 +16,13 @@ callback, executed only when the bridge driver is ready.
 Signed-off-by: Janusz Krzysztofik <jmkrzyszt@gmail.com>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/i2c/ov6650.c b/drivers/media/i2c/ov6650.c
-index f9359b11fa5c..de7d9790f054 100644
+index a9264d515e54..edded869d792 100644
 --- a/drivers/media/i2c/ov6650.c
 +++ b/drivers/media/i2c/ov6650.c
-@@ -810,9 +810,16 @@ static int ov6650_video_probe(struct i2c_client *client)
+@@ -811,9 +811,16 @@ static int ov6650_video_probe(struct i2c_client *client)
  	u8		pidh, pidl, midh, midl;
  	int		ret;
  
@@ -39,7 +40,7 @@ index f9359b11fa5c..de7d9790f054 100644
  
  	msleep(20);
  
-@@ -849,6 +856,11 @@ static int ov6650_video_probe(struct i2c_client *client)
+@@ -850,6 +857,11 @@ static int ov6650_video_probe(struct i2c_client *client)
  
  done:
  	ov6650_s_power(&priv->subdev, 0);
@@ -51,7 +52,7 @@ index f9359b11fa5c..de7d9790f054 100644
  	return ret;
  }
  
-@@ -991,18 +1003,9 @@ static int ov6650_probe(struct i2c_client *client,
+@@ -992,18 +1004,9 @@ static int ov6650_probe(struct i2c_client *client,
  	priv->code	  = MEDIA_BUS_FMT_YUYV8_2X8;
  	priv->colorspace  = V4L2_COLORSPACE_JPEG;
  

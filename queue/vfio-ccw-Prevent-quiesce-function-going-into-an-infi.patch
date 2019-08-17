@@ -1,4 +1,4 @@
-From d1ffa760d22aa1d8190478e5ef555c59a771db27 Mon Sep 17 00:00:00 2001
+From 61e0baab9ae2f6c9cec1439e04a340ce0f86e332 Mon Sep 17 00:00:00 2001
 From: Farhan Ali <alifm@linux.ibm.com>
 Date: Tue, 16 Apr 2019 17:23:14 -0400
 Subject: [PATCH] vfio-ccw: Prevent quiesce function going into an infinite
@@ -31,12 +31,13 @@ Message-Id: <4d5a4b98ab1b41ac6131b5c36de18b76c5d66898.1555449329.git.alifm@linux
 Reviewed-by: Eric Farman <farman@linux.ibm.com>
 Acked-by: Halil Pasic <pasic@linux.ibm.com>
 Signed-off-by: Cornelia Huck <cohuck@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/cio/vfio_ccw_drv.c b/drivers/s390/cio/vfio_ccw_drv.c
-index d72aa8c760c5..ee8767f5845a 100644
+index d64540369e96..b64a7508c240 100644
 --- a/drivers/s390/cio/vfio_ccw_drv.c
 +++ b/drivers/s390/cio/vfio_ccw_drv.c
-@@ -43,26 +43,30 @@ int vfio_ccw_sch_quiesce(struct subchannel *sch)
+@@ -39,26 +39,30 @@ int vfio_ccw_sch_quiesce(struct subchannel *sch)
  	if (ret != -EBUSY)
  		goto out_unlock;
  

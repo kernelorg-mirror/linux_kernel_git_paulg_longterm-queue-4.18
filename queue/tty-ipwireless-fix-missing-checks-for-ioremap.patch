@@ -1,4 +1,4 @@
-From 1bbb1c318cd8a3a39e8c3e2e83d5e90542d6c3e3 Mon Sep 17 00:00:00 2001
+From fd4c2b6ab25963b2559313d686a8ac801339e59f Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Fri, 15 Mar 2019 02:07:12 -0500
 Subject: [PATCH] tty: ipwireless: fix missing checks for ioremap
@@ -13,6 +13,7 @@ NULL pointer dereferences.
 Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Reviewed-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/ipwireless/main.c b/drivers/tty/ipwireless/main.c
 index 3475e841ef5c..4c18bbfe1a92 100644

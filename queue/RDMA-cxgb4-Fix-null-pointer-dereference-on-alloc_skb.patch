@@ -1,4 +1,4 @@
-From a6d2a5a92e67d151c98886babdc86d530d27111c Mon Sep 17 00:00:00 2001
+From 92025fc1a1f5f1c753ee3ac5d0d44f22b10b799c Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Sat, 13 Apr 2019 17:00:26 +0100
 Subject: [PATCH] RDMA/cxgb4: Fix null pointer dereference on alloc_skb failure
@@ -15,12 +15,13 @@ Fixes: b38a0ad8ec11 ("RDMA/cxgb4: Set arp error handler for PASS_ACCEPT_RPL mess
 Signed-off-by: Colin Ian King <colin.king@canonical.com>
 Acked-by: Potnuri Bharat Teja <bharat@chelsio.com>
 Signed-off-by: Jason Gunthorpe <jgg@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/infiniband/hw/cxgb4/cm.c b/drivers/infiniband/hw/cxgb4/cm.c
-index 1e68d87b663d..0f3b1193d5f8 100644
+index 0e38b1a5daa3..fa3ded59a284 100644
 --- a/drivers/infiniband/hw/cxgb4/cm.c
 +++ b/drivers/infiniband/hw/cxgb4/cm.c
-@@ -460,6 +460,8 @@ static struct sk_buff *get_skb(struct sk_buff *skb, int len, gfp_t gfp)
+@@ -458,6 +458,8 @@ static struct sk_buff *get_skb(struct sk_buff *skb, int len, gfp_t gfp)
  		skb_reset_transport_header(skb);
  	} else {
  		skb = alloc_skb(len, gfp);

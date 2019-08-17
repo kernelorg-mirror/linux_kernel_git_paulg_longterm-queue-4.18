@@ -1,4 +1,4 @@
-From b820d52e7eed7b30b2dfef5f4213a2bc3cbea6f3 Mon Sep 17 00:00:00 2001
+From 9a2b96927f9241de26b4d6515d6beb85af852888 Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Tue, 26 Feb 2019 16:17:51 +0800
 Subject: [PATCH] ASoC: eukrea-tlv320: fix a leaked reference by adding missing
@@ -22,6 +22,7 @@ Cc: Takashi Iwai <tiwai@suse.com>
 Cc: alsa-devel@alsa-project.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/soc/fsl/eukrea-tlv320.c b/sound/soc/fsl/eukrea-tlv320.c
 index 191426a6d9ad..30a3d68b5c03 100644

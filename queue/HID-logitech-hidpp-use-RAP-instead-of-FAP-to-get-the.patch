@@ -1,4 +1,4 @@
-From 20f2155c7c1f2ecb3b200d5b22b47ba48b53da53 Mon Sep 17 00:00:00 2001
+From 7448c197c8a8490d4ad08af8547a9c25dff3f0fd Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Sat, 20 Apr 2019 13:22:10 +0200
 Subject: [PATCH] HID: logitech-hidpp: use RAP instead of FAP to get the
@@ -27,6 +27,7 @@ k270 and m185 HID++-2.0 devices connected and on a unifying/dj receiver
 
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
 index 8425d3548a41..edf224ad1336 100644

@@ -1,4 +1,4 @@
-From 7dbcf2b0b770eeb803a416ee8dcbef78e6389d40 Mon Sep 17 00:00:00 2001
+From bfdd55558f7ca01d8a530f83bbc453f63f8cb904 Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Sun, 14 Apr 2019 17:59:38 +0200
 Subject: [PATCH] x86/irq/64: Limit IST stack overflow check to #DB stack
@@ -35,6 +35,7 @@ Cc: Nicolai Stange <nstange@suse.de>
 Cc: Sean Christopherson <sean.j.christopherson@intel.com>
 Cc: x86-ml <x86@kernel.org>
 Link: https://lkml.kernel.org/r/20190414160143.682135110@linutronix.de
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/irq_64.c b/arch/x86/kernel/irq_64.c
 index 0469cd078db1..b50ac9c7397b 100644

@@ -1,4 +1,4 @@
-From 381419fa720060ba48b7bbc483be787d5b1dca6f Mon Sep 17 00:00:00 2001
+From 03976a8debbd7e8843bcecc5ae5316d91d261769 Mon Sep 17 00:00:00 2001
 From: Alan Stern <stern@rowland.harvard.edu>
 Date: Tue, 16 Apr 2019 10:50:01 -0400
 Subject: [PATCH] USB: core: Don't unbind interfaces following device reset
@@ -46,12 +46,13 @@ CC: Bart Van Assche <bvanassche@acm.org>
 CC: Martin K. Petersen <martin.petersen@oracle.com>
 CC: Jacky Cao <Jacky.Cao@sony.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 15a2934dc29d..1949134f72e6 100644
+index 3c5819837cbe..0e17ae3c59fb 100644
 --- a/drivers/usb/core/hub.c
 +++ b/drivers/usb/core/hub.c
-@@ -5901,7 +5901,10 @@ int usb_reset_device(struct usb_device *udev)
+@@ -5781,7 +5781,10 @@ int usb_reset_device(struct usb_device *udev)
  					cintf->needs_binding = 1;
  			}
  		}

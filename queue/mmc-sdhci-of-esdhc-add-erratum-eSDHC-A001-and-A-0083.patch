@@ -1,4 +1,4 @@
-From 05cb6b2a66fa7837211a060878e91be5eb10cb07 Mon Sep 17 00:00:00 2001
+From e39fe152b3621c5ebee37c257a9998a7385cda33 Mon Sep 17 00:00:00 2001
 From: Yinbo Zhu <yinbo.zhu@nxp.com>
 Date: Mon, 11 Mar 2019 02:16:40 +0000
 Subject: [PATCH] mmc: sdhci-of-esdhc: add erratum eSDHC-A001 and A-008358
@@ -25,12 +25,13 @@ SDHCI_QUIRK_RESET_AFTER_REQUEST to fix above issue.
 Signed-off-by: Yinbo Zhu <yinbo.zhu@nxp.com>
 Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/sdhci-of-esdhc.c b/drivers/mmc/host/sdhci-of-esdhc.c
-index b3310ea90231..04d7d95e9bba 100644
+index e26efda46b99..bcfa84aa2113 100644
 --- a/drivers/mmc/host/sdhci-of-esdhc.c
 +++ b/drivers/mmc/host/sdhci-of-esdhc.c
-@@ -1075,8 +1075,10 @@ static int sdhci_esdhc_probe(struct platform_device *pdev)
+@@ -883,8 +883,10 @@ static int sdhci_esdhc_probe(struct platform_device *pdev)
  	if (esdhc->vendor_ver > VENDOR_V_22)
  		host->quirks &= ~SDHCI_QUIRK_NO_BUSY_IRQ;
  

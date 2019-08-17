@@ -1,4 +1,4 @@
-From 58e75155009cc800005629955d3482f36a1e0eec Mon Sep 17 00:00:00 2001
+From c9f02dd360186d9333cfd4f0e87963d879a3263f Mon Sep 17 00:00:00 2001
 From: Nicolas Saenz Julienne <nsaenzjulienne@suse.de>
 Date: Wed, 27 Mar 2019 11:18:48 +0100
 Subject: [PATCH] HID: core: move Usage Page concatenation to Main item
@@ -23,12 +23,13 @@ item parsing function to the main item parsing function.
 Signed-off-by: Nicolas Saenz Julienne <nsaenzjulienne@suse.de>
 Reviewed-by: Terry Junge <terry.junge@poly.com>
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
-index 9993b692598f..852bbd303d9a 100644
+index 3942ee61bd1c..1fd9c346537b 100644
 --- a/drivers/hid/hid-core.c
 +++ b/drivers/hid/hid-core.c
-@@ -218,13 +218,14 @@ static unsigned hid_lookup_collection(struct hid_parser *parser, unsigned type)
+@@ -205,13 +205,14 @@ static unsigned hid_lookup_collection(struct hid_parser *parser, unsigned type)
   * Add a usage to the temporary parser table.
   */
  
@@ -44,7 +45,7 @@ index 9993b692598f..852bbd303d9a 100644
  	parser->local.collection_index[parser->local.usage_index] =
  		parser->collection_stack_ptr ?
  		parser->collection_stack[parser->collection_stack_ptr - 1] : 0;
-@@ -486,10 +487,7 @@ static int hid_parser_local(struct hid_parser *parser, struct hid_item *item)
+@@ -472,10 +473,7 @@ static int hid_parser_local(struct hid_parser *parser, struct hid_item *item)
  			return 0;
  		}
  
@@ -56,7 +57,7 @@ index 9993b692598f..852bbd303d9a 100644
  
  	case HID_LOCAL_ITEM_TAG_USAGE_MINIMUM:
  
-@@ -498,9 +496,6 @@ static int hid_parser_local(struct hid_parser *parser, struct hid_item *item)
+@@ -484,9 +482,6 @@ static int hid_parser_local(struct hid_parser *parser, struct hid_item *item)
  			return 0;
  		}
  
@@ -66,7 +67,7 @@ index 9993b692598f..852bbd303d9a 100644
  		parser->local.usage_minimum = data;
  		return 0;
  
-@@ -511,9 +506,6 @@ static int hid_parser_local(struct hid_parser *parser, struct hid_item *item)
+@@ -497,9 +492,6 @@ static int hid_parser_local(struct hid_parser *parser, struct hid_item *item)
  			return 0;
  		}
  
@@ -76,7 +77,7 @@ index 9993b692598f..852bbd303d9a 100644
  		count = data - parser->local.usage_minimum;
  		if (count + parser->local.usage_index >= HID_MAX_USAGES) {
  			/*
-@@ -533,7 +525,7 @@ static int hid_parser_local(struct hid_parser *parser, struct hid_item *item)
+@@ -519,7 +511,7 @@ static int hid_parser_local(struct hid_parser *parser, struct hid_item *item)
  		}
  
  		for (n = parser->local.usage_minimum; n <= data; n++)
@@ -85,7 +86,7 @@ index 9993b692598f..852bbd303d9a 100644
  				dbg_hid("hid_add_usage failed\n");
  				return -1;
  			}
-@@ -548,6 +540,22 @@ static int hid_parser_local(struct hid_parser *parser, struct hid_item *item)
+@@ -534,6 +526,22 @@ static int hid_parser_local(struct hid_parser *parser, struct hid_item *item)
  }
  
  /*
@@ -108,7 +109,7 @@ index 9993b692598f..852bbd303d9a 100644
   * Process a main item.
   */
  
-@@ -556,6 +564,8 @@ static int hid_parser_main(struct hid_parser *parser, struct hid_item *item)
+@@ -542,6 +550,8 @@ static int hid_parser_main(struct hid_parser *parser, struct hid_item *item)
  	__u32 data;
  	int ret;
  
@@ -117,7 +118,7 @@ index 9993b692598f..852bbd303d9a 100644
  	data = item_udata(item);
  
  	switch (item->tag) {
-@@ -765,6 +775,8 @@ static int hid_scan_main(struct hid_parser *parser, struct hid_item *item)
+@@ -751,6 +761,8 @@ static int hid_scan_main(struct hid_parser *parser, struct hid_item *item)
  	__u32 data;
  	int i;
  
@@ -127,10 +128,10 @@ index 9993b692598f..852bbd303d9a 100644
  
  	switch (item->tag) {
 diff --git a/include/linux/hid.h b/include/linux/hid.h
-index f9707d1dcb58..ac0c70b4ce10 100644
+index 5482dd6ae9ef..62c560b2aa24 100644
 --- a/include/linux/hid.h
 +++ b/include/linux/hid.h
-@@ -417,6 +417,7 @@ struct hid_global {
+@@ -408,6 +408,7 @@ struct hid_global {
  
  struct hid_local {
  	unsigned usage[HID_MAX_USAGES]; /* usage array */

@@ -1,4 +1,4 @@
-From f37d8e67f39e6d3eaf4cc5471e8a3d21209843c6 Mon Sep 17 00:00:00 2001
+From e53ad4ccec7686806c44b925d8162cdd04a20c2d Mon Sep 17 00:00:00 2001
 From: Aditya Pakki <pakki001@umn.edu>
 Date: Wed, 13 Mar 2019 11:55:41 -0500
 Subject: [PATCH] spi : spi-topcliff-pch: Fix to handle empty DMA buffers
@@ -11,12 +11,13 @@ failures and sends the error upstream.
 
 Signed-off-by: Aditya Pakki <pakki001@umn.edu>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/spi/spi-topcliff-pch.c b/drivers/spi/spi-topcliff-pch.c
-index e7e8ea1edcce..fa730a871d25 100644
+index 97d137591b18..4389ab80c23e 100644
 --- a/drivers/spi/spi-topcliff-pch.c
 +++ b/drivers/spi/spi-topcliff-pch.c
-@@ -1300,18 +1300,27 @@ static void pch_free_dma_buf(struct pch_spi_board_data *board_dat,
+@@ -1294,18 +1294,27 @@ static void pch_free_dma_buf(struct pch_spi_board_data *board_dat,
  				  dma->rx_buf_virt, dma->rx_buf_dma);
  }
  
@@ -45,7 +46,7 @@ index e7e8ea1edcce..fa730a871d25 100644
  }
  
  static int pch_spi_pd_probe(struct platform_device *plat_dev)
-@@ -1388,7 +1397,9 @@ static int pch_spi_pd_probe(struct platform_device *plat_dev)
+@@ -1382,7 +1391,9 @@ static int pch_spi_pd_probe(struct platform_device *plat_dev)
  
  	if (use_dma) {
  		dev_info(&plat_dev->dev, "Use DMA for data transfers\n");

@@ -1,4 +1,4 @@
-From 4b0a2c5ff7215206ea6135a405f17c5f6fca7d00 Mon Sep 17 00:00:00 2001
+From 35a72bec97d5db8cc9df07b9835e81ca285c0a7f Mon Sep 17 00:00:00 2001
 From: Pankaj Gupta <pagupta@redhat.com>
 Date: Tue, 19 Mar 2019 11:34:06 +0530
 Subject: [PATCH] virtio_console: initialize vtermno value for ports
@@ -17,9 +17,10 @@ ports to '1' and regular serial ports are initiaized to '0'.
 Reported-by: siliu@redhat.com
 Signed-off-by: Pankaj Gupta <pagupta@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-index fbeb71953526..05dbfdb9f4af 100644
+index 17084cfcf53e..0dac26b009a5 100644
 --- a/drivers/char/virtio_console.c
 +++ b/drivers/char/virtio_console.c
 @@ -75,7 +75,7 @@ struct ports_driver_data {
@@ -31,7 +32,7 @@ index fbeb71953526..05dbfdb9f4af 100644
  
  static DEFINE_SPINLOCK(pdrvdata_lock);
  static DECLARE_COMPLETION(early_console_added);
-@@ -1394,6 +1394,7 @@ static int add_port(struct ports_device *portdev, u32 id)
+@@ -1421,6 +1421,7 @@ static int add_port(struct ports_device *portdev, u32 id)
  	port->async_queue = NULL;
  
  	port->cons.ws.ws_row = port->cons.ws.ws_col = 0;

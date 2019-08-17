@@ -1,4 +1,4 @@
-From 56c46bba9bbfe229b4472a5be313c44c5b714a39 Mon Sep 17 00:00:00 2001
+From 7e8dde1e19f8acda0ae7c34cd3e0f5831f2af676 Mon Sep 17 00:00:00 2001
 From: Russell Currey <ruscur@russell.cc>
 Date: Wed, 27 Mar 2019 14:35:54 +1100
 Subject: [PATCH] powerpc/64: Fix booting large kernels with STRICT_KERNEL_RWX
@@ -17,12 +17,13 @@ Fixes: 1e0fc9d1eb2b ("powerpc/Kconfig: Enable STRICT_KERNEL_RWX for some configs
 Signed-off-by: Russell Currey <ruscur@russell.cc>
 [mpe: Fix it to work on BE by using DOTSYM()]
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/head_64.S b/arch/powerpc/kernel/head_64.S
-index 3fad8d499767..5321a11c2835 100644
+index 6eca15f25c73..b5f051d15603 100644
 --- a/arch/powerpc/kernel/head_64.S
 +++ b/arch/powerpc/kernel/head_64.S
-@@ -968,7 +968,9 @@ start_here_multiplatform:
+@@ -969,7 +969,9 @@ start_here_multiplatform:
  
  	/* Restore parameters passed from prom_init/kexec */
  	mr	r3,r31

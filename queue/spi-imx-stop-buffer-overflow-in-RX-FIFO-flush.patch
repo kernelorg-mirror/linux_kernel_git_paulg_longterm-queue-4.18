@@ -1,4 +1,4 @@
-From c842749ea1d32513f9e603c074d60d7aa07cb2ef Mon Sep 17 00:00:00 2001
+From cde754941eea94801283fc404bbfbc1ff99bb822 Mon Sep 17 00:00:00 2001
 From: Trent Piepho <tpiepho@impinj.com>
 Date: Mon, 4 Mar 2019 20:18:49 +0000
 Subject: [PATCH] spi: imx: stop buffer overflow in RX FIFO flush
@@ -34,12 +34,13 @@ Cc: Stefan Agner <stefan@agner.ch>
 Cc: Shawn Guo <shawnguo@kernel.org>
 Signed-off-by: Trent Piepho <tpiepho@impinj.com>
 Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/spi/spi-imx.c b/drivers/spi/spi-imx.c
-index 6ec647bbba77..a81ae29aa68a 100644
+index d3b21faf6b1f..e7f1620d18c0 100644
 --- a/drivers/spi/spi-imx.c
 +++ b/drivers/spi/spi-imx.c
-@@ -1494,7 +1494,7 @@ static int spi_imx_transfer(struct spi_device *spi,
+@@ -1387,7 +1387,7 @@ static int spi_imx_transfer(struct spi_device *spi,
  
  	/* flush rxfifo before transfer */
  	while (spi_imx->devtype_data->rx_available(spi_imx))

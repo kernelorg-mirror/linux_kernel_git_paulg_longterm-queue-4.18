@@ -1,4 +1,4 @@
-From f6ed6491d565c336a360471e0c29228e34f4380e Mon Sep 17 00:00:00 2001
+From 06ab4fca0a4381878ceb867db96005124df30f18 Mon Sep 17 00:00:00 2001
 From: Sameer Pujar <spujar@nvidia.com>
 Date: Wed, 13 Mar 2019 17:02:36 +0530
 Subject: [PATCH] dmaengine: tegra210-adma: use devm_clk_*() helpers
@@ -18,9 +18,10 @@ Suggested-by: Mohan Kumar D <mkumard@nvidia.com>
 Reviewed-by: Jonathan Hunter <jonathanh@nvidia.com>
 Signed-off-by: Sameer Pujar <spujar@nvidia.com>
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/tegra210-adma.c b/drivers/dma/tegra210-adma.c
-index 5ec0dd97b397..650cd9c6974e 100644
+index 08b10274284a..09b6756366c3 100644
 --- a/drivers/dma/tegra210-adma.c
 +++ b/drivers/dma/tegra210-adma.c
 @@ -22,7 +22,6 @@
@@ -65,7 +66,7 @@ index 5ec0dd97b397..650cd9c6974e 100644
  	tdma_write(tdma, ADMA_GLOBAL_CMD, tdma->global_cmd);
  
  	return 0;
-@@ -693,13 +695,11 @@ static int tegra_adma_probe(struct platform_device *pdev)
+@@ -692,13 +694,11 @@ static int tegra_adma_probe(struct platform_device *pdev)
  	if (IS_ERR(tdma->base_addr))
  		return PTR_ERR(tdma->base_addr);
  
@@ -84,7 +85,7 @@ index 5ec0dd97b397..650cd9c6974e 100644
  
  	pm_runtime_enable(&pdev->dev);
  
-@@ -776,8 +776,6 @@ rpm_put:
+@@ -775,8 +775,6 @@ static int tegra_adma_probe(struct platform_device *pdev)
  	pm_runtime_put_sync(&pdev->dev);
  rpm_disable:
  	pm_runtime_disable(&pdev->dev);

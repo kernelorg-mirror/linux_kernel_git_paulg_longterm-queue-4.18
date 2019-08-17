@@ -1,4 +1,4 @@
-From 78bf47353b0041865564deeed257a54f047c2fdc Mon Sep 17 00:00:00 2001
+From f1767da597a31e77a745094ce7ce6b64d636c420 Mon Sep 17 00:00:00 2001
 From: David Kozub <zub@linux.fjfi.cvut.cz>
 Date: Thu, 14 Feb 2019 01:15:53 +0100
 Subject: [PATCH] block: sed-opal: fix IOC_OPAL_ENABLE_DISABLE_MBR
@@ -23,6 +23,7 @@ Reviewed-by: Christoph Hellwig <hch@lst.de>
 Reviewed-by: Scott Bauer <sbauer@plzdonthack.me>
 Signed-off-by: David Kozub <zub@linux.fjfi.cvut.cz>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/sed-opal.c b/block/sed-opal.c
 index e0de4dd448b3..119640897293 100644

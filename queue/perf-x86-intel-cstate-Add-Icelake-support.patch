@@ -1,4 +1,4 @@
-From f08c47d1f86c6dc666c7e659d94bf6d4492aa9d7 Mon Sep 17 00:00:00 2001
+From a56c149d796ca5cb651960c6ba14267af2808479 Mon Sep 17 00:00:00 2001
 From: Kan Liang <kan.liang@linux.intel.com>
 Date: Tue, 2 Apr 2019 12:45:06 -0700
 Subject: [PATCH] perf/x86/intel/cstate: Add Icelake support
@@ -21,12 +21,13 @@ Cc: acme@kernel.org
 Cc: jolsa@kernel.org
 Link: https://lkml.kernel.org/r/20190402194509.2832-10-kan.liang@linux.intel.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/events/intel/cstate.c b/arch/x86/events/intel/cstate.c
-index 94a4b7fc75d0..dd5658ec31d5 100644
+index 56194c571299..4a650eb3d94a 100644
 --- a/arch/x86/events/intel/cstate.c
 +++ b/arch/x86/events/intel/cstate.c
-@@ -578,6 +578,8 @@ static const struct x86_cpu_id intel_cstates_match[] __initconst = {
+@@ -584,6 +584,8 @@ static const struct x86_cpu_id intel_cstates_match[] __initconst = {
  	X86_CSTATES_MODEL(INTEL_FAM6_ATOM_GOLDMONT_X, glm_cstates),
  
  	X86_CSTATES_MODEL(INTEL_FAM6_ATOM_GOLDMONT_PLUS, glm_cstates),

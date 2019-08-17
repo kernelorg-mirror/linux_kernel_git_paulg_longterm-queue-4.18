@@ -1,4 +1,4 @@
-From 9d1956b9eae5fdedef51432ae3151a2ac4c9fc2c Mon Sep 17 00:00:00 2001
+From fa5fde7d04692cbbf6b6e663c262f2035adf5037 Mon Sep 17 00:00:00 2001
 From: Ping-Ke Shih <pkshih@realtek.com>
 Date: Tue, 12 Mar 2019 17:06:48 +0800
 Subject: [PATCH] rtlwifi: fix potential NULL pointer dereference
@@ -10,6 +10,7 @@ potential NULL pointer dereference.
 
 Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8188ee/fw.c b/drivers/net/wireless/realtek/rtlwifi/rtl8188ee/fw.c
 index 63874512598b..b5f91c994c79 100644

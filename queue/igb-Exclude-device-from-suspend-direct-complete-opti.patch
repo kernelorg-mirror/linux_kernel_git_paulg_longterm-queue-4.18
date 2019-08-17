@@ -1,4 +1,4 @@
-From 5b6e13216be29ced7350d9c354a1af8fe0ad9a3e Mon Sep 17 00:00:00 2001
+From 3c1f2df3e115436cacdb9b4149df50aa56c46b9d Mon Sep 17 00:00:00 2001
 From: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Date: Tue, 11 Dec 2018 15:59:38 +0800
 Subject: [PATCH] igb: Exclude device from suspend direct complete optimization
@@ -18,12 +18,13 @@ suspend.
 Signed-off-by: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Tested-by: Aaron Brown <aaron.f.brown@intel.com>
 Signed-off-by: Jeff Kirsher <jeffrey.t.kirsher@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 45f3c19d063a..bea7175d171b 100644
+index 1ddaef252a02..3d8715415d09 100644
 --- a/drivers/net/ethernet/intel/igb/igb_main.c
 +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -3452,6 +3452,9 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+@@ -3367,6 +3367,9 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
  			break;
  		}
  	}

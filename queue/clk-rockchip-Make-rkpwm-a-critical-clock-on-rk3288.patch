@@ -1,4 +1,4 @@
-From b9d2781126dffedf3d662f03f6d3100316cf61a2 Mon Sep 17 00:00:00 2001
+From 57f7266426c0e5b441eb6d46d44273ba5083aa49 Mon Sep 17 00:00:00 2001
 From: Douglas Anderson <dianders@chromium.org>
 Date: Tue, 9 Apr 2019 13:47:06 -0700
 Subject: [PATCH] clk: rockchip: Make rkpwm a critical clock on rk3288
@@ -22,6 +22,7 @@ clock rates for both clocks were the same.
 
 Signed-off-by: Douglas Anderson <dianders@chromium.org>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/rockchip/clk-rk3288.c b/drivers/clk/rockchip/clk-rk3288.c
 index c6cd6d28af56..64191694ff6e 100644

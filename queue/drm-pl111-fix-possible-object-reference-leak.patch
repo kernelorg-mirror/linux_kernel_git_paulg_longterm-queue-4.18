@@ -1,4 +1,4 @@
-From bc29d3a69d4c1bd1a103e8b3c1ed81b807c1870b Mon Sep 17 00:00:00 2001
+From 651475937f0660c9e901857ff0596e25bde5130f Mon Sep 17 00:00:00 2001
 From: Wen Yang <wen.yang99@zte.com.cn>
 Date: Thu, 4 Apr 2019 00:04:13 +0800
 Subject: [PATCH] drm/pl111: fix possible object reference leak
@@ -25,6 +25,7 @@ Cc: dri-devel@lists.freedesktop.org (open list:DRM DRIVERS)
 Cc: linux-kernel@vger.kernel.org (open list)
 Signed-off-by: Eric Anholt <eric@anholt.net>
 Link: https://patchwork.freedesktop.org/patch/msgid/1554307455-40361-6-git-send-email-wen.yang99@zte.com.cn
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/pl111/pl111_versatile.c b/drivers/gpu/drm/pl111/pl111_versatile.c
 index b9baefdba38a..1c318ad32a8c 100644

@@ -1,4 +1,4 @@
-From 62f95ae805fa9e1e84d47d3219adddd97b2654b7 Mon Sep 17 00:00:00 2001
+From f0f5be4a8db474c8ec0a5e61714069851d7b6f78 Mon Sep 17 00:00:00 2001
 From: Rouven Czerwinski <r.czerwinski@pengutronix.de>
 Date: Mon, 11 Mar 2019 11:58:57 +0100
 Subject: [PATCH] hwrng: omap - Set default quality
@@ -20,6 +20,7 @@ hwrng as an entropy source at boot.
 
 Signed-off-by: Rouven Czerwinski <r.czerwinski@pengutronix.de>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/char/hw_random/omap-rng.c b/drivers/char/hw_random/omap-rng.c
 index b65ff6962899..e9b6ac61fb7f 100644

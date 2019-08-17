@@ -1,4 +1,4 @@
-From 8440bb9b944c02222c7a840d406141ed42e945cd Mon Sep 17 00:00:00 2001
+From e972e83100fc9f4eba5f9380f5553b7a2f324fee Mon Sep 17 00:00:00 2001
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 Date: Mon, 11 Feb 2019 13:58:43 +0100
 Subject: [PATCH] sh: sh7786: Add explicit I/O cast to sh7786_mm_sel()
@@ -38,12 +38,13 @@ Note that this also gets rid of a sparse warning on SuperH:
 
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Reviewed-by: Simon Horman <horms+renesas@verge.net.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/sh/include/cpu-sh4/cpu/sh7786.h b/arch/sh/include/cpu-sh4/cpu/sh7786.h
-index 8f9bfbf3cdb1..d6cce65b4871 100644
+index 96b8cb1f754a..029bbadaf7ab 100644
 --- a/arch/sh/include/cpu-sh4/cpu/sh7786.h
 +++ b/arch/sh/include/cpu-sh4/cpu/sh7786.h
-@@ -132,7 +132,7 @@ enum {
+@@ -135,7 +135,7 @@ enum {
  
  static inline u32 sh7786_mm_sel(void)
  {

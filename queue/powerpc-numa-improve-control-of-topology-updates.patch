@@ -1,4 +1,4 @@
-From 2d4d9b308f8f8dec68f6dbbff18c68ec7c6bd26f Mon Sep 17 00:00:00 2001
+From 1ba4be698d5d30b99c1a0bff4c3a15f663bad30b Mon Sep 17 00:00:00 2001
 From: Nathan Lynch <nathanl@linux.ibm.com>
 Date: Thu, 18 Apr 2019 13:56:57 -0500
 Subject: [PATCH] powerpc/numa: improve control of topology updates
@@ -19,12 +19,13 @@ migrations and suspensions.
 
 Signed-off-by: Nathan Lynch <nathanl@linux.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/mm/numa.c b/arch/powerpc/mm/numa.c
-index f3ee0e18edd6..952ada44df62 100644
+index 10fb43efef50..f473c05e9649 100644
 --- a/arch/powerpc/mm/numa.c
 +++ b/arch/powerpc/mm/numa.c
-@@ -1497,6 +1497,9 @@ int start_topology_update(void)
+@@ -1495,6 +1495,9 @@ int start_topology_update(void)
  {
  	int rc = 0;
  
@@ -34,7 +35,7 @@ index f3ee0e18edd6..952ada44df62 100644
  	if (firmware_has_feature(FW_FEATURE_PRRN)) {
  		if (!prrn_enabled) {
  			prrn_enabled = 1;
-@@ -1530,6 +1533,9 @@ int stop_topology_update(void)
+@@ -1524,6 +1527,9 @@ int stop_topology_update(void)
  {
  	int rc = 0;
  
@@ -44,7 +45,7 @@ index f3ee0e18edd6..952ada44df62 100644
  	if (prrn_enabled) {
  		prrn_enabled = 0;
  #ifdef CONFIG_SMP
-@@ -1587,11 +1593,13 @@ static ssize_t topology_write(struct file *file, const char __user *buf,
+@@ -1579,11 +1585,13 @@ static ssize_t topology_write(struct file *file, const char __user *buf,
  
  	kbuf[read_len] = '\0';
  
@@ -61,7 +62,7 @@ index f3ee0e18edd6..952ada44df62 100644
  		return -EINVAL;
  
  	return count;
-@@ -1606,9 +1614,7 @@ static const struct file_operations topology_ops = {
+@@ -1598,9 +1606,7 @@ static const struct file_operations topology_ops = {
  
  static int topology_update_init(void)
  {

@@ -1,4 +1,4 @@
-From f74267b51cb36321f777807b2e04ca02167ecc08 Mon Sep 17 00:00:00 2001
+From 9585a05444ae45a09601c676bc91fb733c94dc03 Mon Sep 17 00:00:00 2001
 From: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Date: Fri, 8 Mar 2019 08:02:26 -0500
 Subject: [PATCH] media: vimc: zero the media_device on probe
@@ -15,12 +15,13 @@ So call memset to ensure any left-over values are cleared.
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/platform/vimc/vimc-core.c b/drivers/media/platform/vimc/vimc-core.c
-index 0fbb7914098f..3aa62d7e3d0e 100644
+index fe088a953860..9a24c547450c 100644
 --- a/drivers/media/platform/vimc/vimc-core.c
 +++ b/drivers/media/platform/vimc/vimc-core.c
-@@ -304,6 +304,8 @@ static int vimc_probe(struct platform_device *pdev)
+@@ -303,6 +303,8 @@ static int vimc_probe(struct platform_device *pdev)
  
  	dev_dbg(&pdev->dev, "probe");
  

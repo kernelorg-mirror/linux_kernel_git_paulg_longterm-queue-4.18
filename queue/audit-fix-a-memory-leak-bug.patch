@@ -1,4 +1,4 @@
-From 70c4cf17e445264453bc5323db3e50aa0ac9e81f Mon Sep 17 00:00:00 2001
+From c1e430f74792a8e7330e7455787a2d9d2fe07975 Mon Sep 17 00:00:00 2001
 From: Wenwen Wang <wang6495@umn.edu>
 Date: Fri, 19 Apr 2019 20:49:29 -0500
 Subject: [PATCH] audit: fix a memory leak bug
@@ -22,12 +22,13 @@ or AUDIT_DEL_RULE.
 Signed-off-by: Wenwen Wang <wang6495@umn.edu>
 Reviewed-by: Richard Guy Briggs <rgb@redhat.com>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/auditfilter.c b/kernel/auditfilter.c
-index 2c3c2f349b23..1bc6410413e6 100644
+index eaa320148d97..454cf8d65676 100644
 --- a/kernel/auditfilter.c
 +++ b/kernel/auditfilter.c
-@@ -1114,22 +1114,24 @@ int audit_rule_change(int type, int seq, void *data, size_t datasz)
+@@ -1116,22 +1116,24 @@ int audit_rule_change(int type, int seq, void *data, size_t datasz)
  	int err = 0;
  	struct audit_entry *entry;
  

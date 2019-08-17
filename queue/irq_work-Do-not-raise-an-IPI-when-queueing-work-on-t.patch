@@ -1,4 +1,4 @@
-From 471ba0e686cb13752bc1ff3216c54b69a2d250ea Mon Sep 17 00:00:00 2001
+From 9657a35bd1f4dce3413eec20a4d824b5ba22f069 Mon Sep 17 00:00:00 2001
 From: Nicholas Piggin <npiggin@gmail.com>
 Date: Tue, 9 Apr 2019 19:34:03 +1000
 Subject: [PATCH] irq_work: Do not raise an IPI when queueing work on the local
@@ -27,6 +27,7 @@ Link: https://lkml.kernel.org/r/20190409093403.20994-1-npiggin@gmail.com
 [ Simplified the preprocessor comments.
   Fixed unbalanced curly brackets pointed out by Thomas. ]
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/irq_work.c b/kernel/irq_work.c
 index 6b7cdf17ccf8..73288914ed5e 100644

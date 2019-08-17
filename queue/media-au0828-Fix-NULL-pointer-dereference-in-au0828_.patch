@@ -1,4 +1,4 @@
-From 898bc40bfcc26abb6e06e960d6d4754c36c58b50 Mon Sep 17 00:00:00 2001
+From 6f14d072e540d703eeff662b247cdaca6ff5b578 Mon Sep 17 00:00:00 2001
 From: Shuah Khan <shuah@kernel.org>
 Date: Mon, 1 Apr 2019 20:43:17 -0400
 Subject: [PATCH] media: au0828: Fix NULL pointer dereference in
@@ -54,9 +54,10 @@ kernel: [  590.359718]  entry_SYSCALL_64_after_hwframe+0x44/0xa9
 Signed-off-by: Shuah Khan <shuah@kernel.org>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/au0828/au0828-video.c b/drivers/media/usb/au0828/au0828-video.c
-index e17047b94b87..536bd8bbb624 100644
+index 87871b42a878..8f8b10cb083e 100644
 --- a/drivers/media/usb/au0828/au0828-video.c
 +++ b/drivers/media/usb/au0828/au0828-video.c
 @@ -758,6 +758,9 @@ static int au0828_analog_stream_enable(struct au0828_dev *d)

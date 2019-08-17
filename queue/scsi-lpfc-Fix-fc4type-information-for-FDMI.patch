@@ -1,4 +1,4 @@
-From 32a80c093b524a0682f1c6166c910387b116ffce Mon Sep 17 00:00:00 2001
+From 1deb9695ab4dfefe2b61319488c0cc12e582a05f Mon Sep 17 00:00:00 2001
 From: James Smart <jsmart2021@gmail.com>
 Date: Tue, 12 Mar 2019 16:30:21 -0700
 Subject: [PATCH] scsi: lpfc: Fix fc4type information for FDMI
@@ -13,12 +13,13 @@ Fix (and make more readable) when NVME protocol support is indicated.
 Signed-off-by: Dick Kennedy <dick.kennedy@broadcom.com>
 Signed-off-by: James Smart <jsmart2021@gmail.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/lpfc/lpfc_ct.c b/drivers/scsi/lpfc/lpfc_ct.c
-index 0f09e9b41435..48a3633bce67 100644
+index 8656f3c50546..bdda0f66645f 100644
 --- a/drivers/scsi/lpfc/lpfc_ct.c
 +++ b/drivers/scsi/lpfc/lpfc_ct.c
-@@ -2363,10 +2363,11 @@ lpfc_fdmi_port_attr_fc4type(struct lpfc_vport *vport,
+@@ -2117,10 +2117,11 @@ lpfc_fdmi_port_attr_fc4type(struct lpfc_vport *vport,
  	ae = (struct lpfc_fdmi_attr_entry *)&ad->AttrValue;
  	memset(ae, 0, 32);
  
@@ -34,7 +35,7 @@ index 0f09e9b41435..48a3633bce67 100644
  	size = FOURBYTES + 32;
  	ad->AttrLen = cpu_to_be16(size);
  	ad->AttrType = cpu_to_be16(RPRT_SUPPORTED_FC4_TYPES);
-@@ -2676,9 +2677,11 @@ lpfc_fdmi_port_attr_active_fc4type(struct lpfc_vport *vport,
+@@ -2425,9 +2426,11 @@ lpfc_fdmi_port_attr_active_fc4type(struct lpfc_vport *vport,
  	ae = (struct lpfc_fdmi_attr_entry *)&ad->AttrValue;
  	memset(ae, 0, 32);
  

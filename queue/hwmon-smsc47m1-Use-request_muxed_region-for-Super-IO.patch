@@ -1,4 +1,4 @@
-From d6410408ad2a798c4cc685252c1baa713be0ad69 Mon Sep 17 00:00:00 2001
+From 66bc6a839e86cd494d755f3352faf9b0884ad499 Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Thu, 4 Apr 2019 11:28:37 -0700
 Subject: [PATCH] hwmon: (smsc47m1) Use request_muxed_region for Super-IO
@@ -21,9 +21,10 @@ Reported-by: John Garry <john.garry@huawei.com>
 Cc: John Garry <john.garry@huawei.com>
 Acked-by: John Garry <john.garry@huawei.com>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hwmon/smsc47m1.c b/drivers/hwmon/smsc47m1.c
-index 5d0c6eaae6f2..5f92eab24c62 100644
+index c7b6a425e2c0..5eeac9853d0a 100644
 --- a/drivers/hwmon/smsc47m1.c
 +++ b/drivers/hwmon/smsc47m1.c
 @@ -73,16 +73,21 @@ superio_inb(int reg)
@@ -49,7 +50,7 @@ index 5d0c6eaae6f2..5f92eab24c62 100644
  }
  
  #define SUPERIO_REG_ACT		0x30
-@@ -535,8 +540,12 @@ static int __init smsc47m1_find(struct smsc47m1_sio_data *sio_data)
+@@ -531,8 +536,12 @@ static int __init smsc47m1_find(struct smsc47m1_sio_data *sio_data)
  {
  	u8 val;
  	unsigned short addr;
@@ -63,7 +64,7 @@ index 5d0c6eaae6f2..5f92eab24c62 100644
  	val = force_id ? force_id : superio_inb(SUPERIO_REG_DEVID);
  
  	/*
-@@ -612,13 +621,14 @@ static int __init smsc47m1_find(struct smsc47m1_sio_data *sio_data)
+@@ -608,13 +617,14 @@ static int __init smsc47m1_find(struct smsc47m1_sio_data *sio_data)
  static void smsc47m1_restore(const struct smsc47m1_sio_data *sio_data)
  {
  	if ((sio_data->activate & 0x01) == 0) {

@@ -1,4 +1,4 @@
-From 76497732932f15e7323dc805e8ea8dc11bb587cf Mon Sep 17 00:00:00 2001
+From a1cf771ca41e3fff77211313d4e02d5b228e263c Mon Sep 17 00:00:00 2001
 From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
 Date: Fri, 29 Mar 2019 10:27:26 -0500
 Subject: [PATCH] cxgb3/l2t: Fix undefined behaviour
@@ -25,6 +25,7 @@ to cultivate a high-quality code.
 Fixes: e48f129c2f20 ("[SCSI] cxgb3i: convert cdev->l2opt to use rcu to prevent NULL dereference")
 Signed-off-by: Gustavo A. R. Silva <gustavo@embeddedor.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/chelsio/cxgb3/l2t.h b/drivers/net/ethernet/chelsio/cxgb3/l2t.h
 index c2fd323c4078..ea75f275023f 100644

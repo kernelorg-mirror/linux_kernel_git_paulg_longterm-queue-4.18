@@ -1,4 +1,4 @@
-From 1225d33c810f2420d849fbd0e3f6378cd63c55a1 Mon Sep 17 00:00:00 2001
+From 46711e80317ab26aef80cdb7d7f19861cfbf3379 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Noralf=20Tr=C3=B8nnes?= <noralf@tronnes.org>
 Date: Fri, 22 Feb 2019 13:43:29 +0100
 Subject: [PATCH] tinydrm/mipi-dbi: Use dma-safe buffers for all SPI transfers
@@ -45,6 +45,7 @@ Signed-off-by: Noralf Trønnes <noralf@tronnes.org>
 Tested-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Acked-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190222124329.23046-1-noralf@tronnes.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/tinydrm/ili9225.c b/drivers/gpu/drm/tinydrm/ili9225.c
 index 841c69aba059..0b7d5a16f3ae 100644

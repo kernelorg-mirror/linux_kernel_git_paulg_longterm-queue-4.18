@@ -1,4 +1,4 @@
-From a5112277872a56017b777770e2fd4324d4a6c866 Mon Sep 17 00:00:00 2001
+From d972a3a9ebf1a08d6faf554dbde675ee58896839 Mon Sep 17 00:00:00 2001
 From: Nicholas Mc Guire <hofrat@osadl.org>
 Date: Fri, 19 Apr 2019 01:31:08 +0200
 Subject: [PATCH] staging: vc04_services: handle kzalloc failure
@@ -16,12 +16,13 @@ Signed-off-by: Nicholas Mc Guire <hofrat@osadl.org>
 Reported-by: kbuild test robot <lkp@intel.com>
 Acked-By: Stefan Wahren <stefan.wahren@i2se.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/vc04_services/interface/vchiq_arm/vchiq_2835_arm.c b/drivers/staging/vc04_services/interface/vchiq_arm/vchiq_2835_arm.c
-index 31eb7d5889f1..a9a22917ecdb 100644
+index e76720903064..c7c8ef67b67f 100644
 --- a/drivers/staging/vc04_services/interface/vchiq_arm/vchiq_2835_arm.c
 +++ b/drivers/staging/vc04_services/interface/vchiq_arm/vchiq_2835_arm.c
-@@ -179,6 +179,9 @@ vchiq_platform_init_state(struct vchiq_state *state)
+@@ -208,6 +208,9 @@ vchiq_platform_init_state(VCHIQ_STATE_T *state)
  	struct vchiq_2835_state *platform_state;
  
  	state->platform_state = kzalloc(sizeof(*platform_state), GFP_KERNEL);
@@ -32,10 +33,10 @@ index 31eb7d5889f1..a9a22917ecdb 100644
  
  	platform_state->inited = 1;
 diff --git a/drivers/staging/vc04_services/interface/vchiq_arm/vchiq_core.c b/drivers/staging/vc04_services/interface/vchiq_arm/vchiq_core.c
-index 6057a90436fc..0c387b6473a5 100644
+index 7642ced31436..63ce567eb6b7 100644
 --- a/drivers/staging/vc04_services/interface/vchiq_arm/vchiq_core.c
 +++ b/drivers/staging/vc04_services/interface/vchiq_arm/vchiq_core.c
-@@ -2209,6 +2209,8 @@ vchiq_init_state(struct vchiq_state *state, struct vchiq_slot_zero *slot_zero)
+@@ -2537,6 +2537,8 @@ vchiq_init_state(VCHIQ_STATE_T *state, VCHIQ_SLOT_ZERO_T *slot_zero,
  	local->debug[DEBUG_ENTRIES] = DEBUG_MAX;
  
  	status = vchiq_platform_init_state(state);

@@ -1,4 +1,4 @@
-From 03aa4f191a36f33fce015387f84efa0eee94408e Mon Sep 17 00:00:00 2001
+From bccc1ca88e4e03cda45d3d67ff83c53239acf167 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Tue, 19 Feb 2019 12:01:56 -0500
 Subject: [PATCH] media: saa7146: avoid high stack usage with clang
@@ -29,6 +29,7 @@ Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 Signed-off-by: Hans Verkuil <hverkuil-cisco@xs4all.nl>
 [hverkuil-cisco@xs4all.nl: fix checkpatch warnings]
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/pci/saa7146/hexium_gemini.c b/drivers/media/pci/saa7146/hexium_gemini.c
 index 5817d9cde4d0..6d8e4afe9673 100644

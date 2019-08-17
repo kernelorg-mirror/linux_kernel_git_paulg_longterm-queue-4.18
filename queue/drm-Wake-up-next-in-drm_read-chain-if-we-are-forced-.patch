@@ -1,4 +1,4 @@
-From 60b801999c48b6c1dd04e653a38e2e613664264e Mon Sep 17 00:00:00 2001
+From 46cbafce163548ca1c04a958674f99c2ebc16521 Mon Sep 17 00:00:00 2001
 From: Chris Wilson <chris@chris-wilson.co.uk>
 Date: Fri, 4 Aug 2017 09:23:28 +0100
 Subject: [PATCH] drm: Wake up next in drm_read() chain if we are forced to
@@ -21,12 +21,13 @@ Signed-off-by: Chris Wilson <chris@chris-wilson.co.uk>
 Cc: Daniel Vetter <daniel.vetter@ffwll.ch>
 Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20170804082328.17173-1-chris@chris-wilson.co.uk
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_file.c b/drivers/gpu/drm/drm_file.c
-index ee4df8f8a62d..f782d3103d29 100644
+index ef753fb1c791..60b9b8057d35 100644
 --- a/drivers/gpu/drm/drm_file.c
 +++ b/drivers/gpu/drm/drm_file.c
-@@ -567,6 +567,7 @@ put_back_event:
+@@ -523,6 +523,7 @@ ssize_t drm_read(struct file *filp, char __user *buffer,
  				file_priv->event_space -= length;
  				list_add(&e->link, &file_priv->event_list);
  				spin_unlock_irq(&dev->event_lock);

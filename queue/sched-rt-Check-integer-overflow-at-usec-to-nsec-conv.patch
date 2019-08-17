@@ -1,4 +1,4 @@
-From 1a010e29cfa00fee2888fd2fd4983f848cbafb58 Mon Sep 17 00:00:00 2001
+From 17046f839e8db94d81001b7ac75eb78c09f4ae11 Mon Sep 17 00:00:00 2001
 From: Konstantin Khlebnikov <khlebnikov@yandex-team.ru>
 Date: Wed, 27 Feb 2019 11:10:17 +0300
 Subject: [PATCH] sched/rt: Check integer overflow at usec to nsec conversion
@@ -24,12 +24,13 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: http://lkml.kernel.org/r/155125501739.293431.5252197504404771496.stgit@buzz
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
-index 90fa23d36565..1e6b909dca36 100644
+index eaaec8364f96..a8e1a778bf6e 100644
 --- a/kernel/sched/rt.c
 +++ b/kernel/sched/rt.c
-@@ -2555,6 +2555,8 @@ int sched_group_set_rt_runtime(struct task_group *tg, long rt_runtime_us)
+@@ -2548,6 +2548,8 @@ int sched_group_set_rt_runtime(struct task_group *tg, long rt_runtime_us)
  	rt_runtime = (u64)rt_runtime_us * NSEC_PER_USEC;
  	if (rt_runtime_us < 0)
  		rt_runtime = RUNTIME_INF;
@@ -38,7 +39,7 @@ index 90fa23d36565..1e6b909dca36 100644
  
  	return tg_set_rt_bandwidth(tg, rt_period, rt_runtime);
  }
-@@ -2575,6 +2577,9 @@ int sched_group_set_rt_period(struct task_group *tg, u64 rt_period_us)
+@@ -2568,6 +2570,9 @@ int sched_group_set_rt_period(struct task_group *tg, u64 rt_period_us)
  {
  	u64 rt_runtime, rt_period;
  

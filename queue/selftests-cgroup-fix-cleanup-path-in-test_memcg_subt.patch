@@ -1,4 +1,4 @@
-From e14d314c7a489f060d6d691866fef5f131281718 Mon Sep 17 00:00:00 2001
+From 0ee94cb5b5fc07dccc7ac9db16794d418c063568 Mon Sep 17 00:00:00 2001
 From: Roman Gushchin <guro@fb.com>
 Date: Mon, 8 Apr 2019 15:12:30 -0700
 Subject: [PATCH] selftests: cgroup: fix cleanup path in
@@ -22,12 +22,13 @@ Cc: Dan Carpenter <dan.carpenter@oracle.com>
 Cc: Shuah Khan (Samsung OSG) <shuah@kernel.org>
 Cc: Mike Rapoport <rppt@linux.vnet.ibm.com>
 Signed-off-by: Shuah Khan <shuah@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/cgroup/test_memcontrol.c b/tools/testing/selftests/cgroup/test_memcontrol.c
-index 28d321ba311b..6f339882a6ca 100644
+index cf0bddc9d271..ae8f04f84b03 100644
 --- a/tools/testing/selftests/cgroup/test_memcontrol.c
 +++ b/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -26,7 +26,7 @@
+@@ -25,7 +25,7 @@
   */
  static int test_memcg_subtree_control(const char *root)
  {
@@ -36,7 +37,7 @@ index 28d321ba311b..6f339882a6ca 100644
  	int ret = KSFT_FAIL;
  	char buf[PAGE_SIZE];
  
-@@ -34,50 +34,54 @@ static int test_memcg_subtree_control(const char *root)
+@@ -33,50 +33,54 @@ static int test_memcg_subtree_control(const char *root)
  	parent = cg_name(root, "memcg_test_0");
  	child = cg_name(root, "memcg_test_0/memcg_test_1");
  	if (!parent || !child)

@@ -1,4 +1,4 @@
-From 608f729c31d4caf52216ea00d20092a80959256d Mon Sep 17 00:00:00 2001
+From cc35553386e5b14e0f42eb892c094727f4aabd7f Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Fri, 22 Mar 2019 15:25:03 +0100
 Subject: [PATCH] scsi: qla4xxx: avoid freeing unallocated dma memory
@@ -29,12 +29,13 @@ Fixes: 2a991c215978 ("[SCSI] qla4xxx: Boot from SAN support for open-iscsi")
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Reviewed-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qla4xxx/ql4_os.c b/drivers/scsi/qla4xxx/ql4_os.c
-index 16a18d5d856f..daa884fa43f4 100644
+index 5dd3e4e01b10..25c8ce54a976 100644
 --- a/drivers/scsi/qla4xxx/ql4_os.c
 +++ b/drivers/scsi/qla4xxx/ql4_os.c
-@@ -5928,7 +5928,7 @@ static int get_fw_boot_info(struct scsi_qla_host *ha, uint16_t ddb_index[])
+@@ -5935,7 +5935,7 @@ static int get_fw_boot_info(struct scsi_qla_host *ha, uint16_t ddb_index[])
  		val = rd_nvram_byte(ha, sec_addr);
  		if (val & BIT_7)
  			ddb_index[1] = (val & 0x7f);

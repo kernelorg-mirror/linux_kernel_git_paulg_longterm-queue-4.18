@@ -1,4 +1,4 @@
-From b9952f93cd2cf5fca82b06a8179c0f5f7b769e83 Mon Sep 17 00:00:00 2001
+From 527773d7d00756aacece2e687c3324a7688c42d7 Mon Sep 17 00:00:00 2001
 From: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Date: Fri, 8 Feb 2019 13:21:05 -0500
 Subject: [PATCH] drm/amd/display: Set stream->mode_changed when connectors
@@ -33,12 +33,13 @@ Signed-off-by: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Reviewed-by: Sun peng Li <Sunpeng.Li@amd.com>
 Acked-by: Bhawanpreet Lakha <Bhawanpreet.Lakha@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index f9b57d32636b..b7cc14683065 100644
+index 5f7f7fae3cbc..6eac2441e67b 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -4922,8 +4922,7 @@ cleanup:
+@@ -4228,8 +4228,7 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
  static void amdgpu_dm_crtc_copy_transient_flags(struct drm_crtc_state *crtc_state,
  						struct dc_stream_state *stream_state)
  {

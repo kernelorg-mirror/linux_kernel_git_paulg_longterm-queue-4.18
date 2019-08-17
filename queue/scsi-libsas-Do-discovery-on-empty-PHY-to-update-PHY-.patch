@@ -1,4 +1,4 @@
-From d8649fc1c5e40e691d589ed825998c36a947491c Mon Sep 17 00:00:00 2001
+From aeeca537babc12f0a71bfb09064cbd725add8db2 Mon Sep 17 00:00:00 2001
 From: John Garry <john.garry@huawei.com>
 Date: Fri, 12 Apr 2019 16:57:56 +0800
 Subject: [PATCH] scsi: libsas: Do discovery on empty PHY to update PHY info
@@ -29,12 +29,13 @@ We must do this after unregistering the device associated with the PHY
 
 Signed-off-by: John Garry <john.garry@huawei.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/libsas/sas_expander.c b/drivers/scsi/libsas/sas_expander.c
-index 6f569a65d791..ad96bc843acc 100644
+index e9ecc667e3fb..231eb79efa32 100644
 --- a/drivers/scsi/libsas/sas_expander.c
 +++ b/drivers/scsi/libsas/sas_expander.c
-@@ -2068,6 +2068,11 @@ static int sas_rediscover_dev(struct domain_device *dev, int phy_id,
+@@ -2040,6 +2040,11 @@ static int sas_rediscover_dev(struct domain_device *dev, int phy_id, bool last)
  	if ((SAS_ADDR(sas_addr) == 0) || (res == -ECOMM)) {
  		phy->phy_state = PHY_EMPTY;
  		sas_unregister_devs_sas_addr(dev, phy_id, last);

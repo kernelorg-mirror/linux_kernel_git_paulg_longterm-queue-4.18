@@ -1,4 +1,4 @@
-From 98bbbb76f2edcfb8fb2b8f4b3ccc7b6e99d64bd8 Mon Sep 17 00:00:00 2001
+From 6b77f078ab4daaa2d75de359eb93c26b13e0b2a6 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Mon, 25 Mar 2019 15:23:11 +0100
 Subject: [PATCH] selinux: avoid uninitialized variable warning
@@ -30,6 +30,7 @@ so this cannot happen.
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 [PM: removed old patchwork link, fixed checkpatch.pl style errors]
 Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/selinux/netlabel.c b/security/selinux/netlabel.c
 index 186e727b737b..6fd9954e1c08 100644

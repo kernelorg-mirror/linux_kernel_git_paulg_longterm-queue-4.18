@@ -1,4 +1,4 @@
-From 1f87b0cd32b3456d7efdfb017fcf74d0bfe3ec29 Mon Sep 17 00:00:00 2001
+From aded3ef3634b50d6355b546f5cfb3c535cef3275 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Fri, 22 Mar 2019 08:41:40 +0100
 Subject: [PATCH] HID: logitech-hidpp: change low battery level threshold from
@@ -25,12 +25,13 @@ This commit fixes this by changing the low threshold to anything under
 
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.cz>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
-index cd4b0befc0e8..e5897c292e8c 100644
+index edf224ad1336..e642cfaf303b 100644
 --- a/drivers/hid/hid-logitech-hidpp.c
 +++ b/drivers/hid/hid-logitech-hidpp.c
-@@ -1004,7 +1004,11 @@ static int hidpp_map_battery_level(int capacity)
+@@ -910,7 +910,11 @@ static int hidpp_map_battery_level(int capacity)
  {
  	if (capacity < 11)
  		return POWER_SUPPLY_CAPACITY_LEVEL_CRITICAL;

@@ -1,4 +1,4 @@
-From 36a2ba07757df790b4a874efb1a105b9330a9ae7 Mon Sep 17 00:00:00 2001
+From 8c15a54d9454bef662c3c7604cb0623152160442 Mon Sep 17 00:00:00 2001
 From: Kefeng Wang <wangkefeng.wang@huawei.com>
 Date: Mon, 8 Apr 2019 23:21:12 +0800
 Subject: [PATCH] ACPI/IORT: Reject platform device creation on NUMA node
@@ -61,12 +61,13 @@ Acked-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 Signed-off-by: Kefeng Wang <wangkefeng.wang@huawei.com>
 Link: https://lore.kernel.org/linux-arm-kernel/20190315021940.86905-1-wangkefeng.wang@huawei.com/
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/arm64/iort.c b/drivers/acpi/arm64/iort.c
-index e48894e002ba..a46c2c162c03 100644
+index 08180c3ee6ad..6b385469e512 100644
 --- a/drivers/acpi/arm64/iort.c
 +++ b/drivers/acpi/arm64/iort.c
-@@ -1232,18 +1232,24 @@ static bool __init arm_smmu_v3_is_coherent(struct acpi_iort_node *node)
+@@ -1208,18 +1208,24 @@ static bool __init arm_smmu_v3_is_coherent(struct acpi_iort_node *node)
  /*
   * set numa proximity domain for smmuv3 device
   */
@@ -93,7 +94,7 @@ index e48894e002ba..a46c2c162c03 100644
  }
  #else
  #define arm_smmu_v3_set_proximity NULL
-@@ -1318,7 +1324,7 @@ struct iort_dev_config {
+@@ -1294,7 +1300,7 @@ struct iort_dev_config {
  	int (*dev_count_resources)(struct acpi_iort_node *node);
  	void (*dev_init_resources)(struct resource *res,
  				     struct acpi_iort_node *node);
@@ -102,7 +103,7 @@ index e48894e002ba..a46c2c162c03 100644
  				    struct acpi_iort_node *node);
  };
  
-@@ -1369,8 +1375,11 @@ static int __init iort_add_platform_device(struct acpi_iort_node *node,
+@@ -1345,8 +1351,11 @@ static int __init iort_add_platform_device(struct acpi_iort_node *node,
  	if (!pdev)
  		return -ENOMEM;
  
