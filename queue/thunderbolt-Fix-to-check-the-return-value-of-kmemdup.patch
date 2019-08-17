@@ -11,6 +11,7 @@ logs the error and cleans up the allocated memory for switch.
 Signed-off-by: Aditya Pakki <pakki001@umn.edu>
 Reviewed-by: Mukesh Ojha <mojha@codeaurora.org>
 Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+[PG: "goto out"  ---> "return" for older 4.18.x code base.]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thunderbolt/icm.c b/drivers/thunderbolt/icm.c
@@ -24,7 +25,7 @@ index 5bad9fdec5f8..4a393edd3049 100644
 +	if (!sw->uuid) {
 +		tb_sw_warn(sw, "cannot allocate memory for switch\n");
 +		tb_switch_put(sw);
-+		goto out;
++		return;
 +	}
  	sw->connection_id = connection_id;
  	sw->connection_key = connection_key;
