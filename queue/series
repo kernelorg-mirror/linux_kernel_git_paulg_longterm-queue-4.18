@@ -61,6 +61,7 @@ s390-cio-fix-cio_irb-declaration.patch
 selftests-cgroup-fix-cleanup-path-in-test_memcg_subt.patch
 cpufreq-ppc_cbe-fix-possible-object-reference-leak.patch
 cpufreq-pasemi-fix-possible-object-reference-leak.patch
+cpufreq-pasemi-fix-use-after-free-in-pas_cpufreq_cpu.patch
 cpufreq-pmac32-fix-possible-object-reference-leak.patch
 cpufreq-kirkwood-fix-possible-object-reference-leak.patch
 block-sed-opal-fix-IOC_OPAL_ENABLE_DISABLE_MBR.patch
