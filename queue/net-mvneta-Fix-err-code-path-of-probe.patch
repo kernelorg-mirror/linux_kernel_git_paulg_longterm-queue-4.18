@@ -1,4 +1,4 @@
-From d484e06e25ebb937d841dac02ac1fe76ec7d4ddd Mon Sep 17 00:00:00 2001
+From bf8d1cad1ba13f0f38bf0f9875c3ac02d2664d11 Mon Sep 17 00:00:00 2001
 From: Jisheng Zhang <Jisheng.Zhang@synaptics.com>
 Date: Mon, 27 May 2019 11:04:17 +0000
 Subject: [PATCH] net: mvneta: Fix err code path of probe
@@ -16,10 +16,10 @@ Signed-off-by: Jisheng Zhang <Jisheng.Zhang@synaptics.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/ethernet/marvell/mvneta.c b/drivers/net/ethernet/marvell/mvneta.c
-index e758650b2c26..269bd73be1a0 100644
+index aa3a765a494b..4538618ed6c0 100644
 --- a/drivers/net/ethernet/marvell/mvneta.c
 +++ b/drivers/net/ethernet/marvell/mvneta.c
-@@ -4674,7 +4674,7 @@ static int mvneta_probe(struct platform_device *pdev)
+@@ -4520,7 +4520,7 @@ static int mvneta_probe(struct platform_device *pdev)
  	err = register_netdev(dev);
  	if (err < 0) {
  		dev_err(&pdev->dev, "failed to register\n");
@@ -28,7 +28,7 @@ index e758650b2c26..269bd73be1a0 100644
  	}
  
  	netdev_info(dev, "Using %s mac address %pM\n", mac_from,
-@@ -4685,14 +4685,12 @@ static int mvneta_probe(struct platform_device *pdev)
+@@ -4531,13 +4531,11 @@ static int mvneta_probe(struct platform_device *pdev)
  	return 0;
  
  err_netdev:
@@ -37,12 +37,11 @@ index e758650b2c26..269bd73be1a0 100644
  		mvneta_bm_pool_destroy(pp->bm_priv, pp->pool_long, 1 << pp->id);
  		mvneta_bm_pool_destroy(pp->bm_priv, pp->pool_short,
  				       1 << pp->id);
- 		mvneta_bm_put(pp->bm_priv);
  	}
 -err_free_stats:
  	free_percpu(pp->stats);
  err_free_ports:
  	free_percpu(pp->ports);
 -- 
-2.9.5
+2.7.4
 
