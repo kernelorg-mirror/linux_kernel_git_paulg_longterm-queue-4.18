@@ -1,5 +1,4 @@
 bonding-802.3ad-fix-slave-link-initialization-transi.patch
-jump_label-move-asm-goto-support-test-to-Kconfig.patch
 cxgb4-offload-VLAN-flows-regardless-of-VLAN-ethtype.patch
 inet-switch-IP-ID-generator-to-siphash.patch
 ipv4-igmp-fix-another-memory-leak-in-igmpv3_del_delr.patch
