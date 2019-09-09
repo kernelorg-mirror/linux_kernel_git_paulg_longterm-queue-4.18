@@ -12,14 +12,12 @@ net-gro-fix-use-after-free-read-in-napi_gro_frags.patch
 net-mvneta-Fix-err-code-path-of-probe.patch
 net-mvpp2-fix-bad-MVPP2_TXQ_SCHED_TOKEN_CNTR_REG-que.patch
 net-phy-marvell10g-report-if-the-PHY-fails-to-boot-f.patch
-net-sched-don-t-use-tc_action-order-during-action-du.patch
 net-stmmac-fix-reset-gpio-free-missing.patch
 usbnet-fix-kernel-crash-after-disconnect.patch
 net-mlx5-Avoid-double-free-in-fs-init-error-unwindin.patch
 net-mlx5-Allocate-root-ns-memory-using-kzalloc-to-ma.patch
 net-mlx5e-Disable-rxhash-when-CQE-compress-is-enable.patch
 bnxt_en-Fix-aggregation-buffer-leak-under-OOM-condit.patch
-net-tls-fix-state-removal-with-feature-flags-off.patch
 net-tls-don-t-ignore-netdev-notifications-if-no-TLS-.patch
 crypto-vmx-ghash-do-nosimd-fallback-manually.patch
 include-linux-compiler-.h-define-asm_volatile_goto.patch
@@ -107,7 +105,6 @@ net-mlx4_en-ethtool-Remove-unsupported-SFP-EEPROM-hi.patch
 net-mvpp2-Use-strscpy-to-handle-stat-strings.patch
 net-rds-fix-memory-leak-in-rds_ib_flush_mr_pool.patch
 net-sfp-read-eeprom-in-maximum-16-byte-increments.patch
-net-tls-replace-the-sleeping-lock-around-RX-resync-w.patch
 packet-unconditionally-free-po-rollover.patch
 pktgen-do-not-sleep-with-the-thread-lock-held.patch
 Revert-fib_rules-return-0-directly-if-an-exactly-sam.patch
