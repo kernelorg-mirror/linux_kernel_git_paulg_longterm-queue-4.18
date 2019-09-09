@@ -20,7 +20,6 @@ net-mlx5e-Disable-rxhash-when-CQE-compress-is-enable.patch
 bnxt_en-Fix-aggregation-buffer-leak-under-OOM-condit.patch
 net-tls-don-t-ignore-netdev-notifications-if-no-TLS-.patch
 crypto-vmx-ghash-do-nosimd-fallback-manually.patch
-compiler.h-give-up-__compiletime_assert_fallback.patch
 jump_label-move-asm-goto-support-test-to-Kconfig.patch
 xen-pciback-Don-t-disable-PCI_COMMAND-on-PCI-device-.patch
 Revert-tipc-fix-modprobe-tipc-failed-after-switch-or.patch
