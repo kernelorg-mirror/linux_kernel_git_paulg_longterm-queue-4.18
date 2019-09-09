@@ -1,4 +1,4 @@
-From 3d3ced2ec5d71b99d72ae6910fbdf890bc2eccf0 Mon Sep 17 00:00:00 2001
+From 2779455dcf7258e00237af85cfd04cf31ade3eb3 Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Tue, 28 May 2019 10:34:42 +0100
 Subject: [PATCH] net: phy: marvell10g: report if the PHY fails to boot
@@ -17,11 +17,11 @@ Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/drivers/net/phy/marvell10g.c b/drivers/net/phy/marvell10g.c
-index 238a20e13d6a..3b99882692e3 100644
+index f77a2d9e7f9d..456a1f882b09 100644
 --- a/drivers/net/phy/marvell10g.c
 +++ b/drivers/net/phy/marvell10g.c
-@@ -31,6 +31,9 @@
- #define MV_PHY_ALASKA_NBT_QUIRK_REV	(MARVELL_PHY_ID_88X3310 | 0xa)
+@@ -27,6 +27,9 @@
+ #include <linux/phy.h>
  
  enum {
 +	MV_PMA_BOOT		= 0xc050,
@@ -30,7 +30,7 @@ index 238a20e13d6a..3b99882692e3 100644
  	MV_PCS_BASE_T		= 0x0000,
  	MV_PCS_BASE_R		= 0x1000,
  	MV_PCS_1000BASEX	= 0x2000,
-@@ -213,6 +216,16 @@ static int mv3310_probe(struct phy_device *phydev)
+@@ -226,6 +229,16 @@ static int mv3310_probe(struct phy_device *phydev)
  	    (phydev->c45_ids.devices_in_package & mmd_mask) != mmd_mask)
  		return -ENODEV;
  
@@ -48,5 +48,5 @@ index 238a20e13d6a..3b99882692e3 100644
  	if (!priv)
  		return -ENOMEM;
 -- 
-2.9.5
+2.7.4
 
