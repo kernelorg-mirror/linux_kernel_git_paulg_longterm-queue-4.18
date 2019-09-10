@@ -1,4 +1,4 @@
-From ef9740204051d0e00f5402fe96cf3a43ddd2bbbf Mon Sep 17 00:00:00 2001
+From 88843cc57cfa857d407061a8a2eeb42972ca4a99 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@kaod.org>
 Date: Tue, 28 May 2019 14:17:15 +0200
 Subject: [PATCH] KVM: PPC: Book3S HV: XIVE: Do not clear IRQ data of
@@ -70,18 +70,18 @@ Signed-off-by: Greg Kurz <groug@kaod.org>
 Signed-off-by: Paul Mackerras <paulus@ozlabs.org>
 
 diff --git a/arch/powerpc/kvm/book3s_xive.c b/arch/powerpc/kvm/book3s_xive.c
-index 12c8a36dd980..922fd62bcd2a 100644
+index f9818d7d3381..ab9ad332477b 100644
 --- a/arch/powerpc/kvm/book3s_xive.c
 +++ b/arch/powerpc/kvm/book3s_xive.c
-@@ -1828,7 +1828,6 @@ static void kvmppc_xive_cleanup_irq(u32 hw_num, struct xive_irq_data *xd)
+@@ -1718,7 +1718,6 @@ static void kvmppc_xive_cleanup_irq(u32 hw_num, struct xive_irq_data *xd)
  {
  	xive_vm_esb_load(xd, XIVE_ESB_SET_PQ_01);
  	xive_native_configure_irq(hw_num, 0, MASKED, 0);
 -	xive_cleanup_irq_data(xd);
  }
  
- void kvmppc_xive_free_sources(struct kvmppc_xive_src_block *sb)
-@@ -1842,9 +1841,10 @@ void kvmppc_xive_free_sources(struct kvmppc_xive_src_block *sb)
+ static void kvmppc_xive_free_sources(struct kvmppc_xive_src_block *sb)
+@@ -1732,9 +1731,10 @@ static void kvmppc_xive_free_sources(struct kvmppc_xive_src_block *sb)
  			continue;
  
  		kvmppc_xive_cleanup_irq(state->ipi_number, &state->ipi_data);
@@ -94,5 +94,5 @@ index 12c8a36dd980..922fd62bcd2a 100644
  			kvmppc_xive_cleanup_irq(state->pt_number, state->pt_data);
  
 -- 
-2.9.5
+2.7.4
 
