@@ -62,9 +62,6 @@ tty-max310x-Fix-external-crystal-register-setup.patch
 memcg-make-it-work-on-sparse-non-0-node-systems.patch
 kernel-signal.c-trace_signal_deliver-when-signal_gro.patch
 arm64-Fix-the-arm64_personality-syscall-wrapper-redi.patch
-docs-Fix-conf.py-for-Sphinx-2.0.patch
-doc-Cope-with-the-deprecation-of-AutoReporter.patch
-doc-Cope-with-Sphinx-logging-deprecations.patch
 ima-show-rules-with-IMA_INMASK-correctly.patch
 evm-check-hash-algorithm-passed-to-init_desc.patch
 vt-fbcon-deinitialize-resources-in-visual_init-after.patch
