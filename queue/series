@@ -63,7 +63,6 @@ memcg-make-it-work-on-sparse-non-0-node-systems.patch
 kernel-signal.c-trace_signal_deliver-when-signal_gro.patch
 arm64-Fix-the-arm64_personality-syscall-wrapper-redi.patch
 ima-show-rules-with-IMA_INMASK-correctly.patch
-evm-check-hash-algorithm-passed-to-init_desc.patch
 vt-fbcon-deinitialize-resources-in-visual_init-after.patch
 serial-sh-sci-disable-DMA-for-uart_console.patch
 staging-vc04_services-prevent-integer-overflow-in-cr.patch
