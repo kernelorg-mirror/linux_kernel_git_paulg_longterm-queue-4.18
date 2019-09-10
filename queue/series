@@ -17,7 +17,6 @@ usbnet-fix-kernel-crash-after-disconnect.patch
 net-mlx5-Avoid-double-free-in-fs-init-error-unwindin.patch
 net-mlx5-Allocate-root-ns-memory-using-kzalloc-to-ma.patch
 net-mlx5e-Disable-rxhash-when-CQE-compress-is-enable.patch
-bnxt_en-Fix-aggregation-buffer-leak-under-OOM-condit.patch
 net-tls-don-t-ignore-netdev-notifications-if-no-TLS-.patch
 crypto-vmx-ghash-do-nosimd-fallback-manually.patch
 xen-pciback-Don-t-disable-PCI_COMMAND-on-PCI-device-.patch
