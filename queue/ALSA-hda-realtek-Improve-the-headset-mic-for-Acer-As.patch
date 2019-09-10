@@ -1,4 +1,4 @@
-From 9cb40eb184c4220d244a532bd940c6345ad9dbd9 Mon Sep 17 00:00:00 2001
+From 92bfbd43e487797ca19c81b6e76f2a6cbd3600c6 Mon Sep 17 00:00:00 2001
 From: Hui Wang <hui.wang@canonical.com>
 Date: Wed, 29 May 2019 12:41:38 +0800
 Subject: [PATCH] ALSA: hda/realtek - Improve the headset mic for Acer Aspire
@@ -27,10 +27,10 @@ Signed-off-by: Hui Wang <hui.wang@canonical.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 
 diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index f1bac03e954b..18cb48054e54 100644
+index dffb7bcea71f..65ace9b1db16 100644
 --- a/sound/pci/hda/patch_realtek.c
 +++ b/sound/pci/hda/patch_realtek.c
-@@ -6223,13 +6223,15 @@ static const struct hda_fixup alc269_fixups[] = {
+@@ -6052,13 +6052,15 @@ static const struct hda_fixup alc269_fixups[] = {
  		.chain_id = ALC269_FIXUP_THINKPAD_ACPI,
  	},
  	[ALC255_FIXUP_ACER_MIC_NO_PRESENCE] = {
@@ -51,9 +51,9 @@ index f1bac03e954b..18cb48054e54 100644
  	},
  	[ALC255_FIXUP_ASUS_MIC_NO_PRESENCE] = {
  		.type = HDA_FIXUP_PINS,
-@@ -7274,6 +7276,10 @@ static const struct snd_hda_pin_quirk alc269_pin_fixup_tbl[] = {
- 		{0x19, 0x0181303F},
- 		{0x21, 0x0221102f}),
+@@ -6864,6 +6866,10 @@ static const struct hda_model_fixup alc269_fixup_models[] = {
+ 
+ static const struct snd_hda_pin_quirk alc269_pin_fixup_tbl[] = {
  	SND_HDA_PIN_QUIRK(0x10ec0255, 0x1025, "Acer", ALC255_FIXUP_ACER_MIC_NO_PRESENCE,
 +		{0x12, 0x90a60140},
 +		{0x14, 0x90170120},
@@ -63,5 +63,5 @@ index f1bac03e954b..18cb48054e54 100644
  		{0x14, 0x90171120},
  		{0x21, 0x02211030}),
 -- 
-2.9.5
+2.7.4
 

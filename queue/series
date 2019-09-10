@@ -54,7 +54,6 @@ KVM-PPC-Book3S-HV-XIVE-Do-not-clear-IRQ-data-of-pass.patch
 powerpc-perf-Fix-MMCRA-corruption-by-bhrb_filter.patch
 ALSA-line6-Assure-canceling-delayed-work-at-disconne.patch
 ALSA-hda-realtek-Set-default-power-save-node-to-0.patch
-ALSA-hda-realtek-Improve-the-headset-mic-for-Acer-As.patch
 KVM-s390-Do-not-report-unusabled-IDs-via-KVM_CAP_MAX.patch
 drm-nouveau-i2c-Disable-i2c-bus-access-after-fini.patch
 i2c-mlxcpld-Fix-wrong-initialization-order-in-probe.patch
