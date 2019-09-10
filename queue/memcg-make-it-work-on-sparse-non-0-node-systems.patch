@@ -1,4 +1,4 @@
-From 3e8589963773a5c23e2f1fe4bcad0e9a90b7f471 Mon Sep 17 00:00:00 2001
+From ffe0b05c1ab63867e7401cc6ad41261a2e51e40e Mon Sep 17 00:00:00 2001
 From: Jiri Slaby <jslaby@suse.cz>
 Date: Fri, 31 May 2019 22:30:26 -0700
 Subject: [PATCH] memcg: make it work on sparse non-0-node systems
@@ -54,23 +54,23 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/include/linux/list_lru.h b/include/linux/list_lru.h
-index aa5efd9351eb..d5ceb2839a2d 100644
+index 96def9d15b1b..c1c5c13762a6 100644
 --- a/include/linux/list_lru.h
 +++ b/include/linux/list_lru.h
-@@ -54,6 +54,7 @@ struct list_lru {
- #ifdef CONFIG_MEMCG_KMEM
+@@ -53,6 +53,7 @@ struct list_lru {
+ 	struct list_lru_node	*node;
+ #if defined(CONFIG_MEMCG) && !defined(CONFIG_SLOB)
  	struct list_head	list;
- 	int			shrinker_id;
 +	bool			memcg_aware;
  #endif
  };
  
 diff --git a/mm/list_lru.c b/mm/list_lru.c
-index 0bdf3152735e..e4709fdaa8e6 100644
+index fcfb6c89ed47..cbb603e7cc4c 100644
 --- a/mm/list_lru.c
 +++ b/mm/list_lru.c
-@@ -38,11 +38,7 @@ static int lru_shrinker_id(struct list_lru *lru)
- 
+@@ -42,11 +42,7 @@ static void list_lru_unregister(struct list_lru *lru)
+ #if defined(CONFIG_MEMCG) && !defined(CONFIG_SLOB)
  static inline bool list_lru_memcg_aware(struct list_lru *lru)
  {
 -	/*
@@ -82,7 +82,7 @@ index 0bdf3152735e..e4709fdaa8e6 100644
  }
  
  static inline struct list_lru_one *
-@@ -452,6 +448,8 @@ static int memcg_init_list_lru(struct list_lru *lru, bool memcg_aware)
+@@ -413,6 +409,8 @@ static int memcg_init_list_lru(struct list_lru *lru, bool memcg_aware)
  {
  	int i;
  
@@ -92,5 +92,5 @@ index 0bdf3152735e..e4709fdaa8e6 100644
  		return 0;
  
 -- 
-2.9.5
+2.7.4
 
