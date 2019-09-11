@@ -1,4 +1,4 @@
-From 66be4e66a7f422128748e3c3ef6ee72b20a6197b Mon Sep 17 00:00:00 2001
+From 698f1cd54ac295ab9b0a7536dc8170f0b16ace8c Mon Sep 17 00:00:00 2001
 From: Linus Torvalds <torvalds@linux-foundation.org>
 Date: Mon, 3 Jun 2019 13:26:20 -0700
 Subject: [PATCH] rcu: locking and unlocking need to always be at least
@@ -41,10 +41,10 @@ Cc: Paul E. McKenney <paulmck@linux.vnet.ibm.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
-index 922bb6848813..b25d20822e75 100644
+index 65163aa0bb04..7c6710b8c1eb 100644
 --- a/include/linux/rcupdate.h
 +++ b/include/linux/rcupdate.h
-@@ -56,14 +56,12 @@ void __rcu_read_unlock(void);
+@@ -79,14 +79,12 @@ void synchronize_rcu(void);
  
  static inline void __rcu_read_lock(void)
  {
@@ -60,7 +60,7 @@ index 922bb6848813..b25d20822e75 100644
 +	preempt_enable();
  }
  
- static inline int rcu_preempt_depth(void)
+ static inline void synchronize_rcu(void)
 -- 
-2.9.5
+2.7.4
 
