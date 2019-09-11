@@ -100,7 +100,6 @@ rcu-locking-and-unlocking-need-to-always-be-at-least.patch
 parisc-Use-implicit-space-register-selection-for-loa.patch
 NFSv4.1-Again-fix-a-race-where-CB_NOTIFY_LOCK-fails-.patch
 NFSv4.1-Fix-bug-only-first-CB_NOTIFY_LOCK-is-handled.patch
-fuse-fallocate-fix-return-with-locked-inode.patch
 pstore-Remove-needless-lock-during-console-writes.patch
 pstore-Convert-buf_lock-to-semaphore.patch
 pstore-Set-tfm-to-NULL-on-free_buf_for_compression.patch
