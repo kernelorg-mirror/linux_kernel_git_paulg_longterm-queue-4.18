@@ -1,4 +1,4 @@
-From 204f640da6914844b3270b41b29c84f6e3b74083 Mon Sep 17 00:00:00 2001
+From b8a042cdb27f9768d07a44f3ee0cb428e29d83d5 Mon Sep 17 00:00:00 2001
 From: Daniel Vetter <daniel.vetter@ffwll.ch>
 Date: Thu, 28 Feb 2019 15:49:08 +0100
 Subject: [PATCH] drm/lease: Make sure implicit planes are leased
@@ -22,10 +22,10 @@ Signed-off-by: Daniel Vetter <daniel.vetter@intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190228144910.26488-6-daniel.vetter@ffwll.ch
 
 diff --git a/drivers/gpu/drm/drm_crtc.c b/drivers/gpu/drm/drm_crtc.c
-index 7dabbaf033a1..790ba5941954 100644
+index bd207857a964..f3ae16013844 100644
 --- a/drivers/gpu/drm/drm_crtc.c
 +++ b/drivers/gpu/drm/drm_crtc.c
-@@ -559,6 +559,10 @@ int drm_mode_setcrtc(struct drm_device *dev, void *data,
+@@ -588,6 +588,10 @@ int drm_mode_setcrtc(struct drm_device *dev, void *data,
  
  	plane = crtc->primary;
  
@@ -34,13 +34,13 @@ index 7dabbaf033a1..790ba5941954 100644
 +		return -EACCES;
 +
  	mutex_lock(&crtc->dev->mode_config.mutex);
- 	DRM_MODESET_LOCK_ALL_BEGIN(dev, ctx,
- 				   DRM_MODESET_ACQUIRE_INTERRUPTIBLE, ret);
+ 	drm_modeset_acquire_init(&ctx, DRM_MODESET_ACQUIRE_INTERRUPTIBLE);
+ retry:
 diff --git a/drivers/gpu/drm/drm_plane.c b/drivers/gpu/drm/drm_plane.c
-index 4cfb56893b7f..d6ad60ab0d38 100644
+index 1bffbfd2cfa9..84ab3670b7f2 100644
 --- a/drivers/gpu/drm/drm_plane.c
 +++ b/drivers/gpu/drm/drm_plane.c
-@@ -960,6 +960,11 @@ retry:
+@@ -869,6 +869,11 @@ static int drm_mode_cursor_common(struct drm_device *dev,
  		if (ret)
  			goto out;
  
@@ -52,7 +52,7 @@ index 4cfb56893b7f..d6ad60ab0d38 100644
  		ret = drm_mode_cursor_universal(crtc, req, file_priv, &ctx);
  		goto out;
  	}
-@@ -1062,6 +1067,9 @@ int drm_mode_page_flip_ioctl(struct drm_device *dev,
+@@ -971,6 +976,9 @@ int drm_mode_page_flip_ioctl(struct drm_device *dev,
  
  	plane = crtc->primary;
  
@@ -63,5 +63,5 @@ index 4cfb56893b7f..d6ad60ab0d38 100644
  		u32 current_vblank;
  		int r;
 -- 
-2.9.5
+2.7.4
 
