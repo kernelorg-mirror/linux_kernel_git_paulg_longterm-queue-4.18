@@ -1,4 +1,4 @@
-From 9d6fea5744d6798353f37ac42a8a653a2607ca69 Mon Sep 17 00:00:00 2001
+From 73d47f8cc6c584421fd38b7249aabd35932388ac Mon Sep 17 00:00:00 2001
 From: Alex Deucher <alexander.deucher@amd.com>
 Date: Wed, 8 May 2019 21:45:06 -0500
 Subject: [PATCH] drm/amdgpu/psp: move psp version specific function pointers
@@ -18,10 +18,10 @@ Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Cc: stable@vger.kernel.org
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
-index 905cce1814f3..05897b05766b 100644
+index 5b39d1399630..5be82e4fd1da 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
-@@ -38,18 +38,10 @@ static void psp_set_funcs(struct amdgpu_device *adev);
+@@ -37,18 +37,10 @@ static void psp_set_funcs(struct amdgpu_device *adev);
  static int psp_early_init(void *handle)
  {
  	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
@@ -42,8 +42,8 @@ index 905cce1814f3..05897b05766b 100644
  	case CHIP_VEGA10:
  	case CHIP_VEGA12:
 @@ -67,6 +59,15 @@ static int psp_sw_init(void *handle)
- 
- 	psp->adev = adev;
+ 	if (adev->firmware.load_type != AMDGPU_FW_LOAD_PSP)
+ 		return 0;
  
 +	return 0;
 +}
@@ -58,5 +58,5 @@ index 905cce1814f3..05897b05766b 100644
  	if (ret) {
  		DRM_ERROR("Failed to load psp firmware!\n");
 -- 
-2.9.5
+2.7.4
 
