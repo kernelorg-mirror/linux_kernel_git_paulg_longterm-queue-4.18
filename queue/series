@@ -108,7 +108,6 @@ s390-mm-fix-address-space-detection-in-exception-han.patch
 xen-blkfront-switch-kcalloc-to-kvcalloc-for-large-ar.patch
 MIPS-Bounds-check-virt_addr_valid.patch
 MIPS-pistachio-Build-uImage.gz-by-default.patch
-MIPS-perf-ath79-Fix-perfcount-IRQ-assignment.patch
 genwqe-Prevent-an-integer-overflow-in-the-ioctl.patch
 test_firmware-Use-correct-snprintf-limit.patch
 drm-gma500-cdv-Check-vbt-config-bits-when-detecting-.patch
