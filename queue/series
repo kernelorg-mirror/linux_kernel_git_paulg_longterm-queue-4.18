@@ -96,7 +96,6 @@ pktgen-do-not-sleep-with-the-thread-lock-held.patch
 Revert-fib_rules-return-0-directly-if-an-exactly-sam.patch
 ipv6-use-READ_ONCE-for-inet-hdrincl-as-in-ipv4.patch
 ipv6-fix-EFAULT-on-sendto-with-icmpv6-and-hdrincl.patch
-mtd-spinand-macronix-Fix-ECC-Status-Read.patch
 rcu-locking-and-unlocking-need-to-always-be-at-least.patch
 parisc-Use-implicit-space-register-selection-for-loa.patch
 NFSv4.1-Again-fix-a-race-where-CB_NOTIFY_LOCK-fails-.patch
