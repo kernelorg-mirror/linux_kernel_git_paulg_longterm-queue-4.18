@@ -102,7 +102,6 @@ NFSv4.1-Again-fix-a-race-where-CB_NOTIFY_LOCK-fails-.patch
 NFSv4.1-Fix-bug-only-first-CB_NOTIFY_LOCK-is-handled.patch
 pstore-Set-tfm-to-NULL-on-free_buf_for_compression.patch
 pstore-ram-Run-without-kernel-crash-dump-region.patch
-x86-power-Fix-nosmt-vs-hibernation-triple-fault-duri.patch
 x86-insn-eval-Fix-use-after-free-access-to-LDT-entry.patch
 i2c-xiic-Add-max_read_len-quirk.patch
 s390-mm-fix-address-space-detection-in-exception-han.patch
