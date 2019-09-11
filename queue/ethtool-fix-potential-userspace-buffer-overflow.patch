@@ -1,4 +1,4 @@
-From 0ee4e76937d69128a6a66861ba393ebdc2ffc8a2 Mon Sep 17 00:00:00 2001
+From 9c70b0d20c6cae6c744498c913f65bff5a92ffbb Mon Sep 17 00:00:00 2001
 From: Vivien Didelot <vivien.didelot@gmail.com>
 Date: Mon, 3 Jun 2019 16:57:13 -0400
 Subject: [PATCH] ethtool: fix potential userspace buffer overflow
@@ -27,12 +27,12 @@ Reviewed-by: Michal Kubecek <mkubecek@suse.cz>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 
 diff --git a/net/core/ethtool.c b/net/core/ethtool.c
-index 43e9add58340..1a0196fbb49c 100644
+index eea543a27b62..812256647b69 100644
 --- a/net/core/ethtool.c
 +++ b/net/core/ethtool.c
-@@ -1359,13 +1359,16 @@ static int ethtool_get_regs(struct net_device *dev, char __user *useraddr)
- 	if (!regbuf)
- 		return -ENOMEM;
+@@ -1430,13 +1430,16 @@ static int ethtool_get_regs(struct net_device *dev, char __user *useraddr)
+ 			return -ENOMEM;
+ 	}
  
 +	if (regs.len < reglen)
 +		reglen = regs.len;
@@ -49,5 +49,5 @@ index 43e9add58340..1a0196fbb49c 100644
  	ret = 0;
  
 -- 
-2.9.5
+2.7.4
 
