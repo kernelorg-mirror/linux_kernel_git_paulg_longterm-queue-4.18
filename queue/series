@@ -117,7 +117,6 @@ drm-nouveau-add-kconfig-option-to-turn-off-nouveau-l.patch
 drm-add-non-desktop-quirks-to-Sensics-and-OSVR-heads.patch
 drm-amdgpu-psp-move-psp-version-specific-function-po.patch
 drm-radeon-prefer-lower-reference-dividers.patch
-drm-amdgpu-remove-ATPX_DGPU_REQ_POWER_FOR_DISPLAYS-c.patch
 drm-i915-Fix-I915_EXEC_RING_MASK.patch
 drm-i915-fbc-disable-framebuffer-compression-on-Gemi.patch
 drm-i915-fbc-disable-framebuffer-compression-on-Gemi.patch
