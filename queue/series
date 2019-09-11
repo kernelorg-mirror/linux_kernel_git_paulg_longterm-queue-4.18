@@ -84,7 +84,6 @@ of-overlay-set-node-fields-from-properties-when-add-.patch
 media-uvcvideo-Fix-uvc_alloc_entity-allocation-align.patch
 ethtool-fix-potential-userspace-buffer-overflow.patch
 Fix-memory-leak-in-sctp_process_init.patch
-ipv4-not-do-cache-for-local-delivery-if-bc_forwardin.patch
 ipv6-fix-the-check-before-getting-the-cookie-in-rt6_.patch
 neighbor-Call-__ipv4_neigh_lookup_noref-in-neigh_xmi.patch
 net-ethernet-ti-cpsw_ethtool-fix-ethtool-ring-param-.patch
