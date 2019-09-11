@@ -114,7 +114,6 @@ drm-gma500-cdv-Check-vbt-config-bits-when-detecting-.patch
 drm-msm-fix-fb-references-in-async-update.patch
 drm-add-non-desktop-quirk-for-Valve-HMDs.patch
 drm-nouveau-add-kconfig-option-to-turn-off-nouveau-l.patch
-drm-Turn-off-Legacy-Context-Functions.patch
 drm-add-non-desktop-quirks-to-Sensics-and-OSVR-heads.patch
 drm-amdgpu-psp-move-psp-version-specific-function-po.patch
 drm-radeon-prefer-lower-reference-dividers.patch
