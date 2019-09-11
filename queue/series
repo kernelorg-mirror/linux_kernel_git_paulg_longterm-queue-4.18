@@ -73,7 +73,6 @@ Revert-lockd-Show-pid-of-lockd-for-remote-locks.patch
 gcc-plugins-Fix-build-failures-under-Darwin-host.patch
 drm-tegra-gem-Fix-CPU-cache-maintenance-for-BO-s-all.patch
 drm-vmwgfx-Don-t-send-drm-sysfs-hotplug-events-on-in.patch
-drm-sun4i-Fix-sun8i-HDMI-PHY-clock-initialization.patch
 drm-sun4i-Fix-sun8i-HDMI-PHY-configuration-for-148.5.patch
 drm-rockchip-shutdown-drm-subsystem-on-shutdown.patch
 drm-lease-Make-sure-implicit-planes-are-leased.patch
