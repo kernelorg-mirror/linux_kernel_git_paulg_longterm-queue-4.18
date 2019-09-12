@@ -119,7 +119,6 @@ drm-amdgpu-psp-move-psp-version-specific-function-po.patch
 drm-radeon-prefer-lower-reference-dividers.patch
 drm-i915-Fix-I915_EXEC_RING_MASK.patch
 drm-i915-fbc-disable-framebuffer-compression-on-Gemi.patch
-drm-i915-fbc-disable-framebuffer-compression-on-Gemi.patch
 drm-i915-Maintain-consistent-documentation-subsectio.patch
 drm-don-t-block-fb-changes-for-async-plane-updates.patch
 drm-i915-gvt-Initialize-intel_gvt_gtt_entry-in-stack.patch
