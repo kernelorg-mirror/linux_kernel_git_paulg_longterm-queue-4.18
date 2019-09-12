@@ -33,6 +33,8 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Jason Cooper <jason@lakedaemon.net>
 Cc: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[PG: add the revert found in 4.19.x-stable trees.  Note that the
+commit ID ca8648816e is for 4.19.x; see 6dd592e476 in 4.18.x ]
 
 diff --git a/arch/mips/ath79/setup.c b/arch/mips/ath79/setup.c
 index c7c31e214813..26a058d58d37 100644
