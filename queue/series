@@ -86,7 +86,6 @@ ethtool-fix-potential-userspace-buffer-overflow.patch
 Fix-memory-leak-in-sctp_process_init.patch
 ipv6-fix-the-check-before-getting-the-cookie-in-rt6_.patch
 neighbor-Call-__ipv4_neigh_lookup_noref-in-neigh_xmi.patch
-net-ethernet-ti-cpsw_ethtool-fix-ethtool-ring-param-.patch
 net-mlx4_en-ethtool-Remove-unsupported-SFP-EEPROM-hi.patch
 net-mvpp2-Use-strscpy-to-handle-stat-strings.patch
 net-rds-fix-memory-leak-in-rds_ib_flush_mr_pool.patch
