@@ -67,7 +67,6 @@ arm64-Fix-the-arm64_personality-syscall-wrapper-redi.patch
 ima-show-rules-with-IMA_INMASK-correctly.patch
 vt-fbcon-deinitialize-resources-in-visual_init-after.patch
 serial-sh-sci-disable-DMA-for-uart_console.patch
-staging-vc04_services-prevent-integer-overflow-in-cr.patch
 staging-wlan-ng-fix-adapter-initialization-failure.patch
 cifs-fix-memory-leak-of-pneg_inbuf-on-EOPNOTSUPP-ioc.patch
 CIFS-cifs_read_allocate_pages-don-t-iterate-through-.patch
