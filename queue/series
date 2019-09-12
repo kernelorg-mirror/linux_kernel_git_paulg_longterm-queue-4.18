@@ -1,4 +1,5 @@
 Revert-x86-build-Move-_etext-to-actual-end-of-.text.patch
+Revert-MIPS-perf-ath79-Fix-perfcount-IRQ-assignment.patch
 bonding-802.3ad-fix-slave-link-initialization-transi.patch
 cxgb4-offload-VLAN-flows-regardless-of-VLAN-ethtype.patch
 inet-switch-IP-ID-generator-to-siphash.patch
