@@ -77,7 +77,6 @@ drm-tegra-gem-Fix-CPU-cache-maintenance-for-BO-s-all.patch
 drm-vmwgfx-Don-t-send-drm-sysfs-hotplug-events-on-in.patch
 drm-sun4i-Fix-sun8i-HDMI-PHY-configuration-for-148.5.patch
 drm-lease-Make-sure-implicit-planes-are-leased.patch
-include-linux-module.h-copy-__init-__exit-attrs-to-i.patch
 x86-ftrace-Do-not-call-function-graph-from-dynamic-t.patch
 x86-ftrace-Set-trampoline-pages-as-executable.patch
 x86-kprobes-Set-instruction-page-as-executable.patch
