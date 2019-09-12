@@ -1,4 +1,4 @@
-From 5cdb0ef6144f47440850553579aa923c20a63f23 Mon Sep 17 00:00:00 2001
+From d70422beb55f116ba23eb5d4b4c64f072368fce6 Mon Sep 17 00:00:00 2001
 From: Piotr Figiel <p.figiel@camlintechnologies.com>
 Date: Mon, 4 Mar 2019 15:42:52 +0000
 Subject: [PATCH] brcmfmac: fix NULL pointer derefence during USB disconnect
@@ -60,12 +60,13 @@ Code: e1530001 0a000007 e3560000 e1a00005 (05942008)
 
 Signed-off-by: Piotr Figiel <p.figiel@camlintechnologies.com>
 Signed-off-by: Kalle Valo <kvalo@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcdc.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcdc.c
-index 73d3c1a0a7c9..98b168736df0 100644
+index 1068a2a4494c..144e0b83b24b 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcdc.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcdc.c
-@@ -490,11 +490,18 @@ fail:
+@@ -490,11 +490,18 @@ int brcmf_proto_bcdc_attach(struct brcmf_pub *drvr)
  	return -ENOMEM;
  }
  
@@ -110,10 +111,10 @@ index 3b0e9eff21b5..4bc52240ccea 100644
  
  #endif /* BRCMFMAC_BCDC_H */
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-index 5f3548b13639..6faeb761c27e 100644
+index c2ed9ceb7b34..63740223a042 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-@@ -1321,6 +1321,8 @@ void brcmf_detach(struct device *dev)
+@@ -1219,6 +1219,8 @@ void brcmf_detach(struct device *dev)
  
  	brcmf_bus_change_state(bus_if, BRCMF_BUS_DOWN);
  
@@ -122,7 +123,7 @@ index 5f3548b13639..6faeb761c27e 100644
  	/* make sure primary interface removed last */
  	for (i = BRCMF_MAX_IFS-1; i > -1; i--)
  		brcmf_remove_interface(drvr->iflist[i], false);
-@@ -1330,7 +1332,7 @@ void brcmf_detach(struct device *dev)
+@@ -1228,7 +1230,7 @@ void brcmf_detach(struct device *dev)
  
  	brcmf_bus_stop(drvr->bus_if);
  
@@ -132,10 +133,10 @@ index 5f3548b13639..6faeb761c27e 100644
  	bus_if->drvr = NULL;
  	wiphy_free(drvr->wiphy);
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwsignal.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwsignal.c
-index d48b8b2d946f..c22c49ae552e 100644
+index 5a0a29c4cdea..1de8497d92b8 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwsignal.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwsignal.c
-@@ -2443,17 +2443,25 @@ struct brcmf_fws_info *brcmf_fws_attach(struct brcmf_pub *drvr)
+@@ -2410,17 +2410,25 @@ struct brcmf_fws_info *brcmf_fws_attach(struct brcmf_pub *drvr)
  	return fws;
  
  fail:
@@ -180,10 +181,10 @@ index 4e6835766d5d..749c06dcdc17 100644
  bool brcmf_fws_queue_skbs(struct brcmf_fws_info *fws);
  bool brcmf_fws_fc_active(struct brcmf_fws_info *fws);
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/proto.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/proto.c
-index 024c643052bc..c7964ccdda69 100644
+index c5ff551ec659..74e6fdbd3a2b 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/proto.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/proto.c
-@@ -67,16 +67,22 @@ fail:
+@@ -67,16 +67,22 @@ int brcmf_proto_attach(struct brcmf_pub *drvr)
  	return -ENOMEM;
  }
  
@@ -223,5 +224,5 @@ index d3c3b9a815ad..72355aea9028 100644
  static inline int brcmf_proto_hdrpull(struct brcmf_pub *drvr, bool do_fws,
  				      struct sk_buff *skb,
 -- 
-2.9.5
+2.7.4
 

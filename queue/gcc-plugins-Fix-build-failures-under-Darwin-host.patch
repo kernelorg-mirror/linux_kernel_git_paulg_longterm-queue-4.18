@@ -1,4 +1,4 @@
-From 7210e060155b9cf557fb13128353c3e494fa5ed3 Mon Sep 17 00:00:00 2001
+From 2d181e6036657b8456c8039ffa5cfaafc64e1447 Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Mon, 20 May 2019 11:50:42 -0700
 Subject: [PATCH] gcc-plugins: Fix build failures under Darwin host
@@ -27,9 +27,10 @@ Reported-and-tested-by: "H. Nikolaus Schaller" <hns@goldelico.com>
 Fixes: 189af4657186 ("ARM: smp: add support for per-task stack canaries")
 Cc: stable@vger.kernel.org
 Signed-off-by: Kees Cook <keescook@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/scripts/gcc-plugins/gcc-common.h b/scripts/gcc-plugins/gcc-common.h
-index 552d5efd7cb7..17f06079a712 100644
+index f46750053377..797e3786b415 100644
 --- a/scripts/gcc-plugins/gcc-common.h
 +++ b/scripts/gcc-plugins/gcc-common.h
 @@ -150,8 +150,12 @@ void print_gimple_expr(FILE *, gimple, int, int);
@@ -46,5 +47,5 @@ index 552d5efd7cb7..17f06079a712 100644
  #define DECL_NAME_POINTER(node) IDENTIFIER_POINTER(DECL_NAME(node))
  #define DECL_NAME_LENGTH(node) IDENTIFIER_LENGTH(DECL_NAME(node))
 -- 
-2.9.5
+2.7.4
 

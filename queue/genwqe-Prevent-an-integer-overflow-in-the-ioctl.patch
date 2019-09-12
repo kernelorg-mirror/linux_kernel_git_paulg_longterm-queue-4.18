@@ -1,4 +1,4 @@
-From 110080cea0d0e4dfdb0b536e7f8a5633ead6a781 Mon Sep 17 00:00:00 2001
+From ed5255b583eabde75e1576a13aa64b1d23f9a67b Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Tue, 7 May 2019 11:36:34 +0300
 Subject: [PATCH] genwqe: Prevent an integer overflow in the ioctl
@@ -23,12 +23,13 @@ Fixes: eaf4722d4645 ("GenWQE Character device and DDCB queue")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/genwqe/card_dev.c b/drivers/misc/genwqe/card_dev.c
-index 8c1b63a4337b..d2098b4d2945 100644
+index 66f222f24da3..64f6acfdca0b 100644
 --- a/drivers/misc/genwqe/card_dev.c
 +++ b/drivers/misc/genwqe/card_dev.c
-@@ -780,6 +780,8 @@ static int genwqe_pin_mem(struct genwqe_file *cfile, struct genwqe_mem *m)
+@@ -782,6 +782,8 @@ static int genwqe_pin_mem(struct genwqe_file *cfile, struct genwqe_mem *m)
  
  	if ((m->addr == 0x0) || (m->size == 0))
  		return -EINVAL;
@@ -38,10 +39,10 @@ index 8c1b63a4337b..d2098b4d2945 100644
  	map_addr = (m->addr & PAGE_MASK);
  	map_size = round_up(m->size + (m->addr & ~PAGE_MASK), PAGE_SIZE);
 diff --git a/drivers/misc/genwqe/card_utils.c b/drivers/misc/genwqe/card_utils.c
-index 89cff9d1012b..7571700abc6e 100644
+index f4f8ab602442..f68435df76d4 100644
 --- a/drivers/misc/genwqe/card_utils.c
 +++ b/drivers/misc/genwqe/card_utils.c
-@@ -586,6 +586,10 @@ int genwqe_user_vmap(struct genwqe_dev *cd, struct dma_mapping *m, void *uaddr,
+@@ -587,6 +587,10 @@ int genwqe_user_vmap(struct genwqe_dev *cd, struct dma_mapping *m, void *uaddr,
  	/* determine space needed for page_list. */
  	data = (unsigned long)uaddr;
  	offs = offset_in_page(data);
@@ -53,5 +54,5 @@ index 89cff9d1012b..7571700abc6e 100644
  
  	m->page_list = kcalloc(m->nr_pages,
 -- 
-2.9.5
+2.7.4
 

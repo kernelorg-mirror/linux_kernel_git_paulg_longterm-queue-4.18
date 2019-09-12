@@ -1,4 +1,4 @@
-From b9aa52c4cb457e7416cc0c95f475e72ef4a61336 Mon Sep 17 00:00:00 2001
+From c35cb432786755ead5368827db677e1ba9836964 Mon Sep 17 00:00:00 2001
 From: Olivier Matz <olivier.matz@6wind.com>
 Date: Thu, 6 Jun 2019 09:15:19 +0200
 Subject: [PATCH] ipv6: fix EFAULT on sendto with icmpv6 and hdrincl
@@ -26,12 +26,13 @@ Fixes: 715f504b1189 ("ipv6: add IPV6_HDRINCL option for raw sockets")
 Signed-off-by: Olivier Matz <olivier.matz@6wind.com>
 Acked-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/raw.c b/net/ipv6/raw.c
-index af2f9a833c4e..1bb88b4b677b 100644
+index 7a9310863822..73bd29a2685e 100644
 --- a/net/ipv6/raw.c
 +++ b/net/ipv6/raw.c
-@@ -895,11 +895,14 @@ static int rawv6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
+@@ -897,11 +897,14 @@ static int rawv6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
  	opt = ipv6_fixup_options(&opt_space, opt);
  
  	fl6.flowi6_proto = proto;
@@ -52,5 +53,5 @@ index af2f9a833c4e..1bb88b4b677b 100644
  	if (!ipv6_addr_any(daddr))
  		fl6.daddr = *daddr;
 -- 
-2.9.5
+2.7.4
 

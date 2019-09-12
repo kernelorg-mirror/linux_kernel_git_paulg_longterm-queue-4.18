@@ -1,4 +1,4 @@
-From 29054230f3e11ea818eccfa7bb4e4b3e89544164 Mon Sep 17 00:00:00 2001
+From 112d464b4f95dc0b5cb35f999fdd61453a3eaa46 Mon Sep 17 00:00:00 2001
 From: Ryan Pavlik <ryan.pavlik@collabora.com>
 Date: Mon, 3 Dec 2018 10:46:44 -0600
 Subject: [PATCH] drm: add non-desktop quirks to Sensics and OSVR headsets.
@@ -14,12 +14,13 @@ Reviewed-by: Daniel Stone <daniels@collabora.com>
 Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
 Link: https://patchwork.freedesktop.org/patch/msgid/20181203164644.13974-1-ryan.pavlik@collabora.com
 Cc: <stable@vger.kernel.org> # v4.15+
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index 5f142530532a..fa39592ebc0a 100644
+index ecc58b29d0cf..52a37b774ac0 100644
 --- a/drivers/gpu/drm/drm_edid.c
 +++ b/drivers/gpu/drm/drm_edid.c
-@@ -193,6 +193,12 @@ static const struct edid_quirk {
+@@ -212,6 +212,12 @@ static const struct edid_quirk {
  
  	/* Sony PlayStation VR Headset */
  	{ "SNY", 0x0704, EDID_QUIRK_NON_DESKTOP },
@@ -33,5 +34,5 @@ index 5f142530532a..fa39592ebc0a 100644
  
  /*
 -- 
-2.9.5
+2.7.4
 

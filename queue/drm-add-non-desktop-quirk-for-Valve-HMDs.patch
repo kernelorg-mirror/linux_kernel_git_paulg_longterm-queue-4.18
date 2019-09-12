@@ -1,4 +1,4 @@
-From 30d62d4453e49f85dd17b2ba60bbb68b6593dba0 Mon Sep 17 00:00:00 2001
+From a7c0dd2f9316e91b778521ed5af27d0c82bf5eb0 Mon Sep 17 00:00:00 2001
 From: Andres Rodriguez <andresx7@gmail.com>
 Date: Thu, 2 May 2019 15:31:57 -0400
 Subject: [PATCH] drm: add non-desktop quirk for Valve HMDs
@@ -12,12 +12,13 @@ Cc: Dave Airlie <airlied@redhat.com>
 Cc: <stable@vger.kernel.org> # v4.15
 Signed-off-by: Dave Airlie <airlied@redhat.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190502193157.15692-1-andresx7@gmail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index 2c22ea446075..649cfd8b4200 100644
+index e20bfbc50ade..ecc58b29d0cf 100644
 --- a/drivers/gpu/drm/drm_edid.c
 +++ b/drivers/gpu/drm/drm_edid.c
-@@ -162,6 +162,25 @@ static const struct edid_quirk {
+@@ -172,6 +172,25 @@ static const struct edid_quirk {
  	/* Rotel RSX-1058 forwards sink's EDID but only does HDMI 1.1*/
  	{ "ETR", 13896, EDID_QUIRK_FORCE_8BPC },
  
@@ -44,5 +45,5 @@ index 2c22ea446075..649cfd8b4200 100644
  	{ "HVR", 0xaa01, EDID_QUIRK_NON_DESKTOP },
  	{ "HVR", 0xaa02, EDID_QUIRK_NON_DESKTOP },
 -- 
-2.9.5
+2.7.4
 

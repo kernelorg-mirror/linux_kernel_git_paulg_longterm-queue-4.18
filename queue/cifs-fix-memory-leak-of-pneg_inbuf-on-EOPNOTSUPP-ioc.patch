@@ -1,4 +1,4 @@
-From 210782038b54ec8e9059a3c12d6f6ae173efa3a9 Mon Sep 17 00:00:00 2001
+From 42d810592914f000f70e0ddba9b59200b8df4c55 Mon Sep 17 00:00:00 2001
 From: Colin Ian King <colin.king@canonical.com>
 Date: Fri, 17 May 2019 09:12:33 +0100
 Subject: [PATCH] cifs: fix memory leak of pneg_inbuf on -EOPNOTSUPP ioctl case
@@ -14,12 +14,13 @@ Fixes: 969ae8e8d4ee ("cifs: Accept validate negotiate if server return NT_STATUS
 CC: Stable <stable@vger.kernel.org> # v5.1+
 Signed-off-by: Colin Ian King <colin.king@canonical.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/smb2pdu.c b/fs/cifs/smb2pdu.c
-index 710ceb875161..5b8d1482ffbd 100644
+index 3984ce64c815..e7ba6b5d5dc3 100644
 --- a/fs/cifs/smb2pdu.c
 +++ b/fs/cifs/smb2pdu.c
-@@ -1054,7 +1054,8 @@ int smb3_validate_negotiate(const unsigned int xid, struct cifs_tcon *tcon)
+@@ -904,7 +904,8 @@ int smb3_validate_negotiate(const unsigned int xid, struct cifs_tcon *tcon)
  		 * not supported error. Client should accept it.
  		 */
  		cifs_dbg(VFS, "Server does not support validate negotiate\n");
@@ -30,5 +31,5 @@ index 710ceb875161..5b8d1482ffbd 100644
  		cifs_dbg(VFS, "validate protocol negotiate failed: %d\n", rc);
  		rc = -EIO;
 -- 
-2.9.5
+2.7.4
 

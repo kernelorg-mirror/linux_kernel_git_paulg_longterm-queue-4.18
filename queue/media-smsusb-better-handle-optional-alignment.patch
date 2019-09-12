@@ -1,4 +1,4 @@
-From a47686636d84eaec5c9c6e84bd5f96bed34d526d Mon Sep 17 00:00:00 2001
+From e01def2787f8a9476ecde74ea96c446f3be878bc Mon Sep 17 00:00:00 2001
 From: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
 Date: Fri, 24 May 2019 10:59:43 -0400
 Subject: [PATCH] media: smsusb: better handle optional alignment
@@ -26,12 +26,13 @@ Fixes: 31e0456de5be ("media: usb: siano: Fix general protection fault in smsusb"
 CC: <stable@vger.kernel.org>
 Signed-off-by: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/media/usb/siano/smsusb.c b/drivers/media/usb/siano/smsusb.c
-index 59b3c124b49d..e39f3f40dfdd 100644
+index dbc7cd6c450f..3071d9bc77f4 100644
 --- a/drivers/media/usb/siano/smsusb.c
 +++ b/drivers/media/usb/siano/smsusb.c
-@@ -400,7 +400,7 @@ static int smsusb_init_device(struct usb_interface *intf, int board_id)
+@@ -401,7 +401,7 @@ static int smsusb_init_device(struct usb_interface *intf, int board_id)
  	struct smsusb_device_t *dev;
  	void *mdev;
  	int i, rc;
@@ -40,7 +41,7 @@ index 59b3c124b49d..e39f3f40dfdd 100644
  
  	/* create device object */
  	dev = kzalloc(sizeof(struct smsusb_device_t), GFP_KERNEL);
-@@ -418,14 +418,14 @@ static int smsusb_init_device(struct usb_interface *intf, int board_id)
+@@ -419,14 +419,14 @@ static int smsusb_init_device(struct usb_interface *intf, int board_id)
  
  		if (desc->bEndpointAddress & USB_DIR_IN) {
  			dev->in_ep = desc->bEndpointAddress;
@@ -57,7 +58,7 @@ index 59b3c124b49d..e39f3f40dfdd 100644
  		smsusb_term_device(intf);
  		return -ENODEV;
  	}
-@@ -444,7 +444,7 @@ static int smsusb_init_device(struct usb_interface *intf, int board_id)
+@@ -445,7 +445,7 @@ static int smsusb_init_device(struct usb_interface *intf, int board_id)
  		/* fall-thru */
  	default:
  		dev->buffer_size = USB2_BUFFER_SIZE;
@@ -67,5 +68,5 @@ index 59b3c124b49d..e39f3f40dfdd 100644
  		params.flags |= SMS_DEVICE_FAMILY2;
  		break;
 -- 
-2.9.5
+2.7.4
 

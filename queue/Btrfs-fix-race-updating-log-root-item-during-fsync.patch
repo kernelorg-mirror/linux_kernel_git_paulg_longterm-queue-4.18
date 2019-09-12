@@ -1,4 +1,4 @@
-From 06989c799f04810f6876900d4760c0edda369cf7 Mon Sep 17 00:00:00 2001
+From 9899dcfa5e93924ad601eba2958febfd5e334dd0 Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Wed, 15 May 2019 16:03:17 +0100
 Subject: [PATCH] Btrfs: fix race updating log root item during fsync
@@ -91,12 +91,13 @@ Fixes: 7237f1833601d ("Btrfs: fix tree logs parallel sync")
 CC: stable@vger.kernel.org # 4.4+
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
-index de729acee738..3fc8d854d7fb 100644
+index bc1bfb934dbd..52d1a8380dd8 100644
 --- a/fs/btrfs/tree-log.c
 +++ b/fs/btrfs/tree-log.c
-@@ -3110,6 +3110,12 @@ int btrfs_sync_log(struct btrfs_trans_handle *trans,
+@@ -3045,6 +3045,12 @@ int btrfs_sync_log(struct btrfs_trans_handle *trans,
  	log->log_transid = root->log_transid;
  	root->log_start_pid = 0;
  	/*
@@ -109,7 +110,7 @@ index de729acee738..3fc8d854d7fb 100644
  	 * IO has been started, blocks of the log tree have WRITTEN flag set
  	 * in their headers. new modifications of the log will be written to
  	 * new positions. so it's safe to allow log writers to go in.
-@@ -3128,8 +3134,6 @@ int btrfs_sync_log(struct btrfs_trans_handle *trans,
+@@ -3063,8 +3069,6 @@ int btrfs_sync_log(struct btrfs_trans_handle *trans,
  
  	mutex_unlock(&log_root_tree->log_mutex);
  
@@ -119,5 +120,5 @@ index de729acee738..3fc8d854d7fb 100644
  	if (atomic_dec_and_test(&log_root_tree->log_writers)) {
  		/* atomic_dec_and_test implies a barrier */
 -- 
-2.9.5
+2.7.4
 

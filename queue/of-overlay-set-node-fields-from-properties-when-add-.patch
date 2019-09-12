@@ -1,4 +1,4 @@
-From f96278810150fc39085d1872e5b39ea06366d03e Mon Sep 17 00:00:00 2001
+From 9b3927891cd6cafae219ca618b352c2c30d05e4c Mon Sep 17 00:00:00 2001
 From: Frank Rowand <frank.rowand@sony.com>
 Date: Fri, 12 Oct 2018 19:21:16 -0700
 Subject: [PATCH] of: overlay: set node fields from properties when add new
@@ -26,9 +26,10 @@ this example, for node restart@fc4ab000 is "fc4ab000.restart".
 
 Tested-by: Alan Tull <atull@kernel.org>
 Signed-off-by: Frank Rowand <frank.rowand@sony.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/of/dynamic.c b/drivers/of/dynamic.c
-index 146681540487..b4e5b90cb314 100644
+index 45c0b1f4cb69..a09c1c3cf831 100644
 --- a/drivers/of/dynamic.c
 +++ b/drivers/of/dynamic.c
 @@ -205,15 +205,24 @@ static void __of_attach_node(struct device_node *np)
@@ -66,7 +67,7 @@ index 146681540487..b4e5b90cb314 100644
  	np->child = NULL;
  	np->sibling = np->parent->child;
 diff --git a/drivers/of/overlay.c b/drivers/of/overlay.c
-index 184cc2c4a931..2b5ac43a5690 100644
+index e6d4138b02a3..2edb59039b5f 100644
 --- a/drivers/of/overlay.c
 +++ b/drivers/of/overlay.c
 @@ -307,10 +307,11 @@ static int add_changeset_property(struct overlay_changeset *ovcs,
@@ -96,7 +97,7 @@ index 184cc2c4a931..2b5ac43a5690 100644
  		ret = of_changeset_add_property(&ovcs->cset, target->np,
  						new_prop);
  	} else if (!of_prop_cmp(prop->name, "#address-cells")) {
-@@ -400,9 +405,10 @@ static int add_changeset_node(struct overlay_changeset *ovcs,
+@@ -408,9 +413,10 @@ static int add_changeset_node(struct overlay_changeset *ovcs,
  		struct target *target, struct device_node *node)
  {
  	const char *node_kbasename;
@@ -108,7 +109,7 @@ index 184cc2c4a931..2b5ac43a5690 100644
  
  	node_kbasename = kbasename(node->full_name);
  
-@@ -416,6 +422,19 @@ static int add_changeset_node(struct overlay_changeset *ovcs,
+@@ -424,6 +430,19 @@ static int add_changeset_node(struct overlay_changeset *ovcs,
  			return -ENOMEM;
  
  		tchild->parent = target->np;
@@ -129,5 +130,5 @@ index 184cc2c4a931..2b5ac43a5690 100644
  
  		ret = of_changeset_attach_node(&ovcs->cset, tchild);
 -- 
-2.9.5
+2.7.4
 

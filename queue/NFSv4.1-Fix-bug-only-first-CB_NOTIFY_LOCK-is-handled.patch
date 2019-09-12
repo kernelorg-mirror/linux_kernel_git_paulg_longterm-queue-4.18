@@ -1,4 +1,4 @@
-From ba851a39c9703f09684a541885ed176f8fb7c868 Mon Sep 17 00:00:00 2001
+From 45d18cc59a8c70c0922f292db6b84766e5022ef1 Mon Sep 17 00:00:00 2001
 From: Yihao Wu <wuyihao@linux.alibaba.com>
 Date: Mon, 13 May 2019 14:58:22 +0800
 Subject: [PATCH] NFSv4.1: Fix bug only first CB_NOTIFY_LOCK is handled
@@ -16,12 +16,13 @@ Cc: stable@vger.kernel.org #4.9+
 Signed-off-by: Yihao Wu <wuyihao@linux.alibaba.com>
 Reviewed-by: Jeff Layton <jlayton@kernel.org>
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 5f89bbd177c6..e38f4af20950 100644
+index d3bfc97c9951..a31235221d52 100644
 --- a/fs/nfs/nfs4proc.c
 +++ b/fs/nfs/nfs4proc.c
-@@ -6987,20 +6987,22 @@ nfs4_retry_setlk(struct nfs4_state *state, int cmd, struct file_lock *request)
+@@ -6807,20 +6807,22 @@ nfs4_retry_setlk(struct nfs4_state *state, int cmd, struct file_lock *request)
  	init_wait(&wait);
  	wait.private = &waiter;
  	wait.func = nfs4_wake_lock_waiter;
@@ -48,5 +49,5 @@ index 5f89bbd177c6..e38f4af20950 100644
  }
  #else /* !CONFIG_NFS_V4_1 */
 -- 
-2.9.5
+2.7.4
 

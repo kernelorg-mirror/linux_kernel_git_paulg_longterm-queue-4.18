@@ -1,4 +1,4 @@
-From 1c2c7029c008922d4d48902cc386250502e73d51 Mon Sep 17 00:00:00 2001
+From 9887f1cb058ed9809388b917fdb5a2b77a3de970 Mon Sep 17 00:00:00 2001
 From: Harald Freudenberger <freude@linux.ibm.com>
 Date: Mon, 27 May 2019 15:24:20 +0200
 Subject: [PATCH] s390/crypto: fix possible sleep during spinlock aquired
@@ -19,9 +19,10 @@ Signed-off-by: Harald Freudenberger <freude@linux.ibm.com>
 Reported-by: Julian Wiedmann <jwi@linux.ibm.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Heiko Carstens <heiko.carstens@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/crypto/aes_s390.c b/arch/s390/crypto/aes_s390.c
-index 178c53036f7f..d00f84add5f4 100644
+index 39c850b39582..a510cae939e8 100644
 --- a/arch/s390/crypto/aes_s390.c
 +++ b/arch/s390/crypto/aes_s390.c
 @@ -27,14 +27,14 @@
@@ -60,7 +61,7 @@ index 178c53036f7f..d00f84add5f4 100644
  	 * final block may be < AES_BLOCK_SIZE, copy only nbytes
  	 */
 diff --git a/arch/s390/crypto/des_s390.c b/arch/s390/crypto/des_s390.c
-index 1f9ab24dc048..374b42fc7637 100644
+index 5346b5a80bb6..65bda1178963 100644
 --- a/arch/s390/crypto/des_s390.c
 +++ b/arch/s390/crypto/des_s390.c
 @@ -14,6 +14,7 @@
@@ -80,7 +81,7 @@ index 1f9ab24dc048..374b42fc7637 100644
  
  static cpacf_mask_t km_functions, kmc_functions, kmctr_functions;
  
-@@ -374,7 +375,7 @@ static int ctr_desall_crypt(struct blkcipher_desc *desc, unsigned long fc,
+@@ -387,7 +388,7 @@ static int ctr_desall_crypt(struct blkcipher_desc *desc, unsigned long fc,
  	unsigned int n, nbytes;
  	int ret, locked;
  
@@ -89,7 +90,7 @@ index 1f9ab24dc048..374b42fc7637 100644
  
  	ret = blkcipher_walk_virt_block(desc, walk, DES_BLOCK_SIZE);
  	while ((nbytes = walk->nbytes) >= DES_BLOCK_SIZE) {
-@@ -391,7 +392,7 @@ static int ctr_desall_crypt(struct blkcipher_desc *desc, unsigned long fc,
+@@ -404,7 +405,7 @@ static int ctr_desall_crypt(struct blkcipher_desc *desc, unsigned long fc,
  		ret = blkcipher_walk_done(desc, walk, nbytes - n);
  	}
  	if (locked)
@@ -99,5 +100,5 @@ index 1f9ab24dc048..374b42fc7637 100644
  	if (nbytes) {
  		cpacf_kmctr(fc, ctx->key, buf, walk->src.virt.addr,
 -- 
-2.9.5
+2.7.4
 

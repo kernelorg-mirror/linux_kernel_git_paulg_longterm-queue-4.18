@@ -1,4 +1,4 @@
-From ad70411a978d1e6e97b1e341a7bde9a79af0c93d Mon Sep 17 00:00:00 2001
+From 3f325b3fc2f3b6bbd8c1397262fe79e8b9a3d6b0 Mon Sep 17 00:00:00 2001
 From: Kloetzke Jan <Jan.Kloetzke@preh.de>
 Date: Tue, 21 May 2019 13:18:40 +0000
 Subject: [PATCH] usbnet: fix kernel crash after disconnect
@@ -62,9 +62,10 @@ checked there.
 
 Signed-off-by: Jan Klötzke <Jan.Kloetzke@preh.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-index 504282af27e5..921cc0571bd0 100644
+index 770aa624147f..10854977c55f 100644
 --- a/drivers/net/usb/usbnet.c
 +++ b/drivers/net/usb/usbnet.c
 @@ -506,6 +506,7 @@ static int rx_submit (struct usbnet *dev, struct urb *urb, gfp_t flags)
@@ -88,5 +89,5 @@ index 504282af27e5..921cc0571bd0 100644
  #ifdef CONFIG_PM
  	/* if this triggers the device is still a sleep */
 -- 
-2.9.5
+2.7.4
 

@@ -1,4 +1,4 @@
-From bf8d1cad1ba13f0f38bf0f9875c3ac02d2664d11 Mon Sep 17 00:00:00 2001
+From 62a0d69990bd61037e73014ab30d90bedcac0772 Mon Sep 17 00:00:00 2001
 From: Jisheng Zhang <Jisheng.Zhang@synaptics.com>
 Date: Mon, 27 May 2019 11:04:17 +0000
 Subject: [PATCH] net: mvneta: Fix err code path of probe
@@ -14,6 +14,7 @@ HWBM case.
 Fixes: dc35a10f68d3 ("net: mvneta: bm: add support for hardware buffer management")
 Signed-off-by: Jisheng Zhang <Jisheng.Zhang@synaptics.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/marvell/mvneta.c b/drivers/net/ethernet/marvell/mvneta.c
 index aa3a765a494b..4538618ed6c0 100644

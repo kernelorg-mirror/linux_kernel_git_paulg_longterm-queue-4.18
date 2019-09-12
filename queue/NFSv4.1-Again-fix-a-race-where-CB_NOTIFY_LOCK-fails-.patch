@@ -1,4 +1,4 @@
-From 52b042ab9948cc367b61f9ca9c18603aa7813c3a Mon Sep 17 00:00:00 2001
+From ac26730e162cd91097b8e7426a1a7f108ae65ce9 Mon Sep 17 00:00:00 2001
 From: Yihao Wu <wuyihao@linux.alibaba.com>
 Date: Wed, 22 May 2019 01:57:10 +0800
 Subject: [PATCH] NFSv4.1: Again fix a race where CB_NOTIFY_LOCK fails to wake
@@ -20,12 +20,13 @@ Cc: stable@vger.kernel.org #4.9+
 Signed-off-by: Yihao Wu <wuyihao@linux.alibaba.com>
 Reviewed-by: Jeff Layton <jlayton@kernel.org>
 Signed-off-by: Anna Schumaker <Anna.Schumaker@Netapp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index c29cbef6b53f..5f89bbd177c6 100644
+index 2e831202a7dd..d3bfc97c9951 100644
 --- a/fs/nfs/nfs4proc.c
 +++ b/fs/nfs/nfs4proc.c
-@@ -6932,7 +6932,6 @@ struct nfs4_lock_waiter {
+@@ -6752,7 +6752,6 @@ struct nfs4_lock_waiter {
  	struct task_struct	*task;
  	struct inode		*inode;
  	struct nfs_lowner	*owner;
@@ -33,7 +34,7 @@ index c29cbef6b53f..5f89bbd177c6 100644
  };
  
  static int
-@@ -6954,13 +6953,13 @@ nfs4_wake_lock_waiter(wait_queue_entry_t *wait, unsigned int mode, int flags, vo
+@@ -6774,13 +6773,13 @@ nfs4_wake_lock_waiter(wait_queue_entry_t *wait, unsigned int mode, int flags, vo
  		/* Make sure it's for the right inode */
  		if (nfs_compare_fh(NFS_FH(waiter->inode), &cbnl->cbnl_fh))
  			return 0;
@@ -50,7 +51,7 @@ index c29cbef6b53f..5f89bbd177c6 100644
  	wait->private = waiter;
  	return ret;
  }
-@@ -6969,7 +6968,6 @@ static int
+@@ -6789,7 +6788,6 @@ static int
  nfs4_retry_setlk(struct nfs4_state *state, int cmd, struct file_lock *request)
  {
  	int status = -ERESTARTSYS;
@@ -58,7 +59,7 @@ index c29cbef6b53f..5f89bbd177c6 100644
  	struct nfs4_lock_state *lsp = request->fl_u.nfs4_fl.owner;
  	struct nfs_server *server = NFS_SERVER(state->inode);
  	struct nfs_client *clp = server->nfs_client;
-@@ -6979,8 +6977,7 @@ nfs4_retry_setlk(struct nfs4_state *state, int cmd, struct file_lock *request)
+@@ -6799,8 +6797,7 @@ nfs4_retry_setlk(struct nfs4_state *state, int cmd, struct file_lock *request)
  				    .s_dev = server->s_dev };
  	struct nfs4_lock_waiter waiter = { .task  = current,
  					   .inode = state->inode,
@@ -68,7 +69,7 @@ index c29cbef6b53f..5f89bbd177c6 100644
  	wait_queue_entry_t wait;
  
  	/* Don't bother with waitqueue if we don't expect a callback */
-@@ -6993,21 +6990,14 @@ nfs4_retry_setlk(struct nfs4_state *state, int cmd, struct file_lock *request)
+@@ -6813,21 +6810,14 @@ nfs4_retry_setlk(struct nfs4_state *state, int cmd, struct file_lock *request)
  	add_wait_queue(q, &wait);
  
  	while(!signalled()) {
@@ -94,5 +95,5 @@ index c29cbef6b53f..5f89bbd177c6 100644
  
  	finish_wait(q, &wait);
 -- 
-2.9.5
+2.7.4
 

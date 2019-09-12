@@ -1,4 +1,4 @@
-From 73d47f8cc6c584421fd38b7249aabd35932388ac Mon Sep 17 00:00:00 2001
+From 95f6a1c2e6272304fa9430fe98d6d37a6a9126db Mon Sep 17 00:00:00 2001
 From: Alex Deucher <alexander.deucher@amd.com>
 Date: Wed, 8 May 2019 21:45:06 -0500
 Subject: [PATCH] drm/amdgpu/psp: move psp version specific function pointers
@@ -16,6 +16,7 @@ load time.
 Acked-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Cc: stable@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
 index 5b39d1399630..5be82e4fd1da 100644

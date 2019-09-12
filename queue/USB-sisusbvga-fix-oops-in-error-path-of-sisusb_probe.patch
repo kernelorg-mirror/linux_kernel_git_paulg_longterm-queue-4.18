@@ -1,4 +1,4 @@
-From 9a5729f68d3a82786aea110b1bfe610be318f80a Mon Sep 17 00:00:00 2001
+From b7697e21aab3422e7c92597455c5b31da491c08f Mon Sep 17 00:00:00 2001
 From: Oliver Neukum <oneukum@suse.com>
 Date: Thu, 9 May 2019 14:41:50 +0200
 Subject: [PATCH] USB: sisusbvga: fix oops in error path of sisusb_probe
@@ -15,9 +15,10 @@ Reported-by: syzbot+a0cbdbd6d169020c8959@syzkaller.appspotmail.com
 Fixes: 7b5cd5fefbe02 ("USB: SisUSB2VGA: Convert printk to dev_* macros")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/misc/sisusbvga/sisusb.c b/drivers/usb/misc/sisusbvga/sisusb.c
-index 9560fde621ee..ea06f1fed6fa 100644
+index f92c5df26320..062e0738795d 100644
 --- a/drivers/usb/misc/sisusbvga/sisusb.c
 +++ b/drivers/usb/misc/sisusbvga/sisusb.c
 @@ -3029,6 +3029,13 @@ static int sisusb_probe(struct usb_interface *intf,
@@ -50,5 +51,5 @@ index 9560fde621ee..ea06f1fed6fa 100644
  	/* Allocate buffers */
  	sisusb->ibufsize = SISUSB_IBUF_SIZE;
 -- 
-2.9.5
+2.7.4
 

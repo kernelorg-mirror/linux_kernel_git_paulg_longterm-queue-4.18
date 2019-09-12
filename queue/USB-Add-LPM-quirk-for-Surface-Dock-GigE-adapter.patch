@@ -1,4 +1,4 @@
-From ea261113385ac0a71c2838185f39e8452d54b152 Mon Sep 17 00:00:00 2001
+From 48763afcedecd8ece24455e1f3db64c13a4427be Mon Sep 17 00:00:00 2001
 From: Maximilian Luz <luzmaximilian@gmail.com>
 Date: Thu, 16 May 2019 17:08:31 +0200
 Subject: [PATCH] USB: Add LPM quirk for Surface Dock GigE adapter
@@ -16,6 +16,7 @@ should not have any drawbacks.
 Signed-off-by: Maximilian Luz <luzmaximilian@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
 index 8bc35d53408b..6082b008969b 100644
@@ -32,5 +33,5 @@ index 8bc35d53408b..6082b008969b 100644
  	{ USB_DEVICE(0x046a, 0x0023), .driver_info = USB_QUIRK_RESET_RESUME },
  
 -- 
-2.9.5
+2.7.4
 

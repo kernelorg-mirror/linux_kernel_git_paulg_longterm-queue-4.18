@@ -1,4 +1,4 @@
-From 3202e35ec1c8fc19cea24253ff83edf702a60a02 Mon Sep 17 00:00:00 2001
+From c4ae6f9024f8107c680c6b1883dfc4b9b196a99c Mon Sep 17 00:00:00 2001
 From: Ravi Bangoria <ravi.bangoria@linux.ibm.com>
 Date: Sat, 11 May 2019 08:12:17 +0530
 Subject: [PATCH] powerpc/perf: Fix MMCRA corruption by bhrb_filter
@@ -29,12 +29,13 @@ Cc: stable@vger.kernel.org # v3.10+
 Signed-off-by: Ravi Bangoria <ravi.bangoria@linux.ibm.com>
 Reviewed-by: Madhavan Srinivasan <maddy@linux.vnet.ibm.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/perf/core-book3s.c b/arch/powerpc/perf/core-book3s.c
-index a66fb9c01c9e..2c21ff896e2c 100644
+index 3f66fcf8ad99..64296d340a02 100644
 --- a/arch/powerpc/perf/core-book3s.c
 +++ b/arch/powerpc/perf/core-book3s.c
-@@ -1850,6 +1850,7 @@ static int power_pmu_event_init(struct perf_event *event)
+@@ -1861,6 +1861,7 @@ static int power_pmu_event_init(struct perf_event *event)
  	int n;
  	int err;
  	struct cpu_hw_events *cpuhw;
@@ -42,7 +43,7 @@ index a66fb9c01c9e..2c21ff896e2c 100644
  
  	if (!ppmu)
  		return -ENOENT;
-@@ -1955,13 +1956,14 @@ static int power_pmu_event_init(struct perf_event *event)
+@@ -1966,13 +1967,14 @@ static int power_pmu_event_init(struct perf_event *event)
  	err = power_check_constraints(cpuhw, events, cflags, n + 1);
  
  	if (has_branch_stack(event)) {
@@ -60,7 +61,7 @@ index a66fb9c01c9e..2c21ff896e2c 100644
  
  	put_cpu_var(cpu_hw_events);
 diff --git a/arch/powerpc/perf/power8-pmu.c b/arch/powerpc/perf/power8-pmu.c
-index bcc3409a06de..c0eb3e2329f0 100644
+index d12a2db26353..d10feef93b6b 100644
 --- a/arch/powerpc/perf/power8-pmu.c
 +++ b/arch/powerpc/perf/power8-pmu.c
 @@ -29,6 +29,7 @@ enum {
@@ -81,10 +82,10 @@ index bcc3409a06de..c0eb3e2329f0 100644
  	mtspr(SPRN_MMCRA, (mfspr(SPRN_MMCRA) | pmu_bhrb_filter));
  }
 diff --git a/arch/powerpc/perf/power9-pmu.c b/arch/powerpc/perf/power9-pmu.c
-index 3a31ac6f4805..e19c492bd6ec 100644
+index 2ca0b33b4efb..88219cbd0d7d 100644
 --- a/arch/powerpc/perf/power9-pmu.c
 +++ b/arch/powerpc/perf/power9-pmu.c
-@@ -92,6 +92,7 @@ enum {
+@@ -100,6 +100,7 @@ enum {
  #define POWER9_MMCRA_IFM1		0x0000000040000000UL
  #define POWER9_MMCRA_IFM2		0x0000000080000000UL
  #define POWER9_MMCRA_IFM3		0x00000000C0000000UL
@@ -92,7 +93,7 @@ index 3a31ac6f4805..e19c492bd6ec 100644
  
  /* Nasty Power9 specific hack */
  #define PVR_POWER9_CUMULUS		0x00002000
-@@ -300,6 +301,8 @@ static u64 power9_bhrb_filter_map(u64 branch_sample_type)
+@@ -325,6 +326,8 @@ static u64 power9_bhrb_filter_map(u64 branch_sample_type)
  
  static void power9_config_bhrb(u64 pmu_bhrb_filter)
  {
@@ -102,5 +103,5 @@ index 3a31ac6f4805..e19c492bd6ec 100644
  	mtspr(SPRN_MMCRA, (mfspr(SPRN_MMCRA) | pmu_bhrb_filter));
  }
 -- 
-2.9.5
+2.7.4
 

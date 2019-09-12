@@ -1,4 +1,4 @@
-From 3864d33943b4a76c6e64616280e98d2410b1190f Mon Sep 17 00:00:00 2001
+From b019b89d695fdbba9d6dbf7e4b8595b340446693 Mon Sep 17 00:00:00 2001
 From: Oliver Neukum <oneukum@suse.com>
 Date: Thu, 9 May 2019 11:30:58 +0200
 Subject: [PATCH] USB: rio500: refuse more than one device at a time
@@ -13,6 +13,7 @@ Signed-off-by: Oliver Neukum <oneukum@suse.com>
 Reported-by: syzbot+35f04d136fc975a70da4@syzkaller.appspotmail.com
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/misc/rio500.c b/drivers/usb/misc/rio500.c
 index 7b9adeb3e7aa..1d397d93d127 100644
@@ -78,5 +79,5 @@ index 7b9adeb3e7aa..1d397d93d127 100644
  
  static void disconnect_rio(struct usb_interface *intf)
 -- 
-2.9.5
+2.7.4
 

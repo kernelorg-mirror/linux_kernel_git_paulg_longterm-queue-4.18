@@ -1,4 +1,4 @@
-From 25fa506b70cadb580c1e9cbd836d6417276d4bcd Mon Sep 17 00:00:00 2001
+From f13766e8f569c2fa4629843eb244f434cc2ae073 Mon Sep 17 00:00:00 2001
 From: Parav Pandit <parav@mellanox.com>
 Date: Fri, 10 May 2019 10:40:08 -0500
 Subject: [PATCH] net/mlx5: Allocate root ns memory using kzalloc to match
@@ -19,12 +19,13 @@ Signed-off-by: Parav Pandit <parav@mellanox.com>
 Reviewed-by: Daniel Jurgens <danielj@mellanox.com>
 Reviewed-by: Mark Bloch <markb@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c b/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
-index 34276a2b6da2..fe76c6fd6d80 100644
+index a01b88fdb4b0..a7b317105677 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
-@@ -2284,7 +2284,7 @@ static struct mlx5_flow_root_namespace
+@@ -2291,7 +2291,7 @@ static struct mlx5_flow_root_namespace
  		cmds = mlx5_fs_cmd_get_default_ipsec_fpga_cmds(table_type);
  
  	/* Create the root namespace */
@@ -34,5 +35,5 @@ index 34276a2b6da2..fe76c6fd6d80 100644
  		return NULL;
  
 -- 
-2.9.5
+2.7.4
 

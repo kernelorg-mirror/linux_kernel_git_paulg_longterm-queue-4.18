@@ -1,4 +1,4 @@
-From 89a4aac0ab0e6f5eea10d7bf4869dd15c3de2cd4 Mon Sep 17 00:00:00 2001
+From 005ffecb451ae130cfbc297a4c077c89442229ae Mon Sep 17 00:00:00 2001
 From: Helen Koike <helen.koike@collabora.com>
 Date: Mon, 3 Jun 2019 13:56:10 -0300
 Subject: [PATCH] drm: don't block fb changes for async plane updates
@@ -48,12 +48,13 @@ Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
 Reviewed-by: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190603165610.24614-6-helen.koike@collabora.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
-index 2e0cb4246cbd..22a5c617f670 100644
+index 607f29666511..048e1aa5feb5 100644
 --- a/drivers/gpu/drm/drm_atomic_helper.c
 +++ b/drivers/gpu/drm/drm_atomic_helper.c
-@@ -1607,15 +1607,6 @@ int drm_atomic_helper_async_check(struct drm_device *dev,
+@@ -1536,15 +1536,6 @@ int drm_atomic_helper_async_check(struct drm_device *dev,
  	    old_plane_state->crtc != new_plane_state->crtc)
  		return -EINVAL;
  
@@ -69,7 +70,7 @@ index 2e0cb4246cbd..22a5c617f670 100644
  	funcs = plane->helper_private;
  	if (!funcs->atomic_async_update)
  		return -EINVAL;
-@@ -1646,6 +1637,8 @@ EXPORT_SYMBOL(drm_atomic_helper_async_check);
+@@ -1575,6 +1566,8 @@ EXPORT_SYMBOL(drm_atomic_helper_async_check);
   * drm_atomic_async_check() succeeds. Async commits are not supposed to swap
   * the states like normal sync commits, but just do in-place changes on the
   * current state.
@@ -78,7 +79,7 @@ index 2e0cb4246cbd..22a5c617f670 100644
   */
  void drm_atomic_helper_async_commit(struct drm_device *dev,
  				    struct drm_atomic_state *state)
-@@ -1656,6 +1649,9 @@ void drm_atomic_helper_async_commit(struct drm_device *dev,
+@@ -1585,6 +1578,9 @@ void drm_atomic_helper_async_commit(struct drm_device *dev,
  	int i;
  
  	for_each_new_plane_in_state(state, plane, plane_state, i) {
@@ -88,7 +89,7 @@ index 2e0cb4246cbd..22a5c617f670 100644
  		funcs = plane->helper_private;
  		funcs->atomic_async_update(plane, plane_state);
  
-@@ -1664,11 +1660,17 @@ void drm_atomic_helper_async_commit(struct drm_device *dev,
+@@ -1593,11 +1589,17 @@ void drm_atomic_helper_async_commit(struct drm_device *dev,
  		 * plane->state in-place, make sure at least common
  		 * properties have been properly updated.
  		 */
@@ -108,10 +109,10 @@ index 2e0cb4246cbd..22a5c617f670 100644
  }
  EXPORT_SYMBOL(drm_atomic_helper_async_commit);
 diff --git a/include/drm/drm_modeset_helper_vtables.h b/include/drm/drm_modeset_helper_vtables.h
-index f9c94c2a1364..f7bbd0b0ecd1 100644
+index 35e2a3a79fc5..2588e56f568a 100644
 --- a/include/drm/drm_modeset_helper_vtables.h
 +++ b/include/drm/drm_modeset_helper_vtables.h
-@@ -1185,6 +1185,14 @@ struct drm_plane_helper_funcs {
+@@ -1159,6 +1159,14 @@ struct drm_plane_helper_funcs {
  	 * current one with the new plane configurations in the new
  	 * plane_state.
  	 *
@@ -127,5 +128,5 @@ index f9c94c2a1364..f7bbd0b0ecd1 100644
  	 *  - It only works for single plane updates
  	 *  - Async Pageflips are not supported yet
 -- 
-2.9.5
+2.7.4
 

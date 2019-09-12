@@ -1,4 +1,4 @@
-From d90f48a36d6350f9d9e10a3212fc324e41480eef Mon Sep 17 00:00:00 2001
+From 0170d3ee161d56c6e3e69d2c54b90d2d3f4dd156 Mon Sep 17 00:00:00 2001
 From: Olivier Matz <olivier.matz@6wind.com>
 Date: Thu, 6 Jun 2019 09:15:18 +0200
 Subject: [PATCH] ipv6: use READ_ONCE() for inet->hdrincl as in ipv4
@@ -13,6 +13,7 @@ condition in the next commit.
 
 Signed-off-by: Olivier Matz <olivier.matz@6wind.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/raw.c b/net/ipv6/raw.c
 index bfc40f67a039..7a9310863822 100644

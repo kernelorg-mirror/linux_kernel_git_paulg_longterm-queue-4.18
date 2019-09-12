@@ -1,4 +1,4 @@
-From 551bd3368a7b3cfef01edaade8970948d178d40a Mon Sep 17 00:00:00 2001
+From 1f85fd860e23d4e7f1b6cda960cfc33ec41dde21 Mon Sep 17 00:00:00 2001
 From: Jonathan Corbet <corbet@lwn.net>
 Date: Thu, 23 May 2019 10:06:46 -0600
 Subject: [PATCH] drm/i915: Maintain consistent documentation subsection
@@ -36,12 +36,13 @@ a better way around it).
 Cc: stable@vger.kernel.org  # v4.14+
 Acked-by: Jani Nikula <jani.nikula@intel.com>
 Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/i915_reg.h b/drivers/gpu/drm/i915/i915_reg.h
-index b74824f0b5b1..249d35c12a75 100644
+index 6e048ee88e3f..673cc50eeb98 100644
 --- a/drivers/gpu/drm/i915/i915_reg.h
 +++ b/drivers/gpu/drm/i915/i915_reg.h
-@@ -35,7 +35,7 @@
+@@ -32,7 +32,7 @@
   * macros. Do **not** mass change existing definitions just to update the style.
   *
   * Layout
@@ -50,7 +51,7 @@ index b74824f0b5b1..249d35c12a75 100644
   *
   * Keep helper macros near the top. For example, _PIPE() and friends.
   *
-@@ -79,7 +79,7 @@
+@@ -78,7 +78,7 @@
   * style. Use lower case in hexadecimal values.
   *
   * Naming
@@ -59,7 +60,7 @@ index b74824f0b5b1..249d35c12a75 100644
   *
   * Try to name registers according to the specs. If the register name changes in
   * the specs from platform to another, stick to the original name.
-@@ -97,7 +97,7 @@
+@@ -96,7 +96,7 @@
   * suffix to the name. For example, ``_SKL`` or ``_GEN8``.
   *
   * Examples
@@ -69,7 +70,7 @@ index b74824f0b5b1..249d35c12a75 100644
   * (Note that the values in the example are indented using spaces instead of
   * TABs to avoid misalignment in generated documentation. Use TABs in the
 diff --git a/drivers/gpu/drm/i915/intel_workarounds.c b/drivers/gpu/drm/i915/intel_workarounds.c
-index 9682dd575152..6decd432f4d3 100644
+index 2df3538ceba5..5d6843e6f918 100644
 --- a/drivers/gpu/drm/i915/intel_workarounds.c
 +++ b/drivers/gpu/drm/i915/intel_workarounds.c
 @@ -37,7 +37,7 @@
@@ -82,5 +83,5 @@ index 9682dd575152..6decd432f4d3 100644
   * Keep things in this file ordered by WA type, as per the above (context, GT,
   * display, register whitelist, batchbuffer). Then, inside each type, keep the
 -- 
-2.9.5
+2.7.4
 

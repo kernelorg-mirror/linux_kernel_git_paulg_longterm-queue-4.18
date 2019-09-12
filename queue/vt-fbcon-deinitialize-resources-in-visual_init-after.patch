@@ -1,4 +1,4 @@
-From 7a2be028b1e20b7434cb8019f3bc9812d4b4031b Mon Sep 17 00:00:00 2001
+From 019437be7eed82335e1825b41feef02a69cc6949 Mon Sep 17 00:00:00 2001
 From: Grzegorz Halat <ghalat@redhat.com>
 Date: Fri, 26 Apr 2019 16:59:46 +0200
 Subject: [PATCH] vt/fbcon: deinitialize resources in visual_init() after
@@ -41,6 +41,7 @@ Reviewed-by: Oleksandr Natalenko <oleksandr@redhat.com>
 Acked-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
 index f71b49d65ce8..a8ae36c2fb46 100644

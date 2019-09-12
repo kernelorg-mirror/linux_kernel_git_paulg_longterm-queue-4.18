@@ -1,4 +1,4 @@
-From 8cdc23a3d9ec0944000ad43bad588e36afdc38cd Mon Sep 17 00:00:00 2001
+From e70dd6a81dd67e0b2c6481df4662f161619a615f Mon Sep 17 00:00:00 2001
 From: Roberto Sassu <roberto.sassu@huawei.com>
 Date: Wed, 29 May 2019 15:30:35 +0200
 Subject: [PATCH] ima: show rules with IMA_INMASK correctly
@@ -11,12 +11,13 @@ Fixes: 80eae209d63ac ("IMA: allow reading back the current IMA policy")
 Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Mimi Zohar <zohar@linux.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/security/integrity/ima/ima_policy.c b/security/integrity/ima/ima_policy.c
-index 0f6fe53cef09..1cc822a59054 100644
+index cdcc9a7b4e24..7729c14ba848 100644
 --- a/security/integrity/ima/ima_policy.c
 +++ b/security/integrity/ima/ima_policy.c
-@@ -1147,10 +1147,10 @@ enum {
+@@ -1014,10 +1014,10 @@ enum {
  };
  
  static const char *const mask_tokens[] = {
@@ -31,7 +32,7 @@ index 0f6fe53cef09..1cc822a59054 100644
  };
  
  #define __ima_hook_stringify(str)	(#str),
-@@ -1210,6 +1210,7 @@ int ima_policy_show(struct seq_file *m, void *v)
+@@ -1077,6 +1077,7 @@ int ima_policy_show(struct seq_file *m, void *v)
  	struct ima_rule_entry *entry = v;
  	int i;
  	char tbuf[64] = {0,};
@@ -39,7 +40,7 @@ index 0f6fe53cef09..1cc822a59054 100644
  
  	rcu_read_lock();
  
-@@ -1233,15 +1234,17 @@ int ima_policy_show(struct seq_file *m, void *v)
+@@ -1100,15 +1101,17 @@ int ima_policy_show(struct seq_file *m, void *v)
  	if (entry->flags & IMA_FUNC)
  		policy_func_show(m, entry->func);
  
@@ -63,5 +64,5 @@ index 0f6fe53cef09..1cc822a59054 100644
  	}
  
 -- 
-2.9.5
+2.7.4
 

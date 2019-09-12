@@ -1,4 +1,4 @@
-From ef4021fe5fd77ced0323cede27979d80a56211ca Mon Sep 17 00:00:00 2001
+From 5d12699316d7edbca4cb5d3a54f37078128a441a Mon Sep 17 00:00:00 2001
 From: Steffen Maier <maier@linux.ibm.com>
 Date: Thu, 23 May 2019 15:23:46 +0200
 Subject: [PATCH] scsi: zfcp: fix to prevent port_remove with pure auto scan
@@ -46,12 +46,13 @@ Fixes: f8210e34887e ("[SCSI] zfcp: Allow midlayer to scan for LUNs when running 
 Cc: <stable@vger.kernel.org> #2.6.37+
 Reviewed-by: Benjamin Block <bblock@linux.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/scsi/zfcp_ext.h b/drivers/s390/scsi/zfcp_ext.h
-index c6acca521ffe..31e8a7240fd7 100644
+index 1b4d6a3afb8f..3d971ffbd4bc 100644
 --- a/drivers/s390/scsi/zfcp_ext.h
 +++ b/drivers/s390/scsi/zfcp_ext.h
-@@ -167,6 +167,7 @@ extern const struct attribute_group *zfcp_port_attr_groups[];
+@@ -164,6 +164,7 @@ extern const struct attribute_group *zfcp_port_attr_groups[];
  extern struct mutex zfcp_sysfs_port_units_mutex;
  extern struct device_attribute *zfcp_sysfs_sdev_attrs[];
  extern struct device_attribute *zfcp_sysfs_shost_attrs[];
@@ -60,10 +61,10 @@ index c6acca521ffe..31e8a7240fd7 100644
  /* zfcp_unit.c */
  extern int zfcp_unit_add(struct zfcp_port *, u64);
 diff --git a/drivers/s390/scsi/zfcp_scsi.c b/drivers/s390/scsi/zfcp_scsi.c
-index 221d0dfb8493..e9ded2befa0d 100644
+index a4bbfa4ef653..588bf5ac6fb9 100644
 --- a/drivers/s390/scsi/zfcp_scsi.c
 +++ b/drivers/s390/scsi/zfcp_scsi.c
-@@ -129,6 +129,15 @@ static int zfcp_scsi_slave_alloc(struct scsi_device *sdev)
+@@ -125,6 +125,15 @@ static int zfcp_scsi_slave_alloc(struct scsi_device *sdev)
  
  	zfcp_sdev->erp_action.port = port;
  
@@ -184,5 +185,5 @@ index 1bf0a0984a09..e67bf7388cae 100644
  out:
  	mutex_unlock(&zfcp_sysfs_port_units_mutex);
 -- 
-2.9.5
+2.7.4
 

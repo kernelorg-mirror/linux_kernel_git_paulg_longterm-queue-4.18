@@ -1,4 +1,4 @@
-From d27e5e07f9c49bf2a6a4ef254ce531c1b4fb5a38 Mon Sep 17 00:00:00 2001
+From d87552909b695f05db6160623841b0b957f8eb47 Mon Sep 17 00:00:00 2001
 From: Steffen Maier <maier@linux.ibm.com>
 Date: Thu, 23 May 2019 15:23:45 +0200
 Subject: [PATCH] scsi: zfcp: fix missing zfcp_port reference put on -EBUSY
@@ -16,6 +16,7 @@ Cc: <stable@vger.kernel.org> #3.7+
 Reviewed-by: Jens Remus <jremus@linux.ibm.com>
 Reviewed-by: Benjamin Block <bblock@linux.ibm.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/s390/scsi/zfcp_sysfs.c b/drivers/s390/scsi/zfcp_sysfs.c
 index b277be6f7611..2d78732b270b 100644
@@ -30,5 +31,5 @@ index b277be6f7611..2d78732b270b 100644
  	}
  	/* port is about to be removed, so no more unit_add */
 -- 
-2.9.5
+2.7.4
 

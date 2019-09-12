@@ -1,4 +1,4 @@
-From 5593530e56943182ebb6d81eca8a3be6db6dbba4 Mon Sep 17 00:00:00 2001
+From bbad7f6e6b8eec6f9295bc2b41ac24d18a5067a1 Mon Sep 17 00:00:00 2001
 From: "David S. Miller" <davem@davemloft.net>
 Date: Fri, 17 May 2019 12:15:05 -0700
 Subject: [PATCH] Revert "tipc: fix modprobe tipc failed after switch order of
@@ -11,12 +11,13 @@ This reverts commit 532b0f7ece4cb2ffd24dc723ddf55242d1188e5e.
 More revisions coming up.
 
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/core.c b/net/tipc/core.c
-index 7d05d6823545..ddd2e0f67c07 100644
+index d7b0688c98dd..dbfc1e8b2866 100644
 --- a/net/tipc/core.c
 +++ b/net/tipc/core.c
-@@ -68,10 +68,6 @@ static int __net_init tipc_init_net(struct net *net)
+@@ -66,10 +66,6 @@ static int __net_init tipc_init_net(struct net *net)
  	INIT_LIST_HEAD(&tn->node_list);
  	spin_lock_init(&tn->node_list_lock);
  
@@ -27,7 +28,7 @@ index 7d05d6823545..ddd2e0f67c07 100644
  	err = tipc_sk_rht_init(net);
  	if (err)
  		goto out_sk_rht;
-@@ -98,8 +94,6 @@ out_subscr:
+@@ -96,8 +92,6 @@ static int __net_init tipc_init_net(struct net *net)
  out_nametbl:
  	tipc_sk_rht_destroy(net);
  out_sk_rht:
@@ -36,7 +37,7 @@ index 7d05d6823545..ddd2e0f67c07 100644
  	return err;
  }
  
-@@ -110,7 +104,6 @@ static void __net_exit tipc_exit_net(struct net *net)
+@@ -108,7 +102,6 @@ static void __net_exit tipc_exit_net(struct net *net)
  	tipc_bcast_stop(net);
  	tipc_nametbl_stop(net);
  	tipc_sk_rht_destroy(net);
@@ -44,7 +45,7 @@ index 7d05d6823545..ddd2e0f67c07 100644
  }
  
  static struct pernet_operations tipc_net_ops = {
-@@ -146,6 +139,10 @@ static int __init tipc_init(void)
+@@ -144,6 +137,10 @@ static int __init tipc_init(void)
  	if (err)
  		goto out_pernet;
  
@@ -55,7 +56,7 @@ index 7d05d6823545..ddd2e0f67c07 100644
  	err = tipc_bearer_setup();
  	if (err)
  		goto out_bearer;
-@@ -153,6 +150,8 @@ static int __init tipc_init(void)
+@@ -151,6 +148,8 @@ static int __init tipc_init(void)
  	pr_info("Started in single node mode\n");
  	return 0;
  out_bearer:
@@ -64,7 +65,7 @@ index 7d05d6823545..ddd2e0f67c07 100644
  	unregister_pernet_subsys(&tipc_net_ops);
  out_pernet:
  	tipc_unregister_sysctl();
-@@ -168,6 +167,7 @@ out_netlink:
+@@ -166,6 +165,7 @@ static int __init tipc_init(void)
  static void __exit tipc_exit(void)
  {
  	tipc_bearer_cleanup();
@@ -73,5 +74,5 @@ index 7d05d6823545..ddd2e0f67c07 100644
  	tipc_netlink_stop();
  	tipc_netlink_compat_stop();
 -- 
-2.9.5
+2.7.4
 

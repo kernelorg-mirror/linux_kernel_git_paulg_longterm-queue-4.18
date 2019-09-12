@@ -1,4 +1,4 @@
-From 597c56e372dab2c7f79b8d700aad3a5deebf9d1b Mon Sep 17 00:00:00 2001
+From 446c47e63f5a59a19c7661d6a71a1a3ea63d61a8 Mon Sep 17 00:00:00 2001
 From: Henry Lin <henryl@nvidia.com>
 Date: Wed, 22 May 2019 14:33:57 +0300
 Subject: [PATCH] xhci: update bounce buffer with correct sg num
@@ -23,9 +23,10 @@ Cc: <stable@vger.kernel.org> # v4.8+
 Signed-off-by: Henry Lin <henryl@nvidia.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index fed3385aeac0..ef7c8698772e 100644
+index f054464347c9..0d061f897384 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
 @@ -656,6 +656,7 @@ static void xhci_unmap_td_bounce_buffer(struct xhci_hcd *xhci,
@@ -54,7 +55,7 @@ index fed3385aeac0..ef7c8698772e 100644
  	seg->bounce_len = 0;
  	seg->bounce_offs = 0;
  }
-@@ -3127,6 +3131,7 @@ static int xhci_align_td(struct xhci_hcd *xhci, struct urb *urb, u32 enqd_len,
+@@ -3104,6 +3108,7 @@ static int xhci_align_td(struct xhci_hcd *xhci, struct urb *urb, u32 enqd_len,
  	unsigned int unalign;
  	unsigned int max_pkt;
  	u32 new_buff_len;
@@ -62,7 +63,7 @@ index fed3385aeac0..ef7c8698772e 100644
  
  	max_pkt = usb_endpoint_maxp(&urb->ep->desc);
  	unalign = (enqd_len + *trb_buff_len) % max_pkt;
-@@ -3157,8 +3162,12 @@ static int xhci_align_td(struct xhci_hcd *xhci, struct urb *urb, u32 enqd_len,
+@@ -3134,8 +3139,12 @@ static int xhci_align_td(struct xhci_hcd *xhci, struct urb *urb, u32 enqd_len,
  
  	/* create a max max_pkt sized bounce buffer pointed to by last trb */
  	if (usb_urb_dir_out(urb)) {
@@ -77,5 +78,5 @@ index fed3385aeac0..ef7c8698772e 100644
  						 max_pkt, DMA_TO_DEVICE);
  	} else {
 -- 
-2.9.5
+2.7.4
 

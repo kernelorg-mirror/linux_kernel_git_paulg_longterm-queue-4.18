@@ -1,4 +1,4 @@
-From 3ea3091f1bd8586125848c62be295910e9802af0 Mon Sep 17 00:00:00 2001
+From de452a1739d6f4756deb69fefbed357ade9e7cee Mon Sep 17 00:00:00 2001
 From: Shuah Khan <skhan@linuxfoundation.org>
 Date: Wed, 29 May 2019 13:46:15 -0600
 Subject: [PATCH] usbip: usbip_host: fix stub_dev lock context imbalance
@@ -42,6 +42,7 @@ Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Fixes: 0c9e8b3cad65 ("usbip: usbip_host: fix BUG: sleeping function called from invalid context")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/usbip/stub_dev.c b/drivers/usb/usbip/stub_dev.c
 index d094c96643d2..7931e6cecc70 100644
@@ -96,7 +97,7 @@ index d094c96643d2..7931e6cecc70 100644
  	rc = stub_add_files(&udev->dev);
  	if (rc) {
  		dev_err(&udev->dev, "stub_add_files for %s\n", udev_busid);
-@@ -395,11 +398,17 @@ err_port:
+@@ -395,11 +398,17 @@ static int stub_probe(struct usb_device *udev)
  	spin_lock(&busid_priv->busid_lock);
  	busid_priv->sdev = NULL;
  	busid_priv->status = save_status;
@@ -150,5 +151,5 @@ index d094c96643d2..7931e6cecc70 100644
  
  #ifdef CONFIG_PM
 -- 
-2.9.5
+2.7.4
 

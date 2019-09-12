@@ -1,4 +1,4 @@
-From ef4d6f6b275c498f8e5626c99dbeefdc5027f843 Mon Sep 17 00:00:00 2001
+From cfdbe6e1518341e79f4bd5b38e681b98044d5454 Mon Sep 17 00:00:00 2001
 From: Rasmus Villemoes <linux@rasmusvillemoes.dk>
 Date: Tue, 14 May 2019 15:43:27 -0700
 Subject: [PATCH] include/linux/bitops.h: sanitize rotate primitives
@@ -48,9 +48,10 @@ Cc: Jacek Anaszewski <jacek.anaszewski@gmail.com>
 Cc: Pavel Machek <pavel@ucw.cz>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/bitops.h b/include/linux/bitops.h
-index 602af23b98c7..cf074bce3eb3 100644
+index 7ddb1349394d..7ac2e46112b7 100644
 --- a/include/linux/bitops.h
 +++ b/include/linux/bitops.h
 @@ -60,7 +60,7 @@ static __always_inline unsigned long hweight_long(unsigned long w)
@@ -126,5 +127,5 @@ index 602af23b98c7..cf074bce3eb3 100644
  
  /**
 -- 
-2.9.5
+2.7.4
 

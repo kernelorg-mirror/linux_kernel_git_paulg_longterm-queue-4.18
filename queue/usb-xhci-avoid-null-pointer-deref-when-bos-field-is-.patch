@@ -1,4 +1,4 @@
-From 7aa1bb2ffd84d6b9b5f546b079bb15cd0ab6e76e Mon Sep 17 00:00:00 2001
+From 7ceaaecad19da11d8d3234155e5153d272424ad4 Mon Sep 17 00:00:00 2001
 From: Carsten Schmid <carsten_schmid@mentor.com>
 Date: Wed, 22 May 2019 14:33:59 +0300
 Subject: [PATCH] usb: xhci: avoid null pointer deref when bos field is NULL
@@ -79,12 +79,13 @@ Cc: Stable <stable@vger.kernel.org>
 Signed-off-by: Carsten Schmid <carsten_schmid@mentor.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index a9bb796794e3..048a675bbc52 100644
+index 838afcaeb4e8..b89060ced5f8 100644
 --- a/drivers/usb/host/xhci.c
 +++ b/drivers/usb/host/xhci.c
-@@ -4320,7 +4320,6 @@ static int xhci_set_usb2_hardware_lpm(struct usb_hcd *hcd,
+@@ -4287,7 +4287,6 @@ static int xhci_set_usb2_hardware_lpm(struct usb_hcd *hcd,
  	pm_addr = ports[port_num]->addr + PORTPMSC;
  	pm_val = readl(pm_addr);
  	hlpm_addr = ports[port_num]->addr + PORTHLPMC;
@@ -92,7 +93,7 @@ index a9bb796794e3..048a675bbc52 100644
  
  	xhci_dbg(xhci, "%s port %d USB2 hardware LPM\n",
  			enable ? "enable" : "disable", port_num + 1);
-@@ -4332,6 +4331,7 @@ static int xhci_set_usb2_hardware_lpm(struct usb_hcd *hcd,
+@@ -4299,6 +4298,7 @@ static int xhci_set_usb2_hardware_lpm(struct usb_hcd *hcd,
  			 * default one which works with mixed HIRD and BESL
  			 * systems. See XHCI_DEFAULT_BESL definition in xhci.h
  			 */
@@ -101,5 +102,5 @@ index a9bb796794e3..048a675bbc52 100644
  			    (field & USB_BESL_BASELINE_VALID))
  				hird = USB_GET_BESL_BASELINE(field);
 -- 
-2.9.5
+2.7.4
 

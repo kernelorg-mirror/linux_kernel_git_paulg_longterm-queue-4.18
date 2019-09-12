@@ -1,4 +1,4 @@
-From ffe0b05c1ab63867e7401cc6ad41261a2e51e40e Mon Sep 17 00:00:00 2001
+From 82559b9558163a3a0524d250b3d50080fd2fb083 Mon Sep 17 00:00:00 2001
 From: Jiri Slaby <jslaby@suse.cz>
 Date: Fri, 31 May 2019 22:30:26 -0700
 Subject: [PATCH] memcg: make it work on sparse non-0-node systems
@@ -52,6 +52,7 @@ Cc: Raghavendra K T <raghavendra.kt@linux.vnet.ibm.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/list_lru.h b/include/linux/list_lru.h
 index 96def9d15b1b..c1c5c13762a6 100644

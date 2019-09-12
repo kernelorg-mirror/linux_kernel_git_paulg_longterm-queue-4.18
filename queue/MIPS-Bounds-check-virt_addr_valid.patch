@@ -1,4 +1,4 @@
-From 074a1e1167afd82c26f6d03a9a8b997d564bb241 Mon Sep 17 00:00:00 2001
+From 06cad485b828f4b53dac0690304a124a80a11dd1 Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@mips.com>
 Date: Tue, 28 May 2019 17:05:03 +0000
 Subject: [PATCH] MIPS: Bounds check virt_addr_valid
@@ -52,6 +52,7 @@ URL: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=929366
 Cc: stable@vger.kernel.org # v4.12+
 Cc: linux-mips@vger.kernel.org
 Cc: Yunqiang Su <ysu@wavecomp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/mm/mmap.c b/arch/mips/mm/mmap.c
 index 2f616ebeb7e0..7755a1fad05a 100644
@@ -70,5 +71,5 @@ index 2f616ebeb7e0..7755a1fad05a 100644
  }
  EXPORT_SYMBOL_GPL(__virt_addr_valid);
 -- 
-2.9.5
+2.7.4
 

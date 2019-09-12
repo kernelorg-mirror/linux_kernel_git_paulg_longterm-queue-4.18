@@ -1,4 +1,4 @@
-From 4970b42d5c362bf873982db7d93245c5281e58f4 Mon Sep 17 00:00:00 2001
+From bcfaddd317c0f51935713a2e516d09778cc9a822 Mon Sep 17 00:00:00 2001
 From: Hangbin Liu <liuhangbin@gmail.com>
 Date: Wed, 5 Jun 2019 12:27:14 +0800
 Subject: [PATCH] Revert "fib_rules: return 0 directly if an exactly same rule
@@ -25,12 +25,13 @@ Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
 Reviewed-by: Nathan Chancellor <natechancellor@gmail.com>
 Tested-by: Nathan Chancellor <natechancellor@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/fib_rules.c b/net/core/fib_rules.c
-index 43f0115cce9c..18f8dd8329ed 100644
+index 7682c460bc1d..f64aa13811ea 100644
 --- a/net/core/fib_rules.c
 +++ b/net/core/fib_rules.c
-@@ -757,9 +757,9 @@ int fib_nl_newrule(struct sk_buff *skb, struct nlmsghdr *nlh,
+@@ -756,9 +756,9 @@ int fib_nl_newrule(struct sk_buff *skb, struct nlmsghdr *nlh,
  	if (err)
  		goto errout;
  
@@ -44,5 +45,5 @@ index 43f0115cce9c..18f8dd8329ed 100644
  	}
  
 -- 
-2.9.5
+2.7.4
 

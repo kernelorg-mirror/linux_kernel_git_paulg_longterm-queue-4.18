@@ -1,4 +1,4 @@
-From 49ce881c0d4c4a7a35358d9dccd5f26d0e56fc61 Mon Sep 17 00:00:00 2001
+From 2eec98899d5ba7f98c1f9d52f7d681b3d2a30977 Mon Sep 17 00:00:00 2001
 From: Jisheng Zhang <Jisheng.Zhang@synaptics.com>
 Date: Wed, 22 May 2019 10:05:09 +0000
 Subject: [PATCH] net: stmmac: fix reset gpio free missing
@@ -15,12 +15,13 @@ gpio could be freed properly.
 Fixes: 984203ceff27 ("net: stmmac: mdio: remove reset gpio free")
 Signed-off-by: Jisheng Zhang <Jisheng.Zhang@synaptics.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_mdio.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_mdio.c
-index bdd351597b55..093a223fe408 100644
+index 541602d70c24..16a9f90f5f27 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_mdio.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_mdio.c
-@@ -267,7 +267,8 @@ int stmmac_mdio_reset(struct mii_bus *bus)
+@@ -157,7 +157,8 @@ int stmmac_mdio_reset(struct mii_bus *bus)
  			of_property_read_u32_array(np,
  				"snps,reset-delays-us", data->delays, 3);
  
@@ -31,5 +32,5 @@ index bdd351597b55..093a223fe408 100644
  		}
  
 -- 
-2.9.5
+2.7.4
 

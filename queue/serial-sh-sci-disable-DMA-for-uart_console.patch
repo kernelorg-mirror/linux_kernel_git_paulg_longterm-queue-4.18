@@ -1,4 +1,4 @@
-From 099506cbbc79c0bd52b19cb6b930f256dabc3950 Mon Sep 17 00:00:00 2001
+From 00224e069de8ef3834738f1246ff86bba4297a0c Mon Sep 17 00:00:00 2001
 From: "George G. Davis" <george_davis@mentor.com>
 Date: Tue, 14 May 2019 23:29:34 -0400
 Subject: [PATCH] serial: sh-sci: disable DMA for uart_console
@@ -20,12 +20,13 @@ Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Cc: stable@vger.kernel.org
 Signed-off-by: George G. Davis <george_davis@mentor.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
-index 3cd139752d3f..abc705716aa0 100644
+index 60a2c4211276..dae77fdaff95 100644
 --- a/drivers/tty/serial/sh-sci.c
 +++ b/drivers/tty/serial/sh-sci.c
-@@ -1557,6 +1557,13 @@ static void sci_request_dma(struct uart_port *port)
+@@ -1510,6 +1510,13 @@ static void sci_request_dma(struct uart_port *port)
  
  	dev_dbg(port->dev, "%s: port %d\n", __func__, port->line);
  
@@ -40,5 +41,5 @@ index 3cd139752d3f..abc705716aa0 100644
  		return;
  
 -- 
-2.9.5
+2.7.4
 

@@ -1,4 +1,4 @@
-From 31fad7d41e73731f05b8053d17078638cf850fa6 Mon Sep 17 00:00:00 2001
+From 3d172a2016057ba9a661c80a91fe33d2241d3cbf Mon Sep 17 00:00:00 2001
 From: Roberto Bergantinos Corpas <rbergant@redhat.com>
 Date: Tue, 28 May 2019 09:38:14 +0200
 Subject: [PATCH] CIFS: cifs_read_allocate_pages: don't iterate through whole
@@ -15,12 +15,13 @@ Signed-off-by: Roberto Bergantinos Corpas <rbergant@redhat.com>
 Acked-by: Pavel Shilovsky <pshilov@microsoft.com>
 Signed-off-by: Steve French <stfrench@microsoft.com>
 CC: Stable <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/cifs/file.c b/fs/cifs/file.c
-index ce9a5be11df5..06e27ac6d82c 100644
+index d6b45682833b..23cee91ed442 100644
 --- a/fs/cifs/file.c
 +++ b/fs/cifs/file.c
-@@ -3216,7 +3216,9 @@ cifs_read_allocate_pages(struct cifs_readdata *rdata, unsigned int nr_pages)
+@@ -2988,7 +2988,9 @@ cifs_read_allocate_pages(struct cifs_readdata *rdata, unsigned int nr_pages)
  	}
  
  	if (rc) {
@@ -32,5 +33,5 @@ index ce9a5be11df5..06e27ac6d82c 100644
  			rdata->pages[i] = NULL;
  		}
 -- 
-2.9.5
+2.7.4
 

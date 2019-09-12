@@ -1,4 +1,4 @@
-From 9c70b0d20c6cae6c744498c913f65bff5a92ffbb Mon Sep 17 00:00:00 2001
+From 312bdcee94c3a2828e7d6edd0af8230a3ceed8ca Mon Sep 17 00:00:00 2001
 From: Vivien Didelot <vivien.didelot@gmail.com>
 Date: Mon, 3 Jun 2019 16:57:13 -0400
 Subject: [PATCH] ethtool: fix potential userspace buffer overflow
@@ -25,6 +25,7 @@ While at it, remove the redundant check for non-null regbuf.
 Signed-off-by: Vivien Didelot <vivien.didelot@gmail.com>
 Reviewed-by: Michal Kubecek <mkubecek@suse.cz>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/ethtool.c b/net/core/ethtool.c
 index eea543a27b62..812256647b69 100644

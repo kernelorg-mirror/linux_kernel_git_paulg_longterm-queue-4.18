@@ -1,4 +1,4 @@
-From afa0925c6fcc6a8f610e996ca09bc3215048033c Mon Sep 17 00:00:00 2001
+From 77df240275bdf4393553baeeed4f8637e585583a Mon Sep 17 00:00:00 2001
 From: Willem de Bruijn <willemb@google.com>
 Date: Fri, 31 May 2019 12:37:23 -0400
 Subject: [PATCH] packet: unconditionally free po->rollover
@@ -20,12 +20,13 @@ Reported-by: syzbot <syzkaller@googlegroups.com>
 Diagnosed-by: Dmitry Vyukov <dvyukov@google.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index fbc775fbf712..d4889bf7248e 100644
+index 394fd7967b78..ba0dbd164c02 100644
 --- a/net/packet/af_packet.c
 +++ b/net/packet/af_packet.c
-@@ -3014,8 +3014,8 @@ static int packet_release(struct socket *sock)
+@@ -3013,8 +3013,8 @@ static int packet_release(struct socket *sock)
  
  	synchronize_net();
  
@@ -36,5 +37,5 @@ index fbc775fbf712..d4889bf7248e 100644
  		kfree(f);
  	}
 -- 
-2.9.5
+2.7.4
 

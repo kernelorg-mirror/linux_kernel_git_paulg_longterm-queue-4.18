@@ -1,4 +1,4 @@
-From 46ad4ce726d712a8028d7dfb9b296bd342ccc157 Mon Sep 17 00:00:00 2001
+From 4f6376b292e2336d6256dc445411c961e417e584 Mon Sep 17 00:00:00 2001
 From: Ivan Khoronzhuk <ivan.khoronzhuk@linaro.org>
 Date: Fri, 31 May 2019 16:47:25 +0300
 Subject: [PATCH] net: ethernet: ti: cpsw_ethtool: fix ethtool ring param set
@@ -13,6 +13,7 @@ Fixes: 37e2d99b59c476 ("ethtool: Ensure new ring parameters are within bounds du
 Signed-off-by: Ivan Khoronzhuk <ivan.khoronzhuk@linaro.org>
 Reviewed-by: Grygorii Strashko <grygorii.strashko@ti.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/ti/cpsw.c b/drivers/net/ethernet/ti/cpsw.c
 index 3e34cb8ac1d3..bf927b2c5b17 100644

@@ -1,4 +1,4 @@
-From d90c06d57027203f73021bb7ddb30b800d65c636 Mon Sep 17 00:00:00 2001
+From a5dbfaf99711e949fa4c9acc0c3e015c67679a94 Mon Sep 17 00:00:00 2001
 From: Chris Wilson <chris@chris-wilson.co.uk>
 Date: Fri, 1 Mar 2019 14:03:47 +0000
 Subject: [PATCH] drm/i915: Fix I915_EXEC_RING_MASK
@@ -17,12 +17,13 @@ Cc: Tvrtko Ursulin <tvrtko.ursulin@intel.com>
 Cc: <stable@vger.kernel.org> # v4.6+
 Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190301140404.26690-21-chris@chris-wilson.co.uk
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/uapi/drm/i915_drm.h b/include/uapi/drm/i915_drm.h
-index b10eea3f6d24..1a60642c1d61 100644
+index 7f5634ce8e88..4671c9150d4d 100644
 --- a/include/uapi/drm/i915_drm.h
 +++ b/include/uapi/drm/i915_drm.h
-@@ -979,7 +979,7 @@ struct drm_i915_gem_execbuffer2 {
+@@ -942,7 +942,7 @@ struct drm_i915_gem_execbuffer2 {
  	 * struct drm_i915_gem_exec_fence *fences.
  	 */
  	__u64 cliprects_ptr;
@@ -32,5 +33,5 @@ index b10eea3f6d24..1a60642c1d61 100644
  #define I915_EXEC_RENDER                 (1<<0)
  #define I915_EXEC_BSD                    (2<<0)
 -- 
-2.9.5
+2.7.4
 

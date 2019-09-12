@@ -1,4 +1,4 @@
-From ce8d24f9a5965a58c588f9342689702a1024433c Mon Sep 17 00:00:00 2001
+From ddf01360f49b9b9350f42d41551502ba7aa7eab0 Mon Sep 17 00:00:00 2001
 From: Andy Duan <fugang.duan@nxp.com>
 Date: Thu, 23 May 2019 01:55:28 +0000
 Subject: [PATCH] net: fec: fix the clk mismatch in failed_reset path
@@ -14,12 +14,13 @@ Reported-by: Baruch Siach <baruch@tkos.co.il>
 Signed-off-by: Fugang Duan <fugang.duan@nxp.com>
 Tested-by: Baruch Siach <baruch@tkos.co.il>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/freescale/fec_main.c b/drivers/net/ethernet/freescale/fec_main.c
-index aa7d4e27c5d1..38f10f7dcbc3 100644
+index 363708e4c2e8..7630371438c4 100644
 --- a/drivers/net/ethernet/freescale/fec_main.c
 +++ b/drivers/net/ethernet/freescale/fec_main.c
-@@ -3556,7 +3556,7 @@ failed_init:
+@@ -3571,7 +3571,7 @@ fec_probe(struct platform_device *pdev)
  	if (fep->reg_phy)
  		regulator_disable(fep->reg_phy);
  failed_reset:
@@ -29,5 +30,5 @@ index aa7d4e27c5d1..38f10f7dcbc3 100644
  failed_regulator:
  	clk_disable_unprepare(fep->clk_ahb);
 -- 
-2.9.5
+2.7.4
 

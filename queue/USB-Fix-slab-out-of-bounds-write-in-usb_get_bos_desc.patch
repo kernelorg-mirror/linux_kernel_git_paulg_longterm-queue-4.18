@@ -1,4 +1,4 @@
-From a03ff54460817c76105f81f3aa8ef655759ccc9a Mon Sep 17 00:00:00 2001
+From 32cf8bca558abce7dfbb709de52c94e5501104a9 Mon Sep 17 00:00:00 2001
 From: Alan Stern <stern@rowland.harvard.edu>
 Date: Mon, 13 May 2019 13:14:29 -0400
 Subject: [PATCH] USB: Fix slab-out-of-bounds write in usb_get_bos_descriptor
@@ -16,12 +16,13 @@ Signed-off-by: Alan Stern <stern@rowland.harvard.edu>
 Reported-and-tested-by: syzbot+71f1e64501a309fcc012@syzkaller.appspotmail.com
 CC: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/config.c b/drivers/usb/core/config.c
-index 20ff036b4c22..9d6cb709ca7b 100644
+index 7b5cb28ffb35..e723ddd79bcf 100644
 --- a/drivers/usb/core/config.c
 +++ b/drivers/usb/core/config.c
-@@ -932,8 +932,8 @@ int usb_get_bos_descriptor(struct usb_device *dev)
+@@ -936,8 +936,8 @@ int usb_get_bos_descriptor(struct usb_device *dev)
  
  	/* Get BOS descriptor */
  	ret = usb_get_descriptor(dev, USB_DT_BOS, 0, bos, USB_DT_BOS_SIZE);
@@ -33,5 +34,5 @@ index 20ff036b4c22..9d6cb709ca7b 100644
  			ret = -ENOMSG;
  		kfree(bos);
 -- 
-2.9.5
+2.7.4
 

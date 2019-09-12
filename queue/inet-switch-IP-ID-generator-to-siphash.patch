@@ -1,4 +1,4 @@
-From df453700e8d81b1bdafdf684365ee2b9431fb702 Mon Sep 17 00:00:00 2001
+From b7986c3223daddddeb51fa7a700e133af0676085 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 27 Mar 2019 12:40:33 -0700
 Subject: [PATCH] inet: switch IP ID generator to siphash
@@ -17,6 +17,7 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: Amit Klein <aksecurity@gmail.com>
 Reported-by: Benny Pinkas <benny@pinkas.net>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/siphash.h b/include/linux/siphash.h
 index fa7a6b9cedbf..bf21591a9e5e 100644
@@ -35,7 +36,7 @@ index fa7a6b9cedbf..bf21591a9e5e 100644
  #ifndef CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS
  u64 __siphash_unaligned(const void *data, size_t len, const siphash_key_t *key);
 diff --git a/include/net/netns/ipv4.h b/include/net/netns/ipv4.h
-index 104a6669e344..7698460a3dd1 100644
+index b02113635091..c5aeb791220d 100644
 --- a/include/net/netns/ipv4.h
 +++ b/include/net/netns/ipv4.h
 @@ -9,6 +9,7 @@
@@ -46,7 +47,7 @@ index 104a6669e344..7698460a3dd1 100644
  
  struct tcpm_hash_bucket;
  struct ctl_table_header;
-@@ -217,5 +218,6 @@ struct netns_ipv4 {
+@@ -214,5 +215,6 @@ struct netns_ipv4 {
  	unsigned int	ipmr_seq;	/* protected by rtnl_mutex */
  
  	atomic_t	rt_genid;
@@ -54,7 +55,7 @@ index 104a6669e344..7698460a3dd1 100644
  };
  #endif
 diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index 14c7fdacaa72..f2688fce39e1 100644
+index acee9ba047ff..7895b21c067e 100644
 --- a/net/ipv4/route.c
 +++ b/net/ipv4/route.c
 @@ -500,15 +500,17 @@ EXPORT_SYMBOL(ip_idents_reserve);
@@ -150,5 +151,5 @@ index 4fe7c90962dd..868ae23dbae1 100644
  }
  EXPORT_SYMBOL(ipv6_select_ident);
 -- 
-2.9.5
+2.7.4
 

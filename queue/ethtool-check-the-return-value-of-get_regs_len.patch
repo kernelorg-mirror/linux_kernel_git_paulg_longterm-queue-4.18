@@ -1,4 +1,4 @@
-From f9fc54d313fab2834f44f516459cdc8ac91d797f Mon Sep 17 00:00:00 2001
+From 14250d7f6ef861947306a577f9f900437211d5dd Mon Sep 17 00:00:00 2001
 From: Yunsheng Lin <linyunsheng@huawei.com>
 Date: Wed, 26 Dec 2018 19:51:46 +0800
 Subject: [PATCH] ethtool: check the return value of get_regs_len
@@ -11,12 +11,13 @@ len by sending cmd to firmware.
 
 Signed-off-by: Yunsheng Lin <linyunsheng@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/ethtool.c b/net/core/ethtool.c
-index d05402868575..158264f7cfaf 100644
+index 812256647b69..f488428b2b09 100644
 --- a/net/core/ethtool.c
 +++ b/net/core/ethtool.c
-@@ -793,8 +793,13 @@ static noinline_for_stack int ethtool_get_drvinfo(struct net_device *dev,
+@@ -879,8 +879,13 @@ static noinline_for_stack int ethtool_get_drvinfo(struct net_device *dev,
  		if (rc >= 0)
  			info.n_priv_flags = rc;
  	}
@@ -32,7 +33,7 @@ index d05402868575..158264f7cfaf 100644
  	if (ops->get_eeprom_len)
  		info.eedump_len = ops->get_eeprom_len(dev);
  
-@@ -1337,6 +1342,9 @@ static int ethtool_get_regs(struct net_device *dev, char __user *useraddr)
+@@ -1420,6 +1425,9 @@ static int ethtool_get_regs(struct net_device *dev, char __user *useraddr)
  		return -EFAULT;
  
  	reglen = ops->get_regs_len(dev);
@@ -43,5 +44,5 @@ index d05402868575..158264f7cfaf 100644
  		regs.len = reglen;
  
 -- 
-2.9.5
+2.7.4
 

@@ -1,4 +1,4 @@
-From 3c0dab44e22782359a0a706cbce72de99a22aa75 Mon Sep 17 00:00:00 2001
+From 6922497dcd864d3bd2281c69ccb3d0ac6f390271 Mon Sep 17 00:00:00 2001
 From: Nadav Amit <namit@vmware.com>
 Date: Thu, 25 Apr 2019 17:11:29 -0700
 Subject: [PATCH] x86/ftrace: Set trampoline pages as executable
@@ -31,12 +31,13 @@ Cc: Rik van Riel <riel@surriel.com>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: https://lkml.kernel.org/r/20190426001143.4983-10-namit@vmware.com
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/ftrace.c b/arch/x86/kernel/ftrace.c
-index ef49517f6bb2..53ba1aa3a01f 100644
+index 38c798b1dbd2..9f033dfd2766 100644
 --- a/arch/x86/kernel/ftrace.c
 +++ b/arch/x86/kernel/ftrace.c
-@@ -730,6 +730,7 @@ create_trampoline(struct ftrace_ops *ops, unsigned int *tramp_size)
+@@ -761,6 +761,7 @@ create_trampoline(struct ftrace_ops *ops, unsigned int *tramp_size)
  	unsigned long end_offset;
  	unsigned long op_offset;
  	unsigned long offset;
@@ -44,7 +45,7 @@ index ef49517f6bb2..53ba1aa3a01f 100644
  	unsigned long size;
  	unsigned long retq;
  	unsigned long *ptr;
-@@ -762,6 +763,7 @@ create_trampoline(struct ftrace_ops *ops, unsigned int *tramp_size)
+@@ -793,6 +794,7 @@ create_trampoline(struct ftrace_ops *ops, unsigned int *tramp_size)
  		return 0;
  
  	*tramp_size = size + RET_SIZE + sizeof(void *);
@@ -52,7 +53,7 @@ index ef49517f6bb2..53ba1aa3a01f 100644
  
  	/* Copy ftrace_caller onto the trampoline memory */
  	ret = probe_kernel_read(trampoline, (void *)start_offset, size);
-@@ -806,6 +808,12 @@ create_trampoline(struct ftrace_ops *ops, unsigned int *tramp_size)
+@@ -837,6 +839,12 @@ create_trampoline(struct ftrace_ops *ops, unsigned int *tramp_size)
  	/* ALLOC_TRAMP flags lets us know we created it */
  	ops->flags |= FTRACE_OPS_FL_ALLOC_TRAMP;
  
@@ -66,5 +67,5 @@ index ef49517f6bb2..53ba1aa3a01f 100644
  fail:
  	tramp_free(trampoline, *tramp_size);
 -- 
-2.9.5
+2.7.4
 

@@ -1,4 +1,4 @@
-From 1d25724b41fad7eeb2c3058a5c8190d6ece73e08 Mon Sep 17 00:00:00 2001
+From 02bb5949222a68781678233bf90355ed6390ef31 Mon Sep 17 00:00:00 2001
 From: Daniel Drake <drake@endlessm.com>
 Date: Tue, 23 Apr 2019 17:28:10 +0800
 Subject: [PATCH] drm/i915/fbc: disable framebuffer compression on GeminiLake
@@ -24,12 +24,13 @@ Signed-off-by: Daniel Drake <drake@endlessm.com>
 Signed-off-by: Jian-Hong Pan <jian-hong@endlessm.com>
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190423092810.28359-1-jian-hong@endlessm.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/i915/intel_fbc.c b/drivers/gpu/drm/i915/intel_fbc.c
-index c805a0966395..5679f2fffb7c 100644
+index b431b6733cc1..a4807e591e2c 100644
 --- a/drivers/gpu/drm/i915/intel_fbc.c
 +++ b/drivers/gpu/drm/i915/intel_fbc.c
-@@ -1280,6 +1280,10 @@ static int intel_sanitize_fbc_option(struct drm_i915_private *dev_priv)
+@@ -1372,6 +1372,10 @@ static int intel_sanitize_fbc_option(struct drm_i915_private *dev_priv)
  	if (!HAS_FBC(dev_priv))
  		return 0;
  
@@ -41,5 +42,5 @@ index c805a0966395..5679f2fffb7c 100644
  		return 1;
  
 -- 
-2.9.5
+2.7.4
 

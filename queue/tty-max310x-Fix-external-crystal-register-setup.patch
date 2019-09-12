@@ -1,4 +1,4 @@
-From 5d24f455c182d5116dd5db8e1dc501115ecc9c2c Mon Sep 17 00:00:00 2001
+From 5f49f23fcb3f8ef46fa1c079a120287bba32c7f4 Mon Sep 17 00:00:00 2001
 From: Joe Burmeister <joe.burmeister@devtank.co.uk>
 Date: Mon, 13 May 2019 11:23:57 +0100
 Subject: [PATCH] tty: max310x: Fix external crystal register setup
@@ -22,12 +22,13 @@ board able to send or receive data.
 Signed-off-by: Joe Burmeister <joe.burmeister@devtank.co.uk>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/max310x.c b/drivers/tty/serial/max310x.c
-index 450ba6d7996c..e5aebbf5f302 100644
+index b0073f0c8b0e..40e1eab5240f 100644
 --- a/drivers/tty/serial/max310x.c
 +++ b/drivers/tty/serial/max310x.c
-@@ -581,7 +581,7 @@ static int max310x_set_ref_clk(struct device *dev, struct max310x_port *s,
+@@ -576,7 +576,7 @@ static int max310x_set_ref_clk(struct max310x_port *s, unsigned long freq,
  	}
  
  	/* Configure clock source */
@@ -37,5 +38,5 @@ index 450ba6d7996c..e5aebbf5f302 100644
  	/* Configure PLL */
  	if (pllcfg) {
 -- 
-2.9.5
+2.7.4
 

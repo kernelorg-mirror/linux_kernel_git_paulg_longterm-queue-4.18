@@ -1,4 +1,4 @@
-From 84b3fd1fc9592d431e23b077e692fa4e3fd0f086 Mon Sep 17 00:00:00 2001
+From 3c45f2c26bc1378093e02d44f7b08485344e8291 Mon Sep 17 00:00:00 2001
 From: Rasmus Villemoes <rasmus.villemoes@prevas.dk>
 Date: Wed, 29 May 2019 07:02:11 +0000
 Subject: [PATCH] net: dsa: mv88e6xxx: fix handling of upper half of
@@ -14,12 +14,13 @@ Fixes: 6e46e2d821bb ("net: dsa: mv88e6xxx: Fix u64 statistics")
 Signed-off-by: Rasmus Villemoes <rasmus.villemoes@prevas.dk>
 Reviewed-by: Vivien Didelot <vivien.didelot@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/dsa/mv88e6xxx/chip.c b/drivers/net/dsa/mv88e6xxx/chip.c
-index 28414db979b0..12f165a71a6c 100644
+index 226e6be6097b..39df17c82c27 100644
 --- a/drivers/net/dsa/mv88e6xxx/chip.c
 +++ b/drivers/net/dsa/mv88e6xxx/chip.c
-@@ -785,7 +785,7 @@ static uint64_t _mv88e6xxx_get_ethtool_stat(struct mv88e6xxx_chip *chip,
+@@ -784,7 +784,7 @@ static uint64_t _mv88e6xxx_get_ethtool_stat(struct mv88e6xxx_chip *chip,
  			err = mv88e6xxx_port_read(chip, port, s->reg + 1, &reg);
  			if (err)
  				return U64_MAX;
@@ -29,5 +30,5 @@ index 28414db979b0..12f165a71a6c 100644
  		break;
  	case STATS_TYPE_BANK1:
 -- 
-2.9.5
+2.7.4
 

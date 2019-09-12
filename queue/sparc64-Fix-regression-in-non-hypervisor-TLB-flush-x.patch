@@ -1,4 +1,4 @@
-From d3c976c14ad8af421134c428b0a89ff8dd3bd8f8 Mon Sep 17 00:00:00 2001
+From 8f862345de995e73cbbe17d7f16a9e6f511f55aa Mon Sep 17 00:00:00 2001
 From: James Clarke <jrtc27@jrtc27.com>
 Date: Wed, 29 May 2019 22:31:31 +0100
 Subject: [PATCH] sparc64: Fix regression in non-hypervisor TLB flush xcall
@@ -17,6 +17,7 @@ Reported-by: Meelis Roos <mroos@linux.ee>
 Tested-by: Meelis Roos <mroos@linux.ee>
 Signed-off-by: James Clarke <jrtc27@jrtc27.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/sparc/mm/ultra.S b/arch/sparc/mm/ultra.S
 index d245f89d1395..d220b6848746 100644
@@ -41,5 +42,5 @@ index d245f89d1395..d220b6848746 100644
  	or		%g1, 0x20, %g1		! Nucleus
  1:	stxa		%g0, [%g1 + %g3] ASI_DMMU_DEMAP
 -- 
-2.9.5
+2.7.4
 

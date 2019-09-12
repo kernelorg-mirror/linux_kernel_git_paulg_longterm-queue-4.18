@@ -1,4 +1,4 @@
-From 6b0f7d2900ffd2525925210e2d9b8dac34a4fc0a Mon Sep 17 00:00:00 2001
+From 37d68183bbbe964bca3cec99e4c478a17bcaf10a Mon Sep 17 00:00:00 2001
 From: Catalin Marinas <catalin.marinas@arm.com>
 Date: Tue, 28 May 2019 12:39:34 +0100
 Subject: [PATCH] arm64: Fix the arm64_personality() syscall wrapper
@@ -16,6 +16,7 @@ Cc: <stable@vger.kernel.org> # 4.19.x-
 Acked-by: Mark Rutland <mark.rutland@arm.com>
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/kernel/sys.c b/arch/arm64/kernel/sys.c
 index 750919e083b3..a5e996121709 100644

@@ -1,4 +1,4 @@
-From a67fedd788182764dc8ed59037c604b7e60349f1 Mon Sep 17 00:00:00 2001
+From 00722314a915c2ba66ad8a068ab2b6fd188f7f2e Mon Sep 17 00:00:00 2001
 From: Tim Collier <osdevtc@gmail.com>
 Date: Sat, 11 May 2019 18:40:46 +0100
 Subject: [PATCH] staging: wlan-ng: fix adapter initialization failure
@@ -23,9 +23,10 @@ Signed-off-by: Tim Collier <osdevtc@gmail.com>
 Fixes: e895f00a8496 ("Staging: wlan-ng: hfa384x_usb.c Fixed too long code line warnings.")
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/staging/wlan-ng/hfa384x_usb.c b/drivers/staging/wlan-ng/hfa384x_usb.c
-index 6fde75d4f064..ab734534093b 100644
+index 33e97ffbb436..02cb48982a0b 100644
 --- a/drivers/staging/wlan-ng/hfa384x_usb.c
 +++ b/drivers/staging/wlan-ng/hfa384x_usb.c
 @@ -3119,7 +3119,9 @@ static void hfa384x_usbin_callback(struct urb *urb)
@@ -47,5 +48,5 @@ index 6fde75d4f064..ab734534093b 100644
  	if (HFA384x_USB_ISRXFRM(type)) {
  		if (action == HANDLE) {
 -- 
-2.9.5
+2.7.4
 

@@ -1,4 +1,4 @@
-From 4b2a2bfeb3f056461a90bd621e8bd7d03fa47f60 Mon Sep 17 00:00:00 2001
+From 9f524b220a3a1fe40d5e5559cbba2b9249c79e50 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsahern@gmail.com>
 Date: Wed, 1 May 2019 18:18:42 -0700
 Subject: [PATCH] neighbor: Call __ipv4_neigh_lookup_noref in neigh_xmit
@@ -23,12 +23,13 @@ Reported-by: Alan Maguire <alan.maguire@oracle.com>
 Signed-off-by: David Ahern <dsahern@gmail.com>
 Tested-by: Alan Maguire <alan.maguire@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/neighbour.c b/net/core/neighbour.c
-index aff051e5521d..9b9da5142613 100644
+index cb01d509d511..1511043955f7 100644
 --- a/net/core/neighbour.c
 +++ b/net/core/neighbour.c
-@@ -31,6 +31,7 @@
+@@ -30,6 +30,7 @@
  #include <linux/times.h>
  #include <net/net_namespace.h>
  #include <net/neighbour.h>
@@ -36,7 +37,7 @@ index aff051e5521d..9b9da5142613 100644
  #include <net/dst.h>
  #include <net/sock.h>
  #include <net/netevent.h>
-@@ -2984,7 +2985,13 @@ int neigh_xmit(int index, struct net_device *dev,
+@@ -2536,7 +2537,13 @@ int neigh_xmit(int index, struct net_device *dev,
  		if (!tbl)
  			goto out;
  		rcu_read_lock_bh();
@@ -52,5 +53,5 @@ index aff051e5521d..9b9da5142613 100644
  			neigh = __neigh_create(tbl, addr, dev, false);
  		err = PTR_ERR(neigh);
 -- 
-2.9.5
+2.7.4
 

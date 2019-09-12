@@ -1,4 +1,4 @@
-From bef9f0ba300a55d79a69aa172156072182176515 Mon Sep 17 00:00:00 2001
+From ce1d6e8258bd8191283e33e794d2ac4838a5e145 Mon Sep 17 00:00:00 2001
 From: Harald Freudenberger <freude@linux.ibm.com>
 Date: Thu, 23 May 2019 16:18:25 +0200
 Subject: [PATCH] s390/crypto: fix gcm-aes-s390 selftest failures
@@ -21,9 +21,10 @@ Reported-by: Julian Wiedmann <jwi@linux.ibm.com>
 Reviewed-by: Patrick Steuer <steuer@linux.ibm.com>
 Signed-off-by: Harald Freudenberger <freude@linux.ibm.com>
 Signed-off-by: Heiko Carstens <heiko.carstens@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/crypto/aes_s390.c b/arch/s390/crypto/aes_s390.c
-index dd456725189f..178c53036f7f 100644
+index ad47abd08630..39c850b39582 100644
 --- a/arch/s390/crypto/aes_s390.c
 +++ b/arch/s390/crypto/aes_s390.c
 @@ -826,19 +826,45 @@ static int gcm_aes_setauthsize(struct crypto_aead *tfm, unsigned int authsize)
@@ -252,5 +253,5 @@ index dd456725189f..178c53036f7f 100644
  		pclen -= pc_bytes;
  	} while (aadlen + pclen > 0);
 -- 
-2.9.5
+2.7.4
 

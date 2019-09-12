@@ -1,4 +1,4 @@
-From 1d5c76e66433382a1e170d1d5845bb0fed7467aa Mon Sep 17 00:00:00 2001
+From 132d80a1109b1abc05395e0bc908a213a2b4417d Mon Sep 17 00:00:00 2001
 From: Roger Pau Monne <roger.pau@citrix.com>
 Date: Fri, 3 May 2019 17:04:01 +0200
 Subject: [PATCH] xen-blkfront: switch kcalloc to kvcalloc for large array
@@ -20,12 +20,13 @@ Signed-off-by: Roger Pau Monné <roger.pau@citrix.com>
 Reviewed-by: Juergen Gross <jgross@suse.com>
 Acked-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Signed-off-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/block/xen-blkfront.c b/drivers/block/xen-blkfront.c
-index d43a5677ccbc..a74d03913822 100644
+index 144df6830b82..e2558fee905a 100644
 --- a/drivers/block/xen-blkfront.c
 +++ b/drivers/block/xen-blkfront.c
-@@ -1310,11 +1310,11 @@ static void blkif_free_ring(struct blkfront_ring_info *rinfo)
+@@ -1311,11 +1311,11 @@ static void blkif_free_ring(struct blkfront_ring_info *rinfo)
  		}
  
  free_shadow:
@@ -40,7 +41,7 @@ index d43a5677ccbc..a74d03913822 100644
  		rinfo->shadow[i].sg = NULL;
  	}
  
-@@ -1353,7 +1353,7 @@ static void blkif_free(struct blkfront_info *info, int suspend)
+@@ -1354,7 +1354,7 @@ static void blkif_free(struct blkfront_info *info, int suspend)
  	for (i = 0; i < info->nr_rings; i++)
  		blkif_free_ring(&info->rinfo[i]);
  
@@ -49,7 +50,7 @@ index d43a5677ccbc..a74d03913822 100644
  	info->rinfo = NULL;
  	info->nr_rings = 0;
  }
-@@ -1914,9 +1914,9 @@ static int negotiate_mq(struct blkfront_info *info)
+@@ -1906,9 +1906,9 @@ static int negotiate_mq(struct blkfront_info *info)
  	if (!info->nr_rings)
  		info->nr_rings = 1;
  
@@ -62,7 +63,7 @@ index d43a5677ccbc..a74d03913822 100644
  	if (!info->rinfo) {
  		xenbus_dev_fatal(info->xbdev, -ENOMEM, "allocating ring_info structure");
  		info->nr_rings = 0;
-@@ -2232,17 +2232,17 @@ static int blkfront_setup_indirect(struct blkfront_ring_info *rinfo)
+@@ -2220,17 +2220,17 @@ static int blkfront_setup_indirect(struct blkfront_ring_info *rinfo)
  
  	for (i = 0; i < BLK_RING_SIZE(info); i++) {
  		rinfo->shadow[i].grants_used =
@@ -89,7 +90,7 @@ index d43a5677ccbc..a74d03913822 100644
  		if ((rinfo->shadow[i].grants_used == NULL) ||
  			(rinfo->shadow[i].sg == NULL) ||
  		     (info->max_indirect_segments &&
-@@ -2256,11 +2256,11 @@ static int blkfront_setup_indirect(struct blkfront_ring_info *rinfo)
+@@ -2244,11 +2244,11 @@ static int blkfront_setup_indirect(struct blkfront_ring_info *rinfo)
  
  out_of_memory:
  	for (i = 0; i < BLK_RING_SIZE(info); i++) {
@@ -105,5 +106,5 @@ index d43a5677ccbc..a74d03913822 100644
  	}
  	if (!list_empty(&rinfo->indirect_pages)) {
 -- 
-2.9.5
+2.7.4
 

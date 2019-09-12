@@ -1,4 +1,4 @@
-From 31680ac265802397937d75461a2809a067b9fb93 Mon Sep 17 00:00:00 2001
+From 3e0bcca7a17f8dff629ac33898339132065a8f42 Mon Sep 17 00:00:00 2001
 From: David Ahern <dsahern@gmail.com>
 Date: Wed, 22 May 2019 15:12:18 -0700
 Subject: [PATCH] ipv6: Fix redirect with VRF
@@ -15,12 +15,13 @@ flag to know when the oif needs to be reset to the skb device index.
 Fixes: ca254490c8df ("net: Add VRF support to IPv6 stack")
 Signed-off-by: David Ahern <dsahern@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 7a014ca877ed..848e944f07df 100644
+index d65687e0d6d3..e05d8c858d94 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -2512,6 +2512,12 @@ static struct rt6_info *__ip6_route_redirect(struct net *net,
+@@ -2473,6 +2473,12 @@ static struct rt6_info *__ip6_route_redirect(struct net *net,
  	struct fib6_info *rt;
  	struct fib6_node *fn;
  
@@ -34,5 +35,5 @@ index 7a014ca877ed..848e944f07df 100644
  	 * check if the redirect has come from appropriate router.
  	 *
 -- 
-2.9.5
+2.7.4
 

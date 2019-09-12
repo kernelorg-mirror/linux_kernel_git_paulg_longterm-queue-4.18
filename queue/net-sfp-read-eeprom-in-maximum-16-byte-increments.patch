@@ -1,4 +1,4 @@
-From 28e74a7cfd6403f0d1c0f8b10b45d6fae37b227e Mon Sep 17 00:00:00 2001
+From 6083eb89ca9a2efe882ce307a28a48d2a10fd320 Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Sun, 2 Jun 2019 15:13:00 +0100
 Subject: [PATCH] net: sfp: read eeprom in maximum 16 byte increments
@@ -25,12 +25,13 @@ aligned.
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
-index d4635c2178d1..71812be0ac64 100644
+index 9979d030626f..4c664c9ac5d4 100644
 --- a/drivers/net/phy/sfp.c
 +++ b/drivers/net/phy/sfp.c
-@@ -281,6 +281,7 @@ static int sfp_i2c_read(struct sfp *sfp, bool a2, u8 dev_addr, void *buf,
+@@ -211,6 +211,7 @@ static int sfp_i2c_read(struct sfp *sfp, bool a2, u8 dev_addr, void *buf,
  {
  	struct i2c_msg msgs[2];
  	u8 bus_addr = a2 ? 0x51 : 0x50;
@@ -38,7 +39,7 @@ index d4635c2178d1..71812be0ac64 100644
  	int ret;
  
  	msgs[0].addr = bus_addr;
-@@ -292,11 +293,26 @@ static int sfp_i2c_read(struct sfp *sfp, bool a2, u8 dev_addr, void *buf,
+@@ -222,11 +223,26 @@ static int sfp_i2c_read(struct sfp *sfp, bool a2, u8 dev_addr, void *buf,
  	msgs[1].len = len;
  	msgs[1].buf = buf;
  
@@ -70,5 +71,5 @@ index d4635c2178d1..71812be0ac64 100644
  
  static int sfp_i2c_write(struct sfp *sfp, bool a2, u8 dev_addr, void *buf,
 -- 
-2.9.5
+2.7.4
 

@@ -1,4 +1,4 @@
-From 698f1cd54ac295ab9b0a7536dc8170f0b16ace8c Mon Sep 17 00:00:00 2001
+From 5daf8a19843faf3ca62b6f4c99f5ba768136fff0 Mon Sep 17 00:00:00 2001
 From: Linus Torvalds <torvalds@linux-foundation.org>
 Date: Mon, 3 Jun 2019 13:26:20 -0700
 Subject: [PATCH] rcu: locking and unlocking need to always be at least
@@ -39,6 +39,7 @@ Cc: stable@kernel.org
 Cc: Boqun Feng <boqun.feng@gmail.com>
 Cc: Paul E. McKenney <paulmck@linux.vnet.ibm.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
 index 65163aa0bb04..7c6710b8c1eb 100644

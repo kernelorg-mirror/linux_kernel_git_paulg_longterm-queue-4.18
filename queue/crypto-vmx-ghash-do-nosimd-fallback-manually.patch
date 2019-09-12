@@ -1,4 +1,4 @@
-From 75b844eec93504c1fea107211321ce7696dc6811 Mon Sep 17 00:00:00 2001
+From 9759a7f20a4bf6040bab51d282dc7519c523ef46 Mon Sep 17 00:00:00 2001
 From: Daniel Axtens <dja@axtens.net>
 Date: Fri, 17 May 2019 01:40:02 +1000
 Subject: [PATCH] crypto: vmx - ghash: do nosimd fallback manually

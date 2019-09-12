@@ -1,4 +1,4 @@
-From 6f75118800acf77f8ad6afec61ca1b2349ade371 Mon Sep 17 00:00:00 2001
+From d0e09e0f4f7ac6147a8f56d30c99cd6bc4fb304c Mon Sep 17 00:00:00 2001
 From: Frank Rowand <frank.rowand@sony.com>
 Date: Thu, 4 Oct 2018 20:32:04 -0700
 Subject: [PATCH] of: overlay: validate overlay properties #address-cells and
@@ -17,12 +17,13 @@ changeset and eliminates a possible memory leak.
 
 Tested-by: Alan Tull <atull@kernel.org>
 Signed-off-by: Frank Rowand <frank.rowand@sony.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/of/overlay.c b/drivers/of/overlay.c
-index 15be3da34fef..72bf00adb9c8 100644
+index 9808aae4621a..e6d4138b02a3 100644
 --- a/drivers/of/overlay.c
 +++ b/drivers/of/overlay.c
-@@ -287,7 +287,12 @@ err_free_target_path:
+@@ -287,7 +287,12 @@ static struct property *dup_and_fixup_symbol_prop(
   * @target may be either in the live devicetree or in a new subtree that
   * is contained in the changeset.
   *
@@ -80,10 +81,10 @@ index 15be3da34fef..72bf00adb9c8 100644
  	if (ret) {
  		kfree(new_prop->name);
 diff --git a/include/linux/of.h b/include/linux/of.h
-index 664cd5573ae2..18ac8921e90c 100644
+index e7f096a6d602..4d8e1b0dde3d 100644
 --- a/include/linux/of.h
 +++ b/include/linux/of.h
-@@ -990,6 +990,12 @@ static inline int of_map_rid(struct device_node *np, u32 rid,
+@@ -955,6 +955,12 @@ static inline int of_cpu_node_to_id(struct device_node *np)
  #define of_node_cmp(s1, s2)		strcasecmp((s1), (s2))
  #endif
  
@@ -97,5 +98,5 @@ index 664cd5573ae2..18ac8921e90c 100644
  extern int of_node_to_nid(struct device_node *np);
  #else
 -- 
-2.9.5
+2.7.4
 

@@ -1,4 +1,4 @@
-From a4270d6795b0580287453ea55974d948393e66ef Mon Sep 17 00:00:00 2001
+From 2ab9a30e7c0e460a3f081af76a899aae49cc60f9 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 29 May 2019 15:36:10 -0700
 Subject: [PATCH] net-gro: fix use-after-free read in napi_gro_frags()
@@ -42,12 +42,13 @@ Fixes: a50e233c50db ("net-gro: restore frag0 optimization")
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/core/dev.c b/net/core/dev.c
-index cc2a4e257324..66f7508825bd 100644
+index ee04f90ef512..ee707e1a7d18 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -5775,7 +5775,6 @@ static struct sk_buff *napi_frags_skb(struct napi_struct *napi)
+@@ -5283,7 +5283,6 @@ static struct sk_buff *napi_frags_skb(struct napi_struct *napi)
  	skb_reset_mac_header(skb);
  	skb_gro_reset_offset(skb);
  
@@ -55,7 +56,7 @@ index cc2a4e257324..66f7508825bd 100644
  	if (unlikely(skb_gro_header_hard(skb, hlen))) {
  		eth = skb_gro_header_slow(skb, hlen, 0);
  		if (unlikely(!eth)) {
-@@ -5785,6 +5784,7 @@ static struct sk_buff *napi_frags_skb(struct napi_struct *napi)
+@@ -5293,6 +5292,7 @@ static struct sk_buff *napi_frags_skb(struct napi_struct *napi)
  			return NULL;
  		}
  	} else {
@@ -64,5 +65,5 @@ index cc2a4e257324..66f7508825bd 100644
  		NAPI_GRO_CB(skb)->frag0 += hlen;
  		NAPI_GRO_CB(skb)->frag0_len -= hlen;
 -- 
-2.9.5
+2.7.4
 

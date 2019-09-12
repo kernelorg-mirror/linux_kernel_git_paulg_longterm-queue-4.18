@@ -1,4 +1,4 @@
-From 8880fa32c557600f5f624084152668ed3c2ea51e Mon Sep 17 00:00:00 2001
+From 573985608a3752e4f86face9373494f26cd52982 Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Thu, 30 May 2019 23:37:29 -0700
 Subject: [PATCH] pstore/ram: Run without kernel crash dump region
@@ -31,12 +31,13 @@ Reported-and-tested-by: Yaro Slav <yaro330@gmail.com>
 Fixes: 89d328f637b9 ("pstore/ram: Correctly calculate usable PRZ bytes")
 Cc: stable@vger.kernel.org
 Signed-off-by: Kees Cook <keescook@chromium.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/pstore/platform.c b/fs/pstore/platform.c
-index 8355a46638d0..dca07f239bd1 100644
+index 4dfee2b189b1..957d074f30d7 100644
 --- a/fs/pstore/platform.c
 +++ b/fs/pstore/platform.c
-@@ -608,7 +608,8 @@ int pstore_register(struct pstore_info *psi)
+@@ -567,7 +567,8 @@ int pstore_register(struct pstore_info *psi)
  		return -EINVAL;
  	}
  
@@ -47,10 +48,10 @@ index 8355a46638d0..dca07f239bd1 100644
  	if (pstore_is_mounted())
  		pstore_get_records(0);
 diff --git a/fs/pstore/ram.c b/fs/pstore/ram.c
-index c5c685589e36..4310d547c3b2 100644
+index 77050b472c49..316c16463b20 100644
 --- a/fs/pstore/ram.c
 +++ b/fs/pstore/ram.c
-@@ -800,26 +800,36 @@ static int ramoops_probe(struct platform_device *pdev)
+@@ -803,26 +803,36 @@ static int ramoops_probe(struct platform_device *pdev)
  
  	cxt->pstore.data = cxt;
  	/*
@@ -101,5 +102,5 @@ index c5c685589e36..4310d547c3b2 100644
  	if (err) {
  		pr_err("registering with pstore failed\n");
 -- 
-2.9.5
+2.7.4
 

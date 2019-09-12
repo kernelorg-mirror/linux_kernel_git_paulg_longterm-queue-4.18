@@ -1,4 +1,4 @@
-From b8a042cdb27f9768d07a44f3ee0cb428e29d83d5 Mon Sep 17 00:00:00 2001
+From 72ab55c4072742e66f51271e5730b78221da423a Mon Sep 17 00:00:00 2001
 From: Daniel Vetter <daniel.vetter@ffwll.ch>
 Date: Thu, 28 Feb 2019 15:49:08 +0100
 Subject: [PATCH] drm/lease: Make sure implicit planes are leased
@@ -20,6 +20,7 @@ Cc: Keith Packard <keithp@keithp.com>
 Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
 Signed-off-by: Daniel Vetter <daniel.vetter@intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190228144910.26488-6-daniel.vetter@ffwll.ch
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_crtc.c b/drivers/gpu/drm/drm_crtc.c
 index bd207857a964..f3ae16013844 100644

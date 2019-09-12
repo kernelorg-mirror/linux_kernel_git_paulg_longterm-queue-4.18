@@ -1,4 +1,4 @@
-From 526f5b851a96566803ee4bee60d0a34df56c77f8 Mon Sep 17 00:00:00 2001
+From 3009cfcb141ead98f15e41b016a0991becadad88 Mon Sep 17 00:00:00 2001
 From: Junwei Hu <hujunwei4@huawei.com>
 Date: Mon, 20 May 2019 14:43:59 +0800
 Subject: [PATCH] tipc: fix modprobe tipc failed after switch order of device
@@ -33,12 +33,13 @@ Reported-by: syzbot+1e8114b61079bfe9cbc5@syzkaller.appspotmail.com
 Reviewed-by: Kang Zhou <zhoukang7@huawei.com>
 Reviewed-by: Suanming Mou <mousuanming@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/core.c b/net/tipc/core.c
-index ddd2e0f67c07..ed536c05252a 100644
+index dbfc1e8b2866..3ecca3b88bf8 100644
 --- a/net/tipc/core.c
 +++ b/net/tipc/core.c
-@@ -77,9 +77,6 @@ static int __net_init tipc_init_net(struct net *net)
+@@ -75,9 +75,6 @@ static int __net_init tipc_init_net(struct net *net)
  		goto out_nametbl;
  
  	INIT_LIST_HEAD(&tn->dist_queue);
@@ -48,7 +49,7 @@ index ddd2e0f67c07..ed536c05252a 100644
  
  	err = tipc_bcast_init(net);
  	if (err)
-@@ -88,8 +85,6 @@ static int __net_init tipc_init_net(struct net *net)
+@@ -86,8 +83,6 @@ static int __net_init tipc_init_net(struct net *net)
  	return 0;
  
  out_bclink:
@@ -57,7 +58,7 @@ index ddd2e0f67c07..ed536c05252a 100644
  	tipc_nametbl_stop(net);
  out_nametbl:
  	tipc_sk_rht_destroy(net);
-@@ -99,7 +94,6 @@ out_sk_rht:
+@@ -97,7 +92,6 @@ static int __net_init tipc_init_net(struct net *net)
  
  static void __net_exit tipc_exit_net(struct net *net)
  {
@@ -65,7 +66,7 @@ index ddd2e0f67c07..ed536c05252a 100644
  	tipc_net_stop(net);
  	tipc_bcast_stop(net);
  	tipc_nametbl_stop(net);
-@@ -113,6 +107,11 @@ static struct pernet_operations tipc_net_ops = {
+@@ -111,6 +105,11 @@ static struct pernet_operations tipc_net_ops = {
  	.size = sizeof(struct tipc_net),
  };
  
@@ -77,7 +78,7 @@ index ddd2e0f67c07..ed536c05252a 100644
  static int __init tipc_init(void)
  {
  	int err;
-@@ -143,6 +142,10 @@ static int __init tipc_init(void)
+@@ -141,6 +140,10 @@ static int __init tipc_init(void)
  	if (err)
  		goto out_socket;
  
@@ -88,7 +89,7 @@ index ddd2e0f67c07..ed536c05252a 100644
  	err = tipc_bearer_setup();
  	if (err)
  		goto out_bearer;
-@@ -150,6 +153,8 @@ static int __init tipc_init(void)
+@@ -148,6 +151,8 @@ static int __init tipc_init(void)
  	pr_info("Started in single node mode\n");
  	return 0;
  out_bearer:
@@ -97,7 +98,7 @@ index ddd2e0f67c07..ed536c05252a 100644
  	tipc_socket_stop();
  out_socket:
  	unregister_pernet_subsys(&tipc_net_ops);
-@@ -167,6 +172,7 @@ out_netlink:
+@@ -165,6 +170,7 @@ static int __init tipc_init(void)
  static void __exit tipc_exit(void)
  {
  	tipc_bearer_cleanup();
@@ -122,10 +123,10 @@ index d793b4343885..aa015c233898 100644
  void tipc_sub_put(struct tipc_subscription *subscription);
  void tipc_sub_get(struct tipc_subscription *subscription);
 diff --git a/net/tipc/topsrv.c b/net/tipc/topsrv.c
-index b45932d78004..f345662890a6 100644
+index b0da5a0b7e07..c736448a1540 100644
 --- a/net/tipc/topsrv.c
 +++ b/net/tipc/topsrv.c
-@@ -635,7 +635,7 @@ static void tipc_topsrv_work_stop(struct tipc_topsrv *s)
+@@ -643,7 +643,7 @@ static void tipc_topsrv_work_stop(struct tipc_topsrv *s)
  	destroy_workqueue(s->send_wq);
  }
  
@@ -134,7 +135,7 @@ index b45932d78004..f345662890a6 100644
  {
  	struct tipc_net *tn = tipc_net(net);
  	const char name[] = "topology_server";
-@@ -668,7 +668,7 @@ int tipc_topsrv_start(struct net *net)
+@@ -677,7 +677,7 @@ int tipc_topsrv_start(struct net *net)
  	return ret;
  }
  
@@ -143,7 +144,7 @@ index b45932d78004..f345662890a6 100644
  {
  	struct tipc_topsrv *srv = tipc_topsrv(net);
  	struct socket *lsock = srv->listener;
-@@ -693,3 +693,13 @@ void tipc_topsrv_stop(struct net *net)
+@@ -702,3 +702,13 @@ void tipc_topsrv_stop(struct net *net)
  	idr_destroy(&srv->conn_idr);
  	kfree(srv);
  }
@@ -158,5 +159,5 @@ index b45932d78004..f345662890a6 100644
 +	tipc_topsrv_stop(net);
 +}
 -- 
-2.9.5
+2.7.4
 

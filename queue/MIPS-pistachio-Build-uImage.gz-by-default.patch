@@ -1,4 +1,4 @@
-From e4f2d1af7163becb181419af9dece9206001e0a6 Mon Sep 17 00:00:00 2001
+From ae181aea144d25f6ce3b1b4981e0fba1607429c0 Mon Sep 17 00:00:00 2001
 From: Paul Burton <paul.burton@mips.com>
 Date: Tue, 28 May 2019 17:21:26 +0000
 Subject: [PATCH] MIPS: pistachio: Build uImage.gz by default
@@ -30,6 +30,7 @@ Tested-by: Kevin Hilman <khilman@baylibre.com>
 URL: https://groups.io/g/kernelci/message/388
 Cc: stable@vger.kernel.org # v4.1+
 Cc: linux-mips@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/pistachio/Platform b/arch/mips/pistachio/Platform
 index d80cd612df1f..c3592b374ad2 100644
@@ -41,5 +42,5 @@ index d80cd612df1f..c3592b374ad2 100644
  zload-$(CONFIG_MACH_PISTACHIO)		+= 0xffffffff81000000
 +all-$(CONFIG_MACH_PISTACHIO)		:= uImage.gz
 -- 
-2.9.5
+2.7.4
 

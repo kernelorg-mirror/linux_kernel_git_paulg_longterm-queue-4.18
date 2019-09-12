@@ -1,4 +1,4 @@
-From 85cb928787eab6a2f4ca9d2a798b6f3bed53ced1 Mon Sep 17 00:00:00 2001
+From c919f5a6b4c95a9d2e89da78bf0185b22dc2a6e9 Mon Sep 17 00:00:00 2001
 From: Zhu Yanjun <yanjun.zhu@oracle.com>
 Date: Thu, 6 Jun 2019 04:00:03 -0400
 Subject: [PATCH] net: rds: fix memory leak in rds_ib_flush_mr_pool
@@ -60,12 +60,13 @@ Fixes: 1bc144b62524 ("net, rds, Replace xlist in net/rds/xlist.h with llist")
 Signed-off-by: Zhu Yanjun <yanjun.zhu@oracle.com>
 Acked-by: Santosh Shilimkar <santosh.shilimkar@oracle.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/rds/ib_rdma.c b/net/rds/ib_rdma.c
-index d664e9ade74d..0b347f46b2f4 100644
+index 70d0e23f87d7..ea15d8f2ad08 100644
 --- a/net/rds/ib_rdma.c
 +++ b/net/rds/ib_rdma.c
-@@ -428,12 +428,14 @@ int rds_ib_flush_mr_pool(struct rds_ib_mr_pool *pool,
+@@ -416,12 +416,14 @@ int rds_ib_flush_mr_pool(struct rds_ib_mr_pool *pool,
  		wait_clean_list_grace();
  
  		list_to_llist_nodes(pool, &unmap_list, &clean_nodes, &clean_tail);
@@ -85,5 +86,5 @@ index d664e9ade74d..0b347f46b2f4 100644
  	}
  
 -- 
-2.9.5
+2.7.4
 

@@ -1,4 +1,4 @@
-From ebade1dd5bbb3d5d300973f0f9c81b88610f112f Mon Sep 17 00:00:00 2001
+From 941435e2c067a92899dff6a78d2f051b39defc5f Mon Sep 17 00:00:00 2001
 From: Dave Airlie <airlied@redhat.com>
 Date: Thu, 18 Apr 2019 16:45:15 +1000
 Subject: [PATCH] drm/nouveau: add kconfig option to turn off nouveau legacy
@@ -61,6 +61,7 @@ v3: fix missing dep (kbuild robot)
 Cc: stable@vger.kernel.org
 Reviewed-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Signed-off-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/Kconfig b/drivers/gpu/drm/nouveau/Kconfig
 index 4b75ad40dd80..00d9d77f583a 100644

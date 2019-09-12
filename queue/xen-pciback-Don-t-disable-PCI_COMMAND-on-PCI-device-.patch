@@ -1,4 +1,4 @@
-From 7681f31ec9cdacab4fd10570be924f2cef6669ba Mon Sep 17 00:00:00 2001
+From d4833dc85cf8644aa25a4290741f7473d332d652 Mon Sep 17 00:00:00 2001
 From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Date: Wed, 13 Feb 2019 18:21:31 -0500
 Subject: [PATCH] xen/pciback: Don't disable PCI_COMMAND on PCI device reset.
@@ -34,6 +34,7 @@ Reported-by: Jan Beulich <jbeulich@suse.com>
 Signed-off-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Reviewed-by: Prarit Bhargava <prarit@redhat.com>
 Signed-off-by: Juergen Gross <jgross@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/xen/xen-pciback/pciback_ops.c b/drivers/xen/xen-pciback/pciback_ops.c
 index ea4a08b83fa0..787966f44589 100644
@@ -49,5 +50,5 @@ index ea4a08b83fa0..787966f44589 100644
  	} else {
  		pci_read_config_word(dev, PCI_COMMAND, &cmd);
 -- 
-2.9.5
+2.7.4
 

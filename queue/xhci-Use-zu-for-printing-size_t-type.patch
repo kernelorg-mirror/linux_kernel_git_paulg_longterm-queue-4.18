@@ -1,4 +1,4 @@
-From c1a145a3ed9a40f3b6145feb97789e8eb49c5566 Mon Sep 17 00:00:00 2001
+From 633f99a9b3f237e9b4193c9048f9f40aa26b8f64 Mon Sep 17 00:00:00 2001
 From: Fabio Estevam <festevam@gmail.com>
 Date: Wed, 22 May 2019 10:35:29 -0300
 Subject: [PATCH] xhci: Use %zu for printing size_t type
@@ -18,9 +18,10 @@ Signed-off-by: Fabio Estevam <festevam@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Acked-by: Mathias Nyman <mathias.nyman@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index 88392aa65722..feffceb31e8a 100644
+index 0d061f897384..b62953ee0fc6 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
 @@ -673,7 +673,7 @@ static void xhci_unmap_td_bounce_buffer(struct xhci_hcd *xhci,
@@ -32,7 +33,7 @@ index 88392aa65722..feffceb31e8a 100644
  				len, seg->bounce_len);
  	seg->bounce_len = 0;
  	seg->bounce_offs = 0;
-@@ -3166,7 +3166,7 @@ static int xhci_align_td(struct xhci_hcd *xhci, struct urb *urb, u32 enqd_len,
+@@ -3143,7 +3143,7 @@ static int xhci_align_td(struct xhci_hcd *xhci, struct urb *urb, u32 enqd_len,
  				   seg->bounce_buf, new_buff_len, enqd_len);
  		if (len != seg->bounce_len)
  			xhci_warn(xhci,
@@ -42,5 +43,5 @@ index 88392aa65722..feffceb31e8a 100644
  		seg->bounce_dma = dma_map_single(dev, seg->bounce_buf,
  						 max_pkt, DMA_TO_DEVICE);
 -- 
-2.9.5
+2.7.4
 

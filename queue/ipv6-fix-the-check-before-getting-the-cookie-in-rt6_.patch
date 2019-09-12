@@ -1,4 +1,4 @@
-From b7999b07726c16974ba9ca3bb9fe98ecbec5f81c Mon Sep 17 00:00:00 2001
+From 68481ab6c766e53d62e2ce113f2d6833b415e660 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Sun, 2 Jun 2019 19:10:46 +0800
 Subject: [PATCH] ipv6: fix the check before getting the cookie in
@@ -26,12 +26,13 @@ Fixes: 93531c674315 ("net/ipv6: separate handling of FIB entries from dst based 
 Reported-by: Jianlin Shi <jishi@redhat.com>
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/net/ip6_fib.h b/include/net/ip6_fib.h
-index 525f701653ca..d6d936cbf6b3 100644
+index 983f7a1a3f1d..62c936230cc8 100644
 --- a/include/net/ip6_fib.h
 +++ b/include/net/ip6_fib.h
-@@ -263,8 +263,7 @@ static inline u32 rt6_get_cookie(const struct rt6_info *rt)
+@@ -260,8 +260,7 @@ static inline u32 rt6_get_cookie(const struct rt6_info *rt)
  	rcu_read_lock();
  
  	from = rcu_dereference(rt->from);
@@ -42,5 +43,5 @@ index 525f701653ca..d6d936cbf6b3 100644
  
  	rcu_read_unlock();
 -- 
-2.9.5
+2.7.4
 

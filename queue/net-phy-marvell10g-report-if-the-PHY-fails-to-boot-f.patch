@@ -1,4 +1,4 @@
-From 2779455dcf7258e00237af85cfd04cf31ade3eb3 Mon Sep 17 00:00:00 2001
+From a760a61480aeca2a6ad56b15257789f0295e8ea6 Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Tue, 28 May 2019 10:34:42 +0100
 Subject: [PATCH] net: phy: marvell10g: report if the PHY fails to boot
@@ -15,6 +15,7 @@ Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/marvell10g.c b/drivers/net/phy/marvell10g.c
 index f77a2d9e7f9d..456a1f882b09 100644

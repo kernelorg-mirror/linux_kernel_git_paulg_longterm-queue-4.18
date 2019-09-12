@@ -1,4 +1,4 @@
-From 342406e4fbba9a174125fbfe6aeac3d64ef90f76 Mon Sep 17 00:00:00 2001
+From 77e9cd9dc888e7a4cef5fc4c916ec319b572342b Mon Sep 17 00:00:00 2001
 From: Lyude Paul <lyude@redhat.com>
 Date: Tue, 9 Apr 2019 16:23:30 -0400
 Subject: [PATCH] drm/nouveau/i2c: Disable i2c bus access after ->fini()
@@ -88,6 +88,7 @@ Changes since v1:
 Signed-off-by: Lyude Paul <lyude@redhat.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/include/nvkm/subdev/i2c.h b/drivers/gpu/drm/nouveau/include/nvkm/subdev/i2c.h
 index eef54e9b5d77..7957eafa5f0e 100644
@@ -264,5 +265,5 @@ index bea0dd33961e..465464bba58b 100644
  int nvkm_i2c_bit_xfer(struct nvkm_i2c_bus *, struct i2c_msg *, int);
  
 -- 
-2.9.5
+2.7.4
 

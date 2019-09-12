@@ -1,4 +1,4 @@
-From 5338e43abbab13791144d37fd8846847062351c6 Mon Sep 17 00:00:00 2001
+From 4b10f305bc27b5633a831a3bc236b898f77bb54d Mon Sep 17 00:00:00 2001
 From: Filipe Manana <fdmanana@suse.com>
 Date: Wed, 15 May 2019 16:02:47 +0100
 Subject: [PATCH] Btrfs: fix wrong ctime and mtime of a directory after log
@@ -48,12 +48,13 @@ CC: stable@vger.kernel.org # 4.4+
 Reviewed-by: Nikolay Borisov <nborisov@suse.com>
 Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index b6d549c993f6..6bebc0ca751d 100644
+index e275766b4e45..5b300b4928f0 100644
 --- a/fs/btrfs/inode.c
 +++ b/fs/btrfs/inode.c
-@@ -6433,8 +6433,18 @@ int btrfs_add_link(struct btrfs_trans_handle *trans,
+@@ -6440,8 +6440,18 @@ int btrfs_add_link(struct btrfs_trans_handle *trans,
  	btrfs_i_size_write(parent_inode, parent_inode->vfs_inode.i_size +
  			   name_len * 2);
  	inode_inc_iversion(&parent_inode->vfs_inode);
@@ -75,5 +76,5 @@ index b6d549c993f6..6bebc0ca751d 100644
  	if (ret)
  		btrfs_abort_transaction(trans, ret);
 -- 
-2.9.5
+2.7.4
 

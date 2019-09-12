@@ -1,4 +1,4 @@
-From 9414277a5df3669c67e818708c0f881597e0118e Mon Sep 17 00:00:00 2001
+From 0eda238fc193050ccb0aca40a4cf5d998a93c010 Mon Sep 17 00:00:00 2001
 From: Parav Pandit <parav@mellanox.com>
 Date: Fri, 10 May 2019 10:26:23 -0500
 Subject: [PATCH] net/mlx5: Avoid double free in fs init error unwinding path
@@ -28,12 +28,13 @@ Fixes: 40c3eebb49e51 ("net/mlx5: Add support in RDMA RX steering")
 Signed-off-by: Parav Pandit <parav@mellanox.com>
 Reviewed-by: Mark Bloch <markb@mellanox.com>
 Signed-off-by: Saeed Mahameed <saeedm@mellanox.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c b/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
-index 4fa87ca63bca..34276a2b6da2 100644
+index fcad353be824..a01b88fdb4b0 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
-@@ -2427,6 +2427,7 @@ static void cleanup_egress_acls_root_ns(struct mlx5_core_dev *dev)
+@@ -2434,6 +2434,7 @@ static void cleanup_egress_acls_root_ns(struct mlx5_core_dev *dev)
  		cleanup_root_ns(steering->esw_egress_root_ns[i]);
  
  	kfree(steering->esw_egress_root_ns);
@@ -41,7 +42,7 @@ index 4fa87ca63bca..34276a2b6da2 100644
  }
  
  static void cleanup_ingress_acls_root_ns(struct mlx5_core_dev *dev)
-@@ -2441,6 +2442,7 @@ static void cleanup_ingress_acls_root_ns(struct mlx5_core_dev *dev)
+@@ -2448,6 +2449,7 @@ static void cleanup_ingress_acls_root_ns(struct mlx5_core_dev *dev)
  		cleanup_root_ns(steering->esw_ingress_root_ns[i]);
  
  	kfree(steering->esw_ingress_root_ns);
@@ -49,7 +50,7 @@ index 4fa87ca63bca..34276a2b6da2 100644
  }
  
  void mlx5_cleanup_fs(struct mlx5_core_dev *dev)
-@@ -2625,6 +2627,7 @@ cleanup_root_ns:
+@@ -2576,6 +2578,7 @@ static int init_egress_acls_root_ns(struct mlx5_core_dev *dev)
  	for (i--; i >= 0; i--)
  		cleanup_root_ns(steering->esw_egress_root_ns[i]);
  	kfree(steering->esw_egress_root_ns);
@@ -57,7 +58,7 @@ index 4fa87ca63bca..34276a2b6da2 100644
  	return err;
  }
  
-@@ -2652,6 +2655,7 @@ cleanup_root_ns:
+@@ -2603,6 +2606,7 @@ static int init_ingress_acls_root_ns(struct mlx5_core_dev *dev)
  	for (i--; i >= 0; i--)
  		cleanup_root_ns(steering->esw_ingress_root_ns[i]);
  	kfree(steering->esw_ingress_root_ns);
@@ -66,5 +67,5 @@ index 4fa87ca63bca..34276a2b6da2 100644
  }
  
 -- 
-2.9.5
+2.7.4
 

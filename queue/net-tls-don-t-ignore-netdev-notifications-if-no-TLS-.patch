@@ -1,4 +1,4 @@
-From c8edc1f27c7170a57d1ecd5ae52c767fa729e835 Mon Sep 17 00:00:00 2001
+From 8d51bea41382d13d4a2007f8d366ea93f5a21cf0 Mon Sep 17 00:00:00 2001
 From: Jakub Kicinski <jakub.kicinski@netronome.com>
 Date: Tue, 21 May 2019 19:02:02 -0700
 Subject: [PATCH] net/tls: don't ignore netdev notifications if no TLS features
@@ -16,6 +16,7 @@ Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
 Signed-off-by: Jakub Kicinski <jakub.kicinski@netronome.com>
 Reviewed-by: Dirk van der Merwe <dirk.vandermerwe@netronome.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tls/tls_device.c b/net/tls/tls_device.c
 index 9bd0286d5407..178a15c27628 100644

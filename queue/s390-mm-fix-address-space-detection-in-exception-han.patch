@@ -1,4 +1,4 @@
-From e560a389040cb8e85275b706c354dee0b504406b Mon Sep 17 00:00:00 2001
+From c8d6d1633912f4d34f5d960103d08598fd44167e Mon Sep 17 00:00:00 2001
 From: Gerald Schaefer <gerald.schaefer@de.ibm.com>
 Date: Mon, 27 May 2019 18:40:19 +0200
 Subject: [PATCH] s390/mm: fix address space detection in exception handling
@@ -20,6 +20,7 @@ Reviewed-by: Heiko Carstens <heiko.carstens@de.ibm.com>
 Cc: <stable@vger.kernel.org> # v4.15+
 Signed-off-by: Gerald Schaefer <gerald.schaefer@de.ibm.com>
 Signed-off-by: Heiko Carstens <heiko.carstens@de.ibm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/mm/fault.c b/arch/s390/mm/fault.c
 index 4cc3f06b0ab3..5189b76133d4 100644

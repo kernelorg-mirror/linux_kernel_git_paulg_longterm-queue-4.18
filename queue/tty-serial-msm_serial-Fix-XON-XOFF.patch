@@ -1,4 +1,4 @@
-From 61c0e37950b88bad590056286c1d766b1f167f4e Mon Sep 17 00:00:00 2001
+From e6368502f50f7aa69b896371068f2460ebbff9b0 Mon Sep 17 00:00:00 2001
 From: Jorge Ramirez-Ortiz <jorge.ramirez-ortiz@linaro.org>
 Date: Mon, 20 May 2019 20:38:48 +0200
 Subject: [PATCH] tty: serial: msm_serial: Fix XON/XOFF
@@ -20,9 +20,10 @@ Signed-off-by: Jorge Ramirez-Ortiz <jorge.ramirez-ortiz@linaro.org>
 Reviewed-by: Bjorn Andersson <bjorn.andersson@linaro.org>
 Reviewed-by: Stephen Boyd <swboyd@chromium.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/msm_serial.c b/drivers/tty/serial/msm_serial.c
-index 109096033bb1..23833ad952ba 100644
+index 736b74fd6623..0f41b936da03 100644
 --- a/drivers/tty/serial/msm_serial.c
 +++ b/drivers/tty/serial/msm_serial.c
 @@ -860,6 +860,7 @@ static void msm_handle_tx(struct uart_port *port)
@@ -48,5 +49,5 @@ index 109096033bb1..23833ad952ba 100644
  		port->x_char = 0;
  		return;
 -- 
-2.9.5
+2.7.4
 

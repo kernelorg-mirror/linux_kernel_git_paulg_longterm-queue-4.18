@@ -1,4 +1,4 @@
-From 135dd9594f127c8a82d141c3c8430e9e2143216a Mon Sep 17 00:00:00 2001
+From 2b2d6af26276dad98f282cab67045fbfce79e862 Mon Sep 17 00:00:00 2001
 From: Erez Alfasi <ereza@mellanox.com>
 Date: Mon, 20 May 2019 17:42:52 +0300
 Subject: [PATCH] net/mlx4_en: ethtool, Remove unsupported SFP EEPROM high
@@ -17,6 +17,7 @@ Fixes: 7202da8b7f71 ("ethtool, net/mlx4_en: Cable info, get_module_info/eeprom e
 Signed-off-by: Erez Alfasi <ereza@mellanox.com>
 Signed-off-by: Tariq Toukan <tariqt@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlx4/en_ethtool.c b/drivers/net/ethernet/mellanox/mlx4/en_ethtool.c
 index d290f0787dfb..94c59939a8cf 100644
@@ -57,5 +58,5 @@ index 10fcc22f4590..ba6ac31a339d 100644
  	cable_info = (struct mlx4_cable_info *)inmad->data;
  	cable_info->dev_mem_address = cpu_to_be16(offset);
 -- 
-2.9.5
+2.7.4
 

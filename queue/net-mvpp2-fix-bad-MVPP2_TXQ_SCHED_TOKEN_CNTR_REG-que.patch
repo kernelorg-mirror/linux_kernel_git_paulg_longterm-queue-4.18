@@ -1,4 +1,4 @@
-From bb0967a15273d67d68e9e00bd738a9d3d97dfc68 Mon Sep 17 00:00:00 2001
+From b09fc8ef5bbce48d6c39fd680ef5e2a45aab7147 Mon Sep 17 00:00:00 2001
 From: Antoine Tenart <antoine.tenart@bootlin.com>
 Date: Wed, 29 May 2019 15:59:48 +0200
 Subject: [PATCH] net: mvpp2: fix bad MVPP2_TXQ_SCHED_TOKEN_CNTR_REG queue
@@ -15,6 +15,7 @@ the logical queue id instead.
 Fixes: 3f518509dedc ("ethernet: Add new driver for Marvell Armada 375 network unit")
 Signed-off-by: Antoine Tenart <antoine.tenart@bootlin.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c b/drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c
 index e934e65df471..a3800fd37fa4 100644

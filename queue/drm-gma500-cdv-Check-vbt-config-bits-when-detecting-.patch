@@ -1,4 +1,4 @@
-From 7c420636860a719049fae9403e2c87804f53bdde Mon Sep 17 00:00:00 2001
+From e1712cf5c3d3b165258286c915d0c718f47940c5 Mon Sep 17 00:00:00 2001
 From: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>
 Date: Tue, 16 Apr 2019 13:46:07 +0200
 Subject: [PATCH] drm/gma500/cdv: Check vbt config bits when detecting lvds
@@ -15,6 +15,7 @@ Cc: stable@vger.kernel.org
 Reviewed-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Patrik Jakobsson <patrik.r.jakobsson@gmail.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190416114607.1072-1-patrik.r.jakobsson@gmail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/gma500/cdv_intel_lvds.c b/drivers/gpu/drm/gma500/cdv_intel_lvds.c
 index de9531caaca0..9c8446184b17 100644
@@ -45,7 +46,7 @@ index 63bde4e86c6a..e019ea271ffc 100644
  	if (driver->primary_lfp_id)
  		dev_priv->dplla_96mhz = true;
 diff --git a/drivers/gpu/drm/gma500/psb_drv.h b/drivers/gpu/drm/gma500/psb_drv.h
-index 941b238bdcc9..bc608ddc3bd1 100644
+index e8300f509023..cac95047fc94 100644
 --- a/drivers/gpu/drm/gma500/psb_drv.h
 +++ b/drivers/gpu/drm/gma500/psb_drv.h
 @@ -537,6 +537,7 @@ struct drm_psb_private {
@@ -57,5 +58,5 @@ index 941b238bdcc9..bc608ddc3bd1 100644
  
  	unsigned int core_freq;
 -- 
-2.9.5
+2.7.4
 

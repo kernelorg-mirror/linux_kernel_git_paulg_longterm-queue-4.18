@@ -1,4 +1,4 @@
-From 334031219a84b9994594015aab85ed7754c80176 Mon Sep 17 00:00:00 2001
+From 57a13660c61bf7d0e8a3eaeab60f2fc78a2ba1c7 Mon Sep 17 00:00:00 2001
 From: Jarod Wilson <jarod@redhat.com>
 Date: Fri, 24 May 2019 09:49:28 -0400
 Subject: [PATCH] bonding/802.3ad: fix slave link initialization transition
@@ -33,12 +33,13 @@ Tested-by: Heesoon Kim <Heesoon.Kim@stratus.com>
 Signed-off-by: Jarod Wilson <jarod@redhat.com>
 Acked-by: Jay Vosburgh <jay.vosburgh@canonical.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 062fa7e3af4c..407f4095a37a 100644
+index fad4d4714cd9..327c8e6de7c3 100644
 --- a/drivers/net/bonding/bond_main.c
 +++ b/drivers/net/bonding/bond_main.c
-@@ -3122,13 +3122,18 @@ static int bond_slave_netdev_event(unsigned long event,
+@@ -3121,13 +3121,18 @@ static int bond_slave_netdev_event(unsigned long event,
  	case NETDEV_CHANGE:
  		/* For 802.3ad mode only:
  		 * Getting invalid Speed/Duplex values here will put slave
@@ -63,5 +64,5 @@ index 062fa7e3af4c..407f4095a37a 100644
  		if (BOND_MODE(bond) == BOND_MODE_8023AD)
  			bond_3ad_adapter_speed_duplex_changed(slave);
 -- 
-2.9.5
+2.7.4
 

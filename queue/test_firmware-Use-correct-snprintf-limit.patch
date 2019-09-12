@@ -1,4 +1,4 @@
-From bd17cc5a20ae9aaa3ed775f360b75ff93cd66a1d Mon Sep 17 00:00:00 2001
+From 169e264563624f48c7d65b31397a68d86f221bef Mon Sep 17 00:00:00 2001
 From: Dan Carpenter <dan.carpenter@oracle.com>
 Date: Wed, 15 May 2019 12:33:22 +0300
 Subject: [PATCH] test_firmware: Use correct snprintf() limit
@@ -19,9 +19,10 @@ Fixes: c92316bf8e94 ("test_firmware: add batched firmware tests")
 Signed-off-by: Dan Carpenter <dan.carpenter@oracle.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/lib/test_firmware.c b/lib/test_firmware.c
-index 7222093ee00b..b5487ed829d7 100644
+index 7cab9a9869ac..fd48a15a0710 100644
 --- a/lib/test_firmware.c
 +++ b/lib/test_firmware.c
 @@ -223,30 +223,30 @@ static ssize_t config_show(struct device *dev,
@@ -63,5 +64,5 @@ index 7222093ee00b..b5487ed829d7 100644
  
  	mutex_unlock(&test_fw_mutex);
 -- 
-2.9.5
+2.7.4
 

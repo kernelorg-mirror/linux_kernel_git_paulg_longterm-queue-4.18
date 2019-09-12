@@ -1,4 +1,4 @@
-From 0c9e8b3cad654bfc499c10b652fbf8f0b890af8f Mon Sep 17 00:00:00 2001
+From 749c03660232d98e4c4b100ef0e2b59f31b3663b Mon Sep 17 00:00:00 2001
 From: Shuah Khan <skhan@linuxfoundation.org>
 Date: Thu, 2 May 2019 13:47:02 -0600
 Subject: [PATCH] usbip: usbip_host: fix BUG: sleeping function called from
@@ -65,6 +65,7 @@ stub_disconnect():
 Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/usbip/stub_dev.c b/drivers/usb/usbip/stub_dev.c
 index c0d6ff1baa72..d094c96643d2 100644
@@ -156,7 +157,7 @@ index c0d6ff1baa72..d094c96643d2 100644
  
  err_files:
  	usb_hub_release_port(udev->parent, udev->portnum,
-@@ -384,23 +391,24 @@ err_port:
+@@ -384,23 +391,24 @@ static int stub_probe(struct usb_device *udev)
  	dev_set_drvdata(&udev->dev, NULL);
  	usb_put_dev(udev);
  
@@ -238,5 +239,5 @@ index c0d6ff1baa72..d094c96643d2 100644
  }
  
 -- 
-2.9.5
+2.7.4
 

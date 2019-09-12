@@ -1,4 +1,4 @@
-From a69feef329a649a1464e1bcb75fb27b2dfb7ed89 Mon Sep 17 00:00:00 2001
+From bc75a12055b1ad01298691b96502701b190e7372 Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Date: Wed, 5 Jun 2019 20:40:30 +0200
 Subject: [PATCH] Revert "x86/build: Move _etext to actual end of .text"
@@ -19,6 +19,7 @@ Reported-by: Alec Ari <neotheuser@gmail.com>
 Cc: Ingo Molnar <mingo@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 [PG: add the revert found in 4.19.x-stable trees.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/vmlinux.lds.S b/arch/x86/kernel/vmlinux.lds.S
 index b17c05044595..ca1076975e0b 100644

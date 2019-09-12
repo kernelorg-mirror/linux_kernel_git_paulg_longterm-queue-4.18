@@ -1,4 +1,4 @@
-From 141731d15d6eb2fd9aaefbf9b935ce86ae243074 Mon Sep 17 00:00:00 2001
+From 0bb6cdbd94a2e19ea9a6b1794ccbd23a6c060aac Mon Sep 17 00:00:00 2001
 From: Benjamin Coddington <bcodding@redhat.com>
 Date: Mon, 20 May 2019 10:33:07 -0400
 Subject: [PATCH] Revert "lockd: Show pid of lockd for remote locks"
@@ -17,6 +17,7 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Benjamin Coddington <bcodding@redhat.com>
 Reviewed-by: XueWei Zhang <xueweiz@google.com>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/lockd/xdr.c b/fs/lockd/xdr.c
 index 9846f7e95282..7147e4aebecc 100644
@@ -63,5 +64,5 @@ index 70154f376695..7ed9edf9aed4 100644
  	if (!(p = nlm4_decode_cookie(p, &argp->cookie))
  	 || !(p = xdr_decode_string_inplace(p, &lock->caller,
 -- 
-2.9.5
+2.7.4
 

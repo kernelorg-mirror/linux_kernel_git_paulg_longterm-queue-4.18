@@ -1,4 +1,4 @@
-From 3580d04aa674383c42de7b635d28e52a1e5bc72c Mon Sep 17 00:00:00 2001
+From 8054c583b91cbfc850597006de28c098cda15590 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Wed, 22 May 2019 16:51:22 -0700
 Subject: [PATCH] ipv4/igmp: fix another memory leak in igmpv3_del_delrec()
@@ -46,12 +46,13 @@ Signed-off-by: Eric Dumazet <edumazet@google.com>
 Cc: Hangbin Liu <liuhangbin@gmail.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c
-index 6c2febc39dca..1a8d36dd49d4 100644
+index cf75f8944b05..747b208412ff 100644
 --- a/net/ipv4/igmp.c
 +++ b/net/ipv4/igmp.c
-@@ -633,6 +633,24 @@ static void igmpv3_clear_zeros(struct ip_sf_list **ppsf)
+@@ -635,6 +635,24 @@ static void igmpv3_clear_zeros(struct ip_sf_list **ppsf)
  	}
  }
  
@@ -76,7 +77,7 @@ index 6c2febc39dca..1a8d36dd49d4 100644
  static void igmpv3_send_cr(struct in_device *in_dev)
  {
  	struct ip_mc_list *pmc, *pmc_prev, *pmc_next;
-@@ -669,7 +687,7 @@ static void igmpv3_send_cr(struct in_device *in_dev)
+@@ -671,7 +689,7 @@ static void igmpv3_send_cr(struct in_device *in_dev)
  			else
  				in_dev->mc_tomb = pmc_next;
  			in_dev_put(pmc->interface);
@@ -85,7 +86,7 @@ index 6c2febc39dca..1a8d36dd49d4 100644
  		} else
  			pmc_prev = pmc;
  	}
-@@ -1215,14 +1233,18 @@ static void igmpv3_del_delrec(struct in_device *in_dev, struct ip_mc_list *im)
+@@ -1202,14 +1220,18 @@ static void igmpv3_del_delrec(struct in_device *in_dev, struct ip_mc_list *im)
  		im->interface = pmc->interface;
  		if (im->sfmode == MCAST_INCLUDE) {
  			im->tomb = pmc->tomb;
@@ -105,7 +106,7 @@ index 6c2febc39dca..1a8d36dd49d4 100644
  	}
  	spin_unlock_bh(&im->lock);
  }
-@@ -1243,21 +1265,18 @@ static void igmpv3_clear_delrec(struct in_device *in_dev)
+@@ -1230,21 +1252,18 @@ static void igmpv3_clear_delrec(struct in_device *in_dev)
  		nextpmc = pmc->next;
  		ip_mc_clear_src(pmc);
  		in_dev_put(pmc->interface);
@@ -130,7 +131,7 @@ index 6c2febc39dca..1a8d36dd49d4 100644
  	}
  	rcu_read_unlock();
  }
-@@ -2123,7 +2142,7 @@ static int ip_mc_add_src(struct in_device *in_dev, __be32 *pmca, int sfmode,
+@@ -2117,7 +2136,7 @@ static int ip_mc_add_src(struct in_device *in_dev, __be32 *pmca, int sfmode,
  
  static void ip_mc_clear_src(struct ip_mc_list *pmc)
  {
@@ -139,7 +140,7 @@ index 6c2febc39dca..1a8d36dd49d4 100644
  
  	spin_lock_bh(&pmc->lock);
  	tomb = pmc->tomb;
-@@ -2135,14 +2154,8 @@ static void ip_mc_clear_src(struct ip_mc_list *pmc)
+@@ -2129,14 +2148,8 @@ static void ip_mc_clear_src(struct ip_mc_list *pmc)
  	pmc->sfcount[MCAST_EXCLUDE] = 1;
  	spin_unlock_bh(&pmc->lock);
  
@@ -157,5 +158,5 @@ index 6c2febc39dca..1a8d36dd49d4 100644
  
  /* Join a multicast group
 -- 
-2.9.5
+2.7.4
 

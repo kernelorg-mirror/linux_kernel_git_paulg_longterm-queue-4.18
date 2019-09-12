@@ -1,4 +1,4 @@
-From 63923d2c3800919774f5c651d503d1dd2adaddd5 Mon Sep 17 00:00:00 2001
+From 7c6244f1916bf4521d57a29b5ced92c140ff2da8 Mon Sep 17 00:00:00 2001
 From: John David Anglin <dave.anglin@bell.net>
 Date: Mon, 27 May 2019 20:15:14 -0400
 Subject: [PATCH] parisc: Use implicit space register selection for loading the
@@ -16,9 +16,10 @@ Tested on rp3440, c8000 and c3750.
 Signed-off-by: John David Anglin <dave.anglin@bell.net>
 Cc: stable@vger.kernel.org
 Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/parisc/ccio-dma.c b/drivers/parisc/ccio-dma.c
-index 8937ba70d817..9b434644524c 100644
+index 614823617b8b..b7b2e811d547 100644
 --- a/drivers/parisc/ccio-dma.c
 +++ b/drivers/parisc/ccio-dma.c
 @@ -565,8 +565,6 @@ ccio_io_pdir_entry(u64 *pdir_ptr, space_t sid, unsigned long vba,
@@ -40,7 +41,7 @@ index 8937ba70d817..9b434644524c 100644
  	asm volatile ("depw  %1,15,12,%0" : "+r" (pa) : "r" (ci));
  
 diff --git a/drivers/parisc/sba_iommu.c b/drivers/parisc/sba_iommu.c
-index afaf8e6aefe6..78df92600203 100644
+index 11de0eccf968..6dd1780a5885 100644
 --- a/drivers/parisc/sba_iommu.c
 +++ b/drivers/parisc/sba_iommu.c
 @@ -575,8 +575,7 @@ sba_io_pdir_entry(u64 *pdir_ptr, space_t sid, unsigned long vba,
@@ -54,5 +55,5 @@ index afaf8e6aefe6..78df92600203 100644
  
  	pa |= SBA_PDIR_VALID_BIT;	/* set "valid" bit */
 -- 
-2.9.5
+2.7.4
 

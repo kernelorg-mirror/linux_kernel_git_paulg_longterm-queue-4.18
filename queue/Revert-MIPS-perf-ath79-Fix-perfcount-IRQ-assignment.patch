@@ -1,4 +1,4 @@
-From ee55ff44c3d89f7e58a93af01a53b4bbf600499d Mon Sep 17 00:00:00 2001
+From 3ede8b70ff02415359be3b41373c52f60a8545ea Mon Sep 17 00:00:00 2001
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Date: Sun, 9 Jun 2019 12:02:32 +0200
 Subject: [PATCH] Revert "MIPS: perf: ath79: Fix perfcount IRQ assignment"
@@ -35,6 +35,7 @@ Cc: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 [PG: add the revert found in 4.19.x-stable trees.  Note that the
 commit ID ca8648816e is for 4.19.x; see 6dd592e476 in 4.18.x ]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/ath79/setup.c b/arch/mips/ath79/setup.c
 index c7c31e214813..26a058d58d37 100644

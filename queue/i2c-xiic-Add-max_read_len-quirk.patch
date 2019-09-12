@@ -1,4 +1,4 @@
-From 49b809586730a77b57ce620b2f9689de765d790b Mon Sep 17 00:00:00 2001
+From bf42259e14f231d2f1cf356467c1fb33a6bb3029 Mon Sep 17 00:00:00 2001
 From: Robert Hancock <hancock@sedsystems.ca>
 Date: Tue, 4 Jun 2019 15:55:51 -0600
 Subject: [PATCH] i2c: xiic: Add max_read_len quirk
@@ -20,12 +20,13 @@ Signed-off-by: Robert Hancock <hancock@sedsystems.ca>
 Reviewed-by: Michal Simek <michal.simek@xilinx.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-xiic.c b/drivers/i2c/busses/i2c-xiic.c
-index 0fea7c54f788..37b3b9307d07 100644
+index 0c51c0ffdda9..8d6b6eeef71c 100644
 --- a/drivers/i2c/busses/i2c-xiic.c
 +++ b/drivers/i2c/busses/i2c-xiic.c
-@@ -709,11 +709,16 @@ static const struct i2c_algorithm xiic_algorithm = {
+@@ -718,11 +718,16 @@ static const struct i2c_algorithm xiic_algorithm = {
  	.functionality = xiic_func,
  };
  
@@ -43,5 +44,5 @@ index 0fea7c54f788..37b3b9307d07 100644
  
  
 -- 
-2.9.5
+2.7.4
 

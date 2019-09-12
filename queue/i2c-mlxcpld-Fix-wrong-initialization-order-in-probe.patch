@@ -1,4 +1,4 @@
-From 13067ef73f337336e3149f5bb9f3fd05fe7f87a0 Mon Sep 17 00:00:00 2001
+From 7a6f7479eabbc95110b067d70a8aeec4269a1f3d Mon Sep 17 00:00:00 2001
 From: Vadim Pasternak <vadimp@mellanox.com>
 Date: Thu, 16 May 2019 17:15:41 +0000
 Subject: [PATCH] i2c: mlxcpld: Fix wrong initialization order in probe
@@ -16,6 +16,7 @@ Fixes: 313ce648b5a4 ("i2c: mlxcpld: Add support for extended transaction length 
 Signed-off-by: Vadim Pasternak <vadimp@mellanox.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-mlxcpld.c b/drivers/i2c/busses/i2c-mlxcpld.c
 index 745ed43a22d6..2fd717d8dd30 100644
@@ -38,5 +39,5 @@ index 745ed43a22d6..2fd717d8dd30 100644
  
  	err = i2c_add_numbered_adapter(&priv->adap);
 -- 
-2.9.5
+2.7.4
 

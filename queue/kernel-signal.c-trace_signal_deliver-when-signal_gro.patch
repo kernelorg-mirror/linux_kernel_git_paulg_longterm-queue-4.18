@@ -1,4 +1,4 @@
-From 98af37d624ed8c83f1953b1b6b2f6866011fc064 Mon Sep 17 00:00:00 2001
+From e1c99713c24b2d2666315c8ab441924dea16ea42 Mon Sep 17 00:00:00 2001
 From: Zhenliang Wei <weizhenliang@huawei.com>
 Date: Fri, 31 May 2019 22:30:52 -0700
 Subject: [PATCH] kernel/signal.c: trace_signal_deliver when signal_group_exit
@@ -29,12 +29,13 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/signal.c b/kernel/signal.c
-index d7b9d14ac80d..328a01e1a2f0 100644
+index 47db2ffabbde..c4462e92e9cd 100644
 --- a/kernel/signal.c
 +++ b/kernel/signal.c
-@@ -2485,6 +2485,8 @@ relock:
+@@ -2391,6 +2391,8 @@ int get_signal(struct ksignal *ksig)
  	if (signal_group_exit(signal)) {
  		ksig->info.si_signo = signr = SIGKILL;
  		sigdelset(&current->pending.signal, SIGKILL);
@@ -44,5 +45,5 @@ index d7b9d14ac80d..328a01e1a2f0 100644
  		goto fatal;
  	}
 -- 
-2.9.5
+2.7.4
 

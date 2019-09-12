@@ -1,4 +1,4 @@
-From 88843cc57cfa857d407061a8a2eeb42972ca4a99 Mon Sep 17 00:00:00 2001
+From 3851b1935075103e1db82ae5d610f31edbbdb456 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?C=C3=A9dric=20Le=20Goater?= <clg@kaod.org>
 Date: Tue, 28 May 2019 14:17:15 +0200
 Subject: [PATCH] KVM: PPC: Book3S HV: XIVE: Do not clear IRQ data of
@@ -68,6 +68,7 @@ Fixes: 5af50993850a ("KVM: PPC: Book3S HV: Native usage of the XIVE interrupt co
 Signed-off-by: Cédric Le Goater <clg@kaod.org>
 Signed-off-by: Greg Kurz <groug@kaod.org>
 Signed-off-by: Paul Mackerras <paulus@ozlabs.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kvm/book3s_xive.c b/arch/powerpc/kvm/book3s_xive.c
 index f9818d7d3381..ab9ad332477b 100644
