@@ -18,6 +18,7 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Reported-by: Alec Ari <neotheuser@gmail.com>
 Cc: Ingo Molnar <mingo@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[PG: add the revert found in 4.19.x-stable trees.]
 
 diff --git a/arch/x86/kernel/vmlinux.lds.S b/arch/x86/kernel/vmlinux.lds.S
 index b17c05044595..ca1076975e0b 100644
