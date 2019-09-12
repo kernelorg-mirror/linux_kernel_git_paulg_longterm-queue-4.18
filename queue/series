@@ -127,3 +127,5 @@ drm-i915-gvt-Initialize-intel_gvt_gtt_entry-in-stack.patch
 TTY-serial_core-add-install.patch
 ipv4-Define-__ipv4_neigh_lookup_noref-when-CONFIG_IN.patch
 ethtool-check-the-return-value-of-get_regs_len.patch
+
+Linux-4.18.43.patch
