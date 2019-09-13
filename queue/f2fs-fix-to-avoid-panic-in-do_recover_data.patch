@@ -1,4 +1,4 @@
-From 22d61e286e2d9097dae36f75ed48801056b77cac Mon Sep 17 00:00:00 2001
+From a815c20f7831577ecc11e48537136985fca11c87 Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Mon, 15 Apr 2019 15:28:37 +0800
 Subject: [PATCH] f2fs: fix to avoid panic in do_recover_data()
@@ -49,12 +49,12 @@ Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
 
 diff --git a/fs/f2fs/recovery.c b/fs/f2fs/recovery.c
-index d4f9d5408103..b14c718139a9 100644
+index 35140029f67f..9ea8b337759e 100644
 --- a/fs/f2fs/recovery.c
 +++ b/fs/f2fs/recovery.c
-@@ -551,7 +551,15 @@ retry_dn:
- 		goto err;
+@@ -478,7 +478,15 @@ static int do_recover_data(struct f2fs_sb_info *sbi, struct inode *inode,
  
+ 	f2fs_get_node_info(sbi, dn.nid, &ni);
  	f2fs_bug_on(sbi, ni.ino != ino_of_node(page));
 -	f2fs_bug_on(sbi, ofs_of_node(dn.node_page) != ofs_of_node(page));
 +
