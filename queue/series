@@ -21,7 +21,6 @@ mfd-tps65912-spi-Add-missing-of-table-registration.patch
 mfd-intel-lpss-Set-the-device-in-reset-state-when-in.patch
 drm-nouveau-disp-dp-respect-sink-limits-when-selecti.patch
 mfd-twl6040-Fix-device-init-errors-for-ACCCTL-regist.patch
-perf-x86-intel-Allow-PEBS-multi-entry-in-watermark-m.patch
 drm-nouveau-kms-gf119-gp10x-push-HeadSetControlOutpu.patch
 drm-bridge-adv7511-Fix-low-refresh-rate-selection.patch
 objtool-Don-t-use-ignore-flag-for-fake-jumps.patch
