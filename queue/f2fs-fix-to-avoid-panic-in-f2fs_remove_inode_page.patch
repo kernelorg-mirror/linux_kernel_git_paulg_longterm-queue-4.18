@@ -1,4 +1,4 @@
-From 8b6810f8acfe429fde7c7dad4714692cc5f75651 Mon Sep 17 00:00:00 2001
+From 05d8e232539ef516498c1a6d7fe8507568d3a872 Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Mon, 15 Apr 2019 15:28:34 +0800
 Subject: [PATCH] f2fs: fix to avoid panic in f2fs_remove_inode_page()
@@ -49,13 +49,13 @@ Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
 
 diff --git a/fs/f2fs/node.c b/fs/f2fs/node.c
-index 3f99ab288695..d45ecef75116 100644
+index ec22e7c5b37e..1417782bab00 100644
 --- a/fs/f2fs/node.c
 +++ b/fs/f2fs/node.c
-@@ -1179,8 +1179,14 @@ int f2fs_remove_inode_page(struct inode *inode)
- 		f2fs_put_dnode(&dn);
- 		return -EIO;
- 	}
+@@ -1055,8 +1055,14 @@ int f2fs_remove_inode_page(struct inode *inode)
+ 		f2fs_truncate_data_blocks_range(&dn, 1);
+ 
+ 	/* 0 is possible, after f2fs_new_inode() has failed */
 -	f2fs_bug_on(F2FS_I_SB(inode),
 -			inode->i_blocks != 0 && inode->i_blocks != 8);
 +
@@ -68,7 +68,7 @@ index 3f99ab288695..d45ecef75116 100644
 +	}
  
  	/* will put inode & node pages */
- 	err = truncate_node(&dn);
+ 	truncate_node(&dn);
 -- 
 2.7.4
 
