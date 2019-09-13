@@ -1,4 +1,4 @@
-From 54c7a8916a887f357088f99e9c3a7720cd57d2c8 Mon Sep 17 00:00:00 2001
+From 21814478b062208e5a30945cb9c7294a47bc4d1a Mon Sep 17 00:00:00 2001
 From: Christoph Hellwig <hch@lst.de>
 Date: Mon, 13 May 2019 17:18:17 -0700
 Subject: [PATCH] initramfs: free initrd memory if opening /initrd.image fails
@@ -37,10 +37,10 @@ Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 
 diff --git a/init/initramfs.c b/init/initramfs.c
-index 4749e1115eef..c322e1099f43 100644
+index 42ba58db6ae9..d638443e12ac 100644
 --- a/init/initramfs.c
 +++ b/init/initramfs.c
-@@ -612,13 +612,12 @@ static int __init populate_rootfs(void)
+@@ -622,13 +622,12 @@ static int __init populate_rootfs(void)
  		printk(KERN_INFO "Trying to unpack rootfs image as initramfs...\n");
  		err = unpack_to_rootfs((char *)initrd_start,
  			initrd_end - initrd_start);
@@ -59,7 +59,7 @@ index 4749e1115eef..c322e1099f43 100644
  		printk(KERN_INFO "rootfs image is not initramfs (%s)"
  				"; looks like an initrd\n", err);
  		fd = ksys_open("/initrd.image",
-@@ -632,7 +631,6 @@ static int __init populate_rootfs(void)
+@@ -642,7 +641,6 @@ static int __init populate_rootfs(void)
  				       written, initrd_end - initrd_start);
  
  			ksys_close(fd);
@@ -67,7 +67,7 @@ index 4749e1115eef..c322e1099f43 100644
  		}
  	done:
  		/* empty statement */;
-@@ -642,9 +640,9 @@ static int __init populate_rootfs(void)
+@@ -652,9 +650,9 @@ static int __init populate_rootfs(void)
  			initrd_end - initrd_start);
  		if (err)
  			printk(KERN_EMERG "Initramfs unpacking failed: %s\n", err);
@@ -76,8 +76,8 @@ index 4749e1115eef..c322e1099f43 100644
  	}
 +	free_initrd();
  	flush_delayed_fput();
- 	return 0;
- }
+ 	/*
+ 	 * Try loading default modules from initramfs.  This gives
 -- 
 2.7.4
 
