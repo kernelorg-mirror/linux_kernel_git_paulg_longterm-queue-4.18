@@ -1,3 +1,4 @@
+nouveau-Fix-build-with-CONFIG_NOUVEAU_LEGACY_CTX_SUP.patch
 rapidio-fix-a-NULL-pointer-dereference-when-create_w.patch
 fs-fat-file.c-issue-flush-after-the-writeback-of-FAT.patch
 sysctl-return-EINVAL-if-val-violates-minmax.patch
