@@ -107,7 +107,6 @@ soc-renesas-Identify-R-Car-M3-W-ES1.3.patch
 gpio-vf610-Do-not-share-irq_chip.patch
 percpu-do-not-search-past-bitmap-when-allocating-an-.patch
 ALSA-seq-Cover-unsubscribe_port-in-list_mutex.patch
-drm-nouveau-add-kconfig-option-to-turn-off-nouveau-l.patch
 HID-multitouch-handle-faulty-Elo-touch-device.patch
 HID-wacom-Don-t-set-tool-type-until-we-re-in-range.patch
 HID-wacom-Don-t-report-anything-prior-to-the-tool-en.patch
