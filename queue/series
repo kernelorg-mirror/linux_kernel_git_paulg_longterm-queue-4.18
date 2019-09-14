@@ -112,7 +112,6 @@ HID-wacom-Don-t-report-anything-prior-to-the-tool-en.patch
 HID-wacom-Send-BTN_TOUCH-in-response-to-INTUOSP2_BT-.patch
 HID-wacom-Correct-button-numbering-2nd-gen-Intuos-Pr.patch
 HID-wacom-Sync-INTUOSP2_BT-touch-state-after-each-fr.patch
-Revert-ALSA-hda-realtek-Improve-the-headset-mic-for-.patch
 ALSA-oxfw-allow-PCM-capture-for-Stanton-SCS.1m.patch
 ALSA-hda-realtek-Update-headset-mode-for-ALC256.patch
 ALSA-firewire-motu-fix-destruction-of-data-for-isoch.patch
