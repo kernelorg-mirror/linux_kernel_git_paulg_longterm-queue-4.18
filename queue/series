@@ -47,7 +47,6 @@ mmc-mmci-Prevent-polling-for-busy-detection-in-IRQ-c.patch
 netfilter-nf_flow_table-fix-missing-error-check-for-.patch
 netfilter-nf_conntrack_h323-restore-boundary-check-c.patch
 mips-Make-sure-dt-memory-regions-are-valid.patch
-netfilter-nf_tables-fix-base-chain-stat-rcu_derefere.patch
 watchdog-imx2_wdt-Fix-set_timeout-for-big-timeout-va.patch
 watchdog-fix-compile-time-error-of-pretimeout-govern.patch
 blk-mq-move-cancel-of-requeue_work-into-blk_mq_relea.patch
