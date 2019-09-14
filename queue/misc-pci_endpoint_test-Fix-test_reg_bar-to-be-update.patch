@@ -1,4 +1,4 @@
-From 8f220664570e755946db1282f48e07f26e1f2cb4 Mon Sep 17 00:00:00 2001
+From de50237342a4b6e8a5f893a507fc05de6b81743e Mon Sep 17 00:00:00 2001
 From: Kishon Vijay Abraham I <kishon@ti.com>
 Date: Mon, 25 Mar 2019 15:09:47 +0530
 Subject: [PATCH] misc: pci_endpoint_test: Fix test_reg_bar to be updated in
@@ -19,16 +19,16 @@ Signed-off-by: Kishon Vijay Abraham I <kishon@ti.com>
 Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 
 diff --git a/drivers/misc/pci_endpoint_test.c b/drivers/misc/pci_endpoint_test.c
-index e015e8fa9bd3..7b015f2a1c6f 100644
+index 7b370466a227..f38e8e6bb5c6 100644
 --- a/drivers/misc/pci_endpoint_test.c
 +++ b/drivers/misc/pci_endpoint_test.c
-@@ -670,6 +670,7 @@ static int pci_endpoint_test_probe(struct pci_dev *pdev,
+@@ -489,6 +489,7 @@ static int pci_endpoint_test_probe(struct pci_dev *pdev,
  	data = (struct pci_endpoint_test_data *)ent->driver_data;
  	if (data) {
  		test_reg_bar = data->test_reg_bar;
 +		test->test_reg_bar = test_reg_bar;
  		test->alignment = data->alignment;
- 		irq_type = data->irq_type;
+ 		no_msi = data->no_msi;
  	}
 -- 
 2.7.4
