@@ -43,7 +43,6 @@ configfs-fix-possible-use-after-free-in-configfs_reg.patch
 uml-fix-a-boot-splat-wrt-use-of-cpu_all_mask.patch
 PCI-dwc-Free-MSI-in-dw_pcie_host_init-error-path.patch
 PCI-dwc-Free-MSI-IRQ-page-in-dw_pcie_free_msi.patch
-ovl-do-not-generate-duplicate-fsnotify-events-for-fa.patch
 mmc-mmci-Prevent-polling-for-busy-detection-in-IRQ-c.patch
 netfilter-nf_flow_table-fix-missing-error-check-for-.patch
 netfilter-nf_conntrack_h323-restore-boundary-check-c.patch
@@ -111,8 +110,6 @@ gpio-vf610-Do-not-share-irq_chip.patch
 percpu-do-not-search-past-bitmap-when-allocating-an-.patch
 Bluetooth-Align-minimum-encryption-key-size-for-LE-a.patch
 drm-nouveau-add-kconfig-option-to-turn-off-nouveau-l.patch
-ovl-check-the-capability-before-cred-overridden.patch
-ovl-support-stacked-SEEK_HOLE-SEEK_DATA.patch
 drm-vc4-fix-fb-references-in-async-update.patch
 ALSA-seq-Cover-unsubscribe_port-in-list_mutex.patch
 tcp-limit-payload-size-of-sacked-skbs.patch
