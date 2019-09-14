@@ -1,4 +1,4 @@
-From 32a155b1a83d6659e2272e8e1eec199667b1897e Mon Sep 17 00:00:00 2001
+From c502c5cdace20464576c54c39fe7bfa8b558e017 Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Mon, 11 Mar 2019 11:48:14 +0100
 Subject: [PATCH] usb: typec: fusb302: Check vconn is off when we start
@@ -15,11 +15,11 @@ Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 Reviewed-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-diff --git a/drivers/usb/typec/tcpm/fusb302.c b/drivers/usb/typec/tcpm/fusb302.c
-index cb6637e82f32..416b2dd64eae 100644
---- a/drivers/usb/typec/tcpm/fusb302.c
-+++ b/drivers/usb/typec/tcpm/fusb302.c
-@@ -607,6 +607,8 @@ static int fusb302_set_toggling(struct fusb302_chip *chip,
+diff --git a/drivers/usb/typec/fusb302/fusb302.c b/drivers/usb/typec/fusb302/fusb302.c
+index 1e68da10bf17..e74bf0f96002 100644
+--- a/drivers/usb/typec/fusb302/fusb302.c
++++ b/drivers/usb/typec/fusb302/fusb302.c
+@@ -641,6 +641,8 @@ static int fusb302_set_toggling(struct fusb302_chip *chip,
  			return ret;
  		chip->intr_togdone = false;
  	} else {
