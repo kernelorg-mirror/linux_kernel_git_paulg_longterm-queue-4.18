@@ -1,4 +1,4 @@
-From fbc2a15e3433058582e5635aabe48a3011a644a8 Mon Sep 17 00:00:00 2001
+From bbfb7da5337677ad594e2876b14d715ff2d53de3 Mon Sep 17 00:00:00 2001
 From: Ming Lei <ming.lei@redhat.com>
 Date: Tue, 30 Apr 2019 09:52:24 +0800
 Subject: [PATCH] blk-mq: move cancel of requeue_work into blk_mq_release
@@ -30,22 +30,22 @@ Signed-off-by: Ming Lei <ming.lei@redhat.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 
 diff --git a/block/blk-core.c b/block/blk-core.c
-index b044829135c9..2af1040b2fa6 100644
+index 7d4bf916546c..fc41adedf2eb 100644
 --- a/block/blk-core.c
 +++ b/block/blk-core.c
-@@ -238,7 +238,6 @@ void blk_sync_queue(struct request_queue *q)
+@@ -411,7 +411,6 @@ void blk_sync_queue(struct request_queue *q)
  		struct blk_mq_hw_ctx *hctx;
  		int i;
  
 -		cancel_delayed_work_sync(&q->requeue_work);
  		queue_for_each_hw_ctx(q, hctx, i)
  			cancel_delayed_work_sync(&hctx->run_work);
- 	}
+ 	} else {
 diff --git a/block/blk-mq.c b/block/blk-mq.c
-index c9bf9b92d2db..741cf8d55e9c 100644
+index 5f1493fc9c7f..01f5660aae64 100644
 --- a/block/blk-mq.c
 +++ b/block/blk-mq.c
-@@ -2635,6 +2635,8 @@ void blk_mq_release(struct request_queue *q)
+@@ -2420,6 +2420,8 @@ void blk_mq_release(struct request_queue *q)
  	struct blk_mq_hw_ctx *hctx;
  	unsigned int i;
  
