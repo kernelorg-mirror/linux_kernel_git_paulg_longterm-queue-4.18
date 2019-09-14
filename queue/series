@@ -107,7 +107,6 @@ soc-renesas-Identify-R-Car-M3-W-ES1.3.patch
 gpio-vf610-Do-not-share-irq_chip.patch
 percpu-do-not-search-past-bitmap-when-allocating-an-.patch
 ALSA-seq-Cover-unsubscribe_port-in-list_mutex.patch
-tcp-tcp_fragment-should-apply-sane-memory-limits.patch
 tcp-add-tcp_min_snd_mss-sysctl.patch
 tcp-enforce-tcp_min_snd_mss-in-tcp_mtu_probing.patch
 drm-nouveau-add-kconfig-option-to-turn-off-nouveau-l.patch
