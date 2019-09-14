@@ -106,7 +106,6 @@ usb-typec-fusb302-Check-vconn-is-off-when-we-start-t.patch
 soc-renesas-Identify-R-Car-M3-W-ES1.3.patch
 gpio-vf610-Do-not-share-irq_chip.patch
 percpu-do-not-search-past-bitmap-when-allocating-an-.patch
-Bluetooth-Align-minimum-encryption-key-size-for-LE-a.patch
 drm-nouveau-add-kconfig-option-to-turn-off-nouveau-l.patch
 drm-vc4-fix-fb-references-in-async-update.patch
 ALSA-seq-Cover-unsubscribe_port-in-list_mutex.patch
