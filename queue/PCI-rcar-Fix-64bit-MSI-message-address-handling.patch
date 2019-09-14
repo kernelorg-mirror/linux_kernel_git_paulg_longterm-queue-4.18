@@ -1,4 +1,4 @@
-From 954b4b752a4c4e963b017ed8cef4c453c5ed308d Mon Sep 17 00:00:00 2001
+From 5ff51c932b0982d9100b51ca77a5e905ed11dae3 Mon Sep 17 00:00:00 2001
 From: Marek Vasut <marek.vasut+renesas@gmail.com>
 Date: Mon, 25 Mar 2019 12:41:01 +0100
 Subject: [PATCH] PCI: rcar: Fix 64bit MSI message address handling
@@ -44,10 +44,10 @@ Cc: Wolfram Sang <wsa@the-dreams.de>
 Cc: linux-renesas-soc@vger.kernel.org
 
 diff --git a/drivers/pci/controller/pcie-rcar.c b/drivers/pci/controller/pcie-rcar.c
-index c6013f95bdb2..a25527185bf1 100644
+index 765c39911c0c..9b9c677ad3a0 100644
 --- a/drivers/pci/controller/pcie-rcar.c
 +++ b/drivers/pci/controller/pcie-rcar.c
-@@ -890,7 +890,7 @@ static int rcar_pcie_enable_msi(struct rcar_pcie *pcie)
+@@ -892,7 +892,7 @@ static int rcar_pcie_enable_msi(struct rcar_pcie *pcie)
  {
  	struct device *dev = pcie->dev;
  	struct rcar_msi *msi = &pcie->msi;
@@ -56,8 +56,8 @@ index c6013f95bdb2..a25527185bf1 100644
  	int err, i;
  
  	mutex_init(&msi->lock);
-@@ -931,8 +931,8 @@ static int rcar_pcie_enable_msi(struct rcar_pcie *pcie)
- 	msi->pages = __get_free_pages(GFP_KERNEL, 0);
+@@ -937,8 +937,8 @@ static int rcar_pcie_enable_msi(struct rcar_pcie *pcie)
+ 	}
  	base = virt_to_phys((void *)msi->pages);
  
 -	rcar_pci_write_reg(pcie, base | MSIFE, PCIEMSIALR);
