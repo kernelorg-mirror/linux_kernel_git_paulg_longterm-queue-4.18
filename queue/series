@@ -38,7 +38,6 @@ f2fs-fix-to-clear-dirty-inode-in-error-path-of-f2fs_.patch
 f2fs-fix-to-avoid-panic-in-dec_valid_block_count.patch
 f2fs-fix-to-use-inline-space-only-if-inline_xattr-is.patch
 f2fs-fix-to-do-sanity-check-on-valid-block-count-of-.patch
-f2fs-fix-to-do-checksum-even-if-inode-page-is-uptoda.patch
 percpu-remove-spurious-lock-dependency-between-percp.patch
 configfs-fix-possible-use-after-free-in-configfs_reg.patch
 uml-fix-a-boot-splat-wrt-use-of-cpu_all_mask.patch
