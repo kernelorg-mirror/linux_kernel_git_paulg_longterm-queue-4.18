@@ -78,7 +78,6 @@ ARM-dts-imx51-Specify-IMX5_CLK_IPG-as-ahb-clock-to-S.patch
 ARM-dts-imx50-Specify-IMX5_CLK_IPG-as-ahb-clock-to-S.patch
 ARM-dts-imx53-Specify-IMX5_CLK_IPG-as-ahb-clock-to-S.patch
 ARM-dts-imx6sx-Specify-IMX6SX_CLK_IPG-as-ahb-clock-t.patch
-ARM-dts-imx6sll-Specify-IMX6SLL_CLK_IPG-as-ipg-clock.patch
 ARM-dts-imx7d-Specify-IMX7D_CLK_IPG-as-ipg-clock-to-.patch
 ARM-dts-imx6ul-Specify-IMX6UL_CLK_IPG-as-ipg-clock-t.patch
 ARM-dts-imx6sx-Specify-IMX6SX_CLK_IPG-as-ipg-clock-t.patch
