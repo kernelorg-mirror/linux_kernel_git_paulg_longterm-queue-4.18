@@ -130,9 +130,7 @@ ASoC-cs42xx8-Add-regcache-mask-dirty.patch
 ASoC-fsl_asrc-Fix-the-issue-about-unsupported-rate.patch
 drm-i915-sdvo-Implement-proper-HDMI-audio-support-fo.patch
 x86-uaccess-kcov-Disable-stack-protector.patch
-ALSA-seq-Protect-in-kernel-ioctl-calls-with-mutex.patch
 ALSA-seq-Fix-race-of-get-subscription-call-vs-port-d.patch
-Revert-ALSA-seq-Protect-in-kernel-ioctl-calls-with-m.patch
 s390-kasan-fix-strncpy_from_user-kasan-checks.patch
 Drivers-misc-fix-out-of-bounds-access-in-function-pa.patch
 f2fs-fix-to-avoid-accessing-xattr-across-the-boundar.patch
