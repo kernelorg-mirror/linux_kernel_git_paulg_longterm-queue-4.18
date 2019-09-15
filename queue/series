@@ -136,7 +136,6 @@ Drivers-misc-fix-out-of-bounds-access-in-function-pa.patch
 f2fs-fix-to-avoid-accessing-xattr-across-the-boundar.patch
 scsi-qedi-remove-memset-memcpy-to-nfunc-and-use-func.patch
 scsi-qedi-remove-set-but-not-used-variables-cdev-and.patch
-scsi-lpfc-correct-rcu-unlock-issue-in-lpfc_nvme_info.patch
 scsi-lpfc-add-check-for-loss-of-ndlp-when-sending-RR.patch
 arm64-mm-Inhibit-huge-vmap-with-ptdump.patch
 nvme-fix-srcu-locking-on-error-return-in-nvme_get_ns.patch
