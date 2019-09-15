@@ -143,8 +143,6 @@ nvme-remove-the-ifdef-around-nvme_nvm_ioctl.patch
 nvme-merge-nvme_ns_ioctl-into-nvme_ioctl.patch
 nvme-release-namespace-SRCU-protection-before-perfor.patch
 nvme-fix-memory-leak-for-power-latency-tolerance.patch
-platform-x86-pmc_atom-Add-Lex-3I380D-industrial-PC-t.patch
-platform-x86-pmc_atom-Add-several-Beckhoff-Automatio.patch
 scsi-bnx2fc-fix-incorrect-cast-to-u64-on-shift-opera.patch
 libnvdimm-Fix-compilation-warnings-with-W-1.patch
 selftests-fib_rule_tests-fix-local-IPv4-address-typo.patch
