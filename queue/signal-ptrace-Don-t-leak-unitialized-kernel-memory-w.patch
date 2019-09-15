@@ -1,4 +1,4 @@
-From f6e2aa91a46d2bc79fce9b93a988dbe7655c90c0 Mon Sep 17 00:00:00 2001
+From c7e13e15a15a40db6c7b1d2362e09d7754f9ac4e Mon Sep 17 00:00:00 2001
 From: "Eric W. Biederman" <ebiederm@xmission.com>
 Date: Tue, 28 May 2019 18:46:37 -0500
 Subject: [PATCH] signal/ptrace: Don't leak unitialized kernel memory with
@@ -33,7 +33,7 @@ Fixes: 84c751bd4aeb ("ptrace: add ability to retrieve signals without removing f
 Signed-off-by: "Eric W. Biederman" <ebiederm@xmission.com>
 
 diff --git a/kernel/ptrace.c b/kernel/ptrace.c
-index 6f357f4fc859..02c6528ead5c 100644
+index fc0d667f5792..ed33066a9736 100644
 --- a/kernel/ptrace.c
 +++ b/kernel/ptrace.c
 @@ -704,6 +704,10 @@ static int ptrace_peek_siginfo(struct task_struct *child,
@@ -50,7 +50,7 @@ index 6f357f4fc859..02c6528ead5c 100644
 @@ -711,18 +715,20 @@ static int ptrace_peek_siginfo(struct task_struct *child,
  
  	for (i = 0; i < arg.nr; ) {
- 		kernel_siginfo_t info;
+ 		siginfo_t info;
 -		s32 off = arg.off + i;
 +		unsigned long off = arg.off + i;
 +		bool found = false;
