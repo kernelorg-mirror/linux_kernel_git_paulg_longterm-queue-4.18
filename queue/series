@@ -152,7 +152,6 @@ usbnet-ipheth-fix-racing-condition.patch
 KVM-s390-fix-memory-slot-handling-for-KVM_SET_USER_M.patch
 tools-kvm_stat-fix-fields-filter-for-child-events.patch
 drm-vmwgfx-integer-underflow-in-vmw_cmd_dx_set_shade.patch
-drm-vmwgfx-NULL-pointer-dereference-from-vmw_cmd_dx_.patch
 usb-dwc2-Fix-DMA-cache-alignment-issues.patch
 usb-dwc2-host-Fix-wMaxPacketSize-handling-fix-webcam.patch
 USB-Fix-chipmunk-like-voice-when-using-Logitech-C270.patch
