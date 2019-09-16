@@ -214,9 +214,6 @@ xen-pvcalls-Remove-set-but-not-used-variable.patch
 xenbus-Avoid-deadlock-during-suspend-due-to-open-tra.patch
 KVM-PPC-Book3S-Use-new-mutex-to-synchronize-access-t.patch
 KVM-PPC-Book3S-HV-Don-t-take-kvm-lock-around-kvm_for.patch
-arm64-fix-syscall_fn_t-type.patch
-arm64-use-the-correct-function-type-in-SYSCALL_DEFIN.patch
-arm64-use-the-correct-function-type-for-__arm64_sys_.patch
 net-sh_eth-fix-mdio-access-in-sh_eth_close-for-R-Car.patch
 net-phylink-ensure-consistent-phy-interface-mode.patch
 net-phy-dp83867-Set-up-RGMII-TX-delay.patch
