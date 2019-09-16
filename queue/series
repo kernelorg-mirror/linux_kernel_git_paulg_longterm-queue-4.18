@@ -149,8 +149,6 @@ selftests-fib_rule_tests-fix-local-IPv4-address-typo.patch
 selftests-timers-Add-missing-fflush-stdout-calls.patch
 tracing-Prevent-hist_field_var_ref-from-accessing-NU.patch
 usbnet-ipheth-fix-racing-condition.patch
-KVM-x86-pmu-mask-the-result-of-rdpmc-according-to-th.patch
-KVM-x86-pmu-do-not-mask-the-value-that-is-written-to.patch
 KVM-s390-fix-memory-slot-handling-for-KVM_SET_USER_M.patch
 tools-kvm_stat-fix-fields-filter-for-child-events.patch
 drm-vmwgfx-integer-underflow-in-vmw_cmd_dx_set_shade.patch
