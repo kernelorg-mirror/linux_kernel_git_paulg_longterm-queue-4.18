@@ -35,7 +35,6 @@ f2fs-fix-to-avoid-panic-in-f2fs_inplace_write_data.patch
 f2fs-fix-to-avoid-panic-in-f2fs_remove_inode_page.patch
 f2fs-fix-to-do-sanity-check-on-free-nid.patch
 f2fs-fix-to-clear-dirty-inode-in-error-path-of-f2fs_.patch
-f2fs-fix-to-avoid-panic-in-dec_valid_block_count.patch
 f2fs-fix-to-use-inline-space-only-if-inline_xattr-is.patch
 f2fs-fix-to-do-sanity-check-on-valid-block-count-of-.patch
 percpu-remove-spurious-lock-dependency-between-percp.patch
