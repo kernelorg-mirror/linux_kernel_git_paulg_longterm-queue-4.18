@@ -1,4 +1,4 @@
-From 4d839dd9e4356bbacf3eb0ab13a549b83b008c21 Mon Sep 17 00:00:00 2001
+From 20965cc9a24e43b4272fa545f256aa57d42a9d45 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Fri, 17 May 2019 13:52:33 +0200
 Subject: [PATCH] perf/ring-buffer: Always use {READ,WRITE}_ONCE() for
@@ -28,10 +28,10 @@ Link: http://lkml.kernel.org/r/20190517115418.394192145@infradead.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 
 diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
-index 4b5f8d932400..7a0c73e4b3eb 100644
+index d32b9375ec0e..12f351b253bb 100644
 --- a/kernel/events/ring_buffer.c
 +++ b/kernel/events/ring_buffer.c
-@@ -100,7 +100,7 @@ again:
+@@ -101,7 +101,7 @@ static void perf_output_put_handle(struct perf_output_handle *handle)
  	 * See perf_output_begin().
  	 */
  	smp_wmb(); /* B, matches C */
@@ -40,16 +40,16 @@ index 4b5f8d932400..7a0c73e4b3eb 100644
  
  	/*
  	 * We must publish the head before decrementing the nest count,
-@@ -496,7 +496,7 @@ void perf_aux_output_end(struct perf_output_handle *handle, unsigned long size)
- 		perf_event_aux_event(handle->event, aux_head, size,
- 				     handle->aux_flags);
+@@ -490,7 +490,7 @@ void perf_aux_output_end(struct perf_output_handle *handle, unsigned long size)
+ 		                     handle->aux_flags);
+ 	}
  
 -	rb->user_page->aux_head = rb->aux_head;
 +	WRITE_ONCE(rb->user_page->aux_head, rb->aux_head);
  	if (rb_need_aux_wakeup(rb))
  		wakeup = true;
  
-@@ -528,7 +528,7 @@ int perf_aux_output_skip(struct perf_output_handle *handle, unsigned long size)
+@@ -522,7 +522,7 @@ int perf_aux_output_skip(struct perf_output_handle *handle, unsigned long size)
  
  	rb->aux_head += size;
  
