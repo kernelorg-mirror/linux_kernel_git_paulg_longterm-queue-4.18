@@ -1,4 +1,4 @@
-From 5ed7f4b5eca11c3c69e7c8b53e4321812bc1ee1e Mon Sep 17 00:00:00 2001
+From 895dde5fe0ccb577ac75b7bb680a7bd78e79b324 Mon Sep 17 00:00:00 2001
 From: Murray McAllister <murray.mcallister@gmail.com>
 Date: Mon, 20 May 2019 21:57:34 +1200
 Subject: [PATCH] drm/vmwgfx: integer underflow in vmw_cmd_dx_set_shader()
@@ -19,18 +19,18 @@ Reviewed-by: Thomas Hellstrom <thellstrom@vmware.com>
 Signed-off-by: Thomas Hellstrom <thellstrom@vmware.com>
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-index b4c7553d2814..33533d126277 100644
+index e1bc966c9244..8f62f90c8a7a 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-@@ -2206,7 +2206,8 @@ static int vmw_cmd_dx_set_shader(struct vmw_private *dev_priv,
+@@ -2495,7 +2495,8 @@ static int vmw_cmd_dx_set_shader(struct vmw_private *dev_priv,
  
  	cmd = container_of(header, typeof(*cmd), header);
  
 -	if (cmd->body.type >= SVGA3D_SHADERTYPE_DX10_MAX) {
 +	if (cmd->body.type >= SVGA3D_SHADERTYPE_DX10_MAX ||
 +	    cmd->body.type < SVGA3D_SHADERTYPE_MIN) {
- 		VMW_DEBUG_USER("Illegal shader type %u.\n",
- 			       (unsigned int) cmd->body.type);
+ 		DRM_ERROR("Illegal shader type %u.\n",
+ 			  (unsigned) cmd->body.type);
  		return -EINVAL;
 -- 
 2.7.4

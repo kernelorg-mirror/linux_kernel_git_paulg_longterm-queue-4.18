@@ -1,4 +1,4 @@
-From bcd6aa7b6cbfd6f985f606c6f76046d782905820 Mon Sep 17 00:00:00 2001
+From 2e8c02f6976ee4f1fc1cf982775416e65e0d94c8 Mon Sep 17 00:00:00 2001
 From: Murray McAllister <murray.mcallister@gmail.com>
 Date: Sat, 11 May 2019 18:01:37 +1200
 Subject: [PATCH] drm/vmwgfx: NULL pointer dereference from
@@ -18,11 +18,11 @@ Reviewed-by: Thomas Hellstrom <thellstrom@vmware.com>
 Signed-off-by: Thomas Hellstrom <thellstrom@vmware.com>
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-index 315f9efce765..b4c7553d2814 100644
+index 8f62f90c8a7a..a589238db160 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
-@@ -2427,6 +2427,10 @@ static int vmw_cmd_dx_view_define(struct vmw_private *dev_priv,
- 		return -EINVAL;
+@@ -2406,6 +2406,10 @@ vmw_cmd_dx_set_single_constant_buffer(struct vmw_private *dev_priv,
+ 	}
  
  	cmd = container_of(header, typeof(*cmd), header);
 +	if (unlikely(cmd->sid == SVGA3D_INVALID_ID)) {
@@ -30,8 +30,8 @@ index 315f9efce765..b4c7553d2814 100644
 +		return -EINVAL;
 +	}
  	ret = vmw_cmd_res_check(dev_priv, sw_context, vmw_res_surface,
- 				VMW_RES_DIRTY_NONE, user_surface_converter,
- 				&cmd->sid, &srf);
+ 				user_surface_converter,
+ 				&cmd->body.sid, &res_node);
 -- 
 2.7.4
 
