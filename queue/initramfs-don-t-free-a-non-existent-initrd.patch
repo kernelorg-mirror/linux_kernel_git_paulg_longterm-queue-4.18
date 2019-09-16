@@ -1,4 +1,4 @@
-From 06f3f9e78936ef79e32c90d829ad8355012dc91b Mon Sep 17 00:00:00 2001
+From b0e3f78769381e7be62881f52259b86beb6ebd1b Mon Sep 17 00:00:00 2001
 From: Steven Price <steven.price@arm.com>
 Date: Fri, 17 May 2019 14:31:47 -0700
 Subject: [PATCH] initramfs: don't free a non-existent initrd
@@ -25,10 +25,11 @@ Reviewed-by: Mike Rapoport <rppt@linux.ibm.com>
 Cc: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+[PG: adapt for older 4.18.x codebase with kexec if/else chunk.]
 Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/init/initramfs.c b/init/initramfs.c
-index d638443e12ac..52e978e12236 100644
+index d638443e12ac..3af2101d19b2 100644
 --- a/init/initramfs.c
 +++ b/init/initramfs.c
 @@ -542,7 +542,7 @@ static void __init free_initrd(void)
@@ -40,6 +41,15 @@ index d638443e12ac..52e978e12236 100644
  		/*
  		 * Initialize initrd memory region since the kexec boot does
  		 * not do.
+@@ -552,7 +552,7 @@ static void __init free_initrd(void)
+ 			free_initrd_mem(initrd_start, crashk_start);
+ 		if (initrd_end > crashk_end)
+ 			free_initrd_mem(crashk_end, initrd_end);
+-	} else
++	} else if (initrd_start)
+ #endif
+ 		free_initrd_mem(initrd_start, initrd_end);
+ skip:
 -- 
 2.7.4
 
