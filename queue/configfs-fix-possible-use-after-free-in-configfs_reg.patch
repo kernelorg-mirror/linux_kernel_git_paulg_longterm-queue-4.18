@@ -1,4 +1,4 @@
-From 35399f87e271f7cf3048eab00a421a6519ac8441 Mon Sep 17 00:00:00 2001
+From 24aeda6fdcbc9245df6d3c14ca111c42bbc7fb3c Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Sun, 5 May 2019 11:03:12 +0800
 Subject: [PATCH] configfs: fix possible use-after-free in
@@ -97,6 +97,7 @@ Fixes: 5cf6a51e6062 ("configfs: allow dynamic group creation")
 Reported-by: Hulk Robot <hulkci@huawei.com>
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/configfs/dir.c b/fs/configfs/dir.c
 index 39843fa7e11b..920d350df37b 100644

@@ -1,4 +1,4 @@
-From 0cd0e49711556d2331a06b1117b68dd786cb54d2 Mon Sep 17 00:00:00 2001
+From 57fc651f86ddbd7b8dabec971912b90afd229c77 Mon Sep 17 00:00:00 2001
 From: Sven Van Asbroeck <thesven73@gmail.com>
 Date: Fri, 15 Feb 2019 16:43:02 -0500
 Subject: [PATCH] power: supply: max14656: fix potential use-before-alloc
@@ -21,6 +21,7 @@ Fix by registering the power supply before requesting the irq.
 Cc: Alexander Kurz <akurz@blala.de>
 Signed-off-by: Sven Van Asbroeck <TheSven73@gmail.com>
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/power/supply/max14656_charger_detector.c b/drivers/power/supply/max14656_charger_detector.c
 index b91b1d2999dc..d19307f791c6 100644

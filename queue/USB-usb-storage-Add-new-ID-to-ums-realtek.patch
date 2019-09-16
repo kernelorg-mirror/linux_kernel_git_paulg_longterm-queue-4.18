@@ -1,4 +1,4 @@
-From 1a6dd3fea131276a4fc44ae77b0f471b0b473577 Mon Sep 17 00:00:00 2001
+From 69a783a9e2986668fec59fbe89b7d23e2bb82e50 Mon Sep 17 00:00:00 2001
 From: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Date: Tue, 4 Jun 2019 00:20:49 +0800
 Subject: [PATCH] USB: usb-storage: Add new ID to ums-realtek
@@ -13,6 +13,7 @@ Add the device ID to support it.
 Signed-off-by: Kai-Heng Feng <kai.heng.feng@canonical.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/storage/unusual_realtek.h b/drivers/usb/storage/unusual_realtek.h
 index 6b2140f966ef..7e14c2d7cf73 100644

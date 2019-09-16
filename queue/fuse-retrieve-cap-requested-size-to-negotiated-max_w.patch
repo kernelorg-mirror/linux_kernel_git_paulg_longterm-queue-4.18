@@ -1,4 +1,4 @@
-From 7640682e67b33cab8628729afec8ca92b851394f Mon Sep 17 00:00:00 2001
+From ba13ccf72629ca5103ae0df841465ed47e70d090 Mon Sep 17 00:00:00 2001
 From: Kirill Smelkov <kirr@nexedi.com>
 Date: Wed, 27 Mar 2019 10:15:19 +0000
 Subject: [PATCH] fuse: retrieve: cap requested size to negotiated max_write
@@ -43,12 +43,13 @@ Signed-off-by: Kirill Smelkov <kirr@nexedi.com>
 Cc: Han-Wen Nienhuys <hanwen@google.com>
 Cc: Jakob Unterwurzacher <jakobunt@gmail.com>
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
-index 2d65a00740ad..ea8237513dfa 100644
+index 86dfc9e5e45f..0af74f8f58e0 100644
 --- a/fs/fuse/dev.c
 +++ b/fs/fuse/dev.c
-@@ -1749,7 +1749,7 @@ static int fuse_retrieve(struct fuse_conn *fc, struct inode *inode,
+@@ -1677,7 +1677,7 @@ static int fuse_retrieve(struct fuse_conn *fc, struct inode *inode,
  	offset = outarg->offset & ~PAGE_MASK;
  	file_size = i_size_read(inode);
  

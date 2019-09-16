@@ -1,4 +1,4 @@
-From fe48319243a626c860fd666ca032daacc2ba84a5 Mon Sep 17 00:00:00 2001
+From 2fd58fcf118748ad645a13c2afc8d6be41c67784 Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Mon, 20 May 2019 15:37:49 -0700
 Subject: [PATCH] selftests/timers: Add missing fflush(stdout) calls
@@ -12,6 +12,7 @@ can enjoy.
 
 Signed-off-by: Kees Cook <keescook@chromium.org>
 Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/timers/adjtick.c b/tools/testing/selftests/timers/adjtick.c
 index 0caca3a06bd2..54d8d87f36b3 100644

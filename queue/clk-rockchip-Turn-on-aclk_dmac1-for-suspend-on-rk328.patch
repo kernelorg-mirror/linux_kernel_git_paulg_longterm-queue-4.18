@@ -1,4 +1,4 @@
-From 57a20248ef3e429dc822f0774bc4e00136c46c83 Mon Sep 17 00:00:00 2001
+From 9946040706f00319582d45e2f45869d44da0d08b Mon Sep 17 00:00:00 2001
 From: Douglas Anderson <dianders@chromium.org>
 Date: Thu, 11 Apr 2019 16:21:53 -0700
 Subject: [PATCH] clk: rockchip: Turn on "aclk_dmac1" for suspend on rk3288
@@ -50,12 +50,13 @@ but any of the other options would presumably also work fine.
 Signed-off-by: Douglas Anderson <dianders@chromium.org>
 Reviewed-by: Elaine Zhang <zhangqing@rock-chips.com>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/rockchip/clk-rk3288.c b/drivers/clk/rockchip/clk-rk3288.c
-index 961d4ee86b75..e8b5a6bfcc8a 100644
+index 64191694ff6e..9cfdbea493bb 100644
 --- a/drivers/clk/rockchip/clk-rk3288.c
 +++ b/drivers/clk/rockchip/clk-rk3288.c
-@@ -861,6 +861,9 @@ static const int rk3288_saved_cru_reg_ids[] = {
+@@ -835,6 +835,9 @@ static const int rk3288_saved_cru_reg_ids[] = {
  	RK3288_CLKSEL_CON(10),
  	RK3288_CLKSEL_CON(33),
  	RK3288_CLKSEL_CON(37),
@@ -65,7 +66,7 @@ index 961d4ee86b75..e8b5a6bfcc8a 100644
  };
  
  static u32 rk3288_saved_cru_regs[ARRAY_SIZE(rk3288_saved_cru_reg_ids)];
-@@ -877,6 +880,14 @@ static int rk3288_clk_suspend(void)
+@@ -851,6 +854,14 @@ static int rk3288_clk_suspend(void)
  	}
  
  	/*

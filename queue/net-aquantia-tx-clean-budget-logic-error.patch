@@ -1,4 +1,4 @@
-From 31bafc49a7736989e4c2d9f7280002c66536e590 Mon Sep 17 00:00:00 2001
+From 1bdee01eaf814df97664760b4fac7977ff92e41d Mon Sep 17 00:00:00 2001
 From: Igor Russkikh <Igor.Russkikh@aquantia.com>
 Date: Sat, 25 May 2019 09:57:59 +0000
 Subject: [PATCH] net: aquantia: tx clean budget logic error
@@ -17,12 +17,13 @@ from the `for` statement and rewrite it in a clear way.
 Fixes: b647d3980948e ("net: aquantia: Add tx clean budget and valid budget handling logic")
 Signed-off-by: Igor Russkikh <igor.russkikh@aquantia.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
-index 350e385528fd..63ed00415904 100644
+index 6f3312350cac..b3c7994d73eb 100644
 --- a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
 +++ b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
-@@ -223,10 +223,10 @@ void aq_ring_queue_stop(struct aq_ring_s *ring)
+@@ -139,10 +139,10 @@ void aq_ring_queue_stop(struct aq_ring_s *ring)
  bool aq_ring_tx_clean(struct aq_ring_s *self)
  {
  	struct device *dev = aq_nic_get_dev(self->aq_nic);
@@ -36,7 +37,7 @@ index 350e385528fd..63ed00415904 100644
  		struct aq_ring_buff_s *buff = &self->buff_ring[self->sw_head];
  
  		if (likely(buff->is_mapped)) {
-@@ -251,6 +251,7 @@ bool aq_ring_tx_clean(struct aq_ring_s *self)
+@@ -167,6 +167,7 @@ bool aq_ring_tx_clean(struct aq_ring_s *self)
  
  		buff->pa = 0U;
  		buff->eop_index = 0xffffU;

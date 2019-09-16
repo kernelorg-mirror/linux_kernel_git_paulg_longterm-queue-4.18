@@ -1,4 +1,4 @@
-From b07e228eee69601addba98b47b1a3850569e5013 Mon Sep 17 00:00:00 2001
+From f01649974b371043cd893c230c85d9a1e0041d36 Mon Sep 17 00:00:00 2001
 From: Georg Hofmann <georg@hofmannsweb.com>
 Date: Mon, 8 Apr 2019 21:25:54 +0200
 Subject: [PATCH] watchdog: imx2_wdt: Fix set_timeout for big timeout values
@@ -15,12 +15,13 @@ Signed-off-by: Georg Hofmann <georg@hofmannsweb.com>
 Reviewed-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Wim Van Sebroeck <wim@linux-watchdog.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
-index 1b0faa26dbd4..a606005dd65f 100644
+index f07850d2c977..c95079b76fd0 100644
 --- a/drivers/watchdog/imx2_wdt.c
 +++ b/drivers/watchdog/imx2_wdt.c
-@@ -178,8 +178,10 @@ static void __imx2_wdt_set_timeout(struct watchdog_device *wdog,
+@@ -181,8 +181,10 @@ static void __imx2_wdt_set_timeout(struct watchdog_device *wdog,
  static int imx2_wdt_set_timeout(struct watchdog_device *wdog,
  				unsigned int new_timeout)
  {

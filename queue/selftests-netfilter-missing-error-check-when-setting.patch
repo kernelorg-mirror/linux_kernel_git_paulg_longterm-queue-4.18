@@ -1,4 +1,4 @@
-From 82ce6eb1dd13fd12e449b2ee2c2ec051e6f52c43 Mon Sep 17 00:00:00 2001
+From 308d01dbf384d8d9bf8dfe4eeb092bfbcd77274c Mon Sep 17 00:00:00 2001
 From: Jeffrin Jose T <jeffrin@rajagiritech.edu.in>
 Date: Wed, 15 May 2019 12:14:04 +0530
 Subject: [PATCH] selftests: netfilter: missing error check when setting up
@@ -14,12 +14,13 @@ code for reasonable error display and correct code exit.
 Signed-off-by: Jeffrin Jose T <jeffrin@rajagiritech.edu.in>
 Acked-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/testing/selftests/netfilter/nft_nat.sh b/tools/testing/selftests/netfilter/nft_nat.sh
-index 21159f5f3362..f102a65aa8b7 100755
+index a39433761fed..32f502f4db87 100755
 --- a/tools/testing/selftests/netfilter/nft_nat.sh
 +++ b/tools/testing/selftests/netfilter/nft_nat.sh
-@@ -24,7 +24,11 @@ ip netns add ns0
+@@ -23,7 +23,11 @@ ip netns add ns0
  ip netns add ns1
  ip netns add ns2
  

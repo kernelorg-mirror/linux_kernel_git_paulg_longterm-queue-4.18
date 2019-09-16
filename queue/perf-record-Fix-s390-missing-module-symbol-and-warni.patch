@@ -1,4 +1,4 @@
-From 6738028dd57df064b969d8392c943ef3b3ae705d Mon Sep 17 00:00:00 2001
+From 4fbf3f240a7882d2c963688a48f8794679b4fbd4 Mon Sep 17 00:00:00 2001
 From: Thomas Richter <tmricht@linux.ibm.com>
 Date: Wed, 22 May 2019 16:46:01 +0200
 Subject: [PATCH] perf record: Fix s390 missing module symbol and warning for
@@ -66,6 +66,7 @@ Reviewed-by: Hendrik Brueckner <brueckner@linux.ibm.com>
 Cc: Heiko Carstens <heiko.carstens@de.ibm.com>
 Link: http://lkml.kernel.org/r/20190522144601.50763-4-tmricht@linux.ibm.com
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/arch/s390/util/machine.c b/tools/perf/arch/s390/util/machine.c
 index 0b2054007314..a19690a17291 100644

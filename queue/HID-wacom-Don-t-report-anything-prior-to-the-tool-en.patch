@@ -1,4 +1,4 @@
-From e92a7be7fe5b2510fa60965eaf25f9e3dc08b8cc Mon Sep 17 00:00:00 2001
+From 87f54072e061288ca2056944630cb56c51b120dd Mon Sep 17 00:00:00 2001
 From: Jason Gerecke <jason.gerecke@wacom.com>
 Date: Wed, 24 Apr 2019 15:12:58 -0700
 Subject: [PATCH] HID: wacom: Don't report anything prior to the tool entering
@@ -20,12 +20,13 @@ Cc: <stable@vger.kernel.org> # 4.11+
 Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
 Reviewed-by: Aaron Armstrong Skomra <aaron.skomra@wacom.com>
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/wacom_wac.c b/drivers/hid/wacom_wac.c
-index 4c1bc239207e..613342bb9d6b 100644
+index ff5bbc9da82c..f229d3caa5de 100644
 --- a/drivers/hid/wacom_wac.c
 +++ b/drivers/hid/wacom_wac.c
-@@ -1290,23 +1290,26 @@ static void wacom_intuos_pro2_bt_pen(struct wacom_wac *wacom)
+@@ -1288,23 +1288,26 @@ static void wacom_intuos_pro2_bt_pen(struct wacom_wac *wacom)
  						 get_unaligned_le16(&frame[11]));
  			}
  		}

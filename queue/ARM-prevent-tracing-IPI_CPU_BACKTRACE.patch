@@ -1,4 +1,4 @@
-From be167862ae7dd85c56d385209a4890678e1b0488 Mon Sep 17 00:00:00 2001
+From d592f6b18e51f94cd63aa306c0c209ff00513ad8 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Tue, 14 May 2019 15:41:48 -0700
 Subject: [PATCH] ARM: prevent tracing IPI_CPU_BACKTRACE
@@ -59,6 +59,7 @@ Cc: Borislav Petkov <bp@suse.de>
 Cc: Mark Rutland <mark.rutland@arm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/include/asm/hardirq.h b/arch/arm/include/asm/hardirq.h
 index cba23eaa6072..7a88f160b1fb 100644
@@ -73,10 +74,10 @@ index cba23eaa6072..7a88f160b1fb 100644
  
  typedef struct {
 diff --git a/arch/arm/kernel/smp.c b/arch/arm/kernel/smp.c
-index facd4240ca02..c93fe0f256de 100644
+index a3ce7c5365fa..bada66ef4419 100644
 --- a/arch/arm/kernel/smp.c
 +++ b/arch/arm/kernel/smp.c
-@@ -70,6 +70,10 @@ enum ipi_msg_type {
+@@ -76,6 +76,10 @@ enum ipi_msg_type {
  	IPI_CPU_STOP,
  	IPI_IRQ_WORK,
  	IPI_COMPLETION,
@@ -87,7 +88,7 @@ index facd4240ca02..c93fe0f256de 100644
  	IPI_CPU_BACKTRACE,
  	/*
  	 * SGI8-15 can be reserved by secure firmware, and thus may
-@@ -797,7 +801,7 @@ core_initcall(register_cpufreq_notifier);
+@@ -803,7 +807,7 @@ core_initcall(register_cpufreq_notifier);
  
  static void raise_nmi(cpumask_t *mask)
  {

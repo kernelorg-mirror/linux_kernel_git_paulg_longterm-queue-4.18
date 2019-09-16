@@ -1,4 +1,4 @@
-From f495222e28275222ab6fd93813bd3d462e16d340 Mon Sep 17 00:00:00 2001
+From aa55d91ab0f426f9b2c3aa811cf25930cc3ead0d Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Tue, 30 Apr 2019 12:18:28 +0200
 Subject: [PATCH] ALSA: hda - Register irq handler after the chip
@@ -30,12 +30,13 @@ locally in the callee side.
 
 Reported-by: Liwei Song <liwei.song@windriver.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/pci/hda/hda_intel.c b/sound/pci/hda/hda_intel.c
-index 2ec91085fa3e..789308f54785 100644
+index 2847a2b2c6b6..c993d6ff24ee 100644
 --- a/sound/pci/hda/hda_intel.c
 +++ b/sound/pci/hda/hda_intel.c
-@@ -1788,9 +1788,6 @@ static int azx_first_init(struct azx *chip)
+@@ -1841,9 +1841,6 @@ static int azx_first_init(struct azx *chip)
  			chip->msi = 0;
  	}
  
@@ -45,7 +46,7 @@ index 2ec91085fa3e..789308f54785 100644
  	pci_set_master(pci);
  	synchronize_irq(bus->irq);
  
-@@ -1904,6 +1901,9 @@ static int azx_first_init(struct azx *chip)
+@@ -1958,6 +1955,9 @@ static int azx_first_init(struct azx *chip)
  		return -ENODEV;
  	}
  

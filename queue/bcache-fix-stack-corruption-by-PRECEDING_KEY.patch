@@ -1,4 +1,4 @@
-From 31b90956b124240aa8c63250243ae1a53585c5e2 Mon Sep 17 00:00:00 2001
+From af909eb6a40e817aeeeab6d0cb8ded8b8338780a Mon Sep 17 00:00:00 2001
 From: Coly Li <colyli@suse.de>
 Date: Mon, 10 Jun 2019 06:13:34 +0800
 Subject: [PATCH] bcache: fix stack corruption by PRECEDING_KEY()
@@ -45,12 +45,13 @@ Cc: Kent Overstreet <kent.overstreet@gmail.com>
 Cc: Nix <nix@esperi.org.uk>
 Cc: stable@vger.kernel.org
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/bset.c b/drivers/md/bcache/bset.c
-index 8f07fa6e1739..268f1b685084 100644
+index f3403b45bc28..4478ff1e5036 100644
 --- a/drivers/md/bcache/bset.c
 +++ b/drivers/md/bcache/bset.c
-@@ -887,12 +887,22 @@ unsigned int bch_btree_insert_key(struct btree_keys *b, struct bkey *k,
+@@ -825,12 +825,22 @@ unsigned bch_btree_insert_key(struct btree_keys *b, struct bkey *k,
  	struct bset *i = bset_tree_last(b)->data;
  	struct bkey *m, *prev = NULL;
  	struct btree_iter iter;
@@ -77,10 +78,10 @@ index 8f07fa6e1739..268f1b685084 100644
  	if (b->ops->insert_fixup(b, k, &iter, replace_key))
  		return status;
 diff --git a/drivers/md/bcache/bset.h b/drivers/md/bcache/bset.h
-index bac76aabca6d..c71365e7c1fa 100644
+index b867f2200495..7e21a2087477 100644
 --- a/drivers/md/bcache/bset.h
 +++ b/drivers/md/bcache/bset.h
-@@ -434,20 +434,26 @@ static inline bool bch_cut_back(const struct bkey *where, struct bkey *k)
+@@ -418,20 +418,26 @@ static inline bool bch_cut_back(const struct bkey *where, struct bkey *k)
  	return __bch_cut_back(where, k);
  }
  

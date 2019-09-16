@@ -1,4 +1,4 @@
-From 5ab99cf7d5e96e3b727c30e7a8524c976bd3723d Mon Sep 17 00:00:00 2001
+From 2ec60f0c58f46b410ad3191540a2c9e0713f7299 Mon Sep 17 00:00:00 2001
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Date: Thu, 14 Mar 2019 21:02:17 +0100
 Subject: [PATCH] ARM: dts: exynos: Always enable necessary APIO_1V8 and
@@ -22,12 +22,13 @@ SoC so they should be always on:
    memory and Mali (G3D).
 
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/exynos5420-arndale-octa.dts b/arch/arm/boot/dts/exynos5420-arndale-octa.dts
-index 74184c6ce3bf..dbf0306896f6 100644
+index cdda614e417e..a370857beac0 100644
 --- a/arch/arm/boot/dts/exynos5420-arndale-octa.dts
 +++ b/arch/arm/boot/dts/exynos5420-arndale-octa.dts
-@@ -372,6 +372,7 @@
+@@ -106,6 +106,7 @@
  				regulator-name = "PVDD_APIO_1V8";
  				regulator-min-microvolt = <1800000>;
  				regulator-max-microvolt = <1800000>;
@@ -35,7 +36,7 @@ index 74184c6ce3bf..dbf0306896f6 100644
  			};
  
  			ldo3_reg: LDO3 {
-@@ -416,6 +417,7 @@
+@@ -144,6 +145,7 @@
  				regulator-name = "PVDD_ABB_1V8";
  				regulator-min-microvolt = <1800000>;
  				regulator-max-microvolt = <1800000>;

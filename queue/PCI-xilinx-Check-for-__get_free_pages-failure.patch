@@ -1,4 +1,4 @@
-From 699ca30162686bf305cdf94861be02eb0cf9bda2 Mon Sep 17 00:00:00 2001
+From eedfe02d8fdea59d282d348648f5c36efe946048 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Mon, 25 Mar 2019 17:19:09 -0500
 Subject: [PATCH] PCI: xilinx: Check for __get_free_pages() failure
@@ -12,9 +12,10 @@ Signed-off-by: Kangjie Lu <kjlu@umn.edu>
 Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 Reviewed-by: Steven Price <steven.price@arm.com>
 Reviewed-by: Mukesh Ojha <mojha@codeaurora.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/controller/pcie-xilinx.c b/drivers/pci/controller/pcie-xilinx.c
-index 9bd1a35cd5d8..5bf3af3b28e6 100644
+index 7b1389d8e2a5..ea48cba5480b 100644
 --- a/drivers/pci/controller/pcie-xilinx.c
 +++ b/drivers/pci/controller/pcie-xilinx.c
 @@ -336,14 +336,19 @@ static const struct irq_domain_ops msi_domain_ops = {

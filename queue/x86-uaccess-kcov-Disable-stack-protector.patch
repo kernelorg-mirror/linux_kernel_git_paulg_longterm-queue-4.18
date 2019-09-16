@@ -1,4 +1,4 @@
-From 40ea97290b08be2e038b31cbb33097d1145e8169 Mon Sep 17 00:00:00 2001
+From c291c0ceffc429ef363362d4ed0449d1dfb2c003 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Thu, 7 Mar 2019 19:54:25 +0100
 Subject: [PATCH] x86/uaccess, kcov: Disable stack protector
@@ -20,9 +20,10 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/Makefile b/kernel/Makefile
-index 6c57e78817da..62471e75a2b0 100644
+index 04bc07c2b42a..88461007bace 100644
 --- a/kernel/Makefile
 +++ b/kernel/Makefile
 @@ -30,6 +30,7 @@ KCOV_INSTRUMENT_extable.o := n

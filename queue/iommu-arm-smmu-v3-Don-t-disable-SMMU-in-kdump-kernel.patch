@@ -1,4 +1,4 @@
-From 3f54c447df34ff9efac7809a4a80fd3208efc619 Mon Sep 17 00:00:00 2001
+From 4b786731fb86965466131c3324cf007d4f2f76b7 Mon Sep 17 00:00:00 2001
 From: Will Deacon <will.deacon@arm.com>
 Date: Tue, 23 Apr 2019 11:59:36 +0100
 Subject: [PATCH] iommu/arm-smmu-v3: Don't disable SMMU in kdump kernel
@@ -20,12 +20,13 @@ Reported-by: "Leizhen (ThunderTown)" <thunder.leizhen@huawei.com>
 Tested-by: "Leizhen (ThunderTown)" <thunder.leizhen@huawei.com>
 Tested-by: Bhupesh Sharma <bhsharma@redhat.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/arm-smmu-v3.c b/drivers/iommu/arm-smmu-v3.c
-index 99b83fda11e4..4d5a694f02c2 100644
+index 91a5e324faf9..4c0e21e56fe0 100644
 --- a/drivers/iommu/arm-smmu-v3.c
 +++ b/drivers/iommu/arm-smmu-v3.c
-@@ -2649,13 +2649,9 @@ static int arm_smmu_device_reset(struct arm_smmu_device *smmu, bool bypass)
+@@ -2415,13 +2415,9 @@ static int arm_smmu_device_reset(struct arm_smmu_device *smmu, bool bypass)
  	/* Clear CR0 and sync (disables SMMU and queue processing) */
  	reg = readl_relaxed(smmu->base + ARM_SMMU_CR0);
  	if (reg & CR0_SMMUEN) {
@@ -41,7 +42,7 @@ index 99b83fda11e4..4d5a694f02c2 100644
  	}
  
  	ret = arm_smmu_device_disable(smmu);
-@@ -2758,6 +2754,8 @@ static int arm_smmu_device_reset(struct arm_smmu_device *smmu, bool bypass)
+@@ -2514,6 +2510,8 @@ static int arm_smmu_device_reset(struct arm_smmu_device *smmu, bool bypass)
  		return ret;
  	}
  

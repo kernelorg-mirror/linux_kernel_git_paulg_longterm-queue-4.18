@@ -1,4 +1,4 @@
-From 9872760eb7b1d4f6066ad8b560714a5d0a728fdb Mon Sep 17 00:00:00 2001
+From e6f305faef5b7df0bd36b2283bee9568f7f83220 Mon Sep 17 00:00:00 2001
 From: Mika Westerberg <mika.westerberg@linux.intel.com>
 Date: Fri, 28 Sep 2018 12:21:17 +0300
 Subject: [PATCH] net: thunderbolt: Unregister ThunderboltIP protocol handler
@@ -17,12 +17,13 @@ suspending and registering it back on resume.
 
 Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Acked-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/thunderbolt.c b/drivers/net/thunderbolt.c
-index c48c3a1eb1f8..fcf31335a8b6 100644
+index e0d6760f3219..4b5af2413970 100644
 --- a/drivers/net/thunderbolt.c
 +++ b/drivers/net/thunderbolt.c
-@@ -1282,6 +1282,7 @@ static int __maybe_unused tbnet_suspend(struct device *dev)
+@@ -1285,6 +1285,7 @@ static int __maybe_unused tbnet_suspend(struct device *dev)
  		tbnet_tear_down(net, true);
  	}
  
@@ -30,7 +31,7 @@ index c48c3a1eb1f8..fcf31335a8b6 100644
  	return 0;
  }
  
-@@ -1290,6 +1291,8 @@ static int __maybe_unused tbnet_resume(struct device *dev)
+@@ -1293,6 +1294,8 @@ static int __maybe_unused tbnet_resume(struct device *dev)
  	struct tb_service *svc = tb_to_service(dev);
  	struct tbnet *net = tb_service_get_drvdata(svc);
  

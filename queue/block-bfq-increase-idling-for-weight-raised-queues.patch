@@ -1,4 +1,4 @@
-From 778c02a236a8728bb992de10ed1f12c0be5b7b0e Mon Sep 17 00:00:00 2001
+From c12997a896c4eacc618666e9a028df6379f6fd8e Mon Sep 17 00:00:00 2001
 From: Paolo Valente <paolo.valente@linaro.org>
 Date: Tue, 12 Mar 2019 09:59:27 +0100
 Subject: [PATCH] block, bfq: increase idling for weight-raised queues
@@ -43,12 +43,13 @@ Tested-by: Holger Hoffstätte <holger@applied-asynchrony.com>
 Tested-by: Oleksandr Natalenko <oleksandr@natalenko.name>
 Signed-off-by: Paolo Valente <paolo.valente@linaro.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/bfq-iosched.c b/block/bfq-iosched.c
-index fac188dd78fa..f30d1cb887d4 100644
+index 63d3765f22f0..1570a705992b 100644
 --- a/block/bfq-iosched.c
 +++ b/block/bfq-iosched.c
-@@ -2545,6 +2545,8 @@ static void bfq_arm_slice_timer(struct bfq_data *bfqd)
+@@ -2454,6 +2454,8 @@ static void bfq_arm_slice_timer(struct bfq_data *bfqd)
  	if (BFQQ_SEEKY(bfqq) && bfqq->wr_coeff == 1 &&
  	    bfq_symmetric_scenario(bfqd))
  		sl = min_t(u64, sl, BFQ_MIN_TT);

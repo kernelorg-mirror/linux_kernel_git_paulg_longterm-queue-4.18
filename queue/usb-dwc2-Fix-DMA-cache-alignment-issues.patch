@@ -1,4 +1,4 @@
-From 4a4863bf2e7932e584a3a462d3c6daf891142ddc Mon Sep 17 00:00:00 2001
+From 14df88ad58adb67e979b5afd8c1cdb3df4e63163 Mon Sep 17 00:00:00 2001
 From: Martin Schiller <ms@dev.tdt.de>
 Date: Mon, 18 Feb 2019 07:37:30 +0100
 Subject: [PATCH] usb: dwc2: Fix DMA cache alignment issues
@@ -19,12 +19,13 @@ Reviewed-by: Douglas Anderson <dianders@chromium.org>
 Acked-by: Minas Harutyunyan <hminas@synopsys.com>
 Signed-off-by: Martin Schiller <ms@dev.tdt.de>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
-index 5c51bf5506d1..2192a2873c7c 100644
+index 05a68f035d19..4b86f1879659 100644
 --- a/drivers/usb/dwc2/hcd.c
 +++ b/drivers/usb/dwc2/hcd.c
-@@ -2480,8 +2480,10 @@ static void dwc2_free_dma_aligned_buffer(struct urb *urb)
+@@ -2674,8 +2674,10 @@ static void dwc2_free_dma_aligned_buffer(struct urb *urb)
  		return;
  
  	/* Restore urb->transfer_buffer from the end of the allocated area */
@@ -37,7 +38,7 @@ index 5c51bf5506d1..2192a2873c7c 100644
  
  	if (usb_urb_dir_in(urb)) {
  		if (usb_pipeisoc(urb->pipe))
-@@ -2513,6 +2515,7 @@ static int dwc2_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
+@@ -2707,6 +2709,7 @@ static int dwc2_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
  	 * DMA
  	 */
  	kmalloc_size = urb->transfer_buffer_length +
@@ -45,7 +46,7 @@ index 5c51bf5506d1..2192a2873c7c 100644
  		sizeof(urb->transfer_buffer);
  
  	kmalloc_ptr = kmalloc(kmalloc_size, mem_flags);
-@@ -2523,7 +2526,8 @@ static int dwc2_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
+@@ -2717,7 +2720,8 @@ static int dwc2_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
  	 * Position value of original urb->transfer_buffer pointer to the end
  	 * of allocation for later referencing
  	 */

@@ -1,4 +1,4 @@
-From c5f81656a18b271976a86724dadd8344e54de74e Mon Sep 17 00:00:00 2001
+From fa9b33838c1ab537382027045e7c01d3a39938fd Mon Sep 17 00:00:00 2001
 From: Chris Packham <chris.packham@alliedtelesis.co.nz>
 Date: Tue, 14 May 2019 17:35:42 +1200
 Subject: [PATCH] USB: serial: pl2303: add Allied Telesis VT-Kit3
@@ -11,9 +11,10 @@ pl2303-based device.
 Signed-off-by: Chris Packham <chris.packham@alliedtelesis.co.nz>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/pl2303.c b/drivers/usb/serial/pl2303.c
-index 55122ac84518..d7abde14b3cf 100644
+index 5a6df6e9ad57..5d7b21ea6238 100644
 --- a/drivers/usb/serial/pl2303.c
 +++ b/drivers/usb/serial/pl2303.c
 @@ -106,6 +106,7 @@ static const struct usb_device_id id_table[] = {

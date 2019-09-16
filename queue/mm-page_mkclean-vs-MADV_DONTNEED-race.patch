@@ -1,4 +1,4 @@
-From 024eee0e83f0df52317be607ca521e0fc572aa07 Mon Sep 17 00:00:00 2001
+From adb38358d9d98f3fa33506c903c0d0442ebb8cc5 Mon Sep 17 00:00:00 2001
 From: "Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>
 Date: Mon, 13 May 2019 17:19:11 -0700
 Subject: [PATCH] mm: page_mkclean vs MADV_DONTNEED race
@@ -44,12 +44,13 @@ Cc:"Kirill A . Shutemov" <kirill@shutemov.name>
 Cc: Andrea Arcangeli <aarcange@redhat.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/dax.c b/fs/dax.c
-index 83009875308c..f74386293632 100644
+index 0d3f640653c0..b2ade8141183 100644
 --- a/fs/dax.c
 +++ b/fs/dax.c
-@@ -814,7 +814,7 @@ static void dax_entry_mkclean(struct address_space *mapping, pgoff_t index,
+@@ -795,7 +795,7 @@ static void dax_mapping_entry_mkclean(struct address_space *mapping,
  				goto unlock_pmd;
  
  			flush_cache_page(vma, address, pfn);
@@ -59,10 +60,10 @@ index 83009875308c..f74386293632 100644
  			pmd = pmd_mkclean(pmd);
  			set_pmd_at(vma->vm_mm, address, pmdp, pmd);
 diff --git a/mm/rmap.c b/mm/rmap.c
-index b30c7c71d1d9..76c8dfd3ae1c 100644
+index 85b7f9423352..f048c2651954 100644
 --- a/mm/rmap.c
 +++ b/mm/rmap.c
-@@ -928,7 +928,7 @@ static bool page_mkclean_one(struct page *page, struct vm_area_struct *vma,
+@@ -926,7 +926,7 @@ static bool page_mkclean_one(struct page *page, struct vm_area_struct *vma,
  				continue;
  
  			flush_cache_page(vma, address, page_to_pfn(page));

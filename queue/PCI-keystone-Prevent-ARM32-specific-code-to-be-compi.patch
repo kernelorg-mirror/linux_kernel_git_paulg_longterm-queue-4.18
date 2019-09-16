@@ -1,4 +1,4 @@
-From 0f8d1d2dc72291dedd79e7864b7afbd69b106d26 Mon Sep 17 00:00:00 2001
+From afbf89669a5de140962f8344ebaeaf7a36014ff0 Mon Sep 17 00:00:00 2001
 From: Kishon Vijay Abraham I <kishon@ti.com>
 Date: Mon, 25 Mar 2019 15:09:33 +0530
 Subject: [PATCH] PCI: keystone: Prevent ARM32 specific code to be compiled for
@@ -17,6 +17,7 @@ with CONFIG_ARM.
 Signed-off-by: Kishon Vijay Abraham I <kishon@ti.com>
 [lorenzo.pieralisi@arm.com: commit log]
 Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/controller/dwc/pci-keystone.c b/drivers/pci/controller/dwc/pci-keystone.c
 index 3722a5f31e5e..f2901baf8cfc 100644

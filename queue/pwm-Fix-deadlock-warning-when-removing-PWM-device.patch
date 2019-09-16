@@ -1,4 +1,4 @@
-From 347ab9480313737c0f1aaa08e8f2e1a791235535 Mon Sep 17 00:00:00 2001
+From 8c453f5886c3978ee8111634165a903301bebc68 Mon Sep 17 00:00:00 2001
 From: Phong Hoang <phong.hoang.wz@renesas.com>
 Date: Tue, 19 Mar 2019 19:40:08 +0900
 Subject: [PATCH] pwm: Fix deadlock warning when removing PWM device
@@ -171,9 +171,10 @@ Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Reviewed-by: Simon Horman <horms+renesas@verge.net.au>
 Reviewed-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
 Signed-off-by: Thierry Reding <thierry.reding@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pwm/core.c b/drivers/pwm/core.c
-index 3149204567f3..8c9200a0df5e 100644
+index 1581f6ab1b1f..c45e5719ba17 100644
 --- a/drivers/pwm/core.c
 +++ b/drivers/pwm/core.c
 @@ -311,10 +311,12 @@ int pwmchip_add_with_polarity(struct pwm_chip *chip,
@@ -210,10 +211,10 @@ index 3149204567f3..8c9200a0df5e 100644
  	mutex_unlock(&pwm_lock);
  	return ret;
 diff --git a/drivers/pwm/sysfs.c b/drivers/pwm/sysfs.c
-index ceb233dd6048..13d9bd54dfce 100644
+index 7c71cdb8a9d8..1c64fd8e9234 100644
 --- a/drivers/pwm/sysfs.c
 +++ b/drivers/pwm/sysfs.c
-@@ -411,19 +411,6 @@ void pwmchip_sysfs_export(struct pwm_chip *chip)
+@@ -401,19 +401,6 @@ void pwmchip_sysfs_export(struct pwm_chip *chip)
  void pwmchip_sysfs_unexport(struct pwm_chip *chip)
  {
  	struct device *parent;
@@ -233,7 +234,7 @@ index ceb233dd6048..13d9bd54dfce 100644
  	unsigned int i;
  
  	parent = class_find_device(&pwm_class, NULL, chip,
-@@ -439,6 +426,7 @@ void pwmchip_sysfs_unexport_children(struct pwm_chip *chip)
+@@ -429,6 +416,7 @@ void pwmchip_sysfs_unexport_children(struct pwm_chip *chip)
  	}
  
  	put_device(parent);
@@ -242,10 +243,10 @@ index ceb233dd6048..13d9bd54dfce 100644
  
  static int __init pwm_sysfs_init(void)
 diff --git a/include/linux/pwm.h b/include/linux/pwm.h
-index b628abfffacc..eaa5c6e3fc9f 100644
+index 56518adc31dd..bd7d611d63e9 100644
 --- a/include/linux/pwm.h
 +++ b/include/linux/pwm.h
-@@ -596,7 +596,6 @@ static inline void pwm_remove_table(struct pwm_lookup *table, size_t num)
+@@ -639,7 +639,6 @@ static inline void pwm_remove_table(struct pwm_lookup *table, size_t num)
  #ifdef CONFIG_PWM_SYSFS
  void pwmchip_sysfs_export(struct pwm_chip *chip);
  void pwmchip_sysfs_unexport(struct pwm_chip *chip);
@@ -253,7 +254,7 @@ index b628abfffacc..eaa5c6e3fc9f 100644
  #else
  static inline void pwmchip_sysfs_export(struct pwm_chip *chip)
  {
-@@ -605,10 +604,6 @@ static inline void pwmchip_sysfs_export(struct pwm_chip *chip)
+@@ -648,10 +647,6 @@ static inline void pwmchip_sysfs_export(struct pwm_chip *chip)
  static inline void pwmchip_sysfs_unexport(struct pwm_chip *chip)
  {
  }

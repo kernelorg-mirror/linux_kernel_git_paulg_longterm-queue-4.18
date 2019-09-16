@@ -1,4 +1,4 @@
-From 05d8e232539ef516498c1a6d7fe8507568d3a872 Mon Sep 17 00:00:00 2001
+From 14fa4f6a6d08e429f16375cebc07c01e7da33e01 Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Mon, 15 Apr 2019 15:28:34 +0800
 Subject: [PATCH] f2fs: fix to avoid panic in f2fs_remove_inode_page()
@@ -47,6 +47,7 @@ give a hint to fsck for latter repairing of potential image corruption.
 Signed-off-by: Chao Yu <yuchao0@huawei.com>
 [Jaegeuk Kim: fix build warning and add unlikely]
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/node.c b/fs/f2fs/node.c
 index ec22e7c5b37e..1417782bab00 100644

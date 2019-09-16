@@ -1,4 +1,4 @@
-From eaeb3b7494ba9159323814a8ce8af06a9277d99b Mon Sep 17 00:00:00 2001
+From 8900b1135b4db6107bc0e822e0b530aada569eaa Mon Sep 17 00:00:00 2001
 From: Dmitry Bogdanov <dmitry.bogdanov@aquantia.com>
 Date: Sat, 25 May 2019 09:58:03 +0000
 Subject: [PATCH] net: aquantia: fix LRO with FCS error
@@ -19,12 +19,13 @@ Fixes: bab6de8fd180b ("net: ethernet: aquantia: Atlantic A0 and B0 specific func
 Signed-off-by: Igor Russkikh <igor.russkikh@aquantia.com>
 Signed-off-by: Dmitry Bogdanov <dmitry.bogdanov@aquantia.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-index bfcda12d73de..e979f227cf0b 100644
+index 7974e0713e12..e091d3d7397c 100644
 --- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
 +++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-@@ -713,38 +713,41 @@ static int hw_atl_b0_hw_ring_rx_receive(struct aq_hw_s *self,
+@@ -693,38 +693,41 @@ static int hw_atl_b0_hw_ring_rx_receive(struct aq_hw_s *self,
  		if ((rx_stat & BIT(0)) || rxd_wb->type & 0x1000U) {
  			/* MAC error or DMA error */
  			buff->is_error = 1U;

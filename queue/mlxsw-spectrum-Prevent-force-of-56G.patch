@@ -1,4 +1,4 @@
-From 3aa45fe014251e0f62694e5da2d0c6af06bfdde2 Mon Sep 17 00:00:00 2001
+From 06cfa29fcdfc51e05abd0b0492bb1ec5cbf209d6 Mon Sep 17 00:00:00 2001
 From: Amit Cohen <amitc@mellanox.com>
 Date: Wed, 29 May 2019 10:59:45 +0300
 Subject: [PATCH] mlxsw: spectrum: Prevent force of 56G
@@ -16,6 +16,7 @@ Signed-off-by: Amit Cohen <amitc@mellanox.com>
 Acked-by: Jiri Pirko <jiri@mellanox.com>
 Signed-off-by: Ido Schimmel <idosch@mellanox.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/mellanox/mlxsw/spectrum.c b/drivers/net/ethernet/mellanox/mlxsw/spectrum.c
 index e7a487635bc2..3e02dd3b0758 100644

@@ -1,4 +1,4 @@
-From 67793bd3b3948dc8c8384b6430e036a30a0ecb43 Mon Sep 17 00:00:00 2001
+From 468f4f374b441eb362f7e68179fc59f236ab0222 Mon Sep 17 00:00:00 2001
 From: Matt Redfearn <matt.redfearn@thinci.com>
 Date: Wed, 24 Apr 2019 13:22:27 +0000
 Subject: [PATCH] drm/bridge: adv7511: Fix low refresh rate selection
@@ -20,12 +20,13 @@ Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Signed-off-by: Matt Redfearn <matt.redfearn@thinci.com>
 Signed-off-by: Sean Paul <seanpaul@chromium.org>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190424132210.26338-1-matt.redfearn@thinci.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c b/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c
-index ec2ca71e1323..c532e9c9e491 100644
+index dd3ff2f2cdce..c3a0754d35b7 100644
 --- a/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c
 +++ b/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c
-@@ -748,11 +748,11 @@ static void adv7511_mode_set(struct adv7511 *adv7511,
+@@ -747,11 +747,11 @@ static void adv7511_mode_set(struct adv7511 *adv7511,
  			vsync_polarity = 1;
  	}
  

@@ -1,4 +1,4 @@
-From 43c8f131184faf20c07221f3e09724611c6525d8 Mon Sep 17 00:00:00 2001
+From b882bb576a1d1223bd9fd8ff346b61b1f874b7a8 Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Fri, 3 May 2019 01:56:38 +0900
 Subject: [PATCH] netfilter: nf_flow_table: fix missing error check for
@@ -13,12 +13,13 @@ This patch just adds missing error checking.
 Fixes: ac2a66665e23 ("netfilter: add generic flow table infrastructure")
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
-index 7aabfd4b1e50..a9e4f74b1ff6 100644
+index 870d7c8e1cc8..386391b46ab3 100644
 --- a/net/netfilter/nf_flow_table_core.c
 +++ b/net/netfilter/nf_flow_table_core.c
-@@ -185,14 +185,25 @@ static const struct rhashtable_params nf_flow_offload_rhash_params = {
+@@ -188,14 +188,25 @@ static const struct rhashtable_params nf_flow_offload_rhash_params = {
  
  int flow_offload_add(struct nf_flowtable *flow_table, struct flow_offload *flow)
  {

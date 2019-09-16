@@ -1,4 +1,4 @@
-From 083c1b5e50b701899dc32445efa8b153685260d5 Mon Sep 17 00:00:00 2001
+From ed4467438cb47242ed4d94f35d0733b04e8ff480 Mon Sep 17 00:00:00 2001
 From: Wesley Sheng <wesley.sheng@microchip.com>
 Date: Mon, 15 Apr 2019 22:41:42 +0800
 Subject: [PATCH] switchtec: Fix unintended mask of MRPC event
@@ -22,12 +22,13 @@ Fixes: 52eabba5bcdb ("switchtec: Add IOCTLs to the Switchtec driver")
 Signed-off-by: Wesley Sheng <wesley.sheng@microchip.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Logan Gunthorpe <logang@deltatee.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/switch/switchtec.c b/drivers/pci/switch/switchtec.c
-index 7df9a69f7d93..30f6e080bad8 100644
+index 38069503ca4e..20340ad5bbe7 100644
 --- a/drivers/pci/switch/switchtec.c
 +++ b/drivers/pci/switch/switchtec.c
-@@ -1177,7 +1177,8 @@ static int mask_event(struct switchtec_dev *stdev, int eid, int idx)
+@@ -1116,7 +1116,8 @@ static int mask_event(struct switchtec_dev *stdev, int eid, int idx)
  	if (!(hdr & SWITCHTEC_EVENT_OCCURRED && hdr & SWITCHTEC_EVENT_EN_IRQ))
  		return 0;
  

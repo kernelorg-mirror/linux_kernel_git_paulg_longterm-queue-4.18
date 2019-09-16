@@ -1,4 +1,4 @@
-From a1e07ba89d49581471d64c48152dbe03b42bd025 Mon Sep 17 00:00:00 2001
+From 6b178a1cc499263a31118dbf3002bf016de97340 Mon Sep 17 00:00:00 2001
 From: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
 Date: Thu, 14 Mar 2019 13:46:44 -0400
 Subject: [PATCH] drm/amd/display: Use plane->color_space for dpp if specified
@@ -23,12 +23,13 @@ Reviewed-by: Sun peng Li <Sunpeng.Li@amd.com>
 Acked-by: Aric Cyr <Aric.Cyr@amd.com>
 Acked-by: Leo Li <sunpeng.li@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_dpp.c b/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_dpp.c
-index f91e4b49d211..6f4b24756323 100644
+index c69fa4bfab0a..41bc4f3b070f 100644
 --- a/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_dpp.c
 +++ b/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_dpp.c
-@@ -385,6 +385,10 @@ void dpp1_cnv_setup (
+@@ -388,6 +388,10 @@ void dpp1_cnv_setup (
  	default:
  		break;
  	}
@@ -39,7 +40,7 @@ index f91e4b49d211..6f4b24756323 100644
  	REG_SET(CNVC_SURFACE_PIXEL_FORMAT, 0,
  			CNVC_SURFACE_PIXEL_FORMAT, pixel_format);
  	REG_UPDATE(FORMAT_CONTROL, FORMAT_CONTROL__ALPHA_EN, alpha_en);
-@@ -396,7 +400,7 @@ void dpp1_cnv_setup (
+@@ -399,7 +403,7 @@ void dpp1_cnv_setup (
  		for (i = 0; i < 12; i++)
  			tbl_entry.regval[i] = input_csc_color_matrix.matrix[i];
  
@@ -49,10 +50,10 @@ index f91e4b49d211..6f4b24756323 100644
  		if (color_space >= COLOR_SPACE_YCBCR601)
  			select = INPUT_CSC_SELECT_ICSC;
 diff --git a/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c
-index 4969fa5e6f1d..976812ae4ede 100644
+index a3a91f428da9..4734c286725f 100644
 --- a/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c
 +++ b/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c
-@@ -1949,7 +1949,7 @@ static void update_dpp(struct dpp *dpp, struct dc_plane_state *plane_state)
+@@ -1847,7 +1847,7 @@ static void update_dpp(struct dpp *dpp, struct dc_plane_state *plane_state)
  			plane_state->format,
  			EXPANSION_MODE_ZERO,
  			plane_state->input_csc_color_matrix,

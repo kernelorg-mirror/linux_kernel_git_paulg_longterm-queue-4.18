@@ -1,4 +1,4 @@
-From 734fb89968900b5c5f8edd5038bd4cdeab8c61d2 Mon Sep 17 00:00:00 2001
+From 1105f0bc59b13c542cf0e61389654ec07c871657 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?J=C3=A9r=C3=B4me=20Glisse?= <jglisse@redhat.com>
 Date: Mon, 13 May 2019 17:19:45 -0700
 Subject: [PATCH] mm/hmm: select mmu notifier when selecting HMM
@@ -25,12 +25,13 @@ Cc: Matthew Wilcox <willy@infradead.org>
 Cc: Souptick Joarder <jrdr.linux@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/Kconfig b/mm/Kconfig
-index 137eadc18732..0eada3f818fa 100644
+index 22e949e263f0..f3bc3aed6510 100644
 --- a/mm/Kconfig
 +++ b/mm/Kconfig
-@@ -697,12 +697,12 @@ config DEV_PAGEMAP_OPS
+@@ -700,12 +700,12 @@ config DEV_PAGEMAP_OPS
  
  config HMM
  	bool

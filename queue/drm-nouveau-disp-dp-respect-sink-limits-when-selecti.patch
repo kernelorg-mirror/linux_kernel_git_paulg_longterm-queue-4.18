@@ -1,4 +1,4 @@
-From 13d03e9daf70dab032c03dc172e75bb98ad899c4 Mon Sep 17 00:00:00 2001
+From d03e27694a68b6cad9d199ae7392384f31dbd31d Mon Sep 17 00:00:00 2001
 From: Ben Skeggs <bskeggs@redhat.com>
 Date: Fri, 10 May 2019 11:57:04 +1000
 Subject: [PATCH] drm/nouveau/disp/dp: respect sink limits when selecting
@@ -14,12 +14,13 @@ This prevents "link rate unsupported by sink" messages when link training
 fails.
 
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/dp.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/dp.c
-index 5f301e632599..818d21bd28d3 100644
+index 6160a6158cf2..5e51a5c1eb01 100644
 --- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/dp.c
 +++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/dp.c
-@@ -365,8 +365,15 @@ nvkm_dp_train(struct nvkm_dp *dp, u32 dataKBps)
+@@ -364,8 +364,15 @@ nvkm_dp_train(struct nvkm_dp *dp, u32 dataKBps)
  	 * and it's better to have a failed modeset than that.
  	 */
  	for (cfg = nvkm_dp_rates; cfg->rate; cfg++) {

@@ -1,4 +1,4 @@
-From d8fa87c368f5b4096c4746894fdcc195da285df1 Mon Sep 17 00:00:00 2001
+From 91d3f367c319b048eb171d4c6e1388b5e75c6373 Mon Sep 17 00:00:00 2001
 From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Date: Sun, 9 Jun 2019 19:29:12 +0900
 Subject: [PATCH] ALSA: oxfw: allow PCM capture for Stanton SCS.1m
@@ -16,12 +16,13 @@ Fixes: de5126cc3c0b ("ALSA: oxfw: add stream format quirk for SCS.1 models")
 Cc: <stable@vger.kernel.org> # v4.5+
 Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/firewire/oxfw/oxfw.c b/sound/firewire/oxfw/oxfw.c
-index 3d27f3378d5d..b4bef574929d 100644
+index 5f82a375725a..4ecaf69569dc 100644
 --- a/sound/firewire/oxfw/oxfw.c
 +++ b/sound/firewire/oxfw/oxfw.c
-@@ -148,9 +148,6 @@ static int detect_quirks(struct snd_oxfw *oxfw)
+@@ -170,9 +170,6 @@ static int detect_quirks(struct snd_oxfw *oxfw)
  		oxfw->midi_input_ports = 0;
  		oxfw->midi_output_ports = 0;
  

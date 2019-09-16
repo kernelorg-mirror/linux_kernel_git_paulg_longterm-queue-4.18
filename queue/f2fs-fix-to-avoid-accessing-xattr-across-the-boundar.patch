@@ -1,4 +1,4 @@
-From 2777e654371dd4207a3a7f4fb5fa39550053a080 Mon Sep 17 00:00:00 2001
+From 73458cbb9a625952538f52f24fb71e2ee5d9bb55 Mon Sep 17 00:00:00 2001
 From: Randall Huang <huangrandall@google.com>
 Date: Thu, 11 Apr 2019 16:26:46 +0800
 Subject: [PATCH] f2fs: fix to avoid accessing xattr across the boundary
@@ -40,12 +40,13 @@ Signed-off-by: Randall Huang <huangrandall@google.com>
 [Jaegeuk Kim: Fix wrong ending boundary]
 Reviewed-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/xattr.c b/fs/f2fs/xattr.c
-index 848a785abe25..e791741d193b 100644
+index ffef7eed503d..7544b0afbd20 100644
 --- a/fs/f2fs/xattr.c
 +++ b/fs/f2fs/xattr.c
-@@ -202,12 +202,17 @@ static inline const struct xattr_handler *f2fs_xattr_handler(int index)
+@@ -201,12 +201,17 @@ static inline const struct xattr_handler *f2fs_xattr_handler(int index)
  	return handler;
  }
  
@@ -65,7 +66,7 @@ index 848a785abe25..e791741d193b 100644
  		if (entry->e_name_index != index)
  			continue;
  		if (entry->e_name_len != len)
-@@ -297,20 +302,22 @@ static int lookup_all_xattrs(struct inode *inode, struct page *ipage,
+@@ -296,20 +301,22 @@ static int lookup_all_xattrs(struct inode *inode, struct page *ipage,
  				const char *name, struct f2fs_xattr_entry **xe,
  				void **base_addr, int *base_size)
  {
@@ -92,7 +93,7 @@ index 848a785abe25..e791741d193b 100644
  	/* read from inline xattr */
  	if (inline_size) {
  		err = read_inline_xattr(inode, ipage, txattr_addr);
-@@ -337,7 +344,11 @@ static int lookup_all_xattrs(struct inode *inode, struct page *ipage,
+@@ -336,7 +343,11 @@ static int lookup_all_xattrs(struct inode *inode, struct page *ipage,
  	else
  		cur_addr = txattr_addr;
  
@@ -105,7 +106,7 @@ index 848a785abe25..e791741d193b 100644
  check:
  	if (IS_XATTR_LAST_ENTRY(*xe)) {
  		err = -ENODATA;
-@@ -581,7 +592,8 @@ static int __f2fs_setxattr(struct inode *inode, int index,
+@@ -580,7 +591,8 @@ static int __f2fs_setxattr(struct inode *inode, int index,
  			struct page *ipage, int flags)
  {
  	struct f2fs_xattr_entry *here, *last;
@@ -115,7 +116,7 @@ index 848a785abe25..e791741d193b 100644
  	int found, newsize;
  	size_t len;
  	__u32 new_hsize;
-@@ -605,8 +617,14 @@ static int __f2fs_setxattr(struct inode *inode, int index,
+@@ -604,8 +616,14 @@ static int __f2fs_setxattr(struct inode *inode, int index,
  	if (error)
  		return error;
  
@@ -132,10 +133,10 @@ index 848a785abe25..e791741d193b 100644
  	found = IS_XATTR_LAST_ENTRY(here) ? 0 : 1;
  
 diff --git a/fs/f2fs/xattr.h b/fs/f2fs/xattr.h
-index 9172ee082ca8..a90920e2f949 100644
+index dbcd1d16e669..2a4ecaf338ea 100644
 --- a/fs/f2fs/xattr.h
 +++ b/fs/f2fs/xattr.h
-@@ -71,6 +71,8 @@ struct f2fs_xattr_entry {
+@@ -74,6 +74,8 @@ struct f2fs_xattr_entry {
  				entry = XATTR_NEXT_ENTRY(entry))
  #define VALID_XATTR_BLOCK_SIZE	(PAGE_SIZE - sizeof(struct node_footer))
  #define XATTR_PADDING_SIZE	(sizeof(__u32))

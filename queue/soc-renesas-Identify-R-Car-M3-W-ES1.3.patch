@@ -1,4 +1,4 @@
-From 15160f6de0bba712fcea078c5ac7571fe33fcd5d Mon Sep 17 00:00:00 2001
+From 74382bc2f0b8019e3980cd55c3cadbecadf0ba93 Mon Sep 17 00:00:00 2001
 From: Takeshi Kihara <takeshi.kihara.df@renesas.com>
 Date: Thu, 28 Feb 2019 12:00:48 +0100
 Subject: [PATCH] soc: renesas: Identify R-Car M3-W ES1.3
@@ -11,12 +11,13 @@ revision as ES2.1. Add a workaround to fix this.
 Signed-off-by: Takeshi Kihara <takeshi.kihara.df@renesas.com>
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Simon Horman <horms+renesas@verge.net.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/soc/renesas/renesas-soc.c b/drivers/soc/renesas/renesas-soc.c
-index 4af96e668a2f..3299cf5365f3 100644
+index d44d0e687ab8..2a43d6e99962 100644
 --- a/drivers/soc/renesas/renesas-soc.c
 +++ b/drivers/soc/renesas/renesas-soc.c
-@@ -335,6 +335,9 @@ static int __init renesas_soc_init(void)
+@@ -285,6 +285,9 @@ static int __init renesas_soc_init(void)
  		/* R-Car M3-W ES1.1 incorrectly identifies as ES2.0 */
  		if ((product & 0x7fff) == 0x5210)
  			product ^= 0x11;

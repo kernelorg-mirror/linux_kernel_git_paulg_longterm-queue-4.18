@@ -1,4 +1,4 @@
-From 8c43004af01635cc9fbb11031d070e5e0d327ef2 Mon Sep 17 00:00:00 2001
+From 30128d8d7bb06a77f0f56d339ff8b71530567a38 Mon Sep 17 00:00:00 2001
 From: Dennis Zhou <dennis@kernel.org>
 Date: Thu, 21 Feb 2019 15:54:11 -0800
 Subject: [PATCH] percpu: do not search past bitmap when allocating an area
@@ -17,12 +17,13 @@ in a chunk.
 
 Signed-off-by: Dennis Zhou <dennis@kernel.org>
 Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/percpu.c b/mm/percpu.c
-index 938f295a60d4..769b7583975b 100644
+index 1adbff41b31d..5babf57d6faa 100644
 --- a/mm/percpu.c
 +++ b/mm/percpu.c
-@@ -988,7 +988,8 @@ static int pcpu_alloc_area(struct pcpu_chunk *chunk, int alloc_bits,
+@@ -980,7 +980,8 @@ static int pcpu_alloc_area(struct pcpu_chunk *chunk, int alloc_bits,
  	/*
  	 * Search to find a fit.
  	 */

@@ -1,4 +1,4 @@
-From cc555759117e8349088e0c5d19f2f2a500bafdbd Mon Sep 17 00:00:00 2001
+From fff17c64da9f29eebfe68426de5a932b5e1b8505 Mon Sep 17 00:00:00 2001
 From: Varun Prakash <varun@chelsio.com>
 Date: Wed, 22 May 2019 20:10:55 +0530
 Subject: [PATCH] scsi: libcxgbi: add a check for NULL pointer in
@@ -10,12 +10,13 @@ ip_dev_find() can return NULL so add a check for NULL pointer.
 
 Signed-off-by: Varun Prakash <varun@chelsio.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/cxgbi/libcxgbi.c b/drivers/scsi/cxgbi/libcxgbi.c
-index 8b915d4ed98d..7d43e014bd21 100644
+index f2c561ca731a..cd2c247d6d0c 100644
 --- a/drivers/scsi/cxgbi/libcxgbi.c
 +++ b/drivers/scsi/cxgbi/libcxgbi.c
-@@ -639,6 +639,10 @@ cxgbi_check_route(struct sockaddr *dst_addr, int ifindex)
+@@ -641,6 +641,10 @@ cxgbi_check_route(struct sockaddr *dst_addr, int ifindex)
  
  	if (ndev->flags & IFF_LOOPBACK) {
  		ndev = ip_dev_find(&init_net, daddr->sin_addr.s_addr);

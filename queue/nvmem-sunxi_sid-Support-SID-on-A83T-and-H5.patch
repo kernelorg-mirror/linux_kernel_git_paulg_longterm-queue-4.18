@@ -1,4 +1,4 @@
-From da75b8909756160b8e785104ba421a20b756c975 Mon Sep 17 00:00:00 2001
+From bdf3528ea216edf52727f05ca4218ce80a1a09c0 Mon Sep 17 00:00:00 2001
 From: Chen-Yu Tsai <wens@csie.org>
 Date: Sat, 13 Apr 2019 11:32:53 +0100
 Subject: [PATCH] nvmem: sunxi_sid: Support SID on A83T and H5
@@ -17,12 +17,13 @@ Signed-off-by: Chen-Yu Tsai <wens@csie.org>
 Acked-by: Maxime Ripard <maxime.ripard@bootlin.com>
 Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@linaro.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvmem/sunxi_sid.c b/drivers/nvmem/sunxi_sid.c
-index 14c114620ed6..e7936380ce89 100644
+index d020f89248fd..69f8e972e29c 100644
 --- a/drivers/nvmem/sunxi_sid.c
 +++ b/drivers/nvmem/sunxi_sid.c
-@@ -200,8 +200,10 @@ static const struct sunxi_sid_cfg sun50i_a64_cfg = {
+@@ -235,8 +235,10 @@ static const struct sunxi_sid_cfg sun50i_a64_cfg = {
  static const struct of_device_id sunxi_sid_of_match[] = {
  	{ .compatible = "allwinner,sun4i-a10-sid", .data = &sun4i_a10_cfg },
  	{ .compatible = "allwinner,sun7i-a20-sid", .data = &sun7i_a20_cfg },

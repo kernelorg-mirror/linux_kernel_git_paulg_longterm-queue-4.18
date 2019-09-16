@@ -1,4 +1,4 @@
-From 2b59e01a3aa665f751d1410b99fae9336bd424e1 Mon Sep 17 00:00:00 2001
+From b1c84706a4d9fb55301e56fc765d9d09d9c4eaf7 Mon Sep 17 00:00:00 2001
 From: Yue Hu <huyue2@yulong.com>
 Date: Mon, 13 May 2019 17:17:41 -0700
 Subject: [PATCH] mm/cma.c: fix the bitmap status to show failed allocation
@@ -37,12 +37,13 @@ Cc: Randy Dunlap <rdunlap@infradead.org>
 Cc: Laura Abbott <labbott@redhat.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/cma.c b/mm/cma.c
-index bb2d333ffcb3..d72a02fb7759 100644
+index 223336795e05..b0a5f9ebfff3 100644
 --- a/mm/cma.c
 +++ b/mm/cma.c
-@@ -367,23 +367,26 @@ err:
+@@ -371,23 +371,26 @@ int __init cma_declare_contiguous(phys_addr_t base,
  #ifdef CONFIG_CMA_DEBUG
  static void cma_debug_show_areas(struct cma *cma)
  {

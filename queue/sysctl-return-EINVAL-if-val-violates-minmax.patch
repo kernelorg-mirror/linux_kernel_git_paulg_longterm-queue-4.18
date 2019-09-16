@@ -1,4 +1,4 @@
-From e260ad01f0aa9e96b5386d5cd7184afd949dc457 Mon Sep 17 00:00:00 2001
+From ba163dadeb8a837ba7c70fd1c341267856e2c0b4 Mon Sep 17 00:00:00 2001
 From: Christian Brauner <christian@brauner.io>
 Date: Tue, 14 May 2019 15:44:55 -0700
 Subject: [PATCH] sysctl: return -EINVAL if val violates minmax
@@ -26,12 +26,13 @@ Cc: Joe Lawrence <joe.lawrence@redhat.com>
 Cc: Waiman Long <longman@redhat.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sysctl.c b/kernel/sysctl.c
-index d82f9161adb8..f7bd1aead3bf 100644
+index b04776bfefc1..6483f2feef43 100644
 --- a/kernel/sysctl.c
 +++ b/kernel/sysctl.c
-@@ -2886,8 +2886,10 @@ static int __do_proc_doulongvec_minmax(void *data, struct ctl_table *table, int
+@@ -2770,8 +2770,10 @@ static int __do_proc_doulongvec_minmax(void *data, struct ctl_table *table, int
  			if (neg)
  				continue;
  			val = convmul * val / convdiv;

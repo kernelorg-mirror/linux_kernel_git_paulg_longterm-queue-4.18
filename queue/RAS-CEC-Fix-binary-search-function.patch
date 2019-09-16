@@ -1,4 +1,4 @@
-From f3c74b38a55aefe1004200d15a83f109b510068c Mon Sep 17 00:00:00 2001
+From a4037a5698ab8be4c19163656a4df85dc015a56f Mon Sep 17 00:00:00 2001
 From: Borislav Petkov <bp@suse.de>
 Date: Sat, 20 Apr 2019 13:27:51 +0200
 Subject: [PATCH] RAS/CEC: Fix binary search function
@@ -26,12 +26,13 @@ Signed-off-by: Borislav Petkov <bp@suse.de>
 Cc: Tony Luck <tony.luck@intel.com>
 Cc: linux-edac <linux-edac@vger.kernel.org>
 Cc: <stable@vger.kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/ras/cec.c b/drivers/ras/cec.c
-index 88e4f3ff0cb8..dbfe3e61d2c2 100644
+index fb0e41e05b72..f85d6b7a1984 100644
 --- a/drivers/ras/cec.c
 +++ b/drivers/ras/cec.c
-@@ -183,32 +183,38 @@ static void cec_timer_fn(struct timer_list *unused)
+@@ -181,32 +181,38 @@ static void cec_work_fn(struct work_struct *work)
   */
  static int __find_elem(struct ce_array *ca, u64 pfn, unsigned int *to)
  {

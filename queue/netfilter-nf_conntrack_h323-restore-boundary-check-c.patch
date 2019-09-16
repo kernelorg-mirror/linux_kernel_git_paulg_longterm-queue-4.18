@@ -1,4 +1,4 @@
-From f5e85ce8e733c2547827f6268136b70b802eabdb Mon Sep 17 00:00:00 2001
+From 1eacef22c4d768c5c8af997f0944e3df38f374fe Mon Sep 17 00:00:00 2001
 From: Jakub Jankowski <shasta@toxcorp.com>
 Date: Thu, 25 Apr 2019 23:46:50 +0200
 Subject: [PATCH] netfilter: nf_conntrack_h323: restore boundary check
@@ -21,6 +21,7 @@ To fix it, stop dereferencing bs->cur and bs->end.
 Fixes: bc7d811ace4a ("netfilter: nf_ct_h323: Convert CHECK_BOUND macro to function")
 Signed-off-by: Jakub Jankowski <shasta@toxcorp.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nf_conntrack_h323_asn1.c b/net/netfilter/nf_conntrack_h323_asn1.c
 index 1601275efe2d..4c2ef42e189c 100644

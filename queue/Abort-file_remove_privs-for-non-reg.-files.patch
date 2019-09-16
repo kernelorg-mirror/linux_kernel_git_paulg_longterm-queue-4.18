@@ -1,4 +1,4 @@
-From f69e749a49353d96af1a293f56b5b56de59c668a Mon Sep 17 00:00:00 2001
+From 49993b8a1f614bfe15e60990aa6d5df141597764 Mon Sep 17 00:00:00 2001
 From: Alexander Lochmann <alexander.lochmann@tu-dortmund.de>
 Date: Fri, 14 Dec 2018 11:55:52 +0100
 Subject: [PATCH] Abort file_remove_privs() for non-reg. files
@@ -22,12 +22,13 @@ Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Alexander Lochmann <alexander.lochmann@tu-dortmund.de>
 Signed-off-by: Horst Schirmeier <horst.schirmeier@tu-dortmund.de>
 Signed-off-by: Al Viro <viro@zeniv.linux.org.uk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/inode.c b/fs/inode.c
-index e9d97add2b36..9a453f3637f8 100644
+index a06de4454232..81f33dcbd7a6 100644
 --- a/fs/inode.c
 +++ b/fs/inode.c
-@@ -1817,8 +1817,13 @@ int file_remove_privs(struct file *file)
+@@ -1851,8 +1851,13 @@ int file_remove_privs(struct file *file)
  	int kill;
  	int error = 0;
  

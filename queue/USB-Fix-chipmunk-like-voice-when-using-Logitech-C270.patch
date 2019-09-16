@@ -1,4 +1,4 @@
-From bd21f0222adab64974b7d1b4b8c7ce6b23e9ea4d Mon Sep 17 00:00:00 2001
+From 26fa2d26dd81e8f9fa1841467d66e40c23cdd572 Mon Sep 17 00:00:00 2001
 From: Marco Zatta <marco@zatta.me>
 Date: Sat, 1 Jun 2019 09:52:57 +0200
 Subject: [PATCH] USB: Fix chipmunk-like voice when using Logitech C270 for
@@ -18,6 +18,7 @@ Signed-off-by: Marco Zatta <marco@zatta.me>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
 index 6082b008969b..6b6413073584 100644

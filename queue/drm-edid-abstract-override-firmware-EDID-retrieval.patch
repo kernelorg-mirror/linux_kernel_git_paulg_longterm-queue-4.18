@@ -1,4 +1,4 @@
-From 56a2b7f2a39a8d4b16a628e113decde3d7400879 Mon Sep 17 00:00:00 2001
+From 2885ed4abfb866f9490781b457153b158467a948 Mon Sep 17 00:00:00 2001
 From: Jani Nikula <jani.nikula@intel.com>
 Date: Fri, 7 Jun 2019 14:05:12 +0300
 Subject: [PATCH] drm/edid: abstract override/firmware EDID retrieval
@@ -14,12 +14,13 @@ Reviewed-by: Daniel Vetter <daniel.vetter@ffwll.ch>
 Tested-by: Tested-by: Paul Wise <pabs3@bonedaddy.net>
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 Link: https://patchwork.freedesktop.org/patch/msgid/20190607110513.12072-1-jani.nikula@intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index 649cfd8b4200..c1952b6e5747 100644
+index 52a37b774ac0..af9f21df28ba 100644
 --- a/drivers/gpu/drm/drm_edid.c
 +++ b/drivers/gpu/drm/drm_edid.c
-@@ -1570,6 +1570,20 @@ static void connector_bad_edid(struct drm_connector *connector,
+@@ -1580,6 +1580,20 @@ static void connector_bad_edid(struct drm_connector *connector,
  	}
  }
  
@@ -40,7 +41,7 @@ index 649cfd8b4200..c1952b6e5747 100644
  /**
   * drm_do_get_edid - get EDID data using a custom EDID block read function
   * @connector: connector we're probing
-@@ -1597,15 +1611,10 @@ struct edid *drm_do_get_edid(struct drm_connector *connector,
+@@ -1607,15 +1621,10 @@ struct edid *drm_do_get_edid(struct drm_connector *connector,
  {
  	int i, j = 0, valid_extensions = 0;
  	u8 *edid, *new;

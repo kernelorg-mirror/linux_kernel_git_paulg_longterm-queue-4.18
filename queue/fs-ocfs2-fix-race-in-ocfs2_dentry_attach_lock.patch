@@ -1,4 +1,4 @@
-From be99ca2716972a712cde46092c54dee5e6192bf8 Mon Sep 17 00:00:00 2001
+From 5b870b72cc0d3573b8b852c7358f70c325070190 Mon Sep 17 00:00:00 2001
 From: Wengang Wang <wen.gang.wang@oracle.com>
 Date: Thu, 13 Jun 2019 15:56:01 -0700
 Subject: [PATCH] fs/ocfs2: fix race in ocfs2_dentry_attach_lock()
@@ -66,12 +66,13 @@ Cc: Jun Piao <piaojun@huawei.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ocfs2/dcache.c b/fs/ocfs2/dcache.c
-index 2d016937fdda..42a61eecdacd 100644
+index 290373024d9d..e8ace3b54e9c 100644
 --- a/fs/ocfs2/dcache.c
 +++ b/fs/ocfs2/dcache.c
-@@ -296,6 +296,18 @@ int ocfs2_dentry_attach_lock(struct dentry *dentry,
+@@ -310,6 +310,18 @@ int ocfs2_dentry_attach_lock(struct dentry *dentry,
  
  out_attach:
  	spin_lock(&dentry_attach_lock);

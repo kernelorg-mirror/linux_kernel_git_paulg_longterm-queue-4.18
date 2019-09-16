@@ -1,4 +1,4 @@
-From d0adee5d12752256ff0c87ad7f002f21fe49d618 Mon Sep 17 00:00:00 2001
+From 5466c238b0e55001bf9fc74be6a5c3053380b64e Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Wed, 24 Apr 2019 16:02:56 +0800
 Subject: [PATCH] scsi: qedi: remove set but not used variables 'cdev' and
@@ -17,12 +17,13 @@ These have never been used since introduction.
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Acked-by: Manish Rangankar <mrangankar@marvell.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qedi/qedi_iscsi.c b/drivers/scsi/qedi/qedi_iscsi.c
-index 615cea4fad56..82153c808b40 100644
+index 4130b9117055..1b7049dce169 100644
 --- a/drivers/scsi/qedi/qedi_iscsi.c
 +++ b/drivers/scsi/qedi/qedi_iscsi.c
-@@ -809,8 +809,6 @@ qedi_ep_connect(struct Scsi_Host *shost, struct sockaddr *dst_addr,
+@@ -810,8 +810,6 @@ qedi_ep_connect(struct Scsi_Host *shost, struct sockaddr *dst_addr,
  	struct qedi_endpoint *qedi_ep;
  	struct sockaddr_in *addr;
  	struct sockaddr_in6 *addr6;
@@ -31,7 +32,7 @@ index 615cea4fad56..82153c808b40 100644
  	struct iscsi_path path_req;
  	u32 msg_type = ISCSI_KEVENT_IF_DOWN;
  	u32 iscsi_cid = QEDI_CID_RESERVED;
-@@ -830,8 +828,6 @@ qedi_ep_connect(struct Scsi_Host *shost, struct sockaddr *dst_addr,
+@@ -831,8 +829,6 @@ qedi_ep_connect(struct Scsi_Host *shost, struct sockaddr *dst_addr,
  	}
  
  	qedi = iscsi_host_priv(shost);

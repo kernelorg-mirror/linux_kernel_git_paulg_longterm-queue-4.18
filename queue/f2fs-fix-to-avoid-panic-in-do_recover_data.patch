@@ -1,4 +1,4 @@
-From a815c20f7831577ecc11e48537136985fca11c87 Mon Sep 17 00:00:00 2001
+From 64b7c3856933bc1e2c4b7e485cd87075c152fb81 Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Mon, 15 Apr 2019 15:28:37 +0800
 Subject: [PATCH] f2fs: fix to avoid panic in do_recover_data()
@@ -47,6 +47,7 @@ instead of making kernel panic.
 
 Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/recovery.c b/fs/f2fs/recovery.c
 index 35140029f67f..9ea8b337759e 100644

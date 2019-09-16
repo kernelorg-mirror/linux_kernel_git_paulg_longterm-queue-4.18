@@ -1,4 +1,4 @@
-From 6441fc781c344df61402be1fde582c4491fa35fa Mon Sep 17 00:00:00 2001
+From decfe5a5ffc01d19d8a149f5e7e7189eacc63a2f Mon Sep 17 00:00:00 2001
 From: Jason Gerecke <jason.gerecke@wacom.com>
 Date: Tue, 7 May 2019 11:53:21 -0700
 Subject: [PATCH] HID: wacom: Correct button numbering 2nd-gen Intuos Pro over
@@ -25,12 +25,13 @@ Cc: <stable@vger.kernel.org> # 4.11+
 Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
 Reviewed-by: Aaron Skomra <aaron.skomra@wacom.com>
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/wacom_wac.c b/drivers/hid/wacom_wac.c
-index af62a630fee9..e848445236d8 100644
+index 7d3db6b78dbc..9c9e59fb1bd5 100644
 --- a/drivers/hid/wacom_wac.c
 +++ b/drivers/hid/wacom_wac.c
-@@ -1383,7 +1383,7 @@ static void wacom_intuos_pro2_bt_pad(struct wacom_wac *wacom)
+@@ -1381,7 +1381,7 @@ static void wacom_intuos_pro2_bt_pad(struct wacom_wac *wacom)
  	struct input_dev *pad_input = wacom->pad_input;
  	unsigned char *data = wacom->data;
  
@@ -39,7 +40,7 @@ index af62a630fee9..e848445236d8 100644
  	int ring = data[285] & 0x7F;
  	bool ringstatus = data[285] & 0x80;
  	bool prox = buttons || ringstatus;
-@@ -3832,7 +3832,7 @@ static void wacom_24hd_update_leds(struct wacom *wacom, int mask, int group)
+@@ -3850,7 +3850,7 @@ static void wacom_24hd_update_leds(struct wacom *wacom, int mask, int group)
  static bool wacom_is_led_toggled(struct wacom *wacom, int button_count,
  				 int mask, int group)
  {
@@ -48,7 +49,7 @@ index af62a630fee9..e848445236d8 100644
  
  	/*
  	 * 21UX2 has LED group 1 to the left and LED group 0
-@@ -3842,9 +3842,12 @@ static bool wacom_is_led_toggled(struct wacom *wacom, int button_count,
+@@ -3860,9 +3860,12 @@ static bool wacom_is_led_toggled(struct wacom *wacom, int button_count,
  	if (wacom->wacom_wac.features.type == WACOM_21UX2)
  		group = 1 - group;
  

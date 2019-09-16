@@ -1,4 +1,4 @@
-From cc839d0f8c284fcb7591780b568f13415bbb737c Mon Sep 17 00:00:00 2001
+From 4341efa8668e1f4c313ffa25faaa670024c58fc8 Mon Sep 17 00:00:00 2001
 From: Andrey Smirnov <andrew.smirnov@gmail.com>
 Date: Thu, 28 Mar 2019 23:49:21 -0700
 Subject: [PATCH] ARM: dts: imx6sx: Specify IMX6SX_CLK_IPG as "ahb" clock to
@@ -23,12 +23,13 @@ Cc: Shawn Guo <shawnguo@kernel.org>
 Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/imx6sl.dtsi b/arch/arm/boot/dts/imx6sl.dtsi
-index 0ad5d507abec..9ddbeea64b72 100644
+index 994e48dc1df0..31e0e085ac1c 100644
 --- a/arch/arm/boot/dts/imx6sl.dtsi
 +++ b/arch/arm/boot/dts/imx6sl.dtsi
-@@ -748,7 +748,7 @@
+@@ -712,7 +712,7 @@
  				reg = <0x020ec000 0x4000>;
  				interrupts = <0 2 IRQ_TYPE_LEVEL_HIGH>;
  				clocks = <&clks IMX6SL_CLK_SDMA>,

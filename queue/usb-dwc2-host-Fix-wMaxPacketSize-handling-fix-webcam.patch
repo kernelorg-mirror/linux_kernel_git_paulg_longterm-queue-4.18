@@ -1,4 +1,4 @@
-From babd183915e91a64e976b9e8ab682bb56624df76 Mon Sep 17 00:00:00 2001
+From 639e6c834fa4f1c5169260297db73393bc97a678 Mon Sep 17 00:00:00 2001
 From: Douglas Anderson <dianders@chromium.org>
 Date: Fri, 31 May 2019 13:04:12 -0700
 Subject: [PATCH] usb: dwc2: host: Fix wMaxPacketSize handling (fix webcam
@@ -34,12 +34,13 @@ Acked-by: Minas Harutyunyan <hminas@synopsys.com>
 Reviewed-by: Matthias Kaehlcke <mka@chromium.org>
 Signed-off-by: Douglas Anderson <dianders@chromium.org>
 Signed-off-by: Felipe Balbi <felipe.balbi@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/dwc2/hcd.c b/drivers/usb/dwc2/hcd.c
-index b50ec3714fd8..5c51bf5506d1 100644
+index 4b86f1879659..4d030e55c338 100644
 --- a/drivers/usb/dwc2/hcd.c
 +++ b/drivers/usb/dwc2/hcd.c
-@@ -2608,7 +2608,7 @@ static int dwc2_assign_and_init_hc(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh)
+@@ -2806,7 +2806,7 @@ static int dwc2_assign_and_init_hc(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh)
  	chan->dev_addr = dwc2_hcd_get_dev_addr(&urb->pipe_info);
  	chan->ep_num = dwc2_hcd_get_ep_num(&urb->pipe_info);
  	chan->speed = qh->dev_speed;
@@ -48,7 +49,7 @@ index b50ec3714fd8..5c51bf5506d1 100644
  
  	chan->xfer_started = 0;
  	chan->halt_status = DWC2_HC_XFER_NO_HALT_STATUS;
-@@ -2686,7 +2686,7 @@ static int dwc2_assign_and_init_hc(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh)
+@@ -2884,7 +2884,7 @@ static int dwc2_assign_and_init_hc(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh)
  		 * This value may be modified when the transfer is started
  		 * to reflect the actual transfer length
  		 */
@@ -57,7 +58,7 @@ index b50ec3714fd8..5c51bf5506d1 100644
  
  	if (hsotg->params.dma_desc_enable) {
  		chan->desc_list_addr = qh->desc_list_dma;
-@@ -3806,19 +3806,21 @@ static struct dwc2_hcd_urb *dwc2_hcd_urb_alloc(struct dwc2_hsotg *hsotg,
+@@ -3996,19 +3996,21 @@ static struct dwc2_hcd_urb *dwc2_hcd_urb_alloc(struct dwc2_hsotg *hsotg,
  
  static void dwc2_hcd_urb_set_pipeinfo(struct dwc2_hsotg *hsotg,
  				      struct dwc2_hcd_urb *urb, u8 dev_addr,
@@ -83,7 +84,7 @@ index b50ec3714fd8..5c51bf5506d1 100644
  }
  
  /*
-@@ -3909,8 +3911,9 @@ void dwc2_hcd_dump_state(struct dwc2_hsotg *hsotg)
+@@ -4099,8 +4101,9 @@ void dwc2_hcd_dump_state(struct dwc2_hsotg *hsotg)
  					dwc2_hcd_is_pipe_in(&urb->pipe_info) ?
  					"IN" : "OUT");
  				dev_dbg(hsotg->dev,
@@ -95,7 +96,7 @@ index b50ec3714fd8..5c51bf5506d1 100644
  				dev_dbg(hsotg->dev,
  					"      transfer_buffer: %p\n",
  					urb->buf);
-@@ -4510,8 +4513,10 @@ static void dwc2_dump_urb_info(struct usb_hcd *hcd, struct urb *urb,
+@@ -4656,8 +4659,10 @@ static void dwc2_dump_urb_info(struct usb_hcd *hcd, struct urb *urb,
  	}
  
  	dev_vdbg(hsotg->dev, "  Speed: %s\n", speed);
@@ -108,7 +109,7 @@ index b50ec3714fd8..5c51bf5506d1 100644
  	dev_vdbg(hsotg->dev, "  Data buffer length: %d\n",
  		 urb->transfer_buffer_length);
  	dev_vdbg(hsotg->dev, "  Transfer buffer: %p, Transfer DMA: %08lx\n",
-@@ -4594,8 +4599,8 @@ static int _dwc2_hcd_urb_enqueue(struct usb_hcd *hcd, struct urb *urb,
+@@ -4740,8 +4745,8 @@ static int _dwc2_hcd_urb_enqueue(struct usb_hcd *hcd, struct urb *urb,
  	dwc2_hcd_urb_set_pipeinfo(hsotg, dwc2_urb, usb_pipedevice(urb->pipe),
  				  usb_pipeendpoint(urb->pipe), ep_type,
  				  usb_pipein(urb->pipe),
@@ -120,7 +121,7 @@ index b50ec3714fd8..5c51bf5506d1 100644
  	buf = urb->transfer_buffer;
  
 diff --git a/drivers/usb/dwc2/hcd.h b/drivers/usb/dwc2/hcd.h
-index c089ffa1f0a8..ce6445a06588 100644
+index 93483dc37801..144536618b3d 100644
 --- a/drivers/usb/dwc2/hcd.h
 +++ b/drivers/usb/dwc2/hcd.h
 @@ -171,7 +171,8 @@ struct dwc2_hcd_pipe_info {
@@ -180,7 +181,7 @@ index c089ffa1f0a8..ce6445a06588 100644
   * Returns true if frame1 index is greater than frame2 index. The comparison
   * is done modulo FRLISTEN_64_SIZE. This accounts for the rollover of the
 diff --git a/drivers/usb/dwc2/hcd_intr.c b/drivers/usb/dwc2/hcd_intr.c
-index 88b5dcf3aefc..a052d39b4375 100644
+index 8ce10caf3e19..51fceec6ab54 100644
 --- a/drivers/usb/dwc2/hcd_intr.c
 +++ b/drivers/usb/dwc2/hcd_intr.c
 @@ -1617,8 +1617,9 @@ static void dwc2_hc_ahberr_intr(struct dwc2_hsotg *hsotg,
@@ -196,7 +197,7 @@ index 88b5dcf3aefc..a052d39b4375 100644
  	dev_err(hsotg->dev, "  Transfer buffer: %p, Transfer DMA: %08lx\n",
  		urb->buf, (unsigned long)urb->dma);
 diff --git a/drivers/usb/dwc2/hcd_queue.c b/drivers/usb/dwc2/hcd_queue.c
-index ea3aa640c15c..68bbac64b753 100644
+index 60caf8e0b762..86f22cdcad3c 100644
 --- a/drivers/usb/dwc2/hcd_queue.c
 +++ b/drivers/usb/dwc2/hcd_queue.c
 @@ -708,7 +708,7 @@ static void dwc2_hs_pmap_unschedule(struct dwc2_hsotg *hsotg,

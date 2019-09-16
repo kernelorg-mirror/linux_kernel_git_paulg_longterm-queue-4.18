@@ -1,4 +1,4 @@
-From 05573d6ccf702df549a7bdeabef31e4753df1a90 Mon Sep 17 00:00:00 2001
+From 8f47af9b89b509e4cf1d4bd3683cd3479475b6d1 Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Mon, 15 Apr 2019 15:30:52 +0800
 Subject: [PATCH] f2fs: fix to avoid panic in f2fs_inplace_write_data()
@@ -52,12 +52,13 @@ give a hint to fsck for latter repairing.
 
 Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
-index a3380d1de600..d3bf7a2abbc9 100644
+index 011339e59c7f..767c21225994 100644
 --- a/fs/f2fs/segment.c
 +++ b/fs/f2fs/segment.c
-@@ -3184,13 +3184,18 @@ int f2fs_inplace_write_data(struct f2fs_io_info *fio)
+@@ -2885,13 +2885,18 @@ int f2fs_inplace_write_data(struct f2fs_io_info *fio)
  {
  	int err;
  	struct f2fs_sb_info *sbi = fio->sbi;

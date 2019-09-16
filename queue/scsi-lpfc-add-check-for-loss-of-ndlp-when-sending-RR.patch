@@ -1,4 +1,4 @@
-From c8cb261a072c88ca1aff0e804a30db4c7606521b Mon Sep 17 00:00:00 2001
+From 2976d1fcb7bda7b9a0caad68cdef655ebb79cad8 Mon Sep 17 00:00:00 2001
 From: James Smart <jsmart2021@gmail.com>
 Date: Mon, 6 May 2019 17:26:49 -0700
 Subject: [PATCH] scsi: lpfc: add check for loss of ndlp when sending RRQ
@@ -12,12 +12,13 @@ Signed-off-by: Dick Kennedy <dick.kennedy@broadcom.com>
 Signed-off-by: James Smart <jsmart2021@gmail.com>
 Tested-by: Bart Van Assche <bvanassche@acm.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
-index c8fb0b455f2a..5ac4f8d76b91 100644
+index 655fececb400..164d616ed5c0 100644
 --- a/drivers/scsi/lpfc/lpfc_els.c
 +++ b/drivers/scsi/lpfc/lpfc_els.c
-@@ -7334,7 +7334,10 @@ int
+@@ -7062,7 +7062,10 @@ int
  lpfc_send_rrq(struct lpfc_hba *phba, struct lpfc_node_rrq *rrq)
  {
  	struct lpfc_nodelist *ndlp = lpfc_findnode_did(rrq->vport,

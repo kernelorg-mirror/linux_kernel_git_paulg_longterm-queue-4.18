@@ -1,4 +1,4 @@
-From 7b70a1883108c602278faa934d1b7ecac5210ce2 Mon Sep 17 00:00:00 2001
+From e7bf7e695ef9a0714124f3e2fa61cea6672a5308 Mon Sep 17 00:00:00 2001
 From: Kishon Vijay Abraham I <kishon@ti.com>
 Date: Mon, 25 Mar 2019 15:09:45 +0530
 Subject: [PATCH] PCI: designware-ep: Use aligned ATU window for raising MSI
@@ -15,6 +15,7 @@ writes were always to the beginning of the ATU window.
 
 Signed-off-by: Kishon Vijay Abraham I <kishon@ti.com>
 Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/controller/dwc/pcie-designware-ep.c b/drivers/pci/controller/dwc/pcie-designware-ep.c
 index 8650416f6f9e..2ec3b75f1500 100644

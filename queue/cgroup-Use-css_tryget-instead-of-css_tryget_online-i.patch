@@ -1,4 +1,4 @@
-From 18fa84a2db0e15b02baa5d94bdb5bd509175d2f6 Mon Sep 17 00:00:00 2001
+From 40b97c0c4c522650e62ff39fa0dce532ced858b5 Mon Sep 17 00:00:00 2001
 From: Tejun Heo <tj@kernel.org>
 Date: Wed, 29 May 2019 13:46:25 -0700
 Subject: [PATCH] cgroup: Use css_tryget() instead of css_tryget_online() in
@@ -53,12 +53,13 @@ affected by this change.
 Signed-off-by: Tejun Heo <tj@kernel.org>
 Cc: stable@vger.kernel.org # v4.2+
 Fixes: ec438699a9ae ("cgroup, block: implement task_get_css() and use it in bio_associate_current()")
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-index c0077adeea83..a7e4611e20c8 100644
+index 2fa307575dec..f127d6d6b78d 100644
 --- a/include/linux/cgroup.h
 +++ b/include/linux/cgroup.h
-@@ -487,7 +487,7 @@ static inline struct cgroup_subsys_state *task_css(struct task_struct *task,
+@@ -485,7 +485,7 @@ static inline struct cgroup_subsys_state *task_css(struct task_struct *task,
   *
   * Find the css for the (@task, @subsys_id) combination, increment a
   * reference on and return it.  This function is guaranteed to return a
@@ -67,7 +68,7 @@ index c0077adeea83..a7e4611e20c8 100644
   */
  static inline struct cgroup_subsys_state *
  task_get_css(struct task_struct *task, int subsys_id)
-@@ -497,7 +497,13 @@ task_get_css(struct task_struct *task, int subsys_id)
+@@ -495,7 +495,13 @@ task_get_css(struct task_struct *task, int subsys_id)
  	rcu_read_lock();
  	while (true) {
  		css = task_css(task, subsys_id);

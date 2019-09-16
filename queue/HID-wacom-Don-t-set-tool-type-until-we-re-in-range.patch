@@ -1,4 +1,4 @@
-From 2cc08800a6b9fcda7c7afbcf2da1a6e8808da725 Mon Sep 17 00:00:00 2001
+From 8d306af00d6a50d62ff91f6c0fcb5b23409f4b0c Mon Sep 17 00:00:00 2001
 From: Jason Gerecke <jason.gerecke@wacom.com>
 Date: Wed, 24 Apr 2019 15:12:57 -0700
 Subject: [PATCH] HID: wacom: Don't set tool type until we're in range
@@ -19,12 +19,13 @@ Cc: <stable@vger.kernel.org> # 4.11+
 Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
 Reviewed-by: Aaron Armstrong Skomra <aaron.skomra@wacom.com>
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/wacom_wac.c b/drivers/hid/wacom_wac.c
-index 747730d32ab6..4c1bc239207e 100644
+index ff9a1d8e90f7..ff5bbc9da82c 100644
 --- a/drivers/hid/wacom_wac.c
 +++ b/drivers/hid/wacom_wac.c
-@@ -1236,13 +1236,13 @@ static void wacom_intuos_pro2_bt_pen(struct wacom_wac *wacom)
+@@ -1234,13 +1234,13 @@ static void wacom_intuos_pro2_bt_pen(struct wacom_wac *wacom)
  		/* Add back in missing bits of ID for non-USI pens */
  		wacom->id[0] |= (wacom->serial[0] >> 32) & 0xFFFFF;
  	}
@@ -39,7 +40,7 @@ index 747730d32ab6..4c1bc239207e 100644
  
  		if (!valid)
  			continue;
-@@ -1251,9 +1251,24 @@ static void wacom_intuos_pro2_bt_pen(struct wacom_wac *wacom)
+@@ -1249,9 +1249,24 @@ static void wacom_intuos_pro2_bt_pen(struct wacom_wac *wacom)
  			wacom->shared->stylus_in_proximity = false;
  			wacom_exit_report(wacom);
  			input_sync(pen_input);

@@ -1,4 +1,4 @@
-From 895dde5fe0ccb577ac75b7bb680a7bd78e79b324 Mon Sep 17 00:00:00 2001
+From 8d455b2c076721edc24f5893e28b2794947308ad Mon Sep 17 00:00:00 2001
 From: Murray McAllister <murray.mcallister@gmail.com>
 Date: Mon, 20 May 2019 21:57:34 +1200
 Subject: [PATCH] drm/vmwgfx: integer underflow in vmw_cmd_dx_set_shader()
@@ -17,6 +17,7 @@ Fixes: d80efd5cb3de ("drm/vmwgfx: Initial DX support")
 Signed-off-by: Murray McAllister <murray.mcallister@gmail.com>
 Reviewed-by: Thomas Hellstrom <thellstrom@vmware.com>
 Signed-off-by: Thomas Hellstrom <thellstrom@vmware.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c b/drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c
 index e1bc966c9244..8f62f90c8a7a 100644

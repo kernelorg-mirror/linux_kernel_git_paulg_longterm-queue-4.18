@@ -1,4 +1,4 @@
-From fb26228bfc4ce3951544848555c0278e2832e618 Mon Sep 17 00:00:00 2001
+From 70e39b06a85ab464232d1a1d936c428fd7569380 Mon Sep 17 00:00:00 2001
 From: Tyrel Datwyler <tyreld@linux.vnet.ibm.com>
 Date: Fri, 22 Mar 2019 13:27:21 -0500
 Subject: [PATCH] PCI: rpadlpar: Fix leaked device_node references in
@@ -18,6 +18,7 @@ iterate over its children.
 
 Signed-off-by: Tyrel Datwyler <tyreld@linux.vnet.ibm.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/hotplug/rpadlpar_core.c b/drivers/pci/hotplug/rpadlpar_core.c
 index e2356a9c7088..182f9e3443ee 100644

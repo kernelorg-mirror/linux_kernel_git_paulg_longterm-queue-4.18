@@ -1,4 +1,4 @@
-From 20965cc9a24e43b4272fa545f256aa57d42a9d45 Mon Sep 17 00:00:00 2001
+From 5239f27b81bdbc621a12da42dd9d986f52a06b98 Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Fri, 17 May 2019 13:52:33 +0200
 Subject: [PATCH] perf/ring-buffer: Always use {READ,WRITE}_ONCE() for
@@ -26,6 +26,7 @@ Cc: namhyung@kernel.org
 Fixes: 7b732a750477 ("perf_counter: new output ABI - part 1")
 Link: http://lkml.kernel.org/r/20190517115418.394192145@infradead.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
 index d32b9375ec0e..12f351b253bb 100644

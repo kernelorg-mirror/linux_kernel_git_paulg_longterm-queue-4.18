@@ -1,4 +1,4 @@
-From f6122ed2a4f9c9c1c073ddf6308d1b2ac10e0781 Mon Sep 17 00:00:00 2001
+From 604f743c90b4d6a04568160ba683b520d78c60da Mon Sep 17 00:00:00 2001
 From: Sahitya Tummala <stummala@codeaurora.org>
 Date: Thu, 3 Jan 2019 16:48:15 +0530
 Subject: [PATCH] configfs: Fix use-after-free when accessing sd->s_dentry
@@ -22,9 +22,10 @@ sh fs_racer_file_list.sh /config
 Fixes: 76ae281f6307 ('configfs: fix race between dentry put and lookup')
 Signed-off-by: Sahitya Tummala <stummala@codeaurora.org>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/configfs/dir.c b/fs/configfs/dir.c
-index 5e7932d668ab..22203a3423a3 100644
+index 920d350df37b..809c1edffbaf 100644
 --- a/fs/configfs/dir.c
 +++ b/fs/configfs/dir.c
 @@ -58,15 +58,13 @@ static void configfs_d_iput(struct dentry * dentry,

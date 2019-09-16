@@ -1,4 +1,4 @@
-From 0919e1b69ab459e06df45d3ba6658d281962db80 Mon Sep 17 00:00:00 2001
+From cce90439b47d4f4c7fcce395bcf38d3cdcbbf121 Mon Sep 17 00:00:00 2001
 From: Mike Kravetz <mike.kravetz@oracle.com>
 Date: Mon, 13 May 2019 17:19:38 -0700
 Subject: [PATCH] hugetlbfs: on restore reserve error path retain subpool
@@ -38,12 +38,13 @@ Cc: Michal Hocko <mhocko@kernel.org>
 Cc: "Kirill A . Shutemov" <kirill.shutemov@linux.intel.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 2b0abc30685d..c33c5cbb67ff 100644
+index 226f650e9a69..ce84bcde469e 100644
 --- a/mm/hugetlb.c
 +++ b/mm/hugetlb.c
-@@ -1268,12 +1268,23 @@ void free_huge_page(struct page *page)
+@@ -1256,12 +1256,23 @@ void free_huge_page(struct page *page)
  	ClearPagePrivate(page);
  
  	/*

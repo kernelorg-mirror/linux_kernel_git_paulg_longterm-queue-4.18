@@ -1,4 +1,4 @@
-From 719c7d563c17b150877cee03a4b812a424989dfa Mon Sep 17 00:00:00 2001
+From 284627b3985c1f380b5e6b30bcad866f9bb690e5 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Fri, 17 May 2019 22:31:49 +0800
 Subject: [PATCH] ipvs: Fix use-after-free in ip_vs_in
@@ -103,12 +103,13 @@ Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Acked-by: Julian Anastasov <ja@ssi.bg>
 Signed-off-by: Simon Horman <horms@verge.net.au>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/ipvs/ip_vs_core.c b/net/netfilter/ipvs/ip_vs_core.c
-index 14457551bcb4..8ebf21149ec3 100644
+index a42c1bc7c698..62c0e80dcd71 100644
 --- a/net/netfilter/ipvs/ip_vs_core.c
 +++ b/net/netfilter/ipvs/ip_vs_core.c
-@@ -2312,7 +2312,6 @@ static void __net_exit __ip_vs_cleanup(struct net *net)
+@@ -2280,7 +2280,6 @@ static void __net_exit __ip_vs_cleanup(struct net *net)
  {
  	struct netns_ipvs *ipvs = net_ipvs(net);
  
@@ -116,7 +117,7 @@ index 14457551bcb4..8ebf21149ec3 100644
  	ip_vs_service_net_cleanup(ipvs);	/* ip_vs_flush() with locks */
  	ip_vs_conn_net_cleanup(ipvs);
  	ip_vs_app_net_cleanup(ipvs);
-@@ -2327,6 +2326,7 @@ static void __net_exit __ip_vs_dev_cleanup(struct net *net)
+@@ -2295,6 +2294,7 @@ static void __net_exit __ip_vs_dev_cleanup(struct net *net)
  {
  	struct netns_ipvs *ipvs = net_ipvs(net);
  	EnterFunction(2);

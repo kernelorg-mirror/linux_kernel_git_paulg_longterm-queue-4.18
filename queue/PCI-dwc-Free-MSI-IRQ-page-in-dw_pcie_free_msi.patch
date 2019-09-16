@@ -1,4 +1,4 @@
-From 01ba763ee65e09e986ae1f1ffd7cc30bd7e773df Mon Sep 17 00:00:00 2001
+From 34a968c232292c7eb01e330c3665d5263566d0e5 Mon Sep 17 00:00:00 2001
 From: Jisheng Zhang <Jisheng.Zhang@synaptics.com>
 Date: Fri, 29 Mar 2019 11:57:17 +0000
 Subject: [PATCH] PCI: dwc: Free MSI IRQ page in dw_pcie_free_msi()
@@ -12,6 +12,7 @@ Signed-off-by: Jisheng Zhang <Jisheng.Zhang@synaptics.com>
 Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Acked-by: Gustavo Pimentel <gustavo.pimentel@synopsys.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
 index 4eedb2c54ab3..acd50920c2ff 100644

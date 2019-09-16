@@ -1,4 +1,4 @@
-From d411cf2cae99be16579c61cfca69029192a86aac Mon Sep 17 00:00:00 2001
+From c3306b21803ce0c9c282df80a8831f9e8657284f Mon Sep 17 00:00:00 2001
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Date: Mon, 18 Mar 2019 18:39:30 +0300
 Subject: [PATCH] dmaengine: idma64: Use actual device for DMA transfers
@@ -24,6 +24,7 @@ Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Acked-by: Mark Brown <broonie@kernel.org>
 Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org> [for tty parts]
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/dma/idma64.c b/drivers/dma/idma64.c
 index e5c911200bdb..231e77535766 100644

@@ -1,4 +1,4 @@
-From a0692f0eef91354b62c2b4c94954536536be5425 Mon Sep 17 00:00:00 2001
+From 6ddcf8fa0f7c0aff308b83118e5348512c677d6a Mon Sep 17 00:00:00 2001
 From: Yingjoe Chen <yingjoe.chen@mediatek.com>
 Date: Tue, 7 May 2019 22:20:32 +0800
 Subject: [PATCH] i2c: dev: fix potential memory leak in i2cdev_ioctl_rdwr
@@ -11,9 +11,10 @@ will not be freed. Pump index up so it will be freed.
 Fixes: 838bfa6049fb ("i2c-dev: Add support for I2C_M_RECV_LEN")
 Signed-off-by: Yingjoe Chen <yingjoe.chen@mediatek.com>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/i2c-dev.c b/drivers/i2c/i2c-dev.c
-index 3f7b9af11137..776f36690448 100644
+index ccd76c71af09..cb07651f4b46 100644
 --- a/drivers/i2c/i2c-dev.c
 +++ b/drivers/i2c/i2c-dev.c
 @@ -283,6 +283,7 @@ static noinline int i2cdev_ioctl_rdwr(struct i2c_client *client,

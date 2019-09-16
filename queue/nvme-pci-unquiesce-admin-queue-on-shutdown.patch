@@ -1,4 +1,4 @@
-From c8e9e9b7646ebe1c5066ddc420d7630876277eb4 Mon Sep 17 00:00:00 2001
+From ece338cbb2f7dbad4f581b6c50c13953bf88c05e Mon Sep 17 00:00:00 2001
 From: Keith Busch <keith.busch@intel.com>
 Date: Tue, 30 Apr 2019 09:33:41 -0600
 Subject: [PATCH] nvme-pci: unquiesce admin queue on shutdown
@@ -12,12 +12,13 @@ request dispatch on a permanently disabled controller.
 Reported-by: Yufen Yu <yuyufen@huawei.com>
 Signed-off-by: Keith Busch <keith.busch@intel.com>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index 3df0f2b29427..ac10d3ad1e75 100644
+index 24e294978a94..5cc83c3a2906 100644
 --- a/drivers/nvme/host/pci.c
 +++ b/drivers/nvme/host/pci.c
-@@ -2437,8 +2437,11 @@ static void nvme_dev_disable(struct nvme_dev *dev, bool shutdown)
+@@ -2258,8 +2258,11 @@ static void nvme_dev_disable(struct nvme_dev *dev, bool shutdown)
  	 * must flush all entered requests to their failed completion to avoid
  	 * deadlocking blk-mq hot-cpu notifier.
  	 */

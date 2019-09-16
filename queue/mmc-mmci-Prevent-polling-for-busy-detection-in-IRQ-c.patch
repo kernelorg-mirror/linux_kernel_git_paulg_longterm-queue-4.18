@@ -1,4 +1,4 @@
-From 8520ce1e17799b220ff421d4f39438c9c572ade3 Mon Sep 17 00:00:00 2001
+From 069bf686b0aaa38b1a8d7204ec0b8647771adf27 Mon Sep 17 00:00:00 2001
 From: Ludovic Barre <ludovic.barre@st.com>
 Date: Fri, 26 Apr 2019 09:46:35 +0200
 Subject: [PATCH] mmc: mmci: Prevent polling for busy detection in IRQ context
@@ -17,12 +17,13 @@ already been taken care of by mmci_cmd_irq().
 
 Signed-off-by: Ludovic Barre <ludovic.barre@st.com>
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mmc/host/mmci.c b/drivers/mmc/host/mmci.c
-index 049f8e3676ac..356833a606d5 100644
+index f1849775e47e..cdbab4fe8ace 100644
 --- a/drivers/mmc/host/mmci.c
 +++ b/drivers/mmc/host/mmci.c
-@@ -1535,9 +1535,10 @@ static irqreturn_t mmci_irq(int irq, void *dev_id)
+@@ -1368,9 +1368,10 @@ static irqreturn_t mmci_irq(int irq, void *dev_id)
  		}
  
  		/*

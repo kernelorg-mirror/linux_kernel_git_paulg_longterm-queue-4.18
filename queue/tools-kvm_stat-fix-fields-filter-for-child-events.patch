@@ -1,4 +1,4 @@
-From 883d25e70b2f699fed9017e509d1ef8e36229b89 Mon Sep 17 00:00:00 2001
+From 6aa1940e39e0e1ca8b65c79d22f5afc2bf2141d9 Mon Sep 17 00:00:00 2001
 From: Stefan Raspl <stefan.raspl@de.ibm.com>
 Date: Sun, 21 Apr 2019 15:26:24 +0200
 Subject: [PATCH] tools/kvm_stat: fix fields filter for child events
@@ -32,9 +32,10 @@ on first sight.
 
 Signed-off-by: Stefan Raspl <raspl@linux.ibm.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/kvm/kvm_stat/kvm_stat b/tools/kvm/kvm_stat/kvm_stat
-index 2ed395b817cb..bc508dae286c 100755
+index 7c92545931e3..0740f42ed4fa 100755
 --- a/tools/kvm/kvm_stat/kvm_stat
 +++ b/tools/kvm/kvm_stat/kvm_stat
 @@ -575,8 +575,12 @@ class TracepointProvider(Provider):

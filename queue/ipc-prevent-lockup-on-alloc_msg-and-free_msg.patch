@@ -1,4 +1,4 @@
-From d6a2946a88f524a47cc9b79279667137899db807 Mon Sep 17 00:00:00 2001
+From 09ca1353e191cd13749636c539dab331dbf9b010 Mon Sep 17 00:00:00 2001
 From: Li Rongqing <lirongqing@baidu.com>
 Date: Tue, 14 May 2019 15:46:20 -0700
 Subject: [PATCH] ipc: prevent lockup on alloc_msg and free_msg
@@ -86,12 +86,13 @@ Cc: Manfred Spraul <manfred@colorfullife.com>
 Cc: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/ipc/mqueue.c b/ipc/mqueue.c
-index ba44164ea1f9..6f93bda7e408 100644
+index c0d58f390c3b..bce7af1546d9 100644
 --- a/ipc/mqueue.c
 +++ b/ipc/mqueue.c
-@@ -430,7 +430,8 @@ static void mqueue_evict_inode(struct inode *inode)
+@@ -391,7 +391,8 @@ static void mqueue_evict_inode(struct inode *inode)
  	struct user_struct *user;
  	unsigned long mq_bytes, mq_treesize;
  	struct ipc_namespace *ipc_ns;
@@ -101,7 +102,7 @@ index ba44164ea1f9..6f93bda7e408 100644
  
  	clear_inode(inode);
  
-@@ -441,10 +442,15 @@ static void mqueue_evict_inode(struct inode *inode)
+@@ -402,10 +403,15 @@ static void mqueue_evict_inode(struct inode *inode)
  	info = MQUEUE_I(inode);
  	spin_lock(&info->lock);
  	while ((msg = msg_get(info)) != NULL)

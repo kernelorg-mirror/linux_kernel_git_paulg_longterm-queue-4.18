@@ -1,4 +1,4 @@
-From 9a626c4a6326da4433a0d4d4a8a7d1571caf1ed3 Mon Sep 17 00:00:00 2001
+From b16f696eaa16a40d5149b7d3da956ba046f5ab54 Mon Sep 17 00:00:00 2001
 From: Randy Dunlap <rdunlap@infradead.org>
 Date: Tue, 28 May 2019 09:14:30 -0700
 Subject: [PATCH] ia64: fix build errors by exporting paddr_to_nid()
@@ -36,12 +36,13 @@ Cc: Fenghua Yu <fenghua.yu@intel.com>
 Cc: linux-ia64@vger.kernel.org
 Signed-off-by: Tony Luck <tony.luck@intel.com>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/ia64/mm/numa.c b/arch/ia64/mm/numa.c
-index a03803506b0c..5e1015eb6d0d 100644
+index aa19b7ac8222..476c7b4be378 100644
 --- a/arch/ia64/mm/numa.c
 +++ b/arch/ia64/mm/numa.c
-@@ -55,6 +55,7 @@ paddr_to_nid(unsigned long paddr)
+@@ -49,6 +49,7 @@ paddr_to_nid(unsigned long paddr)
  
  	return (i < num_node_memblks) ? node_memblk[i].nid : (num_node_memblks ? -1 : 0);
  }

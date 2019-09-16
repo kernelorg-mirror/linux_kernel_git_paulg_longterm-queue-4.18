@@ -1,4 +1,4 @@
-From 198790d9a3aeaef5792d33a560020861126edc22 Mon Sep 17 00:00:00 2001
+From 1c4ed7d732726bda6521b9d3275f674cb825e2d7 Mon Sep 17 00:00:00 2001
 From: John Sperbeck <jsperbeck@google.com>
 Date: Tue, 7 May 2019 18:43:20 -0700
 Subject: [PATCH] percpu: remove spurious lock dependency between percpu and
@@ -138,12 +138,13 @@ Call Trace:
 
 Signed-off-by: John Sperbeck <jsperbeck@google.com>
 Signed-off-by: Dennis Zhou <dennis@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/percpu.c b/mm/percpu.c
-index 30e683f42861..7d038393d8f5 100644
+index 69b0b29fdfde..1adbff41b31d 100644
 --- a/mm/percpu.c
 +++ b/mm/percpu.c
-@@ -1959,6 +1959,7 @@ void free_percpu(void __percpu *ptr)
+@@ -1711,6 +1711,7 @@ void free_percpu(void __percpu *ptr)
  	struct pcpu_chunk *chunk;
  	unsigned long flags;
  	int off;
@@ -151,7 +152,7 @@ index 30e683f42861..7d038393d8f5 100644
  
  	if (!ptr)
  		return;
-@@ -1980,7 +1981,7 @@ void free_percpu(void __percpu *ptr)
+@@ -1732,7 +1733,7 @@ void free_percpu(void __percpu *ptr)
  
  		list_for_each_entry(pos, &pcpu_slot[pcpu_nr_slots - 1], list)
  			if (pos != chunk) {
@@ -160,7 +161,7 @@ index 30e683f42861..7d038393d8f5 100644
  				break;
  			}
  	}
-@@ -1988,6 +1989,9 @@ void free_percpu(void __percpu *ptr)
+@@ -1740,6 +1741,9 @@ void free_percpu(void __percpu *ptr)
  	trace_percpu_free_percpu(chunk->base_addr, off, ptr);
  
  	spin_unlock_irqrestore(&pcpu_lock, flags);

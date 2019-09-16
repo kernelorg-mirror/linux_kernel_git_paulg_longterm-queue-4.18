@@ -1,4 +1,4 @@
-From 1d84353d205a953e2381044953b7fa31c8c9702d Mon Sep 17 00:00:00 2001
+From 10422c85adab9e259f72dbcf51dba22a2f7e87c5 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Mon, 1 Apr 2019 17:46:58 +0200
 Subject: [PATCH] video: imsttfb: fix potential NULL pointer dereferences
@@ -15,12 +15,13 @@ Cc: Rob Herring <robh@kernel.org>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 [b.zolnierkie: minor patch summary fixup]
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/imsttfb.c b/drivers/video/fbdev/imsttfb.c
-index 4b9615e4ce74..35bba3c2036d 100644
+index ecdcf358ad5e..ffcf553719a3 100644
 --- a/drivers/video/fbdev/imsttfb.c
 +++ b/drivers/video/fbdev/imsttfb.c
-@@ -1515,6 +1515,11 @@ static int imsttfb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+@@ -1516,6 +1516,11 @@ static int imsttfb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
  	info->fix.smem_start = addr;
  	info->screen_base = (__u8 *)ioremap(addr, par->ramdac == IBM ?
  					    0x400000 : 0x800000);

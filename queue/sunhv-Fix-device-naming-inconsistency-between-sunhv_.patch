@@ -1,4 +1,4 @@
-From 07a6d63eb1b54b5fb38092780fe618dfe1d96e23 Mon Sep 17 00:00:00 2001
+From 6e904d63ec4cf560744f89d42a8c6e40d3003e10 Mon Sep 17 00:00:00 2001
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 Date: Tue, 11 Jun 2019 17:38:37 +0200
 Subject: [PATCH] sunhv: Fix device naming inconsistency between sunhv_console
@@ -42,6 +42,7 @@ a SPARC LDOM.
 
 Signed-off-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/tty/serial/sunhv.c b/drivers/tty/serial/sunhv.c
 index 63e34d868de8..f8503f8fc44e 100644

@@ -1,4 +1,4 @@
-From b9fba67b3806e21b98bd5a98dc3921a8e9b42d61 Mon Sep 17 00:00:00 2001
+From 3257138f518fa52e16a94cf6769d367851d9bbf7 Mon Sep 17 00:00:00 2001
 From: "Tobin C. Harding" <tobin@kernel.org>
 Date: Fri, 31 May 2019 22:30:29 -0700
 Subject: [PATCH] ocfs2: fix error path kobject memory leak
@@ -24,6 +24,7 @@ Cc: Gang He <ghe@suse.com>
 Cc: Jun Piao <piaojun@huawei.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/ocfs2/filecheck.c b/fs/ocfs2/filecheck.c
 index f65f2b2f594d..1906cc962c4d 100644

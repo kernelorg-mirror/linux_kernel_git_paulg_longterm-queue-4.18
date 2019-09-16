@@ -1,4 +1,4 @@
-From 3e01ae2612bdd7975c74ec7123d7f8f5e6eed795 Mon Sep 17 00:00:00 2001
+From ee8460ee028cab30f7430289811c6e62810527e2 Mon Sep 17 00:00:00 2001
 From: Guenter Roeck <linux@roeck-us.net>
 Date: Mon, 13 May 2019 07:46:21 -0700
 Subject: [PATCH] drm/pl111: Initialize clock spinlock early
@@ -33,12 +33,13 @@ Cc: Linus Walleij <linus.walleij@linaro.org>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
 Link: https://patchwork.freedesktop.org/patch/msgid/1557758781-23586-1-git-send-email-linux@roeck-us.net
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/pl111/pl111_display.c b/drivers/gpu/drm/pl111/pl111_display.c
-index 0c5d391f0a8f..4501597f30ab 100644
+index 19b0d006a54a..52db5ba6a5ca 100644
 --- a/drivers/gpu/drm/pl111/pl111_display.c
 +++ b/drivers/gpu/drm/pl111/pl111_display.c
-@@ -531,14 +531,15 @@ pl111_init_clock_divider(struct drm_device *drm)
+@@ -495,14 +495,15 @@ pl111_init_clock_divider(struct drm_device *drm)
  		dev_err(drm->dev, "CLCD: unable to get clcdclk.\n");
  		return PTR_ERR(parent);
  	}

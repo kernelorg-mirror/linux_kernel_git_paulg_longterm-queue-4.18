@@ -1,4 +1,4 @@
-From d2434e4d942c32cadcbdbcd32c58f35098f3b604 Mon Sep 17 00:00:00 2001
+From bf66f03d2c198e1c88bdf2fce74cb68b9d5ef5b8 Mon Sep 17 00:00:00 2001
 From: Ben Skeggs <bskeggs@redhat.com>
 Date: Fri, 3 May 2019 12:23:55 +1000
 Subject: [PATCH] drm/nouveau/kms/gv100-: fix spurious window immediate
@@ -14,9 +14,10 @@ Fixes suspend/resume on (at least) Quadro RTX4000 (TU104).
 
 Reported-by: Lyude Paul <lyude@redhat.com>
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.h b/drivers/gpu/drm/nouveau/dispnv50/disp.h
-index 2216c58620c2..7c41b0599d1a 100644
+index e48c5eb35b49..66c125a6b0b3 100644
 --- a/drivers/gpu/drm/nouveau/dispnv50/disp.h
 +++ b/drivers/gpu/drm/nouveau/dispnv50/disp.h
 @@ -41,6 +41,7 @@ struct nv50_disp_interlock {
@@ -40,10 +41,10 @@ index 9103b8494279..f7dbd965e4e7 100644
  	return 0;
  }
 diff --git a/drivers/gpu/drm/nouveau/dispnv50/wndw.c b/drivers/gpu/drm/nouveau/dispnv50/wndw.c
-index b95181027b31..471a39a077e5 100644
+index c5a9bc1af5af..47ad1649eed1 100644
 --- a/drivers/gpu/drm/nouveau/dispnv50/wndw.c
 +++ b/drivers/gpu/drm/nouveau/dispnv50/wndw.c
-@@ -149,7 +149,7 @@ nv50_wndw_flush_set(struct nv50_wndw *wndw, u32 *interlock,
+@@ -151,7 +151,7 @@ nv50_wndw_flush_set(struct nv50_wndw *wndw, u32 *interlock,
  	if (asyw->set.point) {
  		if (asyw->set.point = false, asyw->set.mask)
  			interlock[wndw->interlock.type] |= wndw->interlock.data;

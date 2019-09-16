@@ -1,4 +1,4 @@
-From 41349672e3cbc2e8349831f21253509c3415aa2b Mon Sep 17 00:00:00 2001
+From c558f8c3be0ec4d3a61c6cd372a4a38590600f7f Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Sat, 25 May 2019 22:21:51 +0800
 Subject: [PATCH] xen/pvcalls: Remove set but not used variable
@@ -17,12 +17,13 @@ They are never used since introduction.
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Reviewed-by: Juergen Gross <jgross@suse.com>
 Signed-off-by: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/xen/pvcalls-front.c b/drivers/xen/pvcalls-front.c
-index 8a249c95c193..d7438fdc5706 100644
+index 91da7e44d5d4..3a144eecb6a7 100644
 --- a/drivers/xen/pvcalls-front.c
 +++ b/drivers/xen/pvcalls-front.c
-@@ -540,7 +540,6 @@ out:
+@@ -538,7 +538,6 @@ static int __write_ring(struct pvcalls_data_intf *intf,
  int pvcalls_front_sendmsg(struct socket *sock, struct msghdr *msg,
  			  size_t len)
  {
@@ -30,7 +31,7 @@ index 8a249c95c193..d7438fdc5706 100644
  	struct sock_mapping *map;
  	int sent, tot_sent = 0;
  	int count = 0, flags;
-@@ -552,7 +551,6 @@ int pvcalls_front_sendmsg(struct socket *sock, struct msghdr *msg,
+@@ -550,7 +549,6 @@ int pvcalls_front_sendmsg(struct socket *sock, struct msghdr *msg,
  	map = pvcalls_enter_sock(sock);
  	if (IS_ERR(map))
  		return PTR_ERR(map);
@@ -38,7 +39,7 @@ index 8a249c95c193..d7438fdc5706 100644
  
  	mutex_lock(&map->active.out_mutex);
  	if ((flags & MSG_DONTWAIT) && !pvcalls_front_write_todo(map)) {
-@@ -635,7 +633,6 @@ out:
+@@ -633,7 +631,6 @@ static int __read_ring(struct pvcalls_data_intf *intf,
  int pvcalls_front_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
  		     int flags)
  {
@@ -46,7 +47,7 @@ index 8a249c95c193..d7438fdc5706 100644
  	int ret;
  	struct sock_mapping *map;
  
-@@ -645,7 +642,6 @@ int pvcalls_front_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
+@@ -643,7 +640,6 @@ int pvcalls_front_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
  	map = pvcalls_enter_sock(sock);
  	if (IS_ERR(map))
  		return PTR_ERR(map);

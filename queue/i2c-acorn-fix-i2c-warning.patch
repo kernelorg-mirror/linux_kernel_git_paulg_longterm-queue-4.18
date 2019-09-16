@@ -1,4 +1,4 @@
-From ca21f851cc9643af049226d57fabc3c883ea648e Mon Sep 17 00:00:00 2001
+From dae940daaa876fa976d1963458173f0a37044cac Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Tue, 11 Jun 2019 17:48:18 +0100
 Subject: [PATCH] i2c: acorn: fix i2c warning
@@ -13,6 +13,7 @@ Fixes: 2236baa75f70 ("i2c: Sanity checks on adapter registration")
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Signed-off-by: Wolfram Sang <wsa@the-dreams.de>
 Cc: stable@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/i2c/busses/i2c-acorn.c b/drivers/i2c/busses/i2c-acorn.c
 index f4a5ae69bf6a..fa3763e4b3ee 100644

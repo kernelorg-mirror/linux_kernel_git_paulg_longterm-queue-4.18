@@ -1,4 +1,4 @@
-From 31f6264e225fb92cf6f4b63031424f20797c297d Mon Sep 17 00:00:00 2001
+From 9c06b4585472d10843f857f4559e90d948b6ec1c Mon Sep 17 00:00:00 2001
 From: Hans de Goede <hdegoede@redhat.com>
 Date: Tue, 11 Jun 2019 16:32:59 +0200
 Subject: [PATCH] libata: Extend quirks for the ST1000LM024 drives with NOLPM
@@ -15,12 +15,13 @@ Cc: stable@vger.kernel.org
 Reviewed-by: Martin K. Petersen <martin.petersen@oracle.com>
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
-index aaa57e0c809d..4a2dff303865 100644
+index 1f6ca4abb2f6..17cb1c4dfe9f 100644
 --- a/drivers/ata/libata-core.c
 +++ b/drivers/ata/libata-core.c
-@@ -4460,9 +4460,12 @@ static const struct ata_blacklist_entry ata_device_blacklist [] = {
+@@ -4475,9 +4475,12 @@ static const struct ata_blacklist_entry ata_device_blacklist [] = {
  	{ "ST3320[68]13AS",	"SD1[5-9]",	ATA_HORKAGE_NONCQ |
  						ATA_HORKAGE_FIRMWARE_WARN },
  

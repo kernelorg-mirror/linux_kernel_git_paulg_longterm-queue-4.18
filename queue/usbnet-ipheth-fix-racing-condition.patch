@@ -1,4 +1,4 @@
-From 94d250fae48e6f873d8362308f5c4d02cd1b1fd2 Mon Sep 17 00:00:00 2001
+From 1e261f45b7e61688b686e9bf2c7cf17b848609b0 Mon Sep 17 00:00:00 2001
 From: Bernd Eckstein <3erndeckstein@gmail.com>
 Date: Mon, 20 May 2019 17:31:09 +0200
 Subject: [PATCH] usbnet: ipheth: fix racing condition
@@ -28,12 +28,13 @@ With this patch:    Download: 36.23 Mbit/s, Upload: 17.61 Mbit/s
 Signed-off-by: Oliver Zweigle <Oliver.Zweigle@faro.com>
 Signed-off-by: Bernd Eckstein <3ernd.Eckstein@gmail.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/usb/ipheth.c b/drivers/net/usb/ipheth.c
-index c247aed2dceb..8c01fbf68a89 100644
+index 3d8a70d3ea9b..3d71f1716390 100644
 --- a/drivers/net/usb/ipheth.c
 +++ b/drivers/net/usb/ipheth.c
-@@ -383,17 +383,18 @@ static int ipheth_tx(struct sk_buff *skb, struct net_device *net)
+@@ -437,17 +437,18 @@ static int ipheth_tx(struct sk_buff *skb, struct net_device *net)
  			  dev);
  	dev->tx_urb->transfer_flags |= URB_NO_TRANSFER_DMA_MAP;
  

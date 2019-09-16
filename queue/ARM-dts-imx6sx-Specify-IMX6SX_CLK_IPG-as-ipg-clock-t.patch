@@ -1,4 +1,4 @@
-From 8979117765c19edc3b01cc0ef853537bf93eea4b Mon Sep 17 00:00:00 2001
+From 50b00f329de79a72482ae9b4ce2c9c5d0b37aab3 Mon Sep 17 00:00:00 2001
 From: Andrey Smirnov <andrew.smirnov@gmail.com>
 Date: Thu, 28 Mar 2019 23:49:17 -0700
 Subject: [PATCH] ARM: dts: imx6sx: Specify IMX6SX_CLK_IPG as "ipg" clock to
@@ -23,12 +23,13 @@ Cc: Shawn Guo <shawnguo@kernel.org>
 Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/imx6sx.dtsi b/arch/arm/boot/dts/imx6sx.dtsi
-index df0c59519886..b16a123990a2 100644
+index 71bda604c435..7b5263ebc3dc 100644
 --- a/arch/arm/boot/dts/imx6sx.dtsi
 +++ b/arch/arm/boot/dts/imx6sx.dtsi
-@@ -820,7 +820,7 @@
+@@ -796,7 +796,7 @@
  				compatible = "fsl,imx6sx-sdma", "fsl,imx6q-sdma";
  				reg = <0x020ec000 0x4000>;
  				interrupts = <GIC_SPI 2 IRQ_TYPE_LEVEL_HIGH>;

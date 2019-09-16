@@ -1,4 +1,4 @@
-From 5a3f49364c3ffa1107bd88f8292406e98c5d206c Mon Sep 17 00:00:00 2001
+From 10eb1e87de047d6e974e6327082890ce494e183b Mon Sep 17 00:00:00 2001
 From: Paul Mackerras <paulus@ozlabs.org>
 Date: Thu, 23 May 2019 16:36:32 +1000
 Subject: [PATCH] KVM: PPC: Book3S HV: Don't take kvm->lock around
@@ -25,12 +25,13 @@ locklessly.
 Signed-off-by: Paul Mackerras <paulus@ozlabs.org>
 Reviewed-by: Cédric Le Goater <clg@kaod.org>
 Signed-off-by: Paul Mackerras <paulus@ozlabs.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kvm/book3s_hv.c b/arch/powerpc/kvm/book3s_hv.c
-index b1c0a9bc3555..27054d301852 100644
+index 2ebd5132a29f..85f63a0c0fb1 100644
 --- a/arch/powerpc/kvm/book3s_hv.c
 +++ b/arch/powerpc/kvm/book3s_hv.c
-@@ -446,12 +446,7 @@ static void kvmppc_dump_regs(struct kvm_vcpu *vcpu)
+@@ -427,12 +427,7 @@ static void kvmppc_dump_regs(struct kvm_vcpu *vcpu)
  
  static struct kvm_vcpu *kvmppc_find_vcpu(struct kvm *kvm, int id)
  {
@@ -44,7 +45,7 @@ index b1c0a9bc3555..27054d301852 100644
  }
  
  static void init_vpa(struct kvm_vcpu *vcpu, struct lppaca *vpa)
-@@ -1583,7 +1578,6 @@ static void kvmppc_set_lpcr(struct kvm_vcpu *vcpu, u64 new_lpcr,
+@@ -1310,7 +1305,6 @@ static void kvmppc_set_lpcr(struct kvm_vcpu *vcpu, u64 new_lpcr,
  	struct kvmppc_vcore *vc = vcpu->arch.vcore;
  	u64 mask;
  
@@ -52,7 +53,7 @@ index b1c0a9bc3555..27054d301852 100644
  	spin_lock(&vc->lock);
  	/*
  	 * If ILE (interrupt little-endian) has changed, update the
-@@ -1623,7 +1617,6 @@ static void kvmppc_set_lpcr(struct kvm_vcpu *vcpu, u64 new_lpcr,
+@@ -1350,7 +1344,6 @@ static void kvmppc_set_lpcr(struct kvm_vcpu *vcpu, u64 new_lpcr,
  		mask &= 0xFFFFFFFF;
  	vc->lpcr = (vc->lpcr & ~mask) | (new_lpcr & mask);
  	spin_unlock(&vc->lock);

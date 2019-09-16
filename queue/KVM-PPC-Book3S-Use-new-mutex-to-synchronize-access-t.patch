@@ -1,4 +1,4 @@
-From 1659e27d2bc1ef47b6d031abe01b467f18cb72d9 Mon Sep 17 00:00:00 2001
+From 30e6a53b6380057b765f700ffe3ce74e503415bb Mon Sep 17 00:00:00 2001
 From: Paul Mackerras <paulus@ozlabs.org>
 Date: Wed, 29 May 2019 11:54:00 +1000
 Subject: [PATCH] KVM: PPC: Book3S: Use new mutex to synchronize access to rtas
@@ -23,12 +23,13 @@ destroyed, and at that point nothing can be looking up a token in
 the list.
 
 Signed-off-by: Paul Mackerras <paulus@ozlabs.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/include/asm/kvm_host.h b/arch/powerpc/include/asm/kvm_host.h
-index 26b3ce487ddc..d10df677c452 100644
+index 68f69854095b..5a5c207f7ad2 100644
 --- a/arch/powerpc/include/asm/kvm_host.h
 +++ b/arch/powerpc/include/asm/kvm_host.h
-@@ -309,6 +309,7 @@ struct kvm_arch {
+@@ -292,6 +292,7 @@ struct kvm_arch {
  #ifdef CONFIG_PPC_BOOK3S_64
  	struct list_head spapr_tce_tables;
  	struct list_head rtas_tokens;
@@ -37,10 +38,10 @@ index 26b3ce487ddc..d10df677c452 100644
  #endif
  #ifdef CONFIG_KVM_MPIC
 diff --git a/arch/powerpc/kvm/book3s.c b/arch/powerpc/kvm/book3s.c
-index 61a212d0daf0..ac5664845aca 100644
+index edaf4720d156..5b95ef13abd6 100644
 --- a/arch/powerpc/kvm/book3s.c
 +++ b/arch/powerpc/kvm/book3s.c
-@@ -902,6 +902,7 @@ int kvmppc_core_init_vm(struct kvm *kvm)
+@@ -841,6 +841,7 @@ int kvmppc_core_init_vm(struct kvm *kvm)
  #ifdef CONFIG_PPC64
  	INIT_LIST_HEAD_RCU(&kvm->arch.spapr_tce_tables);
  	INIT_LIST_HEAD(&kvm->arch.rtas_tokens);
@@ -49,7 +50,7 @@ index 61a212d0daf0..ac5664845aca 100644
  
  	return kvm->arch.kvm_ops->init_vm(kvm);
 diff --git a/arch/powerpc/kvm/book3s_rtas.c b/arch/powerpc/kvm/book3s_rtas.c
-index 4e178c4c1ea5..b7ae3dfbf00e 100644
+index 2d3b2b1cc272..8f2355138f80 100644
 --- a/arch/powerpc/kvm/book3s_rtas.c
 +++ b/arch/powerpc/kvm/book3s_rtas.c
 @@ -146,7 +146,7 @@ static int rtas_token_undefine(struct kvm *kvm, char *name)

@@ -1,4 +1,4 @@
-From bbfb7da5337677ad594e2876b14d715ff2d53de3 Mon Sep 17 00:00:00 2001
+From aec7c12e99f767f0583d489d3862b25536afedb4 Mon Sep 17 00:00:00 2001
 From: Ming Lei <ming.lei@redhat.com>
 Date: Tue, 30 Apr 2019 09:52:24 +0800
 Subject: [PATCH] blk-mq: move cancel of requeue_work into blk_mq_release
@@ -28,6 +28,7 @@ Reviewed-by: Christoph Hellwig <hch@lst.de>
 Tested-by: James Smart <james.smart@broadcom.com>
 Signed-off-by: Ming Lei <ming.lei@redhat.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/block/blk-core.c b/block/blk-core.c
 index 7d4bf916546c..fc41adedf2eb 100644

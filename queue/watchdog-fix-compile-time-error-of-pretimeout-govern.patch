@@ -1,4 +1,4 @@
-From a223770bfa7b6647f3a70983257bd89f9cafce46 Mon Sep 17 00:00:00 2001
+From 4a6149082172ae7ef7bb98905c1568e27ee2b57b Mon Sep 17 00:00:00 2001
 From: Vladimir Zapolskiy <vz@mleia.com>
 Date: Tue, 12 Mar 2019 01:54:25 +0200
 Subject: [PATCH] watchdog: fix compile time error of pretimeout governors
@@ -28,12 +28,13 @@ Signed-off-by: Vladimir Zapolskiy <vz@mleia.com>
 Reviewed-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Wim Van Sebroeck <wim@linux-watchdog.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
-index 242eea859637..fa325b49672e 100644
+index 9af07fd92763..4f909d4c2a0a 100644
 --- a/drivers/watchdog/Kconfig
 +++ b/drivers/watchdog/Kconfig
-@@ -2028,6 +2028,7 @@ comment "Watchdog Pretimeout Governors"
+@@ -1957,6 +1957,7 @@ comment "Watchdog Pretimeout Governors"
  
  config WATCHDOG_PRETIMEOUT_GOV
  	bool "Enable watchdog pretimeout governors"

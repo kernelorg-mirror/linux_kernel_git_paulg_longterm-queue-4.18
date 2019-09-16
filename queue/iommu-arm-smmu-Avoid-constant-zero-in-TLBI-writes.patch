@@ -1,4 +1,4 @@
-From 33727e79612af3c99594a132be6c62dbd7fe57b9 Mon Sep 17 00:00:00 2001
+From 5151522ef467632a6a8fd60e95a0e36dac288796 Mon Sep 17 00:00:00 2001
 From: Robin Murphy <robin.murphy@arm.com>
 Date: Mon, 3 Jun 2019 14:15:37 +0200
 Subject: [PATCH] iommu/arm-smmu: Avoid constant zero in TLBI writes
@@ -29,6 +29,7 @@ Signed-off-by: Marc Gonzalez <marc.w.gonzalez@free.fr>
 Acked-by: Will Deacon <will.deacon@arm.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/arm-smmu.c b/drivers/iommu/arm-smmu.c
 index 57f410b66a9b..96ced0826dbd 100644

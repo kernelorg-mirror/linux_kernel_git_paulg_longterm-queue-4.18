@@ -1,4 +1,4 @@
-From 2eabc5ec8ab4d4748a82050dfcb994119b983750 Mon Sep 17 00:00:00 2001
+From 2b2702ec7d844d8796c6b9718ac8eb1e47393d9a Mon Sep 17 00:00:00 2001
 From: Takashi Iwai <tiwai@suse.de>
 Date: Tue, 9 Apr 2019 18:04:17 +0200
 Subject: [PATCH] ALSA: seq: Fix race of get-subscription call vs port-delete
@@ -16,12 +16,13 @@ performs in the rwsem to protect against the deletion.
 
 Reported-by: syzbot+9437020c82413d00222d@syzkaller.appspotmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/sound/core/seq/seq_clientmgr.c b/sound/core/seq/seq_clientmgr.c
-index 976404691261..f256704dc401 100644
+index 5e2c54562e39..14d532d7e06d 100644
 --- a/sound/core/seq/seq_clientmgr.c
 +++ b/sound/core/seq/seq_clientmgr.c
-@@ -1897,20 +1897,14 @@ static int snd_seq_ioctl_get_subscription(struct snd_seq_client *client,
+@@ -1907,20 +1907,14 @@ static int snd_seq_ioctl_get_subscription(struct snd_seq_client *client,
  	int result;
  	struct snd_seq_client *sender = NULL;
  	struct snd_seq_client_port *sport = NULL;
@@ -45,10 +46,10 @@ index 976404691261..f256704dc401 100644
        	if (sport)
  		snd_seq_port_unlock(sport);
 diff --git a/sound/core/seq/seq_ports.c b/sound/core/seq/seq_ports.c
-index 1e2239240f21..d964d728681e 100644
+index da31aa8e216e..16289aefb443 100644
 --- a/sound/core/seq/seq_ports.c
 +++ b/sound/core/seq/seq_ports.c
-@@ -632,20 +632,23 @@ int snd_seq_port_disconnect(struct snd_seq_client *connector,
+@@ -635,20 +635,23 @@ int snd_seq_port_disconnect(struct snd_seq_client *connector,
  
  
  /* get matched subscriber */

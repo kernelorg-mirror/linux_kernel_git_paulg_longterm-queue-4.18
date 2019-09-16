@@ -1,4 +1,4 @@
-From 1b038c6e05ff70a1e66e3e571c2e6106bdb75f53 Mon Sep 17 00:00:00 2001
+From 9f63cbfe77d6991538cec2df5a0858868c646c36 Mon Sep 17 00:00:00 2001
 From: Yabin Cui <yabinc@google.com>
 Date: Fri, 17 May 2019 13:52:31 +0200
 Subject: [PATCH] perf/ring_buffer: Fix exposing a temporarily decreased
@@ -42,12 +42,13 @@ Cc: mark.rutland@arm.com
 Fixes: ef60777c9abd ("perf: Optimize the perf_output() path by removing IRQ-disables")
 Link: http://lkml.kernel.org/r/20190517115418.224478157@infradead.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
-index 674b35383491..009467a60578 100644
+index 99c7f199f2d4..31edf1f39cca 100644
 --- a/kernel/events/ring_buffer.c
 +++ b/kernel/events/ring_buffer.c
-@@ -51,11 +51,18 @@ again:
+@@ -52,11 +52,18 @@ static void perf_output_put_handle(struct perf_output_handle *handle)
  	head = local_read(&rb->head);
  
  	/*
@@ -68,7 +69,7 @@ index 674b35383491..009467a60578 100644
  
  	/*
  	 * Since the mmap() consumer (userspace) can run on a different CPU:
-@@ -87,9 +94,18 @@ again:
+@@ -88,9 +95,18 @@ static void perf_output_put_handle(struct perf_output_handle *handle)
  	rb->user_page->data_head = head;
  
  	/*

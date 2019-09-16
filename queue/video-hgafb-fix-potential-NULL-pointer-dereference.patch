@@ -1,4 +1,4 @@
-From ec7f6aad57ad29e4e66cc2e18e1e1599ddb02542 Mon Sep 17 00:00:00 2001
+From b7bdfb3b4f469ba3ec59314a57e21271120ce2c9 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Mon, 1 Apr 2019 17:46:58 +0200
 Subject: [PATCH] video: hgafb: fix potential NULL pointer dereference
@@ -13,6 +13,7 @@ Cc: Aditya Pakki <pakki001@umn.edu>
 Cc: Ferenc Bakonyi <fero@drama.obuda.kando.hu>
 [b.zolnierkie: minor patch summary fixup]
 Signed-off-by: Bartlomiej Zolnierkiewicz <b.zolnierkie@samsung.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/video/fbdev/hgafb.c b/drivers/video/fbdev/hgafb.c
 index 463028543173..59e1cae57948 100644

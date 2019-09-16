@@ -1,4 +1,4 @@
-From 315ca92dd863fecbffc0bb52ae0ac11e0398726a Mon Sep 17 00:00:00 2001
+From a35caad352a9c961d7cb52f93840887b6412cc9b Mon Sep 17 00:00:00 2001
 From: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
 Date: Tue, 28 May 2019 13:10:46 +0900
 Subject: [PATCH] net: sh_eth: fix mdio access in sh_eth_close() for R-Car Gen2
@@ -26,12 +26,13 @@ off).
 
 Signed-off-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/renesas/sh_eth.c b/drivers/net/ethernet/renesas/sh_eth.c
-index 6354f19a31eb..7ba35a0bdb29 100644
+index 6520379b390e..57870009902b 100644
 --- a/drivers/net/ethernet/renesas/sh_eth.c
 +++ b/drivers/net/ethernet/renesas/sh_eth.c
-@@ -1594,6 +1594,10 @@ static void sh_eth_dev_exit(struct net_device *ndev)
+@@ -1600,6 +1600,10 @@ static void sh_eth_dev_exit(struct net_device *ndev)
  	sh_eth_get_stats(ndev);
  	mdp->cd->soft_reset(ndev);
  

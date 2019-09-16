@@ -1,4 +1,4 @@
-From 63f55fcea50c25ae5ad45af92d08dae3b84534c2 Mon Sep 17 00:00:00 2001
+From 17c315f2d13e30b7b39cd244f170b4bc7db1158a Mon Sep 17 00:00:00 2001
 From: Jiada Wang <jiada_wang@mentor.com>
 Date: Wed, 24 Apr 2019 14:11:45 +0900
 Subject: [PATCH] thermal: rcar_gen3_thermal: disable interrupt in .remove
@@ -16,12 +16,13 @@ Signed-off-by: Jiada Wang <jiada_wang@mentor.com>
 Reviewed-by: Simon Horman <horms+renesas@verge.net.au>
 Reviewed-by: Daniel Lezcano <daniel.lezcano@linaro.org>
 Signed-off-by: Eduardo Valentin <edubezval@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/thermal/rcar_gen3_thermal.c b/drivers/thermal/rcar_gen3_thermal.c
-index cf5ae8f6e8ed..e6727bd09f86 100644
+index 766521eb7071..8f6f0f3bb2b0 100644
 --- a/drivers/thermal/rcar_gen3_thermal.c
 +++ b/drivers/thermal/rcar_gen3_thermal.c
-@@ -307,6 +307,9 @@ MODULE_DEVICE_TABLE(of, rcar_gen3_thermal_dt_ids);
+@@ -337,6 +337,9 @@ MODULE_DEVICE_TABLE(of, rcar_gen3_thermal_dt_ids);
  static int rcar_gen3_thermal_remove(struct platform_device *pdev)
  {
  	struct device *dev = &pdev->dev;

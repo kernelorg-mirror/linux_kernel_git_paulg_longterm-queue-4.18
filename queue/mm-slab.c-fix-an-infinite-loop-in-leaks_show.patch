@@ -1,4 +1,4 @@
-From 745e10146c31b1c6ed3326286704ae251b17f663 Mon Sep 17 00:00:00 2001
+From ee4f801e2ab65e4ad8d02fa79ae5ba66a91ad510 Mon Sep 17 00:00:00 2001
 From: Qian Cai <cai@lca.pw>
 Date: Mon, 13 May 2019 17:16:31 -0700
 Subject: [PATCH] mm/slab.c: fix an infinite loop in leaks_show()
@@ -57,12 +57,13 @@ Cc: David Rientjes <rientjes@google.com>
 Cc: Joonsoo Kim <iamjoonsoo.kim@lge.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/slab.c b/mm/slab.c
-index da4068a95307..2915d912e89a 100644
+index 018d32496e8d..46f21e73db2f 100644
 --- a/mm/slab.c
 +++ b/mm/slab.c
-@@ -4291,8 +4291,12 @@ static int leaks_show(struct seq_file *m, void *p)
+@@ -4326,8 +4326,12 @@ static int leaks_show(struct seq_file *m, void *p)
  	 * whole processing.
  	 */
  	do {

@@ -1,4 +1,4 @@
-From 3510955b327176fd4cbab5baa75b449f077722a2 Mon Sep 17 00:00:00 2001
+From e957c8b9641936c6ad2b1c23fe61bc2414553233 Mon Sep 17 00:00:00 2001
 From: Shakeel Butt <shakeelb@google.com>
 Date: Thu, 13 Jun 2019 15:55:49 -0700
 Subject: [PATCH] mm/list_lru.c: fix memory leak in __memcg_init_list_lru_node
@@ -50,12 +50,13 @@ Reviewed-by: Kirill Tkhai <ktkhai@virtuozzo.com>
 Cc: <stable@vger.kernel.org>	[4.0+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/list_lru.c b/mm/list_lru.c
-index e4709fdaa8e6..927d85be32f6 100644
+index cbb603e7cc4c..b2a2d3c9b33c 100644
 --- a/mm/list_lru.c
 +++ b/mm/list_lru.c
-@@ -354,7 +354,7 @@ static int __memcg_init_list_lru_node(struct list_lru_memcg *memcg_lrus,
+@@ -315,7 +315,7 @@ static int __memcg_init_list_lru_node(struct list_lru_memcg *memcg_lrus,
  	}
  	return 0;
  fail:

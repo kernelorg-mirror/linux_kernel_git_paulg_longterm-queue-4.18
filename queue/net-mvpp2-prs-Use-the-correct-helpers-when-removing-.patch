@@ -1,4 +1,4 @@
-From 6b7a3430c163455cf8a514d636bda52b04654972 Mon Sep 17 00:00:00 2001
+From f3c774d5fa97c6088b8ab53f5bbe543a3e01cfd0 Mon Sep 17 00:00:00 2001
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Date: Tue, 11 Jun 2019 11:51:43 +0200
 Subject: [PATCH] net: mvpp2: prs: Use the correct helpers when removing all
@@ -16,12 +16,13 @@ Fixes: 56beda3db602 ("net: mvpp2: Add hardware offloading for VLAN filtering")
 Suggested-by: Yuri Chipchev <yuric@marvell.com>
 Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/marvell/mvpp2/mvpp2_prs.c b/drivers/net/ethernet/marvell/mvpp2/mvpp2_prs.c
-index e0da4db3bf56..ae2240074d8e 100644
+index 4819f9883677..4a642ad1cfa2 100644
 --- a/drivers/net/ethernet/marvell/mvpp2/mvpp2_prs.c
 +++ b/drivers/net/ethernet/marvell/mvpp2/mvpp2_prs.c
-@@ -2025,8 +2025,10 @@ void mvpp2_prs_vid_remove_all(struct mvpp2_port *port)
+@@ -2047,8 +2047,10 @@ void mvpp2_prs_vid_remove_all(struct mvpp2_port *port)
  
  	for (tid = MVPP2_PRS_VID_PORT_FIRST(port->id);
  	     tid <= MVPP2_PRS_VID_PORT_LAST(port->id); tid++) {

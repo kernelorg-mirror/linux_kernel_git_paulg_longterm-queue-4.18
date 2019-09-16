@@ -1,4 +1,4 @@
-From 0ade0b6240c4853cf9725924c46c10f4251639d7 Mon Sep 17 00:00:00 2001
+From 887aa5e337cd265b9194ed5c954be7aadb717c29 Mon Sep 17 00:00:00 2001
 From: Cong Wang <xiyou.wangcong@gmail.com>
 Date: Tue, 16 Apr 2019 14:33:51 -0700
 Subject: [PATCH] RAS/CEC: Convert the timer callback to a workqueue
@@ -22,9 +22,10 @@ Cc: Tony Luck <tony.luck@intel.com>
 Cc: linux-edac <linux-edac@vger.kernel.org>
 Cc: <stable@vger.kernel.org>
 Link: https://lkml.kernel.org/r/20190416213351.28999-2-xiyou.wangcong@gmail.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/ras/cec.c b/drivers/ras/cec.c
-index dbfe3e61d2c2..673f8a128397 100644
+index 2d9ec378a8bc..fb0e41e05b72 100644
 --- a/drivers/ras/cec.c
 +++ b/drivers/ras/cec.c
 @@ -2,6 +2,7 @@
@@ -86,7 +87,7 @@ index dbfe3e61d2c2..673f8a128397 100644
  }
  
  /*
-@@ -380,15 +378,15 @@ static int decay_interval_set(void *data, u64 val)
+@@ -374,15 +372,15 @@ static int decay_interval_set(void *data, u64 val)
  {
  	*(u64 *)data = val;
  
@@ -106,7 +107,7 @@ index dbfe3e61d2c2..673f8a128397 100644
  	return 0;
  }
  DEFINE_DEBUGFS_ATTRIBUTE(decay_interval_ops, u64_get, decay_interval_set, "%lld\n");
-@@ -432,7 +430,7 @@ static int array_dump(struct seq_file *m, void *v)
+@@ -426,7 +424,7 @@ static int array_dump(struct seq_file *m, void *v)
  
  	seq_printf(m, "Flags: 0x%x\n", ca->flags);
  
@@ -115,7 +116,7 @@ index dbfe3e61d2c2..673f8a128397 100644
  	seq_printf(m, "Decays: %lld\n", ca->decays_done);
  
  	seq_printf(m, "Action threshold: %d\n", count_threshold);
-@@ -478,7 +476,7 @@ static int __init create_debugfs_nodes(void)
+@@ -472,7 +470,7 @@ static int __init create_debugfs_nodes(void)
  	}
  
  	decay = debugfs_create_file("decay_interval", S_IRUSR | S_IWUSR, d,
@@ -124,7 +125,7 @@ index dbfe3e61d2c2..673f8a128397 100644
  	if (!decay) {
  		pr_warn("Error creating decay_interval debugfs node!\n");
  		goto err;
-@@ -514,8 +512,8 @@ void __init cec_init(void)
+@@ -508,8 +506,8 @@ void __init cec_init(void)
  	if (create_debugfs_nodes())
  		return;
  

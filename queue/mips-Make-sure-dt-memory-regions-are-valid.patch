@@ -1,4 +1,4 @@
-From 93fa5b280761a4dbb14c5330f260380385ab2b49 Mon Sep 17 00:00:00 2001
+From 264927fedb3f51dcade9d0c80766446958ddf7d2 Mon Sep 17 00:00:00 2001
 From: Serge Semin <fancer.lancer@gmail.com>
 Date: Fri, 3 May 2019 20:50:40 +0300
 Subject: [PATCH] mips: Make sure dt memory regions are valid
@@ -34,9 +34,10 @@ Cc: Juergen Gross <jgross@suse.com>
 Cc: Serge Semin <Sergey.Semin@t-platforms.ru>
 Cc: linux-mips@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/mips/kernel/prom.c b/arch/mips/kernel/prom.c
-index 437a174e3ef9..28bf01961bb2 100644
+index 89950b7bf536..bdaf3536241a 100644
 --- a/arch/mips/kernel/prom.c
 +++ b/arch/mips/kernel/prom.c
 @@ -41,7 +41,19 @@ char *mips_get_machine_name(void)

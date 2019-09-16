@@ -1,4 +1,4 @@
-From 9a51c6b1f9e0239a9435db036b212498a2a3b75c Mon Sep 17 00:00:00 2001
+From 028f0336da2615ddc2044398a2a22a97cfc55c57 Mon Sep 17 00:00:00 2001
 From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 Date: Thu, 16 May 2019 12:42:20 +0200
 Subject: [PATCH] ACPI/PCI: PM: Add missing wakeup.flags.valid checks
@@ -18,12 +18,13 @@ Add the missing wakeup.flags.valid checks to these functions.
 
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Reviewed-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/acpi/device_pm.c b/drivers/acpi/device_pm.c
-index b859d75eaf9f..1f9058b86908 100644
+index a7c2673ffd36..1806260938e8 100644
 --- a/drivers/acpi/device_pm.c
 +++ b/drivers/acpi/device_pm.c
-@@ -952,8 +952,8 @@ static bool acpi_dev_needs_resume(struct device *dev, struct acpi_device *adev)
+@@ -948,8 +948,8 @@ static bool acpi_dev_needs_resume(struct device *dev, struct acpi_device *adev)
  	u32 sys_target = acpi_target_system_state();
  	int ret, state;
  
@@ -35,10 +36,10 @@ index b859d75eaf9f..1f9058b86908 100644
  
  	if (sys_target == ACPI_STATE_S0)
 diff --git a/drivers/pci/pci-acpi.c b/drivers/pci/pci-acpi.c
-index c5e1a097d7e3..1897847ceb0c 100644
+index d2b04ab37308..aac98dca0419 100644
 --- a/drivers/pci/pci-acpi.c
 +++ b/drivers/pci/pci-acpi.c
-@@ -733,7 +733,8 @@ static bool acpi_pci_need_resume(struct pci_dev *dev)
+@@ -642,7 +642,8 @@ static bool acpi_pci_need_resume(struct pci_dev *dev)
  	if (!adev || !acpi_device_power_manageable(adev))
  		return false;
  

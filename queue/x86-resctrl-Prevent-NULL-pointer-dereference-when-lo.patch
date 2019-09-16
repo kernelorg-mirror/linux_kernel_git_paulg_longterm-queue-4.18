@@ -1,4 +1,4 @@
-From 7a9601ac82e59966d54cfe60df659e4b80e18a2e Mon Sep 17 00:00:00 2001
+From 99e36d7219ccec44b24cde787cc2648154e5f18c Mon Sep 17 00:00:00 2001
 From: Prarit Bhargava <prarit@redhat.com>
 Date: Mon, 10 Jun 2019 13:15:44 -0400
 Subject: [PATCH] x86/resctrl: Prevent NULL pointer dereference when local MBM
@@ -29,6 +29,7 @@ Cc: Borislav Petkov <bp@alien8.de>
 Cc: "H. Peter Anvin" <hpa@zytor.com>
 Cc: stable@vger.kernel.org
 Link: https://lkml.kernel.org/r/20190610171544.13474-1-prarit@redhat.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/intel_rdt_monitor.c b/arch/x86/kernel/cpu/intel_rdt_monitor.c
 index b0f3aed76b75..3d4ec80a6bb9 100644

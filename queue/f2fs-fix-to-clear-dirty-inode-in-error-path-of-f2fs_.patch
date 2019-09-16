@@ -1,4 +1,4 @@
-From 546d22f070d64a7b96f57c93333772085d3a5e6d Mon Sep 17 00:00:00 2001
+From 28621405eff6fad5876bce3cac0b957734320d3e Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Mon, 15 Apr 2019 15:28:33 +0800
 Subject: [PATCH] f2fs: fix to clear dirty inode in error path of f2fs_iget()
@@ -47,12 +47,13 @@ Let's clear dirty inode in error path of f2fs_iget() to avoid panic.
 
 Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/inode.c b/fs/f2fs/inode.c
-index e7f2e8759315..4edd6f2bb491 100644
+index 4a2e75bce36a..b420db25b72f 100644
 --- a/fs/f2fs/inode.c
 +++ b/fs/f2fs/inode.c
-@@ -488,6 +488,7 @@ make_now:
+@@ -388,6 +388,7 @@ struct inode *f2fs_iget(struct super_block *sb, unsigned long ino)
  	return inode;
  
  bad_inode:

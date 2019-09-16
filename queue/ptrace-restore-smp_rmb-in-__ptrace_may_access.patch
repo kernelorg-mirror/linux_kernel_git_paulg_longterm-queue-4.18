@@ -1,4 +1,4 @@
-From f6581f5b55141a95657ef5742cf6a6bfa20a109f Mon Sep 17 00:00:00 2001
+From c70a130169f4075471804e31c67e19c221c43a25 Mon Sep 17 00:00:00 2001
 From: Jann Horn <jannh@google.com>
 Date: Wed, 29 May 2019 13:31:57 +0200
 Subject: [PATCH] ptrace: restore smp_rmb() in __ptrace_may_access()
@@ -15,12 +15,13 @@ Acked-by: Kees Cook <keescook@chromium.org>
 Acked-by: Oleg Nesterov <oleg@redhat.com>
 Signed-off-by: Jann Horn <jannh@google.com>
 Signed-off-by: Eric W. Biederman <ebiederm@xmission.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/cred.c b/kernel/cred.c
-index 45d77284aed0..07e069d00696 100644
+index ecf03657e71c..efd04b2ec84c 100644
 --- a/kernel/cred.c
 +++ b/kernel/cred.c
-@@ -450,6 +450,15 @@ int commit_creds(struct cred *new)
+@@ -448,6 +448,15 @@ int commit_creds(struct cred *new)
  		if (task->mm)
  			set_dumpable(task->mm, suid_dumpable);
  		task->pdeath_signal = 0;
@@ -37,7 +38,7 @@ index 45d77284aed0..07e069d00696 100644
  	}
  
 diff --git a/kernel/ptrace.c b/kernel/ptrace.c
-index 02c6528ead5c..c9b4646ad375 100644
+index ed33066a9736..5d0838c2349e 100644
 --- a/kernel/ptrace.c
 +++ b/kernel/ptrace.c
 @@ -323,6 +323,16 @@ static int __ptrace_may_access(struct task_struct *task, unsigned int mode)

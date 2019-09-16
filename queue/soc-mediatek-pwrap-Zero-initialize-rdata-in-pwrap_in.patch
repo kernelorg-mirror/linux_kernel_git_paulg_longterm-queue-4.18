@@ -1,4 +1,4 @@
-From 89e28da82836530f1ac7a3a32fecc31f22d79b3e Mon Sep 17 00:00:00 2001
+From 1ee2649dd8d402bc5ab5a934ee398ae9b3c772a7 Mon Sep 17 00:00:00 2001
 From: Nathan Chancellor <natechancellor@gmail.com>
 Date: Thu, 7 Mar 2019 15:56:51 -0700
 Subject: [PATCH] soc: mediatek: pwrap: Zero initialize rdata in
@@ -22,12 +22,13 @@ Signed-off-by: Nathan Chancellor <natechancellor@gmail.com>
 Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 Reviewed-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: Matthias Brugger <matthias.bgg@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/soc/mediatek/mtk-pmic-wrap.c b/drivers/soc/mediatek/mtk-pmic-wrap.c
-index 73f0be0567bd..c4449a163991 100644
+index 2afae64061d8..2dad55045519 100644
 --- a/drivers/soc/mediatek/mtk-pmic-wrap.c
 +++ b/drivers/soc/mediatek/mtk-pmic-wrap.c
-@@ -1371,7 +1371,7 @@ static bool pwrap_is_pmic_cipher_ready(struct pmic_wrapper *wrp)
+@@ -1054,7 +1054,7 @@ static bool pwrap_is_pmic_cipher_ready(struct pmic_wrapper *wrp)
  static int pwrap_init_cipher(struct pmic_wrapper *wrp)
  {
  	int ret;

@@ -1,4 +1,4 @@
-From c09581a52765a85f19fc35340127396d5e3379cc Mon Sep 17 00:00:00 2001
+From 08ea0b2020acad5f08ed0746af59f1fcb8571861 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Sat, 20 Apr 2019 12:05:54 +0800
 Subject: [PATCH] scsi: qedi: remove memset/memcpy to nfunc and use func
@@ -61,6 +61,7 @@ Fixes: ace7f46ba5fd ("scsi: qedi: Add QLogic FastLinQ offload iSCSI driver frame
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Reviewed-by: Dan Carpenter <dan.carpenter@oracle.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qedi/qedi_dbg.c b/drivers/scsi/qedi/qedi_dbg.c
 index 8fd28b056f73..3383314a3882 100644

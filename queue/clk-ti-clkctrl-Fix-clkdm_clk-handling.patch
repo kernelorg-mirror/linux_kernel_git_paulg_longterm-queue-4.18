@@ -1,4 +1,4 @@
-From 1cc54078d104f5b4d7e9f8d55362efa5a8daffdb Mon Sep 17 00:00:00 2001
+From 9f8bfdcde8d9116210d97454c56513dd8400bcc5 Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Mon, 6 May 2019 14:08:54 -0700
 Subject: [PATCH] clk: ti: clkctrl: Fix clkdm_clk handling
@@ -13,9 +13,10 @@ probed with the legacy "ti,hwmods" devicetree property.
 Fixes: 88a172526c32 ("clk: ti: add support for clkctrl clocks")
 Signed-off-by: Tony Lindgren <tony@atomide.com>
 Signed-off-by: Stephen Boyd <sboyd@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/clk/ti/clkctrl.c b/drivers/clk/ti/clkctrl.c
-index 96d65a1cf7be..8e834317c97d 100644
+index 421b05392220..ca3218337fd7 100644
 --- a/drivers/clk/ti/clkctrl.c
 +++ b/drivers/clk/ti/clkctrl.c
 @@ -137,9 +137,6 @@ static int _omap4_clkctrl_clk_enable(struct clk_hw *hw)

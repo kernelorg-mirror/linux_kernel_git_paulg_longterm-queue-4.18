@@ -1,4 +1,4 @@
-From d4d5d8e83c9616aeef28a2869cea49cc3fb35526 Mon Sep 17 00:00:00 2001
+From dc6b8beab4da259bbad3d21acab49ed416791ccf Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@google.com>
 Date: Sat, 15 Jun 2019 16:40:52 -0700
 Subject: [PATCH] ax25: fix inconsistent lock state in ax25_destroy_timer
@@ -94,12 +94,13 @@ R13: 00000000f5e616f3 R14: 0000000000000000 R15: 00007ffcaf0cf798
 Signed-off-by: Eric Dumazet <edumazet@google.com>
 Reported-by: syzbot <syzkaller@googlegroups.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/ax25/ax25_route.c b/net/ax25/ax25_route.c
-index 09fdd0aac4b9..b40e0bce67ea 100644
+index 66f74c85cf6b..66d54fc11831 100644
 --- a/net/ax25/ax25_route.c
 +++ b/net/ax25/ax25_route.c
-@@ -426,9 +426,11 @@ int ax25_rt_autobind(ax25_cb *ax25, ax25_address *addr)
+@@ -429,9 +429,11 @@ int ax25_rt_autobind(ax25_cb *ax25, ax25_address *addr)
  	}
  
  	if (ax25->sk != NULL) {

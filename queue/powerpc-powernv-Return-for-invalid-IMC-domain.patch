@@ -1,4 +1,4 @@
-From b59bd3527fe3c1939340df558d7f9d568fc9f882 Mon Sep 17 00:00:00 2001
+From 50c3d2b86d8b7a25c6ea36fe39b1625aa2a07996 Mon Sep 17 00:00:00 2001
 From: Anju T Sudhakar <anju@linux.vnet.ibm.com>
 Date: Mon, 20 May 2019 14:27:53 +0530
 Subject: [PATCH] powerpc/powernv: Return for invalid IMC domain
@@ -25,9 +25,10 @@ Signed-off-by: Anju T Sudhakar <anju@linux.vnet.ibm.com>
 Reviewed-by: Madhavan Srinivasan <maddy@linux.vnet.ibm.com>
 [mpe: Reword change log a bit]
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/platforms/powernv/opal-imc.c b/arch/powerpc/platforms/powernv/opal-imc.c
-index 3e497b91d210..52e9e159bb70 100644
+index 3d27f02695e4..828f6656f8f7 100644
 --- a/arch/powerpc/platforms/powernv/opal-imc.c
 +++ b/arch/powerpc/platforms/powernv/opal-imc.c
 @@ -161,6 +161,10 @@ static int imc_pmu_create(struct device_node *parent, int pmu_index, int domain)

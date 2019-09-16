@@ -1,4 +1,4 @@
-From dad06532292d77f37fbe831a02948a593500f682 Mon Sep 17 00:00:00 2001
+From f4de855afb6d28288521a652e61cea62ba7207cd Mon Sep 17 00:00:00 2001
 From: Binbin Wu <binbin.wu@intel.com>
 Date: Mon, 8 Apr 2019 16:09:10 +0800
 Subject: [PATCH] mfd: intel-lpss: Set the device in reset state when init
@@ -46,6 +46,7 @@ Signed-off-by: Binbin Wu <binbin.wu@intel.com>
 Acked-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mfd/intel-lpss.c b/drivers/mfd/intel-lpss.c
 index 50bffc3382d7..ff3fba16e735 100644

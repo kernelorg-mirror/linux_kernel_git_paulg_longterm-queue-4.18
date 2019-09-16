@@ -1,4 +1,4 @@
-From 12e750bc62044de096ab9a95201213fd912b9994 Mon Sep 17 00:00:00 2001
+From 2ad8db309c41360f317452874e752e2440e69241 Mon Sep 17 00:00:00 2001
 From: YueHaibing <yuehaibing@huawei.com>
 Date: Mon, 27 May 2019 22:22:09 +0800
 Subject: [PATCH] scsi: scsi_dh_alua: Fix possible null-ptr-deref
@@ -34,12 +34,13 @@ Fixes: 03197b61c5ec ("scsi_dh_alua: Use workqueue for RTPG")
 Signed-off-by: YueHaibing <yuehaibing@huawei.com>
 Reviewed-by: Bart Van Assche <bvanassche@acm.org>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/device_handler/scsi_dh_alua.c b/drivers/scsi/device_handler/scsi_dh_alua.c
-index d7ac498ba35a..2a9dcb8973b7 100644
+index 12dc7100bb4c..d1154baa9436 100644
 --- a/drivers/scsi/device_handler/scsi_dh_alua.c
 +++ b/drivers/scsi/device_handler/scsi_dh_alua.c
-@@ -1174,10 +1174,8 @@ static int __init alua_init(void)
+@@ -1173,10 +1173,8 @@ static int __init alua_init(void)
  	int r;
  
  	kaluad_wq = alloc_workqueue("kaluad", WQ_MEM_RECLAIM, 0);

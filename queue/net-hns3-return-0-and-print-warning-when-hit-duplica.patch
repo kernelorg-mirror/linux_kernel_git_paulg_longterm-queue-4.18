@@ -1,4 +1,4 @@
-From b7c6beff7bdecd5fbb0a5337d349755516f989d5 Mon Sep 17 00:00:00 2001
+From 9c1379ff5511cdcc1ebe0eebebf188452a4b0d61 Mon Sep 17 00:00:00 2001
 From: Peng Li <lipeng321@huawei.com>
 Date: Thu, 4 Apr 2019 16:17:51 +0800
 Subject: [PATCH] net: hns3: return 0 and print warning when hit duplicate MAC
@@ -16,6 +16,7 @@ configure HW.
 Signed-off-by: Peng Li <lipeng321@huawei.com>
 Signed-off-by: Huazhong Tan <tanhuazhong@huawei.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
 index 69ed8de41482..3bc8d1389592 100644

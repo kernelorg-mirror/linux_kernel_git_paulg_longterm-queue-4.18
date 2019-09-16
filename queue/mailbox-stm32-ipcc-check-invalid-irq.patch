@@ -1,4 +1,4 @@
-From 68a1c8485cf83734d4da9d81cd3b5d2ae7c0339b Mon Sep 17 00:00:00 2001
+From 3b0c9e2031dbc6c3ee9e7228fa05b0ad15e0ef6e Mon Sep 17 00:00:00 2001
 From: Fabien Dessenne <fabien.dessenne@st.com>
 Date: Wed, 24 Apr 2019 17:51:05 +0200
 Subject: [PATCH] mailbox: stm32-ipcc: check invalid irq
@@ -13,9 +13,10 @@ Also, do not output an error log in case of defer probe error.
 
 Signed-off-by: Fabien Dessenne <fabien.dessenne@st.com>
 Signed-off-by: Jassi Brar <jaswinder.singh@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mailbox/stm32-ipcc.c b/drivers/mailbox/stm32-ipcc.c
-index 210fe504f5ae..f91dfb1327c7 100644
+index 533b0da5235d..ca1f993c0de3 100644
 --- a/drivers/mailbox/stm32-ipcc.c
 +++ b/drivers/mailbox/stm32-ipcc.c
 @@ -8,9 +8,9 @@

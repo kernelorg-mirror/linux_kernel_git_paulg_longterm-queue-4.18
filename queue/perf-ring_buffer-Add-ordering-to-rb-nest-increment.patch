@@ -1,4 +1,4 @@
-From 3f9fbe9bd86c534eba2faf5d840fd44c6049f50e Mon Sep 17 00:00:00 2001
+From 817860d34d1f132b0d90430389b2ec1a93bd555e Mon Sep 17 00:00:00 2001
 From: Peter Zijlstra <peterz@infradead.org>
 Date: Fri, 17 May 2019 13:52:32 +0200
 Subject: [PATCH] perf/ring_buffer: Add ordering to rb->nest increment
@@ -30,12 +30,13 @@ Cc: namhyung@kernel.org
 Fixes: ef60777c9abd ("perf: Optimize the perf_output() path by removing IRQ-disables")
 Link: http://lkml.kernel.org/r/20190517115418.309516009@infradead.org
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
-index 009467a60578..4b5f8d932400 100644
+index 31edf1f39cca..d32b9375ec0e 100644
 --- a/kernel/events/ring_buffer.c
 +++ b/kernel/events/ring_buffer.c
-@@ -48,6 +48,15 @@ static void perf_output_put_handle(struct perf_output_handle *handle)
+@@ -49,6 +49,15 @@ static void perf_output_put_handle(struct perf_output_handle *handle)
  	unsigned long head;
  
  again:

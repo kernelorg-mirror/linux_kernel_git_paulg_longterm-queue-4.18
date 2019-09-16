@@ -1,4 +1,4 @@
-From bd8309de0d60838eef6fb575b0c4c7e95841cf73 Mon Sep 17 00:00:00 2001
+From 9794692e33102e5e52430c9621d5ed9c0305b054 Mon Sep 17 00:00:00 2001
 From: Hou Tao <houtao1@huawei.com>
 Date: Tue, 14 May 2019 15:44:32 -0700
 Subject: [PATCH] fs/fat/file.c: issue flush after the writeback of FAT
@@ -19,12 +19,13 @@ Cc: Al Viro <viro@zeniv.linux.org.uk>
 Cc: Jan Kara <jack@suse.cz>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/fat/file.c b/fs/fat/file.c
-index b3bed32946b1..0e3ed79fcc3f 100644
+index 4724cc9ad650..62581de09bf1 100644
 --- a/fs/fat/file.c
 +++ b/fs/fat/file.c
-@@ -193,12 +193,17 @@ static int fat_file_release(struct inode *inode, struct file *filp)
+@@ -160,12 +160,17 @@ static int fat_file_release(struct inode *inode, struct file *filp)
  int fat_file_fsync(struct file *filp, loff_t start, loff_t end, int datasync)
  {
  	struct inode *inode = filp->f_mapping->host;

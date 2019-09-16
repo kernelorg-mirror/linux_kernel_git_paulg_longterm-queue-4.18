@@ -1,4 +1,4 @@
-From bbdc00a7de24cc90315b1775fb74841373fe12f7 Mon Sep 17 00:00:00 2001
+From 9889e5c8238c27e35e83fe158c28c6b474e523e7 Mon Sep 17 00:00:00 2001
 From: Douglas Anderson <dianders@chromium.org>
 Date: Tue, 9 Apr 2019 13:49:05 -0700
 Subject: [PATCH] soc: rockchip: Set the proper PWM for rk3288
@@ -29,6 +29,7 @@ series [1] in downstream kernels.
 
 Signed-off-by: Douglas Anderson <dianders@chromium.org>
 Signed-off-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/soc/rockchip/grf.c b/drivers/soc/rockchip/grf.c
 index 96882ffde67e..3b81e1d75a97 100644

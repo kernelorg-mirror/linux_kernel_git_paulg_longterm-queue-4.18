@@ -1,4 +1,4 @@
-From 5cf02612b33f104fe1015b2dfaf1758ad3675588 Mon Sep 17 00:00:00 2001
+From 8e7622e83ebda74ab68c0adde78d0d07144032e1 Mon Sep 17 00:00:00 2001
 From: Xin Long <lucien.xin@gmail.com>
 Date: Sun, 16 Jun 2019 17:24:07 +0800
 Subject: [PATCH] tipc: purge deferredq list for each grp member in
@@ -20,12 +20,13 @@ Reported-by: syzbot+78fbe679c8ca8d264a8d@syzkaller.appspotmail.com
 Signed-off-by: Xin Long <lucien.xin@gmail.com>
 Acked-by: Ying Xue <ying.xue@windriver.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/tipc/group.c b/net/tipc/group.c
-index 992be6113676..5f98d38bcf08 100644
+index d7a7befeddd4..bd1de6123749 100644
 --- a/net/tipc/group.c
 +++ b/net/tipc/group.c
-@@ -218,6 +218,7 @@ void tipc_group_delete(struct net *net, struct tipc_group *grp)
+@@ -223,6 +223,7 @@ void tipc_group_delete(struct net *net, struct tipc_group *grp)
  
  	rbtree_postorder_for_each_entry_safe(m, tmp, tree, tree_node) {
  		tipc_group_proto_xmit(grp, m, GRP_LEAVE_MSG, &xmitq);

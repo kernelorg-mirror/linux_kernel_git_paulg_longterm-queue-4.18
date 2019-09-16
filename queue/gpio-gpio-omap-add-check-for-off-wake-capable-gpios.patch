@@ -1,4 +1,4 @@
-From da38ef3ed10a09248e13ae16530c2c6d448dc47d Mon Sep 17 00:00:00 2001
+From 913fb3fcb531e5d70cc519340d03ea966b04978c Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Mon, 25 Mar 2019 15:43:18 -0700
 Subject: [PATCH] gpio: gpio-omap: add check for off wake capable gpios
@@ -22,12 +22,13 @@ Cc: Tero Kristo <t-kristo@ti.com>
 Reported-by: Grygorii Strashko <grygorii.strashko@ti.com>
 Signed-off-by: Tony Lindgren <tony@atomide.com>
 Signed-off-by: Bartosz Golaszewski <bgolaszewski@baylibre.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-omap.c b/drivers/gpio/gpio-omap.c
-index a28196453029..4d1bf884fcbc 100644
+index 9fcdb9fe5e87..1e959acb1661 100644
 --- a/drivers/gpio/gpio-omap.c
 +++ b/drivers/gpio/gpio-omap.c
-@@ -352,6 +352,22 @@ static void omap_clear_gpio_debounce(struct gpio_bank *bank, unsigned offset)
+@@ -296,6 +296,22 @@ static void omap_clear_gpio_debounce(struct gpio_bank *bank, unsigned offset)
  	}
  }
  
@@ -50,7 +51,7 @@ index a28196453029..4d1bf884fcbc 100644
  static inline void omap_set_gpio_trigger(struct gpio_bank *bank, int gpio,
  						unsigned trigger)
  {
-@@ -383,13 +399,7 @@ static inline void omap_set_gpio_trigger(struct gpio_bank *bank, int gpio,
+@@ -327,13 +343,7 @@ static inline void omap_set_gpio_trigger(struct gpio_bank *bank, int gpio,
  	}
  
  	/* This part needs to be executed always for OMAP{34xx, 44xx} */
@@ -65,7 +66,7 @@ index a28196453029..4d1bf884fcbc 100644
  		/*
  		 * Log the edge gpio and manually trigger the IRQ
  		 * after resume if the input level changes
-@@ -402,7 +412,6 @@ static inline void omap_set_gpio_trigger(struct gpio_bank *bank, int gpio,
+@@ -346,7 +356,6 @@ static inline void omap_set_gpio_trigger(struct gpio_bank *bank, int gpio,
  			bank->enabled_non_wakeup_gpios &= ~gpio_bit;
  	}
  

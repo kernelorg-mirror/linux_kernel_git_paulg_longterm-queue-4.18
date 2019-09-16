@@ -1,4 +1,4 @@
-From 5417a7e482962952e622eabd60cd3600dd65dedf Mon Sep 17 00:00:00 2001
+From ebc9099e73f3835140f86e40830f314c60ed0574 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?J=C3=B6rgen=20Storvist?= <jorgen.storvist@gmail.com>
 Date: Mon, 13 May 2019 18:37:52 +0200
 Subject: [PATCH] USB: serial: option: add support for Simcom SIM7500/SIM7600
@@ -31,9 +31,10 @@ I:  If#=0x7 Alt= 0 #EPs= 2 Cls=ff(vend.) Sub=42 Prot=01 Driver=(none)
 Signed-off-by: Jörgen Storvist <jorgen.storvist@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/option.c b/drivers/usb/serial/option.c
-index 83869065b802..100a5c0ec3e7 100644
+index d8c474b386a8..3f01c0b4e79f 100644
 --- a/drivers/usb/serial/option.c
 +++ b/drivers/usb/serial/option.c
 @@ -1772,6 +1772,8 @@ static const struct usb_device_id option_ids[] = {

@@ -1,4 +1,4 @@
-From 59ea6d06cfa9247b586a695c21f94afa7183af74 Mon Sep 17 00:00:00 2001
+From ab6b57d15b1d378d63878ab758ae5a5e3cab5923 Mon Sep 17 00:00:00 2001
 From: Andrea Arcangeli <aarcange@redhat.com>
 Date: Thu, 13 Jun 2019 15:56:11 -0700
 Subject: [PATCH] coredump: fix race condition between collapse_huge_page() and
@@ -62,9 +62,10 @@ Cc: Jason Gunthorpe <jgg@mellanox.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
-index a3fda9f024c3..4a7944078cc3 100644
+index 32c40b2d09d9..1a83cc6ea4af 100644
 --- a/include/linux/sched/mm.h
 +++ b/include/linux/sched/mm.h
 @@ -54,6 +54,10 @@ static inline void mmdrop(struct mm_struct *mm)
@@ -79,7 +80,7 @@ index a3fda9f024c3..4a7944078cc3 100644
   * that can modify the "mm" (notably the vm_start/end) under mmap_sem
   * for reading and outside the context of the process, so it is also
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index a335f7c1fac4..0f7419938008 100644
+index ca9d0f06da8c..0d9dd279ac0e 100644
 --- a/mm/khugepaged.c
 +++ b/mm/khugepaged.c
 @@ -1004,6 +1004,9 @@ static void collapse_huge_page(struct mm_struct *mm,

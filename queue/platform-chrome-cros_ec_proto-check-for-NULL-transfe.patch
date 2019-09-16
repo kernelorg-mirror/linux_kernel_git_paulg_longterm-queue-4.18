@@ -1,4 +1,4 @@
-From 94d4e7af14a1170e34cf082d92e4c02de9e9fb88 Mon Sep 17 00:00:00 2001
+From dc33dfb41e887a9149ae44cb9092ce405008ecd0 Mon Sep 17 00:00:00 2001
 From: Enrico Granata <egranata@chromium.org>
 Date: Wed, 3 Apr 2019 15:40:36 -0700
 Subject: [PATCH] platform/chrome: cros_ec_proto: check for NULL transfer
@@ -20,12 +20,13 @@ situation.
 Signed-off-by: Enrico Granata <egranata@chromium.org>
 Reviewed-by: Jett Rink <jettrink@chromium.org>
 Signed-off-by: Enric Balletbo i Serra <enric.balletbo@collabora.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/platform/chrome/cros_ec_proto.c b/drivers/platform/chrome/cros_ec_proto.c
-index 97a068dff192..3bb954997ebc 100644
+index 409e0eda4b5b..5710fed68750 100644
 --- a/drivers/platform/chrome/cros_ec_proto.c
 +++ b/drivers/platform/chrome/cros_ec_proto.c
-@@ -56,6 +56,17 @@ static int send_command(struct cros_ec_device *ec_dev,
+@@ -67,6 +67,17 @@ static int send_command(struct cros_ec_device *ec_dev,
  	else
  		xfer_fxn = ec_dev->cmd_xfer;
  

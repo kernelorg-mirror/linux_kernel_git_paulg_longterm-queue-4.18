@@ -1,4 +1,4 @@
-From 718f4a2537089ea41903bf357071306163bc7c04 Mon Sep 17 00:00:00 2001
+From c4f3dd2115dd871661206529f2de0e3d6367251c Mon Sep 17 00:00:00 2001
 From: Ivan Vecera <ivecera@redhat.com>
 Date: Fri, 14 Jun 2019 17:48:36 +0200
 Subject: [PATCH] be2net: Fix number of Rx queues used for flow hashing
@@ -54,12 +54,13 @@ Fixes: 594ad54a2c3b ("be2net: Add support for setting and getting rx flow hash o
 Reported-by: Tianhao <tizhao@redhat.com>
 Signed-off-by: Ivan Vecera <ivecera@redhat.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/emulex/benet/be_ethtool.c b/drivers/net/ethernet/emulex/benet/be_ethtool.c
-index 4c218341c51b..6e635debc7fd 100644
+index 7f7e206f95f8..81df0a850cf8 100644
 --- a/drivers/net/ethernet/emulex/benet/be_ethtool.c
 +++ b/drivers/net/ethernet/emulex/benet/be_ethtool.c
-@@ -1105,7 +1105,7 @@ static int be_get_rxnfc(struct net_device *netdev, struct ethtool_rxnfc *cmd,
+@@ -1104,7 +1104,7 @@ static int be_get_rxnfc(struct net_device *netdev, struct ethtool_rxnfc *cmd,
  		cmd->data = be_get_rss_hash_opts(adapter, cmd->flow_type);
  		break;
  	case ETHTOOL_GRXRINGS:

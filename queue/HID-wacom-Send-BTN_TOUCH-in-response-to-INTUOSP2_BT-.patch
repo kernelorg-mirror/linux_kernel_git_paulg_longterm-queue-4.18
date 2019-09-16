@@ -1,4 +1,4 @@
-From fe7f8d73d1af19b678171170e4e5384deb57833d Mon Sep 17 00:00:00 2001
+From 43ba59717ac6aa15ecad8ffef554ccd6a66ab3e7 Mon Sep 17 00:00:00 2001
 From: Jason Gerecke <jason.gerecke@wacom.com>
 Date: Tue, 7 May 2019 11:53:20 -0700
 Subject: [PATCH] HID: wacom: Send BTN_TOUCH in response to INTUOSP2_BT eraser
@@ -18,12 +18,13 @@ Cc: <stable@vger.kernel.org> # 4.11+
 Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
 Reviewed-by: Aaron Skomra <aaron.skomra@wacom.com>
 Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/hid/wacom_wac.c b/drivers/hid/wacom_wac.c
-index 613342bb9d6b..af62a630fee9 100644
+index f229d3caa5de..7d3db6b78dbc 100644
 --- a/drivers/hid/wacom_wac.c
 +++ b/drivers/hid/wacom_wac.c
-@@ -1301,7 +1301,7 @@ static void wacom_intuos_pro2_bt_pen(struct wacom_wac *wacom)
+@@ -1299,7 +1299,7 @@ static void wacom_intuos_pro2_bt_pen(struct wacom_wac *wacom)
  						 range ? frame[7] : wacom->features.distance_max);
  			}
  

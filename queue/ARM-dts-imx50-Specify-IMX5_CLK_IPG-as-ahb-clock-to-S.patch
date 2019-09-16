@@ -1,4 +1,4 @@
-From b7b4fda2636296471e29b78c2aa9535d7bedb7a0 Mon Sep 17 00:00:00 2001
+From 4957ae3fcbbf8cad19d38945f0738235a1466dad Mon Sep 17 00:00:00 2001
 From: Andrey Smirnov <andrew.smirnov@gmail.com>
 Date: Thu, 28 Mar 2019 23:49:24 -0700
 Subject: [PATCH] ARM: dts: imx50: Specify IMX5_CLK_IPG as "ahb" clock to SDMA
@@ -22,12 +22,13 @@ Cc: Shawn Guo <shawnguo@kernel.org>
 Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/imx50.dtsi b/arch/arm/boot/dts/imx50.dtsi
-index 5dd61bff3b76..0bfe7c91d0eb 100644
+index a9b712db9f6c..d7553f825483 100644
 --- a/arch/arm/boot/dts/imx50.dtsi
 +++ b/arch/arm/boot/dts/imx50.dtsi
-@@ -430,7 +430,7 @@
+@@ -438,7 +438,7 @@
  				reg = <0x63fb0000 0x4000>;
  				interrupts = <6>;
  				clocks = <&clks IMX5_CLK_SDMA_GATE>,

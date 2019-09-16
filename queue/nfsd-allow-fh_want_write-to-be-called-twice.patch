@@ -1,4 +1,4 @@
-From 0b8f62625dc309651d0efcb6a6247c933acd8b45 Mon Sep 17 00:00:00 2001
+From ab9c1b5a799ed9068946bf825c04d5ce6176a8c3 Mon Sep 17 00:00:00 2001
 From: "J. Bruce Fields" <bfields@redhat.com>
 Date: Fri, 12 Apr 2019 16:37:30 -0400
 Subject: [PATCH] nfsd: allow fh_want_write to be called twice
@@ -24,6 +24,7 @@ fh_want_write()/fh_drop_write() imbalances so for now I think we need it
 to be more forgiving.
 
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfsd/vfs.h b/fs/nfsd/vfs.h
 index a7e107309f76..db351247892d 100644

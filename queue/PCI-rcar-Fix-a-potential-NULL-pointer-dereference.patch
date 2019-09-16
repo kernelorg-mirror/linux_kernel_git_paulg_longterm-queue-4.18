@@ -1,4 +1,4 @@
-From e60c1bd90e8c42feb619196d4018c3db8527a5c0 Mon Sep 17 00:00:00 2001
+From 222b8e852916cdc83b84d94fdb35a3dce778dcf1 Mon Sep 17 00:00:00 2001
 From: Kangjie Lu <kjlu@umn.edu>
 Date: Fri, 15 Mar 2019 02:29:43 -0500
 Subject: [PATCH] PCI: rcar: Fix a potential NULL pointer dereference
@@ -14,6 +14,7 @@ Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 Reviewed-by: Ulrich Hecht <uli+renesas@fpond.eu>
 Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Reviewed-by: Simon Horman <horms+renesas@verge.net.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/controller/pcie-rcar.c b/drivers/pci/controller/pcie-rcar.c
 index 6a4e435bd35f..765c39911c0c 100644

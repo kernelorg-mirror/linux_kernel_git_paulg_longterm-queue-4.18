@@ -1,4 +1,4 @@
-From f3dfd4072c3ee6e287f501a18b5718b185d6a940 Mon Sep 17 00:00:00 2001
+From 834d7f36fcac3106e1a19b10c6cb58252bce758a Mon Sep 17 00:00:00 2001
 From: Daniele Palmas <dnlplm@gmail.com>
 Date: Wed, 15 May 2019 17:27:49 +0200
 Subject: [PATCH] USB: serial: option: add Telit 0x1260 and 0x1261 compositions
@@ -10,9 +10,10 @@ Added support for Telit LE910Cx 0x1260 and 0x1261 compositions.
 Signed-off-by: Daniele Palmas <dnlplm@gmail.com>
 Cc: stable <stable@vger.kernel.org>
 Signed-off-by: Johan Hovold <johan@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/usb/serial/option.c b/drivers/usb/serial/option.c
-index 100a5c0ec3e7..a0aaf0635359 100644
+index 3f01c0b4e79f..ea891195bbdf 100644
 --- a/drivers/usb/serial/option.c
 +++ b/drivers/usb/serial/option.c
 @@ -1171,6 +1171,10 @@ static const struct usb_device_id option_ids[] = {

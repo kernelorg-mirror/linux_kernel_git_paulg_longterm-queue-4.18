@@ -1,4 +1,4 @@
-From cf1ec4539a50bdfe688caad4615ca47646884316 Mon Sep 17 00:00:00 2001
+From b3305ebd65a50cfac728fb72d55872f564bb3893 Mon Sep 17 00:00:00 2001
 From: Lu Baolu <baolu.lu@linux.intel.com>
 Date: Thu, 2 May 2019 09:34:25 +0800
 Subject: [PATCH] iommu/vt-d: Set intel_iommu_gfx_mapped correctly
@@ -19,12 +19,13 @@ Fixes: c0771df8d5297 ("intel-iommu: Export a flag indicating that the IOMMU is u
 Suggested-by: Kevin Tian <kevin.tian@intel.com>
 Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
 Signed-off-by: Joerg Roedel <jroedel@suse.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/iommu/intel-iommu.c b/drivers/iommu/intel-iommu.c
-index de47bdb57e48..a814c95f73ce 100644
+index 216b9d0986e5..2a6ffcb590c8 100644
 --- a/drivers/iommu/intel-iommu.c
 +++ b/drivers/iommu/intel-iommu.c
-@@ -4053,9 +4053,7 @@ static void __init init_no_remapping_devices(void)
+@@ -4043,9 +4043,7 @@ static void __init init_no_remapping_devices(void)
  
  		/* This IOMMU has *only* gfx devices. Either bypass it or
  		   set the gfx_mapped flag, as appropriate */
@@ -35,7 +36,7 @@ index de47bdb57e48..a814c95f73ce 100644
  			drhd->ignored = 1;
  			for_each_active_dev_scope(drhd->devices,
  						  drhd->devices_cnt, i, dev)
-@@ -4894,6 +4892,9 @@ int __init intel_iommu_init(void)
+@@ -4841,6 +4839,9 @@ int __init intel_iommu_init(void)
  		goto out_free_reserved_range;
  	}
  

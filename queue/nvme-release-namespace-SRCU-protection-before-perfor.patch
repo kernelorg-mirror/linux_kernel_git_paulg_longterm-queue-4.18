@@ -1,4 +1,4 @@
-From 5fb4aac756acacf260b9ebd88747251effa3a2f2 Mon Sep 17 00:00:00 2001
+From 5e4ca0a0c44679b5500e8ced757a8918b59a7d69 Mon Sep 17 00:00:00 2001
 From: Christoph Hellwig <hch@lst.de>
 Date: Fri, 17 May 2019 11:47:36 +0200
 Subject: [PATCH] nvme: release namespace SRCU protection before performing
@@ -15,12 +15,13 @@ Reported-by: Kenneth Heitke <kenneth.heitke@intel.com>
 Reviewed-by: Chaitanya Kulkarni <chaitanya.kulkarni@wdc.com>
 Reviewed-by: Keith Busch <keith.busch@intel.com>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index bc288990fd50..d4226c18eb71 100644
+index 0eadfe715452..e918f0ad0459 100644
 --- a/drivers/nvme/host/core.c
 +++ b/drivers/nvme/host/core.c
-@@ -1394,14 +1394,31 @@ static int nvme_ioctl(struct block_device *bdev, fmode_t mode,
+@@ -1298,14 +1298,31 @@ static int nvme_ioctl(struct block_device *bdev, fmode_t mode,
  	if (unlikely(!ns))
  		return -EWOULDBLOCK;
  
@@ -55,7 +56,7 @@ index bc288990fd50..d4226c18eb71 100644
  	case NVME_IOCTL_IO_CMD:
  		ret = nvme_user_cmd(ns->ctrl, ns, argp);
  		break;
-@@ -1411,8 +1428,6 @@ static int nvme_ioctl(struct block_device *bdev, fmode_t mode,
+@@ -1315,8 +1332,6 @@ static int nvme_ioctl(struct block_device *bdev, fmode_t mode,
  	default:
  		if (ns->ndev)
  			ret = nvme_nvm_ioctl(ns, cmd, arg);

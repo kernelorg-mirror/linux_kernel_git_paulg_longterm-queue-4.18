@@ -1,4 +1,4 @@
-From 48171d0ea7caccf21c9ee3ae75eb370f2a756062 Mon Sep 17 00:00:00 2001
+From dae6ce5eb34e7228b3581ee677df589208e680c2 Mon Sep 17 00:00:00 2001
 From: Tony Lindgren <tony@atomide.com>
 Date: Thu, 14 Feb 2019 08:03:45 -0800
 Subject: [PATCH] mfd: twl6040: Fix device init errors for ACCCTL register
@@ -27,9 +27,10 @@ configuration and regcache_sync() will write the new value to ACCCTL.
 Signed-off-by: Tony Lindgren <tony@atomide.com>
 Acked-by: Peter Ujfalusi <peter.ujfalusi@ti.com>
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/mfd/twl6040.c b/drivers/mfd/twl6040.c
-index 7c3c5fd5fcd0..86052c5c6069 100644
+index dd19f17a1b63..2b8c479dbfa6 100644
 --- a/drivers/mfd/twl6040.c
 +++ b/drivers/mfd/twl6040.c
 @@ -322,8 +322,19 @@ int twl6040_power(struct twl6040 *twl6040, int on)

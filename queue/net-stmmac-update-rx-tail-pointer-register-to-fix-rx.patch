@@ -1,4 +1,4 @@
-From 4523a5611526709ec9b4e2574f1bb7818212651e Mon Sep 17 00:00:00 2001
+From cf1d4746fbe6a1b37803c6398bd0e5048ec6c7be Mon Sep 17 00:00:00 2001
 From: Biao Huang <biao.huang@mediatek.com>
 Date: Fri, 24 May 2019 14:26:07 +0800
 Subject: [PATCH] net: stmmac: update rx tail pointer register to fix rx dma
@@ -16,12 +16,13 @@ to the rx channel, so packets can be received continually
 Fixes: 54139cf3bb33 ("net: stmmac: adding multiple buffers for rx")
 Signed-off-by: Biao Huang <biao.huang@mediatek.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 2a1052704885..bc93c355f403 100644
+index b756fc6a0532..5dd303212e28 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -3338,6 +3338,7 @@ static inline void stmmac_rx_refill(struct stmmac_priv *priv, u32 queue)
+@@ -3298,6 +3298,7 @@ static inline void stmmac_rx_refill(struct stmmac_priv *priv, u32 queue)
  		entry = STMMAC_GET_ENTRY(entry, DMA_RX_SIZE);
  	}
  	rx_q->dirty_rx = entry;

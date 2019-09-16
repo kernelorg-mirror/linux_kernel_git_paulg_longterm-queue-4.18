@@ -1,4 +1,4 @@
-From 42f5cda5eaf4396a939ae9bb43bb8d1d09c1b15c Mon Sep 17 00:00:00 2001
+From 5c569681a5bc7071fe4a060604ca1b7b9762dde8 Mon Sep 17 00:00:00 2001
 From: Stephen Barber <smbarber@chromium.org>
 Date: Fri, 14 Jun 2019 23:42:37 -0700
 Subject: [PATCH] vsock/virtio: set SOCK_DONE on peer shutdown
@@ -15,6 +15,7 @@ This fixes the following bug:
 
 Signed-off-by: Stephen Barber <smbarber@chromium.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
 index f3f3d06cb6d8..e30f53728725 100644

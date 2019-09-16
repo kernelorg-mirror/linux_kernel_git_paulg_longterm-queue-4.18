@@ -1,4 +1,4 @@
-From e0a19ec3fadd62324d8a367fa689c75ab4584725 Mon Sep 17 00:00:00 2001
+From be43d230ee8d999dc22c72ef64def05f02d4590d Mon Sep 17 00:00:00 2001
 From: Giridhar Malavali <gmalavali@marvell.com>
 Date: Tue, 2 Apr 2019 14:24:22 -0700
 Subject: [PATCH] scsi: qla2xxx: Reset the FCF_ASYNC_{SENT|ACTIVE} flags
@@ -15,6 +15,7 @@ advance the state machine.
 Signed-off-by: Giridhar Malavali <gmalavali@marvell.com>
 Signed-off-by: Himanshu Madhani <hmadhani@marvell.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/qla2xxx/qla_gs.c b/drivers/scsi/qla2xxx/qla_gs.c
 index c492af5bcd95..94f6a48ef254 100644

@@ -1,4 +1,4 @@
-From 19ec166c3f39fe1d3789888a74cc95544ac266d4 Mon Sep 17 00:00:00 2001
+From 7e333018fcf2fd2bdda5591c372668939b44bd56 Mon Sep 17 00:00:00 2001
 From: Christian Borntraeger <borntraeger@de.ibm.com>
 Date: Fri, 24 May 2019 16:06:23 +0200
 Subject: [PATCH] KVM: s390: fix memory slot handling for
@@ -13,12 +13,13 @@ implement those.
 
 Signed-off-by: Christian Borntraeger <borntraeger@de.ibm.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/s390/kvm/kvm-s390.c b/arch/s390/kvm/kvm-s390.c
-index ac6163c334d6..e5e8eb29e68e 100644
+index 3b7a5151b6a5..4379107a5866 100644
 --- a/arch/s390/kvm/kvm-s390.c
 +++ b/arch/s390/kvm/kvm-s390.c
-@@ -4524,21 +4524,28 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
+@@ -4041,21 +4041,28 @@ void kvm_arch_commit_memory_region(struct kvm *kvm,
  				const struct kvm_memory_slot *new,
  				enum kvm_mr_change change)
  {

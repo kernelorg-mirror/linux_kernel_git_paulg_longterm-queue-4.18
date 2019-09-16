@@ -1,4 +1,4 @@
-From a58f2cef26e1ca44182c8b22f4f4395e702a5795 Mon Sep 17 00:00:00 2001
+From 3bfee7fcef4a6ef90da1c275a08971bb18c4505e Mon Sep 17 00:00:00 2001
 From: Minchan Kim <minchan@kernel.org>
 Date: Thu, 13 Jun 2019 15:56:15 -0700
 Subject: [PATCH] mm/vmscan.c: fix trying to reclaim unevictable LRU page
@@ -58,12 +58,13 @@ Cc: Pankaj Suryawanshi <pankaj.suryawanshi@einfochips.com>
 Cc: <stable@vger.kernel.org>	[4.12+]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/vmscan.c b/mm/vmscan.c
-index ffa82b1d39a2..7889f583ced9 100644
+index 770cdb27e1a7..b32e99d55ff2 100644
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -1505,7 +1505,7 @@ unsigned long reclaim_clean_pages_from_list(struct zone *zone,
+@@ -1351,7 +1351,7 @@ unsigned long reclaim_clean_pages_from_list(struct zone *zone,
  
  	list_for_each_entry_safe(page, next, page_list, lru) {
  		if (page_is_file_cache(page) && !PageDirty(page) &&

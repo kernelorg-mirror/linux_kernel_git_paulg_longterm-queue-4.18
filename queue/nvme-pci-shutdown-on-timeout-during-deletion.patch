@@ -1,4 +1,4 @@
-From 9dc1a38ef1925d23c2933c5867df816386d92ff8 Mon Sep 17 00:00:00 2001
+From 7db99e159ab9863fbe481f5842bada4196736ecf Mon Sep 17 00:00:00 2001
 From: Keith Busch <keith.busch@intel.com>
 Date: Tue, 30 Apr 2019 09:33:40 -0600
 Subject: [PATCH] nvme-pci: shutdown on timeout during deletion
@@ -12,12 +12,13 @@ completions by shutting down the controller on timeout detection.
 Reported-by: Yufen Yu <yuyufen@huawei.com>
 Signed-off-by: Keith Busch <keith.busch@intel.com>
 Signed-off-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index efc1da56521c..3df0f2b29427 100644
+index 5cc83c3a2906..38f348db6a4c 100644
 --- a/drivers/nvme/host/pci.c
 +++ b/drivers/nvme/host/pci.c
-@@ -1277,6 +1277,7 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req, bool reserved)
+@@ -1203,6 +1203,7 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req, bool reserved)
  	struct nvme_dev *dev = nvmeq->dev;
  	struct request *abort_req;
  	struct nvme_command cmd;
@@ -25,7 +26,7 @@ index efc1da56521c..3df0f2b29427 100644
  	u32 csts = readl(dev->bar + NVME_REG_CSTS);
  
  	/* If PCI error recovery process is happening, we cannot reset or
-@@ -1313,12 +1314,14 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req, bool reserved)
+@@ -1239,12 +1240,14 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req, bool reserved)
  	 * shutdown, so we return BLK_EH_DONE.
  	 */
  	switch (dev->ctrl.state) {

@@ -1,4 +1,4 @@
-From fdc6bae940ee9eb869e493990540098b8c0fd6ab Mon Sep 17 00:00:00 2001
+From 480961d7ccdd113fd04e90c06aa51c7769ef95dd Mon Sep 17 00:00:00 2001
 From: Miroslav Lichvar <mlichvar@redhat.com>
 Date: Wed, 17 Apr 2019 10:48:33 +0200
 Subject: [PATCH] ntp: Allow TAI-UTC offset to be set to zero
@@ -23,12 +23,13 @@ Cc: John Stultz <john.stultz@linaro.org>
 Cc: Richard Cochran <richardcochran@gmail.com>
 Cc: Prarit Bhargava <prarit@redhat.com>
 Link: https://lkml.kernel.org/r/20190417084833.7401-1-mlichvar@redhat.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/time/ntp.c b/kernel/time/ntp.c
-index 92a90014a925..f43d47c8c3b6 100644
+index a09ded765f6c..33b3ec9ff28d 100644
 --- a/kernel/time/ntp.c
 +++ b/kernel/time/ntp.c
-@@ -690,7 +690,7 @@ static inline void process_adjtimex_modes(const struct __kernel_timex *txc,
+@@ -700,7 +700,7 @@ static inline void process_adjtimex_modes(struct timex *txc,
  		time_constant = max(time_constant, 0l);
  	}
  

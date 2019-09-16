@@ -1,4 +1,4 @@
-From 9e2b5de5604a6ff2626c51e77014d92c9299722c Mon Sep 17 00:00:00 2001
+From 0b9afa2436779313598f98c580a0bb2cfb87c581 Mon Sep 17 00:00:00 2001
 From: Jisheng Zhang <Jisheng.Zhang@synaptics.com>
 Date: Fri, 29 Mar 2019 11:57:54 +0000
 Subject: [PATCH] PCI: dwc: Free MSI in dw_pcie_host_init() error path
@@ -15,12 +15,13 @@ Signed-off-by: Jisheng Zhang <Jisheng.Zhang@synaptics.com>
 Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Acked-by: Gustavo Pimentel <gustavo.pimentel@synopsys.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-index a71b874ae3c0..acc9be5cf34a 100644
+index b56e22262a77..4eedb2c54ab3 100644
 --- a/drivers/pci/controller/dwc/pcie-designware-host.c
 +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-@@ -445,7 +445,7 @@ int dw_pcie_host_init(struct pcie_port *pp)
+@@ -439,7 +439,7 @@ int dw_pcie_host_init(struct pcie_port *pp)
  	if (ret)
  		pci->num_viewport = 2;
  
@@ -29,7 +30,7 @@ index a71b874ae3c0..acc9be5cf34a 100644
  		/*
  		 * If a specific SoC driver needs to change the
  		 * default number of vectors, it needs to implement
-@@ -483,7 +483,7 @@ int dw_pcie_host_init(struct pcie_port *pp)
+@@ -477,7 +477,7 @@ int dw_pcie_host_init(struct pcie_port *pp)
  	if (pp->ops->host_init) {
  		ret = pp->ops->host_init(pp);
  		if (ret)
@@ -38,7 +39,7 @@ index a71b874ae3c0..acc9be5cf34a 100644
  	}
  
  	pp->root_bus_nr = pp->busn->start;
-@@ -497,7 +497,7 @@ int dw_pcie_host_init(struct pcie_port *pp)
+@@ -491,7 +491,7 @@ int dw_pcie_host_init(struct pcie_port *pp)
  
  	ret = pci_scan_root_bus_bridge(bridge);
  	if (ret)
@@ -47,7 +48,7 @@ index a71b874ae3c0..acc9be5cf34a 100644
  
  	bus = bridge->bus;
  
-@@ -513,6 +513,9 @@ int dw_pcie_host_init(struct pcie_port *pp)
+@@ -507,6 +507,9 @@ int dw_pcie_host_init(struct pcie_port *pp)
  	pci_bus_add_devices(bus);
  	return 0;
  

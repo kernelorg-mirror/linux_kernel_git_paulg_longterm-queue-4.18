@@ -1,4 +1,4 @@
-From ea094d53580f40c2124cef3d072b73b2425e7bfd Mon Sep 17 00:00:00 2001
+From c0b31bc0c57755ec150c228f4fabfbb0bcd1b103 Mon Sep 17 00:00:00 2001
 From: Wenwen Wang <wang6495@umn.edu>
 Date: Wed, 17 Apr 2019 09:18:50 -0500
 Subject: [PATCH] x86/PCI: Fix PCI IRQ routing table memory leak
@@ -20,6 +20,7 @@ use the irq_routing_table local variable name he suggested]
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Ingo Molnar <mingo@kernel.org>
 Acked-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/pci/irq.c b/arch/x86/pci/irq.c
 index 52e55108404e..d3a73f9335e1 100644

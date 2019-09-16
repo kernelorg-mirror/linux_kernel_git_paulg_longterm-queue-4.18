@@ -1,4 +1,4 @@
-From 2b8358a951b1e2a534a54924cd8245e58a1c5fb8 Mon Sep 17 00:00:00 2001
+From a7dd1e3f23f200ad6a5d36fb413a590d35800733 Mon Sep 17 00:00:00 2001
 From: Michael Ellerman <mpe@ellerman.id.au>
 Date: Fri, 3 May 2019 00:19:41 +1000
 Subject: [PATCH] EDAC/mpc85xx: Prevent building as a module
@@ -32,12 +32,13 @@ Cc: linux-edac <linux-edac@vger.kernel.org>
 Cc: linuxppc-dev@ozlabs.org
 Cc: morbidrsa@gmail.com
 Link: https://lkml.kernel.org/r/20190502141941.12927-1-mpe@ellerman.id.au
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/edac/Kconfig b/drivers/edac/Kconfig
-index 47eb4d13ed5f..5e2e0348d460 100644
+index 57304b2e989f..b00cc03ad6b6 100644
 --- a/drivers/edac/Kconfig
 +++ b/drivers/edac/Kconfig
-@@ -263,8 +263,8 @@ config EDAC_PND2
+@@ -250,8 +250,8 @@ config EDAC_PND2
  	  micro-server but may appear on others in the future.
  
  config EDAC_MPC85XX

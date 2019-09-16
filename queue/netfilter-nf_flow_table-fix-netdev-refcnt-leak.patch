@@ -1,4 +1,4 @@
-From 26a302afbe328ecb7507cae2035d938e6635131b Mon Sep 17 00:00:00 2001
+From 327a82b0deab3dec87a3a34cc251c78b9d10616c Mon Sep 17 00:00:00 2001
 From: Taehee Yoo <ap420073@gmail.com>
 Date: Tue, 30 Apr 2019 01:55:29 +0900
 Subject: [PATCH] netfilter: nf_flow_table: fix netdev refcnt leak
@@ -18,12 +18,13 @@ message is printed:
 Fixes: ac2a66665e23 ("netfilter: add generic flow table infrastructure")
 Signed-off-by: Taehee Yoo <ap420073@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/net/netfilter/nft_flow_offload.c b/net/netfilter/nft_flow_offload.c
-index 8968c7f5a72e..69d7a8439c7a 100644
+index 436cc14cfc59..7f85af4c40ff 100644
 --- a/net/netfilter/nft_flow_offload.c
 +++ b/net/netfilter/nft_flow_offload.c
-@@ -112,6 +112,7 @@ static void nft_flow_offload_eval(const struct nft_expr *expr,
+@@ -113,6 +113,7 @@ static void nft_flow_offload_eval(const struct nft_expr *expr,
  	if (ret < 0)
  		goto err_flow_add;
  

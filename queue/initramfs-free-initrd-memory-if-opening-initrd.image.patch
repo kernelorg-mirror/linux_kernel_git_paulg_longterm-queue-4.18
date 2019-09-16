@@ -1,4 +1,4 @@
-From 21814478b062208e5a30945cb9c7294a47bc4d1a Mon Sep 17 00:00:00 2001
+From c8e8ae0b9fa375a1d1c92b0bd3c731131669c646 Mon Sep 17 00:00:00 2001
 From: Christoph Hellwig <hch@lst.de>
 Date: Mon, 13 May 2019 17:18:17 -0700
 Subject: [PATCH] initramfs: free initrd memory if opening /initrd.image fails
@@ -35,6 +35,7 @@ Cc: Will Deacon <will.deacon@arm.com>
 Cc: Guan Xuetao <gxt@pku.edu.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/init/initramfs.c b/init/initramfs.c
 index 42ba58db6ae9..d638443e12ac 100644

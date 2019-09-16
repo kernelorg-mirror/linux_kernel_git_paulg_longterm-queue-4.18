@@ -1,4 +1,4 @@
-From e9646f0f5bb62b7d43f0968f39d536cfe7123b53 Mon Sep 17 00:00:00 2001
+From a40ee04fc5397662842eddc720b978a315f1dfe4 Mon Sep 17 00:00:00 2001
 From: Randy Dunlap <rdunlap@infradead.org>
 Date: Thu, 23 May 2019 15:00:41 -0700
 Subject: [PATCH] gpio: fix gpio-adp5588 build errors
@@ -32,12 +32,13 @@ Cc: linux-gpio@vger.kernel.org
 Reviewed-by: Bartosz Golaszewski <bgolaszewski@baylibre.com>
 Acked-by: Michael Hennerich <michael.hennerich@analog.com>
 Signed-off-by: Linus Walleij <linus.walleij@linaro.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
-index 8023d03ec362..fb9c42461331 100644
+index 71c0ab46f216..1d090585ebdc 100644
 --- a/drivers/gpio/Kconfig
 +++ b/drivers/gpio/Kconfig
-@@ -822,6 +822,7 @@ config GPIO_ADP5588
+@@ -774,6 +774,7 @@ config GPIO_ADP5588
  config GPIO_ADP5588_IRQ
  	bool "Interrupt controller support for ADP5588"
  	depends on GPIO_ADP5588=y

@@ -1,4 +1,4 @@
-From 6584140ba9e6762dd7ec73795243289b914f31f9 Mon Sep 17 00:00:00 2001
+From 264733a584a94bd86d4baa22e2ff980fe2419272 Mon Sep 17 00:00:00 2001
 From: Namhyung Kim <namhyung@kernel.org>
 Date: Wed, 22 May 2019 14:32:48 +0900
 Subject: [PATCH] perf namespace: Protect reading thread's namespace
@@ -14,12 +14,13 @@ Cc: Jiri Olsa <jolsa@redhat.com>
 Cc: Krister Johansen <kjlx@templeofstupid.com>
 Link: http://lkml.kernel.org/r/20190522053250.207156-2-namhyung@kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/perf/util/thread.c b/tools/perf/util/thread.c
-index 403045a2bbea..b413ba5b9835 100644
+index 2048d393ece6..56007a7e0b4d 100644
 --- a/tools/perf/util/thread.c
 +++ b/tools/perf/util/thread.c
-@@ -133,7 +133,7 @@ void thread__put(struct thread *thread)
+@@ -128,7 +128,7 @@ void thread__put(struct thread *thread)
  	}
  }
  
@@ -28,7 +29,7 @@ index 403045a2bbea..b413ba5b9835 100644
  {
  	if (list_empty(&thread->namespaces_list))
  		return NULL;
-@@ -141,10 +141,21 @@ struct namespaces *thread__namespaces(const struct thread *thread)
+@@ -136,10 +136,21 @@ struct namespaces *thread__namespaces(const struct thread *thread)
  	return list_first_entry(&thread->namespaces_list, struct namespaces, list);
  }
  

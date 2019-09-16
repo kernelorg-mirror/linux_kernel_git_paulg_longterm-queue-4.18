@@ -1,4 +1,4 @@
-From 8cadf7eb6e26317aebc065ff7f8f5f226fe712d6 Mon Sep 17 00:00:00 2001
+From 54e4ea54100518651b53716f51bd0622a5cd12b7 Mon Sep 17 00:00:00 2001
 From: Arnd Bergmann <arnd@arndb.de>
 Date: Fri, 22 Mar 2019 15:07:11 +0100
 Subject: [PATCH] nfsd: avoid uninitialized variable warning
@@ -22,6 +22,7 @@ avoids the warning.
 
 Signed-off-by: Arnd Bergmann <arnd@arndb.de>
 Signed-off-by: J. Bruce Fields <bfields@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/nfsd/nfs4xdr.c b/fs/nfsd/nfs4xdr.c
 index a96843c59fc1..ca1cd2bf8ba6 100644

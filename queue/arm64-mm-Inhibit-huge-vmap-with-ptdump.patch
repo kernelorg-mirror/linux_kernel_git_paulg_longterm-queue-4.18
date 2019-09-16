@@ -1,4 +1,4 @@
-From 7ba36eccb3f83983a651efd570b4f933ecad1b5c Mon Sep 17 00:00:00 2001
+From 3fefed2d5bd87b48888ad4a968775affcf21f4ea Mon Sep 17 00:00:00 2001
 From: Mark Rutland <mark.rutland@arm.com>
 Date: Tue, 14 May 2019 14:30:06 +0530
 Subject: [PATCH] arm64/mm: Inhibit huge-vmap with ptdump
@@ -40,12 +40,13 @@ Acked-by: Ard Biesheuvel <ard.biesheuvel@arm.com>
 Signed-off-by: Mark Rutland <mark.rutland@arm.com>
 Signed-off-by: Anshuman Khandual <anshuman.khandual@arm.com>
 Signed-off-by: Will Deacon <will.deacon@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index ef82312860ac..37a902cad918 100644
+index 8ae5d7ae4af3..a9df74d01400 100644
 --- a/arch/arm64/mm/mmu.c
 +++ b/arch/arm64/mm/mmu.c
-@@ -955,13 +955,18 @@ void *__init fixmap_remap_fdt(phys_addr_t dt_phys)
+@@ -920,13 +920,18 @@ void *__init fixmap_remap_fdt(phys_addr_t dt_phys)
  
  int __init arch_ioremap_pud_supported(void)
  {

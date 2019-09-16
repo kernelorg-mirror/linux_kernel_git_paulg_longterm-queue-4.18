@@ -1,4 +1,4 @@
-From 412b032a1dc72fc9d1c258800355efa6671b6315 Mon Sep 17 00:00:00 2001
+From d7ddcfb396fdb206b946b125ddba59e55222f799 Mon Sep 17 00:00:00 2001
 From: Andrey Smirnov <andrew.smirnov@gmail.com>
 Date: Thu, 28 Mar 2019 23:49:18 -0700
 Subject: [PATCH] ARM: dts: imx7d: Specify IMX7D_CLK_IPG as "ipg" clock to SDMA
@@ -22,12 +22,13 @@ Cc: Shawn Guo <shawnguo@kernel.org>
 Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Shawn Guo <shawnguo@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/arm/boot/dts/imx7s.dtsi b/arch/arm/boot/dts/imx7s.dtsi
-index 3286838105c6..0b01109ac0a9 100644
+index 9ced589bfa96..605b550ffe11 100644
 --- a/arch/arm/boot/dts/imx7s.dtsi
 +++ b/arch/arm/boot/dts/imx7s.dtsi
-@@ -1155,8 +1155,8 @@
+@@ -1051,8 +1051,8 @@
  				compatible = "fsl,imx7d-sdma", "fsl,imx35-sdma";
  				reg = <0x30bd0000 0x10000>;
  				interrupts = <GIC_SPI 2 IRQ_TYPE_LEVEL_HIGH>;

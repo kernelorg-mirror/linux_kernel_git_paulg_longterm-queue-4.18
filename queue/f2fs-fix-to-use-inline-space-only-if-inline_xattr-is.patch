@@ -1,4 +1,4 @@
-From 622927f3b8809206f6da54a6a7ed4df1a7770fce Mon Sep 17 00:00:00 2001
+From aa4fc33e2013f544225e3b9d01a2b1254ca89ff1 Mon Sep 17 00:00:00 2001
 From: Chao Yu <yuchao0@huawei.com>
 Date: Thu, 11 Apr 2019 11:48:10 +0800
 Subject: [PATCH] f2fs: fix to use inline space only if inline_xattr is enable
@@ -31,12 +31,13 @@ to fix this iusse.
 Fixes: 6afc662e68b5 ("f2fs: support flexible inline xattr size")
 Signed-off-by: Chao Yu <yuchao0@huawei.com>
 Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-index 30acde08822e..d5478f94cd25 100644
+index 6020fab2f0c9..e341994a2916 100644
 --- a/fs/f2fs/f2fs.h
 +++ b/fs/f2fs/f2fs.h
-@@ -2570,7 +2570,9 @@ static inline void *inline_xattr_addr(struct inode *inode, struct page *page)
+@@ -2456,7 +2456,9 @@ static inline void *inline_xattr_addr(struct inode *inode, struct page *page)
  
  static inline int inline_xattr_size(struct inode *inode)
  {

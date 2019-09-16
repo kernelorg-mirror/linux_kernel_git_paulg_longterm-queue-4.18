@@ -1,4 +1,4 @@
-From 299c83dce9ea3a79bb4b5511d2cb996b6b8e5111 Mon Sep 17 00:00:00 2001
+From a1ebff2ae9ba20a87b11b329f8a144546ee4e134 Mon Sep 17 00:00:00 2001
 From: Linxu Fang <fanglinxu@huawei.com>
 Date: Mon, 13 May 2019 17:19:17 -0700
 Subject: [PATCH] mem-hotplug: fix node spanned pages when we have a node with
@@ -80,12 +80,13 @@ Cc: Pavel Tatashin <pavel.tatashin@microsoft.com>
 Cc: Oscar Salvador <osalvador@suse.de>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 4ea71bc70413..909adce33398 100644
+index 8a8d226c3c15..31ba80502df9 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -6255,13 +6255,15 @@ static unsigned long __init zone_spanned_pages_in_node(int nid,
+@@ -5953,13 +5953,15 @@ static unsigned long __meminit zone_spanned_pages_in_node(int nid,
  					unsigned long *zone_end_pfn,
  					unsigned long *ignored)
  {

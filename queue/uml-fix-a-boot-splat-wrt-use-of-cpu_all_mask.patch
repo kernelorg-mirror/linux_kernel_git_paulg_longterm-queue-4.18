@@ -1,4 +1,4 @@
-From 689a58605b63173acb0a8cf954af6a8f60440c93 Mon Sep 17 00:00:00 2001
+From 55e46c4c672319200e289dd0aa083898303d92db Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>
 Date: Wed, 10 Apr 2019 11:11:23 -0700
 Subject: [PATCH] uml: fix a boot splat wrt use of cpu_all_mask
@@ -64,6 +64,7 @@ Cc: linux-um@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org
 
 Signed-off-by: Richard Weinberger <richard@nod.at>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/um/kernel/time.c b/arch/um/kernel/time.c
 index 052de4c8acb2..0c572a48158e 100644

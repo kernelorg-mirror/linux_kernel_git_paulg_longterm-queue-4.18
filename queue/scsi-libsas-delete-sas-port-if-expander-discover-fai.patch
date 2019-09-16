@@ -1,4 +1,4 @@
-From 3b0541791453fbe7f42867e310e0c9eb6295364d Mon Sep 17 00:00:00 2001
+From 4d04f3d7781eafdfda848bcb8e1ad81bc1f03b5b Mon Sep 17 00:00:00 2001
 From: Jason Yan <yanaijie@huawei.com>
 Date: Tue, 14 May 2019 10:42:39 +0800
 Subject: [PATCH] scsi: libsas: delete sas port if expander discover failed
@@ -66,12 +66,13 @@ Reported-by: Jian Luo <luojian5@huawei.com>
 Signed-off-by: Jason Yan <yanaijie@huawei.com>
 CC: John Garry <john.garry@huawei.com>
 Signed-off-by: Martin K. Petersen <martin.petersen@oracle.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/scsi/libsas/sas_expander.c b/drivers/scsi/libsas/sas_expander.c
-index 83f2fd70ce76..9f7e2457360e 100644
+index 231eb79efa32..b141d1061f38 100644
 --- a/drivers/scsi/libsas/sas_expander.c
 +++ b/drivers/scsi/libsas/sas_expander.c
-@@ -1019,6 +1019,8 @@ static struct domain_device *sas_ex_discover_expander(
+@@ -989,6 +989,8 @@ static struct domain_device *sas_ex_discover_expander(
  		list_del(&child->dev_list_node);
  		spin_unlock_irq(&parent->port->dev_list_lock);
  		sas_put_device(child);

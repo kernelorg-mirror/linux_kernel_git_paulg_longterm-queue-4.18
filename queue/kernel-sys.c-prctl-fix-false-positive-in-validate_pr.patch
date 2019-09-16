@@ -1,4 +1,4 @@
-From a9e73998f9d705c94a8dca9687633adc0f24a19a Mon Sep 17 00:00:00 2001
+From 807c835d41528f8035d24364fe92eeceb6ecf8a3 Mon Sep 17 00:00:00 2001
 From: Cyrill Gorcunov <gorcunov@gmail.com>
 Date: Mon, 13 May 2019 17:15:40 -0700
 Subject: [PATCH] kernel/sys.c: prctl: fix false positive in
@@ -32,12 +32,13 @@ Cc: Dmitry Safonov <0x7f454c46@gmail.com>
 Cc: Pavel Emelyanov <xemul@virtuozzo.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/kernel/sys.c b/kernel/sys.c
-index 12df0e5434b8..bdbfe8d37418 100644
+index 69b9a37ecf0d..4e3082fe7dcb 100644
 --- a/kernel/sys.c
 +++ b/kernel/sys.c
-@@ -1924,7 +1924,7 @@ static int validate_prctl_map(struct prctl_mm_map *prctl_map)
+@@ -1922,7 +1922,7 @@ static int validate_prctl_map(struct prctl_mm_map *prctl_map)
  	((unsigned long)prctl_map->__m1 __op				\
  	 (unsigned long)prctl_map->__m2) ? 0 : -EINVAL
  	error  = __prctl_check_order(start_code, <, end_code);

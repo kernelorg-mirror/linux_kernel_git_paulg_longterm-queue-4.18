@@ -1,4 +1,4 @@
-From c678726305b9425454be7c8a7624290b602602fc Mon Sep 17 00:00:00 2001
+From 656f043a675f974561e52587a844d8bd95cf7efb Mon Sep 17 00:00:00 2001
 From: Russell King <rmk+kernel@armlinux.org.uk>
 Date: Tue, 28 May 2019 10:27:21 +0100
 Subject: [PATCH] net: phylink: ensure consistent phy interface mode
@@ -13,12 +13,13 @@ same interface mode.
 
 Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index 74983593834b..9044b95d2afe 100644
+index 06bfd51670d8..2e157f475210 100644
 --- a/drivers/net/phy/phylink.c
 +++ b/drivers/net/phy/phylink.c
-@@ -51,6 +51,10 @@ struct phylink {
+@@ -54,6 +54,10 @@ struct phylink {
  
  	/* The link configuration settings */
  	struct phylink_link_state link_config;
@@ -29,7 +30,7 @@ index 74983593834b..9044b95d2afe 100644
  	struct gpio_desc *link_gpio;
  	struct timer_list link_poll;
  	void (*get_fixed_state)(struct net_device *dev,
-@@ -446,12 +450,12 @@ static void phylink_resolve(struct work_struct *w)
+@@ -477,12 +481,12 @@ static void phylink_resolve(struct work_struct *w)
  		if (!link_state.link) {
  			netif_carrier_off(ndev);
  			pl->ops->mac_link_down(ndev, pl->link_an_mode,

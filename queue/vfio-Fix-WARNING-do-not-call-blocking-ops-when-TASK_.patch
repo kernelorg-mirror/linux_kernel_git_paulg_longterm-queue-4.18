@@ -1,4 +1,4 @@
-From 41be3e2618174fdf3361e49e64f2bf530f40c6b0 Mon Sep 17 00:00:00 2001
+From a99a7a2d0770c4d193d3bfb358f5644b80b95862 Mon Sep 17 00:00:00 2001
 From: Farhan Ali <alifm@linux.ibm.com>
 Date: Wed, 3 Apr 2019 14:22:27 -0400
 Subject: [PATCH] vfio: Fix WARNING "do not call blocking ops when
@@ -59,9 +59,10 @@ https://lwn.net/Articles/628628/.
 Signed-off-by: Farhan Ali <alifm@linux.ibm.com>
 [remove now redundant vfio_dev_present()]
 Signed-off-by: Alex Williamson <alex.williamson@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/vfio/vfio.c b/drivers/vfio/vfio.c
-index 7fb68968097a..82fcf07fa9ea 100644
+index 64833879f75d..7a386fb30bf1 100644
 --- a/drivers/vfio/vfio.c
 +++ b/drivers/vfio/vfio.c
 @@ -34,6 +34,7 @@
@@ -72,7 +73,7 @@ index 7fb68968097a..82fcf07fa9ea 100644
  
  #define DRIVER_VERSION	"0.3"
  #define DRIVER_AUTHOR	"Alex Williamson <alex.williamson@redhat.com>"
-@@ -901,30 +902,17 @@ void *vfio_device_data(struct vfio_device *device)
+@@ -904,30 +905,17 @@ void *vfio_device_data(struct vfio_device *device)
  }
  EXPORT_SYMBOL_GPL(vfio_device_data);
  
@@ -104,7 +105,7 @@ index 7fb68968097a..82fcf07fa9ea 100644
  	bool interrupted = false;
  
  	/*
-@@ -961,6 +949,8 @@ void *vfio_del_group_dev(struct device *dev)
+@@ -964,6 +952,8 @@ void *vfio_del_group_dev(struct device *dev)
  	 * interval with counter to allow the driver to take escalating
  	 * measures to release the device if it has the ability to do so.
  	 */
@@ -113,7 +114,7 @@ index 7fb68968097a..82fcf07fa9ea 100644
  	do {
  		device = vfio_group_get_device(group, dev);
  		if (!device)
-@@ -972,12 +962,10 @@ void *vfio_del_group_dev(struct device *dev)
+@@ -975,12 +965,10 @@ void *vfio_del_group_dev(struct device *dev)
  		vfio_device_put(device);
  
  		if (interrupted) {
@@ -129,7 +130,7 @@ index 7fb68968097a..82fcf07fa9ea 100644
  				interrupted = true;
  				dev_warn(dev,
  					 "Device is currently in use, task"
-@@ -986,8 +974,10 @@ void *vfio_del_group_dev(struct device *dev)
+@@ -989,8 +977,10 @@ void *vfio_del_group_dev(struct device *dev)
  					 current->comm, task_pid_nr(current));
  			}
  		}

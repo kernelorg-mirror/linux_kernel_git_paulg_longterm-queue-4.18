@@ -1,4 +1,4 @@
-From e4644e33827c4a3692f4ce2973a3e62e5f93b62e Mon Sep 17 00:00:00 2001
+From f98f036feabbec86cfda9c68f4c31dd39b5b4b65 Mon Sep 17 00:00:00 2001
 From: Coly Li <colyli@suse.de>
 Date: Mon, 10 Jun 2019 06:13:35 +0800
 Subject: [PATCH] bcache: only set BCACHE_DEV_WB_RUNNING when cached device
@@ -35,6 +35,7 @@ Signed-off-by: Coly Li <colyli@suse.de>
 Reviewed-by: Bjørn Forsman <bjorn.forsman@gmail.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/md/bcache/sysfs.c b/drivers/md/bcache/sysfs.c
 index c591347150d6..22cfc976c12a 100644

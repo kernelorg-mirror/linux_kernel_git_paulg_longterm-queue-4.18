@@ -1,4 +1,4 @@
-From 338aa10750ba24d04beeaf5dc5efc032e5cf343f Mon Sep 17 00:00:00 2001
+From c1ab4892d9f6d3564442eb32252c1f8cad0fba4c Mon Sep 17 00:00:00 2001
 From: Andrey Smirnov <andrew.smirnov@gmail.com>
 Date: Sun, 10 Mar 2019 23:27:31 -0700
 Subject: [PATCH] gpio: vf610: Do not share irq_chip
@@ -19,12 +19,13 @@ Cc: linux-gpio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
 Cc: linux-imx@nxp.com
 Signed-off-by: Bartosz Golaszewski <bgolaszewski@baylibre.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpio/gpio-vf610.c b/drivers/gpio/gpio-vf610.c
-index 541fa6ac399d..7e9451f47efe 100644
+index 7e09ce75ffb2..a9cb5571de54 100644
 --- a/drivers/gpio/gpio-vf610.c
 +++ b/drivers/gpio/gpio-vf610.c
-@@ -29,6 +29,7 @@ struct fsl_gpio_soc_data {
+@@ -37,6 +37,7 @@ struct fsl_gpio_soc_data {
  
  struct vf610_gpio_port {
  	struct gpio_chip gc;
@@ -32,7 +33,7 @@ index 541fa6ac399d..7e9451f47efe 100644
  	void __iomem *base;
  	void __iomem *gpio_base;
  	const struct fsl_gpio_soc_data *sdata;
-@@ -60,8 +61,6 @@ struct vf610_gpio_port {
+@@ -66,8 +67,6 @@ struct vf610_gpio_port {
  #define PORT_INT_EITHER_EDGE	0xb
  #define PORT_INT_LOGIC_ONE	0xc
  
@@ -41,7 +42,7 @@ index 541fa6ac399d..7e9451f47efe 100644
  static const struct fsl_gpio_soc_data imx_data = {
  	.have_paddr = true,
  };
-@@ -237,15 +236,6 @@ static int vf610_gpio_irq_set_wake(struct irq_data *d, u32 enable)
+@@ -243,15 +242,6 @@ static int vf610_gpio_irq_set_wake(struct irq_data *d, u32 enable)
  	return 0;
  }
  
@@ -57,7 +58,7 @@ index 541fa6ac399d..7e9451f47efe 100644
  static int vf610_gpio_probe(struct platform_device *pdev)
  {
  	struct device *dev = &pdev->dev;
-@@ -253,6 +243,7 @@ static int vf610_gpio_probe(struct platform_device *pdev)
+@@ -259,6 +249,7 @@ static int vf610_gpio_probe(struct platform_device *pdev)
  	struct vf610_gpio_port *port;
  	struct resource *iores;
  	struct gpio_chip *gc;
@@ -65,7 +66,7 @@ index 541fa6ac399d..7e9451f47efe 100644
  	int i;
  	int ret;
  
-@@ -316,6 +307,14 @@ static int vf610_gpio_probe(struct platform_device *pdev)
+@@ -295,6 +286,14 @@ static int vf610_gpio_probe(struct platform_device *pdev)
  	gc->direction_output = vf610_gpio_direction_output;
  	gc->set = vf610_gpio_set;
  
@@ -80,7 +81,7 @@ index 541fa6ac399d..7e9451f47efe 100644
  	ret = gpiochip_add_data(gc, port);
  	if (ret < 0)
  		return ret;
-@@ -327,14 +326,13 @@ static int vf610_gpio_probe(struct platform_device *pdev)
+@@ -306,14 +305,13 @@ static int vf610_gpio_probe(struct platform_device *pdev)
  	/* Clear the interrupt status register for all GPIO's */
  	vf610_gpio_writel(~0, port->base + PORT_ISFR);
  

@@ -1,4 +1,4 @@
-From 3e66b7cc50ef921121babc91487e1fb98af1ba6e Mon Sep 17 00:00:00 2001
+From 05584de3b8f670dd6141fe48088e184f9d26f997 Mon Sep 17 00:00:00 2001
 From: Kees Cook <keescook@chromium.org>
 Date: Fri, 24 May 2019 13:20:19 -0700
 Subject: [PATCH] net: tulip: de4x5: Drop redundant MODULE_DEVICE_TABLE()
@@ -32,9 +32,10 @@ use of MODULE_DEVICE_TABLE().
 Fixes: 07563c711fbc ("EISA bus MODALIAS attributes support")
 Signed-off-by: Kees Cook <keescook@chromium.org>
 Signed-off-by: David S. Miller <davem@davemloft.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/net/ethernet/dec/tulip/de4x5.c b/drivers/net/ethernet/dec/tulip/de4x5.c
-index 66535d1653f6..f16853c3c851 100644
+index a31b4df3e7ff..eaffa9621ea9 100644
 --- a/drivers/net/ethernet/dec/tulip/de4x5.c
 +++ b/drivers/net/ethernet/dec/tulip/de4x5.c
 @@ -2107,7 +2107,6 @@ static struct eisa_driver de4x5_eisa_driver = {

@@ -1,4 +1,4 @@
-From de50237342a4b6e8a5f893a507fc05de6b81743e Mon Sep 17 00:00:00 2001
+From 778c25cc7eeb9f94a15ef8aa54673751acd2e614 Mon Sep 17 00:00:00 2001
 From: Kishon Vijay Abraham I <kishon@ti.com>
 Date: Mon, 25 Mar 2019 15:09:47 +0530
 Subject: [PATCH] misc: pci_endpoint_test: Fix test_reg_bar to be updated in
@@ -17,6 +17,7 @@ Fix it.
 Fixes: 834b90519925 ("misc: pci_endpoint_test: Add support for PCI_ENDPOINT_TEST regs to be mapped to any BAR")
 Signed-off-by: Kishon Vijay Abraham I <kishon@ti.com>
 Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/misc/pci_endpoint_test.c b/drivers/misc/pci_endpoint_test.c
 index 7b370466a227..f38e8e6bb5c6 100644

@@ -1,4 +1,4 @@
-From b00ef53053191d3025c15e8041699f8c9d132daf Mon Sep 17 00:00:00 2001
+From 927dbb498b2cbe8f2c919e610ad475605e7dc3c8 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Christoph=20Vogtl=C3=A4nder?=
  <c.vogtlaender@sigma-surface-science.com>
 Date: Tue, 12 Mar 2019 14:38:46 +0530
@@ -24,6 +24,7 @@ Signed-off-by: Christoph Vogtländer <c.vogtlaender@sigma-surface-science.com>
 [vigneshr@ti.com: Improve commit message]
 Signed-off-by: Vignesh Raghavendra <vigneshr@ti.com>
 Signed-off-by: Thierry Reding <thierry.reding@gmail.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/pwm/pwm-tiehrpwm.c b/drivers/pwm/pwm-tiehrpwm.c
 index f7b8a86fa5c5..ad4a40c0f27c 100644
