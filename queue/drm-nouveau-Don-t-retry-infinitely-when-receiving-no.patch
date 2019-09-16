@@ -1,4 +1,4 @@
-From c358ebf59634f06d8ed176da651ec150df3c8686 Mon Sep 17 00:00:00 2001
+From e2e51fb4e47753dc0707586458b3e63ae13376de Mon Sep 17 00:00:00 2001
 From: Lyude Paul <lyude@redhat.com>
 Date: Thu, 25 Jul 2019 15:40:01 -0400
 Subject: [PATCH] drm/nouveau: Don't retry infinitely when receiving no data on
@@ -46,6 +46,7 @@ receive any data after 32 retries.
 Signed-off-by: Lyude Paul <lyude@redhat.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/i2c/aux.c b/drivers/gpu/drm/nouveau/nvkm/subdev/i2c/aux.c
 index b4e7404fe660..a11637b0f6cc 100644

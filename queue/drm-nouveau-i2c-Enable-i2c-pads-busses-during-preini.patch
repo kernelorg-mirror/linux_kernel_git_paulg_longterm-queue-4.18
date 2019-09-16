@@ -1,4 +1,4 @@
-From 7cb95eeea6706c790571042a06782e378b2561ea Mon Sep 17 00:00:00 2001
+From 2085e6436b070d7669e29d50b614c1f49258b068 Mon Sep 17 00:00:00 2001
 From: Lyude Paul <lyude@redhat.com>
 Date: Wed, 26 Jun 2019 14:10:27 -0400
 Subject: [PATCH] drm/nouveau/i2c: Enable i2c pads & busses during preinit
@@ -32,6 +32,7 @@ Tested-by: Marc Meledandri <m.meledandri@gmail.com>
 Fixes: 342406e4fbba ("drm/nouveau/i2c: Disable i2c bus access after ->fini()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ben Skeggs <bskeggs@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/i2c/base.c b/drivers/gpu/drm/nouveau/nvkm/subdev/i2c/base.c
 index ecacb22834d7..719345074711 100644
