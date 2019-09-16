@@ -166,7 +166,6 @@ x86-kasan-Fix-boot-with-5-level-paging-and-KASAN.patch
 x86-mm-KASLR-Compute-the-size-of-the-vmemmap-section.patch
 x86-resctrl-Prevent-NULL-pointer-dereference-when-lo.patch
 drm-edid-abstract-override-firmware-EDID-retrieval.patch
-drm-add-fallback-override-firmware-EDID-modes-workar.patch
 rtc-pcf8523-don-t-return-invalid-date-when-battery-i.patch
 ax25-fix-inconsistent-lock-state-in-ax25_destroy_tim.patch
 be2net-Fix-number-of-Rx-queues-used-for-flow-hashing.patch
