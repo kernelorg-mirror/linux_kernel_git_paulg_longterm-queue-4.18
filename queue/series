@@ -223,3 +223,6 @@ ocfs2-fix-error-path-kobject-memory-leak.patch
 coredump-fix-race-condition-between-collapse_huge_pa.patch
 Abort-file_remove_privs-for-non-reg.-files.patch
 net-mlx5-Avoid-reloading-already-removed-devices.patch
+drm-nouveau-Don-t-retry-infinitely-when-receiving-no.patch
+drm-nouveau-i2c-Enable-i2c-pads-busses-during-preini.patch
+
