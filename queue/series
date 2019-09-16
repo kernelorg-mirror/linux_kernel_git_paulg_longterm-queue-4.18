@@ -226,3 +226,4 @@ net-mlx5-Avoid-reloading-already-removed-devices.patch
 drm-nouveau-Don-t-retry-infinitely-when-receiving-no.patch
 drm-nouveau-i2c-Enable-i2c-pads-busses-during-preini.patch
 MIPS-Fix-bounds-check-virt_addr_valid.patch
+x86-ftrace-Fix-warning-and-considate-ftrace_jmp_repl.patch
