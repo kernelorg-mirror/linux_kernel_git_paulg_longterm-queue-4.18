@@ -6,3 +6,4 @@ x86-entry-64-Use-JMP-instead-of-JMPQ.patch
 x86-speculation-swapgs-Exclude-ATOMs-from-speculatio.patch
 Documentation-Add-swapgs-description-to-the-Spectre-.patch
 powerpc-tm-Fix-FP-VMX-unavailable-exceptions-inside-.patch
+powerpc-tm-Fix-restoring-FP-VMX-facility-incorrectly.patch
