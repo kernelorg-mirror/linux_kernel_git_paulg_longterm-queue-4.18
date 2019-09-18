@@ -1,0 +1,7 @@
+x86-cpufeatures-Carve-out-CQM-features-retrieval.patch
+x86-cpufeatures-Combine-word-11-and-12-into-a-new-sc.patch
+x86-speculation-Prepare-entry-code-for-Spectre-v1-sw.patch
+x86-speculation-Enable-Spectre-v1-swapgs-mitigations.patch
+x86-entry-64-Use-JMP-instead-of-JMPQ.patch
+x86-speculation-swapgs-Exclude-ATOMs-from-speculatio.patch
+Documentation-Add-swapgs-description-to-the-Spectre-.patch
