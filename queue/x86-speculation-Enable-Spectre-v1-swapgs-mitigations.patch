@@ -1,4 +1,4 @@
-From a2059825986a1c8143fd6698774fa9d83733bb11 Mon Sep 17 00:00:00 2001
+From b9735c50ac05d3a5b84f69144a83933dd3bb4eb8 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Mon, 8 Jul 2019 11:52:26 -0500
 Subject: [PATCH] x86/speculation: Enable Spectre v1 swapgs mitigations
@@ -83,19 +83,19 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Reviewed-by: Dave Hansen <dave.hansen@intel.com>
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index e6e806285703..01d7ad250e98 100644
+index 7c8b28b97a58..f5d0e4f5b599 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -2587,7 +2587,7 @@
+@@ -2481,7 +2481,7 @@
+ 				improves system performance, but it may also
  				expose users to several CPU vulnerabilities.
  				Equivalent to: nopti [X86,PPC]
- 					       kpti=0 [ARM64]
 -					       nospectre_v1 [PPC]
 +					       nospectre_v1 [X86,PPC]
  					       nobp=0 [S390]
- 					       nospectre_v2 [X86,PPC,S390,ARM64]
+ 					       nospectre_v2 [X86,PPC,S390]
  					       spectre_v2_user=off [X86]
-@@ -2936,9 +2936,9 @@
+@@ -2829,9 +2829,9 @@
  			nosmt=force: Force disable SMT, cannot be undone
  				     via the sysfs control file.
  
@@ -106,21 +106,21 @@ index e6e806285703..01d7ad250e98 100644
 +			(bounds check bypass). With this option data leaks are
 +			possible in the system.
  
- 	nospectre_v2	[X86,PPC_FSL_BOOK3E,ARM64] Disable all mitigations for
- 			the Spectre variant 2 (indirect branch prediction)
+ 	nospectre_v2	[X86,PPC_FSL_BOOK3E] Disable all mitigations for the Spectre variant 2
+ 			(indirect branch prediction) vulnerability. System may
 diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 66ca906aa790..992f832c447b 100644
+index 1bafe0b90cd3..4c0e9151717f 100644
 --- a/arch/x86/kernel/cpu/bugs.c
 +++ b/arch/x86/kernel/cpu/bugs.c
-@@ -34,6 +34,7 @@
- 
- #include "cpu.h"
+@@ -32,6 +32,7 @@
+ #include <asm/hypervisor.h>
+ #include <asm/e820/api.h>
  
 +static void __init spectre_v1_select_mitigation(void);
  static void __init spectre_v2_select_mitigation(void);
  static void __init ssb_select_mitigation(void);
  static void __init l1tf_select_mitigation(void);
-@@ -98,17 +99,11 @@ void __init check_bugs(void)
+@@ -96,17 +97,11 @@ void __init check_bugs(void)
  	if (boot_cpu_has(X86_FEATURE_STIBP))
  		x86_spec_ctrl_mask |= SPEC_CTRL_STIBP;
  
@@ -140,7 +140,7 @@ index 66ca906aa790..992f832c447b 100644
  	mds_select_mitigation();
  
  	arch_smt_update();
-@@ -274,6 +269,108 @@ static int __init mds_cmdline(char *str)
+@@ -272,6 +267,108 @@ static int __init mds_cmdline(char *str)
  early_param("mds", mds_cmdline);
  
  #undef pr_fmt
@@ -249,7 +249,7 @@ index 66ca906aa790..992f832c447b 100644
  #define pr_fmt(fmt)     "Spectre V2 : " fmt
  
  static enum spectre_v2_mitigation spectre_v2_enabled __ro_after_init =
-@@ -1290,7 +1387,7 @@ static ssize_t cpu_show_common(struct device *dev, struct device_attribute *attr
+@@ -1248,7 +1345,7 @@ static ssize_t cpu_show_common(struct device *dev, struct device_attribute *attr
  		break;
  
  	case X86_BUG_SPECTRE_V1:
