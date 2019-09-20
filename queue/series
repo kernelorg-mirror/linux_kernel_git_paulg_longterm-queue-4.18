@@ -11,3 +11,5 @@ tools-arch-x86-Sync-asm-cpufeatures.h-with-the-with0.patch
 tools-arch-x86-Sync-asm-cpufeatures.h-with-the-with-.patch
 powerpc-tm-Fix-FP-VMX-unavailable-exceptions-inside-.patch
 powerpc-tm-Fix-restoring-FP-VMX-facility-incorrectly.patch
+
+Linux-4.18.45.patch
