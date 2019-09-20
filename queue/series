@@ -1,4 +1,5 @@
 Documentation-Add-nospectre_v1-parameter.patch
+Documentation-Add-section-about-CPU-vulnerabilities-.patch
 x86-cpufeatures-Carve-out-CQM-features-retrieval.patch
 x86-cpufeatures-Combine-word-11-and-12-into-a-new-sc.patch
 x86-speculation-Prepare-entry-code-for-Spectre-v1-sw.patch
