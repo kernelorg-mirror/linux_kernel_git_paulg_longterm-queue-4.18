@@ -1,4 +1,4 @@
-From 4c92057661a3412f547ede95715641d7ee16ddac Mon Sep 17 00:00:00 2001
+From ff09129bfd343c95bbc7f06fcc5423479ea9c6c4 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Sat, 3 Aug 2019 21:21:54 +0200
 Subject: [PATCH] Documentation: Add swapgs description to the Spectre v1
@@ -11,6 +11,7 @@ Spectre v1.
 
 Signed-off-by: Josh Poimboeuf <jpoimboe@redhat.com>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/hw-vuln/spectre.rst b/Documentation/admin-guide/hw-vuln/spectre.rst
 index 25f3b2532198..e05e581af5cf 100644

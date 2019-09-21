@@ -1,4 +1,4 @@
-From acec0ce081de0c36459eea91647faf99296445a3 Mon Sep 17 00:00:00 2001
+From 6e62039086121d48253989ae0e8e238ffce9b487 Mon Sep 17 00:00:00 2001
 From: Fenghua Yu <fenghua.yu@intel.com>
 Date: Wed, 19 Jun 2019 18:51:09 +0200
 Subject: [PATCH] x86/cpufeatures: Combine word 11 and 12 into a new scattered
@@ -57,9 +57,10 @@ Cc: Thomas Gleixner <tglx@linutronix.de>
 Cc: Thomas Lendacky <Thomas.Lendacky@amd.com>
 Cc: x86 <x86@kernel.org>
 Link: https://lkml.kernel.org/r/1560794416-217638-2-git-send-email-fenghua.yu@intel.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/cpufeature.h b/arch/x86/include/asm/cpufeature.h
-index 1d337c51f7e6..403f70c2e431 100644
+index aced6c9290d6..3e2f173b554c 100644
 --- a/arch/x86/include/asm/cpufeature.h
 +++ b/arch/x86/include/asm/cpufeature.h
 @@ -22,8 +22,8 @@ enum cpuid_leafs
@@ -74,10 +75,10 @@ index 1d337c51f7e6..403f70c2e431 100644
  	CPUID_6_EAX,
  	CPUID_8000_000A_EDX,
 diff --git a/arch/x86/include/asm/cpufeatures.h b/arch/x86/include/asm/cpufeatures.h
-index 1017b9c7dfe0..be858b86023a 100644
+index e857771c842d..523eacd5cd24 100644
 --- a/arch/x86/include/asm/cpufeatures.h
 +++ b/arch/x86/include/asm/cpufeatures.h
-@@ -271,13 +271,16 @@
+@@ -269,13 +269,16 @@
  #define X86_FEATURE_XGETBV1		(10*32+ 2) /* XGETBV with ECX = 1 instruction */
  #define X86_FEATURE_XSAVES		(10*32+ 3) /* XSAVES/XRSTORS instructions */
  
@@ -102,10 +103,10 @@ index 1017b9c7dfe0..be858b86023a 100644
  /* AMD-defined CPU features, CPUID level 0x80000008 (EBX), word 13 */
  #define X86_FEATURE_CLZERO		(13*32+ 0) /* CLZERO instruction */
 diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
-index fe6ed9696467..efb114298cfb 100644
+index cc86cc7bc108..9451c478344c 100644
 --- a/arch/x86/kernel/cpu/common.c
 +++ b/arch/x86/kernel/cpu/common.c
-@@ -803,33 +803,25 @@ static void init_speculation_control(struct cpuinfo_x86 *c)
+@@ -810,33 +810,25 @@ static void init_speculation_control(struct cpuinfo_x86 *c)
  
  static void init_cqm(struct cpuinfo_x86 *c)
  {
@@ -169,10 +170,10 @@ index 2c0bd38a44ab..fa07a224e7b9 100644
  };
  
 diff --git a/arch/x86/kernel/cpu/scattered.c b/arch/x86/kernel/cpu/scattered.c
-index 94aa1c72ca98..adf9b71386ef 100644
+index 772c219b6889..5a52672e3f8b 100644
 --- a/arch/x86/kernel/cpu/scattered.c
 +++ b/arch/x86/kernel/cpu/scattered.c
-@@ -26,6 +26,10 @@ struct cpuid_bit {
+@@ -21,6 +21,10 @@ struct cpuid_bit {
  static const struct cpuid_bit cpuid_bits[] = {
  	{ X86_FEATURE_APERFMPERF,       CPUID_ECX,  0, 0x00000006, 0 },
  	{ X86_FEATURE_EPB,		CPUID_ECX,  3, 0x00000006, 0 },

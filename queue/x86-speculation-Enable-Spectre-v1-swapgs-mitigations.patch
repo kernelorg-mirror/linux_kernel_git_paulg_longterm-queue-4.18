@@ -1,4 +1,4 @@
-From b9735c50ac05d3a5b84f69144a83933dd3bb4eb8 Mon Sep 17 00:00:00 2001
+From eeec71987766b96c558ded84ee60a6b1ebb5cfb0 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Mon, 8 Jul 2019 11:52:26 -0500
 Subject: [PATCH] x86/speculation: Enable Spectre v1 swapgs mitigations
@@ -81,6 +81,7 @@ is serializing on AMD.
 Signed-off-by: Josh Poimboeuf <jpoimboe@redhat.com>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Reviewed-by: Dave Hansen <dave.hansen@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
 index 7c8b28b97a58..f5d0e4f5b599 100644

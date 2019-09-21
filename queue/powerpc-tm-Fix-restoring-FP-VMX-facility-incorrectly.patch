@@ -1,4 +1,4 @@
-From 168758cb2407b7bbf07ae3fac1f21aa4071b741d Mon Sep 17 00:00:00 2001
+From d37c9ce7ad791e75469c8f4a39c3faf78db6af3d Mon Sep 17 00:00:00 2001
 From: Gustavo Romero <gromero@linux.ibm.com>
 Date: Wed, 4 Sep 2019 00:55:28 -0400
 Subject: [PATCH] powerpc/tm: Fix restoring FP/VMX facility incorrectly on
@@ -81,6 +81,7 @@ Signed-off-by: Gustavo Romero <gromero@linux.ibm.com>
 Signed-off-by: Michael Neuling <mikey@neuling.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
 Link: https://lore.kernel.org/r/20190904045529.23002-2-gromero@linux.vnet.ibm.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/process.c b/arch/powerpc/kernel/process.c
 index 51344df0bd87..cf6b3cea195e 100644

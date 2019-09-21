@@ -1,4 +1,4 @@
-From 306a6bd802076558e0d70c2606a5495ecbba1c40 Mon Sep 17 00:00:00 2001
+From ebc320058ada4a181de9b7c2256f11bc6f3c9677 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Mon, 8 Jul 2019 11:52:25 -0500
 Subject: [PATCH] x86/speculation: Prepare entry code for Spectre v1 swapgs
@@ -58,6 +58,7 @@ The features aren't enabled yet, so there's no functional change.
 Signed-off-by: Josh Poimboeuf <jpoimboe@redhat.com>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Reviewed-by: Dave Hansen <dave.hansen@intel.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/entry/calling.h b/arch/x86/entry/calling.h
 index 352e70cd33e8..cf0718b9b0af 100644

@@ -1,4 +1,4 @@
-From 6e88559470f581741bcd0f2794f9054814ac9740 Mon Sep 17 00:00:00 2001
+From 4981f75826b62795a444ba4a6d2728dd4945a6a4 Mon Sep 17 00:00:00 2001
 From: Tim Chen <tim.c.chen@linux.intel.com>
 Date: Thu, 20 Jun 2019 16:10:50 -0700
 Subject: [PATCH] Documentation: Add section about CPU vulnerabilities for
@@ -21,6 +21,7 @@ Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
 Reviewed-by: Thomas Gleixner <tglx@linutronix.de>
 Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/hw-vuln/index.rst b/Documentation/admin-guide/hw-vuln/index.rst
 index ffc064c1ec68..49311f3da6f2 100644
@@ -737,10 +738,10 @@ index 000000000000..25f3b2532198
 +
 +[13] `Spectre Returns! Speculation Attacks using the Return Stack Buffer <https://www.usenix.org/system/files/conference/woot18/woot18-paper-koruyeh.pdf>`_.
 diff --git a/Documentation/userspace-api/spec_ctrl.rst b/Documentation/userspace-api/spec_ctrl.rst
-index 1129c7550a48..7ddd8f667459 100644
+index c4dbe6f7cdae..0fda8f614110 100644
 --- a/Documentation/userspace-api/spec_ctrl.rst
 +++ b/Documentation/userspace-api/spec_ctrl.rst
-@@ -49,6 +49,8 @@ If PR_SPEC_PRCTL is set, then the per-task control of the mitigation is
+@@ -47,6 +47,8 @@ If PR_SPEC_PRCTL is set, then the per-task control of the mitigation is
  available. If not set, prctl(PR_SET_SPECULATION_CTRL) for the speculation
  misfeature will fail.
  

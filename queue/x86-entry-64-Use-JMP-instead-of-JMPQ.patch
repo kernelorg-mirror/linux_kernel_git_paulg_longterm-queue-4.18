@@ -1,4 +1,4 @@
-From 64dbc122b20f75183d8822618c24f85144a5a94d Mon Sep 17 00:00:00 2001
+From 80d91a69b81dfd28c26cb68060fb18788ffebad7 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Mon, 15 Jul 2019 11:51:39 -0500
 Subject: [PATCH] x86/entry/64: Use JMP instead of JMPQ
@@ -16,12 +16,13 @@ Change it back to "JMP" as originally intended.
 Fixes: 18ec54fdd6d1 ("x86/speculation: Prepare entry code for Spectre v1 swapgs mitigations")
 Signed-off-by: Josh Poimboeuf <jpoimboe@redhat.com>
 Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
-index 57a0d96d6beb..b043c754d978 100644
+index d584bdaf1eaa..d7753fb25bc6 100644
 --- a/arch/x86/entry/entry_64.S
 +++ b/arch/x86/entry/entry_64.S
-@@ -549,7 +549,7 @@ ENTRY(interrupt_entry)
+@@ -599,7 +599,7 @@ ENTRY(interrupt_entry)
  	UNWIND_HINT_FUNC
  
  	movq	(%rdi), %rdi

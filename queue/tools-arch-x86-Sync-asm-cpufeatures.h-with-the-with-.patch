@@ -1,4 +1,4 @@
-From 11ca53d8439d3eeb6f0ffd03129e04e66f322491 Mon Sep 17 00:00:00 2001
+From 59cb34e1b6227a8bb3f0aa2a5c3126e37c8861ee Mon Sep 17 00:00:00 2001
 From: Arnaldo Carvalho de Melo <acme@redhat.com>
 Date: Mon, 19 Aug 2019 10:53:20 -0300
 Subject: [PATCH] tools arch x86: Sync asm/cpufeatures.h with the with the
@@ -25,6 +25,7 @@ Cc: Namhyung Kim <namhyung@kernel.org>
 Cc: Thomas Gleixner <tglx@linutronix.de>
 Link: https://lkml.kernel.org/n/tip-860dq1qie2cpnfghlpcnxrzr@git.kernel.org
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/tools/arch/x86/include/asm/cpufeatures.h b/tools/arch/x86/include/asm/cpufeatures.h
 index 117a0bc5c958..1fb6caa4e442 100644

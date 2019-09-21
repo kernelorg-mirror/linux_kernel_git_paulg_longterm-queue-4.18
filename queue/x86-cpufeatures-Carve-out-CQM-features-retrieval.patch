@@ -1,4 +1,4 @@
-From 45fc56e629caa451467e7664fbd4c797c434a6c4 Mon Sep 17 00:00:00 2001
+From 18ddd6566fa0fa730a5b6e11c71984297eb498b7 Mon Sep 17 00:00:00 2001
 From: Borislav Petkov <bp@suse.de>
 Date: Wed, 19 Jun 2019 17:24:34 +0200
 Subject: [PATCH] x86/cpufeatures: Carve out CQM features retrieval
@@ -14,12 +14,13 @@ No functional changes.
 Signed-off-by: Borislav Petkov <bp@suse.de>
 Cc: Fenghua Yu <fenghua.yu@intel.com>
 Cc: x86@kernel.org
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
-index 2c57fffebf9b..fe6ed9696467 100644
+index bdb674da863a..cc86cc7bc108 100644
 --- a/arch/x86/kernel/cpu/common.c
 +++ b/arch/x86/kernel/cpu/common.c
-@@ -801,6 +801,38 @@ static void init_speculation_control(struct cpuinfo_x86 *c)
+@@ -808,6 +808,38 @@ static void init_speculation_control(struct cpuinfo_x86 *c)
  	}
  }
  
@@ -58,7 +59,7 @@ index 2c57fffebf9b..fe6ed9696467 100644
  void get_cpu_cap(struct cpuinfo_x86 *c)
  {
  	u32 eax, ebx, ecx, edx;
-@@ -832,33 +864,6 @@ void get_cpu_cap(struct cpuinfo_x86 *c)
+@@ -839,33 +871,6 @@ void get_cpu_cap(struct cpuinfo_x86 *c)
  		c->x86_capability[CPUID_D_1_EAX] = eax;
  	}
  
@@ -92,7 +93,7 @@ index 2c57fffebf9b..fe6ed9696467 100644
  	/* AMD-defined flags: level 0x80000001 */
  	eax = cpuid_eax(0x80000000);
  	c->extended_cpuid_level = eax;
-@@ -889,6 +894,7 @@ void get_cpu_cap(struct cpuinfo_x86 *c)
+@@ -896,6 +901,7 @@ void get_cpu_cap(struct cpuinfo_x86 *c)
  
  	init_scattered_cpuid_features(c);
  	init_speculation_control(c);

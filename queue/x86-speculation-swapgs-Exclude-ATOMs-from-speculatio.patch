@@ -1,4 +1,4 @@
-From 4e9407f6e572f70d149aaa70b5140f4fa66ea7e9 Mon Sep 17 00:00:00 2001
+From c1b8a3e496ab583093aa80a5ed9f350300b16efd Mon Sep 17 00:00:00 2001
 From: Thomas Gleixner <tglx@linutronix.de>
 Date: Wed, 17 Jul 2019 21:18:59 +0200
 Subject: [PATCH] x86/speculation/swapgs: Exclude ATOMs from speculation
@@ -25,6 +25,7 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Reviewed-by: Tyler Hicks <tyhicks@canonical.com>
 Reviewed-by: Josh Poimboeuf <jpoimboe@redhat.com>
 [PG: drop HYGON chunk - doesn't exist in 4.18.x kernels.]
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/x86/include/asm/cpufeatures.h b/arch/x86/include/asm/cpufeatures.h
 index efb46a3b9e5d..b1c3de83934e 100644

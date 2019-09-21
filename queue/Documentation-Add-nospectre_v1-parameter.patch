@@ -1,4 +1,4 @@
-From 145aa36de816dc3909bf550108189807fb0a60fa Mon Sep 17 00:00:00 2001
+From d91192d8e80a626478b864808e6ffad3237aadbe Mon Sep 17 00:00:00 2001
 From: Diana Craciun <diana.craciun@nxp.com>
 Date: Sat, 28 Jul 2018 09:06:39 +1000
 Subject: [PATCH] Documentation: Add nospectre_v1 parameter
@@ -9,6 +9,7 @@ Currently only supported on powerpc.
 
 Signed-off-by: Diana Craciun <diana.craciun@nxp.com>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
 index 1b7cf734dfe6..7c8b28b97a58 100644

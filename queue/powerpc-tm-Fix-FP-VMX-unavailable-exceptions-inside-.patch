@@ -1,4 +1,4 @@
-From 8205d5d98ef7f155de211f5e2eb6ca03d95a5a60 Mon Sep 17 00:00:00 2001
+From 337cbcfb076f9d15f42c6ba89e1b217ef1fff1a6 Mon Sep 17 00:00:00 2001
 From: Gustavo Romero <gromero@linux.ibm.com>
 Date: Wed, 4 Sep 2019 00:55:27 -0400
 Subject: [PATCH] powerpc/tm: Fix FP/VMX unavailable exceptions inside a
@@ -87,12 +87,13 @@ Signed-off-by: Gustavo Romero <gromero@linux.vnet.ibm.com>
 Signed-off-by: Michael Neuling <mikey@neuling.org>
 Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
 Link: https://lore.kernel.org/r/20190904045529.23002-1-gromero@linux.vnet.ibm.com
+Signed-off-by: Paul Gortmaker <paul.gortmaker@windriver.com>
 
 diff --git a/arch/powerpc/kernel/process.c b/arch/powerpc/kernel/process.c
-index 8fc4de0d22b4..437b57068cf8 100644
+index 43b7b2ab5eed..51344df0bd87 100644
 --- a/arch/powerpc/kernel/process.c
 +++ b/arch/powerpc/kernel/process.c
-@@ -497,13 +497,14 @@ void giveup_all(struct task_struct *tsk)
+@@ -499,13 +499,14 @@ void giveup_all(struct task_struct *tsk)
  	if (!tsk->thread.regs)
  		return;
  
