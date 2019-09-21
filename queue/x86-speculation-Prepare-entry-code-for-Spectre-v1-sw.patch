@@ -1,4 +1,4 @@
-From f1b00583b93d36978e2b669bbf9ae86137d7d8ce Mon Sep 17 00:00:00 2001
+From 306a6bd802076558e0d70c2606a5495ecbba1c40 Mon Sep 17 00:00:00 2001
 From: Josh Poimboeuf <jpoimboe@redhat.com>
 Date: Mon, 8 Jul 2019 11:52:25 -0500
 Subject: [PATCH] x86/speculation: Prepare entry code for Spectre v1 swapgs
@@ -60,13 +60,13 @@ Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
 Reviewed-by: Dave Hansen <dave.hansen@intel.com>
 
 diff --git a/arch/x86/entry/calling.h b/arch/x86/entry/calling.h
-index 352e70cd33e8..db63ec9707ec 100644
+index 352e70cd33e8..cf0718b9b0af 100644
 --- a/arch/x86/entry/calling.h
 +++ b/arch/x86/entry/calling.h
-@@ -185,6 +185,23 @@ For 32-bit we have the following conventions - kernel is built with
- #ifdef CONFIG_FRAME_POINTER
- 	leaq 1+\ptregs_offset(%rsp), %rbp
+@@ -329,6 +329,23 @@ For 32-bit we have the following conventions - kernel is built with
+ 
  #endif
+ 
 +/*
 + * Mitigate Spectre v1 for conditional swapgs code paths.
 + *
@@ -84,9 +84,9 @@ index 352e70cd33e8..db63ec9707ec 100644
 +	ALTERNATIVE "", "lfence", X86_FEATURE_FENCE_SWAPGS_KERNEL
 +.endm
 +
- .endm
+ #endif /* CONFIG_X86_64 */
  
- #ifdef CONFIG_PAGE_TABLE_ISOLATION
+ /*
 diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
 index 6962318015f7..d584bdaf1eaa 100644
 --- a/arch/x86/entry/entry_64.S
